@@ -28,6 +28,7 @@ import {
 } from "./NaturalEditor";
 import AdvancedModes, { CalcMode } from "./AdvancedModes";
 import { CALC_THEMES, getThemeById, themeToCssStyle } from "./themes";
+import { evaluateComplexExpression, hasComplexUnit } from "./complexEngine";
 
 const GUIDE_FILE_ID = "1VdH_DI3JjLqaeNhy6BUaC0azy92Zf6Qk";
 const GUIDE_PREVIEW_URL = `https://drive.google.com/file/d/${GUIDE_FILE_ID}/preview`;
@@ -102,7 +103,7 @@ const SCI_KEYS: KeyDef[] = [
   { label: "cos", shiftLabel: "cos⁻¹", alphaLabel: "nCr", insert: "cos(", shiftInsert: "acos(", alphaInsert: "nCr(" },
   { label: "tan", shiftLabel: "tan⁻¹", alphaLabel: "GCD", insert: "tan(", shiftInsert: "atan(", alphaInsert: "GCD(" },
   { label: "cot", shiftLabel: "cot⁻¹", alphaLabel: "LCM", insert: "cot(", shiftInsert: "acot(", alphaInsert: "LCM(" },
-  { label: "(", shiftLabel: ",", alphaLabel: "x", insert: "(", shiftInsert: ",", alphaInsert: "x" },
+  { label: "(", shiftLabel: "i", alphaLabel: "x", insert: "(", shiftInsert: "i", alphaInsert: "x" },
   { label: ")", shiftLabel: "%", alphaLabel: "y", insert: ")", shiftInsert: "%", alphaInsert: "y" },
   // Hàng 4
   { label: "STO", shiftLabel: "VAR", alphaLabel: "M", action: "STO" },
@@ -448,6 +449,25 @@ export default function CalculatorPage() {
       setIsAlpha(false);
       return;
     }
+    // Tự động tính biểu thức số phức tự do khi có chứa đơn vị ảo i
+    if (hasComplexUnit(raw)) {
+      const cres = evaluateComplexExpression(raw, angleMode, vars);
+      if (cres.ok) {
+        setResultDecimal(cres.polar);
+        setResultExact({ plain: cres.algebraic, latex: cres.latex });
+        setDisplayMode("EXACT");
+        setExtraOutput("");
+        setIsError(false);
+        setJustEvaluated(true);
+      } else {
+        setResultDecimal(cres.error || "Syntax ERROR");
+        setResultExact(undefined);
+        setIsError(true);
+      }
+      setIsShift(false);
+      setIsAlpha(false);
+      return;
+    }
 
     const res = evaluateExpression(raw, angleMode, vars);
     if (res.ok && res.value !== undefined) {
@@ -647,6 +667,7 @@ export default function CalculatorPage() {
       else if (e.key === "^") { e.preventDefault(); handleInsertTemplate("pow", "x^□"); }
       else if (e.key === "(" || e.key === ")" || e.key === ",") { e.preventDefault(); handleInsertChar(e.key); }
       else if (e.key === "x" || e.key === "X") { e.preventDefault(); handleInsertChar("x"); }
+      else if (e.key === "i" || e.key === "I") { e.preventDefault(); handleInsertChar("i"); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); handleMove("LEFT"); }
       else if (e.key === "ArrowRight") { e.preventDefault(); handleMove("RIGHT"); }
       else if (e.key === "ArrowUp") { e.preventDefault(); handleMove("UP"); }
@@ -717,7 +738,7 @@ export default function CalculatorPage() {
     ctx.textAlign = "left";
     ctx.fillStyle = "#004d95";
     ctx.font = "bold 15px Segoe UI, sans-serif";
-    ctx.fillText("THẦY HUY • lms.d10hub.io.vn", 22, 218);
+    ctx.fillText("TENPLUS • lms.d10hub.io.vn", 22, 218);
 
     const a = document.createElement("a");
     a.href = canvas.toDataURL("image/png");
@@ -842,7 +863,7 @@ export default function CalculatorPage() {
             <div className={`${styles.calcBody} ${skin === "880" ? styles.calcBody880 : ""}`}>
               <div className={styles.brandHeader}>
                 <div className={styles.brandLeft}>
-                  <span className={styles.brandName}>THẦY HUY</span>
+                  <span className={styles.brandName}>TENPLUS</span>
                   <span className={styles.brandSub}>ULTRA CLASS</span>
                 </div>
                 <div className={styles.holoBadge}>

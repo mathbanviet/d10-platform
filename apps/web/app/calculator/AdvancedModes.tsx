@@ -72,6 +72,582 @@ export type CalcMode =
   | "GEO"
   | "GRAPH"
   | ExtraMode;
+type MatVal = { kind: "SCALAR"; s: number } | { kind: "MAT"; m: number[][] };
+type MatTok =
+  | { type: "NUM"; val: number }
+  | { type: "ID"; name: string }
+  | { type: "OP"; op: string }
+  | { type: "LP" }
+  | { type: "RP" };
+
+function matIdentity(n: number): number[][] {
+  return Array.from({ length: n }, (_, r) => Array.from({ length: n }, (_, c) => (r === c ? 1 : 0)));
+}
+
+function matScale(M: number[][], k: number): number[][] {
+  return M.map((row) => row.map((v) => v * k));
+}
+
+function matPow(M: number[][], exp: number): number[][] {
+  if (!Number.isInteger(exp)) throw new Error("Số mũ của ma trận phải là số nguyên.");
+  if (exp === 0) return matIdentity(M.length);
+  let base = M;
+  if (exp < 0) {
+    const inv = matInverse(M);
+    if (!inv) throw new Error("det = 0 ⇒ Không tồn tại ma trận nghịch đảo.");
+    base = inv;
+  }
+  let res = matIdentity(M.length);
+  let k = Math.abs(exp);
+  while (k > 0) {
+    if (k & 1) res = matMul(res, base);
+    base = matMul(base, base);
+    k >>= 1;
+  }
+  return res;
+}
+
+function evaluateMatrixExpr(raw: string, A: number[][], B: number[][]): MatVal {
+  const s = raw
+    .replace(/\s+/g, "")
+    .replace(/×/g, "*")
+    .replace(/÷/g, "/")
+    .replace(/−/g, "-")
+    .replace(/²/g, "^2")
+    .replace(/³/g, "^3")
+    .replace(/⁻¹/g, "^(-1)")
+    .replace(/ᵀ/g, "^T");
+
+  if (!s) throw new Error("Nhập biểu thức ma trận (VD: 2A - 3B).");
+
+  const rawToks: MatTok[] = [];
+  let i = 0;
+  while (i < s.length) {
+    const ch = s.charAt(i);
+    if (/[0-9.]/.test(ch)) {
+      let num = "";
+      while (i < s.length && /[0-9.]/.test(s.charAt(i))) num += s.charAt(i++);
+      const v = Number(num);
+      if (!Number.isFinite(v)) throw new Error(`Số không hợp lệ: ${num}`);
+      rawToks.push({ type: "NUM", val: v });
+    } else if (/[a-zA-Z]/.test(ch)) {
+      let word = "";
+      while (i < s.length && /[a-zA-Z]/.test(s.charAt(i))) word += s.charAt(i++);
+      const low = word.toLowerCase();
+      if (low === "det" || low === "inv" || low === "trans" || low === "matran") {
+        rawToks.push({ type: "ID", name: low });
+      } else if (low === "t") {
+        rawToks.push({ type: "ID", name: "T" });
+      } else if (/^[abi]+$/.test(low)) {
+        for (const c of word) rawToks.push({ type: "ID", name: c.toUpperCase() });
+      } else {
+        throw new Error(`Không nhận diện: ${word}`);
+      }
+    } else if ("+-*/^".includes(ch)) {
+      rawToks.push({ type: "OP", op: ch });
+      i++;
+    } else if (ch === "(") {
+      rawToks.push({ type: "LP" });
+      i++;
+    } else if (ch === ")") {
+      rawToks.push({ type: "RP" });
+      i++;
+    } else {
+      throw new Error(`Ký tự không hợp lệ: ${ch}`);
+    }
+  }
+
+  // Tự chèn dấu nhân ngầm: 2A, 3B, AB, 2(A-B), (A+B)(A-B)
+  const toks: MatTok[] = [];
+  for (const curr of rawToks) {
+    const prev = toks[toks.length - 1];
+    const prevIsVal =
+      prev &&
+      (prev.type === "NUM" ||
+        prev.type === "RP" ||
+        (prev.type === "ID" && (prev.name === "A" || prev.name === "B" || prev.name === "I")));
+    const currIsVal = curr.type === "LP" || curr.type === "ID";
+    if (prevIsVal && currIsVal) toks.push({ type: "OP", op: "*" });
+    toks.push(curr);
+  }
+
+  let pos = 0;
+  const peek = (offset = 0): MatTok | undefined => toks[pos + offset];
+  const consume = (): MatTok | undefined => toks[pos++];
+
+  const parseExpr = (): MatVal => {
+    let left = parseTerm();
+    while (true) {
+      const t = peek();
+      if (!t || t.type !== "OP" || (t.op !== "+" && t.op !== "-")) break;
+      consume();
+      const right = parseTerm();
+      if (left.kind === "SCALAR" && right.kind === "SCALAR") {
+        left = { kind: "SCALAR", s: t.op === "+" ? left.s + right.s : left.s - right.s };
+      } else if (left.kind === "MAT" && right.kind === "MAT") {
+        left = { kind: "MAT", m: matAdd(left.m, right.m, t.op === "+" ? 1 : -1) };
+      } else {
+        throw new Error("Không thể cộng/trừ số với ma trận (dùng I cho ma trận đơn vị).");
+      }
+    }
+    return left;
+  };
+
+  const parseTerm = (): MatVal => {
+    let left = parseUnary();
+    while (true) {
+      const t = peek();
+      if (!t || t.type !== "OP" || (t.op !== "*" && t.op !== "/")) break;
+      consume();
+      const right = parseUnary();
+      if (t.op === "*") {
+        if (left.kind === "SCALAR" && right.kind === "SCALAR") {
+          left = { kind: "SCALAR", s: left.s * right.s };
+        } else if (left.kind === "SCALAR" && right.kind === "MAT") {
+          left = { kind: "MAT", m: matScale(right.m, left.s) };
+        } else if (left.kind === "MAT" && right.kind === "SCALAR") {
+          left = { kind: "MAT", m: matScale(left.m, right.s) };
+        } else if (left.kind === "MAT" && right.kind === "MAT") {
+          left = { kind: "MAT", m: matMul(left.m, right.m) };
+        }
+      } else {
+        if (right.kind !== "SCALAR") {
+          throw new Error("Không chia trực tiếp cho ma trận (hãy dùng B^(-1)).");
+        }
+        if (Math.abs(right.s) < 1e-15) throw new Error("Math ERROR (Chia cho 0).");
+        left =
+          left.kind === "SCALAR"
+            ? { kind: "SCALAR", s: left.s / right.s }
+            : { kind: "MAT", m: matScale(left.m, 1 / right.s) };
+      }
+    }
+    return left;
+  };
+
+  const parseUnary = (): MatVal => {
+    const t = peek();
+    if (t && t.type === "OP" && (t.op === "+" || t.op === "-")) {
+      consume();
+      const v = parseUnary();
+      if (t.op === "+") return v;
+      return v.kind === "SCALAR" ? { kind: "SCALAR", s: -v.s } : { kind: "MAT", m: matScale(v.m, -1) };
+    }
+    return parsePower();
+  };
+
+  const parsePower = (): MatVal => {
+    let base = parsePrimary();
+    while (true) {
+      const t = peek();
+      if (!t || t.type !== "OP" || t.op !== "^") break;
+      consume();
+      const next = peek();
+      if (next && next.type === "ID" && next.name === "T" && peek(1)?.type !== "LP") {
+        consume();
+        if (base.kind !== "MAT") throw new Error("Chỉ chuyển vị được ma trận.");
+        base = { kind: "MAT", m: matTranspose(base.m) };
+        continue;
+      }
+      const exp = parseUnary();
+      if (exp.kind !== "SCALAR") throw new Error("Số mũ phải là một số.");
+      base =
+        base.kind === "SCALAR"
+          ? { kind: "SCALAR", s: Math.pow(base.s, exp.s) }
+          : { kind: "MAT", m: matPow(base.m, exp.s) };
+    }
+    return base;
+  };
+
+  const parsePrimary = (): MatVal => {
+    const t = consume();
+    if (!t) throw new Error("Syntax ERROR.");
+    if (t.type === "NUM") return { kind: "SCALAR", s: t.val };
+    if (t.type === "LP") {
+      const v = parseExpr();
+      if (peek()?.type === "RP") consume();
+      return v;
+    }
+    if (t.type === "ID") {
+      if (t.name === "A") return { kind: "MAT", m: A };
+      if (t.name === "B") return { kind: "MAT", m: B };
+      if (t.name === "I") return { kind: "MAT", m: matIdentity(A.length) };
+      if (peek()?.type === "LP") {
+        consume();
+        const arg = parseExpr();
+        if (peek()?.type === "RP") consume();
+        if (t.name === "matran") return arg;
+        if (arg.kind !== "MAT") throw new Error(`Hàm ${t.name}(...) yêu cầu đối số là ma trận.`);
+        if (t.name === "det") return { kind: "SCALAR", s: matDet(arg.m) };
+        if (t.name === "inv") {
+          const inv = matInverse(arg.m);
+          if (!inv) throw new Error("det = 0 ⇒ Không có ma trận nghịch đảo.");
+          return { kind: "MAT", m: inv };
+        }
+        if (t.name === "trans" || t.name === "T") return { kind: "MAT", m: matTranspose(arg.m) };
+      }
+    }
+    throw new Error("Syntax ERROR.");
+  };
+
+  const out = parseExpr();
+  if (pos < toks.length) throw new Error("Syntax ERROR.");
+  return out;
+}
+type Vec3 = [number, number, number];
+type VecVal = { kind: "SCALAR"; s: number } | { kind: "VEC"; v: Vec3 };
+type VecTok =
+  | { type: "NUM"; val: number }
+  | { type: "ID"; name: string }
+  | { type: "OP"; op: string }
+  | { type: "LP" }
+  | { type: "RP" }
+  | { type: "COMMA" };
+
+const vAdd = (a: Vec3, b: Vec3, sign: 1 | -1): Vec3 => [
+  a[0] + sign * b[0],
+  a[1] + sign * b[1],
+  a[2] + sign * b[2],
+];
+const vScale = (a: Vec3, k: number): Vec3 => [a[0] * k, a[1] * k, a[2] * k];
+const vDot = (a: Vec3, b: Vec3): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const vCross = (a: Vec3, b: Vec3): Vec3 => [
+  a[1] * b[2] - a[2] * b[1],
+  a[2] * b[0] - a[0] * b[2],
+  a[0] * b[1] - a[1] * b[0],
+];
+const vLen = (a: Vec3): number => Math.hypot(a[0], a[1], a[2]);
+
+function evaluateVectorExpr(
+  raw: string,
+  u: Vec3,
+  v: Vec3,
+  angleMode: AngleMode
+): VecVal {
+  const s = raw
+    .replace(/\s+/g, "")
+    .replace(/×/g, "*")
+    .replace(/·/g, "*")
+    .replace(/÷/g, "/")
+    .replace(/−/g, "-")
+    .replace(/²/g, "^2");
+
+  if (!s) throw new Error("Nhập biểu thức vectơ (VD: 2u - 3v).");
+
+  const rawToks: VecTok[] = [];
+  let i = 0;
+  while (i < s.length) {
+    const ch = s.charAt(i);
+    if (/[0-9.]/.test(ch)) {
+      let num = "";
+      while (i < s.length && /[0-9.]/.test(s.charAt(i))) num += s.charAt(i++);
+      const val = Number(num);
+      if (!Number.isFinite(val)) throw new Error(`Số không hợp lệ: ${num}`);
+      rawToks.push({ type: "NUM", val });
+    } else if (/[a-zA-Z]/.test(ch)) {
+      let word = "";
+      while (i < s.length && /[a-zA-Z]/.test(s.charAt(i))) word += s.charAt(i++);
+      const low = word.toLowerCase();
+      if (["vecto", "vec", "dot", "cross", "abs", "angle", "unit"].includes(low)) {
+        rawToks.push({ type: "ID", name: low });
+      } else if (/^[uvab]+$/.test(low)) {
+        for (const c of low) rawToks.push({ type: "ID", name: c });
+      } else {
+        throw new Error(`Không nhận diện: ${word}`);
+      }
+    } else if ("+-*/^".includes(ch)) {
+      rawToks.push({ type: "OP", op: ch });
+      i++;
+    } else if (ch === "(") {
+      rawToks.push({ type: "LP" });
+      i++;
+    } else if (ch === ")") {
+      rawToks.push({ type: "RP" });
+      i++;
+    } else if (ch === ",") {
+      rawToks.push({ type: "COMMA" });
+      i++;
+    } else {
+      throw new Error(`Ký tự không hợp lệ: ${ch}`);
+    }
+  }
+
+  // Tự chèn dấu nhân ngầm: 2u, 3v, 2vecto(u), 2(u-v)
+  const toks: VecTok[] = [];
+  for (const curr of rawToks) {
+    const prev = toks[toks.length - 1];
+    const prevIsVal =
+      prev &&
+      (prev.type === "NUM" ||
+        prev.type === "RP" ||
+        (prev.type === "ID" && ["u", "v", "a", "b"].includes(prev.name)));
+    const currIsVal = curr.type === "LP" || curr.type === "ID";
+    if (prevIsVal && currIsVal) toks.push({ type: "OP", op: "*" });
+    toks.push(curr);
+  }
+
+  let pos = 0;
+  const peek = (): VecTok | undefined => toks[pos];
+  const consume = (): VecTok | undefined => toks[pos++];
+
+  const parseExpr = (): VecVal => {
+    let left = parseTerm();
+    while (true) {
+      const t = peek();
+      if (!t || t.type !== "OP" || (t.op !== "+" && t.op !== "-")) break;
+      consume();
+      const right = parseTerm();
+      if (left.kind === "SCALAR" && right.kind === "SCALAR") {
+        left = { kind: "SCALAR", s: t.op === "+" ? left.s + right.s : left.s - right.s };
+      } else if (left.kind === "VEC" && right.kind === "VEC") {
+        left = { kind: "VEC", v: vAdd(left.v, right.v, t.op === "+" ? 1 : -1) };
+      } else {
+        throw new Error("Không thể cộng/trừ một số với một vectơ.");
+      }
+    }
+    return left;
+  };
+
+  const parseTerm = (): VecVal => {
+    let left = parseUnary();
+    while (true) {
+      const t = peek();
+      if (!t || t.type !== "OP" || (t.op !== "*" && t.op !== "/")) break;
+      consume();
+      const right = parseUnary();
+      if (t.op === "*") {
+        if (left.kind === "SCALAR" && right.kind === "SCALAR") {
+          left = { kind: "SCALAR", s: left.s * right.s };
+        } else if (left.kind === "SCALAR" && right.kind === "VEC") {
+          left = { kind: "VEC", v: vScale(right.v, left.s) };
+        } else if (left.kind === "VEC" && right.kind === "SCALAR") {
+          left = { kind: "VEC", v: vScale(left.v, right.s) };
+        } else if (left.kind === "VEC" && right.kind === "VEC") {
+          left = { kind: "SCALAR", s: vDot(left.v, right.v) };
+        }
+      } else {
+        if (right.kind !== "SCALAR") throw new Error("Không thể chia cho vectơ.");
+        if (Math.abs(right.s) < 1e-15) throw new Error("Math ERROR (Chia cho 0).");
+        left =
+          left.kind === "SCALAR"
+            ? { kind: "SCALAR", s: left.s / right.s }
+            : { kind: "VEC", v: vScale(left.v, 1 / right.s) };
+      }
+    }
+    return left;
+  };
+
+  const parseUnary = (): VecVal => {
+    const t = peek();
+    if (t && t.type === "OP" && (t.op === "+" || t.op === "-")) {
+      consume();
+      const val = parseUnary();
+      if (t.op === "+") return val;
+      return val.kind === "SCALAR"
+        ? { kind: "SCALAR", s: -val.s }
+        : { kind: "VEC", v: vScale(val.v, -1) };
+    }
+    return parsePower();
+  };
+
+  const parsePower = (): VecVal => {
+    let base = parsePrimary();
+    while (true) {
+      const t = peek();
+      if (!t || t.type !== "OP" || t.op !== "^") break;
+      consume();
+      const exp = parseUnary();
+      if (exp.kind !== "SCALAR") throw new Error("Số mũ phải là một số.");
+      if (base.kind === "SCALAR") {
+        base = { kind: "SCALAR", s: Math.pow(base.s, exp.s) };
+      } else if (Math.abs(exp.s - 2) < 1e-12) {
+        base = { kind: "SCALAR", s: vDot(base.v, base.v) };
+      } else {
+        throw new Error("Với vectơ chỉ hỗ trợ bình phương vô hướng (^2).");
+      }
+    }
+    return base;
+  };
+
+  const parsePrimary = (): VecVal => {
+    const t = consume();
+    if (!t) throw new Error("Syntax ERROR.");
+    if (t.type === "NUM") return { kind: "SCALAR", s: t.val };
+    if (t.type === "LP") {
+      const val = parseExpr();
+      if (peek()?.type === "RP") consume();
+      return val;
+    }
+    if (t.type === "ID") {
+      if (t.name === "u" || t.name === "a") return { kind: "VEC", v: u };
+      if (t.name === "v" || t.name === "b") return { kind: "VEC", v: v };
+      if (peek()?.type === "LP") {
+        consume();
+        const arg1 = parseExpr();
+        let arg2: VecVal | undefined;
+        if (peek()?.type === "COMMA") {
+          consume();
+          arg2 = parseExpr();
+        }
+        if (peek()?.type === "RP") consume();
+
+        if (t.name === "vecto" || t.name === "vec") {
+          if (arg1.kind !== "VEC") throw new Error("Đối số của vecto(...) phải là vectơ.");
+          return arg1;
+        }
+        if (t.name === "abs") {
+          return { kind: "SCALAR", s: arg1.kind === "SCALAR" ? Math.abs(arg1.s) : vLen(arg1.v) };
+        }
+        if (t.name === "unit") {
+          if (arg1.kind !== "VEC") throw new Error("unit(...) yêu cầu đối số là vectơ.");
+          const len = vLen(arg1.v);
+          if (len < 1e-15) throw new Error("Vectơ không có độ dài bằng 0.");
+          return { kind: "VEC", v: vScale(arg1.v, 1 / len) };
+        }
+        if (t.name === "dot" || t.name === "cross" || t.name === "angle") {
+          if (arg1.kind !== "VEC" || !arg2 || arg2.kind !== "VEC") {
+            throw new Error(`Hàm ${t.name}(u, v) cần 2 vectơ cách nhau bằng dấu phẩy.`);
+          }
+          if (t.name === "dot") return { kind: "SCALAR", s: vDot(arg1.v, arg2.v) };
+          if (t.name === "cross") return { kind: "VEC", v: vCross(arg1.v, arg2.v) };
+          const l1 = vLen(arg1.v), l2 = vLen(arg2.v);
+          if (l1 < 1e-15 || l2 < 1e-15) throw new Error("Không xác định góc với vectơ không.");
+          const cosA = Math.max(-1, Math.min(1, vDot(arg1.v, arg2.v) / (l1 * l2)));
+          const rad = Math.acos(cosA);
+          return { kind: "SCALAR", s: angleMode === "DEG" ? (rad * 180) / Math.PI : rad };
+        }
+      }
+    }
+    throw new Error("Syntax ERROR.");
+  };
+
+  const out = parseExpr();
+  if (pos < toks.length) throw new Error("Syntax ERROR.");
+  return out;
+}
+interface UngroupedStatsResult {
+  n: number;
+  sumX: number;
+  sumX2: number;
+  mean: number;
+  min: number;
+  max: number;
+  range: number;
+  q1: number;
+  median: number;
+  q3: number;
+  iqr: number;
+  modes: string;
+  outliers: string;
+  popVar: number;
+  popSD: number;
+  sampleVar: number;
+  sampleSD: number;
+}
+
+function kthOrderedValue(pairs: Array<{ x: number; freq: number }>, k: number): number {
+  let acc = 0;
+  for (const p of pairs) {
+    acc += p.freq;
+    if (acc >= k) return p.x;
+  }
+  return pairs[pairs.length - 1]?.x ?? 0;
+}
+
+function rangeMedian(pairs: Array<{ x: number; freq: number }>, left: number, right: number): number {
+  const len = right - left + 1;
+  if (len <= 0) return 0;
+  if (len % 2 === 1) {
+    return kthOrderedValue(pairs, left + Math.floor(len / 2));
+  }
+  const m1 = kthOrderedValue(pairs, left + len / 2 - 1);
+  const m2 = kthOrderedValue(pairs, left + len / 2);
+  return (m1 + m2) / 2;
+}
+
+function computeUngroupedStats(
+  rawPairs: Array<{ x: number; freq: number }>
+): UngroupedStatsResult | null {
+  const merged = new Map<number, number>();
+  for (const item of rawPairs) {
+    if (!Number.isFinite(item.x) || !Number.isFinite(item.freq)) continue;
+    const f = Math.round(item.freq);
+    if (f <= 0) continue;
+    merged.set(item.x, (merged.get(item.x) ?? 0) + f);
+  }
+
+  const pairs = Array.from(merged.entries())
+    .map(([x, freq]) => ({ x, freq }))
+    .sort((a, b) => a.x - b.x);
+
+  const n = pairs.reduce((s, p) => s + p.freq, 0);
+  if (n <= 0 || pairs.length === 0) return null;
+
+  let sumX = 0;
+  let sumX2 = 0;
+  let maxFreq = 0;
+  for (const p of pairs) {
+    sumX += p.x * p.freq;
+    sumX2 += p.x * p.x * p.freq;
+    if (p.freq > maxFreq) maxFreq = p.freq;
+  }
+
+  const mean = sumX / n;
+  const min = pairs[0]?.x ?? 0;
+  const max = pairs[pairs.length - 1]?.x ?? 0;
+  const range = max - min;
+
+  // Tứ phân vị chuẩn SGK Toán 10 KNTT & Casio 580VN X / 880BTG
+  const median = rangeMedian(pairs, 1, n);
+  const half = Math.floor(n / 2);
+  const q1 = n === 1 ? median : rangeMedian(pairs, 1, half);
+  const q3 = n === 1 ? median : rangeMedian(pairs, n % 2 === 1 ? half + 2 : half + 1, n);
+  const iqr = q3 - q1;
+
+  // Mốt M_o
+  let modes = "Không có (mọi tần số bằng 1)";
+  if (maxFreq > 1) {
+    const modeVals = pairs.filter((p) => p.freq === maxFreq).map((p) => formatDecimal(p.x));
+    modes = `${modeVals.join("; ")} (n = ${maxFreq})`;
+  }
+
+  // Giá trị bất thường (ngoại lệ): < Q1 - 1.5*ΔQ hoặc > Q3 + 1.5*ΔQ
+  const lowFence = q1 - 1.5 * iqr;
+  const highFence = q3 + 1.5 * iqr;
+  const outVals = pairs
+    .filter((p) => p.x < lowFence - 1e-12 || p.x > highFence + 1e-12)
+    .map((p) => formatDecimal(p.x));
+  const outliers = outVals.length > 0 ? outVals.join("; ") : "Không có";
+
+  let sse = 0;
+  for (const p of pairs) {
+    const diff = p.x - mean;
+    sse += p.freq * diff * diff;
+  }
+  const popVar = sse / n;
+  const popSD = Math.sqrt(popVar);
+  const sampleVar = n > 1 ? sse / (n - 1) : 0;
+  const sampleSD = Math.sqrt(sampleVar);
+
+  return {
+    n,
+    sumX,
+    sumX2,
+    mean,
+    min,
+    max,
+    range,
+    q1,
+    median,
+    q3,
+    iqr,
+    modes,
+    outliers,
+    popVar,
+    popSD,
+    sampleVar,
+    sampleSD,
+  };
+}
 
 export default function AdvancedModes({
   mode,
@@ -143,12 +719,14 @@ export default function AdvancedModes({
     ["0", "0", "0", "1"],
   ]);
   const [matOut, setMatOut] = useState("");
+  const [matExpr, setMatExpr] = useState("2A - 3B");
 
   // 8. VECTOR 2D & 3D
   const [vecDim, setVecDim] = useState<2 | 3>(2);
   const [vecU, setVecU] = useState(["3", "4", "0"]);
   const [vecV, setVecV] = useState(["1", "2", "2"]);
   const [vecOut, setVecOut] = useState("");
+  const [vecExpr, setVecExpr] = useState("2u - 3v");
 
   // 9. GROUPED STATS
   const [grpRows, setGrpRows] = useState<GroupedRow[]>([
@@ -158,6 +736,14 @@ export default function AdvancedModes({
     { a: 7, b: 8, freq: 10 },
     { a: 8, b: 9, freq: 5 },
     { a: 9, b: 10, freq: 3 },
+  ]);
+  const [statsTab, setStatsTab] = useState<"RAW" | "FREQ" | "GROUPED">("RAW");
+  const [rawListStr, setRawListStr] = useState("4, 5, 6, 7, 7, 8, 9, 10");
+  const [freqRows, setFreqRows] = useState<Array<{ x: string; freq: string }>>([
+    { x: "5", freq: "2" },
+    { x: "7", freq: "4" },
+    { x: "8", freq: "5" },
+    { x: "10", freq: "1" },
   ]);
 
   // 10. LOGIC ∀, ∃
@@ -175,6 +761,7 @@ export default function AdvancedModes({
 
   // 12. TRIG
   const [trigFn, setTrigFn] = useState<TrigFuncType>("sin");
+  const [trigTab, setTrigTab] = useState<"GENERAL" | "FILTER">("GENERAL");
   const [trigA, setTrigA] = useState("2");
   const [trigB, setTrigB] = useState("-π/3");
   const [trigM, setTrigM] = useState("√(2)/2");
@@ -776,6 +1363,42 @@ if (["BAYES", "TRIANGLE", "BASEN", "SHEET", "CHEM", "PHYSICS", "BIO"].includes(m
               </button>
             ))}
           </div>
+          <div className={styles.modeRow}>
+            <span>Biểu thức:</span>
+            <input
+              className={styles.modeInput}
+              placeholder="VD: 2A - 3B, A^2 + 3I, A^(-1)*B"
+              value={matExpr}
+              onChange={(e) => setMatExpr(e.target.value)}
+            />
+            <button
+              type="button"
+              className={styles.modeBtn}
+              onClick={() => {
+                const A = Array.from({ length: matN }, (_, r) =>
+                  Array.from({ length: matN }, (_, c) => Number(matA[r]?.[c] ?? "0") || 0)
+                );
+                const B = Array.from({ length: matN }, (_, r) =>
+                  Array.from({ length: matN }, (_, c) => Number(matB[r]?.[c] ?? "0") || 0)
+                );
+                const fmt = (M: number[][]) =>
+                  M.map((row) => "[ " + row.map((v) => formatDecimal(v).padStart(7, " ")).join(" ") + " ]").join("\n");
+                try {
+                  const res = evaluateMatrixExpr(matExpr, A, B);
+                  setMatOut(
+                    res.kind === "SCALAR"
+                      ? `${matExpr} = ${formatDecimal(res.s)}`
+                      : `${matExpr} =\n${fmt(res.m)}`
+                  );
+                } catch (err) {
+                  setMatOut(err instanceof Error ? err.message : "Syntax ERROR");
+                }
+              }}
+            >
+              Tính
+            </button>
+          </div>
+
           {matOut && <div className={styles.modeResultBox}>{matOut}</div>}
         </div>
       )}
@@ -885,86 +1508,256 @@ if (["BAYES", "TRIANGLE", "BASEN", "SHEET", "CHEM", "PHYSICS", "BIO"].includes(m
           >
             Tính toàn bộ tính chất vectơ ({vecDim}D)
           </button>
+          <div className={styles.modeRow}>
+            <span>Biểu thức:</span>
+            <input
+              className={styles.modeInput}
+              placeholder="VD: 2u - 3v, abs(2u-3v), cross(u,v)"
+              value={vecExpr}
+              onChange={(e) => setVecExpr(e.target.value)}
+            />
+            <button
+              type="button"
+              className={styles.modeBtn}
+              onClick={() => {
+                const u: Vec3 = [
+                  Number(vecU[0] ?? "0") || 0,
+                  Number(vecU[1] ?? "0") || 0,
+                  vecDim === 3 ? Number(vecU[2] ?? "0") || 0 : 0,
+                ];
+                const v: Vec3 = [
+                  Number(vecV[0] ?? "0") || 0,
+                  Number(vecV[1] ?? "0") || 0,
+                  vecDim === 3 ? Number(vecV[2] ?? "0") || 0 : 0,
+                ];
+                try {
+                  const res = evaluateVectorExpr(vecExpr, u, v, angleMode);
+                  if (res.kind === "SCALAR") {
+                    setVecOut(`${vecExpr} = ${formatDecimal(res.s)}`);
+                  } else {
+                    const coord =
+                      vecDim === 2
+                        ? `(${formatDecimal(res.v[0])} ; ${formatDecimal(res.v[1])})`
+                        : `(${formatDecimal(res.v[0])} ; ${formatDecimal(res.v[1])} ; ${formatDecimal(res.v[2])})`;
+                    setVecOut(`${vecExpr} = ${coord}\nĐộ dài |${vecExpr}| = ${formatDecimal(vLen(res.v))}`);
+                  }
+                } catch (err) {
+                  setVecOut(err instanceof Error ? err.message : "Syntax ERROR");
+                }
+              }}
+            >
+              Tính
+            </button>
+          </div>
           {vecOut && <div className={styles.modeResultBox}>{vecOut}</div>}
         </div>
       )}
 
-      {/* GROUPED STATS */}
+      {/* STATS: KHÔNG GHÉP NHÓM (DÃY SỐ / BẢNG TẦN SỐ) & GHÉP NHÓM */}
       {mode === "STATS" &&
         (() => {
-          const st = computeGroupedStats(grpRows);
+          const parsedRawPairs = rawListStr
+            .split(/[\s,;]+/)
+            .map((s) => s.trim())
+            .filter(Boolean)
+            .map((s) => ({ x: Number(s), freq: 1 }));
+
+          const parsedFreqPairs = freqRows.map((r) => ({
+            x: Number(r.x),
+            freq: Number(r.freq),
+          }));
+
+          const ungrouped =
+            statsTab === "RAW"
+              ? computeUngroupedStats(parsedRawPairs)
+              : statsTab === "FREQ"
+              ? computeUngroupedStats(parsedFreqPairs)
+              : null;
+
+          const grouped = statsTab === "GROUPED" ? computeGroupedStats(grpRows) : null;
+
           return (
             <div className={styles.wsBody}>
-              <div className={styles.wsTitle}>Thống kê mẫu số liệu ghép nhóm [aᵢ ; bᵢ)</div>
-              {grpRows.map((row, idx) => (
-                <div key={idx} className={styles.modeRow}>
-                  <span>[</span>
-                  <input
-                    className={styles.modeInput}
-                    value={row.a}
-                    onChange={(e) => {
-                      const next = grpRows.map((r, i) =>
-                        i === idx ? { ...r, a: Number(e.target.value) || 0 } : r
-                      );
-                      setGrpRows(next);
-                    }}
-                  />
-                  <span>;</span>
-                  <input
-                    className={styles.modeInput}
-                    value={row.b}
-                    onChange={(e) => {
-                      const next = grpRows.map((r, i) =>
-                        i === idx ? { ...r, b: Number(e.target.value) || 0 } : r
-                      );
-                      setGrpRows(next);
-                    }}
-                  />
-                  <span>)  nᵢ =</span>
-                  <input
-                    className={styles.modeInput}
-                    value={row.freq}
-                    onChange={(e) => {
-                      const next = grpRows.map((r, i) =>
-                        i === idx ? { ...r, freq: Number(e.target.value) || 0 } : r
-                      );
-                      setGrpRows(next);
-                    }}
-                  />
+              <div className={styles.wsTitle}>Thống kê (Không ghép nhóm & Ghép nhóm)</div>
+              <div className={styles.modeRow}>
+                <button
+                  type="button"
+                  className={`${styles.modeBtn} ${statsTab === "RAW" ? styles.modeBtnOn : ""}`}
+                  onClick={() => setStatsTab("RAW")}
+                >
+                  Dãy số
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.modeBtn} ${statsTab === "FREQ" ? styles.modeBtnOn : ""}`}
+                  onClick={() => setStatsTab("FREQ")}
+                >
+                  Bảng xᵢ, nᵢ
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.modeBtn} ${statsTab === "GROUPED" ? styles.modeBtnOn : ""}`}
+                  onClick={() => setStatsTab("GROUPED")}
+                >
+                  Ghép nhóm
+                </button>
+              </div>
+
+              {statsTab === "RAW" && (
+                <>
+                  <div className={styles.modeRow}>
+                    <input
+                      className={styles.modeInput}
+                      placeholder="Nhập các số cách nhau bằng dấu phẩy (VD: 5, 7, 8, 10)"
+                      value={rawListStr}
+                      onChange={(e) => setRawListStr(e.target.value)}
+                    />
+                  </div>
+                  <div className={styles.modeResultBox}>
+                    {ungrouped
+                      ? [
+                          `Cỡ mẫu n = ${ungrouped.n}  |  Σx = ${formatDecimal(ungrouped.sumX)}  |  Σx² = ${formatDecimal(ungrouped.sumX2)}`,
+                          `Số trung bình x̄ = ${formatDecimal(ungrouped.mean)}`,
+                          `Mốt Mₒ = ${ungrouped.modes}`,
+                          `Min = ${formatDecimal(ungrouped.min)} | Max = ${formatDecimal(ungrouped.max)} | Khoảng biến thiên R = ${formatDecimal(ungrouped.range)}`,
+                          `Tứ phân vị: Q₁ = ${formatDecimal(ungrouped.q1)} | Mₑ (Q₂) = ${formatDecimal(ungrouped.median)} | Q₃ = ${formatDecimal(ungrouped.q3)}`,
+                          `Khoảng tứ phân vị ΔQ = ${formatDecimal(ungrouped.iqr)}`,
+                          `Giá trị bất thường: ${ungrouped.outliers}`,
+                          `Phương sai s² (chia n) = ${formatDecimal(ungrouped.popVar)}  ⇒  Độ lệch chuẩn s = ${formatDecimal(ungrouped.popSD)}`,
+                          `Phương sai hiệu chỉnh (chia n−1) = ${formatDecimal(ungrouped.sampleVar)}  ⇒  s' = ${formatDecimal(ungrouped.sampleSD)}`,
+                        ].join("\n")
+                      : "Nhập ít nhất 1 số hợp lệ (ngăn cách bằng dấu phẩy hoặc khoảng trắng)."}
+                  </div>
+                </>
+              )}
+
+              {statsTab === "FREQ" && (
+                <>
+                  {freqRows.map((row, idx) => (
+                    <div key={idx} className={styles.modeRow}>
+                      <span>x{idx + 1} =</span>
+                      <input
+                        className={styles.modeInput}
+                        value={row.x}
+                        onChange={(e) =>
+                          setFreqRows(freqRows.map((r, i) => (i === idx ? { ...r, x: e.target.value } : r)))
+                        }
+                      />
+                      <span>n{idx + 1} =</span>
+                      <input
+                        className={styles.modeInput}
+                        value={row.freq}
+                        onChange={(e) =>
+                          setFreqRows(freqRows.map((r, i) => (i === idx ? { ...r, freq: e.target.value } : r)))
+                        }
+                      />
+                      <button
+                        type="button"
+                        className={styles.modeBtnDanger}
+                        onClick={() => setFreqRows(freqRows.filter((_, i) => i !== idx))}
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  ))}
                   <button
                     type="button"
-                    className={styles.modeBtnDanger}
-                    onClick={() => setGrpRows(grpRows.filter((_, i) => i !== idx))}
+                    className={styles.modeBtn}
+                    onClick={() => setFreqRows([...freqRows, { x: "0", freq: "1" }])}
                   >
-                    ✕
+                    + Thêm giá trị
                   </button>
-                </div>
-              ))}
-              <button
-                type="button"
-                className={styles.modeBtn}
-                onClick={() => {
-                  const last = grpRows[grpRows.length - 1];
-                  const step = last ? Math.max(1, last.b - last.a) : 1;
-                  const a = last ? last.b : 0;
-                  setGrpRows([...grpRows, { a, b: a + step, freq: 1 }]);
-                }}
-              >
-                + Thêm nhóm
-              </button>
-              <div className={styles.modeResultBox}>
-                {st
-                  ? [
-                      `Cỡ mẫu n = ${st.n}`,
-                      `Số trung bình x̄ = ${formatDecimal(st.mean)}`,
-                      `Mốt Mₒ = ${formatDecimal(st.mode)}`,
-                      `Tứ phân vị: Q₁ = ${formatDecimal(st.q1)}  |  Mₑ (Q₂) = ${formatDecimal(st.median)}  |  Q₃ = ${formatDecimal(st.q3)}`,
-                      `Khoảng tứ phân vị ΔQ = Q₃ − Q₁ = ${formatDecimal(st.iqr)}`,
-                      `Phương sai s² (chia n) = ${formatDecimal(st.popVar)}  ⇒  Độ lệch chuẩn s = ${formatDecimal(st.popSD)}`,
-                      `Phương sai hiệu chỉnh (chia n−1) = ${formatDecimal(st.sampleVar)}  ⇒  s' = ${formatDecimal(st.sampleSD)}`,
-                    ].join("\n")
-                  : "Nhập ít nhất 1 nhóm hợp lệ (b > a và tần số nᵢ > 0)."}
-              </div>
+                  <div className={styles.modeResultBox}>
+                    {ungrouped
+                      ? [
+                          `Cỡ mẫu n = ${ungrouped.n}  |  Σx = ${formatDecimal(ungrouped.sumX)}  |  Σx² = ${formatDecimal(ungrouped.sumX2)}`,
+                          `Số trung bình x̄ = ${formatDecimal(ungrouped.mean)}`,
+                          `Mốt Mₒ = ${ungrouped.modes}`,
+                          `Min = ${formatDecimal(ungrouped.min)} | Max = ${formatDecimal(ungrouped.max)} | Khoảng biến thiên R = ${formatDecimal(ungrouped.range)}`,
+                          `Tứ phân vị: Q₁ = ${formatDecimal(ungrouped.q1)} | Mₑ (Q₂) = ${formatDecimal(ungrouped.median)} | Q₃ = ${formatDecimal(ungrouped.q3)}`,
+                          `Khoảng tứ phân vị ΔQ = ${formatDecimal(ungrouped.iqr)}`,
+                          `Giá trị bất thường: ${ungrouped.outliers}`,
+                          `Phương sai s² (chia n) = ${formatDecimal(ungrouped.popVar)}  ⇒  Độ lệch chuẩn s = ${formatDecimal(ungrouped.popSD)}`,
+                          `Phương sai hiệu chỉnh (chia n−1) = ${formatDecimal(ungrouped.sampleVar)}  ⇒  s' = ${formatDecimal(ungrouped.sampleSD)}`,
+                        ].join("\n")
+                      : "Nhập ít nhất 1 dòng hợp lệ (giá trị số và tần số nᵢ ≥ 1)."}
+                  </div>
+                </>
+              )}
+
+              {statsTab === "GROUPED" && (
+                <>
+                  {grpRows.map((row, idx) => (
+                    <div key={idx} className={styles.modeRow}>
+                      <span>[</span>
+                      <input
+                        className={styles.modeInput}
+                        value={row.a}
+                        onChange={(e) => {
+                          const next = grpRows.map((r, i) =>
+                            i === idx ? { ...r, a: Number(e.target.value) || 0 } : r
+                          );
+                          setGrpRows(next);
+                        }}
+                      />
+                      <span>;</span>
+                      <input
+                        className={styles.modeInput}
+                        value={row.b}
+                        onChange={(e) => {
+                          const next = grpRows.map((r, i) =>
+                            i === idx ? { ...r, b: Number(e.target.value) || 0 } : r
+                          );
+                          setGrpRows(next);
+                        }}
+                      />
+                      <span>)  nᵢ =</span>
+                      <input
+                        className={styles.modeInput}
+                        value={row.freq}
+                        onChange={(e) => {
+                          const next = grpRows.map((r, i) =>
+                            i === idx ? { ...r, freq: Number(e.target.value) || 0 } : r
+                          );
+                          setGrpRows(next);
+                        }}
+                      />
+                      <button
+                        type="button"
+                        className={styles.modeBtnDanger}
+                        onClick={() => setGrpRows(grpRows.filter((_, i) => i !== idx))}
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  ))}
+                  <button
+                    type="button"
+                    className={styles.modeBtn}
+                    onClick={() => {
+                      const last = grpRows[grpRows.length - 1];
+                      const step = last ? Math.max(1, last.b - last.a) : 1;
+                      const a = last ? last.b : 0;
+                      setGrpRows([...grpRows, { a, b: a + step, freq: 1 }]);
+                    }}
+                  >
+                    + Thêm nhóm
+                  </button>
+                  <div className={styles.modeResultBox}>
+                    {grouped
+                      ? [
+                          `Cỡ mẫu n = ${grouped.n}`,
+                          `Số trung bình x̄ = ${formatDecimal(grouped.mean)}`,
+                          `Mốt Mₒ = ${formatDecimal(grouped.mode)}`,
+                          `Tứ phân vị: Q₁ = ${formatDecimal(grouped.q1)}  |  Mₑ (Q₂) = ${formatDecimal(grouped.median)}  |  Q₃ = ${formatDecimal(grouped.q3)}`,
+                          `Khoảng tứ phân vị ΔQ = Q₃ − Q₁ = ${formatDecimal(grouped.iqr)}`,
+                          `Phương sai s² (chia n) = ${formatDecimal(grouped.popVar)}  ⇒  Độ lệch chuẩn s = ${formatDecimal(grouped.popSD)}`,
+                          `Phương sai hiệu chỉnh (chia n−1) = ${formatDecimal(grouped.sampleVar)}  ⇒  s' = ${formatDecimal(grouped.sampleSD)}`,
+                        ].join("\n")
+                      : "Nhập ít nhất 1 nhóm hợp lệ (b > a và tần số nᵢ > 0)."}
+                  </div>
+                </>
+              )}
             </div>
           );
         })()}
@@ -1077,7 +1870,35 @@ if (["BAYES", "TRIANGLE", "BASEN", "SHEET", "CHEM", "PHYSICS", "BIO"].includes(m
       {/* TRIGONOMETRIC EQUATION */}
       {mode === "TRIG" && (
         <div className={styles.wsBody}>
-          <div className={styles.wsTitle}>Giải phương trình lượng giác & lọc nghiệm trên khoảng/đoạn</div>
+          <div className={styles.wsTitle}>
+            {trigTab === "GENERAL"
+              ? "Giải phương trình lượng giác (k ∈ ℤ)"
+              : "Giải PT lượng giác & lọc nghiệm trên miền"}
+          </div>
+
+          <div className={styles.modeRow}>
+            <button
+              type="button"
+              className={`${styles.modeBtn} ${trigTab === "GENERAL" ? styles.modeBtnOn : ""}`}
+              onClick={() => {
+                setTrigTab("GENERAL");
+                setTrigOut(null);
+              }}
+            >
+              Giải PT thường (k ∈ ℤ)
+            </button>
+            <button
+              type="button"
+              className={`${styles.modeBtn} ${trigTab === "FILTER" ? styles.modeBtnOn : ""}`}
+              onClick={() => {
+                setTrigTab("FILTER");
+                setTrigOut(null);
+              }}
+            >
+              Lọc nghiệm trên miền
+            </button>
+          </div>
+
           <div className={styles.modeRow}>
             <select
               className={styles.modeInput}
@@ -1091,48 +1912,116 @@ if (["BAYES", "TRIANGLE", "BASEN", "SHEET", "CHEM", "PHYSICS", "BIO"].includes(m
               <option value="cot">cot</option>
             </select>
             <span>(</span>
-            <input className={styles.modeInput} placeholder="a" value={trigA} onChange={(e) => setTrigA(e.target.value)} />
+            <input
+              className={styles.modeInput}
+              placeholder="a"
+              value={trigA}
+              onChange={(e) => setTrigA(e.target.value)}
+            />
             <span>x +</span>
-            <input className={styles.modeInput} placeholder="b" value={trigB} onChange={(e) => setTrigB(e.target.value)} />
+            <input
+              className={styles.modeInput}
+              placeholder="b"
+              value={trigB}
+              onChange={(e) => setTrigB(e.target.value)}
+            />
             <span>) =</span>
-            <input className={styles.modeInput} placeholder="m" value={trigM} onChange={(e) => setTrigM(e.target.value)} />
+            <input
+              className={styles.modeInput}
+              placeholder="m"
+              value={trigM}
+              onChange={(e) => setTrigM(e.target.value)}
+            />
           </div>
-          <div className={styles.modeRow}>
-            <span>Miền x ∈</span>
-            <button type="button" className={styles.modeBtn} onClick={() => setTrigIncMin((v) => !v)}>
-              {trigIncMin ? "[" : "("}
-            </button>
-            <input className={styles.modeInput} value={trigMin} onChange={(e) => setTrigMin(e.target.value)} />
-            <span>;</span>
-            <input className={styles.modeInput} value={trigMax} onChange={(e) => setTrigMax(e.target.value)} />
-            <button type="button" className={styles.modeBtn} onClick={() => setTrigIncMax((v) => !v)}>
-              {trigIncMax ? "]" : ")"}
-            </button>
+
+          {trigTab === "GENERAL" ? (
             <button
               type="button"
               className={styles.modeBtn}
               onClick={() =>
                 setTrigOut(
-                  solveTrigEquation(trigFn, trigA, trigB, trigM, trigMin, trigMax, trigIncMin, trigIncMax)
+                  solveTrigEquation(trigFn, trigA, trigB, trigM, "0", "2π", true, true)
                 )
               }
             >
-              Giải
+              Giải PT (tìm họ nghiệm)
             </button>
-          </div>
+          ) : (
+            <div className={styles.modeRow}>
+              <span>Miền x ∈</span>
+              <button
+                type="button"
+                className={styles.modeBtn}
+                onClick={() => setTrigIncMin((v) => !v)}
+              >
+                {trigIncMin ? "[" : "("}
+              </button>
+              <input
+                className={styles.modeInput}
+                value={trigMin}
+                onChange={(e) => setTrigMin(e.target.value)}
+              />
+              <span>;</span>
+              <input
+                className={styles.modeInput}
+                value={trigMax}
+                onChange={(e) => setTrigMax(e.target.value)}
+              />
+              <button
+                type="button"
+                className={styles.modeBtn}
+                onClick={() => setTrigIncMax((v) => !v)}
+              >
+                {trigIncMax ? "]" : ")"}
+              </button>
+              <button
+                type="button"
+                className={styles.modeBtn}
+                onClick={() =>
+                  setTrigOut(
+                    solveTrigEquation(
+                      trigFn,
+                      trigA,
+                      trigB,
+                      trigM,
+                      trigMin,
+                      trigMax,
+                      trigIncMin,
+                      trigIncMax
+                    )
+                  )
+                }
+              >
+                Giải
+              </button>
+            </div>
+          )}
+
           {trigOut && (
             <div className={styles.modeResultBox}>
               {!trigOut.ok
                 ? trigOut.error
-                : [
-                    "Họ nghiệm tổng quát:",
-                    ...trigOut.generalSolutions.map((s) => `• ${s}`),
-                    "",
-                    `Các nghiệm thuộc ${trigIncMin ? "[" : "("}${trigMin}; ${trigMax}${trigIncMax ? "]" : ")"} (${trigOut.intervalRoots.length} nghiệm):`,
-                    trigOut.intervalRoots.length === 0
-                      ? "• Không có nghiệm nào trong miền đã chọn."
-                      : trigOut.intervalRoots.map((r, i) => `x${i + 1} = ${r.rad}  (${r.deg})`).join("\n"),
-                  ].join("\n")}
+                : (() => {
+                    const fmtGen = (s: string) =>
+                      s.includes("ℤ") || /\bk\s*∈\s*Z\b/i.test(s) ? s : `${s}  (k ∈ ℤ)`;
+                    const genBlock = [
+                      "Họ nghiệm tổng quát (với k ∈ ℤ):",
+                      ...trigOut.generalSolutions.map((s) => `• ${fmtGen(s)}`),
+                    ];
+                    if (trigTab === "GENERAL") {
+                      return genBlock.join("\n");
+                    }
+                    return [
+                      ...genBlock,
+                      "",
+                      `Nghiệm thuộc ${trigIncMin ? "[" : "("}${trigMin}; ${trigMax}${trigIncMax ? "]" : ")"} (${trigOut.intervalRoots.length} nghiệm):`,
+                      trigOut.intervalRoots.length === 0
+                        ? "• Không có nghiệm nào trong miền đã chọn."
+                        : trigOut.intervalRoots
+                            .map((r, i) => `x${i + 1} = ${r.rad}  (${r.deg})`)
+                            .join("\n"),
+                    ].join("\n");
+                  })()}
             </div>
           )}
         </div>
