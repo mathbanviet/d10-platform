@@ -34,7 +34,7 @@ export default function ScienceModes({
   angleMode: AngleMode;
   vars: VarMap;
 }) {
-  // ===== 18. BAYES, PHÂN PHỐI & MATH BOX =====
+  // ===== 18. BAYES, PHÂN PHỐI & Mô phỏng xác suất =====
   const [probTab, setProbTab] = useState<"BAYES" | "DIST" | "BOX">("BAYES");
   const [hypCount, setHypCount] = useState<2 | 3>(2);
   const [pH, setPH] = useState(["0.4", "0.6", "0"]);
@@ -162,10 +162,10 @@ export default function ScienceModes({
 
   return (
     <section className={styles.workspaceCard}>
-      {/* ===== 18. XÁC SUẤT, BAYES & MATH BOX ===== */}
+      {/* ===== 18. XÁC SUẤT, BAYES & Mô phỏng xác suất ===== */}
       {mode === "BAYES" && (
         <div className={styles.wsBody}>
-          <div className={styles.wsTitle}>Xác suất toàn phần, Công thức Bayes & Math Box (880BTG+)</div>
+          <div className={styles.wsTitle}>Xác suất toàn phần, Công thức Bayes & Mô phỏng xác suất</div>
           <div className={styles.modeRow}>
             <button type="button" className={`${styles.modeBtn} ${probTab === "BAYES" ? styles.modeBtnOn : ""}`} onClick={() => setProbTab("BAYES")}>
               Bayes & XS Toàn phần
@@ -174,7 +174,7 @@ export default function ScienceModes({
               Phân phối (B, N, P)
             </button>
             <button type="button" className={`${styles.modeBtn} ${probTab === "BOX" ? styles.modeBtnOn : ""}`} onClick={() => setProbTab("BOX")}>
-              Math Box (Mô phỏng)
+              Mô phỏng xác suất (Mô phỏng)
             </button>
           </div>
 
@@ -316,7 +316,7 @@ export default function ScienceModes({
       {/* ===== 19. GIẢI TAM GIÁC, HERON, HÌNH QUẠT & OXYZ ===== */}
       {mode === "TRIANGLE" && (
         <div className={styles.wsBody}>
-          <div className={styles.wsTitle}>Giải Tam giác, Hình quạt & Oxyz (880BTG Plus)</div>
+          <div className={styles.wsTitle}>Giải Tam giác, Hình quạt & Oxyz</div>
           <div className={styles.modeRow}>
             <button type="button" className={`${styles.modeBtn} ${triTab === "TRI" ? styles.modeBtnOn : ""}`} onClick={() => setTriTab("TRI")}>Tam giác / Heron</button>
             <button type="button" className={`${styles.modeBtn} ${triTab === "SECTOR" ? styles.modeBtnOn : ""}`} onClick={() => setTriTab("SECTOR")}>Hình quạt</button>
@@ -432,7 +432,7 @@ export default function ScienceModes({
 
           return (
             <div className={styles.wsBody}>
-              <div className={styles.wsTitle}>Hệ đếm Base-N & Tỉ lệ thức (580VN X)</div>
+              <div className={styles.wsTitle}>Hệ đếm Base-N & Tỉ lệ thức</div>
               <div className={styles.modeRow}>
                 {([10, 2, 8, 16] as const).map((r) => (
                   <button key={r} type="button" className={`${styles.modeBtn} ${baseRadix === r ? styles.modeBtnOn : ""}`} onClick={() => setBaseRadix(r)}>

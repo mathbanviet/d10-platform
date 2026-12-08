@@ -761,7 +761,7 @@ export default function CalculatorPage() {
           }`}
         >
           <div className={styles.titleBar}>
-            <span>🧮 huy-990 PRO Emulator</span>
+            <span>🧮 huy-990 PRO</span>
             <Link href="/apps-new" style={{ color: "#e0f2fe", fontSize: "11px", textDecoration: "none" }}>
               ← Apps Hub
             </Link>
@@ -811,7 +811,7 @@ export default function CalculatorPage() {
               className={styles.toolIconBtn}
               onClick={() => setSkin((s) => (s === "580" ? "880" : "580"))}
             >
-              🎨 {skin === "580" ? "Vỏ 580 Pro" : "Vỏ 880 Ultra"}
+              🎨 {skin === "580" ? "Kiểu Classic" : "Kiểu Modern"}
             </button>
             <button
               type="button"
@@ -867,10 +867,10 @@ export default function CalculatorPage() {
               <div className={styles.brandHeader}>
                 <div className={styles.brandLeft}>
                   <span className={styles.brandName}>TENPLUS</span>
-                  <span className={styles.brandSub}>ULTRA CLASS</span>
+                  <span className={styles.brandSub}>PRO EDITION</span>
                 </div>
                 <div className={styles.holoBadge}>
-                  580 + 880+
+                  huy-990
                   <br />
                   PRO ENGINE
                 </div>
