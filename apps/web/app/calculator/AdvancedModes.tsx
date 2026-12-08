@@ -51,6 +51,7 @@ import {
   Ineq2DCanvas,
 } from "./GeometrySuite";
 import ScienceModes, { ExtraMode } from "./ScienceModes";
+import MensurationModes, { Feature25_26Mode } from "./MensurationModes";
 
 export type CalcMode =
   | "MENU"
@@ -71,7 +72,9 @@ export type CalcMode =
   | "ANTIDERIV"
   | "GEO"
   | "GRAPH"
-  | ExtraMode;
+  | ExtraMode
+  | Feature25_26Mode;
+
 type MatVal = { kind: "SCALAR"; s: number } | { kind: "MAT"; m: number[][] };
 type MatTok =
   | { type: "NUM"; val: number }
@@ -880,6 +883,9 @@ export default function AdvancedModes({
   if (mode === "CALC" || mode === "MENU") return null;
 if (["BAYES", "TRIANGLE", "BASEN", "SHEET", "CHEM", "PHYSICS", "BIO"].includes(mode)) {
   return <ScienceModes mode={mode as ExtraMode} angleMode={angleMode} vars={vars} />;
+}
+if (mode === "DERIV" || mode === "MENSURATION") {
+  return <MensurationModes mode={mode} angleMode={angleMode} />;
 }
 
   return (

@@ -39,6 +39,7 @@ const GUIDE_DOWNLOAD_URL = `https://drive.google.com/uc?export=download&id=${GUI
 const GRAPHIC_MODES: CalcMode[] = [
   "INEQ2D", "CONIC", "GEO", "GRAPH",
   "BAYES", "SHEET", "CHEM", "PHYSICS", "BIO",
+  "MENSURATION",
 ];
 
 interface KeyDef {
@@ -81,6 +82,8 @@ const MENU_ITEMS: Array<{ id: CalcMode; code: string; name: string }> = [
 { id: "CHEM", code: "22", name: "Hóa KNTT" },
 { id: "PHYSICS", code: "23", name: "Vật lý/ĐV" },
 { id: "BIO", code: "24", name: "Sinh ADN" },
+{ id: "DERIV", code: "25", name: "Đạo hàm" },
+{ id: "MENSURATION", code: "26", name: "S & V Hình" },
 ];
 
 const SCI_KEYS: KeyDef[] = [
@@ -1247,11 +1250,11 @@ export default function CalculatorPage() {
           <div className={styles.footerBar}>huy-990 PRO • lms.d10hub.io.vn</div>
         </section>
 
-        {/* CỘT PHẢI: CHUYỂN NHANH 24 CHỨC NĂNG + CHỈ HIỆN KHUNG ĐỒ HỌA KHI CHỌN NHÓM 2 */}
+        {/* CỘT PHẢI: CHUYỂN NHANH 26 CHỨC NĂNG + CHỈ HIỆN KHUNG ĐỒ HỌA KHI CHỌN NHÓM 2 */}
         <div className={styles.sideColumn}>
           <section className={styles.sidePanel}>
             <div className={styles.sideHeader}>
-              <span>⚡ Chuyển nhanh 17 chức năng huy-990 PRO</span>
+              <span>⚡ Chuyển nhanh 26 chức năng huy-990 PRO</span>
               <button
                 type="button"
                 className={styles.toolIconBtn}
