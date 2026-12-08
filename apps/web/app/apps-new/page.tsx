@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
+  Calculator,
   Camera,
   FileText,
   Palette,
@@ -37,6 +38,20 @@ interface AppItem {
 }
 
 const D10_APPS: AppItem[] = [
+  {
+    id: "huy-990-pro",
+    title: "Máy Tính Khoa Học huy-990 PRO",
+    subtitle:
+      "Kết hợp các tính năng hiện đại, nhập công thức 2D tự nhiên, 17 chế độ Toán THPT (Lớp 10–12), vẽ hình 3D xoay 360° và 12 màu vỏ.",
+    category: "life",
+    badge: "Mới ra mắt",
+    badgeColor: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+    href: "/calculator",
+    status: "ready",
+    icon: <Calculator className="w-7 h-7 text-sky-400" />,
+    gradient: "from-sky-600/20 via-blue-500/10 to-slate-900",
+    features: ["Nhập 2D tự nhiên", "17 chế độ Toán", "Hình học 3D 360°", "12 màu vỏ Pro"],
+  },
   {
     id: "camera-studio",
     title: "Wuta & B612 Camera Studio",
@@ -209,7 +224,7 @@ export default function AppsHubPage() {
           {/* Các nút lọc danh mục */}
           <div className="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0">
             {[
-              { id: "all", label: "Tất cả (6)" },
+              { id: "all", label: `Tất cả (${D10_APPS.length})` },
               { id: "studio", label: "Camera Studio" },
               { id: "pdf", label: "iLovePDF Công cụ" },
               { id: "media", label: "Sáng tạo Canva/Video" },
@@ -237,7 +252,7 @@ export default function AppsHubPage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Tìm ứng dụng (VD: cắt PDF, camera...)"
+              placeholder="Tìm ứng dụng (VD: máy tính, cắt PDF...)"
               className="w-full bg-slate-900 border border-slate-800 rounded-2xl pl-10 pr-10 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500"
             />
             <button
