@@ -34,6 +34,12 @@ const GUIDE_PREVIEW_URL = `https://drive.google.com/file/d/${GUIDE_FILE_ID}/prev
 const GUIDE_VIEW_URL = `https://drive.google.com/file/d/${GUIDE_FILE_ID}/view`;
 const GUIDE_DOWNLOAD_URL = `https://drive.google.com/uc?export=download&id=${GUIDE_FILE_ID}`;
 
+// 4 chế độ đồ họa (Nhóm 2) hiển thị ở khung Pro Workspace bên phải
+const GRAPHIC_MODES: CalcMode[] = [
+  "INEQ2D", "CONIC", "GEO", "GRAPH",
+  "BAYES", "SHEET", "CHEM", "PHYSICS", "BIO",
+];
+
 interface KeyDef {
   label: string;
   shiftLabel?: string;
@@ -67,6 +73,13 @@ const MENU_ITEMS: Array<{ id: CalcMode; code: string; name: string }> = [
   { id: "ANTIDERIV", code: "15", name: "Ng.hàm +C" },
   { id: "GEO", code: "16", name: "Hình 2D/3D" },
   { id: "GRAPH", code: "17", name: "Đồ thị f(x)" },
+  { id: "BAYES", code: "18", name: "XS & Bayes" },
+{ id: "TRIANGLE", code: "19", name: "Tam giác/Oxyz" },
+{ id: "BASEN", code: "20", name: "Base-N & Tỉ lệ" },
+{ id: "SHEET", code: "21", name: "Bảng tính" },
+{ id: "CHEM", code: "22", name: "Hóa KNTT" },
+{ id: "PHYSICS", code: "23", name: "Vật lý/ĐV" },
+{ id: "BIO", code: "24", name: "Sinh ADN" },
 ];
 
 const SCI_KEYS: KeyDef[] = [
@@ -100,6 +113,18 @@ const SCI_KEYS: KeyDef[] = [
   { label: "SOLVE", shiftLabel: "≈", alphaLabel: "=", action: "SOLVE" },
 ];
 
+// Cập nhật giá trị ô <input> React đang được chọn trong LCD từ bàn phím máy tính
+function setNativeInputValue(input: HTMLInputElement, nextVal: string) {
+  const setter = Object.getOwnPropertyDescriptor(
+    window.HTMLInputElement.prototype,
+    "value"
+  )?.set;
+  if (setter) {
+    setter.call(input, nextVal);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+}
+
 function renderPrettyRadical(text: string) {
   const m = text.match(/^(-?\d*)√(\d+)$/);
   if (!m) return <span>{text}</span>;
@@ -125,10 +150,32 @@ export default function CalculatorPage() {
   const [lcdTheme, setLcdTheme] = useState<"CLASSIC" | "HD">("CLASSIC");
   const [zoomLarge, setZoomLarge] = useState(false);
 
+  const isGraphicMode = GRAPHIC_MODES.includes(mode);
+  const isInlineLcdMode = mode !== "CALC" && mode !== "MENU" && !isGraphicMode;
+
+  const lcdRef = useRef<HTMLDivElement | null>(null);
+  const activeLcdInputRef = useRef<HTMLInputElement | null>(null);
+
   useEffect(() => {
     const saved = window.localStorage.getItem("huy990_theme");
     if (saved) setThemeId(saved);
   }, []);
+
+  // Tự động chọn ô nhập đầu tiên khi chuyển sang 1 trong 12 chế độ LCD nâng cao
+  useEffect(() => {
+    if (!isInlineLcdMode) {
+      activeLcdInputRef.current = null;
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      const firstInput = lcdRef.current?.querySelector<HTMLInputElement>("input:not([type='checkbox'])");
+      if (firstInput) {
+        firstInput.focus();
+        activeLcdInputRef.current = firstInput;
+      }
+    }, 30);
+    return () => window.clearTimeout(timer);
+  }, [mode, isInlineLcdMode]);
 
   const handleSelectTheme = (id: string) => {
     setThemeId(id);
@@ -195,9 +242,43 @@ export default function CalculatorPage() {
     if (mEl) mEl.textContent = `huy-990 PRO | ${angleMode} | ${mode}`;
   }, [exprPlain, displayedPlainResult, angleMode, mode]);
 
+  // Lấy ô <input> đang chọn bên trong LCD (dùng cho 12 chế độ nâng cao trong LCD)
+  const getTargetLcdInput = useCallback((): HTMLInputElement | null => {
+    const current = activeLcdInputRef.current;
+    if (current && lcdRef.current?.contains(current)) return current;
+    const first = lcdRef.current?.querySelector<HTMLInputElement>("input:not([type='checkbox'])") ?? null;
+    activeLcdInputRef.current = first;
+    return first;
+  }, []);
+
   const handleInsertChar = useCallback(
     (token: string, logLabel?: string) => {
       pushLog(logLabel || token);
+
+      // Nếu đang ở 1 trong 12 chế độ nâng cao trong LCD -> gõ thẳng vào ô đang chọn
+      if (isInlineLcdMode) {
+        const input = getTargetLcdInput();
+        if (input) {
+          const cleanToken = token
+            .replace(/×/g, "*")
+            .replace(/÷/g, "/")
+            .replace(/−/g, "-")
+            .replace(/²/g, "^2")
+            .replace(/³/g, "^3")
+            .replace(/⁻¹/g, "^(-1)");
+          const start = input.selectionStart ?? input.value.length;
+          const end = input.selectionEnd ?? input.value.length;
+          const nextVal = input.value.slice(0, start) + cleanToken + input.value.slice(end);
+          setNativeInputValue(input, nextVal);
+          input.focus();
+          const nextPos = start + cleanToken.length;
+          input.setSelectionRange(nextPos, nextPos);
+        }
+        setIsShift(false);
+        setIsAlpha(false);
+        return;
+      }
+
       if (mode !== "CALC") setMode("CALC");
 
       if (pendingSto && token.length === 1 && "ABCDEFxyM".includes(token)) {
@@ -233,12 +314,28 @@ export default function CalculatorPage() {
       setIsShift(false);
       setIsAlpha(false);
     },
-    [cursor, justEvaluated, mode, pendingSto, pushLog, resultVal, rootSlot]
+    [cursor, getTargetLcdInput, isInlineLcdMode, justEvaluated, mode, pendingSto, pushLog, resultVal, rootSlot]
   );
 
   const handleInsertTemplate = useCallback(
     (kind: TemplateKind, logLabel?: string) => {
       pushLog(logLabel || kind);
+
+      if (isInlineLcdMode) {
+        const map: Record<TemplateKind, string> = {
+          frac: "/",
+          sqrt: "√(",
+          nroot: "nroot(",
+          logb: "logb(",
+          pow: "^",
+          int: "∫(",
+          deriv: "d/dx(",
+          sum: "Σ(",
+        };
+        handleInsertChar(map[kind], logLabel);
+        return;
+      }
+
       if (mode !== "CALC") setMode("CALC");
       setPendingSto(false);
       setIsError(false);
@@ -258,11 +355,22 @@ export default function CalculatorPage() {
       setIsShift(false);
       setIsAlpha(false);
     },
-    [cursor, justEvaluated, mode, pushLog, rootSlot]
+    [cursor, handleInsertChar, isInlineLcdMode, justEvaluated, mode, pushLog, rootSlot]
   );
 
   const handleClear = useCallback(() => {
     pushLog("AC");
+    if (isInlineLcdMode) {
+      const input = getTargetLcdInput();
+      if (input) {
+        setNativeInputValue(input, "");
+        input.focus();
+      }
+      setIsShift(false);
+      setIsAlpha(false);
+      return;
+    }
+
     const fresh = createEmptyRoot();
     setRootSlot(fresh);
     setCursor({ slotId: fresh.id, index: 0 });
@@ -275,19 +383,47 @@ export default function CalculatorPage() {
     setIsShift(false);
     setIsAlpha(false);
     setPendingSto(false);
-  }, [pushLog]);
+  }, [getTargetLcdInput, isInlineLcdMode, pushLog]);
 
   const handleDelete = useCallback(() => {
     pushLog("DEL");
+    if (isInlineLcdMode) {
+      const input = getTargetLcdInput();
+      if (input) {
+        const start = input.selectionStart ?? input.value.length;
+        const end = input.selectionEnd ?? input.value.length;
+        if (start !== end) {
+          setNativeInputValue(input, input.value.slice(0, start) + input.value.slice(end));
+          input.setSelectionRange(start, start);
+        } else if (start > 0) {
+          setNativeInputValue(input, input.value.slice(0, start - 1) + input.value.slice(start));
+          input.setSelectionRange(start - 1, start - 1);
+        }
+        input.focus();
+      }
+      return;
+    }
+
     setIsError(false);
     setJustEvaluated(false);
     const res = deleteBeforeCursor(rootSlot, cursor);
     setRootSlot(res.root);
     setCursor(res.cursor);
-  }, [cursor, pushLog, rootSlot]);
+  }, [cursor, getTargetLcdInput, isInlineLcdMode, pushLog, rootSlot]);
 
   const handleEvaluate = useCallback(() => {
     pushLog("EXE");
+
+    // Khi đang ở 12 chế độ LCD nâng cao -> tự kích hoạt nút Giải / Tính / Lập bảng / Kiểm tra
+    if (isInlineLcdMode) {
+      const buttons = Array.from(lcdRef.current?.querySelectorAll<HTMLButtonElement>("button") ?? []);
+      const execBtn = buttons.find((b) =>
+        /(Giải|Tính|Lập bảng|Kiểm tra|Tìm nguyên hàm)/.test(b.textContent ?? "")
+      );
+      if (execBtn) execBtn.click();
+      return;
+    }
+
     if (mode !== "CALC") return;
     const raw = serializeToEval(rootSlot).trim();
     if (!raw) return;
@@ -332,7 +468,7 @@ export default function CalculatorPage() {
     }
     setIsShift(false);
     setIsAlpha(false);
-  }, [angleMode, mode, pushLog, rootSlot, vars]);
+  }, [angleMode, isInlineLcdMode, mode, pushLog, rootSlot, vars]);
 
   const handleToggleSD = useCallback(() => {
     pushLog("S⇔D");
@@ -471,11 +607,29 @@ export default function CalculatorPage() {
     if (k.insert) handleInsertChar(k.insert, k.label);
   };
 
+  // Điều hướng 4 chiều: trong Tính 2D di chuyển con trỏ 2D; trong 12 chế độ LCD nhảy giữa các ô nhập
   const handleMove = useCallback(
     (dir: "LEFT" | "RIGHT" | "UP" | "DOWN") => {
+      if (isInlineLcdMode) {
+        const inputs = Array.from(
+          lcdRef.current?.querySelectorAll<HTMLInputElement>("input:not([type='checkbox'])") ?? []
+        );
+        if (inputs.length === 0) return;
+        const curr = getTargetLcdInput();
+        const currIdx = curr ? inputs.indexOf(curr) : -1;
+        const step = dir === "RIGHT" || dir === "DOWN" ? 1 : -1;
+        const nextIdx = currIdx === -1 ? 0 : (currIdx + step + inputs.length) % inputs.length;
+        const target = inputs[nextIdx];
+        if (target) {
+          target.focus();
+          target.select();
+          activeLcdInputRef.current = target;
+        }
+        return;
+      }
       setCursor((prev) => moveCursor(rootSlot, prev, dir));
     },
-    [rootSlot]
+    [getTargetLcdInput, isInlineLcdMode, rootSlot]
   );
 
   useEffect(() => {
@@ -688,7 +842,7 @@ export default function CalculatorPage() {
             <div className={`${styles.calcBody} ${skin === "880" ? styles.calcBody880 : ""}`}>
               <div className={styles.brandHeader}>
                 <div className={styles.brandLeft}>
-                  <span className={styles.brandName}>TENPLUS</span>
+                  <span className={styles.brandName}>THẦY HUY</span>
                   <span className={styles.brandSub}>ULTRA CLASS</span>
                 </div>
                 <div className={styles.holoBadge}>
@@ -699,9 +853,19 @@ export default function CalculatorPage() {
                 <div className={styles.brandModel}>huy-990 PRO</div>
               </div>
 
-              {/* MÀN HÌNH LCD 2D NATURAL DISPLAY */}
+              {/* MÀN HÌNH LCD: CHẠY TRỰC TIẾP 13 CHỨC NĂNG NHÓM 1 */}
               <div className={styles.lcdBezel}>
-                <div className={`${styles.lcdScreen} ${lcdTheme === "HD" ? styles.lcdScreenHD : ""}`}>
+                <div
+                  ref={lcdRef}
+                  className={`${styles.lcdScreen} ${lcdTheme === "HD" ? styles.lcdScreenHD : ""} ${
+                    isInlineLcdMode ? styles.lcdScreenExpanded : ""
+                  }`}
+                  onFocusCapture={(e) => {
+                    if (e.target instanceof HTMLInputElement && e.target.type !== "checkbox") {
+                      activeLcdInputRef.current = e.target;
+                    }
+                  }}
+                >
                   <div className={styles.lcdStatus}>
                     <div className={styles.lcdBadges}>
                       <span className={styles.badgeDark}>{angleMode}</span>
@@ -761,9 +925,13 @@ export default function CalculatorPage() {
                         )}
                       </div>
                     </>
+                  ) : isInlineLcdMode ? (
+                    <div className={styles.lcdInlineWrap}>
+                      <AdvancedModes mode={mode} angleMode={angleMode} vars={vars} />
+                    </div>
                   ) : (
                     <div className={styles.lcdModeBanner}>
-                      Đang mở chế độ <strong>{activeMenuName}</strong> ở khung Pro Workspace bên phải →
+                      Đang mở chế độ đồ họa <strong>{activeMenuName}</strong> ở khung bên phải →
                       <br />
                       <button
                         type="button"
@@ -778,271 +946,278 @@ export default function CalculatorPage() {
                 </div>
               </div>
 
-              {/* CỤM PHÍM TRÊN: SHIFT, ALPHA | D-PAD 2D | MENU, ON */}
-              <div className={styles.upperCluster}>
-                <div className={styles.roundPair}>
-                  <div className={styles.roundKeyWrap}>
-                    <span className={styles.legShift}>SHIFT</span>
-                    <button
-                      type="button"
-                      className={`${styles.roundBtn} ${isShift ? styles.roundShiftOn : ""}`}
-                      onClick={() => {
-                        pushLog("SHIFT");
-                        setIsShift((s) => !s);
-                        setIsAlpha(false);
-                      }}
-                    >
-                      S
-                    </button>
-                  </div>
-                  <div className={styles.roundKeyWrap}>
-                    <span className={styles.legAlpha}>ALPHA</span>
-                    <button
-                      type="button"
-                      className={`${styles.roundBtn} ${isAlpha ? styles.roundAlphaOn : ""}`}
-                      onClick={() => {
-                        pushLog("ALPHA");
-                        setIsAlpha((a) => !a);
-                        setIsShift(false);
-                      }}
-                    >
-                      A
-                    </button>
-                  </div>
-                </div>
-
-                <div className={styles.dpad}>
-                  <div />
-                  <button type="button" className={styles.dpadBtn} onClick={() => handleMove("UP")} title="Lên (tử số / cận trên)">
-                    ▲
-                  </button>
-                  <div />
-                  <button type="button" className={styles.dpadBtn} onClick={() => handleMove("LEFT")} title="Sang trái">
-                    ◀
-                  </button>
-                  <button type="button" className={`${styles.dpadBtn} ${styles.dpadOk}`} onClick={handleEvaluate}>
-                    OK
-                  </button>
-                  <button type="button" className={styles.dpadBtn} onClick={() => handleMove("RIGHT")} title="Sang phải / ô kế tiếp">
-                    ▶
-                  </button>
-                  <div />
-                  <button type="button" className={styles.dpadBtn} onClick={() => handleMove("DOWN")} title="Xuống (mẫu số / cận dưới)">
-                    ▼
-                  </button>
-                  <div />
-                </div>
-
-                <div className={styles.roundPair}>
-                  <div className={styles.roundKeyWrap}>
-                    <span className={styles.legShift}>MENU</span>
-                    <button
-                      type="button"
-                      className={styles.roundBtn}
-                      onClick={() => {
-                        pushLog("MENU");
-                        setMode((m) => (m === "MENU" ? "CALC" : "MENU"));
-                      }}
-                    >
-                      ⌂
-                    </button>
-                  </div>
-                  <div className={styles.roundKeyWrap}>
-                    <span className={styles.onLabel}>ON</span>
-                    <button
-                      type="button"
-                      className={styles.roundBtn}
-                      onClick={() => {
-                        setMode("CALC");
-                        handleClear();
-                      }}
-                    >
-                      ON
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              {/* 24 PHÍM KHOA HỌC */}
-              <div className={styles.sciGrid}>
-                {SCI_KEYS.map((k) => (
-                  <div key={k.label} className={styles.keyWrap}>
-                    <div className={styles.legendRow}>
-                      <span className={styles.legShift}>{k.shiftLabel || ""}</span>
-                      <span className={styles.legAlpha}>{k.alphaLabel || ""}</span>
+              {/* KHU VỰC PHÍM BẤM (giữ focus ô nhập trong LCD khi bấm phím) */}
+              <div
+                onMouseDown={(e) => {
+                  if (isInlineLcdMode) e.preventDefault();
+                }}
+              >
+                {/* CỤM PHÍM TRÊN: SHIFT, ALPHA | D-PAD 2D | MENU, ON */}
+                <div className={styles.upperCluster}>
+                  <div className={styles.roundPair}>
+                    <div className={styles.roundKeyWrap}>
+                      <span className={styles.legShift}>SHIFT</span>
+                      <button
+                        type="button"
+                        className={`${styles.roundBtn} ${isShift ? styles.roundShiftOn : ""}`}
+                        onClick={() => {
+                          pushLog("SHIFT");
+                          setIsShift((s) => !s);
+                          setIsAlpha(false);
+                        }}
+                      >
+                        S
+                      </button>
                     </div>
+                    <div className={styles.roundKeyWrap}>
+                      <span className={styles.legAlpha}>ALPHA</span>
+                      <button
+                        type="button"
+                        className={`${styles.roundBtn} ${isAlpha ? styles.roundAlphaOn : ""}`}
+                        onClick={() => {
+                          pushLog("ALPHA");
+                          setIsAlpha((a) => !a);
+                          setIsShift(false);
+                        }}
+                      >
+                        A
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className={styles.dpad}>
+                    <div />
+                    <button type="button" className={styles.dpadBtn} onClick={() => handleMove("UP")} title="Lên / Ô trước">
+                      ▲
+                    </button>
+                    <div />
+                    <button type="button" className={styles.dpadBtn} onClick={() => handleMove("LEFT")} title="Sang trái / Ô trước">
+                      ◀
+                    </button>
+                    <button type="button" className={`${styles.dpadBtn} ${styles.dpadOk}`} onClick={handleEvaluate}>
+                      OK
+                    </button>
+                    <button type="button" className={styles.dpadBtn} onClick={() => handleMove("RIGHT")} title="Sang phải / Ô kế tiếp">
+                      ▶
+                    </button>
+                    <div />
+                    <button type="button" className={styles.dpadBtn} onClick={() => handleMove("DOWN")} title="Xuống / Ô kế tiếp">
+                      ▼
+                    </button>
+                    <div />
+                  </div>
+
+                  <div className={styles.roundPair}>
+                    <div className={styles.roundKeyWrap}>
+                      <span className={styles.legShift}>MENU</span>
+                      <button
+                        type="button"
+                        className={styles.roundBtn}
+                        onClick={() => {
+                          pushLog("MENU");
+                          setMode((m) => (m === "MENU" ? "CALC" : "MENU"));
+                        }}
+                      >
+                        ⌂
+                      </button>
+                    </div>
+                    <div className={styles.roundKeyWrap}>
+                      <span className={styles.onLabel}>ON</span>
+                      <button
+                        type="button"
+                        className={styles.roundBtn}
+                        onClick={() => {
+                          setMode("CALC");
+                          handleClear();
+                        }}
+                      >
+                        ON
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 24 PHÍM KHOA HỌC */}
+                <div className={styles.sciGrid}>
+                  {SCI_KEYS.map((k) => (
+                    <div key={k.label} className={styles.keyWrap}>
+                      <div className={styles.legendRow}>
+                        <span className={styles.legShift}>{k.shiftLabel || ""}</span>
+                        <span className={styles.legAlpha}>{k.alphaLabel || ""}</span>
+                      </div>
+                      <button
+                        type="button"
+                        className={`${styles.btn} ${styles.btnSci}`}
+                        onClick={() => handleSciClick(k)}
+                      >
+                        {k.label}
+                      </button>
+                    </div>
+                  ))}
+                </div>
+
+                {/* 20 PHÍM SỐ & PHÉP TOÁN */}
+                <div className={styles.numGrid}>
+                  <div className={styles.keyWrap}>
+                    <div className={styles.legendRow}><span className={styles.legShift}>CONST</span></div>
+                    <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("7")}>7</button>
+                  </div>
+                  <div className={styles.keyWrap}>
+                    <div className={styles.legendRow}><span className={styles.legShift}>DEG/RAD</span></div>
                     <button
                       type="button"
-                      className={`${styles.btn} ${styles.btnSci}`}
-                      onClick={() => handleSciClick(k)}
+                      className={`${styles.btn} ${styles.btnNum}`}
+                      onClick={() => {
+                        if (isShift) {
+                          setAngleMode((m) => (m === "DEG" ? "RAD" : "DEG"));
+                          setIsShift(false);
+                        } else handleInsertChar("8");
+                      }}
                     >
-                      {k.label}
+                      8
                     </button>
                   </div>
-                ))}
-              </div>
+                  <div className={styles.keyWrap}>
+                    <div className={styles.legendRow}><span className={styles.legShift}>RESET</span></div>
+                    <button
+                      type="button"
+                      className={`${styles.btn} ${styles.btnNum}`}
+                      onClick={() => {
+                        if (isShift) {
+                          handleClear();
+                          setVars({ Ans: 0, PreAns: 0, A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, x: 0, y: 0, M: 0 });
+                          setIsShift(false);
+                        } else handleInsertChar("9");
+                      }}
+                    >
+                      9
+                    </button>
+                  </div>
+                  <div className={styles.keyWrap}>
+                    <div className={styles.legendRow}><span className={styles.legShift}>INS</span></div>
+                    <button type="button" className={`${styles.btn} ${styles.btnDel}`} onClick={handleDelete}>DEL</button>
+                  </div>
+                  <div className={styles.keyWrap}>
+                    <div className={styles.legendRow}><span className={styles.legShift}>OFF</span></div>
+                    <button type="button" className={`${styles.btn} ${styles.btnAc}`} onClick={handleClear}>AC</button>
+                  </div>
 
-              {/* 20 PHÍM SỐ & PHÉP TOÁN */}
-              <div className={styles.numGrid}>
-                <div className={styles.keyWrap}>
-                  <div className={styles.legendRow}><span className={styles.legShift}>CONST</span></div>
-                  <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("7")}>7</button>
-                </div>
-                <div className={styles.keyWrap}>
-                  <div className={styles.legendRow}><span className={styles.legShift}>DEG/RAD</span></div>
-                  <button
-                    type="button"
-                    className={`${styles.btn} ${styles.btnNum}`}
-                    onClick={() => {
-                      if (isShift) {
-                        setAngleMode((m) => (m === "DEG" ? "RAD" : "DEG"));
-                        setIsShift(false);
-                      } else handleInsertChar("8");
-                    }}
-                  >
-                    8
-                  </button>
-                </div>
-                <div className={styles.keyWrap}>
-                  <div className={styles.legendRow}><span className={styles.legShift}>RESET</span></div>
-                  <button
-                    type="button"
-                    className={`${styles.btn} ${styles.btnNum}`}
-                    onClick={() => {
-                      if (isShift) {
-                        handleClear();
-                        setVars({ Ans: 0, PreAns: 0, A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, x: 0, y: 0, M: 0 });
-                        setIsShift(false);
-                      } else handleInsertChar("9");
-                    }}
-                  >
-                    9
-                  </button>
-                </div>
-                <div className={styles.keyWrap}>
-                  <div className={styles.legendRow}><span className={styles.legShift}>INS</span></div>
-                  <button type="button" className={`${styles.btn} ${styles.btnDel}`} onClick={handleDelete}>DEL</button>
-                </div>
-                <div className={styles.keyWrap}>
-                  <div className={styles.legendRow}><span className={styles.legShift}>OFF</span></div>
-                  <button type="button" className={`${styles.btn} ${styles.btnAc}`} onClick={handleClear}>AC</button>
-                </div>
+                  <div className={styles.keyWrap}>
+                    <div className={styles.legendRow} />
+                    <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("4")}>4</button>
+                  </div>
+                  <div className={styles.keyWrap}>
+                    <div className={styles.legendRow} />
+                    <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("5")}>5</button>
+                  </div>
+                  <div className={styles.keyWrap}>
+                    <div className={styles.legendRow} />
+                    <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("6")}>6</button>
+                  </div>
+                  <div className={styles.keyWrap}>
+                    <div className={styles.legendRow}><span className={styles.legShift}>nPr</span><span className={styles.legAlpha}>GCD</span></div>
+                    <button
+                      type="button"
+                      className={`${styles.btn} ${styles.btnNum}`}
+                      onClick={() =>
+                        isShift ? handleInsertChar("nPr(", "nPr") : isAlpha ? handleInsertChar("GCD(", "GCD") : handleInsertChar("×")
+                      }
+                    >
+                      ×
+                    </button>
+                  </div>
+                  <div className={styles.keyWrap}>
+                    <div className={styles.legendRow}><span className={styles.legShift}>nCr</span><span className={styles.legAlpha}>LCM</span></div>
+                    <button
+                      type="button"
+                      className={`${styles.btn} ${styles.btnNum}`}
+                      onClick={() =>
+                        isShift ? handleInsertChar("nCr(", "nCr") : isAlpha ? handleInsertChar("LCM(", "LCM") : handleInsertChar("÷")
+                      }
+                    >
+                      ÷
+                    </button>
+                  </div>
 
-                <div className={styles.keyWrap}>
-                  <div className={styles.legendRow} />
-                  <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("4")}>4</button>
-                </div>
-                <div className={styles.keyWrap}>
-                  <div className={styles.legendRow} />
-                  <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("5")}>5</button>
-                </div>
-                <div className={styles.keyWrap}>
-                  <div className={styles.legendRow} />
-                  <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("6")}>6</button>
-                </div>
-                <div className={styles.keyWrap}>
-                  <div className={styles.legendRow}><span className={styles.legShift}>nPr</span><span className={styles.legAlpha}>GCD</span></div>
-                  <button
-                    type="button"
-                    className={`${styles.btn} ${styles.btnNum}`}
-                    onClick={() =>
-                      isShift ? handleInsertChar("nPr(", "nPr") : isAlpha ? handleInsertChar("GCD(", "GCD") : handleInsertChar("×")
-                    }
-                  >
-                    ×
-                  </button>
-                </div>
-                <div className={styles.keyWrap}>
-                  <div className={styles.legendRow}><span className={styles.legShift}>nCr</span><span className={styles.legAlpha}>LCM</span></div>
-                  <button
-                    type="button"
-                    className={`${styles.btn} ${styles.btnNum}`}
-                    onClick={() =>
-                      isShift ? handleInsertChar("nCr(", "nCr") : isAlpha ? handleInsertChar("LCM(", "LCM") : handleInsertChar("÷")
-                    }
-                  >
-                    ÷
-                  </button>
-                </div>
+                  <div className={styles.keyWrap}>
+                    <div className={styles.legendRow} />
+                    <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("1")}>1</button>
+                  </div>
+                  <div className={styles.keyWrap}>
+                    <div className={styles.legendRow} />
+                    <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("2")}>2</button>
+                  </div>
+                  <div className={styles.keyWrap}>
+                    <div className={styles.legendRow} />
+                    <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("3")}>3</button>
+                  </div>
+                  <div className={styles.keyWrap}>
+                    <div className={styles.legendRow}><span className={styles.legShift}>Int</span></div>
+                    <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => (isShift ? handleInsertChar("Int(") : handleInsertChar("+"))}>+</button>
+                  </div>
+                  <div className={styles.keyWrap}>
+                    <div className={styles.legendRow}><span className={styles.legShift}>Rnd</span></div>
+                    <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => (isShift ? handleInsertChar("Rnd(") : handleInsertChar("-"))}>−</button>
+                  </div>
 
-                <div className={styles.keyWrap}>
-                  <div className={styles.legendRow} />
-                  <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("1")}>1</button>
-                </div>
-                <div className={styles.keyWrap}>
-                  <div className={styles.legendRow} />
-                  <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("2")}>2</button>
-                </div>
-                <div className={styles.keyWrap}>
-                  <div className={styles.legendRow} />
-                  <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("3")}>3</button>
-                </div>
-                <div className={styles.keyWrap}>
-                  <div className={styles.legendRow}><span className={styles.legShift}>Int</span></div>
-                  <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => (isShift ? handleInsertChar("Int(") : handleInsertChar("+"))}>+</button>
-                </div>
-                <div className={styles.keyWrap}>
-                  <div className={styles.legendRow}><span className={styles.legShift}>Rnd</span></div>
-                  <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => (isShift ? handleInsertChar("Rnd(") : handleInsertChar("-"))}>−</button>
-                </div>
-
-                <div className={styles.keyWrap}>
-                  <div className={styles.legendRow}><span className={styles.legShift}>Ran#</span></div>
-                  <button
-                    type="button"
-                    className={`${styles.btn} ${styles.btnNum}`}
-                    onClick={() =>
-                      isShift
-                        ? handleInsertChar(String(Number(Math.random().toFixed(3))), "Ran#")
-                        : handleInsertChar("0")
-                    }
-                  >
-                    0
-                  </button>
-                </div>
-                <div className={styles.keyWrap}>
-                  <div className={styles.legendRow}><span className={styles.legShift}>,</span></div>
-                  <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => (isShift ? handleInsertChar(",") : handleInsertChar("."))}>.</button>
-                </div>
-                <div className={styles.keyWrap}>
-                  <div className={styles.legendRow}><span className={styles.legShift}>π</span><span className={styles.legAlpha}>e</span></div>
-                  <button
-                    type="button"
-                    className={`${styles.btn} ${styles.btnNum}`}
-                    style={{ fontSize: "12px" }}
-                    onClick={() =>
-                      isShift ? handleInsertChar("π", "π") : isAlpha ? handleInsertChar("e", "e") : handleInsertChar("×10^", "×10ˣ")
-                    }
-                  >
-                    ×10ˣ
-                  </button>
-                </div>
-                <div className={styles.keyWrap}>
-                  <div className={styles.legendRow}><span className={styles.legShift}>%</span><span className={styles.legAlpha}>PreAns</span></div>
-                  <button
-                    type="button"
-                    className={`${styles.btn} ${styles.btnNum}`}
-                    style={{ fontSize: "13px" }}
-                    onClick={() =>
-                      isShift ? handleInsertChar("%", "%") : isAlpha ? handleInsertChar("PreAns") : handleInsertChar("Ans")
-                    }
-                  >
-                    Ans
-                  </button>
-                </div>
-                <div className={styles.keyWrap}>
-                  <div className={styles.legendRow}><span className={styles.legShift}>≈</span></div>
-                  <button
-                    type="button"
-                    className={`${styles.btn} ${styles.btnExe}`}
-                    onClick={() => {
-                      const forceDec = isShift;
-                      handleEvaluate();
-                      if (forceDec) setDisplayMode("DEC");
-                    }}
-                  >
-                    {skin === "880" ? "EXE" : "="}
-                  </button>
+                  <div className={styles.keyWrap}>
+                    <div className={styles.legendRow}><span className={styles.legShift}>Ran#</span></div>
+                    <button
+                      type="button"
+                      className={`${styles.btn} ${styles.btnNum}`}
+                      onClick={() =>
+                        isShift
+                          ? handleInsertChar(String(Number(Math.random().toFixed(3))), "Ran#")
+                          : handleInsertChar("0")
+                      }
+                    >
+                      0
+                    </button>
+                  </div>
+                  <div className={styles.keyWrap}>
+                    <div className={styles.legendRow}><span className={styles.legShift}>,</span></div>
+                    <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => (isShift ? handleInsertChar(",") : handleInsertChar("."))}>.</button>
+                  </div>
+                  <div className={styles.keyWrap}>
+                    <div className={styles.legendRow}><span className={styles.legShift}>π</span><span className={styles.legAlpha}>e</span></div>
+                    <button
+                      type="button"
+                      className={`${styles.btn} ${styles.btnNum}`}
+                      style={{ fontSize: "12px" }}
+                      onClick={() =>
+                        isShift ? handleInsertChar("π", "π") : isAlpha ? handleInsertChar("e", "e") : handleInsertChar("×10^", "×10ˣ")
+                      }
+                    >
+                      ×10ˣ
+                    </button>
+                  </div>
+                  <div className={styles.keyWrap}>
+                    <div className={styles.legendRow}><span className={styles.legShift}>%</span><span className={styles.legAlpha}>PreAns</span></div>
+                    <button
+                      type="button"
+                      className={`${styles.btn} ${styles.btnNum}`}
+                      style={{ fontSize: "13px" }}
+                      onClick={() =>
+                        isShift ? handleInsertChar("%", "%") : isAlpha ? handleInsertChar("PreAns") : handleInsertChar("Ans")
+                      }
+                    >
+                      Ans
+                    </button>
+                  </div>
+                  <div className={styles.keyWrap}>
+                    <div className={styles.legendRow}><span className={styles.legShift}>≈</span></div>
+                    <button
+                      type="button"
+                      className={`${styles.btn} ${styles.btnExe}`}
+                      onClick={() => {
+                        const forceDec = isShift;
+                        handleEvaluate();
+                        if (forceDec) setDisplayMode("DEC");
+                      }}
+                    >
+                      {skin === "880" ? "EXE" : "="}
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1051,7 +1226,7 @@ export default function CalculatorPage() {
           <div className={styles.footerBar}>huy-990 PRO • lms.d10hub.io.vn</div>
         </section>
 
-        {/* CỘT PHẢI: THANH CHỌN NHANH 17 CHẾ ĐỘ + PRO WORKSPACE + HDSD PDF (GOOGLE DRIVE) */}
+        {/* CỘT PHẢI: CHUYỂN NHANH 24 CHỨC NĂNG + CHỈ HIỆN KHUNG ĐỒ HỌA KHI CHỌN NHÓM 2 */}
         <div className={styles.sideColumn}>
           <section className={styles.sidePanel}>
             <div className={styles.sideHeader}>
@@ -1080,7 +1255,8 @@ export default function CalculatorPage() {
             </div>
           </section>
 
-          <AdvancedModes mode={mode} angleMode={angleMode} vars={vars} />
+          {/* Chỉ bật khung đồ họa bên phải khi chọn 4 chức năng Nhóm 2 */}
+          {isGraphicMode && <AdvancedModes mode={mode} angleMode={angleMode} vars={vars} />}
 
           {showKeyLog && (
             <aside className={styles.sidePanel}>

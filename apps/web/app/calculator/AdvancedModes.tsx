@@ -50,6 +50,7 @@ import {
   GraphCanvas,
   Ineq2DCanvas,
 } from "./GeometrySuite";
+import ScienceModes, { ExtraMode } from "./ScienceModes";
 
 export type CalcMode =
   | "MENU"
@@ -69,7 +70,8 @@ export type CalcMode =
   | "LIMIT"
   | "ANTIDERIV"
   | "GEO"
-  | "GRAPH";
+  | "GRAPH"
+  | ExtraMode;
 
 export default function AdvancedModes({
   mode,
@@ -289,6 +291,9 @@ export default function AdvancedModes({
   };
 
   if (mode === "CALC" || mode === "MENU") return null;
+if (["BAYES", "TRIANGLE", "BASEN", "SHEET", "CHEM", "PHYSICS", "BIO"].includes(mode)) {
+  return <ScienceModes mode={mode as ExtraMode} angleMode={angleMode} vars={vars} />;
+}
 
   return (
     <section className={styles.workspaceCard}>
