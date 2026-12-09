@@ -35,7 +35,6 @@ const GUIDE_PREVIEW_URL = `https://drive.google.com/file/d/${GUIDE_FILE_ID}/prev
 const GUIDE_VIEW_URL = `https://drive.google.com/file/d/${GUIDE_FILE_ID}/view`;
 const GUIDE_DOWNLOAD_URL = `https://drive.google.com/uc?export=download&id=${GUIDE_FILE_ID}`;
 
-// 4 chế độ đồ họa (Nhóm 2) hiển thị ở khung Pro Workspace bên phải
 const GRAPHIC_MODES: CalcMode[] = [
   "INEQ2D", "CONIC", "GEO", "GRAPH",
   "BAYES", "SHEET", "CHEM", "PHYSICS", "BIO",
@@ -76,14 +75,14 @@ const MENU_ITEMS: Array<{ id: CalcMode; code: string; name: string }> = [
   { id: "GEO", code: "16", name: "Hình 2D/3D" },
   { id: "GRAPH", code: "17", name: "Đồ thị f(x)" },
   { id: "BAYES", code: "18", name: "XS & Bayes" },
-{ id: "TRIANGLE", code: "19", name: "Tam giác/Oxyz" },
-{ id: "BASEN", code: "20", name: "Base-N & Tỉ lệ" },
-{ id: "SHEET", code: "21", name: "Bảng tính" },
-{ id: "CHEM", code: "22", name: "Hóa KNTT" },
-{ id: "PHYSICS", code: "23", name: "Vật lý/ĐV" },
-{ id: "BIO", code: "24", name: "Sinh ADN" },
-{ id: "DERIV", code: "25", name: "Đạo hàm" },
-{ id: "MENSURATION", code: "26", name: "S & V Hình" },
+  { id: "TRIANGLE", code: "19", name: "Tam giác/Oxyz" },
+  { id: "BASEN", code: "20", name: "Base-N & Tỉ lệ" },
+  { id: "SHEET", code: "21", name: "Bảng tính" },
+  { id: "CHEM", code: "22", name: "Hóa KNTT" },
+  { id: "PHYSICS", code: "23", name: "Vật lý/ĐV" },
+  { id: "BIO", code: "24", name: "Sinh ADN" },
+  { id: "DERIV", code: "25", name: "Đạo hàm" },
+  { id: "MENSURATION", code: "26", name: "S & V Hình" },
 ];
 
 const SCI_KEYS: KeyDef[] = [
@@ -117,7 +116,19 @@ const SCI_KEYS: KeyDef[] = [
   { label: "SOLVE", shiftLabel: "≈", alphaLabel: "=", action: "SOLVE" },
 ];
 
-// Cập nhật giá trị ô <input> React đang được chọn trong LCD từ bàn phím máy tính
+type LcdPromptState =
+  | null
+  | { kind: "SOLVE"; raw: string; value: string; fresh: boolean }
+  | {
+      kind: "CALC";
+      raw: string;
+      varList: string[];
+      step: number;
+      collected: VarMap;
+      value: string;
+      fresh: boolean;
+    };
+
 function setNativeInputValue(input: HTMLInputElement, nextVal: string) {
   const setter = Object.getOwnPropertyDescriptor(
     window.HTMLInputElement.prototype,
@@ -165,7 +176,6 @@ export default function CalculatorPage() {
     if (saved) setThemeId(saved);
   }, []);
 
-  // Tự động chọn ô nhập đầu tiên khi chuyển sang 1 trong 12 chế độ LCD nâng cao
   useEffect(() => {
     if (!isInlineLcdMode) {
       activeLcdInputRef.current = null;
@@ -202,6 +212,7 @@ export default function CalculatorPage() {
   const [isShift, setIsShift] = useState(false);
   const [isAlpha, setIsAlpha] = useState(false);
   const [pendingSto, setPendingSto] = useState(false);
+  const [lcdPrompt, setLcdPrompt] = useState<LcdPromptState>(null);
 
   const [vars, setVars] = useState<VarMap>({
     Ans: 0, PreAns: 0, A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, x: 0, y: 0, M: 0,
@@ -246,7 +257,6 @@ export default function CalculatorPage() {
     if (mEl) mEl.textContent = `huy-990 PRO | ${angleMode} | ${mode}`;
   }, [exprPlain, displayedPlainResult, angleMode, mode]);
 
-  // Lấy ô <input> đang chọn bên trong LCD (dùng cho 12 chế độ nâng cao trong LCD)
   const getTargetLcdInput = useCallback((): HTMLInputElement | null => {
     const current = activeLcdInputRef.current;
     if (current && lcdRef.current?.contains(current)) return current;
@@ -255,11 +265,95 @@ export default function CalculatorPage() {
     return first;
   }, []);
 
+  // Khai báo confirmLcdPrompt TRƯỚC handleEvaluate để không bị lỗi thứ tự khởi tạo
+  const confirmLcdPrompt = useCallback(() => {
+    if (!lcdPrompt) return;
+
+    if (lcdPrompt.kind === "SOLVE") {
+      const evalX0 = evaluateExpression(lcdPrompt.value || "0", angleMode, vars);
+      const x0 = evalX0.ok && evalX0.value !== undefined ? evalX0.value : Number(lcdPrompt.value) || 0;
+      const solved = solveEquationNumeric(lcdPrompt.raw, x0, angleMode, vars);
+      if (solved.ok && solved.root !== undefined) {
+        const val = solved.root;
+        setResultVal(val);
+        setResultDecimal(formatDecimal(val));
+        setResultExact(undefined);
+        setExtraOutput(`x = ${formatDecimal(val)}\nL − R = 0`);
+        setDisplayMode("EXTRA");
+        setVars((prev) => ({ ...prev, x: val, Ans: val }));
+        setIsError(false);
+        setJustEvaluated(true);
+      } else {
+        setResultDecimal(solved.error || "Can't Solve");
+        setIsError(true);
+      }
+      setLcdPrompt(null);
+      return;
+    }
+
+    const currentVar = lcdPrompt.varList[lcdPrompt.step];
+    const nextVars: VarMap = { ...lcdPrompt.collected };
+    if (currentVar) {
+      const evalV = evaluateExpression(lcdPrompt.value || "0", angleMode, nextVars);
+      nextVars[currentVar] = evalV.ok && evalV.value !== undefined ? evalV.value : Number(lcdPrompt.value) || 0;
+    }
+
+    if (lcdPrompt.step + 1 < lcdPrompt.varList.length) {
+      const nextVar = lcdPrompt.varList[lcdPrompt.step + 1]!;
+      setLcdPrompt({
+        ...lcdPrompt,
+        step: lcdPrompt.step + 1,
+        collected: nextVars,
+        value: String(nextVars[nextVar] ?? 0),
+        fresh: true,
+      });
+      return;
+    }
+
+    setVars(nextVars);
+    const res = evaluateExpression(lcdPrompt.raw, angleMode, nextVars);
+    if (res.ok && res.value !== undefined) {
+      setResultVal(res.value);
+      setResultDecimal(res.decimalText);
+      setResultExact(res.exact);
+      setDisplayMode(res.exact ? "EXACT" : "DEC");
+      setExtraOutput("");
+      setIsError(false);
+      setJustEvaluated(true);
+    } else {
+      setResultDecimal(res.error || "Syntax ERROR");
+      setIsError(true);
+    }
+    setLcdPrompt(null);
+  }, [angleMode, lcdPrompt, vars]);
+
   const handleInsertChar = useCallback(
     (token: string, logLabel?: string) => {
       pushLog(logLabel || token);
 
-      // Nếu đang ở 1 trong 12 chế độ nâng cao trong LCD -> gõ thẳng vào ô đang chọn
+      // Khi đang mở thanh nhập CALC / SOLVE -> gõ thẳng vào dòng x = ...
+      if (lcdPrompt) {
+        const clean = token
+          .replace(/×/g, "*")
+          .replace(/÷/g, "/")
+          .replace(/−/g, "-")
+          .replace(/²/g, "^2")
+          .replace(/³/g, "^3")
+          .replace(/⁻¹/g, "^(-1)");
+        setLcdPrompt((prev) =>
+          prev
+            ? {
+                ...prev,
+                value: prev.fresh ? clean : prev.value + clean,
+                fresh: false,
+              }
+            : null
+        );
+        setIsShift(false);
+        setIsAlpha(false);
+        return;
+      }
+
       if (isInlineLcdMode) {
         const input = getTargetLcdInput();
         if (input) {
@@ -318,14 +412,14 @@ export default function CalculatorPage() {
       setIsShift(false);
       setIsAlpha(false);
     },
-    [cursor, getTargetLcdInput, isInlineLcdMode, justEvaluated, mode, pendingSto, pushLog, resultVal, rootSlot]
+    [cursor, getTargetLcdInput, isInlineLcdMode, justEvaluated, lcdPrompt, mode, pendingSto, pushLog, resultVal, rootSlot]
   );
 
   const handleInsertTemplate = useCallback(
     (kind: TemplateKind, logLabel?: string) => {
       pushLog(logLabel || kind);
 
-      if (isInlineLcdMode) {
+      if (lcdPrompt || isInlineLcdMode) {
         const map: Record<TemplateKind, string> = {
           frac: "/",
           sqrt: "√(",
@@ -359,11 +453,16 @@ export default function CalculatorPage() {
       setIsShift(false);
       setIsAlpha(false);
     },
-    [cursor, handleInsertChar, isInlineLcdMode, justEvaluated, mode, pushLog, rootSlot]
+    [cursor, handleInsertChar, isInlineLcdMode, justEvaluated, lcdPrompt, mode, pushLog, rootSlot]
   );
 
   const handleClear = useCallback(() => {
     pushLog("AC");
+    if (lcdPrompt) {
+      setLcdPrompt(null);
+      return;
+    }
+
     if (isInlineLcdMode) {
       const input = getTargetLcdInput();
       if (input) {
@@ -387,10 +486,16 @@ export default function CalculatorPage() {
     setIsShift(false);
     setIsAlpha(false);
     setPendingSto(false);
-  }, [getTargetLcdInput, isInlineLcdMode, pushLog]);
+  }, [getTargetLcdInput, isInlineLcdMode, lcdPrompt, pushLog]);
 
   const handleDelete = useCallback(() => {
     pushLog("DEL");
+    if (lcdPrompt) {
+      setLcdPrompt((prev) =>
+        prev ? { ...prev, value: prev.value.slice(0, -1), fresh: false } : null
+      );
+      return;
+    }
     if (isInlineLcdMode) {
       const input = getTargetLcdInput();
       if (input) {
@@ -413,12 +518,15 @@ export default function CalculatorPage() {
     const res = deleteBeforeCursor(rootSlot, cursor);
     setRootSlot(res.root);
     setCursor(res.cursor);
-  }, [cursor, getTargetLcdInput, isInlineLcdMode, pushLog, rootSlot]);
+  }, [cursor, getTargetLcdInput, isInlineLcdMode, lcdPrompt, pushLog, rootSlot]);
 
   const handleEvaluate = useCallback(() => {
     pushLog("EXE");
+    if (lcdPrompt) {
+      confirmLcdPrompt();
+      return;
+    }
 
-    // Khi đang ở 12 chế độ LCD nâng cao -> tự kích hoạt nút Giải / Tính / Lập bảng / Kiểm tra
     if (isInlineLcdMode) {
       const buttons = Array.from(lcdRef.current?.querySelectorAll<HTMLButtonElement>("button") ?? []);
       const execBtn = buttons.find((b) =>
@@ -452,7 +560,7 @@ export default function CalculatorPage() {
       setIsAlpha(false);
       return;
     }
-    // Tự động tính biểu thức số phức tự do khi có chứa đơn vị ảo i
+
     if (hasComplexUnit(raw)) {
       const cres = evaluateComplexExpression(raw, angleMode, vars);
       if (cres.ok) {
@@ -491,7 +599,7 @@ export default function CalculatorPage() {
     }
     setIsShift(false);
     setIsAlpha(false);
-  }, [angleMode, isInlineLcdMode, mode, pushLog, rootSlot, vars]);
+  }, [angleMode, confirmLcdPrompt, isInlineLcdMode, lcdPrompt, mode, pushLog, rootSlot, vars]);
 
   const handleToggleSD = useCallback(() => {
     pushLog("S⇔D");
@@ -503,51 +611,48 @@ export default function CalculatorPage() {
     pushLog("SOLVE");
     const raw = serializeToEval(rootSlot).trim();
     if (!raw) return;
-    const x0Str = window.prompt("Nhập giá trị khởi tạo x₀ để dò nghiệm (SOLVE):", String(vars.x ?? 0));
-    if (x0Str === null) return;
-    const x0 = Number(x0Str);
-    const solved = solveEquationNumeric(raw, Number.isFinite(x0) ? x0 : 0, angleMode, vars);
-    if (solved.ok && solved.root !== undefined) {
-      setResultVal(solved.root);
-      setResultDecimal(formatDecimal(solved.root));
-      setExtraOutput(`SOLVE ⇒ x = ${formatDecimal(solved.root)}`);
-      setDisplayMode("EXTRA");
-      setVars((prev) => ({ ...prev, x: solved.root ?? 0, Ans: solved.root ?? 0 }));
-      setIsError(false);
-      setJustEvaluated(true);
-    } else {
-      setResultDecimal(solved.error || "Can't Solve");
-      setIsError(true);
-    }
+    setIsError(false);
+    setLcdPrompt({ kind: "SOLVE", raw, value: String(vars.x ?? 0), fresh: true });
     setIsShift(false);
     setIsAlpha(false);
-  }, [angleMode, pushLog, rootSlot, vars]);
+  }, [pushLog, rootSlot, vars.x]);
 
   const handleRunCalc = useCallback(() => {
     pushLog("CALC");
     const raw = serializeToEval(rootSlot).trim();
     if (!raw) return;
-    const usedVars = ["x", "y", "A", "B", "C", "D", "E", "F"].filter((v) => raw.includes(v));
-    const nextVars: VarMap = { ...vars };
-    for (const v of usedVars) {
-      const inp = window.prompt(`CALC — Nhập giá trị cho biến ${v}:`, String(nextVars[v] ?? 0));
-      if (inp === null) return;
-      const evalV = evaluateExpression(inp, angleMode, nextVars);
-      nextVars[v] = evalV.ok && evalV.value !== undefined ? evalV.value : Number(inp) || 0;
+    const stripped = raw.replace(
+      /(PreAns|Ans|GCD|LCM|nPr|nCr|Int|Rnd|pow10|nroot|asin|acos|atan|acot|sqrt|logb|sin|cos|tan|cot|abs|exp|log|ln|pi)/g,
+      ""
+    );
+    const usedVars = ["x", "y", "A", "B", "C", "D", "E", "F"].filter((v) =>
+      stripped.includes(v)
+    );
+    if (usedVars.length === 0) {
+      const res = evaluateExpression(raw, angleMode, vars);
+      if (res.ok && res.value !== undefined) {
+        setResultVal(res.value);
+        setResultDecimal(res.decimalText);
+        setResultExact(res.exact);
+        setDisplayMode(res.exact ? "EXACT" : "DEC");
+        setIsError(false);
+        setJustEvaluated(true);
+      }
+      return;
     }
-    setVars(nextVars);
-    const res = evaluateExpression(raw, angleMode, nextVars);
-    if (res.ok && res.value !== undefined) {
-      setResultVal(res.value);
-      setResultDecimal(res.decimalText);
-      setResultExact(res.exact);
-      setDisplayMode(res.exact ? "EXACT" : "DEC");
-      setIsError(false);
-      setJustEvaluated(true);
-    } else {
-      setResultDecimal(res.error || "Syntax ERROR");
-      setIsError(true);
-    }
+    const firstVar = usedVars[0]!;
+    setIsError(false);
+    setLcdPrompt({
+      kind: "CALC",
+      raw,
+      varList: usedVars,
+      step: 0,
+      collected: { ...vars },
+      value: String(vars[firstVar] ?? 0),
+      fresh: true,
+    });
+    setIsShift(false);
+    setIsAlpha(false);
   }, [angleMode, pushLog, rootSlot, vars]);
 
   const handleSciClick = (k: KeyDef) => {
@@ -630,7 +735,6 @@ export default function CalculatorPage() {
     if (k.insert) handleInsertChar(k.insert, k.label);
   };
 
-  // Điều hướng 4 chiều: trong Tính 2D di chuyển con trỏ 2D; trong 12 chế độ LCD nhảy giữa các ô nhập
   const handleMove = useCallback(
     (dir: "LEFT" | "RIGHT" | "UP" | "DOWN") => {
       if (isInlineLcdMode) {
@@ -703,14 +807,20 @@ export default function CalculatorPage() {
         </head>
         <body>
           <div class="scr">
-            <div id="popup-mode">huy-990 PRO | ${angleMode} | ${mode}</div>
-            <div id="popup-expr">${exprPlain || " "}</div>
-            <div id="popup-res">${displayedPlainResult}</div>
+            <div id="popup-mode"></div>
+            <div id="popup-expr"></div>
+            <div id="popup-res"></div>
           </div>
         </body>
       </html>
     `);
     win.document.close();
+    const mEl = win.document.getElementById("popup-mode");
+    const eEl = win.document.getElementById("popup-expr");
+    const rEl = win.document.getElementById("popup-res");
+    if (mEl) mEl.textContent = `huy-990 PRO | ${angleMode} | ${mode}`;
+    if (eEl) eEl.textContent = exprPlain || " ";
+    if (rEl) rEl.textContent = displayedPlainResult;
   };
 
   const captureLcdPng = () => {
@@ -877,7 +987,7 @@ export default function CalculatorPage() {
                 <div className={styles.brandModel}>huy-990 PRO</div>
               </div>
 
-              {/* MÀN HÌNH LCD: CHẠY TRỰC TIẾP 13 CHỨC NĂNG NHÓM 1 */}
+              {/* MÀN HÌNH LCD */}
               <div className={styles.lcdBezel}>
                 <div
                   ref={lcdRef}
@@ -921,33 +1031,94 @@ export default function CalculatorPage() {
                     <>
                       <div
                         className={styles.lcdExpr}
-                        onClick={() => setCursor({ slotId: rootSlot.id, index: rootSlot.nodes.length })}
+                        onClick={() => {
+                          if (lcdPrompt) setLcdPrompt(null);
+                          setCursor({ slotId: rootSlot.id, index: rootSlot.nodes.length });
+                        }}
                       >
                         <NaturalMathView
                           slot={rootSlot}
-                          cursor={cursor}
-                          onSelectSlot={setCursor}
+                          cursor={lcdPrompt ? { slotId: "__hidden__", index: -1 } : cursor}
+                          onSelectSlot={(pos) => {
+                            if (lcdPrompt) setLcdPrompt(null);
+                            setCursor(pos);
+                          }}
                           isRoot
                         />
                       </div>
-                      <div className={styles.lcdResultWrap}>
-                        {isError ? (
-                          <span className={styles.lcdError}>{resultDecimal}</span>
-                        ) : displayMode === "EXACT" && resultExact?.fracNum && resultExact?.fracDen ? (
-                          <span className={styles.fracStack}>
-                            <span className={styles.fracNum}>
-                              {renderPrettyRadical(resultExact.fracNum)}
+                      {lcdPrompt ? (
+                        <div
+                          style={{
+                            marginTop: "auto",
+                            background: "#1e293b",
+                            color: "#f8fafc",
+                            padding: "5px 8px",
+                            borderRadius: "4px",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                            gap: "6px",
+                            fontFamily: "Consolas, monospace",
+                            fontSize: "15px",
+                            fontWeight: 700,
+                          }}
+                        >
+                          <span>
+                            {lcdPrompt.kind === "SOLVE"
+                              ? "Solve for x ="
+                              : `${lcdPrompt.varList[lcdPrompt.step]} =`}
+                          </span>
+                          <input
+                            key={lcdPrompt.kind === "CALC" ? `calc-${lcdPrompt.step}` : "solve"}
+                            autoFocus
+                            value={lcdPrompt.value}
+                            onFocus={(e) => e.currentTarget.select()}
+                            onChange={(e) =>
+                              setLcdPrompt((prev) =>
+                                prev ? { ...prev, value: e.target.value, fresh: false } : null
+                              )
+                            }
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" || e.key === "=") {
+                                e.preventDefault();
+                                confirmLcdPrompt();
+                              } else if (e.key === "Escape") {
+                                setLcdPrompt(null);
+                              }
+                            }}
+                            style={{
+                              flex: 1,
+                              background: "transparent",
+                              border: "none",
+                              outline: "none",
+                              color: "#ffffff",
+                              fontSize: "15px",
+                              fontWeight: 700,
+                              textAlign: "right",
+                              fontFamily: "Consolas, monospace",
+                            }}
+                          />
+                        </div>
+                      ) : (
+                        <div className={styles.lcdResultWrap} style={{ whiteSpace: "pre-line" }}>
+                          {isError ? (
+                            <span className={styles.lcdError}>{resultDecimal}</span>
+                          ) : displayMode === "EXACT" && resultExact?.fracNum && resultExact?.fracDen ? (
+                            <span className={styles.fracStack}>
+                              <span className={styles.fracNum}>
+                                {renderPrettyRadical(resultExact.fracNum)}
+                              </span>
+                              <span className={styles.fracDen}>{resultExact.fracDen}</span>
                             </span>
-                            <span className={styles.fracDen}>{resultExact.fracDen}</span>
-                          </span>
-                        ) : (
-                          <span className={styles.lcdResult}>
-                            {displayMode === "EXACT" && resultExact
-                              ? renderPrettyRadical(resultExact.plain)
-                              : displayedPlainResult}
-                          </span>
-                        )}
-                      </div>
+                          ) : (
+                            <span className={styles.lcdResult}>
+                              {displayMode === "EXACT" && resultExact
+                                ? renderPrettyRadical(resultExact.plain)
+                                : displayedPlainResult}
+                            </span>
+                          )}
+                        </div>
+                      )}
                     </>
                   ) : isInlineLcdMode ? (
                     <div className={styles.lcdInlineWrap}>
@@ -973,7 +1144,7 @@ export default function CalculatorPage() {
               {/* KHU VỰC PHÍM BẤM (giữ focus ô nhập trong LCD khi bấm phím) */}
               <div
                 onMouseDown={(e) => {
-                  if (isInlineLcdMode) e.preventDefault();
+                  if (isInlineLcdMode || lcdPrompt) e.preventDefault();
                 }}
               >
                 {/* CỤM PHÍM TRÊN: SHIFT, ALPHA | D-PAD 2D | MENU, ON */}
@@ -1250,7 +1421,7 @@ export default function CalculatorPage() {
           <div className={styles.footerBar}>huy-990 PRO • lms.d10hub.io.vn</div>
         </section>
 
-        {/* CỘT PHẢI: CHUYỂN NHANH 26 CHỨC NĂNG + CHỈ HIỆN KHUNG ĐỒ HỌA KHI CHỌN NHÓM 2 */}
+        {/* CỘT PHẢI: CHUYỂN NHANH 26 CHỨC NĂNG + KHUNG ĐỒ HỌA */}
         <div className={styles.sideColumn}>
           <section className={styles.sidePanel}>
             <div className={styles.sideHeader}>
@@ -1279,7 +1450,6 @@ export default function CalculatorPage() {
             </div>
           </section>
 
-          {/* Chỉ bật khung đồ họa bên phải khi chọn 4 chức năng Nhóm 2 */}
           {isGraphicMode && <AdvancedModes mode={mode} angleMode={angleMode} vars={vars} />}
 
           {showKeyLog && (

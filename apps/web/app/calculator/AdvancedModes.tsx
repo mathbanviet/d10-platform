@@ -296,6 +296,7 @@ function evaluateMatrixExpr(raw: string, A: number[][], B: number[][]): MatVal {
   if (pos < toks.length) throw new Error("Syntax ERROR.");
   return out;
 }
+
 type Vec3 = [number, number, number];
 type VecVal = { kind: "SCALAR"; s: number } | { kind: "VEC"; v: Vec3 };
 type VecTok =
@@ -527,6 +528,7 @@ function evaluateVectorExpr(
   if (pos < toks.length) throw new Error("Syntax ERROR.");
   return out;
 }
+
 interface UngroupedStatsResult {
   n: number;
   sumX: number;
@@ -599,7 +601,7 @@ function computeUngroupedStats(
   const max = pairs[pairs.length - 1]?.x ?? 0;
   const range = max - min;
 
-  // Tứ phân vị chuẩn SGK Toán 10 KNTT & Casio 580VN X / 880BTG
+  // Tứ phân vị chuẩn Chương trình GDPT 2018
   const median = rangeMedian(pairs, 1, n);
   const half = Math.floor(n / 2);
   const q1 = n === 1 ? median : rangeMedian(pairs, 1, half);
@@ -731,14 +733,14 @@ export default function AdvancedModes({
   const [vecOut, setVecOut] = useState("");
   const [vecExpr, setVecExpr] = useState("2u - 3v");
 
-  // 9. GROUPED STATS
-  const [grpRows, setGrpRows] = useState<GroupedRow[]>([
-    { a: 4, b: 5, freq: 3 },
-    { a: 5, b: 6, freq: 7 },
-    { a: 6, b: 7, freq: 12 },
-    { a: 7, b: 8, freq: 10 },
-    { a: 8, b: 9, freq: 5 },
-    { a: 9, b: 10, freq: 3 },
+  // 9. STATS (KHÔNG GHÉP NHÓM & GHÉP NHÓM)
+  const [grpRows, setGrpRows] = useState<Array<{ a: string; b: string; freq: string }>>([
+    { a: "4", b: "5", freq: "3" },
+    { a: "5", b: "6", freq: "7" },
+    { a: "6", b: "7", freq: "12" },
+    { a: "7", b: "8", freq: "10" },
+    { a: "8", b: "9", freq: "5" },
+    { a: "9", b: "10", freq: "3" },
   ]);
   const [statsTab, setStatsTab] = useState<"RAW" | "FREQ" | "GROUPED">("RAW");
   const [rawListStr, setRawListStr] = useState("4, 5, 6, 7, 7, 8, 9, 10");
@@ -881,12 +883,12 @@ export default function AdvancedModes({
   };
 
   if (mode === "CALC" || mode === "MENU") return null;
-if (["BAYES", "TRIANGLE", "BASEN", "SHEET", "CHEM", "PHYSICS", "BIO"].includes(mode)) {
-  return <ScienceModes mode={mode as ExtraMode} angleMode={angleMode} vars={vars} />;
-}
-if (mode === "DERIV" || mode === "MENSURATION") {
-  return <MensurationModes mode={mode} angleMode={angleMode} />;
-}
+  if (["BAYES", "TRIANGLE", "BASEN", "SHEET", "CHEM", "PHYSICS", "BIO"].includes(mode)) {
+    return <ScienceModes mode={mode as ExtraMode} angleMode={angleMode} vars={vars} />;
+  }
+  if (mode === "DERIV" || mode === "MENSURATION") {
+    return <MensurationModes mode={mode} angleMode={angleMode} />;
+  }
 
   return (
     <section className={styles.workspaceCard}>
@@ -974,7 +976,7 @@ if (mode === "DERIV" || mode === "MENSURATION") {
         </div>
       )}
 
-{/* SYSTEM 2-3-4 */}
+      {/* SYSTEM 2-3-4 */}
       {mode === "SYS" && (
         <div className={styles.wsBody}>
           <div className={styles.wsTitle}>Giải hệ phương trình tuyến tính (2, 3, 4 ẩn)</div>
@@ -1562,6 +1564,8 @@ if (mode === "DERIV" || mode === "MENSURATION") {
       {/* STATS: KHÔNG GHÉP NHÓM (DÃY SỐ / BẢNG TẦN SỐ) & GHÉP NHÓM */}
       {mode === "STATS" &&
         (() => {
+          const parseDec = (s: string) => Number(s.trim().replace(",", "."));
+
           const parsedRawPairs = rawListStr
             .split(/[\s,;]+/)
             .map((s) => s.trim())
@@ -1569,8 +1573,8 @@ if (mode === "DERIV" || mode === "MENSURATION") {
             .map((s) => ({ x: Number(s), freq: 1 }));
 
           const parsedFreqPairs = freqRows.map((r) => ({
-            x: Number(r.x),
-            freq: Number(r.freq),
+            x: parseDec(r.x),
+            freq: parseDec(r.freq),
           }));
 
           const ungrouped =
@@ -1580,7 +1584,23 @@ if (mode === "DERIV" || mode === "MENSURATION") {
               ? computeUngroupedStats(parsedFreqPairs)
               : null;
 
-          const grouped = statsTab === "GROUPED" ? computeGroupedStats(grpRows) : null;
+          const parsedGrpRows: GroupedRow[] = grpRows
+            .map((r) => ({
+              a: parseDec(r.a),
+              b: parseDec(r.b),
+              freq: parseDec(r.freq),
+            }))
+            .filter(
+              (r) =>
+                Number.isFinite(r.a) &&
+                Number.isFinite(r.b) &&
+                Number.isFinite(r.freq) &&
+                r.b > r.a &&
+                r.freq > 0
+            );
+
+          const grouped =
+            statsTab === "GROUPED" ? computeGroupedStats(parsedGrpRows) : null;
 
           return (
             <div className={styles.wsBody}>
@@ -1701,7 +1721,7 @@ if (mode === "DERIV" || mode === "MENSURATION") {
                         value={row.a}
                         onChange={(e) => {
                           const next = grpRows.map((r, i) =>
-                            i === idx ? { ...r, a: Number(e.target.value) || 0 } : r
+                            i === idx ? { ...r, a: e.target.value } : r
                           );
                           setGrpRows(next);
                         }}
@@ -1712,7 +1732,7 @@ if (mode === "DERIV" || mode === "MENSURATION") {
                         value={row.b}
                         onChange={(e) => {
                           const next = grpRows.map((r, i) =>
-                            i === idx ? { ...r, b: Number(e.target.value) || 0 } : r
+                            i === idx ? { ...r, b: e.target.value } : r
                           );
                           setGrpRows(next);
                         }}
@@ -1723,7 +1743,7 @@ if (mode === "DERIV" || mode === "MENSURATION") {
                         value={row.freq}
                         onChange={(e) => {
                           const next = grpRows.map((r, i) =>
-                            i === idx ? { ...r, freq: Number(e.target.value) || 0 } : r
+                            i === idx ? { ...r, freq: e.target.value } : r
                           );
                           setGrpRows(next);
                         }}
@@ -1742,9 +1762,18 @@ if (mode === "DERIV" || mode === "MENSURATION") {
                     className={styles.modeBtn}
                     onClick={() => {
                       const last = grpRows[grpRows.length - 1];
-                      const step = last ? Math.max(1, last.b - last.a) : 1;
-                      const a = last ? last.b : 0;
-                      setGrpRows([...grpRows, { a, b: a + step, freq: 1 }]);
+                      const lastA = last ? parseDec(last.a) : 0;
+                      const lastB = last ? parseDec(last.b) : 0;
+                      const step =
+                        Number.isFinite(lastA) && Number.isFinite(lastB) && lastB > lastA
+                          ? Number((lastB - lastA).toFixed(6))
+                          : 1;
+                      const nextA = Number.isFinite(lastB) ? lastB : 0;
+                      const nextB = Number((nextA + step).toFixed(6));
+                      setGrpRows([
+                        ...grpRows,
+                        { a: String(nextA), b: String(nextB), freq: "1" },
+                      ]);
                     }}
                   >
                     + Thêm nhóm
@@ -2103,7 +2132,6 @@ if (mode === "DERIV" || mode === "MENSURATION") {
       {/* GEOMETRY 2D & 3D */}
       {mode === "GEO" &&
         (() => {
-          // Tính chu vi & diện tích đa giác 2D (Shoelace)
           let perim2D = 0;
           let area2D = 0;
           for (let i = 0; i < pts2D.length; i++) {
@@ -2208,7 +2236,6 @@ if (mode === "DERIV" || mode === "MENSURATION") {
 
                   <Geo3DCanvas points={pts3D} edges={edges3D} sphere={sphere3D} />
 
-                  {/* Công cụ dựng hình phụ & đo đường-mặt / mặt-mặt */}
                   <div className={styles.modeRow}>
                     <span>P1:</span>
                     <select className={styles.modeInput} value={selP1} onChange={(e) => setSelP1(e.target.value)}>
@@ -2352,7 +2379,6 @@ if (mode === "DERIV" || mode === "MENSURATION") {
 
                   {geo3DMeasure && <div className={styles.modeResultBox}>{geo3DMeasure}</div>}
 
-                  {/* Danh sách tọa độ điểm 3D cho phép sửa trực tiếp */}
                   <div style={{ maxHeight: 150, overflowY: "auto", display: "flex", flexDirection: "column", gap: 4 }}>
                     {pts3D.map((pt, idx) => (
                       <div key={idx} className={styles.modeRow}>
