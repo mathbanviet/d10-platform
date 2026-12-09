@@ -453,8 +453,29 @@ export function surveyQuadratic(rawA: string, rawB: string, rawC: string): Surve
   const yIStr = fmtExactVal(yI);
   const vertexName = isGrade9Form ? "O" : "I";
 
-  // Bảng giá trị 5 điểm đối xứng qua trục đối xứng x = xI
-  const tblXs = [xI - 2, xI - 1, xI, xI + 1, xI + 2];
+  // Tự chọn bước nhảy nguyên đẹp cho y = ax² (+ c) để tung độ ra số nguyên chuẩn đáp án TS10
+let stepX = 1;
+if (Math.abs(b) < 1e-12) {
+  const fa = approxFrac(a, 64, 1e-8);
+  if (fa && fa.q > 1) {
+    let remQ = fa.q;
+    let s = 1;
+    for (let d = 2; d * d <= remQ; d++) {
+      let exp = 0;
+      while (remQ % d === 0) {
+        remQ /= d;
+        exp++;
+      }
+      if (exp > 0) s *= Math.pow(d, Math.ceil(exp / 2));
+    }
+    if (remQ > 1) s *= remQ;
+    if (s >= 2 && s <= 4) stepX = s;
+  }
+}
+
+// Bảng giá trị 5 điểm đối xứng qua trục đối xứng x = xI
+const tblXs = [xI - 2 * stepX, xI - stepX, xI, xI + stepX, xI + 2 * stepX];
+
   const valuePlotPoints = tblXs.map((xv) => ({ x: xv, y: evalFn(xv) }));
 
   const specialPoints: PlotPoint[] = [
@@ -1639,4 +1660,86 @@ export function computeExtremaOnSegment(
   ];
 
   return { ok: true, text: lines.join("\n") };
+}
+// ==================== TÌM ĐIỂM M ∈ (P) BIẾT HOÀNH ĐỘ x₀ HOẶC TUNG ĐỘ y₀ ====================
+export interface ParabolaLookupResult {
+  ok: boolean;
+  text: string;
+}
+
+export function findPointsOnParabola(
+  rawA: string,
+  rawB: string,
+  rawC: string,
+  kind: "BY_X" | "BY_Y",
+  rawTarget: string
+): ParabolaLookupResult {
+  const a = parsePolyCoeff(rawA);
+  const b = parsePolyCoeff(rawB);
+  const c = parsePolyCoeff(rawC);
+  if (Math.abs(a) < 1e-12) {
+    return { ok: false, text: "Hệ số a phải khác 0." };
+  }
+  const target = parsePolyCoeff(rawTarget);
+  if (!Number.isFinite(target)) {
+    return { ok: false, text: "Hãy nhập giá trị số hợp lệ." };
+  }
+
+  const fStr = `y = ${fmtQuad(a, b, c)}`;
+  const tStr = fmtExactVal(target);
+
+  if (kind === "BY_X") {
+    const y0 = a * target * target + b * target + c;
+    const y0Str = fmtExactVal(y0);
+    return {
+      ok: true,
+      text: [
+        `Tìm điểm thuộc (P): ${fStr} có hoành độ x = ${tStr}:`,
+        `• Thay x = ${tStr} vào (P) ⇒ y = ${y0Str}.`,
+        `• Vậy tọa độ điểm cần tìm là M(${tStr}; ${y0Str}).`,
+      ].join("\n"),
+    };
+  }
+
+  // kind === "BY_Y": giải a*x^2 + b*x + (c - y0) = 0
+  if (Math.abs(b) < 1e-12) {
+    const rhs = (target - c) / a;
+    if (rhs < -1e-10) {
+      return {
+        ok: true,
+        text: `Thay y = ${tStr} vào (P): ${fStr} ⇒ x² = ${fmtExactVal(rhs)} < 0 (vô nghiệm).\nKhông có điểm nào thuộc (P) có tung độ bằng ${tStr}.`,
+      };
+    }
+    if (Math.abs(rhs) <= 1e-10) {
+      return {
+        ok: true,
+        text: `Thay y = ${tStr} vào (P): ${fStr} ⇒ x² = 0 ⇔ x = 0.\nVậy tọa độ điểm cần tìm là (0; ${tStr}).`,
+      };
+    }
+    const rStr = fmtSqrtPositive(rhs);
+    return {
+      ok: true,
+      text: [
+        `Tìm điểm thuộc (P): ${fStr} có tung độ y = ${tStr}:`,
+        `• Thay y = ${tStr} vào (P) ⇒ x² = ${fmtExactVal(rhs)} ⇔ x = ${rStr} hoặc x = −${rStr}.`,
+        `• Vậy tọa độ các điểm cần tìm là (${rStr}; ${tStr}) và (−${rStr}; ${tStr}).`,
+      ].join("\n"),
+    };
+  }
+
+  const roots = solveQuadRealExact(a, b, c - target);
+  if (roots.length === 0) {
+    return {
+      ok: true,
+      text: `Thay y = ${tStr} vào (P): ${fStr} ⇒ Phương trình vô nghiệm.\nKhông có điểm nào thuộc (P) có tung độ bằng ${tStr}.`,
+    };
+  }
+  return {
+    ok: true,
+    text: [
+      `Tìm điểm thuộc (P): ${fStr} có tung độ y = ${tStr}:`,
+      `• Giải ${fmtQuad(a, b, c - target)} = 0 ⇒ ${roots.map((r) => `x = ${r.label}`).join(" hoặc ")}.`,
+      `• Vậy tọa độ điểm thỏa mãn là: ${roots.map((r) => `(${r.label}; ${tStr})`).join(" và ")}.`,
+    ].join("\n"),
+  };
 }

@@ -53,7 +53,11 @@ import ScienceModes, { ExtraMode } from "./ScienceModes";
 import MensurationModes, { Feature25_26Mode } from "./MensurationModes";
 import CasAlgebraMode from "./CasAlgebraMode";
 import FunctionSurvey3DMode from "./FunctionSurvey3DMode";
+import CalculusAppMode from "./CalculusAppMode";
+import OxyzProMode from "./OxyzProMode";
+import SeqExpMode from "./SeqExpMode";
 import {
+  computeVieteQuadratic,
   formatHighPolyAnalysis,
   formatHighPolyReport,
   solveHighDegreePoly,
@@ -81,7 +85,10 @@ export type CalcMode =
   | ExtraMode
   | Feature25_26Mode
   | "CAS"
-  | "SURVEY3D";
+  | "SURVEY3D"
+  | "CALC_APP"
+  | "OXYZ_PRO"
+  | "SEQ_EXP";
 
 type MatVal = { kind: "SCALAR"; s: number } | { kind: "MAT"; m: number[][] };
 type MatTok =
@@ -680,15 +687,16 @@ export default function AdvancedModes({
   const [z2Im, setZ2Im] = useState("-2");
   const [complexOut, setComplexOut] = useState("");
 
-  // 2. POLY (Bậc 2–10 • CAS + Horner + Galois + Aberth-Ehrlich)
+  // 2. POLY (Bậc 2–10 • CAS + Horner + Galois + Viète)
   const [polyDeg, setPolyDeg] = useState<number>(2);
   const [polyC, setPolyC] = useState<string[]>([
     "1", "3", "-2", "0", "0", "0", "0", "0", "0", "0", "0",
   ]);
   const [polyOut, setPolyOut] = useState("");
-  const [polyView, setPolyView] = useState<"SOLVE" | "CAS">("SOLVE");
+  const [polyView, setPolyView] = useState<"SOLVE" | "CAS" | "VIETE">("SOLVE");
+  const [vieteExpr, setVieteExpr] = useState("x1*(3*x2 + x1) + x2^2");
 
-  // 3. SYSTEM 2-3-4
+  // 3. SYSTEM 2-3-4 (kèm tính nhanh T = p1*x + p2*y + p3*z + p4*t)
   const [sysN, setSysN] = useState<2 | 3 | 4>(3);
   const [sysG, setSysG] = useState<string[][]>([
     ["2", "1", "-1", "8", "0"],
@@ -697,6 +705,8 @@ export default function AdvancedModes({
     ["0", "0", "0", "1", "1"],
   ]);
   const [sysOut, setSysOut] = useState("");
+  const [sysSol, setSysSol] = useState<number[] | null>(null);
+  const [sysEvalC, setSysEvalC] = useState(["50", "25", "20", "0"]);
 
   // 4. INEQ 1D
   const [iqDeg, setIqDeg] = useState<2 | 3 | 4>(2);
@@ -704,15 +714,18 @@ export default function AdvancedModes({
   const [iqC, setIqC] = useState(["1", "-3", "2", "0", "0"]);
   const [iqOut, setIqOut] = useState("");
 
-  // 5. INEQ 2D
-  const [ineqs2D, setIneqs2D] = useState<LinearIneq2D[]>([
-    { a: 1, b: 0, op: ">=", c: 0 },
-    { a: 0, b: 1, op: ">=", c: 0 },
-    { a: 1, b: 1, op: "<=", c: 6 },
-    { a: 2, b: 1, op: "<=", c: 8 },
+  // 5. INEQ 2D (hỗ trợ nhập số thập phân/âm & tối ưu nguyên)
+  const [ineqs2D, setIneqs2D] = useState<
+    Array<{ a: string; b: string; op: IneqOp; c: string }>
+  >([
+    { a: "1", b: "0", op: ">=", c: "0" },
+    { a: "0", b: "1", op: ">=", c: "0" },
+    { a: "1", b: "1", op: "<=", c: "6" },
+    { a: "2", b: "1", op: "<=", c: "8" },
   ]);
   const [objP, setObjP] = useState("3");
   const [objQ, setObjQ] = useState("2");
+  const [ineq2DIntOnly, setIneq2DIntOnly] = useState(false);
 
   // 6. TABLE
   const [tblFx, setTblFx] = useState("x^2 - 4x + 3");
@@ -814,8 +827,14 @@ export default function AdvancedModes({
     { name: "D", x: -2, y: 2, z: 0 },
   ]);
   const [edges3D, setEdges3D] = useState<Edge3D[]>([
-    { from: "A", to: "B" }, { from: "B", to: "C" }, { from: "C", to: "D" }, { from: "D", to: "A", dashed: true },
-    { from: "S", to: "A", dashed: true }, { from: "S", to: "B" }, { from: "S", to: "C" }, { from: "S", to: "D" },
+    { from: "A", to: "B" },
+    { from: "B", to: "C" },
+    { from: "C", to: "D" },
+    { from: "D", to: "A", dashed: true },
+    { from: "S", to: "A", dashed: true },
+    { from: "S", to: "B" },
+    { from: "S", to: "C" },
+    { from: "S", to: "D" },
   ]);
   const [sphere3D, setSphere3D] = useState<{ center: Point3D; radius: number } | null>(null);
   const [selP1, setSelP1] = useState("S");
@@ -836,42 +855,83 @@ export default function AdvancedModes({
     if (kind === "PYR4") {
       setPts3D([
         { name: "S", x: 0, y: 0, z: 4 },
-        { name: "A", x: -2, y: -2, z: 0 }, { name: "B", x: 2, y: -2, z: 0 },
-        { name: "C", x: 2, y: 2, z: 0 }, { name: "D", x: -2, y: 2, z: 0 },
+        { name: "A", x: -2, y: -2, z: 0 },
+        { name: "B", x: 2, y: -2, z: 0 },
+        { name: "C", x: 2, y: 2, z: 0 },
+        { name: "D", x: -2, y: 2, z: 0 },
       ]);
       setEdges3D([
-        { from: "A", to: "B" }, { from: "B", to: "C" }, { from: "C", to: "D" }, { from: "D", to: "A", dashed: true },
-        { from: "S", to: "A", dashed: true }, { from: "S", to: "B" }, { from: "S", to: "C" }, { from: "S", to: "D" },
+        { from: "A", to: "B" },
+        { from: "B", to: "C" },
+        { from: "C", to: "D" },
+        { from: "D", to: "A", dashed: true },
+        { from: "S", to: "A", dashed: true },
+        { from: "S", to: "B" },
+        { from: "S", to: "C" },
+        { from: "S", to: "D" },
       ]);
     } else if (kind === "TETRA") {
       setPts3D([
         { name: "S", x: 0, y: 0, z: 4 },
-        { name: "A", x: 0, y: 2.5, z: 0 }, { name: "B", x: -2.2, y: -1.5, z: 0 }, { name: "C", x: 2.2, y: -1.5, z: 0 },
+        { name: "A", x: 0, y: 2.5, z: 0 },
+        { name: "B", x: -2.2, y: -1.5, z: 0 },
+        { name: "C", x: 2.2, y: -1.5, z: 0 },
       ]);
       setEdges3D([
-        { from: "A", to: "B", dashed: true }, { from: "B", to: "C" }, { from: "C", to: "A" },
-        { from: "S", to: "A" }, { from: "S", to: "B" }, { from: "S", to: "C" },
+        { from: "A", to: "B", dashed: true },
+        { from: "B", to: "C" },
+        { from: "C", to: "A" },
+        { from: "S", to: "A" },
+        { from: "S", to: "B" },
+        { from: "S", to: "C" },
       ]);
     } else if (kind === "PRISM") {
       setPts3D([
-        { name: "A", x: 0, y: 2, z: 0 }, { name: "B", x: -2, y: -1.5, z: 0 }, { name: "C", x: 2, y: -1.5, z: 0 },
-        { name: "A'", x: 0, y: 2, z: 3.5 }, { name: "B'", x: -2, y: -1.5, z: 3.5 }, { name: "C'", x: 2, y: -1.5, z: 3.5 },
+        { name: "A", x: 0, y: 2, z: 0 },
+        { name: "B", x: -2, y: -1.5, z: 0 },
+        { name: "C", x: 2, y: -1.5, z: 0 },
+        { name: "A'", x: 0, y: 2, z: 3.5 },
+        { name: "B'", x: -2, y: -1.5, z: 3.5 },
+        { name: "C'", x: 2, y: -1.5, z: 3.5 },
       ]);
       setEdges3D([
-        { from: "A", to: "B", dashed: true }, { from: "B", to: "C" }, { from: "C", to: "A" },
-        { from: "A'", to: "B'" }, { from: "B'", to: "C'" }, { from: "C'", to: "A'" },
-        { from: "A", to: "A'", dashed: true }, { from: "B", to: "B'" }, { from: "C", to: "C'" },
+        { from: "A", to: "B", dashed: true },
+        { from: "B", to: "C" },
+        { from: "C", to: "A" },
+        { from: "A'", to: "B'" },
+        { from: "B'", to: "C'" },
+        { from: "C'", to: "A'" },
+        { from: "A", to: "A'", dashed: true },
+        { from: "B", to: "B'" },
+        { from: "C", to: "C'" },
       ]);
     } else if (kind === "BOX" || kind === "CUBE") {
-      const lx = kind === "CUBE" ? 3 : 4, ly = kind === "CUBE" ? 3 : 2.5, lz = 3;
+      const lx = kind === "CUBE" ? 3 : 4;
+      const ly = kind === "CUBE" ? 3 : 2.5;
+      const lz = 3;
       setPts3D([
-        { name: "A", x: 0, y: 0, z: 0 }, { name: "B", x: lx, y: 0, z: 0 }, { name: "C", x: lx, y: ly, z: 0 }, { name: "D", x: 0, y: ly, z: 0 },
-        { name: "A'", x: 0, y: 0, z: lz }, { name: "B'", x: lx, y: 0, z: lz }, { name: "C'", x: lx, y: ly, z: lz }, { name: "D'", x: 0, y: ly, z: lz },
+        { name: "A", x: 0, y: 0, z: 0 },
+        { name: "B", x: lx, y: 0, z: 0 },
+        { name: "C", x: lx, y: ly, z: 0 },
+        { name: "D", x: 0, y: ly, z: 0 },
+        { name: "A'", x: 0, y: 0, z: lz },
+        { name: "B'", x: lx, y: 0, z: lz },
+        { name: "C'", x: lx, y: ly, z: lz },
+        { name: "D'", x: 0, y: ly, z: lz },
       ]);
       setEdges3D([
-        { from: "A", to: "B", dashed: true }, { from: "B", to: "C" }, { from: "C", to: "D" }, { from: "D", to: "A", dashed: true },
-        { from: "A'", to: "B'" }, { from: "B'", to: "C'" }, { from: "C'", to: "D'" }, { from: "D'", to: "A'" },
-        { from: "A", to: "A'", dashed: true }, { from: "B", to: "B'" }, { from: "C", to: "C'" }, { from: "D", to: "D'" },
+        { from: "A", to: "B", dashed: true },
+        { from: "B", to: "C" },
+        { from: "C", to: "D" },
+        { from: "D", to: "A", dashed: true },
+        { from: "A'", to: "B'" },
+        { from: "B'", to: "C'" },
+        { from: "C'", to: "D'" },
+        { from: "D'", to: "A'" },
+        { from: "A", to: "A'", dashed: true },
+        { from: "B", to: "B'" },
+        { from: "C", to: "C'" },
+        { from: "D", to: "D'" },
       ]);
     } else if (kind === "SPHERE") {
       const center = { name: "I", x: 0, y: 0, z: 0 };
@@ -902,9 +962,11 @@ export default function AdvancedModes({
   if (mode === "DERIV" || mode === "MENSURATION") {
     return <MensurationModes mode={mode} angleMode={angleMode} />;
   }
-
   if (mode === "CAS") return <CasAlgebraMode />;
   if (mode === "SURVEY3D") return <FunctionSurvey3DMode angleMode={angleMode} />;
+  if (mode === "CALC_APP") return <CalculusAppMode angleMode={angleMode} />;
+  if (mode === "OXYZ_PRO") return <OxyzProMode />;
+  if (mode === "SEQ_EXP") return <SeqExpMode />;
 
   return (
     <section className={styles.workspaceCard}>
@@ -933,18 +995,32 @@ export default function AdvancedModes({
                 type="button"
                 className={styles.modeBtn}
                 onClick={() => {
-                  const a = Number(z1Re) || 0, b = Number(z1Im) || 0, c = Number(z2Re) || 0, d = Number(z2Im) || 0;
+                  const a = Number(z1Re) || 0;
+                  const b = Number(z1Im) || 0;
+                  const c = Number(z2Re) || 0;
+                  const d = Number(z2Im) || 0;
                   if (op === "POLAR") {
-                    setComplexOut(`z₁ = ${formatComplex({ re: a, im: b })}\nDạng cực: ${formatComplexPolar({ re: a, im: b }, angleMode)}\nLiên hợp: ${formatComplex({ re: a, im: -b })}`);
+                    setComplexOut(
+                      `z₁ = ${formatComplex({ re: a, im: b })}\nDạng cực: ${formatComplexPolar(
+                        { re: a, im: b },
+                        angleMode
+                      )}\nLiên hợp: ${formatComplex({ re: a, im: -b })}`
+                    );
                     return;
                   }
                   const denom = c * c + d * d;
-                  if (op === "/" && denom === 0) { setComplexOut("Math ERROR"); return; }
+                  if (op === "/" && denom === 0) {
+                    setComplexOut("Math ERROR");
+                    return;
+                  }
                   const r =
-                    op === "+" ? { re: a + c, im: b + d } :
-                    op === "-" ? { re: a - c, im: b - d } :
-                    op === "*" ? { re: a * c - b * d, im: a * d + b * c } :
-                    { re: (a * c + b * d) / denom, im: (b * c - a * d) / denom };
+                    op === "+"
+                      ? { re: a + c, im: b + d }
+                      : op === "-"
+                      ? { re: a - c, im: b - d }
+                      : op === "*"
+                      ? { re: a * c - b * d, im: a * d + b * c }
+                      : { re: (a * c + b * d) / denom, im: (b * c - a * d) / denom };
                   setComplexOut(`KQ = ${formatComplex(r)}\nCực = ${formatComplexPolar(r, angleMode)}`);
                 }}
               >
@@ -956,12 +1032,10 @@ export default function AdvancedModes({
         </div>
       )}
 
-      {/* POLY: ĐA THỨC BẬC CAO 2–10 (CAS + HORNER + GALOIS + ABERTH-EHRLICH) */}
+      {/* POLY: ĐA THỨC BẬC CAO 2–10 (CAS + HORNER + GALOIS + VIÈTE) */}
       {mode === "POLY" && (
         <div className={styles.wsBody}>
-          <div className={styles.wsTitle}>
-            Giải PT Đa thức (Bậc 2–10)
-          </div>
+          <div className={styles.wsTitle}>Giải PT Đa thức (Bậc 2–10)</div>
 
           <div className={styles.modeRow}>
             {[2, 3, 4, 5, 6].map((d) => (
@@ -971,6 +1045,7 @@ export default function AdvancedModes({
                 className={`${styles.modeBtn} ${polyDeg === d ? styles.modeBtnOn : ""}`}
                 onClick={() => {
                   setPolyDeg(d);
+                  if (d !== 2 && polyView === "VIETE") setPolyView("SOLVE");
                   setPolyOut("");
                 }}
               >
@@ -985,6 +1060,7 @@ export default function AdvancedModes({
                 const v = Number(e.target.value);
                 if (v >= 7 && v <= 10) {
                   setPolyDeg(v);
+                  if (polyView === "VIETE") setPolyView("SOLVE");
                   setPolyOut("");
                 }
               }}
@@ -1050,7 +1126,13 @@ export default function AdvancedModes({
             })}
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1.25fr", gap: "5px" }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: polyDeg === 2 ? "1fr 1.15fr 0.7fr" : "1fr 1.25fr",
+              gap: "5px",
+            }}
+          >
             <button
               type="button"
               className={`${styles.modeBtn} ${polyOut && polyView === "SOLVE" ? styles.modeBtnOn : ""}`}
@@ -1060,7 +1142,7 @@ export default function AdvancedModes({
                 setPolyOut(formatHighPolyReport(rep));
               }}
             >
-              Giải phương trình
+              Giải PT
             </button>
             <button
               type="button"
@@ -1073,7 +1155,97 @@ export default function AdvancedModes({
             >
               Nhân tử • Horner • Galois
             </button>
+            {polyDeg === 2 && (
+              <button
+                type="button"
+                className={`${styles.modeBtn} ${polyView === "VIETE" ? styles.modeBtnOn : ""}`}
+                onClick={() => {
+                  setPolyView("VIETE");
+                  setPolyOut(
+                    computeVieteQuadratic(
+                      polyC[0] ?? "0",
+                      polyC[1] ?? "0",
+                      polyC[2] ?? "0",
+                      vieteExpr
+                    )
+                  );
+                }}
+              >
+                Viète
+              </button>
+            )}
           </div>
+
+          {polyDeg === 2 && polyView === "VIETE" && (
+            <>
+              <div className={styles.modeRow}>
+                <span>A =</span>
+                <input
+                  className={styles.modeInput}
+                  placeholder="VD: x1^2 + x2^2 + (1/2)x1 + (1/2)x2"
+                  value={vieteExpr}
+                  onChange={(e) => setVieteExpr(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      setPolyOut(
+                        computeVieteQuadratic(
+                          polyC[0] ?? "0",
+                          polyC[1] ?? "0",
+                          polyC[2] ?? "0",
+                          vieteExpr
+                        )
+                      );
+                    }
+                  }}
+                />
+                <button
+                  type="button"
+                  className={styles.modeBtn}
+                  onClick={() =>
+                    setPolyOut(
+                      computeVieteQuadratic(
+                        polyC[0] ?? "0",
+                        polyC[1] ?? "0",
+                        polyC[2] ?? "0",
+                        vieteExpr
+                      )
+                    )
+                  }
+                >
+                  Tính A
+                </button>
+              </div>
+              <div className={styles.modeRow}>
+                <span style={{ fontSize: "10px", color: "#475569", fontWeight: 700 }}>Mẫu TS10:</span>
+                {(
+                  [
+                    { lbl: "TS10 2025", a: "2", b: "-7", c: "4", expr: "x1*(3*x2 + x1) + x2^2" },
+                    { lbl: "TS10 2026", a: "2", b: "-3", c: "-4", expr: "x1^2 + x2^2 + (1/2)*x1 + (1/2)*x2" },
+                    { lbl: "1/x₁+1/x₂", a: "2", b: "-7", c: "4", expr: "1/x1 + 1/x2" },
+                    { lbl: "|x₁−x₂|", a: "2", b: "-7", c: "4", expr: "|x1 - x2|" },
+                  ] as const
+                ).map((m) => (
+                  <button
+                    key={m.lbl}
+                    type="button"
+                    className={styles.modeBtn}
+                    style={{ fontSize: "10px", padding: "2px 5px" }}
+                    onClick={() => {
+                      const next = [...polyC];
+                      next[0] = m.a;
+                      next[1] = m.b;
+                      next[2] = m.c;
+                      setPolyC(next);
+                      setVieteExpr(m.expr);
+                      setPolyOut(computeVieteQuadratic(m.a, m.b, m.c, m.expr));
+                    }}
+                  >
+                    {m.lbl}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
 
           {polyOut && (
             <div className={styles.modeResultBox} style={{ whiteSpace: "pre-wrap" }}>
@@ -1081,7 +1253,7 @@ export default function AdvancedModes({
             </div>
           )}
 
-          {/* Mẫu thử nhanh bậc 5–6 (đặt gọn phía dưới để không rối mắt học sinh cấp 2, 3) */}
+          {/* Mẫu thử nhanh bậc 5–6 */}
           <div className={styles.modeRow} style={{ marginTop: "2px" }}>
             <span style={{ fontSize: "10px", color: "#475569", fontWeight: 700 }}>Mẫu bậc cao:</span>
             {(
@@ -1102,8 +1274,12 @@ export default function AdvancedModes({
                   while (padded.length < 11) padded.push("0");
                   setPolyDeg(preset.deg);
                   setPolyC(padded);
+                  const nextView = polyView === "CAS" ? "CAS" : "SOLVE";
+                  setPolyView(nextView);
                   const rep = solveHighDegreePoly(preset.c.slice());
-                  setPolyOut(formatHighPolyReport(rep));
+                  setPolyOut(
+                    nextView === "CAS" ? formatHighPolyAnalysis(rep) : formatHighPolyReport(rep)
+                  );
                 }}
               >
                 {preset.label}
@@ -1123,7 +1299,11 @@ export default function AdvancedModes({
                 key={n}
                 type="button"
                 className={`${styles.modeBtn} ${sysN === n ? styles.modeBtnOn : ""}`}
-                onClick={() => setSysN(n)}
+                onClick={() => {
+                  setSysN(n);
+                  setSysSol(null);
+                  setSysOut("");
+                }}
               >
                 Hệ {n} ẩn
               </button>
@@ -1158,12 +1338,16 @@ export default function AdvancedModes({
               );
               const res = solveLinearSystem(aug);
               if (res.status === "NONE") {
+                setSysSol(null);
                 setSysOut("Hệ phương trình vô nghiệm.");
               } else if (res.status === "INFINITE") {
+                setSysSol(null);
                 setSysOut("Hệ phương trình có vô số nghiệm.");
               } else {
+                const sols = res.solutions ?? [];
+                setSysSol(sols);
                 const names = ["x", "y", "z", "t"];
-                const lines = (res.solutions ?? []).map((v, i) => {
+                const lines = sols.map((v, i) => {
                   const ex = evaluateExpression(String(v), angleMode, vars).exact;
                   return `${names[i] ?? `x${i + 1}`} = ${
                     ex ? `${ex.plain}  (≈ ${formatDecimal(v)})` : formatDecimal(v)
@@ -1176,6 +1360,40 @@ export default function AdvancedModes({
             Giải hệ phương trình
           </button>
           {sysOut && <div className={styles.modeResultBox}>{sysOut}</div>}
+
+          {sysSol && sysSol.length >= sysN && (
+            <div style={{ display: "flex", flexDirection: "column", gap: "5px", marginTop: "4px" }}>
+              <div className={styles.modeRow}>
+                <span style={{ fontSize: "11px", fontWeight: 700, color: "#004d95" }}>
+                  Tính nhanh T =
+                </span>
+                {Array.from({ length: sysN }, (_, i) => (
+                  <React.Fragment key={`se-${i}`}>
+                    {i > 0 && <span>+</span>}
+                    <input
+                      className={styles.modeInput}
+                      style={{ maxWidth: 48 }}
+                      value={sysEvalC[i] ?? "0"}
+                      onChange={(e) => {
+                        const next = [...sysEvalC];
+                        next[i] = e.target.value;
+                        setSysEvalC(next);
+                      }}
+                    />
+                    <span>{["x", "y", "z", "t"][i]}</span>
+                  </React.Fragment>
+                ))}
+              </div>
+              <div className={styles.modeResultBox}>
+                {`⇒ T = ${formatDecimal(
+                  Array.from(
+                    { length: sysN },
+                    (_, i) => (Number(sysEvalC[i]) || 0) * (sysSol[i] ?? 0)
+                  ).reduce((s, v) => s + v, 0)
+                )}`}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
@@ -1234,55 +1452,148 @@ export default function AdvancedModes({
         </div>
       )}
 
-      {/* SYSTEM OF 2D INEQUALITIES & FEASIBLE REGION */}
+      {/* SYSTEM OF 2D INEQUALITIES & FEASIBLE REGION (HỖ TRỢ SỐ THẬP PHÂN & TỐI ƯU NGUYÊN) */}
       {mode === "INEQ2D" &&
         (() => {
-          const res2D = solveLinearIneq2D(ineqs2D, 50);
-          const pVal = Number(objP) || 0;
-          const qVal = Number(objQ) || 0;
+          const parseDec = (s: string) => {
+            const v = Number(s.trim().replace(",", ".").replace("−", "-"));
+            return Number.isFinite(v) ? v : 0;
+          };
+          const numIneqs: LinearIneq2D[] = ineqs2D.map((iq) => ({
+            a: parseDec(iq.a),
+            b: parseDec(iq.b),
+            op: iq.op,
+            c: parseDec(iq.c),
+          }));
+
+          const maxC = numIneqs.reduce((m, iq) => {
+            const denom = Math.max(Math.abs(iq.a), Math.abs(iq.b), 0.1);
+            return Math.max(m, Math.abs(iq.c) / denom);
+          }, 10);
+          const bound = Math.max(50, Math.ceil(maxC * 2.5));
+          const res2D = solveLinearIneq2D(numIneqs, bound);
+
+          const pVal = parseDec(objP);
+          const qVal = parseDec(objQ);
           const evalVerts = res2D.realVertices.map((v, idx) => ({
+            x: v.x,
+            y: v.y,
             label: `M${idx + 1}(${formatDecimal(v.x)}; ${formatDecimal(v.y)})`,
             fVal: pVal * v.x + qVal * v.y,
           }));
           const maxF = evalVerts.reduce((m, v) => Math.max(m, v.fVal), -Infinity);
           const minF = evalVerts.reduce((m, v) => Math.min(m, v.fVal), Infinity);
 
+          const maxVertCoord = res2D.realVertices.reduce(
+            (m, v) => Math.max(m, Math.abs(v.x), Math.abs(v.y)),
+            8
+          );
+          const plotRange = Math.max(10, Math.ceil(maxVertCoord * 1.2));
+
+          // Dùng object bọc để tránh lỗi hẹp kiểu (closure narrowing) của TypeScript strict
+          const bestInt: {
+            max: { x: number; y: number; f: number } | null;
+            min: { x: number; y: number; f: number } | null;
+          } = { max: null, min: null };
+
+          if (ineq2DIntOnly && !res2D.empty && !res2D.unbounded && res2D.realVertices.length > 0) {
+            const satisfiesAll = (x: number, y: number) =>
+              numIneqs.every((iq) => {
+                const lhs = iq.a * x + iq.b * y;
+                if (iq.op === "<=") return lhs <= iq.c + 1e-9;
+                if (iq.op === ">=") return lhs >= iq.c - 1e-9;
+                if (iq.op === "<") return lhs < iq.c - 1e-9;
+                return lhs > iq.c + 1e-9;
+              });
+
+            const minX = Math.floor(Math.min(...res2D.realVertices.map((v) => v.x)));
+            const maxX = Math.ceil(Math.max(...res2D.realVertices.map((v) => v.x)));
+            const minY = Math.floor(Math.min(...res2D.realVertices.map((v) => v.y)));
+            const maxY = Math.ceil(Math.max(...res2D.realVertices.map((v) => v.y)));
+
+            const testPoint = (x: number, y: number) => {
+              if (!satisfiesAll(x, y)) return;
+              const f = pVal * x + qVal * y;
+              if (!bestInt.max || f > bestInt.max.f) bestInt.max = { x, y, f };
+              if (!bestInt.min || f < bestInt.min.f) bestInt.min = { x, y, f };
+            };
+
+            if ((maxX - minX + 1) * (maxY - minY + 1) <= 60000) {
+              for (let x = minX; x <= maxX; x++) {
+                for (let y = minY; y <= maxY; y++) testPoint(x, y);
+              }
+            } else {
+              for (const v of res2D.realVertices) {
+                const bx = Math.round(v.x);
+                const by = Math.round(v.y);
+                for (let dx = -15; dx <= 15; dx++) {
+                  for (let dy = -15; dy <= 15; dy++) testPoint(bx + dx, by + dy);
+                }
+              }
+            }
+          }
+
           return (
             <div className={styles.wsBody}>
-              <div className={styles.wsTitle}>Hệ bất phương trình 2 ẩn & Vẽ miền nghiệm</div>
+              <div className={styles.wsTitle}>
+                Hệ bất phương trình 2 ẩn &amp; Quy hoạch tuyến tính
+              </div>
+              <div className={styles.modeRow}>
+                <span style={{ fontSize: "10.5px", color: "#475569", fontWeight: 700 }}>
+                  Mẫu đề:
+                </span>
+                <button
+                  type="button"
+                  className={styles.modeBtn}
+                  style={{ fontSize: "10.5px", padding: "2px 6px" }}
+                  onClick={() => {
+                    setIneqs2D([
+                      { a: "1", b: "0", op: ">=", c: "0" },
+                      { a: "0", b: "1", op: ">=", c: "0" },
+                      { a: "2", b: "3", op: "<=", c: "165" },
+                      { a: "1", b: "2", op: "<=", c: "100" },
+                    ]);
+                    setObjP("30");
+                    setObjQ("50");
+                    setIneq2DIntOnly(true);
+                  }}
+                >
+                  THPT 2025: Nước chanh &amp; Khoai chiên
+                </button>
+              </div>
+
               {ineqs2D.map((iq, idx) => (
                 <div key={idx} className={styles.modeRow}>
                   <input
                     className={styles.modeInput}
                     value={iq.a}
-                    onChange={(e) => {
-                      const next = ineqs2D.map((item, i) =>
-                        i === idx ? { ...item, a: Number(e.target.value) || 0 } : item
-                      );
-                      setIneqs2D(next);
-                    }}
+                    onChange={(e) =>
+                      setIneqs2D(
+                        ineqs2D.map((item, i) => (i === idx ? { ...item, a: e.target.value } : item))
+                      )
+                    }
                   />
                   <span>x +</span>
                   <input
                     className={styles.modeInput}
                     value={iq.b}
-                    onChange={(e) => {
-                      const next = ineqs2D.map((item, i) =>
-                        i === idx ? { ...item, b: Number(e.target.value) || 0 } : item
-                      );
-                      setIneqs2D(next);
-                    }}
+                    onChange={(e) =>
+                      setIneqs2D(
+                        ineqs2D.map((item, i) => (i === idx ? { ...item, b: e.target.value } : item))
+                      )
+                    }
                   />
                   <span>y</span>
                   <select
                     className={styles.modeInput}
                     value={iq.op}
-                    onChange={(e) => {
-                      const next = ineqs2D.map((item, i) =>
-                        i === idx ? { ...item, op: e.target.value as IneqOp } : item
-                      );
-                      setIneqs2D(next);
-                    }}
+                    onChange={(e) =>
+                      setIneqs2D(
+                        ineqs2D.map((item, i) =>
+                          i === idx ? { ...item, op: e.target.value as IneqOp } : item
+                        )
+                      )
+                    }
                   >
                     <option value="<=">≤</option>
                     <option value=">=">≥</option>
@@ -1292,12 +1603,11 @@ export default function AdvancedModes({
                   <input
                     className={styles.modeInput}
                     value={iq.c}
-                    onChange={(e) => {
-                      const next = ineqs2D.map((item, i) =>
-                        i === idx ? { ...item, c: Number(e.target.value) || 0 } : item
-                      );
-                      setIneqs2D(next);
-                    }}
+                    onChange={(e) =>
+                      setIneqs2D(
+                        ineqs2D.map((item, i) => (i === idx ? { ...item, c: e.target.value } : item))
+                      )
+                    }
                   />
                   <button
                     type="button"
@@ -1312,20 +1622,46 @@ export default function AdvancedModes({
                 <button
                   type="button"
                   className={styles.modeBtn}
-                  onClick={() => setIneqs2D([...ineqs2D, { a: 1, b: 1, op: "<=", c: 4 }])}
+                  onClick={() => setIneqs2D([...ineqs2D, { a: "1", b: "1", op: "<=", c: "4" }])}
                 >
                   + Thêm BPT
                 </button>
-                <span>Hàm mục tiêu F =</span>
-                <input className={styles.modeInput} value={objP} onChange={(e) => setObjP(e.target.value)} />
+                <span>F =</span>
+                <input
+                  className={styles.modeInput}
+                  style={{ maxWidth: 52 }}
+                  value={objP}
+                  onChange={(e) => setObjP(e.target.value)}
+                />
                 <span>x +</span>
-                <input className={styles.modeInput} value={objQ} onChange={(e) => setObjQ(e.target.value)} />
+                <input
+                  className={styles.modeInput}
+                  style={{ maxWidth: 52 }}
+                  value={objQ}
+                  onChange={(e) => setObjQ(e.target.value)}
+                />
                 <span>y</span>
+                <label
+                  style={{
+                    fontSize: "11px",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 4,
+                    fontWeight: 600,
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={ineq2DIntOnly}
+                    onChange={(e) => setIneq2DIntOnly(e.target.checked)}
+                  />
+                  Nghiệm nguyên (x, y ∈ ℤ)
+                </label>
               </div>
 
-              <Ineq2DCanvas ineqs={ineqs2D} result={res2D} range={10} />
+              <Ineq2DCanvas ineqs={numIneqs} result={res2D} range={plotRange} />
 
-              <div className={styles.modeResultBox}>
+              <div className={styles.modeResultBox} style={{ whiteSpace: "pre-wrap" }}>
                 {res2D.empty
                   ? "Miền nghiệm rỗng (hệ vô nghiệm)."
                   : [
@@ -1335,9 +1671,17 @@ export default function AdvancedModes({
                       ...evalVerts.map(
                         (v) =>
                           `• ${v.label} ⇒ F = ${formatDecimal(v.fVal)}${
-                            !res2D.unbounded && v.fVal === maxF ? "  [MAX]" : ""
-                          }${!res2D.unbounded && v.fVal === minF ? "  [MIN]" : ""}`
+                            !res2D.unbounded && Math.abs(v.fVal - maxF) < 1e-9 ? "  [MAX]" : ""
+                          }${!res2D.unbounded && Math.abs(v.fVal - minF) < 1e-9 ? "  [MIN]" : ""}`
                       ),
+                      ...(ineq2DIntOnly && bestInt.max && bestInt.min
+                        ? [
+                            "",
+                            "Tối ưu trên tập nghiệm nguyên (x, y ∈ ℤ):",
+                            `• MAX nguyên = ${formatDecimal(bestInt.max.f)} tại (${bestInt.max.x}; ${bestInt.max.y})`,
+                            `• MIN nguyên = ${formatDecimal(bestInt.min.f)} tại (${bestInt.min.x}; ${bestInt.min.y})`,
+                          ]
+                        : []),
                     ].join("\n")}
               </div>
             </div>
@@ -1347,8 +1691,14 @@ export default function AdvancedModes({
       {/* TABLE */}
       {mode === "TABLE" &&
         (() => {
-          const maxFx = tblRows.reduce((m, r) => (Number.isFinite(r.fx) ? Math.max(m, r.fx) : m), -Infinity);
-          const minFx = tblRows.reduce((m, r) => (Number.isFinite(r.fx) ? Math.min(m, r.fx) : m), Infinity);
+          const maxFx = tblRows.reduce(
+            (m, r) => (Number.isFinite(r.fx) ? Math.max(m, r.fx) : m),
+            -Infinity
+          );
+          const minFx = tblRows.reduce(
+            (m, r) => (Number.isFinite(r.fx) ? Math.min(m, r.fx) : m),
+            Infinity
+          );
           return (
             <div className={styles.wsBody}>
               <div className={styles.wsTitle}>Bảng giá trị hàm số f(x), g(x) (Tự tô MAX / MIN)</div>
@@ -1371,8 +1721,11 @@ export default function AdvancedModes({
                   type="button"
                   className={styles.modeBtn}
                   onClick={() => {
-                    const st = Number(tblS), en = Number(tblE), sp = Number(tblSt);
-                    if (!Number.isFinite(st) || !Number.isFinite(en) || !Number.isFinite(sp) || sp <= 0) return;
+                    const st = Number(tblS);
+                    const en = Number(tblE);
+                    const sp = Number(tblSt);
+                    if (!Number.isFinite(st) || !Number.isFinite(en) || !Number.isFinite(sp) || sp <= 0)
+                      return;
                     const rows: Array<{ x: number; fx: number; gx: number }> = [];
                     for (let k = 0; k < 200; k++) {
                       const xv = Number((st + k * sp).toPrecision(10));
@@ -1407,7 +1760,15 @@ export default function AdvancedModes({
                       {tblRows.map((r, idx) => (
                         <tr key={idx}>
                           <td>{formatDecimal(r.x)}</td>
-                          <td className={r.fx === maxFx ? styles.cellMax : r.fx === minFx ? styles.cellMin : ""}>
+                          <td
+                            className={
+                              r.fx === maxFx
+                                ? styles.cellMax
+                                : r.fx === minFx
+                                ? styles.cellMin
+                                : ""
+                            }
+                          >
                             {Number.isFinite(r.fx) ? formatDecimal(r.fx) : "ERR"}
                           </td>
                           <td>{Number.isFinite(r.gx) ? formatDecimal(r.gx) : "—"}</td>
@@ -1493,7 +1854,9 @@ export default function AdvancedModes({
                     Array.from({ length: matN }, (_, c) => Number(matB[r]?.[c] ?? "0") || 0)
                   );
                   const fmt = (M: number[][]) =>
-                    M.map((row) => "[ " + row.map((v) => formatDecimal(v).padStart(7, " ")).join(" ") + " ]").join("\n");
+                    M.map(
+                      (row) => "[ " + row.map((v) => formatDecimal(v).padStart(7, " ")).join(" ") + " ]"
+                    ).join("\n");
                   if (op === "DET") setMatOut(`det(A) = ${formatDecimal(matDet(A))}`);
                   else if (op === "INV") {
                     const inv = matInverse(A);
@@ -1504,7 +1867,17 @@ export default function AdvancedModes({
                   else setMatOut(`A × B =\n${fmt(matMul(A, B))}`);
                 }}
               >
-                {op === "DET" ? "det(A)" : op === "INV" ? "A⁻¹" : op === "TRANS" ? "Aᵀ" : op === "ADD" ? "A+B" : op === "SUB" ? "A−B" : "A×B"}
+                {op === "DET"
+                  ? "det(A)"
+                  : op === "INV"
+                  ? "A⁻¹"
+                  : op === "TRANS"
+                  ? "Aᵀ"
+                  : op === "ADD"
+                  ? "A+B"
+                  : op === "SUB"
+                  ? "A−B"
+                  : "A×B"}
               </button>
             ))}
           </div>
@@ -1527,7 +1900,9 @@ export default function AdvancedModes({
                   Array.from({ length: matN }, (_, c) => Number(matB[r]?.[c] ?? "0") || 0)
                 );
                 const fmt = (M: number[][]) =>
-                  M.map((row) => "[ " + row.map((v) => formatDecimal(v).padStart(7, " ")).join(" ") + " ]").join("\n");
+                  M.map(
+                    (row) => "[ " + row.map((v) => formatDecimal(v).padStart(7, " ")).join(" ") + " ]"
+                  ).join("\n");
                 try {
                   const res = evaluateMatrixExpr(matExpr, A, B);
                   setMatOut(
@@ -1551,7 +1926,7 @@ export default function AdvancedModes({
       {/* VECTOR 2D & 3D */}
       {mode === "VECTOR" && (
         <div className={styles.wsBody}>
-          <div className={styles.wsTitle}>Vectơ 2 chiều (Oxy) & 3 chiều (Oxyz)</div>
+          <div className={styles.wsTitle}>Vectơ 2 chiều (Oxy) &amp; 3 chiều (Oxyz)</div>
           <div className={styles.modeRow}>
             <button
               type="button"
@@ -1624,11 +1999,15 @@ export default function AdvancedModes({
                   [
                     `u + v = (${formatDecimal(ux + vx)} ; ${formatDecimal(uy + vy)})`,
                     `u − v = (${formatDecimal(ux - vx)} ; ${formatDecimal(uy - vy)})`,
-                    `Tích vô hướng u · v = ${formatDecimal(dot)}${Math.abs(dot) < 1e-9 ? "  (u ⊥ v)" : ""}`,
+                    `Tích vô hướng u · v = ${formatDecimal(dot)}${
+                      Math.abs(dot) < 1e-9 ? "  (u ⊥ v)" : ""
+                    }`,
                     `|u| = ${formatDecimal(lenU)}  |  |v| = ${formatDecimal(lenV)}`,
                     `Góc ∠(u, v) = ${formatDecimal(ang)}${unit}`,
                     `Định thức [u, v] = ${formatDecimal(det2)}${
-                      Math.abs(det2) < 1e-9 ? "  (Cùng phương)" : `  ⇒ S(Δ) = ${formatDecimal(Math.abs(det2) / 2)}`
+                      Math.abs(det2) < 1e-9
+                        ? "  (Cùng phương)"
+                        : `  ⇒ S(Δ) = ${formatDecimal(Math.abs(det2) / 2)}`
                     }`,
                   ].join("\n")
                 );
@@ -1641,7 +2020,9 @@ export default function AdvancedModes({
                   [
                     `u + v = (${formatDecimal(ux + vx)} ; ${formatDecimal(uy + vy)} ; ${formatDecimal(uz + vz)})`,
                     `u − v = (${formatDecimal(ux - vx)} ; ${formatDecimal(uy - vy)} ; ${formatDecimal(uz - vz)})`,
-                    `Tích vô hướng u · v = ${formatDecimal(dot)}${Math.abs(dot) < 1e-9 ? "  (u ⊥ v)" : ""}`,
+                    `Tích vô hướng u · v = ${formatDecimal(dot)}${
+                      Math.abs(dot) < 1e-9 ? "  (u ⊥ v)" : ""
+                    }`,
                     `Tích có hướng u × v = (${formatDecimal(cx)} ; ${formatDecimal(cy)} ; ${formatDecimal(cz)})`,
                     `|u| = ${formatDecimal(lenU)}  |  |v| = ${formatDecimal(lenV)}  |  |u × v| = ${formatDecimal(lenC)}`,
                     `Diện tích Δ tạo bởi u, v: S = ${formatDecimal(lenC / 2)}`,
@@ -1739,9 +2120,28 @@ export default function AdvancedModes({
           const grouped =
             statsTab === "GROUPED" ? computeGroupedStats(parsedGrpRows) : null;
 
+          const sortedGrp = [...parsedGrpRows].sort((u, v) => u.a - v.a);
+          const grpRangeR =
+            sortedGrp.length > 0
+              ? sortedGrp[sortedGrp.length - 1]!.b - sortedGrp[0]!.a
+              : 0;
+          const findQuartileGroup = (ratio: number): string => {
+            if (!grouped || sortedGrp.length === 0) return "—";
+            const target = ratio * grouped.n;
+            let acc = 0;
+            for (const row of sortedGrp) {
+              acc += row.freq;
+              if (acc >= target - 1e-9) {
+                return `[${formatDecimal(row.a)}; ${formatDecimal(row.b)})`;
+              }
+            }
+            const last = sortedGrp[sortedGrp.length - 1]!;
+            return `[${formatDecimal(last.a)}; ${formatDecimal(last.b)})`;
+          };
+
           return (
             <div className={styles.wsBody}>
-              <div className={styles.wsTitle}>Thống kê (Không ghép nhóm & Ghép nhóm)</div>
+              <div className={styles.wsTitle}>Thống kê (Không ghép nhóm &amp; Ghép nhóm)</div>
               <div className={styles.modeRow}>
                 <button
                   type="button"
@@ -1803,7 +2203,9 @@ export default function AdvancedModes({
                         className={styles.modeInput}
                         value={row.x}
                         onChange={(e) =>
-                          setFreqRows(freqRows.map((r, i) => (i === idx ? { ...r, x: e.target.value } : r)))
+                          setFreqRows(
+                            freqRows.map((r, i) => (i === idx ? { ...r, x: e.target.value } : r))
+                          )
                         }
                       />
                       <span>n{idx + 1} =</span>
@@ -1811,7 +2213,9 @@ export default function AdvancedModes({
                         className={styles.modeInput}
                         value={row.freq}
                         onChange={(e) =>
-                          setFreqRows(freqRows.map((r, i) => (i === idx ? { ...r, freq: e.target.value } : r)))
+                          setFreqRows(
+                            freqRows.map((r, i) => (i === idx ? { ...r, freq: e.target.value } : r))
+                          )
                         }
                       />
                       <button
@@ -1918,7 +2322,8 @@ export default function AdvancedModes({
                   <div className={styles.modeResultBox}>
                     {grouped
                       ? [
-                          `Cỡ mẫu n = ${grouped.n}`,
+                          `Cỡ mẫu n = ${grouped.n}  |  Khoảng biến thiên R = ${formatDecimal(grpRangeR)}`,
+                          `Nhóm chứa: Q₁ ∈ ${findQuartileGroup(0.25)}  |  Mₑ ∈ ${findQuartileGroup(0.5)}  |  Q₃ ∈ ${findQuartileGroup(0.75)}`,
                           `Số trung bình x̄ = ${formatDecimal(grouped.mean)}`,
                           `Mốt Mₒ = ${formatDecimal(grouped.mode)}`,
                           `Tứ phân vị: Q₁ = ${formatDecimal(grouped.q1)}  |  Mₑ (Q₂) = ${formatDecimal(grouped.median)}  |  Q₃ = ${formatDecimal(grouped.q3)}`,
@@ -2111,9 +2516,7 @@ export default function AdvancedModes({
               type="button"
               className={styles.modeBtn}
               onClick={() =>
-                setTrigOut(
-                  solveTrigEquation(trigFn, trigA, trigB, trigM, "0", "2π", true, true)
-                )
+                setTrigOut(solveTrigEquation(trigFn, trigA, trigB, trigM, "0", "2π", true, true))
               }
             >
               Giải PT (tìm họ nghiệm)
@@ -2186,7 +2589,9 @@ export default function AdvancedModes({
                     return [
                       ...genBlock,
                       "",
-                      `Nghiệm thuộc ${trigIncMin ? "[" : "("}${trigMin}; ${trigMax}${trigIncMax ? "]" : ")"} (${trigOut.intervalRoots.length} nghiệm):`,
+                      `Nghiệm thuộc ${trigIncMin ? "[" : "("}${trigMin}; ${trigMax}${
+                        trigIncMax ? "]" : ")"
+                      } (${trigOut.intervalRoots.length} nghiệm):`,
                       trigOut.intervalRoots.length === 0
                         ? "• Không có nghiệm nào trong miền đã chọn."
                         : trigOut.intervalRoots
@@ -2285,7 +2690,7 @@ export default function AdvancedModes({
 
           return (
             <div className={styles.wsBody}>
-              <div className={styles.wsTitle}>Hình học trực quan 2D & 3D (Xoay 360°)</div>
+              <div className={styles.wsTitle}>Hình học trực quan 2D &amp; 3D (Xoay 360°)</div>
               <div className={styles.modeRow}>
                 <button
                   type="button"
@@ -2306,10 +2711,18 @@ export default function AdvancedModes({
               {geoTab === "2D" ? (
                 <>
                   <div className={styles.modeRow}>
-                    <button type="button" className={styles.modeBtn} onClick={() => applyPreset2D(3)}>Tam giác</button>
-                    <button type="button" className={styles.modeBtn} onClick={() => applyPreset2D(4)}>Tứ giác</button>
-                    <button type="button" className={styles.modeBtn} onClick={() => applyPreset2D(5)}>Ngũ giác</button>
-                    <button type="button" className={styles.modeBtn} onClick={() => applyPreset2D(6)}>Lục giác</button>
+                    <button type="button" className={styles.modeBtn} onClick={() => applyPreset2D(3)}>
+                      Tam giác
+                    </button>
+                    <button type="button" className={styles.modeBtn} onClick={() => applyPreset2D(4)}>
+                      Tứ giác
+                    </button>
+                    <button type="button" className={styles.modeBtn} onClick={() => applyPreset2D(5)}>
+                      Ngũ giác
+                    </button>
+                    <button type="button" className={styles.modeBtn} onClick={() => applyPreset2D(6)}>
+                      Lục giác
+                    </button>
                     <button
                       type="button"
                       className={styles.modeBtn}
@@ -2336,7 +2749,11 @@ export default function AdvancedModes({
                         className={styles.modeInput}
                         value={pt.x}
                         onChange={(e) =>
-                          setPts2D(pts2D.map((p, i) => (i === idx ? { ...p, x: Number(e.target.value) || 0 } : p)))
+                          setPts2D(
+                            pts2D.map((p, i) =>
+                              i === idx ? { ...p, x: Number(e.target.value) || 0 } : p
+                            )
+                          )
                         }
                       />
                       <span>y:</span>
@@ -2344,7 +2761,11 @@ export default function AdvancedModes({
                         className={styles.modeInput}
                         value={pt.y}
                         onChange={(e) =>
-                          setPts2D(pts2D.map((p, i) => (i === idx ? { ...p, y: Number(e.target.value) || 0 } : p)))
+                          setPts2D(
+                            pts2D.map((p, i) =>
+                              i === idx ? { ...p, y: Number(e.target.value) || 0 } : p
+                            )
+                          )
                         }
                       />
                       <button
@@ -2363,12 +2784,24 @@ export default function AdvancedModes({
               ) : (
                 <>
                   <div className={styles.modeRow}>
-                    <button type="button" className={styles.modeBtn} onClick={() => applyPreset3D("PYR4")}>Chóp S.ABCD</button>
-                    <button type="button" className={styles.modeBtn} onClick={() => applyPreset3D("TETRA")}>Tứ diện</button>
-                    <button type="button" className={styles.modeBtn} onClick={() => applyPreset3D("PRISM")}>Lăng trụ</button>
-                    <button type="button" className={styles.modeBtn} onClick={() => applyPreset3D("BOX")}>Hình hộp CN</button>
-                    <button type="button" className={styles.modeBtn} onClick={() => applyPreset3D("CUBE")}>Lập phương</button>
-                    <button type="button" className={styles.modeBtn} onClick={() => applyPreset3D("SPHERE")}>Mặt cầu</button>
+                    <button type="button" className={styles.modeBtn} onClick={() => applyPreset3D("PYR4")}>
+                      Chóp S.ABCD
+                    </button>
+                    <button type="button" className={styles.modeBtn} onClick={() => applyPreset3D("TETRA")}>
+                      Tứ diện
+                    </button>
+                    <button type="button" className={styles.modeBtn} onClick={() => applyPreset3D("PRISM")}>
+                      Lăng trụ
+                    </button>
+                    <button type="button" className={styles.modeBtn} onClick={() => applyPreset3D("BOX")}>
+                      Hình hộp CN
+                    </button>
+                    <button type="button" className={styles.modeBtn} onClick={() => applyPreset3D("CUBE")}>
+                      Lập phương
+                    </button>
+                    <button type="button" className={styles.modeBtn} onClick={() => applyPreset3D("SPHERE")}>
+                      Mặt cầu
+                    </button>
                   </div>
 
                   <Geo3DCanvas points={pts3D} edges={edges3D} sphere={sphere3D} />
@@ -2376,15 +2809,27 @@ export default function AdvancedModes({
                   <div className={styles.modeRow}>
                     <span>P1:</span>
                     <select className={styles.modeInput} value={selP1} onChange={(e) => setSelP1(e.target.value)}>
-                      {pNames3D.map((n) => <option key={n} value={n}>{n}</option>)}
+                      {pNames3D.map((n) => (
+                        <option key={n} value={n}>
+                          {n}
+                        </option>
+                      ))}
                     </select>
                     <span>P2:</span>
                     <select className={styles.modeInput} value={selP2} onChange={(e) => setSelP2(e.target.value)}>
-                      {pNames3D.map((n) => <option key={n} value={n}>{n}</option>)}
+                      {pNames3D.map((n) => (
+                        <option key={n} value={n}>
+                          {n}
+                        </option>
+                      ))}
                     </select>
                     <span>P3:</span>
                     <select className={styles.modeInput} value={selP3} onChange={(e) => setSelP3(e.target.value)}>
-                      {pNames3D.map((n) => <option key={n} value={n}>{n}</option>)}
+                      {pNames3D.map((n) => (
+                        <option key={n} value={n}>
+                          {n}
+                        </option>
+                      ))}
                     </select>
                   </div>
 
@@ -2402,7 +2847,10 @@ export default function AdvancedModes({
                       className={styles.modeBtn}
                       onClick={() => {
                         if (selP1 && selP2 && selP1 !== selP2) {
-                          setEdges3D([...edges3D, { from: selP1, to: selP2, dashed: customDash, color: "#f97316" }]);
+                          setEdges3D([
+                            ...edges3D,
+                            { from: selP1, to: selP2, dashed: customDash, color: "#f97316" },
+                          ]);
                         }
                       }}
                     >
@@ -2423,7 +2871,9 @@ export default function AdvancedModes({
                           z: (a.z + b.z) / 2,
                         };
                         if (!pts3D.some((p) => p.name === mName)) setPts3D([...pts3D, mid]);
-                        setGeo3DMeasure(`Trung điểm ${mName}(${formatDecimal(mid.x)}; ${formatDecimal(mid.y)}; ${formatDecimal(mid.z)})`);
+                        setGeo3DMeasure(
+                          `Trung điểm ${mName}(${formatDecimal(mid.x)}; ${formatDecimal(mid.y)}; ${formatDecimal(mid.z)})`
+                        );
                       }}
                     >
                       + Trung điểm
@@ -2444,7 +2894,9 @@ export default function AdvancedModes({
                           z: (a.z + b.z + c.z) / 3,
                         };
                         if (!pts3D.some((p) => p.name === gName)) setPts3D([...pts3D, g]);
-                        setGeo3DMeasure(`Trọng tâm ${gName}(${formatDecimal(g.x)}; ${formatDecimal(g.y)}; ${formatDecimal(g.z)})`);
+                        setGeo3DMeasure(
+                          `Trọng tâm ${gName}(${formatDecimal(g.x)}; ${formatDecimal(g.y)}; ${formatDecimal(g.z)})`
+                        );
                       }}
                     >
                       + Trọng tâm
@@ -2463,17 +2915,24 @@ export default function AdvancedModes({
                         const baseC = pts3D.find((p) => p.name === "C") ?? pts3D[2];
                         if (!a || !b || !baseA || !baseB || !baseC) return;
                         const pl = planeFrom3Points(baseA, baseB, baseC);
-                        if (!pl) { setGeo3DMeasure("3 điểm mặt đáy thẳng hàng."); return; }
+                        if (!pl) {
+                          setGeo3DMeasure("3 điểm mặt đáy thẳng hàng.");
+                          return;
+                        }
                         const ang = angleLinePlaneDeg(a, b, pl);
                         const distA = distPointPlane(a, pl);
                         const inter = intersectLinePlane(a, b, pl);
                         setGeo3DMeasure(
                           [
-                            `Độ dài ${a.name}${b.name} = ${formatDecimal(Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z))}`,
+                            `Độ dài ${a.name}${b.name} = ${formatDecimal(
+                              Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z)
+                            )}`,
                             `d(${a.name}, (${baseA.name}${baseB.name}${baseC.name})) = ${formatDecimal(distA)}`,
                             `Góc (${a.name}${b.name}, (${baseA.name}${baseB.name}${baseC.name})) = ${formatDecimal(ang)}°`,
                             inter
-                              ? `Giao điểm với mp(${baseA.name}${baseB.name}${baseC.name}): I(${formatDecimal(inter.x)}; ${formatDecimal(inter.y)}; ${formatDecimal(inter.z)})`
+                              ? `Giao điểm với mp(${baseA.name}${baseB.name}${baseC.name}): I(${formatDecimal(
+                                  inter.x
+                                )}; ${formatDecimal(inter.y)}; ${formatDecimal(inter.z)})`
                               : "Đường thẳng song song hoặc nằm trong mặt phẳng đáy.",
                           ].join("\n")
                         );
@@ -2494,7 +2953,10 @@ export default function AdvancedModes({
                         if (!a || !b || !c || !baseA || !baseB || !baseC) return;
                         const pl1 = planeFrom3Points(a, b, c);
                         const pl2 = planeFrom3Points(baseA, baseB, baseC);
-                        if (!pl1 || !pl2) { setGeo3DMeasure("Cần chọn 3 điểm không thẳng hàng để tạo mặt phẳng."); return; }
+                        if (!pl1 || !pl2) {
+                          setGeo3DMeasure("Cần chọn 3 điểm không thẳng hàng để tạo mặt phẳng.");
+                          return;
+                        }
                         const ang = angleTwoPlanesDeg(pl1, pl2);
                         setGeo3DMeasure(
                           `Góc giữa mp(${a.name}${b.name}${c.name}) và mp(${baseA.name}${baseB.name}${baseC.name}) = ${formatDecimal(ang)}°`
@@ -2516,7 +2978,15 @@ export default function AdvancedModes({
 
                   {geo3DMeasure && <div className={styles.modeResultBox}>{geo3DMeasure}</div>}
 
-                  <div style={{ maxHeight: 150, overflowY: "auto", display: "flex", flexDirection: "column", gap: 4 }}>
+                  <div
+                    style={{
+                      maxHeight: 150,
+                      overflowY: "auto",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: 4,
+                    }}
+                  >
                     {pts3D.map((pt, idx) => (
                       <div key={idx} className={styles.modeRow}>
                         <input
@@ -2524,28 +2994,42 @@ export default function AdvancedModes({
                           style={{ maxWidth: 50 }}
                           value={pt.name}
                           onChange={(e) =>
-                            setPts3D(pts3D.map((p, i) => (i === idx ? { ...p, name: e.target.value } : p)))
+                            setPts3D(
+                              pts3D.map((p, i) => (i === idx ? { ...p, name: e.target.value } : p))
+                            )
                           }
                         />
                         <input
                           className={styles.modeInput}
                           value={pt.x}
                           onChange={(e) =>
-                            setPts3D(pts3D.map((p, i) => (i === idx ? { ...p, x: Number(e.target.value) || 0 } : p)))
+                            setPts3D(
+                              pts3D.map((p, i) =>
+                                i === idx ? { ...p, x: Number(e.target.value) || 0 } : p
+                              )
+                            )
                           }
                         />
                         <input
                           className={styles.modeInput}
                           value={pt.y}
                           onChange={(e) =>
-                            setPts3D(pts3D.map((p, i) => (i === idx ? { ...p, y: Number(e.target.value) || 0 } : p)))
+                            setPts3D(
+                              pts3D.map((p, i) =>
+                                i === idx ? { ...p, y: Number(e.target.value) || 0 } : p
+                              )
+                            )
                           }
                         />
                         <input
                           className={styles.modeInput}
                           value={pt.z}
                           onChange={(e) =>
-                            setPts3D(pts3D.map((p, i) => (i === idx ? { ...p, z: Number(e.target.value) || 0 } : p)))
+                            setPts3D(
+                              pts3D.map((p, i) =>
+                                i === idx ? { ...p, z: Number(e.target.value) || 0 } : p
+                              )
+                            )
                           }
                         />
                       </div>
@@ -2568,14 +3052,28 @@ export default function AdvancedModes({
           <div className={styles.modeRow}>
             <span style={{ color: "#dc2626", fontWeight: 700 }}>g(x) =</span>
             <input className={styles.modeInput} value={graphGx} onChange={(e) => setGraphGx(e.target.value)} />
-            <button type="button" className={styles.modeBtn} onClick={() => setGraphRange((r) => Math.max(2, r - 2))}>
+            <button
+              type="button"
+              className={styles.modeBtn}
+              onClick={() => setGraphRange((r) => Math.max(2, r - 2))}
+            >
               Phóng to
             </button>
-            <button type="button" className={styles.modeBtn} onClick={() => setGraphRange((r) => Math.min(30, r + 2))}>
+            <button
+              type="button"
+              className={styles.modeBtn}
+              onClick={() => setGraphRange((r) => Math.min(30, r + 2))}
+            >
               Thu nhỏ
             </button>
           </div>
-          <GraphCanvas fxExpr={graphFx} gxExpr={graphGx} angleMode={angleMode} vars={vars} range={graphRange} />
+          <GraphCanvas
+            fxExpr={graphFx}
+            gxExpr={graphGx}
+            angleMode={angleMode}
+            vars={vars}
+            range={graphRange}
+          />
         </div>
       )}
     </section>

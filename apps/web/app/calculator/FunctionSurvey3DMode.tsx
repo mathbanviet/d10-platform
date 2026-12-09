@@ -10,6 +10,7 @@ import {
   ValueTableData,
   VariationTableData,
   computeExtremaOnSegment,
+  findPointsOnParabola,
   fmtExactVal,
   surveyBiquadratic,
   surveyCubic,
@@ -265,7 +266,13 @@ function VariationTableView({ table }: { table: VariationTableData }) {
                       <div style={{ fontWeight: 700, lineHeight: 1.15 }}>
                         <div>{node.yLabel}</div>
                         {node.tag && (
-                          <div style={{ fontSize: "10px", color: "#004d95", fontFamily: "Segoe UI, sans-serif" }}>
+                          <div
+                            style={{
+                              fontSize: "10px",
+                              color: "#004d95",
+                              fontFamily: "Segoe UI, sans-serif",
+                            }}
+                          >
                             ({node.tag})
                           </div>
                         )}
@@ -391,7 +398,7 @@ function Survey2DCanvas({
       ctx.fillStyle = "#4f46e5";
       ctx.font = "bold 11px Segoe UI, sans-serif";
       for (const ax of survey.symmetryAxes) {
-        if (Math.abs(ax.x) < 1e-9) continue; // Trùng Oy đã có trục tung
+        if (Math.abs(ax.x) < 1e-9) continue;
         const px = toPxX(ax.x);
         ctx.beginPath();
         ctx.moveTo(px, 0);
@@ -737,7 +744,7 @@ function Surface3DCanvas({
       ctx.fillStyle = "#991b1b";
       ctx.font = "bold 11px Segoe UI, sans-serif";
       ctx.fillText("M₀", m0.sx + 6, m0.sy - 4);
-      ctx.fillText("n⃗", nEnd.sx + 4, nEnd.sy - 4);
+      ctx.fillText("n", nEnd.sx + 4, nEnd.sy - 4);
     }
   }, [angleMode, expr, fxVal, fyVal, range, rotX, rotZ, showTangent, x0, y0, z0Val]);
 
@@ -786,14 +793,17 @@ export default function FunctionSurvey3DMode({ angleMode }: { angleMode: AngleMo
   const [mainTab, setMainTab] = useState<"SURVEY" | "SURFACE3D">("SURVEY");
   const [family, setFamily] = useState<SurveyFamily>("CUBIC");
 
-  // 1. Bậc nhất: y = ax + b
+  // 1. Bậc nhất (Lớp 8): y = ax + b
   const [lA, setLA] = useState("2");
   const [lB, setLB] = useState("-4");
 
   // 2. Bậc hai (Lớp 9 & 10): y = ax² + bx + c
-  const [qA, setQA] = useState("1");
-  const [qB, setQB] = useState("-4");
-  const [qC, setQC] = useState("3");
+  const [qA, setQA] = useState("1/2");
+  const [qB, setQB] = useState("0");
+  const [qC, setQC] = useState("0");
+  const [quadFindMode, setQuadFindMode] = useState<"BY_X" | "BY_Y">("BY_Y");
+  const [quadFindVal, setQuadFindVal] = useState("18");
+  const [showQuadFind, setShowQuadFind] = useState(false);
 
   // 3. Bậc ba (Lớp 12): y = ax³ + bx² + cx + d (mặc định VD1 tr.27)
   const [cA, setCA] = useState("-1");
@@ -837,20 +847,40 @@ export default function FunctionSurvey3DMode({ angleMode }: { angleMode: AngleMo
     return surveyGeneralFunction(genExpr, angleMode);
   }, [
     angleMode,
-    bA, bB, bC,
-    cA, cB, cC, cD,
+    bA,
+    bB,
+    bC,
+    cA,
+    cB,
+    cC,
+    cD,
     family,
     genExpr,
-    lA, lB,
-    qA, qB, qC,
-    r1A, r1B, r1C, r1D,
-    r2A, r2B, r2C, r2P, r2Q,
+    lA,
+    lB,
+    qA,
+    qB,
+    qC,
+    r1A,
+    r1B,
+    r1C,
+    r1D,
+    r2A,
+    r2B,
+    r2C,
+    r2P,
+    r2Q,
   ]);
 
   const segmentOut = useMemo(() => {
     if (!showSegment || !survey.ok) return null;
     return computeExtremaOnSegment(survey, segA, segB);
   }, [segA, segB, showSegment, survey]);
+
+  const quadLookup = useMemo(() => {
+    if (family !== "QUAD" || !showQuadFind) return null;
+    return findPointsOnParabola(qA, qB, qC, quadFindMode, quadFindVal);
+  }, [family, qA, qB, qC, quadFindMode, quadFindVal, showQuadFind]);
 
   // --- State Tab 2: Đồ thị mặt cong 3D z = f(x, y) ---
   const [expr3D, setExpr3D] = useState("x^2 - y^2");
@@ -913,8 +943,8 @@ export default function FunctionSurvey3DMode({ angleMode }: { angleMode: AngleMo
             <div className={styles.modeRow}>
               {(
                 [
-                  ["LINEAR", "Bậc nhất"],
-                  ["QUAD", "Bậc hai"],
+                  ["LINEAR", "Bậc nhất (Lớp 8)"],
+                  ["QUAD", "Bậc hai (Lớp 9–10)"],
                   ["CUBIC", "Bậc ba"],
                   ["BIQUAD", "Trùng phương"],
                   ["RAT11", "Phân thức (ax+b)/(cx+d)"],
@@ -939,7 +969,9 @@ export default function FunctionSurvey3DMode({ angleMode }: { angleMode: AngleMo
             {/* Mẫu ví dụ SGK tương ứng từng dạng hàm */}
             {family === "LINEAR" && (
               <div className={styles.modeRow}>
-                <span style={{ fontSize: "10.5px", color: "#475569", fontWeight: 700 }}>Mẫu SGK Toán 8:</span>
+                <span style={{ fontSize: "10.5px", color: "#475569", fontWeight: 700 }}>
+                  Mẫu SGK Toán 8:
+                </span>
                 {(
                   [
                     ["y = 2x (qua O)", "2", "0"],
@@ -953,7 +985,11 @@ export default function FunctionSurvey3DMode({ angleMode }: { angleMode: AngleMo
                     type="button"
                     className={styles.modeBtn}
                     style={{ fontSize: "10.5px", padding: "2px 6px" }}
-                    onClick={() => { setLA(a); setLB(b); setZoomFactor(1); }}
+                    onClick={() => {
+                      setLA(a);
+                      setLB(b);
+                      setZoomFactor(1);
+                    }}
                   >
                     {lbl}
                   </button>
@@ -963,21 +999,31 @@ export default function FunctionSurvey3DMode({ angleMode }: { angleMode: AngleMo
 
             {family === "QUAD" && (
               <div className={styles.modeRow}>
-                <span style={{ fontSize: "10.5px", color: "#475569", fontWeight: 700 }}>Mẫu SGK Lớp 9–10:</span>
+                <span style={{ fontSize: "10.5px", color: "#475569", fontWeight: 700 }}>
+                  Mẫu SGK &amp; TS10:
+                </span>
                 {(
                   [
-                    ["Lớp 9: y = x²", "1", "0", "0"],
-                    ["Lớp 9: y = −(1/2)x²", "-1/2", "0", "0"],
-                    ["Lớp 10: x²−4x+3", "1", "-4", "3"],
-                    ["Lớp 10: −x²+2x+3", "-1", "2", "3"],
+                    ["TS10 2025: (1/2)x²", "1/2", "0", "0", "BY_Y", "18"],
+                    ["TS10 2026: (1/4)x²", "1/4", "0", "0", "BY_X", "6"],
+                    ["Lớp 9: −(1/2)x²", "-1/2", "0", "0", "BY_X", "2"],
+                    ["Lớp 10: x²−4x+3", "1", "-4", "3", "BY_Y", "0"],
                   ] as const
-                ).map(([lbl, a, b, c]) => (
+                ).map(([lbl, a, b, c, fm, fv]) => (
                   <button
                     key={lbl}
                     type="button"
                     className={styles.modeBtn}
                     style={{ fontSize: "10.5px", padding: "2px 6px" }}
-                    onClick={() => { setQA(a); setQB(b); setQC(c); setZoomFactor(1); }}
+                    onClick={() => {
+                      setQA(a);
+                      setQB(b);
+                      setQC(c);
+                      setQuadFindMode(fm);
+                      setQuadFindVal(fv);
+                      setShowQuadFind(true);
+                      setZoomFactor(1);
+                    }}
                   >
                     {lbl}
                   </button>
@@ -987,7 +1033,9 @@ export default function FunctionSurvey3DMode({ angleMode }: { angleMode: AngleMo
 
             {family === "BIQUAD" && (
               <div className={styles.modeRow}>
-                <span style={{ fontSize: "10.5px", color: "#475569", fontWeight: 700 }}>Mẫu SGK Lớp 12:</span>
+                <span style={{ fontSize: "10.5px", color: "#475569", fontWeight: 700 }}>
+                  Mẫu SGK Lớp 12:
+                </span>
                 {(
                   [
                     ["BT 1.40b: x⁴−2x²−1", "1", "-2", "-1"],
@@ -1001,7 +1049,12 @@ export default function FunctionSurvey3DMode({ angleMode }: { angleMode: AngleMo
                     type="button"
                     className={styles.modeBtn}
                     style={{ fontSize: "10.5px", padding: "2px 6px" }}
-                    onClick={() => { setBA(a); setBB(b); setBC(c); setZoomFactor(1); }}
+                    onClick={() => {
+                      setBA(a);
+                      setBB(b);
+                      setBC(c);
+                      setZoomFactor(1);
+                    }}
                   >
                     {lbl}
                   </button>
@@ -1011,12 +1064,21 @@ export default function FunctionSurvey3DMode({ angleMode }: { angleMode: AngleMo
 
             {(family === "CUBIC" || family === "RAT11" || family === "RAT21") && (
               <div className={styles.modeRow}>
-                <span style={{ fontSize: "10.5px", color: "#475569", fontWeight: 700 }}>Mẫu SGK 12 tr.27–31:</span>
+                <span style={{ fontSize: "10.5px", color: "#475569", fontWeight: 700 }}>
+                  Mẫu SGK 12 tr.27–31:
+                </span>
                 <button
                   type="button"
                   className={styles.modeBtn}
                   style={{ fontSize: "10.5px", padding: "2px 6px" }}
-                  onClick={() => { setFamily("CUBIC"); setCA("-1"); setCB("3"); setCC("0"); setCD("-4"); setZoomFactor(1); }}
+                  onClick={() => {
+                    setFamily("CUBIC");
+                    setCA("-1");
+                    setCB("3");
+                    setCC("0");
+                    setCD("-4");
+                    setZoomFactor(1);
+                  }}
                 >
                   VD1: −x³+3x²−4
                 </button>
@@ -1024,7 +1086,14 @@ export default function FunctionSurvey3DMode({ angleMode }: { angleMode: AngleMo
                   type="button"
                   className={styles.modeBtn}
                   style={{ fontSize: "10.5px", padding: "2px 6px" }}
-                  onClick={() => { setFamily("CUBIC"); setCA("1"); setCB("-2"); setCC("2"); setCD("-1"); setZoomFactor(1); }}
+                  onClick={() => {
+                    setFamily("CUBIC");
+                    setCA("1");
+                    setCB("-2");
+                    setCC("2");
+                    setCD("-1");
+                    setZoomFactor(1);
+                  }}
                 >
                   VD2: x³−2x²+2x−1
                 </button>
@@ -1032,7 +1101,14 @@ export default function FunctionSurvey3DMode({ angleMode }: { angleMode: AngleMo
                   type="button"
                   className={styles.modeBtn}
                   style={{ fontSize: "10.5px", padding: "2px 6px" }}
-                  onClick={() => { setFamily("RAT11"); setR1A("1"); setR1B("1"); setR1C("1"); setR1D("-2"); setZoomFactor(1); }}
+                  onClick={() => {
+                    setFamily("RAT11");
+                    setR1A("1");
+                    setR1B("1");
+                    setR1C("1");
+                    setR1D("-2");
+                    setZoomFactor(1);
+                  }}
                 >
                   VD3: (x+1)/(x−2)
                 </button>
@@ -1040,7 +1116,15 @@ export default function FunctionSurvey3DMode({ angleMode }: { angleMode: AngleMo
                   type="button"
                   className={styles.modeBtn}
                   style={{ fontSize: "10.5px", padding: "2px 6px" }}
-                  onClick={() => { setFamily("RAT21"); setR2A("1"); setR2B("-1"); setR2C("-1"); setR2P("1"); setR2Q("-2"); setZoomFactor(1); }}
+                  onClick={() => {
+                    setFamily("RAT21");
+                    setR2A("1");
+                    setR2B("-1");
+                    setR2C("-1");
+                    setR2P("1");
+                    setR2Q("-2");
+                    setZoomFactor(1);
+                  }}
                 >
                   VD4: (x²−x−1)/(x−2)
                 </button>
@@ -1048,7 +1132,15 @@ export default function FunctionSurvey3DMode({ angleMode }: { angleMode: AngleMo
                   type="button"
                   className={styles.modeBtn}
                   style={{ fontSize: "10.5px", padding: "2px 6px" }}
-                  onClick={() => { setFamily("RAT21"); setR2A("1"); setR2B("1"); setR2C("-2"); setR2P("1"); setR2Q("1"); setZoomFactor(1); }}
+                  onClick={() => {
+                    setFamily("RAT21");
+                    setR2A("1");
+                    setR2B("1");
+                    setR2C("-2");
+                    setR2P("1");
+                    setR2Q("1");
+                    setZoomFactor(1);
+                  }}
                 >
                   VD5: (x²+x−2)/(x+1)
                 </button>
@@ -1059,44 +1151,164 @@ export default function FunctionSurvey3DMode({ angleMode }: { angleMode: AngleMo
             {family === "LINEAR" && (
               <div className={styles.modeRow}>
                 <span>y =</span>
-                <input className={styles.modeInput} style={{ maxWidth: 54 }} value={lA} onChange={(e) => setLA(e.target.value)} />
+                <input
+                  className={styles.modeInput}
+                  style={{ maxWidth: 54 }}
+                  value={lA}
+                  onChange={(e) => setLA(e.target.value)}
+                />
                 <span>x +</span>
-                <input className={styles.modeInput} style={{ maxWidth: 54 }} value={lB} onChange={(e) => setLB(e.target.value)} />
+                <input
+                  className={styles.modeInput}
+                  style={{ maxWidth: 54 }}
+                  value={lB}
+                  onChange={(e) => setLB(e.target.value)}
+                />
               </div>
             )}
 
             {family === "QUAD" && (
-              <div className={styles.modeRow}>
-                <span>y =</span>
-                <input className={styles.modeInput} style={{ maxWidth: 50 }} value={qA} onChange={(e) => setQA(e.target.value)} />
-                <span>x² +</span>
-                <input className={styles.modeInput} style={{ maxWidth: 50 }} value={qB} onChange={(e) => setQB(e.target.value)} />
-                <span>x +</span>
-                <input className={styles.modeInput} style={{ maxWidth: 50 }} value={qC} onChange={(e) => setQC(e.target.value)} />
-              </div>
+              <>
+                <div className={styles.modeRow}>
+                  <span>y =</span>
+                  <input
+                    className={styles.modeInput}
+                    style={{ maxWidth: 50 }}
+                    value={qA}
+                    onChange={(e) => setQA(e.target.value)}
+                  />
+                  <span>x² +</span>
+                  <input
+                    className={styles.modeInput}
+                    style={{ maxWidth: 50 }}
+                    value={qB}
+                    onChange={(e) => setQB(e.target.value)}
+                  />
+                  <span>x +</span>
+                  <input
+                    className={styles.modeInput}
+                    style={{ maxWidth: 50 }}
+                    value={qC}
+                    onChange={(e) => setQC(e.target.value)}
+                  />
+                </div>
+
+                {/* Công cụ tìm tọa độ điểm thuộc Parabol (chuẩn bài 1b đề TS10) */}
+                <div className={styles.modeRow}>
+                  <label
+                    style={{
+                      fontSize: "11.5px",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 4,
+                      fontWeight: 600,
+                    }}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={showQuadFind}
+                      onChange={(e) => setShowQuadFind(e.target.checked)}
+                    />
+                    Tìm điểm M ∈ (P):
+                  </label>
+                  {showQuadFind && (
+                    <>
+                      <select
+                        className={styles.modeInput}
+                        style={{ maxWidth: 112 }}
+                        value={quadFindMode}
+                        onChange={(e) => setQuadFindMode(e.target.value as "BY_X" | "BY_Y")}
+                      >
+                        <option value="BY_X">Biết hoành độ x₀</option>
+                        <option value="BY_Y">Biết tung độ y₀</option>
+                      </select>
+                      <span>=</span>
+                      <input
+                        className={styles.modeInput}
+                        style={{ maxWidth: 56 }}
+                        value={quadFindVal}
+                        onChange={(e) => setQuadFindVal(e.target.value)}
+                      />
+                    </>
+                  )}
+                </div>
+
+                {quadLookup && (
+                  <div
+                    style={{
+                      background: "#fefce8",
+                      border: "1px solid #fde047",
+                      borderLeft: "4px solid #ca8a04",
+                      borderRadius: "6px",
+                      padding: "7px 10px",
+                      fontSize: "12px",
+                      fontFamily: "Consolas, monospace",
+                      whiteSpace: "pre-wrap",
+                      color: "#713f12",
+                    }}
+                  >
+                    {quadLookup.text}
+                  </div>
+                )}
+              </>
             )}
 
             {family === "BIQUAD" && (
               <div className={styles.modeRow}>
                 <span>y =</span>
-                <input className={styles.modeInput} style={{ maxWidth: 50 }} value={bA} onChange={(e) => setBA(e.target.value)} />
+                <input
+                  className={styles.modeInput}
+                  style={{ maxWidth: 50 }}
+                  value={bA}
+                  onChange={(e) => setBA(e.target.value)}
+                />
                 <span>x⁴ +</span>
-                <input className={styles.modeInput} style={{ maxWidth: 50 }} value={bB} onChange={(e) => setBB(e.target.value)} />
+                <input
+                  className={styles.modeInput}
+                  style={{ maxWidth: 50 }}
+                  value={bB}
+                  onChange={(e) => setBB(e.target.value)}
+                />
                 <span>x² +</span>
-                <input className={styles.modeInput} style={{ maxWidth: 50 }} value={bC} onChange={(e) => setBC(e.target.value)} />
+                <input
+                  className={styles.modeInput}
+                  style={{ maxWidth: 50 }}
+                  value={bC}
+                  onChange={(e) => setBC(e.target.value)}
+                />
               </div>
             )}
 
             {family === "CUBIC" && (
               <div className={styles.modeRow}>
                 <span>y =</span>
-                <input className={styles.modeInput} style={{ maxWidth: 46 }} value={cA} onChange={(e) => setCA(e.target.value)} />
+                <input
+                  className={styles.modeInput}
+                  style={{ maxWidth: 46 }}
+                  value={cA}
+                  onChange={(e) => setCA(e.target.value)}
+                />
                 <span>x³ +</span>
-                <input className={styles.modeInput} style={{ maxWidth: 46 }} value={cB} onChange={(e) => setCB(e.target.value)} />
+                <input
+                  className={styles.modeInput}
+                  style={{ maxWidth: 46 }}
+                  value={cB}
+                  onChange={(e) => setCB(e.target.value)}
+                />
                 <span>x² +</span>
-                <input className={styles.modeInput} style={{ maxWidth: 46 }} value={cC} onChange={(e) => setCC(e.target.value)} />
+                <input
+                  className={styles.modeInput}
+                  style={{ maxWidth: 46 }}
+                  value={cC}
+                  onChange={(e) => setCC(e.target.value)}
+                />
                 <span>x +</span>
-                <input className={styles.modeInput} style={{ maxWidth: 46 }} value={cD} onChange={(e) => setCD(e.target.value)} />
+                <input
+                  className={styles.modeInput}
+                  style={{ maxWidth: 46 }}
+                  value={cD}
+                  onChange={(e) => setCD(e.target.value)}
+                />
               </div>
             )}
 
@@ -1104,15 +1316,35 @@ export default function FunctionSurvey3DMode({ angleMode }: { angleMode: AngleMo
               <>
                 <div className={styles.modeRow}>
                   <span>Tử:</span>
-                  <input className={styles.modeInput} style={{ maxWidth: 52 }} value={r1A} onChange={(e) => setR1A(e.target.value)} />
+                  <input
+                    className={styles.modeInput}
+                    style={{ maxWidth: 52 }}
+                    value={r1A}
+                    onChange={(e) => setR1A(e.target.value)}
+                  />
                   <span>x +</span>
-                  <input className={styles.modeInput} style={{ maxWidth: 52 }} value={r1B} onChange={(e) => setR1B(e.target.value)} />
+                  <input
+                    className={styles.modeInput}
+                    style={{ maxWidth: 52 }}
+                    value={r1B}
+                    onChange={(e) => setR1B(e.target.value)}
+                  />
                 </div>
                 <div className={styles.modeRow}>
                   <span>Mẫu:</span>
-                  <input className={styles.modeInput} style={{ maxWidth: 52 }} value={r1C} onChange={(e) => setR1C(e.target.value)} />
+                  <input
+                    className={styles.modeInput}
+                    style={{ maxWidth: 52 }}
+                    value={r1C}
+                    onChange={(e) => setR1C(e.target.value)}
+                  />
                   <span>x +</span>
-                  <input className={styles.modeInput} style={{ maxWidth: 52 }} value={r1D} onChange={(e) => setR1D(e.target.value)} />
+                  <input
+                    className={styles.modeInput}
+                    style={{ maxWidth: 52 }}
+                    value={r1D}
+                    onChange={(e) => setR1D(e.target.value)}
+                  />
                 </div>
               </>
             )}
@@ -1121,17 +1353,42 @@ export default function FunctionSurvey3DMode({ angleMode }: { angleMode: AngleMo
               <>
                 <div className={styles.modeRow}>
                   <span>Tử:</span>
-                  <input className={styles.modeInput} style={{ maxWidth: 46 }} value={r2A} onChange={(e) => setR2A(e.target.value)} />
+                  <input
+                    className={styles.modeInput}
+                    style={{ maxWidth: 46 }}
+                    value={r2A}
+                    onChange={(e) => setR2A(e.target.value)}
+                  />
                   <span>x² +</span>
-                  <input className={styles.modeInput} style={{ maxWidth: 46 }} value={r2B} onChange={(e) => setR2B(e.target.value)} />
+                  <input
+                    className={styles.modeInput}
+                    style={{ maxWidth: 46 }}
+                    value={r2B}
+                    onChange={(e) => setR2B(e.target.value)}
+                  />
                   <span>x +</span>
-                  <input className={styles.modeInput} style={{ maxWidth: 46 }} value={r2C} onChange={(e) => setR2C(e.target.value)} />
+                  <input
+                    className={styles.modeInput}
+                    style={{ maxWidth: 46 }}
+                    value={r2C}
+                    onChange={(e) => setR2C(e.target.value)}
+                  />
                 </div>
                 <div className={styles.modeRow}>
                   <span>Mẫu:</span>
-                  <input className={styles.modeInput} style={{ maxWidth: 46 }} value={r2P} onChange={(e) => setR2P(e.target.value)} />
+                  <input
+                    className={styles.modeInput}
+                    style={{ maxWidth: 46 }}
+                    value={r2P}
+                    onChange={(e) => setR2P(e.target.value)}
+                  />
                   <span>x +</span>
-                  <input className={styles.modeInput} style={{ maxWidth: 46 }} value={r2Q} onChange={(e) => setR2Q(e.target.value)} />
+                  <input
+                    className={styles.modeInput}
+                    style={{ maxWidth: 46 }}
+                    value={r2Q}
+                    onChange={(e) => setR2Q(e.target.value)}
+                  />
                 </div>
               </>
             )}
@@ -1150,7 +1407,15 @@ export default function FunctionSurvey3DMode({ angleMode }: { angleMode: AngleMo
 
             {/* Thanh tùy chọn GTLN/GTNN trên đoạn [a; b] + Zoom đồ thị */}
             <div className={styles.modeRow}>
-              <label style={{ fontSize: "11.5px", display: "flex", alignItems: "center", gap: 4, fontWeight: 600 }}>
+              <label
+                style={{
+                  fontSize: "11.5px",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 4,
+                  fontWeight: 600,
+                }}
+              >
                 <input
                   type="checkbox"
                   checked={showSegment}
@@ -1161,16 +1426,34 @@ export default function FunctionSurvey3DMode({ angleMode }: { angleMode: AngleMo
               {showSegment && (
                 <>
                   <span>[</span>
-                  <input className={styles.modeInput} style={{ maxWidth: 46 }} value={segA} onChange={(e) => setSegA(e.target.value)} />
+                  <input
+                    className={styles.modeInput}
+                    style={{ maxWidth: 46 }}
+                    value={segA}
+                    onChange={(e) => setSegA(e.target.value)}
+                  />
                   <span>;</span>
-                  <input className={styles.modeInput} style={{ maxWidth: 46 }} value={segB} onChange={(e) => setSegB(e.target.value)} />
+                  <input
+                    className={styles.modeInput}
+                    style={{ maxWidth: 46 }}
+                    value={segB}
+                    onChange={(e) => setSegB(e.target.value)}
+                  />
                   <span>]</span>
                 </>
               )}
-              <button type="button" className={styles.modeBtn} onClick={() => setZoomFactor((z) => Math.max(0.4, z * 0.8))}>
+              <button
+                type="button"
+                className={styles.modeBtn}
+                onClick={() => setZoomFactor((z) => Math.max(0.4, z * 0.8))}
+              >
                 Phóng to
               </button>
-              <button type="button" className={styles.modeBtn} onClick={() => setZoomFactor((z) => Math.min(2.5, z * 1.25))}>
+              <button
+                type="button"
+                className={styles.modeBtn}
+                onClick={() => setZoomFactor((z) => Math.min(2.5, z * 1.25))}
+              >
                 Thu nhỏ
               </button>
             </div>
@@ -1196,7 +1479,7 @@ export default function FunctionSurvey3DMode({ angleMode }: { angleMode: AngleMo
                     ].join("\n")}
                 </div>
 
-                {/* BẢNG BIẾN THIÊN (ẩn với hàm bậc nhất; 2 dòng với bậc hai; 3 dòng với lớp 12) */}
+                {/* BẢNG BIẾN THIÊN (ẩn với hàm bậc nhất lớp 8; 2 dòng với bậc hai; 3 dòng với lớp 12) */}
                 {survey.table.nodes.length > 0 && (
                   <>
                     <div style={{ fontSize: "12px", fontWeight: 700, color: "#004d95", marginTop: 2 }}>
@@ -1206,7 +1489,7 @@ export default function FunctionSurvey3DMode({ angleMode }: { angleMode: AngleMo
                   </>
                 )}
 
-                {/* BẢNG GIÁ TRỊ (Hàm bậc nhất, Bậc hai lớp 9–10, Trùng phương lớp 12) */}
+                {/* BẢNG GIÁ TRỊ (Hàm bậc nhất lớp 8, Bậc hai lớp 9–10, Trùng phương lớp 12) */}
                 {survey.valueTable && <ValueTableView data={survey.valueTable} />}
 
                 {/* BƯỚC 3: ĐỒ THỊ & ĐIỂM ĐẶC BIỆT */}
@@ -1275,7 +1558,15 @@ export default function FunctionSurvey3DMode({ angleMode }: { angleMode: AngleMo
             </div>
 
             <div className={styles.modeRow}>
-              <label style={{ fontSize: "11.5px", display: "flex", alignItems: "center", gap: 4, fontWeight: 600 }}>
+              <label
+                style={{
+                  fontSize: "11.5px",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 4,
+                  fontWeight: 600,
+                }}
+              >
                 <input
                   type="checkbox"
                   checked={showTangent}
@@ -1283,14 +1574,32 @@ export default function FunctionSurvey3DMode({ angleMode }: { angleMode: AngleMo
                 />
                 Mặt phẳng tiếp diện tại M₀(
               </label>
-              <input className={styles.modeInput} style={{ maxWidth: 42 }} value={tanX0} onChange={(e) => setTanX0(e.target.value)} />
+              <input
+                className={styles.modeInput}
+                style={{ maxWidth: 42 }}
+                value={tanX0}
+                onChange={(e) => setTanX0(e.target.value)}
+              />
               <span>;</span>
-              <input className={styles.modeInput} style={{ maxWidth: 42 }} value={tanY0} onChange={(e) => setTanY0(e.target.value)} />
+              <input
+                className={styles.modeInput}
+                style={{ maxWidth: 42 }}
+                value={tanY0}
+                onChange={(e) => setTanY0(e.target.value)}
+              />
               <span>)</span>
-              <button type="button" className={styles.modeBtn} onClick={() => setRange3D((r) => Math.max(1.5, r - 0.5))}>
+              <button
+                type="button"
+                className={styles.modeBtn}
+                onClick={() => setRange3D((r) => Math.max(1.5, r - 0.5))}
+              >
                 Phóng to
               </button>
-              <button type="button" className={styles.modeBtn} onClick={() => setRange3D((r) => Math.min(8, r + 0.5))}>
+              <button
+                type="button"
+                className={styles.modeBtn}
+                onClick={() => setRange3D((r) => Math.min(8, r + 0.5))}
+              >
                 Thu nhỏ
               </button>
             </div>
@@ -1314,10 +1623,14 @@ export default function FunctionSurvey3DMode({ angleMode }: { angleMode: AngleMo
                     Number.isFinite(surfaceInfo.z0Val)
                       ? `Điểm M₀(${fmtExactVal(surfaceInfo.x0)}; ${fmtExactVal(surfaceInfo.y0)}; ${formatDecimal(surfaceInfo.z0Val)})`
                       : "M₀ không nằm trong tập xác định của mặt cong.",
-                    Number.isFinite(surfaceInfo.fxVal) && Number.isFinite(surfaceInfo.fyVal) && Number.isFinite(surfaceInfo.dConst)
-                      ? `Vectơ pháp tuyến n⃗ = (${formatDecimal(surfaceInfo.fxVal)}; ${formatDecimal(surfaceInfo.fyVal)}; -1)`
+                    Number.isFinite(surfaceInfo.fxVal) &&
+                    Number.isFinite(surfaceInfo.fyVal) &&
+                    Number.isFinite(surfaceInfo.dConst)
+                      ? `Vectơ pháp tuyến n = (${formatDecimal(surfaceInfo.fxVal)}; ${formatDecimal(surfaceInfo.fyVal)}; -1)`
                       : "",
-                    Number.isFinite(surfaceInfo.fxVal) && Number.isFinite(surfaceInfo.fyVal) && Number.isFinite(surfaceInfo.dConst)
+                    Number.isFinite(surfaceInfo.fxVal) &&
+                    Number.isFinite(surfaceInfo.fyVal) &&
+                    Number.isFinite(surfaceInfo.dConst)
                       ? `Mặt phẳng tiếp diện: z = ${formatDecimal(surfaceInfo.fxVal)}x + ${formatDecimal(surfaceInfo.fyVal)}y + ${formatDecimal(surfaceInfo.dConst)}`
                       : "",
                   ]

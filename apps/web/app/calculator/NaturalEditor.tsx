@@ -12,6 +12,7 @@ export type MathNode =
   | { id: string; kind: "ch"; ch: string }
   | { id: string; kind: "frac"; num: MathSlot; den: MathSlot }
   | { id: string; kind: "sqrt"; body: MathSlot }
+  | { id: string; kind: "abs"; body: MathSlot }
   | { id: string; kind: "nroot"; idx: MathSlot; body: MathSlot }
   | { id: string; kind: "logb"; base: MathSlot; arg: MathSlot }
   | { id: string; kind: "pow"; exp: MathSlot }
@@ -24,7 +25,16 @@ export interface CursorPos {
   index: number;
 }
 
-export type TemplateKind = "frac" | "sqrt" | "nroot" | "logb" | "pow" | "int" | "deriv" | "sum";
+export type TemplateKind =
+  | "frac"
+  | "sqrt"
+  | "abs"
+  | "nroot"
+  | "logb"
+  | "pow"
+  | "int"
+  | "deriv"
+  | "sum";
 
 let uidCounter = 1;
 const uid = (p: string) => `${p}_${uidCounter++}`;
@@ -38,6 +48,7 @@ function getChildSlots(node: MathNode): MathSlot[] {
     case "ch": return [];
     case "frac": return [node.num, node.den];
     case "sqrt": return [node.body];
+    case "abs": return [node.body];
     case "nroot": return [node.idx, node.body];
     case "logb": return [node.base, node.arg];
     case "pow": return [node.exp];
@@ -55,6 +66,7 @@ function cloneSlot(slot: MathSlot): MathSlot {
         case "ch": return { ...n };
         case "frac": return { ...n, num: cloneSlot(n.num), den: cloneSlot(n.den) };
         case "sqrt": return { ...n, body: cloneSlot(n.body) };
+        case "abs": return { ...n, body: cloneSlot(n.body) };
         case "nroot": return { ...n, idx: cloneSlot(n.idx), body: cloneSlot(n.body) };
         case "logb": return { ...n, base: cloneSlot(n.base), arg: cloneSlot(n.arg) };
         case "pow": return { ...n, exp: cloneSlot(n.exp) };
@@ -150,6 +162,10 @@ export function insertTemplateNode(
   if (kind === "sqrt") {
     const body: MathSlot = { id: uid("sq"), nodes: [] };
     node = { id: uid("sqrt"), kind: "sqrt", body };
+    focusSlotId = body.id;
+  } else if (kind === "abs") {
+    const body: MathSlot = { id: uid("absBody"), nodes: [] };
+    node = { id: uid("abs"), kind: "abs", body };
     focusSlotId = body.id;
   } else if (kind === "nroot") {
     const idxSlot: MathSlot = { id: uid("nrIdx"), nodes: [] };
@@ -281,6 +297,7 @@ export function serializeToEval(slot: MathSlot): string {
         case "ch": return n.ch;
         case "frac": return `((${serializeToEval(n.num)})/(${serializeToEval(n.den)}))`;
         case "sqrt": return `sqrt(${serializeToEval(n.body)})`;
+        case "abs": return `abs(${serializeToEval(n.body)})`;
         case "nroot": return `nroot(${serializeToEval(n.idx)},${serializeToEval(n.body)})`;
         case "logb": return `logb(${serializeToEval(n.base)},${serializeToEval(n.arg)})`;
         case "pow": return `^(${serializeToEval(n.exp)})`;
@@ -305,6 +322,7 @@ export function serializeToLatex(slot: MathSlot): string {
             .replace(/³/g, "^{3}");
         case "frac": return `\\dfrac{${serializeToLatex(n.num)}}{${serializeToLatex(n.den)}}`;
         case "sqrt": return `\\sqrt{${serializeToLatex(n.body)}}`;
+        case "abs": return `\\left|${serializeToLatex(n.body)}\\right|`;
         case "nroot": return `\\sqrt[${serializeToLatex(n.idx)}]{${serializeToLatex(n.body)}}`;
         case "logb": return `\\log_{${serializeToLatex(n.base)}}\\left(${serializeToLatex(n.arg)}\\right)`;
         case "pow": return `^{${serializeToLatex(n.exp)}}`;
@@ -349,6 +367,27 @@ export function NaturalMathView({ slot, cursor, onSelectSlot, isRoot = false }: 
   );
 }
 
+function RadicalHookSvg() {
+  return (
+    <svg
+      className={styles.mRadicalSvg}
+      viewBox="0 0 14 24"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M0.6 13.5 L3.3 11.8 L6.3 22 L12.6 0 L14.6 0"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        vectorEffect="non-scaling-stroke"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function renderNode(
   node: MathNode,
   cursor: CursorPos,
@@ -373,12 +412,27 @@ function renderNode(
     case "sqrt":
       return (
         <span className={styles.mRadical}>
-          <svg className={styles.mRadicalSvg} viewBox="0 0 14 26" preserveAspectRatio="none">
-            <path d="M1 15 L4 13 L7.5 24 L13.5 1.5" fill="none" stroke="currentColor" strokeWidth="2" />
-          </svg>
+          <RadicalHookSvg />
           <span className={styles.mRadicalBody}>
             <NaturalMathView slot={node.body} cursor={cursor} onSelectSlot={onSelectSlot} />
           </span>
+        </span>
+      );
+
+    case "abs":
+      return (
+        <span
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            borderLeft: "1.8px solid currentColor",
+            borderRight: "1.8px solid currentColor",
+            padding: "0 3px",
+            margin: "0 2px",
+            lineHeight: 1.15,
+          }}
+        >
+          <NaturalMathView slot={node.body} cursor={cursor} onSelectSlot={onSelectSlot} />
         </span>
       );
 
@@ -388,9 +442,7 @@ function renderNode(
           <span className={styles.mRootIdx}>
             <NaturalMathView slot={node.idx} cursor={cursor} onSelectSlot={onSelectSlot} />
           </span>
-          <svg className={styles.mRadicalSvg} viewBox="0 0 14 26" preserveAspectRatio="none">
-            <path d="M1 15 L4 13 L7.5 24 L13.5 1.5" fill="none" stroke="currentColor" strokeWidth="2" />
-          </svg>
+          <RadicalHookSvg />
           <span className={styles.mRadicalBody}>
             <NaturalMathView slot={node.body} cursor={cursor} onSelectSlot={onSelectSlot} />
           </span>

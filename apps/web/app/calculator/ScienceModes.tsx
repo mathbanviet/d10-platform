@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import styles from "./calculator.module.css";
+import BayesExtrasPanel from "./BayesExtrasPanel";
 import {
   AngleMode,
   VarMap,
@@ -310,6 +311,7 @@ export default function ScienceModes({
               {boxOut && <div className={styles.modeResultBox}>{boxOut}</div>}
             </>
           )}
+          <BayesExtrasPanel />
         </div>
       )}
 

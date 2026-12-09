@@ -28,6 +28,13 @@ import {
 } from "./NaturalEditor";
 import AdvancedModes, { CalcMode } from "./AdvancedModes";
 import { CALC_THEMES, getThemeById, themeToCssStyle } from "./themes";
+import {
+  IFUN_MODELS,
+  IfunModelId,
+  getIfunColorway,
+  getIfunModel,
+  ifunToCssStyle,
+} from "./ifunSkins";
 import { evaluateComplexExpression, hasComplexUnit } from "./complexEngine";
 
 const GUIDE_FILE_ID = "1VdH_DI3JjLqaeNhy6BUaC0azy92Zf6Qk";
@@ -38,7 +45,7 @@ const GUIDE_DOWNLOAD_URL = `https://drive.google.com/uc?export=download&id=${GUI
 const GRAPHIC_MODES: CalcMode[] = [
   "INEQ2D", "CONIC", "GEO", "GRAPH",
   "BAYES", "SHEET", "CHEM", "PHYSICS", "BIO",
-  "MENSURATION", "CAS", "SURVEY3D",
+  "MENSURATION", "CAS", "SURVEY3D", "CALC_APP", "OXYZ_PRO", "SEQ_EXP",
 ];
 
 interface KeyDef {
@@ -50,6 +57,7 @@ interface KeyDef {
   shiftInsert?: string;
   shiftTemplate?: TemplateKind;
   alphaInsert?: string;
+  alphaTemplate?: TemplateKind;
   modeJump?: CalcMode;
   shiftModeJump?: CalcMode;
   alphaModeJump?: CalcMode;
@@ -85,6 +93,9 @@ const MENU_ITEMS: Array<{ id: CalcMode; code: string; name: string }> = [
   { id: "MENSURATION", code: "26", name: "S & V Hình" },
   { id: "CAS", code: "27", name: "Xưởng CAS" },
   { id: "SURVEY3D", code: "28", name: "Khảo sát & 3D" },
+  { id: "CALC_APP", code: "29", name: "S & V Tích phân" },
+  { id: "OXYZ_PRO", code: "30", name: "Oxyz Pro" },
+  { id: "SEQ_EXP", code: "31", name: "CSC–CSN & Mũ" },
 ];
 
 const SCI_KEYS: KeyDef[] = [
@@ -94,7 +105,7 @@ const SCI_KEYS: KeyDef[] = [
   { label: "∫□", shiftLabel: "d/dx", alphaLabel: "∫+C", template: "int", shiftTemplate: "deriv", alphaModeJump: "ANTIDERIV" },
   { label: "x", shiftLabel: "Σ□", alphaLabel: "lim", insert: "x", shiftTemplate: "sum", alphaModeJump: "LIMIT" },
   { label: "a/b", shiftLabel: "ⁿ√□", alphaLabel: "y", template: "frac", shiftTemplate: "nroot", alphaInsert: "y" },
-  { label: "√□", shiftLabel: "ⁿ√□", alphaLabel: "Abs", template: "sqrt", shiftTemplate: "nroot", alphaInsert: "abs(" },
+  { label: "√□", shiftLabel: "ⁿ√□", alphaLabel: "Abs", template: "sqrt", shiftTemplate: "nroot", alphaTemplate: "abs" },
   // Hàng 2
   { label: "x²", shiftLabel: "x³", alphaLabel: "A", insert: "²", shiftInsert: "³", alphaInsert: "A" },
   { label: "x^□", shiftLabel: "ⁿ√□", alphaLabel: "B", template: "pow", shiftTemplate: "nroot", alphaInsert: "B" },
@@ -151,8 +162,21 @@ function renderPrettyRadical(text: string) {
     <span style={{ display: "inline-flex", alignItems: "center" }}>
       {coef && <span>{coef}</span>}
       <span className={styles.mRadical}>
-        <svg className={styles.mRadicalSvg} viewBox="0 0 14 26" preserveAspectRatio="none">
-          <path d="M1 15 L4 13 L7.5 24 L13.5 1.5" fill="none" stroke="currentColor" strokeWidth="2.2" />
+        <svg
+          className={styles.mRadicalSvg}
+          viewBox="0 0 14 24"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M0.6 13.5 L3.3 11.8 L6.3 22 L12.6 0 L14.6 0"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            vectorEffect="non-scaling-stroke"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </svg>
         <span className={styles.mRadicalBody}>{rad}</span>
       </span>
@@ -160,12 +184,81 @@ function renderPrettyRadical(text: string) {
   );
 }
 
+function renderKeyVisual(label: string, isLegend = false) {
+  if (label === "√□") {
+    return (
+      <svg
+        width={isLegend ? 16 : 20}
+        height={isLegend ? 11 : 14}
+        viewBox="0 0 22 15"
+        style={{ display: "inline-block", verticalAlign: "middle" }}
+        aria-label="Căn bậc hai"
+      >
+        <path
+          d="M1 8.5 L3.4 7.3 L5.8 13.2 L9.8 1.5 L20.5 1.5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <rect x="11.5" y="4.5" width="7.2" height="7.2" rx="0.8" fill="currentColor" />
+      </svg>
+    );
+  }
+  if (label === "ⁿ√□") {
+    return (
+      <svg
+        width="17"
+        height="11"
+        viewBox="0 0 22 14"
+        style={{ display: "inline-block", verticalAlign: "-1px" }}
+        aria-label="Căn bậc n"
+      >
+        <rect
+          x="0.8"
+          y="1.2"
+          width="4.2"
+          height="4.2"
+          rx="0.5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.2"
+        />
+        <path
+          d="M3.2 8.5 L5.2 7.5 L7.4 12.6 L11.2 1.8 L21 1.8"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <rect
+          x="12.8"
+          y="4.5"
+          width="6.5"
+          height="6.5"
+          rx="0.6"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.3"
+        />
+      </svg>
+    );
+  }
+  return label;
+}
+
 export default function CalculatorPage() {
   const [mode, setMode] = useState<CalcMode>("CALC");
-  const [skin, setSkin] = useState<"580" | "880">("580");
+  const [skin, setSkin] = useState<"580" | "880" | "glass">("580");
   const [themeId, setThemeId] = useState<string>("classic");
   const [lcdTheme, setLcdTheme] = useState<"CLASSIC" | "HD">("CLASSIC");
   const [zoomLarge, setZoomLarge] = useState(false);
+
+  const [ifunModelId, setIfunModelId] = useState<IfunModelId>("19hp");
+  const [ifunColorId, setIfunColorId] = useState<string>("19hp-liquid-sky");
+  const [clockStr, setClockStr] = useState("16:20");
 
   const isGraphicMode = GRAPHIC_MODES.includes(mode);
   const isInlineLcdMode = mode !== "CALC" && mode !== "MENU" && !isGraphicMode;
@@ -176,6 +269,26 @@ export default function CalculatorPage() {
   useEffect(() => {
     const saved = window.localStorage.getItem("huy990_theme");
     if (saved) setThemeId(saved);
+    const savedSkin = window.localStorage.getItem("huy990_skin");
+    if (savedSkin === "580" || savedSkin === "880" || savedSkin === "glass") {
+      setSkin(savedSkin);
+    }
+    const savedIfunModel = window.localStorage.getItem("huy990_ifun_model") as IfunModelId | null;
+    if (savedIfunModel && IFUN_MODELS.some((m) => m.id === savedIfunModel)) {
+      setIfunModelId(savedIfunModel);
+    }
+    const savedIfunColor = window.localStorage.getItem("huy990_ifun_color");
+    if (savedIfunColor) setIfunColorId(savedIfunColor);
+
+    const updateClock = () => {
+      const now = new Date();
+      setClockStr(
+        `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`
+      );
+    };
+    updateClock();
+    const timer = window.setInterval(updateClock, 30000);
+    return () => window.clearInterval(timer);
   }, []);
 
   useEffect(() => {
@@ -193,12 +306,36 @@ export default function CalculatorPage() {
     return () => window.clearTimeout(timer);
   }, [mode, isInlineLcdMode]);
 
+  const handleSelectSkin = (next: "580" | "880" | "glass") => {
+    setSkin(next);
+    window.localStorage.setItem("huy990_skin", next);
+  };
+
   const handleSelectTheme = (id: string) => {
     setThemeId(id);
     window.localStorage.setItem("huy990_theme", id);
+    if (skin === "glass") handleSelectSkin("580");
+  };
+
+  const handleSelectIfunModel = (nextModelId: IfunModelId) => {
+    const spec = getIfunModel(nextModelId);
+    const firstColor = spec.colors[0]!.id;
+    setIfunModelId(nextModelId);
+    setIfunColorId(firstColor);
+    window.localStorage.setItem("huy990_ifun_model", nextModelId);
+    window.localStorage.setItem("huy990_ifun_color", firstColor);
+    if (skin !== "glass") handleSelectSkin("glass");
+  };
+
+  const handleSelectIfunColor = (colorId: string) => {
+    setIfunColorId(colorId);
+    window.localStorage.setItem("huy990_ifun_color", colorId);
+    if (skin !== "glass") handleSelectSkin("glass");
   };
 
   const activeTheme = getThemeById(themeId);
+  const activeIfunModel = getIfunModel(ifunModelId);
+  const activeIfunColor = getIfunColorway(activeIfunModel, ifunColorId);
 
   const [rootSlot, setRootSlot] = useState<MathSlot>(() => createEmptyRoot());
   const [cursor, setCursor] = useState<CursorPos>({ slotId: "root", index: 0 });
@@ -224,6 +361,7 @@ export default function CalculatorPage() {
   const [showVars, setShowVars] = useState(false);
   const [showLatex, setShowLatex] = useState(false);
   const [showGuide, setShowGuide] = useState(false);
+  const [showThemePicker, setShowThemePicker] = useState(false);
   const [keyLogs, setKeyLogs] = useState<string[]>([]);
   const popupRef = useRef<Window | null>(null);
 
@@ -267,7 +405,6 @@ export default function CalculatorPage() {
     return first;
   }, []);
 
-  // Khai báo confirmLcdPrompt TRƯỚC handleEvaluate để không bị lỗi thứ tự khởi tạo
   const confirmLcdPrompt = useCallback(() => {
     if (!lcdPrompt) return;
 
@@ -333,7 +470,6 @@ export default function CalculatorPage() {
     (token: string, logLabel?: string) => {
       pushLog(logLabel || token);
 
-      // Khi đang mở thanh nhập CALC / SOLVE -> gõ thẳng vào dòng x = ...
       if (lcdPrompt) {
         const clean = token
           .replace(/×/g, "*")
@@ -431,6 +567,7 @@ export default function CalculatorPage() {
           int: "∫(",
           deriv: "d/dx(",
           sum: "Σ(",
+          abs: "abs(",
         };
         handleInsertChar(map[kind], logLabel);
         return;
@@ -665,6 +802,10 @@ export default function CalculatorPage() {
         setIsAlpha(false);
         return;
       }
+      if (k.alphaTemplate) {
+        handleInsertTemplate(k.alphaTemplate, `ALPHA+${k.alphaLabel || k.alphaTemplate}`);
+        return;
+      }
       if (k.alphaInsert) {
         handleInsertChar(k.alphaInsert, `ALPHA+${k.alphaLabel || k.alphaInsert}`);
         return;
@@ -774,6 +915,7 @@ export default function CalculatorPage() {
       else if (e.key === "*") { e.preventDefault(); handleInsertChar("×"); }
       else if (e.key === "/") { e.preventDefault(); handleInsertTemplate("frac", "a/b"); }
       else if (e.key === "^") { e.preventDefault(); handleInsertTemplate("pow", "x^□"); }
+      else if (e.key === "|") { e.preventDefault(); handleInsertTemplate("abs", "Abs"); }
       else if (e.key === "(" || e.key === ")" || e.key === ",") { e.preventDefault(); handleInsertChar(e.key); }
       else if (e.key === "x" || e.key === "X") { e.preventDefault(); handleInsertChar("x"); }
       else if (e.key === "i" || e.key === "I") { e.preventDefault(); handleInsertChar("i"); }
@@ -869,7 +1011,11 @@ export default function CalculatorPage() {
         {/* CỘT TRÁI: THÂN MÁY HUY-990 PRO */}
         <section
           className={`${styles.emulatorWindow} ${zoomLarge ? styles.zoomLarge : ""} ${
-            skin === "880" ? styles.skin880 : ""
+            skin === "880"
+              ? styles.skin880
+              : skin === "glass"
+              ? `${styles.skinGlass} ${activeIfunColor.isDark ? styles.skinGlassDark : ""}`
+              : ""
           }`}
         >
           <div className={styles.titleBar}>
@@ -920,10 +1066,26 @@ export default function CalculatorPage() {
           <div className={styles.toolBar}>
             <button
               type="button"
-              className={styles.toolIconBtn}
-              onClick={() => setSkin((s) => (s === "580" ? "880" : "580"))}
+              className={`${styles.toolIconBtn} ${showThemePicker ? styles.toolIconBtnOn : ""}`}
+              onClick={() => setShowThemePicker((v) => !v)}
+              title="Đổi kiểu máy & màu vỏ"
             >
-              🎨 {skin === "580" ? "Kiểu Classic" : "Kiểu Modern"}
+              <span
+                className={styles.miniSwatchDot}
+                style={{
+                  background: skin === "glass" ? activeIfunColor.swatch : activeTheme.swatch,
+                }}
+              />
+              <span>
+                {skin === "580"
+                  ? "Classic"
+                  : skin === "880"
+                  ? "Modern"
+                  : `iFun ${activeIfunModel.shortName}`}
+              </span>
+              <span style={{ fontSize: "8.5px", opacity: 0.7 }}>
+                {showThemePicker ? "▲" : "▼"}
+              </span>
             </button>
             <button
               type="button"
@@ -947,475 +1109,631 @@ export default function CalculatorPage() {
             </button>
           </div>
 
-          {/* THANH CHỌN 12 MÀU VỎ SINH ĐỘNG */}
-          <div className={styles.colorBar}>
-            <div className={styles.colorSwatches}>
-              {CALC_THEMES.map((t) => (
+          {/* BẢNG CHỌN KIỂU MÁY & MÀU VỎ THU GỌN (MẶC ĐỊNH ẨN) */}
+          {showThemePicker && (
+            <div className={styles.themeDrawer}>
+              <div className={styles.skinSegRow}>
+                <div className={styles.skinSegGroup}>
+                  <button
+                    type="button"
+                    className={`${styles.skinSegBtn} ${skin === "580" ? styles.skinSegBtnOn : ""}`}
+                    onClick={() => handleSelectSkin("580")}
+                  >
+                    Classic
+                  </button>
+                  <button
+                    type="button"
+                    className={`${styles.skinSegBtn} ${skin === "880" ? styles.skinSegBtnOn : ""}`}
+                    onClick={() => handleSelectSkin("880")}
+                  >
+                    Modern
+                  </button>
+                  <button
+                    type="button"
+                    className={`${styles.skinSegBtn} ${skin === "glass" ? styles.skinSegBtnOn : ""}`}
+                    onClick={() => handleSelectSkin("glass")}
+                  >
+                    ✨ iFun Huy Pro
+                  </button>
+                </div>
                 <button
-                  key={t.id}
                   type="button"
-                  title={t.name}
-                  className={`${styles.swatchBtn} ${
-                    t.id === activeTheme.id ? styles.swatchBtnActive : ""
-                  }`}
-                  style={{
-                    background: t.swatch,
-                    borderColor: t.swatchBorder || "rgba(15,23,42,0.22)",
-                  }}
-                  onClick={() => handleSelectTheme(t.id)}
-                />
-              ))}
-            </div>
-            <span className={styles.colorNameTag}>{activeTheme.name}</span>
-          </div>
-
-          <div
-            className={`${styles.shellOuter} ${styles.themedShell} ${
-              skin === "880" ? styles.shellOuter880 : ""
-            }`}
-            style={themeToCssStyle(activeTheme)}
-          >
-            <div className={`${styles.calcBody} ${skin === "880" ? styles.calcBody880 : ""}`}>
-              <div className={styles.brandHeader}>
-                <div className={styles.brandLeft}>
-                  <span className={styles.brandName}>TENPLUS</span>
-                  <span className={styles.brandSub}>PRO EDITION</span>
-                </div>
-                <div className={styles.holoBadge}>
-                  huy-990
-                  <br />
-                  PRO ENGINE
-                </div>
-                <div className={styles.brandModel}>huy-990 PRO</div>
+                  className={styles.themeCloseBtn}
+                  onClick={() => setShowThemePicker(false)}
+                  title="Thu gọn"
+                >
+                  ✕
+                </button>
               </div>
 
-              {/* MÀN HÌNH LCD */}
-              <div className={styles.lcdBezel}>
-                <div
-                  ref={lcdRef}
-                  className={`${styles.lcdScreen} ${lcdTheme === "HD" ? styles.lcdScreenHD : ""} ${
-                    isInlineLcdMode ? styles.lcdScreenExpanded : ""
-                  }`}
-                  onFocusCapture={(e) => {
-                    if (e.target instanceof HTMLInputElement && e.target.type !== "checkbox") {
-                      activeLcdInputRef.current = e.target;
-                    }
-                  }}
-                >
-                  <div className={styles.lcdStatus}>
-                    <div className={styles.lcdBadges}>
-                      <span className={styles.badgeDark}>{angleMode}</span>
-                      <span className={styles.badgeDark}>2D-MATH</span>
-                      {isShift && <span className={styles.badgeShift}>S</span>}
-                      {isAlpha && <span className={styles.badgeAlpha}>A</span>}
-                      {vars.M !== 0 && <span className={styles.badgeDark}>M</span>}
-                    </div>
-                    <span className={styles.badgeMode}>{activeMenuName}</span>
+              {skin !== "glass" ? (
+                <div className={styles.swatchCompactRow}>
+                  <div className={styles.swatchCompactList}>
+                    {CALC_THEMES.map((t) => (
+                      <button
+                        key={t.id}
+                        type="button"
+                        title={t.name}
+                        className={`${styles.swatchCompact} ${
+                          t.id === activeTheme.id ? styles.swatchCompactActive : ""
+                        }`}
+                        style={{
+                          background: t.swatch,
+                          borderColor: t.swatchBorder || "rgba(15,23,42,0.22)",
+                        }}
+                        onClick={() => handleSelectTheme(t.id)}
+                      />
+                    ))}
                   </div>
-
-                  {mode === "MENU" ? (
-                    <div className={styles.lcdMenuGrid}>
-                      {MENU_ITEMS.map((item) => (
+                  <span className={styles.themeActiveLabel} title={activeTheme.name}>
+                    {activeTheme.name}
+                  </span>
+                </div>
+              ) : (
+                <>
+                  <div className={styles.ifunGenGrid}>
+                    {IFUN_MODELS.map((m) => (
+                      <button
+                        key={m.id}
+                        type="button"
+                        className={`${styles.ifunGenBtn} ${
+                          m.id === activeIfunModel.id ? styles.ifunGenBtnActive : ""
+                        }`}
+                        onClick={() => handleSelectIfunModel(m.id)}
+                      >
+                        {m.shortName}
+                      </button>
+                    ))}
+                  </div>
+                  <div className={styles.swatchCompactRow}>
+                    <div className={styles.swatchCompactList}>
+                      {activeIfunModel.colors.map((c) => (
                         <button
-                          key={item.id}
+                          key={c.id}
                           type="button"
-                          className={styles.lcdMenuTile}
-                          onClick={() => {
-                            pushLog(`MENU:${item.code}`);
-                            setMode(item.id);
-                          }}
-                        >
-                          {item.code}. {item.name}
-                        </button>
+                          title={`${activeIfunModel.fullName} — ${c.name}`}
+                          className={`${styles.swatchCompact} ${
+                            c.id === activeIfunColor.id ? styles.swatchCompactActive : ""
+                          }`}
+                          style={{ background: c.swatch }}
+                          onClick={() => handleSelectIfunColor(c.id)}
+                        />
                       ))}
                     </div>
-                  ) : mode === "CALC" ? (
-                    <>
-                      <div
-                        className={styles.lcdExpr}
-                        onClick={() => {
-                          if (lcdPrompt) setLcdPrompt(null);
-                          setCursor({ slotId: rootSlot.id, index: rootSlot.nodes.length });
-                        }}
-                      >
-                        <NaturalMathView
-                          slot={rootSlot}
-                          cursor={lcdPrompt ? { slotId: "__hidden__", index: -1 } : cursor}
-                          onSelectSlot={(pos) => {
-                            if (lcdPrompt) setLcdPrompt(null);
-                            setCursor(pos);
-                          }}
-                          isRoot
-                        />
+                    <span
+                      className={styles.themeActiveLabel}
+                      title={`${activeIfunColor.name} • ${activeIfunModel.frameMaterial}`}
+                    >
+                      {activeIfunColor.name}
+                    </span>
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+
+          <div
+            className={`${styles.shellOuter} ${
+              skin === "glass" ? styles.shellOuterGlass : styles.themedShell
+            } ${skin === "880" ? styles.shellOuter880 : ""}`}
+            style={
+              skin === "glass"
+                ? ifunToCssStyle(activeIfunModel, activeIfunColor)
+                : themeToCssStyle(activeTheme)
+            }
+          >
+            {/* Vạch ăng-ten & các nút cứng vật lý bên hông khung kim loại iFun */}
+            {skin === "glass" && (
+              <>
+                <span className={`${styles.ifunAntenna} ${styles.ifunAntTL}`} />
+                <span className={`${styles.ifunAntenna} ${styles.ifunAntTR}`} />
+                <span className={`${styles.ifunAntenna} ${styles.ifunAntBL}`} />
+                <span className={`${styles.ifunAntenna} ${styles.ifunAntBR}`} />
+                <span className={`${styles.ifunSideBtn} ${styles.ifunBtnAction}`} />
+                <span className={`${styles.ifunSideBtn} ${styles.ifunBtnVolUp}`} />
+                <span className={`${styles.ifunSideBtn} ${styles.ifunBtnVolDown}`} />
+                <span className={`${styles.ifunSideBtn} ${styles.ifunBtnPower}`} />
+                {activeIfunModel.hasCameraControl && (
+                  <span className={`${styles.ifunSideBtn} ${styles.ifunBtnCamCtrl}`} />
+                )}
+              </>
+            )}
+
+            <div className={skin === "glass" ? styles.ifunOledRim : undefined}>
+              <div
+                className={`${styles.calcBody} ${
+                  skin === "880"
+                    ? styles.calcBody880
+                    : skin === "glass"
+                    ? styles.calcBodyGlass
+                    : ""
+                }`}
+              >
+                {/* Thanh trạng thái + Tai thỏ (13 HP) / Dynamic Island (14–19 HP) */}
+                {skin === "glass" && (
+                  <div
+                    className={`${styles.ifunStatusBar} ${
+                      activeIfunColor.statusLight
+                        ? styles.ifunStatusLight
+                        : styles.ifunStatusDark
+                    }`}
+                  >
+                    <span>{clockStr}</span>
+                    {activeIfunModel.cutout === "notch" ? (
+                      <div className={styles.ifunCutoutNotch}>
+                        <span className={styles.ifunSpeaker} />
+                        <span className={styles.ifunCamLens} />
                       </div>
-                      {lcdPrompt ? (
+                    ) : (
+                      <div
+                        className={
+                          activeIfunModel.cutout === "island"
+                            ? styles.ifunCutoutIsland
+                            : activeIfunModel.cutout === "compact-island"
+                            ? styles.ifunCutoutCompact
+                            : styles.ifunCutoutPillGlass
+                        }
+                      >
+                        <span className={styles.ifunCamLens} />
+                      </div>
+                    )}
+                    <span className={styles.ifunStatusIcons}>
+                      <svg width="13" height="10" viewBox="0 0 14 10" aria-hidden="true">
+                        <rect x="0.5" y="6.5" width="2.2" height="3" rx="0.6" fill="currentColor" />
+                        <rect x="3.8" y="4.8" width="2.2" height="4.7" rx="0.6" fill="currentColor" />
+                        <rect x="7.1" y="2.8" width="2.2" height="6.7" rx="0.6" fill="currentColor" />
+                        <rect x="10.4" y="0.8" width="2.2" height="8.7" rx="0.6" fill="currentColor" />
+                      </svg>
+                      <span className={styles.ifunBattery}>87</span>
+                    </span>
+                  </div>
+                )}
+
+                <div className={styles.brandHeader}>
+                  <div className={styles.brandLeft}>
+                    <span className={styles.brandName}>TENPLUS</span>
+                    <span className={styles.brandSub}>PRO EDITION</span>
+                  </div>
+                  <div className={styles.holoBadge}>
+                    huy-990
+                    <br />
+                    PRO ENGINE
+                  </div>
+                  <div className={styles.brandModel}>huy-990 PRO</div>
+                </div>
+
+                {/* MÀN HÌNH LCD */}
+                <div className={styles.lcdBezel}>
+                  <div
+                    ref={lcdRef}
+                    className={`${styles.lcdScreen} ${lcdTheme === "HD" ? styles.lcdScreenHD : ""} ${
+                      isInlineLcdMode ? styles.lcdScreenExpanded : ""
+                    }`}
+                    onFocusCapture={(e) => {
+                      if (e.target instanceof HTMLInputElement && e.target.type !== "checkbox") {
+                        activeLcdInputRef.current = e.target;
+                      }
+                    }}
+                  >
+                    <div className={styles.lcdStatus}>
+                      <div className={styles.lcdBadges}>
+                        <span className={styles.badgeDark}>{angleMode}</span>
+                        <span className={styles.badgeDark}>2D-MATH</span>
+                        {isShift && <span className={styles.badgeShift}>S</span>}
+                        {isAlpha && <span className={styles.badgeAlpha}>A</span>}
+                        {vars.M !== 0 && <span className={styles.badgeDark}>M</span>}
+                      </div>
+                      <span className={styles.badgeMode}>{activeMenuName}</span>
+                    </div>
+
+                    {mode === "MENU" ? (
+                      <div className={styles.lcdMenuGrid}>
+                        {MENU_ITEMS.map((item) => (
+                          <button
+                            key={item.id}
+                            type="button"
+                            className={styles.lcdMenuTile}
+                            onClick={() => {
+                              pushLog(`MENU:${item.code}`);
+                              setMode(item.id);
+                            }}
+                          >
+                            {item.code}. {item.name}
+                          </button>
+                        ))}
+                      </div>
+                    ) : mode === "CALC" ? (
+                      <>
                         <div
-                          style={{
-                            marginTop: "auto",
-                            background: "#1e293b",
-                            color: "#f8fafc",
-                            padding: "5px 8px",
-                            borderRadius: "4px",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "space-between",
-                            gap: "6px",
-                            fontFamily: "Consolas, monospace",
-                            fontSize: "15px",
-                            fontWeight: 700,
+                          className={styles.lcdExpr}
+                          onClick={() => {
+                            if (lcdPrompt) setLcdPrompt(null);
+                            setCursor({ slotId: rootSlot.id, index: rootSlot.nodes.length });
                           }}
                         >
-                          <span>
-                            {lcdPrompt.kind === "SOLVE"
-                              ? "Solve for x ="
-                              : `${lcdPrompt.varList[lcdPrompt.step]} =`}
-                          </span>
-                          <input
-                            key={lcdPrompt.kind === "CALC" ? `calc-${lcdPrompt.step}` : "solve"}
-                            autoFocus
-                            value={lcdPrompt.value}
-                            onFocus={(e) => e.currentTarget.select()}
-                            onChange={(e) =>
-                              setLcdPrompt((prev) =>
-                                prev ? { ...prev, value: e.target.value, fresh: false } : null
-                              )
-                            }
-                            onKeyDown={(e) => {
-                              if (e.key === "Enter" || e.key === "=") {
-                                e.preventDefault();
-                                confirmLcdPrompt();
-                              } else if (e.key === "Escape") {
-                                setLcdPrompt(null);
-                              }
+                          <NaturalMathView
+                            slot={rootSlot}
+                            cursor={lcdPrompt ? { slotId: "__hidden__", index: -1 } : cursor}
+                            onSelectSlot={(pos) => {
+                              if (lcdPrompt) setLcdPrompt(null);
+                              setCursor(pos);
                             }}
-                            style={{
-                              flex: 1,
-                              background: "transparent",
-                              border: "none",
-                              outline: "none",
-                              color: "#ffffff",
-                              fontSize: "15px",
-                              fontWeight: 700,
-                              textAlign: "right",
-                              fontFamily: "Consolas, monospace",
-                            }}
+                            isRoot
                           />
                         </div>
-                      ) : (
-                        <div className={styles.lcdResultWrap} style={{ whiteSpace: "pre-line" }}>
-                          {isError ? (
-                            <span className={styles.lcdError}>{resultDecimal}</span>
-                          ) : displayMode === "EXACT" && resultExact?.fracNum && resultExact?.fracDen ? (
-                            <span className={styles.fracStack}>
-                              <span className={styles.fracNum}>
-                                {renderPrettyRadical(resultExact.fracNum)}
+                        {lcdPrompt ? (
+                          <div
+                            style={{
+                              marginTop: "auto",
+                              background: "#1e293b",
+                              color: "#f8fafc",
+                              padding: "5px 8px",
+                              borderRadius: "4px",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "space-between",
+                              gap: "6px",
+                              fontFamily: "Consolas, monospace",
+                              fontSize: "15px",
+                              fontWeight: 700,
+                            }}
+                          >
+                            <span>
+                              {lcdPrompt.kind === "SOLVE"
+                                ? "Solve for x ="
+                                : `${lcdPrompt.varList[lcdPrompt.step]} =`}
+                            </span>
+                            <input
+                              key={lcdPrompt.kind === "CALC" ? `calc-${lcdPrompt.step}` : "solve"}
+                              autoFocus
+                              value={lcdPrompt.value}
+                              onFocus={(e) => e.currentTarget.select()}
+                              onChange={(e) =>
+                                setLcdPrompt((prev) =>
+                                  prev ? { ...prev, value: e.target.value, fresh: false } : null
+                                )
+                              }
+                              onKeyDown={(e) => {
+                                if (e.key === "Enter" || e.key === "=") {
+                                  e.preventDefault();
+                                  confirmLcdPrompt();
+                                } else if (e.key === "Escape") {
+                                  setLcdPrompt(null);
+                                }
+                              }}
+                              style={{
+                                flex: 1,
+                                background: "transparent",
+                                border: "none",
+                                outline: "none",
+                                color: "#ffffff",
+                                fontSize: "15px",
+                                fontWeight: 700,
+                                textAlign: "right",
+                                fontFamily: "Consolas, monospace",
+                              }}
+                            />
+                          </div>
+                        ) : (
+                          <div className={styles.lcdResultWrap} style={{ whiteSpace: "pre-line" }}>
+                            {isError ? (
+                              <span className={styles.lcdError}>{resultDecimal}</span>
+                            ) : displayMode === "EXACT" && resultExact?.fracNum && resultExact?.fracDen ? (
+                              <span className={styles.fracStack}>
+                                <span className={styles.fracNum}>
+                                  {renderPrettyRadical(resultExact.fracNum)}
+                                </span>
+                                <span className={styles.fracDen}>{resultExact.fracDen}</span>
                               </span>
-                              <span className={styles.fracDen}>{resultExact.fracDen}</span>
-                            </span>
-                          ) : (
-                            <span className={styles.lcdResult}>
-                              {displayMode === "EXACT" && resultExact
-                                ? renderPrettyRadical(resultExact.plain)
-                                : displayedPlainResult}
-                            </span>
-                          )}
-                        </div>
-                      )}
-                    </>
-                  ) : isInlineLcdMode ? (
-                    <div className={styles.lcdInlineWrap}>
-                      <AdvancedModes mode={mode} angleMode={angleMode} vars={vars} />
-                    </div>
-                  ) : (
-                    <div className={styles.lcdModeBanner}>
-                      Đang mở chế độ đồ họa <strong>{activeMenuName}</strong> ở khung bên phải →
-                      <br />
-                      <button
-                        type="button"
-                        className={styles.modeBtn}
-                        style={{ marginTop: 6 }}
-                        onClick={() => setMode("CALC")}
-                      >
-                        Quay về Tính 2D
-                      </button>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* KHU VỰC PHÍM BẤM (giữ focus ô nhập trong LCD khi bấm phím) */}
-              <div
-                onMouseDown={(e) => {
-                  if (isInlineLcdMode || lcdPrompt) e.preventDefault();
-                }}
-              >
-                {/* CỤM PHÍM TRÊN: SHIFT, ALPHA | D-PAD 2D | MENU, ON */}
-                <div className={styles.upperCluster}>
-                  <div className={styles.roundPair}>
-                    <div className={styles.roundKeyWrap}>
-                      <span className={styles.legShift}>SHIFT</span>
-                      <button
-                        type="button"
-                        className={`${styles.roundBtn} ${isShift ? styles.roundShiftOn : ""}`}
-                        onClick={() => {
-                          pushLog("SHIFT");
-                          setIsShift((s) => !s);
-                          setIsAlpha(false);
-                        }}
-                      >
-                        S
-                      </button>
-                    </div>
-                    <div className={styles.roundKeyWrap}>
-                      <span className={styles.legAlpha}>ALPHA</span>
-                      <button
-                        type="button"
-                        className={`${styles.roundBtn} ${isAlpha ? styles.roundAlphaOn : ""}`}
-                        onClick={() => {
-                          pushLog("ALPHA");
-                          setIsAlpha((a) => !a);
-                          setIsShift(false);
-                        }}
-                      >
-                        A
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className={styles.dpad}>
-                    <div />
-                    <button type="button" className={styles.dpadBtn} onClick={() => handleMove("UP")} title="Lên / Ô trước">
-                      ▲
-                    </button>
-                    <div />
-                    <button type="button" className={styles.dpadBtn} onClick={() => handleMove("LEFT")} title="Sang trái / Ô trước">
-                      ◀
-                    </button>
-                    <button type="button" className={`${styles.dpadBtn} ${styles.dpadOk}`} onClick={handleEvaluate}>
-                      OK
-                    </button>
-                    <button type="button" className={styles.dpadBtn} onClick={() => handleMove("RIGHT")} title="Sang phải / Ô kế tiếp">
-                      ▶
-                    </button>
-                    <div />
-                    <button type="button" className={styles.dpadBtn} onClick={() => handleMove("DOWN")} title="Xuống / Ô kế tiếp">
-                      ▼
-                    </button>
-                    <div />
-                  </div>
-
-                  <div className={styles.roundPair}>
-                    <div className={styles.roundKeyWrap}>
-                      <span className={styles.legShift}>MENU</span>
-                      <button
-                        type="button"
-                        className={styles.roundBtn}
-                        onClick={() => {
-                          pushLog("MENU");
-                          setMode((m) => (m === "MENU" ? "CALC" : "MENU"));
-                        }}
-                      >
-                        ⌂
-                      </button>
-                    </div>
-                    <div className={styles.roundKeyWrap}>
-                      <span className={styles.onLabel}>ON</span>
-                      <button
-                        type="button"
-                        className={styles.roundBtn}
-                        onClick={() => {
-                          setMode("CALC");
-                          handleClear();
-                        }}
-                      >
-                        ON
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                {/* 24 PHÍM KHOA HỌC */}
-                <div className={styles.sciGrid}>
-                  {SCI_KEYS.map((k) => (
-                    <div key={k.label} className={styles.keyWrap}>
-                      <div className={styles.legendRow}>
-                        <span className={styles.legShift}>{k.shiftLabel || ""}</span>
-                        <span className={styles.legAlpha}>{k.alphaLabel || ""}</span>
+                            ) : (
+                              <span className={styles.lcdResult}>
+                                {displayMode === "EXACT" && resultExact
+                                  ? renderPrettyRadical(resultExact.plain)
+                                  : displayedPlainResult}
+                              </span>
+                            )}
+                          </div>
+                        )}
+                      </>
+                    ) : isInlineLcdMode ? (
+                      <div className={styles.lcdInlineWrap}>
+                        <AdvancedModes mode={mode} angleMode={angleMode} vars={vars} />
                       </div>
+                    ) : (
+                      <div className={styles.lcdModeBanner}>
+                        Đang mở chế độ đồ họa <strong>{activeMenuName}</strong> ở khung bên phải →
+                        <br />
+                        <button
+                          type="button"
+                          className={styles.modeBtn}
+                          style={{ marginTop: 6 }}
+                          onClick={() => setMode("CALC")}
+                        >
+                          Quay về Tính 2D
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* KHU VỰC PHÍM BẤM (giữ focus ô nhập trong LCD khi bấm phím) */}
+                <div
+                  onMouseDown={(e) => {
+                    if (isInlineLcdMode || lcdPrompt) e.preventDefault();
+                  }}
+                >
+                  {/* CỤM PHÍM TRÊN: SHIFT, ALPHA | D-PAD 2D | MENU, ON */}
+                  <div className={styles.upperCluster}>
+                    <div className={styles.roundPair}>
+                      <div className={styles.roundKeyWrap}>
+                        <span className={styles.legShift}>SHIFT</span>
+                        <button
+                          type="button"
+                          className={`${styles.roundBtn} ${isShift ? styles.roundShiftOn : ""}`}
+                          onClick={() => {
+                            pushLog("SHIFT");
+                            setIsShift((s) => !s);
+                            setIsAlpha(false);
+                          }}
+                        >
+                          S
+                        </button>
+                      </div>
+                      <div className={styles.roundKeyWrap}>
+                        <span className={styles.legAlpha}>ALPHA</span>
+                        <button
+                          type="button"
+                          className={`${styles.roundBtn} ${isAlpha ? styles.roundAlphaOn : ""}`}
+                          onClick={() => {
+                            pushLog("ALPHA");
+                            setIsAlpha((a) => !a);
+                            setIsShift(false);
+                          }}
+                        >
+                          A
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className={styles.dpad}>
+                      <div />
+                      <button type="button" className={styles.dpadBtn} onClick={() => handleMove("UP")} title="Lên / Ô trước">
+                        ▲
+                      </button>
+                      <div />
+                      <button type="button" className={styles.dpadBtn} onClick={() => handleMove("LEFT")} title="Sang trái / Ô trước">
+                        ◀
+                      </button>
+                      <button type="button" className={`${styles.dpadBtn} ${styles.dpadOk}`} onClick={handleEvaluate}>
+                        OK
+                      </button>
+                      <button type="button" className={styles.dpadBtn} onClick={() => handleMove("RIGHT")} title="Sang phải / Ô kế tiếp">
+                        ▶
+                      </button>
+                      <div />
+                      <button type="button" className={styles.dpadBtn} onClick={() => handleMove("DOWN")} title="Xuống / Ô kế tiếp">
+                        ▼
+                      </button>
+                      <div />
+                    </div>
+
+                    <div className={styles.roundPair}>
+                      <div className={styles.roundKeyWrap}>
+                        <span className={styles.legShift}>MENU</span>
+                        <button
+                          type="button"
+                          className={styles.roundBtn}
+                          onClick={() => {
+                            pushLog("MENU");
+                            setMode((m) => (m === "MENU" ? "CALC" : "MENU"));
+                          }}
+                        >
+                          ⌂
+                        </button>
+                      </div>
+                      <div className={styles.roundKeyWrap}>
+                        <span className={styles.onLabel}>ON</span>
+                        <button
+                          type="button"
+                          className={styles.roundBtn}
+                          onClick={() => {
+                            setMode("CALC");
+                            handleClear();
+                          }}
+                        >
+                          ON
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 24 PHÍM KHOA HỌC */}
+                  <div className={styles.sciGrid}>
+                    {SCI_KEYS.map((k) => (
+                      <div key={k.label} className={styles.keyWrap}>
+                        <div className={styles.legendRow}>
+                          <span className={styles.legShift}>
+                            {k.shiftLabel ? renderKeyVisual(k.shiftLabel, true) : ""}
+                          </span>
+                          <span className={styles.legAlpha}>{k.alphaLabel || ""}</span>
+                        </div>
+                        <button
+                          type="button"
+                          className={`${styles.btn} ${styles.btnSci}`}
+                          onClick={() => handleSciClick(k)}
+                        >
+                          {renderKeyVisual(k.label, false)}
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* 20 PHÍM SỐ & PHÉP TOÁN */}
+                  <div className={styles.numGrid}>
+                    <div className={styles.keyWrap}>
+                      <div className={styles.legendRow}><span className={styles.legShift}>CONST</span></div>
+                      <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("7")}>7</button>
+                    </div>
+                    <div className={styles.keyWrap}>
+                      <div className={styles.legendRow}><span className={styles.legShift}>DEG/RAD</span></div>
                       <button
                         type="button"
-                        className={`${styles.btn} ${styles.btnSci}`}
-                        onClick={() => handleSciClick(k)}
+                        className={`${styles.btn} ${styles.btnNum}`}
+                        onClick={() => {
+                          if (isShift) {
+                            setAngleMode((m) => (m === "DEG" ? "RAD" : "DEG"));
+                            setIsShift(false);
+                          } else handleInsertChar("8");
+                        }}
                       >
-                        {k.label}
+                        8
                       </button>
                     </div>
-                  ))}
+                    <div className={styles.keyWrap}>
+                      <div className={styles.legendRow}><span className={styles.legShift}>RESET</span></div>
+                      <button
+                        type="button"
+                        className={`${styles.btn} ${styles.btnNum}`}
+                        onClick={() => {
+                          if (isShift) {
+                            handleClear();
+                            setVars({ Ans: 0, PreAns: 0, A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, x: 0, y: 0, M: 0 });
+                            setIsShift(false);
+                          } else handleInsertChar("9");
+                        }}
+                      >
+                        9
+                      </button>
+                    </div>
+                    <div className={styles.keyWrap}>
+                      <div className={styles.legendRow}><span className={styles.legShift}>INS</span></div>
+                      <button type="button" className={`${styles.btn} ${styles.btnDel}`} onClick={handleDelete}>DEL</button>
+                    </div>
+                    <div className={styles.keyWrap}>
+                      <div className={styles.legendRow}><span className={styles.legShift}>OFF</span></div>
+                      <button type="button" className={`${styles.btn} ${styles.btnAc}`} onClick={handleClear}>AC</button>
+                    </div>
+
+                    <div className={styles.keyWrap}>
+                      <div className={styles.legendRow} />
+                      <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("4")}>4</button>
+                    </div>
+                    <div className={styles.keyWrap}>
+                      <div className={styles.legendRow} />
+                      <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("5")}>5</button>
+                    </div>
+                    <div className={styles.keyWrap}>
+                      <div className={styles.legendRow} />
+                      <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("6")}>6</button>
+                    </div>
+                    <div className={styles.keyWrap}>
+                      <div className={styles.legendRow}><span className={styles.legShift}>nPr</span><span className={styles.legAlpha}>GCD</span></div>
+                      <button
+                        type="button"
+                        className={`${styles.btn} ${styles.btnNum}`}
+                        onClick={() =>
+                          isShift ? handleInsertChar("nPr(", "nPr") : isAlpha ? handleInsertChar("GCD(", "GCD") : handleInsertChar("×")
+                        }
+                      >
+                        ×
+                      </button>
+                    </div>
+                    <div className={styles.keyWrap}>
+                      <div className={styles.legendRow}><span className={styles.legShift}>nCr</span><span className={styles.legAlpha}>LCM</span></div>
+                      <button
+                        type="button"
+                        className={`${styles.btn} ${styles.btnNum}`}
+                        onClick={() =>
+                          isShift ? handleInsertChar("nCr(", "nCr") : isAlpha ? handleInsertChar("LCM(", "LCM") : handleInsertChar("÷")
+                        }
+                      >
+                        ÷
+                      </button>
+                    </div>
+
+                    <div className={styles.keyWrap}>
+                      <div className={styles.legendRow} />
+                      <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("1")}>1</button>
+                    </div>
+                    <div className={styles.keyWrap}>
+                      <div className={styles.legendRow} />
+                      <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("2")}>2</button>
+                    </div>
+                    <div className={styles.keyWrap}>
+                      <div className={styles.legendRow} />
+                      <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("3")}>3</button>
+                    </div>
+                    <div className={styles.keyWrap}>
+                      <div className={styles.legendRow}><span className={styles.legShift}>Int</span></div>
+                      <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => (isShift ? handleInsertChar("Int(") : handleInsertChar("+"))}>+</button>
+                    </div>
+                    <div className={styles.keyWrap}>
+                      <div className={styles.legendRow}><span className={styles.legShift}>Rnd</span></div>
+                      <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => (isShift ? handleInsertChar("Rnd(") : handleInsertChar("-"))}>−</button>
+                    </div>
+
+                    <div className={styles.keyWrap}>
+                      <div className={styles.legendRow}><span className={styles.legShift}>Ran#</span></div>
+                      <button
+                        type="button"
+                        className={`${styles.btn} ${styles.btnNum}`}
+                        onClick={() =>
+                          isShift
+                            ? handleInsertChar(String(Number(Math.random().toFixed(3))), "Ran#")
+                            : handleInsertChar("0")
+                        }
+                      >
+                        0
+                      </button>
+                    </div>
+                    <div className={styles.keyWrap}>
+                      <div className={styles.legendRow}><span className={styles.legShift}>,</span></div>
+                      <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => (isShift ? handleInsertChar(",") : handleInsertChar("."))}>.</button>
+                    </div>
+                    <div className={styles.keyWrap}>
+                      <div className={styles.legendRow}><span className={styles.legShift}>π</span><span className={styles.legAlpha}>e</span></div>
+                      <button
+                        type="button"
+                        className={`${styles.btn} ${styles.btnNum}`}
+                        style={{ fontSize: "12px" }}
+                        onClick={() =>
+                          isShift ? handleInsertChar("π", "π") : isAlpha ? handleInsertChar("e", "e") : handleInsertChar("×10^", "×10ˣ")
+                        }
+                      >
+                        ×10ˣ
+                      </button>
+                    </div>
+                    <div className={styles.keyWrap}>
+                      <div className={styles.legendRow}><span className={styles.legShift}>%</span><span className={styles.legAlpha}>PreAns</span></div>
+                      <button
+                        type="button"
+                        className={`${styles.btn} ${styles.btnNum}`}
+                        style={{ fontSize: "13px" }}
+                        onClick={() =>
+                          isShift ? handleInsertChar("%", "%") : isAlpha ? handleInsertChar("PreAns") : handleInsertChar("Ans")
+                        }
+                      >
+                        Ans
+                      </button>
+                    </div>
+                    <div className={styles.keyWrap}>
+                      <div className={styles.legendRow}><span className={styles.legShift}>≈</span></div>
+                      <button
+                        type="button"
+                        className={`${styles.btn} ${styles.btnExe}`}
+                        onClick={() => {
+                          const forceDec = isShift;
+                          handleEvaluate();
+                          if (forceDec) setDisplayMode("DEC");
+                        }}
+                      >
+                        {skin === "880" ? "EXE" : "="}
+                      </button>
+                    </div>
+                  </div>
                 </div>
 
-                {/* 20 PHÍM SỐ & PHÉP TOÁN */}
-                <div className={styles.numGrid}>
-                  <div className={styles.keyWrap}>
-                    <div className={styles.legendRow}><span className={styles.legShift}>CONST</span></div>
-                    <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("7")}>7</button>
-                  </div>
-                  <div className={styles.keyWrap}>
-                    <div className={styles.legendRow}><span className={styles.legShift}>DEG/RAD</span></div>
-                    <button
-                      type="button"
-                      className={`${styles.btn} ${styles.btnNum}`}
-                      onClick={() => {
-                        if (isShift) {
-                          setAngleMode((m) => (m === "DEG" ? "RAD" : "DEG"));
-                          setIsShift(false);
-                        } else handleInsertChar("8");
-                      }}
-                    >
-                      8
-                    </button>
-                  </div>
-                  <div className={styles.keyWrap}>
-                    <div className={styles.legendRow}><span className={styles.legShift}>RESET</span></div>
-                    <button
-                      type="button"
-                      className={`${styles.btn} ${styles.btnNum}`}
-                      onClick={() => {
-                        if (isShift) {
-                          handleClear();
-                          setVars({ Ans: 0, PreAns: 0, A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, x: 0, y: 0, M: 0 });
-                          setIsShift(false);
-                        } else handleInsertChar("9");
-                      }}
-                    >
-                      9
-                    </button>
-                  </div>
-                  <div className={styles.keyWrap}>
-                    <div className={styles.legendRow}><span className={styles.legShift}>INS</span></div>
-                    <button type="button" className={`${styles.btn} ${styles.btnDel}`} onClick={handleDelete}>DEL</button>
-                  </div>
-                  <div className={styles.keyWrap}>
-                    <div className={styles.legendRow}><span className={styles.legShift}>OFF</span></div>
-                    <button type="button" className={`${styles.btn} ${styles.btnAc}`} onClick={handleClear}>AC</button>
-                  </div>
-
-                  <div className={styles.keyWrap}>
-                    <div className={styles.legendRow} />
-                    <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("4")}>4</button>
-                  </div>
-                  <div className={styles.keyWrap}>
-                    <div className={styles.legendRow} />
-                    <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("5")}>5</button>
-                  </div>
-                  <div className={styles.keyWrap}>
-                    <div className={styles.legendRow} />
-                    <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("6")}>6</button>
-                  </div>
-                  <div className={styles.keyWrap}>
-                    <div className={styles.legendRow}><span className={styles.legShift}>nPr</span><span className={styles.legAlpha}>GCD</span></div>
-                    <button
-                      type="button"
-                      className={`${styles.btn} ${styles.btnNum}`}
-                      onClick={() =>
-                        isShift ? handleInsertChar("nPr(", "nPr") : isAlpha ? handleInsertChar("GCD(", "GCD") : handleInsertChar("×")
-                      }
-                    >
-                      ×
-                    </button>
-                  </div>
-                  <div className={styles.keyWrap}>
-                    <div className={styles.legendRow}><span className={styles.legShift}>nCr</span><span className={styles.legAlpha}>LCM</span></div>
-                    <button
-                      type="button"
-                      className={`${styles.btn} ${styles.btnNum}`}
-                      onClick={() =>
-                        isShift ? handleInsertChar("nCr(", "nCr") : isAlpha ? handleInsertChar("LCM(", "LCM") : handleInsertChar("÷")
-                      }
-                    >
-                      ÷
-                    </button>
-                  </div>
-
-                  <div className={styles.keyWrap}>
-                    <div className={styles.legendRow} />
-                    <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("1")}>1</button>
-                  </div>
-                  <div className={styles.keyWrap}>
-                    <div className={styles.legendRow} />
-                    <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("2")}>2</button>
-                  </div>
-                  <div className={styles.keyWrap}>
-                    <div className={styles.legendRow} />
-                    <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("3")}>3</button>
-                  </div>
-                  <div className={styles.keyWrap}>
-                    <div className={styles.legendRow}><span className={styles.legShift}>Int</span></div>
-                    <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => (isShift ? handleInsertChar("Int(") : handleInsertChar("+"))}>+</button>
-                  </div>
-                  <div className={styles.keyWrap}>
-                    <div className={styles.legendRow}><span className={styles.legShift}>Rnd</span></div>
-                    <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => (isShift ? handleInsertChar("Rnd(") : handleInsertChar("-"))}>−</button>
-                  </div>
-
-                  <div className={styles.keyWrap}>
-                    <div className={styles.legendRow}><span className={styles.legShift}>Ran#</span></div>
-                    <button
-                      type="button"
-                      className={`${styles.btn} ${styles.btnNum}`}
-                      onClick={() =>
-                        isShift
-                          ? handleInsertChar(String(Number(Math.random().toFixed(3))), "Ran#")
-                          : handleInsertChar("0")
-                      }
-                    >
-                      0
-                    </button>
-                  </div>
-                  <div className={styles.keyWrap}>
-                    <div className={styles.legendRow}><span className={styles.legShift}>,</span></div>
-                    <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => (isShift ? handleInsertChar(",") : handleInsertChar("."))}>.</button>
-                  </div>
-                  <div className={styles.keyWrap}>
-                    <div className={styles.legendRow}><span className={styles.legShift}>π</span><span className={styles.legAlpha}>e</span></div>
-                    <button
-                      type="button"
-                      className={`${styles.btn} ${styles.btnNum}`}
-                      style={{ fontSize: "12px" }}
-                      onClick={() =>
-                        isShift ? handleInsertChar("π", "π") : isAlpha ? handleInsertChar("e", "e") : handleInsertChar("×10^", "×10ˣ")
-                      }
-                    >
-                      ×10ˣ
-                    </button>
-                  </div>
-                  <div className={styles.keyWrap}>
-                    <div className={styles.legendRow}><span className={styles.legShift}>%</span><span className={styles.legAlpha}>PreAns</span></div>
-                    <button
-                      type="button"
-                      className={`${styles.btn} ${styles.btnNum}`}
-                      style={{ fontSize: "13px" }}
-                      onClick={() =>
-                        isShift ? handleInsertChar("%", "%") : isAlpha ? handleInsertChar("PreAns") : handleInsertChar("Ans")
-                      }
-                    >
-                      Ans
-                    </button>
-                  </div>
-                  <div className={styles.keyWrap}>
-                    <div className={styles.legendRow}><span className={styles.legShift}>≈</span></div>
-                    <button
-                      type="button"
-                      className={`${styles.btn} ${styles.btnExe}`}
-                      onClick={() => {
-                        const forceDec = isShift;
-                        handleEvaluate();
-                        if (forceDec) setDisplayMode("DEC");
-                      }}
-                    >
-                      {skin === "880" ? "EXE" : "="}
-                    </button>
-                  </div>
-                </div>
+                {skin === "glass" && <div className={styles.ifunHomeBar} />}
               </div>
             </div>
           </div>
@@ -1423,11 +1741,11 @@ export default function CalculatorPage() {
           <div className={styles.footerBar}>huy-990 PRO • lms.d10hub.io.vn</div>
         </section>
 
-        {/* CỘT PHẢI: CHUYỂN NHANH 28 CHỨC NĂNG + KHUNG ĐỒ HỌA */}
+        {/* CỘT PHẢI: CHUYỂN NHANH 31 CHỨC NĂNG + KHUNG ĐỒ HỌA */}
         <div className={styles.sideColumn}>
           <section className={styles.sidePanel}>
             <div className={styles.sideHeader}>
-              <span>⚡ Chuyển nhanh 28 chức năng huy-990 PRO</span>
+              <span>⚡ Chuyển nhanh 31 chức năng huy-990 PRO</span>
               <button
                 type="button"
                 className={styles.toolIconBtn}

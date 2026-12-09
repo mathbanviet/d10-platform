@@ -1332,3 +1332,456 @@ export function formatHighPolyAnalysis(r: HighPolyReport): string {
 
   return lines.join("\n");
 }
+// ==================== HỆ THỨC VIÈTE (CHUẨN THI TUYỂN SINH LỚP 10) ====================
+type Poly2 = Map<string, number>;
+
+function p2Key(i: number, j: number): string {
+  return `${i},${j}`;
+}
+
+function p2ParseKey(k: string): [number, number] {
+  const parts = k.split(",");
+  return [Number(parts[0] ?? 0), Number(parts[1] ?? 0)];
+}
+
+function p2Clean(p: Poly2): Poly2 {
+  const out: Poly2 = new Map();
+  for (const [k, v] of p.entries()) {
+    if (Math.abs(v) > 1e-10) out.set(k, v);
+  }
+  return out;
+}
+
+function p2Const(v: number): Poly2 {
+  const m: Poly2 = new Map();
+  if (Math.abs(v) > 1e-10) m.set("0,0", v);
+  return m;
+}
+
+function p2Add(a: Poly2, b: Poly2, sign: 1 | -1 = 1): Poly2 {
+  const out: Poly2 = new Map(a);
+  for (const [k, v] of b.entries()) {
+    out.set(k, (out.get(k) ?? 0) + sign * v);
+  }
+  return p2Clean(out);
+}
+
+function p2Scale(a: Poly2, s: number): Poly2 {
+  if (Math.abs(s) <= 1e-10) return new Map();
+  const out: Poly2 = new Map();
+  for (const [k, v] of a.entries()) out.set(k, v * s);
+  return p2Clean(out);
+}
+
+function p2Mul(a: Poly2, b: Poly2): Poly2 {
+  const out: Poly2 = new Map();
+  for (const [ka, va] of a.entries()) {
+    const [ia, ja] = p2ParseKey(ka);
+    for (const [kb, vb] of b.entries()) {
+      const [ib, jb] = p2ParseKey(kb);
+      const key = p2Key(ia + ib, ja + jb);
+      out.set(key, (out.get(key) ?? 0) + va * vb);
+    }
+  }
+  return p2Clean(out);
+}
+
+function p2Pow(base: Poly2, exp: number): Poly2 {
+  if (!Number.isInteger(exp) || exp < 0 || exp > 8) {
+    throw new Error("Số mũ trong biểu thức Viète cần là số nguyên từ 0 đến 8.");
+  }
+  let res = p2Const(1);
+  let b = base;
+  let k = exp;
+  while (k > 0) {
+    if (k & 1) res = p2Mul(res, b);
+    b = p2Mul(b, b);
+    k >>= 1;
+  }
+  return res;
+}
+
+function p2Eval(p: Poly2, x1: number, x2: number): number {
+  let acc = 0;
+  for (const [k, v] of p.entries()) {
+    const [i, j] = p2ParseKey(k);
+    acc += v * Math.pow(x1, i) * Math.pow(x2, j);
+  }
+  return acc;
+}
+
+function p2IsConst(p: Poly2): number | null {
+  if (p.size === 0) return 0;
+  if (p.size === 1 && p.has("0,0")) return p.get("0,0") ?? 0;
+  return null;
+}
+
+type Rat2 = { num: Poly2; den: Poly2 };
+
+function r2Normalize(r: Rat2): Rat2 {
+  const cDen = p2IsConst(r.den);
+  if (cDen !== null && Math.abs(cDen) > 1e-12 && Math.abs(cDen - 1) > 1e-12) {
+    return { num: p2Scale(r.num, 1 / cDen), den: p2Const(1) };
+  }
+  return r;
+}
+
+function r2Add(a: Rat2, b: Rat2, sign: 1 | -1 = 1): Rat2 {
+  return r2Normalize({
+    num: p2Add(p2Mul(a.num, b.den), p2Mul(b.num, a.den), sign),
+    den: p2Mul(a.den, b.den),
+  });
+}
+
+function r2Mul(a: Rat2, b: Rat2): Rat2 {
+  return r2Normalize({ num: p2Mul(a.num, b.num), den: p2Mul(a.den, b.den) });
+}
+
+function r2Div(a: Rat2, b: Rat2): Rat2 {
+  if (b.num.size === 0) throw new Error("Lỗi chia cho 0 trong biểu thức Viète.");
+  return r2Normalize({ num: p2Mul(a.num, b.den), den: p2Mul(a.den, b.num) });
+}
+
+const POLY_X1: Poly2 = new Map([["1,0", 1]]);
+const POLY_X2: Poly2 = new Map([["0,1", 1]]);
+const POLY_S: Poly2 = new Map([["1,0", 1], ["0,1", 1]]);
+const POLY_P: Poly2 = new Map([["1,1", 1]]);
+
+type VTok =
+  | { type: "NUM"; val: number }
+  | { type: "VAR"; name: "x1" | "x2" | "S" | "P" }
+  | { type: "OP"; op: string }
+  | { type: "LP" }
+  | { type: "RP" };
+
+function parseVieteRat2(raw: string): Rat2 {
+  const s = raw
+    .trim()
+    .replace(/\s+/g, "")
+    .replace(/x₁|x_1/gi, "x1")
+    .replace(/x₂|x_2/gi, "x2")
+    .replace(/×|·/g, "*")
+    .replace(/÷/g, "/")
+    .replace(/−/g, "-")
+    .replace(/,/g, ".")
+    .replace(/²/g, "^2")
+    .replace(/³/g, "^3")
+    .replace(/⁴/g, "^4");
+
+  if (!s) throw new Error("Hãy nhập biểu thức chứa x1, x2 (VD: x1^2 + x2^2).");
+
+  const rawToks: VTok[] = [];
+  let i = 0;
+  while (i < s.length) {
+    const ch = s.charAt(i);
+    if (/[0-9.]/.test(ch)) {
+      let num = "";
+      while (i < s.length && /[0-9.]/.test(s.charAt(i))) num += s.charAt(i++);
+      const v = Number(num);
+      if (!Number.isFinite(v)) throw new Error(`Số không hợp lệ: ${num}`);
+      rawToks.push({ type: "NUM", val: v });
+    } else if (s.slice(i, i + 2).toLowerCase() === "x1") {
+      rawToks.push({ type: "VAR", name: "x1" });
+      i += 2;
+    } else if (s.slice(i, i + 2).toLowerCase() === "x2") {
+      rawToks.push({ type: "VAR", name: "x2" });
+      i += 2;
+    } else if (ch === "S" || ch === "s") {
+      rawToks.push({ type: "VAR", name: "S" });
+      i++;
+    } else if (ch === "P" || ch === "p") {
+      rawToks.push({ type: "VAR", name: "P" });
+      i++;
+    } else if ("+-*/^".includes(ch)) {
+      rawToks.push({ type: "OP", op: ch });
+      i++;
+    } else if (ch === "(") {
+      rawToks.push({ type: "LP" });
+      i++;
+    } else if (ch === ")") {
+      rawToks.push({ type: "RP" });
+      i++;
+    } else {
+      throw new Error(`Ký tự không hỗ trợ trong Viète: '${ch}'`);
+    }
+  }
+
+  // Tự chèn nhân ngầm: 3x2, x1(3x2+x1), (1/2)x1, x1x2
+  const toks: VTok[] = [];
+  for (const curr of rawToks) {
+    const prev = toks[toks.length - 1];
+    const prevIsVal = prev && (prev.type === "NUM" || prev.type === "VAR" || prev.type === "RP");
+    const currIsVal = curr.type === "VAR" || curr.type === "LP";
+    if (prevIsVal && currIsVal) toks.push({ type: "OP", op: "*" });
+    toks.push(curr);
+  }
+
+  let pos = 0;
+  const peek = (): VTok | undefined => toks[pos];
+  const consume = (): VTok | undefined => toks[pos++];
+
+  const parseExpr = (): Rat2 => {
+    let left = parseTerm();
+    while (true) {
+      const t = peek();
+      if (!t || t.type !== "OP" || (t.op !== "+" && t.op !== "-")) break;
+      consume();
+      left = r2Add(left, parseTerm(), t.op === "+" ? 1 : -1);
+    }
+    return left;
+  };
+
+  const parseTerm = (): Rat2 => {
+    let left = parseUnary();
+    while (true) {
+      const t = peek();
+      if (!t || t.type !== "OP" || (t.op !== "*" && t.op !== "/")) break;
+      consume();
+      left = t.op === "*" ? r2Mul(left, parseUnary()) : r2Div(left, parseUnary());
+    }
+    return left;
+  };
+
+  const parseUnary = (): Rat2 => {
+    const t = peek();
+    if (t && t.type === "OP" && (t.op === "+" || t.op === "-")) {
+      consume();
+      const v = parseUnary();
+      return t.op === "-" ? { num: p2Scale(v.num, -1), den: v.den } : v;
+    }
+    return parsePow();
+  };
+
+  const parsePow = (): Rat2 => {
+    const base = parsePrimary();
+    const t = peek();
+    if (t && t.type === "OP" && t.op === "^") {
+      consume();
+      const expR = parseUnary();
+      const cNum = p2IsConst(expR.num);
+      const cDen = p2IsConst(expR.den);
+      if (cNum === null || cDen === null || Math.abs(cDen) < 1e-12) {
+        throw new Error("Số mũ phải là hằng số nguyên.");
+      }
+      const expVal = cNum / cDen;
+      if (!Number.isInteger(expVal) || Math.abs(expVal) > 8) {
+        throw new Error("Số mũ phải là số nguyên từ -8 đến 8.");
+      }
+      if (expVal >= 0) {
+        return r2Normalize({ num: p2Pow(base.num, expVal), den: p2Pow(base.den, expVal) });
+      }
+      return r2Normalize({ num: p2Pow(base.den, -expVal), den: p2Pow(base.num, -expVal) });
+    }
+    return base;
+  };
+
+  const parsePrimary = (): Rat2 => {
+    const t = consume();
+    if (!t) throw new Error("Biểu thức Viète chưa hoàn chỉnh.");
+    if (t.type === "NUM") return { num: p2Const(t.val), den: p2Const(1) };
+    if (t.type === "VAR") {
+      if (t.name === "x1") return { num: POLY_X1, den: p2Const(1) };
+      if (t.name === "x2") return { num: POLY_X2, den: p2Const(1) };
+      if (t.name === "S") return { num: POLY_S, den: p2Const(1) };
+      return { num: POLY_P, den: p2Const(1) };
+    }
+    if (t.type === "LP") {
+      const v = parseExpr();
+      if (peek()?.type === "RP") consume();
+      return v;
+    }
+    throw new Error("Lỗi cú pháp biểu thức Viète.");
+  };
+
+  const res = parseExpr();
+  if (pos < toks.length) throw new Error("Thừa ký tự hoặc dấu ngoặc ở cuối biểu thức.");
+  return res;
+}
+
+// Thuật toán Gauss phân tích đa thức đối xứng P(x1, x2) thành tổng các hạng tử c * S^a * P^b
+interface SymTerm {
+  coef: number;
+  sPow: number;
+  pPow: number;
+}
+
+function reduceSymmetricPoly(poly: Poly2): SymTerm[] | null {
+  for (const [k, v] of poly.entries()) {
+    const [i, j] = p2ParseKey(k);
+    const mirror = poly.get(p2Key(j, i)) ?? 0;
+    if (Math.abs(v - mirror) > 1e-7) return null;
+  }
+
+  let rem: Poly2 = new Map(poly);
+  const terms: SymTerm[] = [];
+
+  for (let iter = 0; iter < 50 && rem.size > 0; iter++) {
+    let bestI = -1;
+    let bestJ = -1;
+    for (const k of rem.keys()) {
+      const [i, j] = p2ParseKey(k);
+      if (i > bestI || (i === bestI && j > bestJ)) {
+        bestI = i;
+        bestJ = j;
+      }
+    }
+    if (bestI < bestJ) return null;
+    const c = rem.get(p2Key(bestI, bestJ)) ?? 0;
+    const sPow = bestI - bestJ;
+    const pPow = bestJ;
+    terms.push({ coef: c, sPow, pPow });
+
+    const sub = p2Scale(p2Mul(p2Pow(POLY_S, sPow), p2Pow(POLY_P, pPow)), c);
+    rem = p2Add(rem, sub, -1);
+  }
+
+  if (rem.size > 0) return null;
+  return terms;
+}
+
+function fmtExactScalar(x: number): string {
+  const f = approxRational(x, 10000, 1e-8);
+  if (f) return fmtFrac(f.p, f.q);
+  return formatDecimal(x);
+}
+
+function formatSymTerms(terms: SymTerm[], expandedStyle: boolean): string {
+  if (terms.length === 0) return "0";
+  const parts: string[] = [];
+  for (const t of terms) {
+    if (Math.abs(t.coef) < 1e-10) continue;
+    const neg = t.coef < 0;
+    const absC = Math.abs(t.coef);
+    const sign = neg ? (parts.length === 0 ? "−" : " − ") : parts.length === 0 ? "" : " + ";
+    const hasVar = t.sPow > 0 || t.pPow > 0;
+
+    let coefTxt = "";
+    if (!hasVar || Math.abs(absC - 1) > 1e-10) {
+      const f = approxRational(absC, 1000, 1e-8);
+      if (f) {
+        coefTxt = f.q === 1 ? String(f.p) : hasVar ? `(${f.p}/${f.q})` : `${f.p}/${f.q}`;
+      } else {
+        coefTxt = formatDecimal(absC);
+      }
+    }
+
+    const sSym = expandedStyle ? "(x₁ + x₂)" : "S";
+    const pSym = expandedStyle ? "(x₁x₂)" : "P";
+    const sTxt = t.sPow === 0 ? "" : t.sPow === 1 ? sSym : `${sSym}${toSup(t.sPow)}`;
+    const pTxt = t.pPow === 0 ? "" : t.pPow === 1 ? pSym : `${pSym}${toSup(t.pPow)}`;
+    const sep = sTxt && pTxt && expandedStyle ? "·" : "";
+    parts.push(`${sign}${coefTxt}${sTxt}${sep}${pTxt}`);
+  }
+  return parts.join("") || "0";
+}
+
+export function computeVieteQuadratic(
+  rawA: string,
+  rawB: string,
+  rawC: string,
+  rawExpr: string
+): string {
+  const a = parsePolyCoeff(rawA);
+  const b = parsePolyCoeff(rawB);
+  const c = parsePolyCoeff(rawC);
+
+  if (Math.abs(a) < 1e-12) {
+    return "Hệ thức Viète áp dụng cho phương trình bậc 2 (hệ số a ≠ 0).";
+  }
+
+  const delta = b * b - 4 * a * c;
+  const ptStr = `${formatPolyString([a, b, c])} = 0`;
+  const lines: string[] = [
+    `PT bậc 2: ${ptStr}`,
+    `Δ = b² − 4ac = ${fmtExactScalar(delta)} ${
+      delta > 1e-12
+        ? "> 0 ⇒ PT có 2 nghiệm phân biệt x₁, x₂."
+        : Math.abs(delta) <= 1e-12
+        ? "= 0 ⇒ PT có nghiệm kép x₁ = x₂."
+        : "< 0 ⇒ PT vô nghiệm thực (không áp dụng Viète trên ℝ)."
+    }`,
+  ];
+
+  if (delta < -1e-12) return lines.join("\n");
+
+  const S = -b / a;
+  const P = c / a;
+  const sStr = fmtExactScalar(S);
+  const pStr = fmtExactScalar(P);
+
+  lines.push(
+    "",
+    "Theo định lí Viète:",
+    `• S = x₁ + x₂ = −b/a = ${sStr}`,
+    `• P = x₁ · x₂ = c/a = ${pStr}`
+  );
+
+  const exprTrim = rawExpr.trim();
+  if (!exprTrim) return lines.join("\n");
+
+  const sd = Math.sqrt(Math.max(0, delta));
+  const x1 = (-b - sd) / (2 * a);
+  const x2 = (-b + sd) / (2 * a);
+
+  // Trường hợp đặc biệt |x1 - x2|
+  const normAbs = exprTrim.replace(/\s+/g, "").replace(/x₁|x_1/gi, "x1").replace(/x₂|x_2/gi, "x2").replace(/−/g, "-");
+  if (normAbs === "|x1-x2|" || normAbs === "|x2-x1|" || normAbs === "abs(x1-x2)") {
+    const diffVal = Math.abs(x1 - x2);
+    lines.push(
+      "",
+      `Biểu thức: A = |x₁ − x₂|`,
+      `• Biến đổi theo S, P: |x₁ − x₂| = √((x₁ + x₂)² − 4x₁x₂) = √(S² − 4P)`,
+      `• Thay số: √((${sStr})² − 4·(${pStr})) = √(${fmtExactScalar(S * S - 4 * P)}) ≈ ${formatDecimal(diffVal)}`
+    );
+    return lines.join("\n");
+  }
+
+  try {
+    const rat = parseVieteRat2(exprTrim);
+    const denVal1 = p2Eval(rat.den, x1, x2);
+    if (Math.abs(denVal1) < 1e-12) {
+      lines.push("", `Lỗi: Mẫu thức bằng 0 tại nghiệm của phương trình.`);
+      return lines.join("\n");
+    }
+
+    const val1 = p2Eval(rat.num, x1, x2) / denVal1;
+    const denVal2 = p2Eval(rat.den, x2, x1);
+    const val2 = Math.abs(denVal2) < 1e-12 ? Number.NaN : p2Eval(rat.num, x2, x1) / denVal2;
+
+    const symNum = reduceSymmetricPoly(rat.num);
+    const symDen = reduceSymmetricPoly(rat.den);
+
+    lines.push("", `Biểu thức: A = ${exprTrim}`);
+
+    if (symNum && symDen) {
+      const denIsOne = symDen.length === 1 && symDen[0]!.sPow === 0 && symDen[0]!.pPow === 0 && Math.abs(symDen[0]!.coef - 1) < 1e-10;
+      const spCompact = denIsOne
+        ? formatSymTerms(symNum, false)
+        : `(${formatSymTerms(symNum, false)}) / (${formatSymTerms(symDen, false)})`;
+      const spExpand = denIsOne
+        ? formatSymTerms(symNum, true)
+        : `(${formatSymTerms(symNum, true)}) / (${formatSymTerms(symDen, true)})`;
+
+      const exactAns = fmtExactScalar(val1);
+      const decAns = formatDecimal(val1);
+
+      lines.push(
+        `• Biến đổi về S, P: A = ${spCompact}`,
+        `  ⇔ A = ${spExpand}`,
+        exactAns === decAns
+          ? `• Giá trị: A = ${exactAns}`
+          : `• Giá trị: A = ${exactAns}  (≈ ${decAns})`
+      );
+    } else {
+      lines.push(
+        "• Lưu ý: Biểu thức không đối xứng giữa x₁ và x₂ nên phụ thuộc thứ tự chọn nghiệm:",
+        `  – Với x₁ ≈ ${formatDecimal(x1)}, x₂ ≈ ${formatDecimal(x2)} ⇒ A ≈ ${formatDecimal(val1)}`,
+        `  – Đổi vai trò (x₁ ↔ x₂) ⇒ A ≈ ${Number.isFinite(val2) ? formatDecimal(val2) : "Không xác định"}`
+      );
+    }
+  } catch (err) {
+    lines.push("", err instanceof Error ? err.message : "Lỗi biểu thức Viète.");
+  }
+
+  return lines.join("\n");
+}

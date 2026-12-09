@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import styles from "./calculator.module.css";
 import { AngleMode, formatDecimal } from "./mathEngine";
 import { SymbolicDerivResult, computeSymbolicDerivative } from "./symbolicDeriv";
+import SolidExtrasPanel from "./SolidExtrasPanel";
 
 export type Feature25_26Mode = "DERIV" | "MENSURATION";
 
@@ -192,6 +193,7 @@ export default function MensurationModes({
                 ].join("\n")}
           </div>
         )}
+        <SolidExtrasPanel />
       </div>
     );
   }
