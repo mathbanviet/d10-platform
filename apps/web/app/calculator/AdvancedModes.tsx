@@ -38,7 +38,6 @@ import {
   planeFrom3Points,
   solveLinearIneq2D,
   solveLinearSystem,
-  solvePolynomial,
   solvePolynomialInequality,
   solveTrigEquation,
 } from "./mathEngine";
@@ -52,6 +51,13 @@ import {
 } from "./GeometrySuite";
 import ScienceModes, { ExtraMode } from "./ScienceModes";
 import MensurationModes, { Feature25_26Mode } from "./MensurationModes";
+import CasAlgebraMode from "./CasAlgebraMode";
+import FunctionSurvey3DMode from "./FunctionSurvey3DMode";
+import {
+  formatHighPolyAnalysis,
+  formatHighPolyReport,
+  solveHighDegreePoly,
+} from "./polyCasEngine";
 
 export type CalcMode =
   | "MENU"
@@ -73,7 +79,9 @@ export type CalcMode =
   | "GEO"
   | "GRAPH"
   | ExtraMode
-  | Feature25_26Mode;
+  | Feature25_26Mode
+  | "CAS"
+  | "SURVEY3D";
 
 type MatVal = { kind: "SCALAR"; s: number } | { kind: "MAT"; m: number[][] };
 type MatTok =
@@ -84,7 +92,9 @@ type MatTok =
   | { type: "RP" };
 
 function matIdentity(n: number): number[][] {
-  return Array.from({ length: n }, (_, r) => Array.from({ length: n }, (_, c) => (r === c ? 1 : 0)));
+  return Array.from({ length: n }, (_, r) =>
+    Array.from({ length: n }, (_, c) => (r === c ? 1 : 0))
+  );
 }
 
 function matScale(M: number[][], k: number): number[][] {
@@ -670,10 +680,13 @@ export default function AdvancedModes({
   const [z2Im, setZ2Im] = useState("-2");
   const [complexOut, setComplexOut] = useState("");
 
-  // 2. POLY
-  const [polyDeg, setPolyDeg] = useState<2 | 3 | 4>(2);
-  const [polyC, setPolyC] = useState(["1", "-5", "6", "0", "0"]);
+  // 2. POLY (Bậc 2–10 • CAS + Horner + Galois + Aberth-Ehrlich)
+  const [polyDeg, setPolyDeg] = useState<number>(2);
+  const [polyC, setPolyC] = useState<string[]>([
+    "1", "3", "-2", "0", "0", "0", "0", "0", "0", "0", "0",
+  ]);
   const [polyOut, setPolyOut] = useState("");
+  const [polyView, setPolyView] = useState<"SOLVE" | "CAS">("SOLVE");
 
   // 3. SYSTEM 2-3-4
   const [sysN, setSysN] = useState<2 | 3 | 4>(3);
@@ -890,6 +903,9 @@ export default function AdvancedModes({
     return <MensurationModes mode={mode} angleMode={angleMode} />;
   }
 
+  if (mode === "CAS") return <CasAlgebraMode />;
+  if (mode === "SURVEY3D") return <FunctionSurvey3DMode angleMode={angleMode} />;
+
   return (
     <section className={styles.workspaceCard}>
       {/* COMPLEX */}
@@ -940,39 +956,160 @@ export default function AdvancedModes({
         </div>
       )}
 
-      {/* POLY */}
+      {/* POLY: ĐA THỨC BẬC CAO 2–10 (CAS + HORNER + GALOIS + ABERTH-EHRLICH) */}
       {mode === "POLY" && (
         <div className={styles.wsBody}>
-          <div className={styles.wsTitle}>Giải phương trình đa thức (Bậc 2, 3, 4)</div>
+          <div className={styles.wsTitle}>
+            Giải PT Đa thức (Bậc 2–10)
+          </div>
+
           <div className={styles.modeRow}>
-            {([2, 3, 4] as const).map((d) => (
-              <button key={d} type="button" className={`${styles.modeBtn} ${polyDeg === d ? styles.modeBtnOn : ""}`} onClick={() => setPolyDeg(d)}>
+            {[2, 3, 4, 5, 6].map((d) => (
+              <button
+                key={d}
+                type="button"
+                className={`${styles.modeBtn} ${polyDeg === d ? styles.modeBtnOn : ""}`}
+                onClick={() => {
+                  setPolyDeg(d);
+                  setPolyOut("");
+                }}
+              >
                 Bậc {d}
               </button>
             ))}
-          </div>
-          <div className={styles.modeRow}>
-            {Array.from({ length: polyDeg + 1 }, (_, i) => (
-              <input
-                key={i}
-                className={styles.modeInput}
-                placeholder={`a${polyDeg - i}`}
-                value={polyC[i] ?? "0"}
-                onChange={(e) => { const n = [...polyC]; n[i] = e.target.value; setPolyC(n); }}
-              />
-            ))}
-            <button
-              type="button"
-              className={styles.modeBtn}
-              onClick={() => {
-                const s = solvePolynomial(polyC.slice(0, polyDeg + 1).map((v) => Number(v) || 0));
-                setPolyOut([...s.roots.map((r, i) => `x${i + 1} = ${formatComplex(r)}`), ...s.extrema, ...s.steps].join("\n"));
+            <select
+              className={styles.modeInput}
+              style={{ maxWidth: 82 }}
+              value={polyDeg > 6 ? polyDeg : ""}
+              onChange={(e) => {
+                const v = Number(e.target.value);
+                if (v >= 7 && v <= 10) {
+                  setPolyDeg(v);
+                  setPolyOut("");
+                }
               }}
             >
-              Giải PT
+              <option value="">Bậc 7–10</option>
+              <option value="7">Bậc 7</option>
+              <option value="8">Bậc 8</option>
+              <option value="9">Bậc 9</option>
+              <option value="10">Bậc 10</option>
+            </select>
+          </div>
+
+          {/* Nhập hệ số tự nhiên: [a] x² + [b] x + [c] = 0 */}
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              gap: "5px 4px",
+              padding: "4px 2px",
+            }}
+          >
+            {Array.from({ length: polyDeg + 1 }, (_, i) => {
+              const pwr = polyDeg - i;
+              const isLast = i === polyDeg;
+              return (
+                <span
+                  key={i}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "3px",
+                  }}
+                >
+                  <input
+                    className={styles.modeInput}
+                    style={{
+                      width: polyDeg <= 3 ? "46px" : "40px",
+                      minWidth: "36px",
+                      flex: "0 0 auto",
+                      textAlign: "center",
+                      padding: "3px 4px",
+                    }}
+                    placeholder="0"
+                    value={polyC[i] ?? "0"}
+                    onChange={(e) => {
+                      const next = [...polyC];
+                      while (next.length <= polyDeg) next.push("0");
+                      next[i] = e.target.value;
+                      setPolyC(next);
+                    }}
+                  />
+                  {pwr > 0 && (
+                    <span style={{ fontSize: "12.5px", fontWeight: 700, color: "#0f172a" }}>
+                      x{pwr > 1 && <sup style={{ fontSize: "9px" }}>{pwr}</sup>}
+                    </span>
+                  )}
+                  <span style={{ fontSize: "12px", fontWeight: 700, color: "#334155" }}>
+                    {isLast ? "= 0" : "+"}
+                  </span>
+                </span>
+              );
+            })}
+          </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1.25fr", gap: "5px" }}>
+            <button
+              type="button"
+              className={`${styles.modeBtn} ${polyOut && polyView === "SOLVE" ? styles.modeBtnOn : ""}`}
+              onClick={() => {
+                const rep = solveHighDegreePoly(polyC.slice(0, polyDeg + 1));
+                setPolyView("SOLVE");
+                setPolyOut(formatHighPolyReport(rep));
+              }}
+            >
+              Giải phương trình
+            </button>
+            <button
+              type="button"
+              className={`${styles.modeBtn} ${polyOut && polyView === "CAS" ? styles.modeBtnOn : ""}`}
+              onClick={() => {
+                const rep = solveHighDegreePoly(polyC.slice(0, polyDeg + 1));
+                setPolyView("CAS");
+                setPolyOut(formatHighPolyAnalysis(rep));
+              }}
+            >
+              Nhân tử • Horner • Galois
             </button>
           </div>
-          {polyOut && <div className={styles.modeResultBox}>{polyOut}</div>}
+
+          {polyOut && (
+            <div className={styles.modeResultBox} style={{ whiteSpace: "pre-wrap" }}>
+              {polyOut}
+            </div>
+          )}
+
+          {/* Mẫu thử nhanh bậc 5–6 (đặt gọn phía dưới để không rối mắt học sinh cấp 2, 3) */}
+          <div className={styles.modeRow} style={{ marginTop: "2px" }}>
+            <span style={{ fontSize: "10px", color: "#475569", fontWeight: 700 }}>Mẫu bậc cao:</span>
+            {(
+              [
+                { label: "x⁵−x−1 (S₅)", deg: 5, c: ["1", "0", "0", "0", "-1", "-1"] },
+                { label: "x⁵+15x+12 (F₂₀)", deg: 5, c: ["1", "0", "0", "0", "15", "12"] },
+                { label: "x⁵−1", deg: 5, c: ["1", "0", "0", "0", "0", "-1"] },
+                { label: "x⁶−1", deg: 6, c: ["1", "0", "0", "0", "0", "0", "-1"] },
+              ] as const
+            ).map((preset) => (
+              <button
+                key={preset.label}
+                type="button"
+                className={styles.modeBtn}
+                style={{ fontSize: "10px", padding: "2px 5px" }}
+                onClick={() => {
+                  const padded = [...preset.c];
+                  while (padded.length < 11) padded.push("0");
+                  setPolyDeg(preset.deg);
+                  setPolyC(padded);
+                  const rep = solveHighDegreePoly(preset.c.slice());
+                  setPolyOut(formatHighPolyReport(rep));
+                }}
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
         </div>
       )}
 

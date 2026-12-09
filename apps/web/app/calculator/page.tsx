@@ -38,7 +38,7 @@ const GUIDE_DOWNLOAD_URL = `https://drive.google.com/uc?export=download&id=${GUI
 const GRAPHIC_MODES: CalcMode[] = [
   "INEQ2D", "CONIC", "GEO", "GRAPH",
   "BAYES", "SHEET", "CHEM", "PHYSICS", "BIO",
-  "MENSURATION",
+  "MENSURATION", "CAS", "SURVEY3D",
 ];
 
 interface KeyDef {
@@ -59,7 +59,7 @@ interface KeyDef {
 const MENU_ITEMS: Array<{ id: CalcMode; code: string; name: string }> = [
   { id: "CALC", code: "1", name: "Tính 2D" },
   { id: "COMPLEX", code: "2", name: "Số phức" },
-  { id: "POLY", code: "3", name: "PT Bậc 2–4" },
+  { id: "POLY", code: "3", name: "PT Bậc 2–10" },
   { id: "SYS", code: "4", name: "Hệ PT 2–4" },
   { id: "INEQ1D", code: "5", name: "BPT 1 ẩn" },
   { id: "INEQ2D", code: "6", name: "Hệ BPT 2D" },
@@ -83,6 +83,8 @@ const MENU_ITEMS: Array<{ id: CalcMode; code: string; name: string }> = [
   { id: "BIO", code: "24", name: "Sinh ADN" },
   { id: "DERIV", code: "25", name: "Đạo hàm" },
   { id: "MENSURATION", code: "26", name: "S & V Hình" },
+  { id: "CAS", code: "27", name: "Xưởng CAS" },
+  { id: "SURVEY3D", code: "28", name: "Khảo sát & 3D" },
 ];
 
 const SCI_KEYS: KeyDef[] = [
@@ -1421,11 +1423,11 @@ export default function CalculatorPage() {
           <div className={styles.footerBar}>huy-990 PRO • lms.d10hub.io.vn</div>
         </section>
 
-        {/* CỘT PHẢI: CHUYỂN NHANH 26 CHỨC NĂNG + KHUNG ĐỒ HỌA */}
+        {/* CỘT PHẢI: CHUYỂN NHANH 28 CHỨC NĂNG + KHUNG ĐỒ HỌA */}
         <div className={styles.sideColumn}>
           <section className={styles.sidePanel}>
             <div className={styles.sideHeader}>
-              <span>⚡ Chuyển nhanh 26 chức năng huy-990 PRO</span>
+              <span>⚡ Chuyển nhanh 28 chức năng huy-990 PRO</span>
               <button
                 type="button"
                 className={styles.toolIconBtn}
