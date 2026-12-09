@@ -2,18 +2,25 @@ import { AngleMode, evaluateExpression, formatDecimal } from "./mathEngine";
 import { findAllRootsAberth, parsePolyCoeff } from "./polyCasEngine";
 import { computeSymbolicDerivative } from "./symbolicDeriv";
 
-export type SurveyFamily = "CUBIC" | "RAT11" | "RAT21" | "GENERAL";
+export type SurveyFamily =
+  | "LINEAR"
+  | "QUAD"
+  | "CUBIC"
+  | "BIQUAD"
+  | "RAT11"
+  | "RAT21"
+  | "GENERAL";
 
 export interface VariationNode {
   xLabel: string;
   kind: "END_LEFT" | "END_RIGHT" | "ZERO" | "ASYMPTOTE" | "BOUNDARY";
-  yLabel?: string; // Dùng cho điểm xác định (cực trị / mút)
-  yLeftLabel?: string; // Giới hạn trái tại tiệm cận đứng (x -> x0-)
-  yRightLabel?: string; // Giới hạn phải tại tiệm cận đứng (x -> x0+)
+  yLabel?: string;
+  yLeftLabel?: string;
+  yRightLabel?: string;
   yLevel?: "TOP" | "MID" | "BOT";
   yLeftLevel?: "TOP" | "BOT";
   yRightLevel?: "TOP" | "BOT";
-  tag?: string; // VD: "CĐ", "CT"
+  tag?: string;
 }
 
 export interface VariationInterval {
@@ -23,6 +30,14 @@ export interface VariationInterval {
 export interface VariationTableData {
   nodes: VariationNode[];
   intervals: VariationInterval[];
+  hideDerivRow?: boolean; // Ẩn dòng y' cho BBT hàm bậc hai chuẩn SGK Toán 10
+}
+
+export interface ValueTableData {
+  title: string;
+  xVals: string[];
+  yVals: string[];
+  note?: string;
 }
 
 export interface AsymptoteInfo {
@@ -36,6 +51,7 @@ export interface PlotPoint {
   y: number;
   label: string;
   kind: "EXTREMUM" | "SYMMETRY" | "INTERCEPT";
+  showLabel?: boolean;
 }
 
 export interface SurveyResult {
@@ -49,9 +65,13 @@ export interface SurveyResult {
   extremaLines: string[];
   limitsAndAsymptotesLines: string[];
   graphNotesLines: string[];
+  customReportText?: string; // Dùng cho bố cục đặc thù SGK lớp 8, 9–10
   table: VariationTableData;
+  valueTable?: ValueTableData;
   asymptotes: AsymptoteInfo;
+  symmetryAxes?: Array<{ x: number; label: string }>;
   specialPoints: PlotPoint[];
+  valuePlotPoints?: Array<{ x: number; y: number }>;
   evalFn: (x: number) => number;
   suggestedRange: { xMin: number; xMax: number; yMin: number; yMax: number };
   criticalXs: number[];
@@ -122,7 +142,23 @@ function simplifySqrtInt(n: number): { out: number; rad: number } {
   return { out, rad };
 }
 
-// Giải chính xác phương trình bậc 2 ax^2 + bx + c = 0 (xuất căn thức gọn như (1 − √5)/2)
+// Định dạng căn bậc hai của số hữu tỉ dương r > 0 (VD: √2, √6/2, 1, 3/2)
+function fmtSqrtPositive(r: number): string {
+  if (r <= 0) return "0";
+  const f = approxFrac(r, 64, 1e-8);
+  if (f && f.p > 0) {
+    const prod = f.p * f.q;
+    const { out, rad } = simplifySqrtInt(prod);
+    const g = gcdInt(out, f.q);
+    const nOut = out / g;
+    const nQ = f.q / g;
+    if (rad === 1) return nQ === 1 ? String(nOut) : `${nOut}/${nQ}`;
+    const numTxt = `${nOut === 1 ? "" : nOut}√${rad}`;
+    return nQ === 1 ? numTxt : `${numTxt}/${nQ}`;
+  }
+  return formatDecimal(Math.sqrt(r));
+}
+
 function solveQuadRealExact(a: number, b: number, c: number): Array<{ val: number; label: string }> {
   if (Math.abs(a) < 1e-12) {
     if (Math.abs(b) < 1e-12) return [];
@@ -141,7 +177,6 @@ function solveQuadRealExact(a: number, b: number, c: number): Array<{ val: numbe
   const lo = Math.min(r1, r2);
   const hi = Math.max(r1, r2);
 
-  // Thử xuất dạng căn thức chính xác nếu a, b, c là số nguyên vừa phải
   if (Number.isInteger(a) && Number.isInteger(b) && Number.isInteger(c)) {
     let aa = a, bb = b, cc = c;
     if (aa < 0) {
@@ -232,6 +267,554 @@ function fmtCubic(a: number, b: number, c: number, d: number): string {
   return parts.join("") || "0";
 }
 
+function fmtBiquad(a: number, b: number, c: number): string {
+  const parts: string[] = [];
+  if (Math.abs(a) > 1e-12) {
+    if (Math.abs(a - 1) < 1e-12) parts.push("x⁴");
+    else if (Math.abs(a + 1) < 1e-12) parts.push("−x⁴");
+    else parts.push(`${fmtExactVal(a)}x⁴`);
+  }
+  const rest = fmtQuad(b, 0, c);
+  if (rest !== "0") {
+    if (parts.length === 0) return rest;
+    if (rest.startsWith("−")) parts.push(` − ${rest.slice(1)}`);
+    else parts.push(` + ${rest}`);
+  }
+  return parts.join("") || "0";
+}
+
+function emptyErrorResult(error: string): SurveyResult {
+  return {
+    ok: false,
+    error,
+    titleFormula: "",
+    domainText: "",
+    derivativeText: "",
+    criticalPointsText: "",
+    monotonicityLines: [],
+    extremaLines: [],
+    limitsAndAsymptotesLines: [],
+    graphNotesLines: [],
+    table: { nodes: [], intervals: [] },
+    asymptotes: { vertical: [], horizontal: [], oblique: [] },
+    specialPoints: [],
+    evalFn: () => 0,
+    suggestedRange: { xMin: -5, xMax: 5, yMin: -5, yMax: 5 },
+    criticalXs: [],
+  };
+}
+
+// ==================== 0A. HÀM BẬC NHẤT y = ax + b (SGK TOÁN 8 KNTT) ====================
+export function surveyLinear(rawA: string, rawB: string): SurveyResult {
+  const a = parsePolyCoeff(rawA);
+  const b = parsePolyCoeff(rawB);
+
+  if (Math.abs(a) < 1e-12) {
+    return emptyErrorResult("Hàm số bậc nhất y = ax + b yêu cầu hệ số a ≠ 0.");
+  }
+
+  const evalFn = (x: number) => a * x + b;
+  const titleFormula = `y = ${fmtLinear(a, b)}`;
+  const aStr = fmtExactVal(a);
+  const bStr = fmtExactVal(b);
+
+  // Góc α tạo bởi đường thẳng với chiều dương trục Ox (Bài 29 Toán 8 Tập 2 KNTT)
+  const rad = Math.atan(a);
+  const alphaDeg = a > 0 ? (rad * 180) / Math.PI : 180 + (rad * 180) / Math.PI;
+  const angleKind = a > 0 ? "góc nhọn" : "góc tù";
+  const monoText =
+    a > 0
+      ? `Vì a = ${aStr} > 0 nên hàm số đồng biến trên ℝ (đồ thị đi lên từ trái sang phải).`
+      : `Vì a = ${aStr} < 0 nên hàm số nghịch biến trên ℝ (đồ thị đi xuống từ trái sang phải).`;
+
+  const specialPoints: PlotPoint[] = [];
+  const valuePlotPoints: Array<{ x: number; y: number }> = [];
+  let tblXs: number[] = [];
+  let drawSteps: string[] = [];
+  let graphNotesLines: string[] = [];
+
+  if (Math.abs(b) < 1e-12) {
+    // Trường hợp b = 0: y = ax đi qua O(0; 0) và A(1; a)
+    specialPoints.push(
+      { x: 0, y: 0, label: "O(0; 0)", kind: "INTERCEPT", showLabel: true },
+      { x: 1, y: a, label: `A(1; ${aStr})`, kind: "EXTREMUM", showLabel: true }
+    );
+    tblXs = [-1, 0, 1, 2];
+    drawSteps = [
+      "• Cho x = 0 ⇒ y = 0, ta được gốc tọa độ O(0; 0).",
+      `• Cho x = 1 ⇒ y = ${aStr}, ta được điểm A(1; ${aStr}).`,
+      `• Vẽ đường thẳng đi qua hai điểm O(0; 0) và A(1; ${aStr}) ta được đồ thị hàm số ${titleFormula}.`,
+    ];
+    graphNotesLines = [
+      `• Đồ thị là đường thẳng đi qua gốc tọa độ O(0; 0) và điểm A(1; ${aStr}).`,
+      `• Hệ số góc a = ${aStr} ⇒ Đường thẳng tạo với trục Ox góc ${angleKind} α ≈ ${formatDecimal(alphaDeg)}°.`,
+    ];
+  } else {
+    // Trường hợp b ≠ 0: cắt Oy tại P(0; b) và cắt Ox tại Q(-b/a; 0)
+    const xOx = -b / a;
+    const xOxStr = fmtExactVal(xOx);
+    specialPoints.push(
+      { x: 0, y: b, label: `P(0; ${bStr})`, kind: "EXTREMUM", showLabel: true },
+      { x: xOx, y: 0, label: `Q(${xOxStr}; 0)`, kind: "EXTREMUM", showLabel: true }
+    );
+
+    // Bảng giá trị: ưu tiên 2 điểm cắt trục tọa độ, thêm 1 điểm nguyên phụ nếu -b/a lẻ
+    const rawXs = [0, xOx];
+    const isNiceOx = Math.abs(xOx - Math.round(xOx)) < 1e-7;
+    if (!isNiceOx) {
+      const extraX = Math.abs(xOx - 1) > 0.3 ? 1 : -1;
+      rawXs.push(extraX);
+    } else if (Math.abs(xOx) < 1e-6) {
+      rawXs.push(1);
+    }
+    rawXs.sort((u, v) => u - v);
+    tblXs = rawXs;
+
+    drawSteps = [
+      `• Cho x = 0 ⇒ y = ${bStr}, ta được điểm P(0; ${bStr}) thuộc trục tung Oy.`,
+      `• Cho y = 0 ⇒ x = −b/a = ${xOxStr}, ta được điểm Q(${xOxStr}; 0) thuộc trục hoành Ox.`,
+      `• Vẽ đường thẳng đi qua hai điểm P(0; ${bStr}) và Q(${xOxStr}; 0) ta được đồ thị hàm số ${titleFormula}.`,
+    ];
+    graphNotesLines = [
+      `• Giao điểm với trục tung Oy: P(0; ${bStr}).`,
+      `• Giao điểm với trục hoành Ox: Q(${xOxStr}; 0).`,
+      `• Hệ số góc a = ${aStr} ⇒ Đường thẳng tạo với trục Ox góc ${angleKind} α ≈ ${formatDecimal(alphaDeg)}°.`,
+    ];
+  }
+
+  for (const xv of tblXs) {
+    valuePlotPoints.push({ x: xv, y: evalFn(xv) });
+  }
+
+  const customReportText = [
+    `Hàm số bậc nhất: ${titleFormula}  (a = ${aStr}, b = ${bStr})`,
+    "",
+    "1. Tập xác định: D = ℝ.",
+    "",
+    "2. Hệ số góc & Chiều biến thiên:",
+    `• Hệ số góc của đường thẳng là a = ${aStr} (tung độ gốc b = ${bStr}).`,
+    `• Góc tạo bởi đường thẳng với chiều dương trục Ox là ${angleKind}: α ≈ ${formatDecimal(alphaDeg)}°.`,
+    `• ${monoText}`,
+    "",
+    "3. Xác định hai điểm đi qua (cách vẽ chuẩn SGK Toán 8):",
+    ...drawSteps,
+  ].join("\n");
+
+  const xs = specialPoints.map((p) => p.x);
+  const ys = specialPoints.map((p) => p.y);
+  const maxAbsX = Math.max(4, ...xs.map((v) => Math.abs(v) + 2));
+  const maxAbsY = Math.max(4, ...ys.map((v) => Math.abs(v) + 2));
+
+  return {
+    ok: true,
+    titleFormula,
+    domainText: "Tập xác định: D = ℝ.",
+    derivativeText: "",
+    criticalPointsText: "",
+    monotonicityLines: [`• ${monoText}`],
+    extremaLines: [],
+    limitsAndAsymptotesLines: [],
+    graphNotesLines,
+    customReportText,
+    table: { nodes: [], intervals: [] }, // Lớp 8 không dùng bảng biến thiên đạo hàm
+    valueTable: {
+      title: "Bảng giá trị (các điểm thuộc đồ thị):",
+      xVals: tblXs.map(fmtExactVal),
+      yVals: tblXs.map((xv) => fmtExactVal(evalFn(xv))),
+    },
+    asymptotes: { vertical: [], horizontal: [], oblique: [] },
+    specialPoints,
+    valuePlotPoints,
+    evalFn,
+    suggestedRange: { xMin: -maxAbsX, xMax: maxAbsX, yMin: -maxAbsY, yMax: maxAbsY },
+    criticalXs: [],
+  };
+}
+
+// ==================== 0B. HÀM BẬC HAI y = ax² (LỚP 9) & y = ax² + bx + c (LỚP 10) ====================
+export function surveyQuadratic(rawA: string, rawB: string, rawC: string): SurveyResult {
+  const a = parsePolyCoeff(rawA);
+  const b = parsePolyCoeff(rawB);
+  const c = parsePolyCoeff(rawC);
+
+  if (Math.abs(a) < 1e-12) {
+    return emptyErrorResult("Hàm số bậc hai yêu cầu hệ số a ≠ 0.");
+  }
+
+  const evalFn = (x: number) => a * x * x + b * x + c;
+  const titleFormula = `y = ${fmtQuad(a, b, c)}`;
+  const aStr = fmtExactVal(a);
+  const isGrade9Form = Math.abs(b) < 1e-12 && Math.abs(c) < 1e-12;
+
+  const xI = -b / (2 * a);
+  const delta = b * b - 4 * a * c;
+  const yI = evalFn(xI);
+  const xIStr = fmtExactVal(xI);
+  const yIStr = fmtExactVal(yI);
+  const vertexName = isGrade9Form ? "O" : "I";
+
+  // Bảng giá trị 5 điểm đối xứng qua trục đối xứng x = xI
+  const tblXs = [xI - 2, xI - 1, xI, xI + 1, xI + 2];
+  const valuePlotPoints = tblXs.map((xv) => ({ x: xv, y: evalFn(xv) }));
+
+  const specialPoints: PlotPoint[] = [
+    {
+      x: xI,
+      y: yI,
+      label: `${vertexName}(${xIStr}; ${yIStr})`,
+      kind: "EXTREMUM",
+      showLabel: true,
+    },
+  ];
+
+  const oxRoots = solveQuadRealExact(a, b, c);
+  if (!isGrade9Form) {
+    specialPoints.push({
+      x: 0,
+      y: c,
+      label: `(0; ${fmtExactVal(c)})`,
+      kind: "INTERCEPT",
+      showLabel: Math.abs(xI) > 1e-6,
+    });
+    for (const r of oxRoots) {
+      if (Math.abs(r.val - xI) > 1e-6 && Math.abs(r.val) > 1e-6) {
+        specialPoints.push({
+          x: r.val,
+          y: 0,
+          label: `(${r.label}; 0)`,
+          kind: "INTERCEPT",
+          showLabel: true,
+        });
+      }
+    }
+  }
+
+  const monotonicityLines =
+    a > 0
+      ? [
+          `• Hàm số nghịch biến trên khoảng (−∞; ${xIStr}) và đồng biến trên khoảng (${xIStr}; +∞).`,
+        ]
+      : [
+          `• Hàm số đồng biến trên khoảng (−∞; ${xIStr}) và nghịch biến trên khoảng (${xIStr}; +∞).`,
+        ];
+
+  const extremaLines =
+    a > 0
+      ? [
+          `• Giá trị nhỏ nhất (cực tiểu): min y = ${yIStr} đạt tại x = ${xIStr} (bề lõm parabol quay lên trên).`,
+        ]
+      : [
+          `• Giá trị lớn nhất (cực đại): max y = ${yIStr} đạt tại x = ${xIStr} (bề lõm parabol quay xuống dưới).`,
+        ];
+
+  const table: VariationTableData =
+    a > 0
+      ? {
+          hideDerivRow: true,
+          nodes: [
+            { xLabel: "−∞", kind: "END_LEFT", yLabel: "+∞", yLevel: "TOP" },
+            { xLabel: xIStr, kind: "ZERO", yLabel: yIStr, yLevel: "BOT", tag: "GTNN" },
+            { xLabel: "+∞", kind: "END_RIGHT", yLabel: "+∞", yLevel: "TOP" },
+          ],
+          intervals: [{ sign: "-" }, { sign: "+" }],
+        }
+      : {
+          hideDerivRow: true,
+          nodes: [
+            { xLabel: "−∞", kind: "END_LEFT", yLabel: "−∞", yLevel: "BOT" },
+            { xLabel: xIStr, kind: "ZERO", yLabel: yIStr, yLevel: "TOP", tag: "GTLN" },
+            { xLabel: "+∞", kind: "END_RIGHT", yLabel: "−∞", yLevel: "BOT" },
+          ],
+          intervals: [{ sign: "+" }, { sign: "-" }],
+        };
+
+  const customReportText = isGrade9Form
+    ? [
+        `Hàm số bậc hai (Lớp 9): ${titleFormula}  (a = ${aStr})`,
+        "",
+        "1. Tập xác định: D = ℝ.",
+        "",
+        "2. Nhận xét đồ thị Parabol (P) & Tính biến thiên:",
+        "• Đỉnh của parabol là gốc tọa độ O(0; 0).",
+        "• Trục đối xứng là trục tung Oy (đường thẳng x = 0).",
+        a > 0
+          ? "• Vì a > 0 nên đồ thị nằm phía trên trục hoành, O(0; 0) là điểm thấp nhất của đồ thị."
+          : "• Vì a < 0 nên đồ thị nằm phía dưới trục hoành, O(0; 0) là điểm cao nhất của đồ thị.",
+        ...monotonicityLines,
+        ...extremaLines,
+      ].join("\n")
+    : [
+        `Hàm số bậc hai: ${titleFormula}`,
+        "",
+        "1. Tập xác định: D = ℝ.",
+        "",
+        "2. Sự biến thiên & Đặc trưng Parabol (P):",
+        `• Biệt thức Δ = b² − 4ac = ${fmtExactVal(delta)}.`,
+        `• Tọa độ đỉnh: I(−b/(2a) ; −Δ/(4a)) = I(${xIStr} ; ${yIStr}).`,
+        `• Trục đối xứng: đường thẳng x = ${xIStr}.`,
+        ...monotonicityLines,
+        ...extremaLines,
+        `• (Tham khảo lớp 12: y' = ${fmtLinear(2 * a, b)} ; y' = 0 ⇔ x = ${xIStr}).`,
+      ].join("\n");
+
+  const graphNotesLines = isGrade9Form
+    ? [
+        "• Đồ thị là một parabol (P) đi qua 5 điểm đối xứng qua trục Oy trong bảng giá trị trên.",
+        `• Trục đối xứng: trục tung Oy (x = 0)  |  Đỉnh: O(0; 0).`,
+      ]
+    : [
+        `• Giao điểm với trục tung Oy: (0; ${fmtExactVal(c)}).`,
+        oxRoots.length > 0
+          ? `• Giao điểm với trục hoành Ox: ${oxRoots.map((r) => `(${r.label}; 0)`).join(" và ")}.`
+          : "• Đồ thị không cắt trục hoành Ox (vì Δ < 0).",
+        `• Điểm đối xứng với (0; ${fmtExactVal(c)}) qua trục x = ${xIStr} là (${fmtExactVal(2 * xI)}; ${fmtExactVal(c)}).`,
+      ];
+
+  const xs = [...tblXs, ...specialPoints.map((p) => p.x)];
+  const ys = [...valuePlotPoints.map((p) => p.y), ...specialPoints.map((p) => p.y)];
+  const spanX = Math.max(4, (Math.max(...xs) - Math.min(...xs)) * 0.75 + 1.5);
+  const midX = (Math.max(...xs) + Math.min(...xs)) / 2;
+  const spanY = Math.max(4.5, (Math.max(...ys) - Math.min(...ys)) * 0.7 + 2);
+  const midY = (Math.max(...ys) + Math.min(...ys)) / 2;
+
+  return {
+    ok: true,
+    titleFormula,
+    domainText: "Tập xác định: D = ℝ.",
+    derivativeText: `y' = ${fmtLinear(2 * a, b)}`,
+    criticalPointsText: `y' = 0 ⇔ x = ${xIStr}`,
+    monotonicityLines,
+    extremaLines,
+    limitsAndAsymptotesLines: [],
+    graphNotesLines,
+    customReportText,
+    table,
+    valueTable: {
+      title: `Bảng giá trị (5 điểm đối xứng qua trục x = ${xIStr}):`,
+      xVals: tblXs.map(fmtExactVal),
+      yVals: tblXs.map((xv) => fmtExactVal(evalFn(xv))),
+    },
+    asymptotes: { vertical: [], horizontal: [], oblique: [] },
+    symmetryAxes: [{ x: xI, label: `x = ${xIStr}` }],
+    specialPoints,
+    valuePlotPoints,
+    evalFn,
+    suggestedRange: {
+      xMin: midX - spanX,
+      xMax: midX + spanX,
+      yMin: midY - spanY,
+      yMax: midY + spanY,
+    },
+    criticalXs: [xI],
+  };
+}
+
+// ==================== 0C. HÀM TRÙNG PHƯƠNG y = ax⁴ + bx² + c (KHẢO SÁT LỚP 12) ====================
+export function surveyBiquadratic(rawA: string, rawB: string, rawC: string): SurveyResult {
+  const a = parsePolyCoeff(rawA);
+  const b = parsePolyCoeff(rawB);
+  const c = parsePolyCoeff(rawC);
+
+  if (Math.abs(a) < 1e-12) {
+    return emptyErrorResult("Hàm trùng phương y = ax⁴ + bx² + c yêu cầu hệ số a ≠ 0.");
+  }
+
+  const evalFn = (x: number) => a * x ** 4 + b * x * x + c;
+  const titleFormula = `y = ${fmtBiquad(a, b, c)}`;
+  const derivText = `y' = ${fmtCubic(4 * a, 0, 2 * b, 0)} = 2x(${fmtQuad(2 * a, 0, b)})`;
+  const limInf = a > 0 ? "+∞" : "−∞";
+  const cStr = fmtExactVal(c);
+
+  const hasThreeExtrema = a * b < -1e-12;
+  const specialPoints: PlotPoint[] = [];
+  const monotonicityLines: string[] = [];
+  const extremaLines: string[] = [];
+  let criticalPointsText = "";
+  let criticalXs: number[] = [0];
+  let table: VariationTableData;
+  let tblXs: number[];
+
+  if (hasThreeExtrema) {
+    const r = -b / (2 * a); // r > 0
+    const x1 = Math.sqrt(r);
+    const x1Str = fmtSqrtPositive(r);
+    const negX1Str = `−${x1Str}`;
+    const yExt = c - (b * b) / (4 * a);
+    const yExtStr = fmtExactVal(yExt);
+
+    criticalXs = [-x1, 0, x1];
+    criticalPointsText = `y' = 0 ⇔ x = ${negX1Str} ; x = 0 hoặc x = ${x1Str}.`;
+
+    const outerStep = Math.max(2, Math.ceil(x1 + 0.4));
+    tblXs = [-outerStep, -x1, 0, x1, outerStep];
+
+    if (a > 0) {
+      monotonicityLines.push(
+        `• Trên các khoảng (${negX1Str}; 0) và (${x1Str}; +∞), y' > 0 nên hàm số đồng biến trên từng khoảng đó.`,
+        `• Trên các khoảng (−∞; ${negX1Str}) và (0; ${x1Str}), y' < 0 nên hàm số nghịch biến trên từng khoảng đó.`
+      );
+      extremaLines.push(
+        `• Hàm số đạt cực đại tại x = 0, giá trị cực đại y_CĐ = ${cStr}.`,
+        `• Hàm số đạt cực tiểu tại x = ${negX1Str} và x = ${x1Str}, giá trị cực tiểu y_CT = ${yExtStr}.`
+      );
+      specialPoints.push(
+        { x: -x1, y: yExt, label: `CT(${negX1Str}; ${yExtStr})`, kind: "EXTREMUM", showLabel: true },
+        { x: 0, y: c, label: `CĐ(0; ${cStr})`, kind: "EXTREMUM", showLabel: true },
+        { x: x1, y: yExt, label: `CT(${x1Str}; ${yExtStr})`, kind: "EXTREMUM", showLabel: true }
+      );
+      table = {
+        nodes: [
+          { xLabel: "−∞", kind: "END_LEFT", yLabel: "+∞", yLevel: "TOP" },
+          { xLabel: negX1Str, kind: "ZERO", yLabel: yExtStr, yLevel: "BOT", tag: "CT" },
+          { xLabel: "0", kind: "ZERO", yLabel: cStr, yLevel: "TOP", tag: "CĐ" },
+          { xLabel: x1Str, kind: "ZERO", yLabel: yExtStr, yLevel: "BOT", tag: "CT" },
+          { xLabel: "+∞", kind: "END_RIGHT", yLabel: "+∞", yLevel: "TOP" },
+        ],
+        intervals: [{ sign: "-" }, { sign: "+" }, { sign: "-" }, { sign: "+" }],
+      };
+    } else {
+      monotonicityLines.push(
+        `• Trên các khoảng (−∞; ${negX1Str}) và (0; ${x1Str}), y' > 0 nên hàm số đồng biến trên từng khoảng đó.`,
+        `• Trên các khoảng (${negX1Str}; 0) và (${x1Str}; +∞), y' < 0 nên hàm số nghịch biến trên từng khoảng đó.`
+      );
+      extremaLines.push(
+        `• Hàm số đạt cực đại tại x = ${negX1Str} và x = ${x1Str}, giá trị cực đại y_CĐ = ${yExtStr}.`,
+        `• Hàm số đạt cực tiểu tại x = 0, giá trị cực tiểu y_CT = ${cStr}.`
+      );
+      specialPoints.push(
+        { x: -x1, y: yExt, label: `CĐ(${negX1Str}; ${yExtStr})`, kind: "EXTREMUM", showLabel: true },
+        { x: 0, y: c, label: `CT(0; ${cStr})`, kind: "EXTREMUM", showLabel: true },
+        { x: x1, y: yExt, label: `CĐ(${x1Str}; ${yExtStr})`, kind: "EXTREMUM", showLabel: true }
+      );
+      table = {
+        nodes: [
+          { xLabel: "−∞", kind: "END_LEFT", yLabel: "−∞", yLevel: "BOT" },
+          { xLabel: negX1Str, kind: "ZERO", yLabel: yExtStr, yLevel: "TOP", tag: "CĐ" },
+          { xLabel: "0", kind: "ZERO", yLabel: cStr, yLevel: "BOT", tag: "CT" },
+          { xLabel: x1Str, kind: "ZERO", yLabel: yExtStr, yLevel: "TOP", tag: "CĐ" },
+          { xLabel: "+∞", kind: "END_RIGHT", yLabel: "−∞", yLevel: "BOT" },
+        ],
+        intervals: [{ sign: "+" }, { sign: "-" }, { sign: "+" }, { sign: "-" }],
+      };
+    }
+  } else {
+    // Trường hợp ab >= 0 -> 1 cực trị duy nhất tại x = 0
+    criticalPointsText = "y' = 0 ⇔ x = 0 (nghiệm duy nhất trên ℝ).";
+    tblXs = [-2, -1, 0, 1, 2];
+
+    if (a > 0) {
+      monotonicityLines.push(
+        "• Trên khoảng (0; +∞), y' > 0 nên hàm số đồng biến.",
+        "• Trên khoảng (−∞; 0), y' < 0 nên hàm số nghịch biến."
+      );
+      extremaLines.push(`• Hàm số đạt cực tiểu (đồng thời là GTNN) tại x = 0, y_CT = ${cStr}.`);
+      specialPoints.push({ x: 0, y: c, label: `CT(0; ${cStr})`, kind: "EXTREMUM", showLabel: true });
+      table = {
+        nodes: [
+          { xLabel: "−∞", kind: "END_LEFT", yLabel: "+∞", yLevel: "TOP" },
+          { xLabel: "0", kind: "ZERO", yLabel: cStr, yLevel: "BOT", tag: "CT" },
+          { xLabel: "+∞", kind: "END_RIGHT", yLabel: "+∞", yLevel: "TOP" },
+        ],
+        intervals: [{ sign: "-" }, { sign: "+" }],
+      };
+    } else {
+      monotonicityLines.push(
+        "• Trên khoảng (−∞; 0), y' > 0 nên hàm số đồng biến.",
+        "• Trên khoảng (0; +∞), y' < 0 nên hàm số nghịch biến."
+      );
+      extremaLines.push(`• Hàm số đạt cực đại (đồng thời là GTLN) tại x = 0, y_CĐ = ${cStr}.`);
+      specialPoints.push({ x: 0, y: c, label: `CĐ(0; ${cStr})`, kind: "EXTREMUM", showLabel: true });
+      table = {
+        nodes: [
+          { xLabel: "−∞", kind: "END_LEFT", yLabel: "−∞", yLevel: "BOT" },
+          { xLabel: "0", kind: "ZERO", yLabel: cStr, yLevel: "TOP", tag: "CĐ" },
+          { xLabel: "+∞", kind: "END_RIGHT", yLabel: "−∞", yLevel: "BOT" },
+        ],
+        intervals: [{ sign: "+" }, { sign: "-" }],
+      };
+    }
+  }
+
+  // Giao điểm với trục hoành Ox (giải at^2 + bt + c = 0 với t = x^2 >= 0)
+  const tRoots = solveQuadRealExact(a, b, c).filter((r) => r.val >= -1e-10);
+  const oxItems: Array<{ x: number; label: string }> = [];
+  for (const tr of tRoots) {
+    if (Math.abs(tr.val) < 1e-10) {
+      if (!oxItems.some((o) => Math.abs(o.x) < 1e-6)) oxItems.push({ x: 0, label: "0" });
+    } else if (tr.val > 0) {
+      const xv = Math.sqrt(tr.val);
+      const lbl = fmtSqrtPositive(tr.val);
+      oxItems.push({ x: -xv, label: `−${lbl}` }, { x: xv, label: lbl });
+    }
+  }
+  oxItems.sort((u, v) => u.x - v.x);
+  for (const o of oxItems) {
+    if (Math.abs(o.x) > 1e-6) {
+      specialPoints.push({ x: o.x, y: 0, label: `(${o.label}; 0)`, kind: "INTERCEPT" });
+    }
+  }
+
+  const limitsAndAsymptotesLines = [
+    `• Giới hạn tại vô cực: lim(x → −∞) y = ${limInf}  ;  lim(x → +∞) y = ${limInf}.`,
+    "• Đồ thị hàm số đa thức trùng phương không có đường tiệm cận.",
+  ];
+
+  const graphNotesLines = [
+    `• Giao điểm với trục tung Oy: (0; ${cStr}).`,
+    oxItems.length > 0
+      ? `• Giao điểm với trục hoành Ox: ${oxItems.map((o) => `(${o.label}; 0)`).join(" ; ")}.`
+      : "• Đồ thị không cắt trục hoành Ox.",
+    "• Tính đối xứng: Vì f(−x) = f(x) với mọi x ∈ ℝ nên hàm số chẵn, đồ thị nhận trục tung Oy (x = 0) làm trục đối xứng.",
+  ];
+
+  const tblXLabels = tblXs.map((xv) => {
+    if (hasThreeExtrema) {
+      const r = -b / (2 * a);
+      const x1 = Math.sqrt(r);
+      if (Math.abs(xv - x1) < 1e-7) return fmtSqrtPositive(r);
+      if (Math.abs(xv + x1) < 1e-7) return `−${fmtSqrtPositive(r)}`;
+    }
+    return fmtExactVal(xv);
+  });
+
+  const valuePlotPoints = tblXs.map((xv) => ({ x: xv, y: evalFn(xv) }));
+  const xs = [...specialPoints.map((p) => p.x), ...tblXs];
+  const ys = [...specialPoints.map((p) => p.y), 0];
+  const spanX = Math.max(3.5, Math.max(...xs.map(Math.abs)) * 1.35 + 1);
+  const spanY = Math.max(4.5, (Math.max(...ys) - Math.min(...ys)) * 0.9 + 2.5);
+  const midY = (Math.max(...ys) + Math.min(...ys)) / 2;
+
+  return {
+    ok: true,
+    titleFormula,
+    domainText: "Tập xác định của hàm số là D = ℝ.",
+    derivativeText: derivText,
+    criticalPointsText,
+    monotonicityLines,
+    extremaLines,
+    limitsAndAsymptotesLines,
+    graphNotesLines,
+    table,
+    valueTable: {
+      title: "Bảng giá trị bổ sung (đối xứng qua Oy):",
+      xVals: tblXLabels,
+      yVals: tblXs.map((xv) => fmtExactVal(evalFn(xv))),
+    },
+    asymptotes: { vertical: [], horizontal: [], oblique: [] },
+    symmetryAxes: [{ x: 0, label: "Oy (x = 0)" }],
+    specialPoints,
+    valuePlotPoints,
+    evalFn,
+    suggestedRange: {
+      xMin: -spanX,
+      xMax: spanX,
+      yMin: midY - spanY,
+      yMax: midY + spanY,
+    },
+    criticalXs,
+  };
+}
+
 // ==================== 1. HÀM ĐA THỨC BẬC BA (BÀI 4 MỤC 2 - TR. 27–28) ====================
 export function surveyCubic(rawA: string, rawB: string, rawC: string, rawD: string): SurveyResult {
   const a = parsePolyCoeff(rawA);
@@ -240,24 +823,7 @@ export function surveyCubic(rawA: string, rawB: string, rawC: string, rawD: stri
   const d = parsePolyCoeff(rawD);
 
   if (Math.abs(a) < 1e-12) {
-    return {
-      ok: false,
-      error: "Hàm bậc ba yêu cầu hệ số a ≠ 0.",
-      titleFormula: "",
-      domainText: "",
-      derivativeText: "",
-      criticalPointsText: "",
-      monotonicityLines: [],
-      extremaLines: [],
-      limitsAndAsymptotesLines: [],
-      graphNotesLines: [],
-      table: { nodes: [], intervals: [] },
-      asymptotes: { vertical: [], horizontal: [], oblique: [] },
-      specialPoints: [],
-      evalFn: () => 0,
-      suggestedRange: { xMin: -5, xMax: 5, yMin: -5, yMax: 5 },
-      criticalXs: [],
-    };
+    return emptyErrorResult("Hàm bậc ba yêu cầu hệ số a ≠ 0.");
   }
 
   const evalFn = (x: number) => ((a * x + b) * x + c) * x + d;
@@ -275,7 +841,6 @@ export function surveyCubic(rawA: string, rawB: string, rawC: string, rawD: stri
     { x: 0, y: d, label: `(0; ${fmtExactVal(d)})`, kind: "INTERCEPT" },
   ];
 
-  // Tìm giao điểm trục hoành Ox
   const rawRoots = findAllRootsAberth([a, b, c, d]).filter((r) => Math.abs(r.im) < 1e-7);
   const oxRoots: number[] = [];
   for (const r of rawRoots) {
@@ -376,7 +941,6 @@ export function surveyCubic(rawA: string, rawB: string, rawC: string, rawD: stri
     `• Tính đối xứng: Đồ thị hàm số nhận điểm I(${fmtExactVal(xI)}; ${fmtExactVal(yI)}) (với y'' = 0 ⇔ x = −b/(3a)) làm tâm đối xứng.`,
   ];
 
-  // Khung nhìn tự động bao trọn cực trị, tâm đối xứng và giao điểm trục
   const xs = specialPoints.map((p) => p.x);
   const ys = specialPoints.map((p) => p.y);
   const spanX = Math.max(4, (Math.max(...xs) - Math.min(...xs)) * 0.9 + 2);
@@ -416,46 +980,14 @@ export function surveyRational11(rawA: string, rawB: string, rawC: string, rawD:
   const d = parsePolyCoeff(rawD);
 
   if (Math.abs(c) < 1e-12) {
-    return {
-      ok: false,
-      error: "Hàm phân thức (ax + b)/(cx + d) yêu cầu c ≠ 0.",
-      titleFormula: "",
-      domainText: "",
-      derivativeText: "",
-      criticalPointsText: "",
-      monotonicityLines: [],
-      extremaLines: [],
-      limitsAndAsymptotesLines: [],
-      graphNotesLines: [],
-      table: { nodes: [], intervals: [] },
-      asymptotes: { vertical: [], horizontal: [], oblique: [] },
-      specialPoints: [],
-      evalFn: () => 0,
-      suggestedRange: { xMin: -6, xMax: 6, yMin: -6, yMax: 6 },
-      criticalXs: [],
-    };
+    return emptyErrorResult("Hàm phân thức (ax + b)/(cx + d) yêu cầu c ≠ 0.");
   }
 
   const det = a * d - b * c;
   if (Math.abs(det) < 1e-12) {
-    return {
-      ok: false,
-      error: `Vì ad − bc = 0 nên hàm suy biến thành hàm hằng y = ${fmtExactVal(a / c)} (x ≠ ${fmtExactVal(-d / c)}).`,
-      titleFormula: "",
-      domainText: "",
-      derivativeText: "",
-      criticalPointsText: "",
-      monotonicityLines: [],
-      extremaLines: [],
-      limitsAndAsymptotesLines: [],
-      graphNotesLines: [],
-      table: { nodes: [], intervals: [] },
-      asymptotes: { vertical: [], horizontal: [], oblique: [] },
-      specialPoints: [],
-      evalFn: () => 0,
-      suggestedRange: { xMin: -6, xMax: 6, yMin: -6, yMax: 6 },
-      criticalXs: [],
-    };
+    return emptyErrorResult(
+      `Vì ad − bc = 0 nên hàm suy biến thành hàm hằng y = ${fmtExactVal(a / c)} (x ≠ ${fmtExactVal(-d / c)}).`
+    );
   }
 
   const x0 = -d / c;
@@ -563,54 +1095,22 @@ export function surveyRational21(
   const q = parsePolyCoeff(rawQ);
 
   if (Math.abs(a) < 1e-12 || Math.abs(p) < 1e-12) {
-    return {
-      ok: false,
-      error: "Hàm phân thức (ax² + bx + c)/(px + q) yêu cầu a ≠ 0 và p ≠ 0.",
-      titleFormula: "",
-      domainText: "",
-      derivativeText: "",
-      criticalPointsText: "",
-      monotonicityLines: [],
-      extremaLines: [],
-      limitsAndAsymptotesLines: [],
-      graphNotesLines: [],
-      table: { nodes: [], intervals: [] },
-      asymptotes: { vertical: [], horizontal: [], oblique: [] },
-      specialPoints: [],
-      evalFn: () => 0,
-      suggestedRange: { xMin: -6, xMax: 6, yMin: -6, yMax: 6 },
-      criticalXs: [],
-    };
+    return emptyErrorResult("Hàm phân thức (ax² + bx + c)/(px + q) yêu cầu a ≠ 0 và p ≠ 0.");
   }
 
   const x0 = -q / p;
   const x0Str = fmtExactVal(x0);
   const m = a / p;
   const n = (b - m * q) / p;
-  const k = c - n * q; // Phần dư của phép chia đa thức
+  const k = c - n * q;
 
   if (Math.abs(k) < 1e-10) {
-    return {
-      ok: false,
-      error: `Đa thức tử chia hết cho mẫu (${fmtLinear(p, q)}), hàm rút gọn thành đường thẳng y = ${fmtLinear(
+    return emptyErrorResult(
+      `Đa thức tử chia hết cho mẫu (${fmtLinear(p, q)}), hàm rút gọn thành đường thẳng y = ${fmtLinear(
         m,
         n
-      )} (với x ≠ ${x0Str}) nên không có tiệm cận.`,
-      titleFormula: "",
-      domainText: "",
-      derivativeText: "",
-      criticalPointsText: "",
-      monotonicityLines: [],
-      extremaLines: [],
-      limitsAndAsymptotesLines: [],
-      graphNotesLines: [],
-      table: { nodes: [], intervals: [] },
-      asymptotes: { vertical: [], horizontal: [], oblique: [] },
-      specialPoints: [],
-      evalFn: () => 0,
-      suggestedRange: { xMin: -6, xMax: 6, yMin: -6, yMax: 6 },
-      criticalXs: [],
-    };
+      )} (với x ≠ ${x0Str}) nên không có tiệm cận.`
+    );
   }
 
   const evalFn = (x: number) =>
@@ -631,7 +1131,6 @@ export function surveyRational21(
     { x: x0, y: yI, label: `I(${x0Str}; ${yIStr})`, kind: "SYMMETRY" },
   ];
 
-  // Giới hạn tại vô cực và tại tiệm cận đứng x0
   const limNegInf = m > 0 ? "−∞" : "+∞";
   const limPosInf = m > 0 ? "+∞" : "−∞";
   const kpPos = k * p > 0;
@@ -803,28 +1302,11 @@ export function surveyRational21(
   };
 }
 
-// ==================== 4. HÀM TỔNG QUÁT y = f(x) (BẬC 4, CĂN THỨC, MŨ, LOGA) ====================
+// ==================== 4. HÀM TỔNG QUÁT y = f(x) (CĂN THỨC, MŨ, LOGA...) ====================
 export function surveyGeneralFunction(rawExpr: string, angleMode: AngleMode): SurveyResult {
   const expr = rawExpr.trim();
   if (!expr) {
-    return {
-      ok: false,
-      error: "Hãy nhập biểu thức hàm số f(x) (VD: x^4 - 4x^2 + 3 hoặc sqrt(4 - x^2)).",
-      titleFormula: "",
-      domainText: "",
-      derivativeText: "",
-      criticalPointsText: "",
-      monotonicityLines: [],
-      extremaLines: [],
-      limitsAndAsymptotesLines: [],
-      graphNotesLines: [],
-      table: { nodes: [], intervals: [] },
-      asymptotes: { vertical: [], horizontal: [], oblique: [] },
-      specialPoints: [],
-      evalFn: () => Number.NaN,
-      suggestedRange: { xMin: -6, xMax: 6, yMin: -6, yMax: 6 },
-      criticalXs: [],
-    };
+    return emptyErrorResult("Hãy nhập biểu thức hàm số f(x) (VD: sqrt(4 - x^2) hoặc x/(x^2 + 1)).");
   }
 
   const evalFn = (x: number): number => {
@@ -841,7 +1323,6 @@ export function surveyGeneralFunction(rawExpr: string, angleMode: AngleMode): Su
     return (f1 - f2) / (2 * h);
   };
 
-  // Quét miền [-10; 10] để tìm tập xác định, tiệm cận đứng và điểm dừng y' = 0
   const N = 400;
   const lo = -10;
   const hi = 10;
@@ -859,24 +1340,9 @@ export function surveyGeneralFunction(rawExpr: string, angleMode: AngleMode): Su
 
   const validIdx = ys.map((v, i) => (Number.isFinite(v) ? i : -1)).filter((i) => i >= 0);
   if (validIdx.length < 3) {
-    return {
-      ok: false,
-      error: "Không tính được giá trị thực của f(x) trên [−10; 10]. Kiểm tra lại cú pháp hàm.",
-      titleFormula: `y = ${expr}`,
-      domainText: "",
-      derivativeText: "",
-      criticalPointsText: "",
-      monotonicityLines: [],
-      extremaLines: [],
-      limitsAndAsymptotesLines: [],
-      graphNotesLines: [],
-      table: { nodes: [], intervals: [] },
-      asymptotes: { vertical: [], horizontal: [], oblique: [] },
-      specialPoints: [],
-      evalFn,
-      suggestedRange: { xMin: -6, xMax: 6, yMin: -6, yMax: 6 },
-      criticalXs: [],
-    };
+    return emptyErrorResult(
+      "Không tính được giá trị thực của f(x) trên [−10; 10]. Kiểm tra lại cú pháp hàm."
+    );
   }
 
   const leftBoundDef = validIdx[0]! > 0;
@@ -884,7 +1350,6 @@ export function surveyGeneralFunction(rawExpr: string, angleMode: AngleMode): Su
   const domLeft = leftBoundDef ? xs[validIdx[0]!]! : -Infinity;
   const domRight = rightBoundDef ? xs[validIdx[validIdx.length - 1]!]! : Infinity;
 
-  // Tinh chỉnh biên xác định bằng chia đôi nếu miền bị giới hạn (VD: sqrt(4 - x^2))
   const refineBoundary = (inside: number, outside: number): number => {
     let a = inside, b = outside;
     for (let k = 0; k < 30; k++) {
@@ -898,13 +1363,12 @@ export function surveyGeneralFunction(rawExpr: string, angleMode: AngleMode): Su
   const exactLeft = leftBoundDef ? refineBoundary(domLeft, domLeft - step) : -Infinity;
   const exactRight = rightBoundDef ? refineBoundary(domRight, domRight + step) : Infinity;
 
-  // Dò điểm dừng y' = 0 bằng đổi dấu đạo hàm + chia đôi
   const critXs: number[] = [];
   for (let i = 1; i < N; i++) {
     const d1 = dys[i - 1]!;
     const d2 = dys[i]!;
     if (!Number.isFinite(d1) || !Number.isFinite(d2)) continue;
-    if (Math.abs(ys[i]! - ys[i - 1]!) > 50) continue; // Tránh tiệm cận đứng
+    if (Math.abs(ys[i]! - ys[i - 1]!) > 50) continue;
     if (d1 * d2 <= 0) {
       let a = xs[i - 1]!, b = xs[i]!;
       let fa = d1;
@@ -925,7 +1389,6 @@ export function surveyGeneralFunction(rawExpr: string, angleMode: AngleMode): Su
     }
   }
 
-  // Dò nghiệm trục hoành f(x) = 0
   const oxRoots: number[] = [];
   for (let i = 1; i < N; i++) {
     const y1 = ys[i - 1]!;
@@ -951,7 +1414,6 @@ export function surveyGeneralFunction(rawExpr: string, angleMode: AngleMode): Su
     }
   }
 
-  // Kiểm tra tiệm cận ngang tại ±∞ nếu tập xác định trải ra vô cực
   const asymptotes: AsymptoteInfo = { vertical: [], horizontal: [], oblique: [] };
   const limLines: string[] = [];
 
@@ -984,10 +1446,13 @@ export function surveyGeneralFunction(rawExpr: string, angleMode: AngleMode): Su
     limLines.push("• Không phát hiện tiệm cận ngang trên miền khảo sát.");
   }
 
-  // Xây dựng Bảng biến thiên & kết luận đơn điệu / cực trị
   const pts: number[] = [
     Number.isFinite(exactLeft) ? exactLeft : -10,
-    ...critXs.filter((x) => x > (Number.isFinite(exactLeft) ? exactLeft + 1e-4 : -9.9) && x < (Number.isFinite(exactRight) ? exactRight - 1e-4 : 9.9)),
+    ...critXs.filter(
+      (x) =>
+        x > (Number.isFinite(exactLeft) ? exactLeft + 1e-4 : -9.9) &&
+        x < (Number.isFinite(exactRight) ? exactRight - 1e-4 : 9.9)
+    ),
     Number.isFinite(exactRight) ? exactRight : 10,
   ];
 
@@ -1142,7 +1607,6 @@ export function computeExtremaOnSegment(
     evaluated.push({ x, y });
   }
 
-  // Quét thêm 100 điểm trong (a; b) để đảm bảo không sót điểm không có đạo hàm (như |x|)
   let bestMax = evaluated[0]!;
   let bestMin = evaluated[0]!;
   for (const pt of evaluated) {
