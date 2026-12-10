@@ -10,6 +10,8 @@ import {
   SHELL_FINISHES,
   SchooliRole,
 } from "./osData";
+import PharmaCalcApp from "./pharma/PharmaCalcApp";
+import MedCardApp from "./pharma/MedCardApp";
 
 interface BuiltinAppsProps {
   builtinId: BuiltinAppId;
@@ -86,24 +88,6 @@ export default function BuiltinApps({
   // Schooli Lab
   const [voltage, setVoltage] = useState<number>(12);
   const [resistance, setResistance] = useState<number>(6);
-
-  // Pharma Calc
-  const [pAge, setPAge] = useState<string>("45");
-  const [pWeight, setPWeight] = useState<string>("60");
-  const [pHeight, setPHeight] = useState<string>("165");
-  const [pScr, setPScr] = useState<string>("1.0");
-  const [pSex, setPSex] = useState<"M" | "F">("M");
-  const [pedDosePerKg, setPedDosePerKg] = useState<string>("15");
-
-  // Med Card
-  const [medName, setMedName] = useState<string>("Thuốc hỗ trợ dạ dày (mẫu)");
-  const [medSlots, setMedSlots] = useState<Record<string, boolean>>({
-    Sáng: true,
-    Trưa: false,
-    Chiều: false,
-    Tối: true,
-  });
-  const [medMeal, setMedMeal] = useState<string>("Trước ăn 30 phút");
 
   // Phone Dialer
   const [dialNumber, setDialNumber] = useState<string>("");
@@ -938,137 +922,14 @@ export default function BuiltinApps({
     );
   }
 
-  // ==================== 11. PHARMA CALC ====================
+  // ==================== 11. PHARMA CALC (ẨN DANH) ====================
   if (builtinId === "pharma-calc") {
-    const age = parseFloat(pAge) || 0;
-    const wt = parseFloat(pWeight) || 0;
-    const ht = (parseFloat(pHeight) || 0) / 100;
-    const scr = parseFloat(pScr) || 0;
-    const pedMgKg = parseFloat(pedDosePerKg) || 0;
-    const bmi = ht > 0 ? wt / (ht * ht) : 0;
-    const crclRaw = scr > 0 ? ((140 - age) * wt) / (72 * scr) : 0;
-    const crcl = pSex === "F" ? crclRaw * 0.85 : crclRaw;
-    const pedTotal = wt * pedMgKg;
-
-    return (
-      <div className={styles.builtinWrap}>
-        <div
-          className={styles.cardBox}
-          style={{ borderColor: "rgba(250, 204, 21, 0.45)", fontSize: 11.5, color: "#fde68a" }}
-        >
-          ⚠️ Công cụ tính toán ẩn danh chỉ dùng tham khảo hỗ trợ chuyên môn, không lưu thông tin bệnh nhân và không thay thế chỉ định y khoa.
-        </div>
-        <div className={styles.cardBox} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-          <label style={{ fontSize: 11.5 }}>
-            Tuổi
-            <input className={styles.inputField} value={pAge} onChange={(e) => setPAge(e.target.value)} />
-          </label>
-          <label style={{ fontSize: 11.5 }}>
-            Cân nặng (kg)
-            <input className={styles.inputField} value={pWeight} onChange={(e) => setPWeight(e.target.value)} />
-          </label>
-          <label style={{ fontSize: 11.5 }}>
-            Chiều cao (cm)
-            <input className={styles.inputField} value={pHeight} onChange={(e) => setPHeight(e.target.value)} />
-          </label>
-          <label style={{ fontSize: 11.5 }}>
-            Creatinine (mg/dL)
-            <input className={styles.inputField} value={pScr} onChange={(e) => setPScr(e.target.value)} />
-          </label>
-          <label style={{ fontSize: 11.5 }}>
-            Giới tính
-            <select
-              className={styles.inputField}
-              value={pSex}
-              onChange={(e) => setPSex(e.target.value as "M" | "F")}
-            >
-              <option value="M">Nam</option>
-              <option value="F">Nữ (× 0.85)</option>
-            </select>
-          </label>
-          <label style={{ fontSize: 11.5 }}>
-            Liều tham khảo (mg/kg)
-            <input className={styles.inputField} value={pedDosePerKg} onChange={(e) => setPedDosePerKg(e.target.value)} />
-          </label>
-        </div>
-        <div className={styles.cardBox}>
-          <div>BMI: <strong>{bmi.toFixed(1)} kg/m²</strong></div>
-          <div style={{ marginTop: 6 }}>
-            CrCl (Cockcroft-Gault): <strong style={{ color: "#34d399" }}>{crcl.toFixed(1)} mL/phút</strong>
-          </div>
-          <div style={{ marginTop: 6 }}>
-            Tổng liều theo cân nặng: <strong style={{ color: "#38bdf8" }}>{pedTotal.toFixed(0)} mg</strong>
-          </div>
-        </div>
-      </div>
-    );
+    return <PharmaCalcApp />;
   }
 
-  // ==================== 12. MED CARD ====================
+  // ==================== 12. MED CARD (ẨN DANH) ====================
   if (builtinId === "med-card") {
-    return (
-      <div className={styles.builtinWrap}>
-        <div className={styles.cardBox} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          <label style={{ fontSize: 12 }}>
-            Tên thuốc / Nhóm công dụng
-            <input className={styles.inputField} value={medName} onChange={(e) => setMedName(e.target.value)} />
-          </label>
-          <div className={styles.chipRow}>
-            {Object.keys(medSlots).map((slot) => (
-              <button
-                key={slot}
-                className={`${styles.chip} ${medSlots[slot] ? styles.chipActive : ""}`}
-                onClick={() =>
-                  setMedSlots((prev) => ({ ...prev, [slot]: !prev[slot] }))
-                }
-              >
-                {slot}
-              </button>
-            ))}
-          </div>
-          <label style={{ fontSize: 12 }}>
-            Thời điểm uống
-            <input className={styles.inputField} value={medMeal} onChange={(e) => setMedMeal(e.target.value)} />
-          </label>
-        </div>
-        <div
-          style={{
-            background: "#fff",
-            color: "#0f172a",
-            borderRadius: 16,
-            padding: 16,
-            border: "2px solid #0ea5e9",
-          }}
-        >
-          <div style={{ fontSize: 11, fontWeight: 800, color: "#0284c7", textTransform: "uppercase" }}>
-            Phiếu Hướng Dẫn Uống Thuốc (Ẩn danh)
-          </div>
-          <div style={{ fontSize: 18, fontWeight: 800, margin: "6px 0" }}>{medName}</div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 6, margin: "10px 0" }}>
-            {Object.entries(medSlots).map(([slot, on]) => (
-              <div
-                key={slot}
-                style={{
-                  textAlign: "center",
-                  padding: "8px 4px",
-                  borderRadius: 10,
-                  background: on ? "#dcfce7" : "#f1f5f9",
-                  color: on ? "#166534" : "#94a3b8",
-                  fontWeight: 800,
-                  fontSize: 12,
-                }}
-              >
-                {slot}
-                <div>{on ? "✓" : "–"}</div>
-              </div>
-            ))}
-          </div>
-          <div style={{ fontSize: 13, fontWeight: 700, color: "#b45309" }}>
-            Lưu ý: {medMeal}
-          </div>
-        </div>
-      </div>
-    );
+    return <MedCardApp />;
   }
 
   // ==================== 13. SETTINGS ====================
