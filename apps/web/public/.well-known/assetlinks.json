@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "vn.io.d10hub.lms.twa",
+        "sha256_cert_fingerprints": ["2F:20:24:CA:E1:39:4A:E6:9F:2C:80:9F:46:8B:41:4D:AF:97:B3:E7:64:68:75:8E:AB:69:9B:20:30:89:03:52"]
+      }
+    }]
