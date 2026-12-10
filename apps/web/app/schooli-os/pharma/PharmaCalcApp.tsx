@@ -29,9 +29,9 @@ const inputStyle: React.CSSProperties = {
   width: "100%",
   padding: "9px 11px",
   borderRadius: 10,
-  border: "1px solid rgba(148, 163, 184, 0.3)",
-  background: "rgba(15, 23, 42, 0.75)",
-  color: "#f8fafc",
+  border: "1px solid #d8d0f2",
+  background: "#ffffff",
+  color: "#251c4a",
   fontSize: 13,
   outline: "none",
   boxSizing: "border-box",
@@ -40,16 +40,17 @@ const inputStyle: React.CSSProperties = {
 const labelStyle: React.CSSProperties = {
   display: "block",
   fontSize: 11.5,
-  color: "#cbd5e1",
+  color: "#433878",
   fontWeight: 700,
   marginBottom: 4,
 };
 
 const cardStyle: React.CSSProperties = {
-  background: "rgba(30, 41, 59, 0.65)",
-  border: "1px solid rgba(148, 163, 184, 0.22)",
-  borderRadius: 14,
+  background: "#ffffff",
+  border: "1px solid #e6e0f8",
+  borderRadius: 16,
   padding: 12,
+  boxShadow: "0 8px 24px rgba(76, 59, 145, 0.06)",
 };
 
 export default function PharmaCalcApp() {
@@ -145,19 +146,19 @@ export default function PharmaCalcApp() {
 
   const toneColors = {
     ok: {
-      bg: "rgba(16, 185, 129, 0.16)",
-      border: "rgba(52, 211, 153, 0.5)",
-      text: "#6ee7b7",
+      bg: "#f3f0ff",
+      border: "#b9a8f5",
+      text: "#4c35b5",
     },
     warn: {
-      bg: "rgba(245, 158, 11, 0.16)",
-      border: "rgba(251, 191, 36, 0.5)",
-      text: "#fcd34d",
+      bg: "#fffbeb",
+      border: "#fcd34d",
+      text: "#92400e",
     },
     danger: {
-      bg: "rgba(239, 68, 68, 0.18)",
-      border: "rgba(248, 113, 113, 0.6)",
-      text: "#fca5a5",
+      bg: "#fef2f2",
+      border: "#fca5a5",
+      text: "#b91c1c",
     },
   };
 
@@ -167,8 +168,9 @@ export default function PharmaCalcApp() {
         height: "100%",
         overflowY: "auto",
         padding: 12,
-        background: "linear-gradient(180deg, #0b1324 0%, #0f172a 100%)",
-        color: "#f8fafc",
+        background:
+          "radial-gradient(circle at 85% 8%, rgba(167, 139, 250, 0.24) 0%, transparent 45%), linear-gradient(180deg, #faf8ff 0%, #f3effc 100%)",
+        color: "#251c4a",
         fontFamily: "system-ui, -apple-system, sans-serif",
         display: "flex",
         flexDirection: "column",
@@ -182,24 +184,29 @@ export default function PharmaCalcApp() {
           alignItems: "center",
           justifyContent: "space-between",
           gap: 8,
+          background: "#ffffff",
+          border: "1px solid #e6e0f8",
+          borderRadius: 16,
+          padding: "10px 12px",
+          boxShadow: "0 6px 20px rgba(76, 59, 145, 0.05)",
         }}
       >
         <div>
-          <div style={{ fontSize: 15, fontWeight: 800 }}>
+          <div style={{ fontSize: 15, fontWeight: 900, color: "#2d1e6b" }}>
             ⚗️ Pharma Calc · Ẩn danh
           </div>
-          <div style={{ fontSize: 11, color: "#94a3b8" }}>
+          <div style={{ fontSize: 11, color: "#6b6294" }}>
             Chỉ xử lý trên RAM · Không lưu dữ liệu bệnh nhân
           </div>
         </div>
         <button
           onClick={handleClearSession}
           style={{
-            border: "1px solid rgba(248, 113, 113, 0.45)",
-            background: "rgba(239, 68, 68, 0.15)",
-            color: "#fecaca",
-            borderRadius: 10,
-            padding: "6px 10px",
+            border: "1px solid #e9d5ff",
+            background: "#faf5ff",
+            color: "#6b21a8",
+            borderRadius: 999,
+            padding: "6px 11px",
             fontSize: 11.5,
             fontWeight: 700,
             cursor: "pointer",
@@ -216,10 +223,10 @@ export default function PharmaCalcApp() {
           display: "grid",
           gridTemplateColumns: "repeat(4, 1fr)",
           gap: 5,
-          background: "rgba(15, 23, 42, 0.85)",
+          background: "#ffffff",
           padding: 4,
-          borderRadius: 12,
-          border: "1px solid rgba(148, 163, 184, 0.2)",
+          borderRadius: 14,
+          border: "1px solid #e6e0f8",
         }}
       >
         {(
@@ -235,16 +242,16 @@ export default function PharmaCalcApp() {
             onClick={() => setTab(t.id)}
             style={{
               border: "none",
-              borderRadius: 9,
+              borderRadius: 10,
               padding: "8px 4px",
               fontSize: 11.5,
               fontWeight: 800,
               cursor: "pointer",
               background:
                 tab === t.id
-                  ? "linear-gradient(135deg, #0ea5e9, #2563eb)"
+                  ? "linear-gradient(135deg, #6d5dfc, #5741d9)"
                   : "transparent",
-              color: tab === t.id ? "#ffffff" : "#94a3b8",
+              color: tab === t.id ? "#ffffff" : "#5c5282",
             }}
           >
             {t.label}
@@ -266,7 +273,13 @@ export default function PharmaCalcApp() {
             >
               <div>
                 <span style={labelStyle}>Giới tính</span>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "1fr 1fr",
+                    gap: 6,
+                  }}
+                >
                   {(["male", "female"] as BiologicalSex[]).map((g) => (
                     <button
                       key={g}
@@ -274,11 +287,10 @@ export default function PharmaCalcApp() {
                       style={{
                         border:
                           sex === g
-                            ? "1px solid #38bdf8"
-                            : "1px solid rgba(148,163,184,0.25)",
-                        background:
-                          sex === g ? "rgba(14,165,233,0.22)" : "rgba(15,23,42,0.6)",
-                        color: "#f8fafc",
+                            ? "1.5px solid #6d5dfc"
+                            : "1px solid #dcd4f5",
+                        background: sex === g ? "#f1edff" : "#faf9ff",
+                        color: sex === g ? "#4338ca" : "#4b436e",
                         borderRadius: 9,
                         padding: "8px 6px",
                         fontSize: 12,
@@ -350,9 +362,9 @@ export default function PharmaCalcApp() {
                     setScrUnit((prev) => (prev === "umol" ? "mgdl" : "umol"))
                   }
                   style={{
-                    border: "1px solid rgba(56, 189, 248, 0.45)",
-                    background: "rgba(14, 165, 233, 0.16)",
-                    color: "#7dd3fc",
+                    border: "1px solid #c7bbf5",
+                    background: "#f4f1ff",
+                    color: "#5542c6",
                     borderRadius: 8,
                     padding: "3px 8px",
                     fontSize: 11,
@@ -378,13 +390,13 @@ export default function PharmaCalcApp() {
           {crclResult ? (
             <div
               style={{
-                borderRadius: 14,
+                borderRadius: 16,
                 padding: 12,
                 background: toneColors[crclResult.stageTone].bg,
-                border: `1px solid ${toneColors[crclResult.stageTone].border}`,
+                border: `1.5px solid ${toneColors[crclResult.stageTone].border}`,
               }}
             >
-              <div style={{ fontSize: 11.5, color: "#cbd5e1" }}>
+              <div style={{ fontSize: 11.5, color: "#5c5282", fontWeight: 600 }}>
                 CrCl (Cockcroft-Gault · cân nặng thực)
               </div>
               <div
@@ -397,10 +409,17 @@ export default function PharmaCalcApp() {
               >
                 {crclResult.crclActual} mL/phút
               </div>
-              <div style={{ fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
+              <div
+                style={{
+                  fontSize: 12,
+                  fontWeight: 700,
+                  color: "#2d1e6b",
+                  marginBottom: 6,
+                }}
+              >
                 {crclResult.stageLabel}
               </div>
-              <div style={{ fontSize: 11.5, color: "#e2e8f0", lineHeight: 1.55 }}>
+              <div style={{ fontSize: 11.5, color: "#382f5e", lineHeight: 1.55 }}>
                 • SCr quy đổi: <strong>{crclResult.scrMgDl} mg/dL</strong>
                 {crclResult.ibwKg !== null && crclResult.crclIbw !== null && (
                   <>
@@ -422,9 +441,9 @@ export default function PharmaCalcApp() {
                   style={{
                     marginTop: 8,
                     paddingTop: 8,
-                    borderTop: "1px solid rgba(148, 163, 184, 0.25)",
+                    borderTop: "1px solid rgba(109, 93, 252, 0.2)",
                     fontSize: 11.5,
-                    color: "#fde68a",
+                    color: "#7c2d12",
                     lineHeight: 1.45,
                   }}
                 >
@@ -435,7 +454,7 @@ export default function PharmaCalcApp() {
               )}
             </div>
           ) : (
-            <div style={{ ...cardStyle, fontSize: 12, color: "#94a3b8" }}>
+            <div style={{ ...cardStyle, fontSize: 12, color: "#6b6294" }}>
               Nhập đủ Tuổi, Cân nặng và SCr để tính độ thanh thải Creatinin.
             </div>
           )}
@@ -486,7 +505,13 @@ export default function PharmaCalcApp() {
             >
               <div>
                 <span style={labelStyle}>Đơn vị liều</span>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 5 }}>
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "1fr 1fr",
+                    gap: 5,
+                  }}
+                >
                   {(
                     [
                       { id: "per_dose", label: "mg/kg/lần" },
@@ -499,13 +524,10 @@ export default function PharmaCalcApp() {
                       style={{
                         border:
                           doseBasis === b.id
-                            ? "1px solid #38bdf8"
-                            : "1px solid rgba(148,163,184,0.25)",
-                        background:
-                          doseBasis === b.id
-                            ? "rgba(14,165,233,0.22)"
-                            : "rgba(15,23,42,0.6)",
-                        color: "#f8fafc",
+                            ? "1.5px solid #6d5dfc"
+                            : "1px solid #dcd4f5",
+                        background: doseBasis === b.id ? "#f1edff" : "#faf9ff",
+                        color: doseBasis === b.id ? "#4338ca" : "#4b436e",
                         borderRadius: 9,
                         padding: "8px 4px",
                         fontSize: 11,
@@ -543,7 +565,13 @@ export default function PharmaCalcApp() {
               />
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: 8,
+              }}
+            >
               <div>
                 <label style={labelStyle}>Hàm lượng siro (mg)</label>
                 <input
@@ -570,12 +598,12 @@ export default function PharmaCalcApp() {
           {doseResult ? (
             <div
               style={{
-                borderRadius: 14,
+                borderRadius: 16,
                 padding: 12,
                 background: doseResult.exceedsMaxDaily
                   ? toneColors.danger.bg
                   : toneColors.ok.bg,
-                border: `1px solid ${
+                border: `1.5px solid ${
                   doseResult.exceedsMaxDaily
                     ? toneColors.danger.border
                     : toneColors.ok.border
@@ -590,23 +618,37 @@ export default function PharmaCalcApp() {
                 }}
               >
                 <div>
-                  <div style={{ fontSize: 11, color: "#cbd5e1" }}>Mỗi lần uống</div>
-                  <div style={{ fontSize: 20, fontWeight: 900, color: "#38bdf8" }}>
+                  <div style={{ fontSize: 11, color: "#5c5282" }}>
+                    Mỗi lần uống
+                  </div>
+                  <div
+                    style={{ fontSize: 20, fontWeight: 900, color: "#5542c6" }}
+                  >
                     {doseResult.perDoseMg} mg
                   </div>
                   {doseResult.perDoseMl !== null && (
-                    <div style={{ fontSize: 13.5, fontWeight: 800, color: "#6ee7b7" }}>
+                    <div
+                      style={{
+                        fontSize: 13.5,
+                        fontWeight: 800,
+                        color: "#4338ca",
+                      }}
+                    >
                       ≈ {doseResult.perDoseMl} mL / lần
                     </div>
                   )}
                 </div>
                 <div>
-                  <div style={{ fontSize: 11, color: "#cbd5e1" }}>Tổng liều / ngày</div>
-                  <div style={{ fontSize: 20, fontWeight: 900, color: "#f8fafc" }}>
+                  <div style={{ fontSize: 11, color: "#5c5282" }}>
+                    Tổng liều / ngày
+                  </div>
+                  <div
+                    style={{ fontSize: 20, fontWeight: 900, color: "#2d1e6b" }}
+                  >
                     {doseResult.dailyMg} mg
                   </div>
                   {doseResult.dailyMl !== null && (
-                    <div style={{ fontSize: 12.5, color: "#cbd5e1" }}>
+                    <div style={{ fontSize: 12.5, color: "#4b436e" }}>
                       ≈ {doseResult.dailyMl} mL / ngày
                     </div>
                   )}
@@ -618,9 +660,9 @@ export default function PharmaCalcApp() {
                   style={{
                     marginTop: 10,
                     paddingTop: 8,
-                    borderTop: "1px solid rgba(248, 113, 113, 0.35)",
+                    borderTop: "1px solid rgba(185, 28, 28, 0.25)",
                     fontSize: 12,
-                    color: "#fecaca",
+                    color: "#991b1b",
                     fontWeight: 700,
                     lineHeight: 1.45,
                   }}
@@ -632,8 +674,9 @@ export default function PharmaCalcApp() {
               )}
             </div>
           ) : (
-            <div style={{ ...cardStyle, fontSize: 12, color: "#94a3b8" }}>
-              Nhập Cân nặng, Liều chỉ định và Số lần/ngày (thêm hàm lượng siro nếu cần đổi ra mL).
+            <div style={{ ...cardStyle, fontSize: 12, color: "#6b6294" }}>
+              Nhập Cân nặng, Liều chỉ định và Số lần/ngày (thêm hàm lượng siro
+              nếu cần đổi ra mL).
             </div>
           )}
         </div>
@@ -643,7 +686,13 @@ export default function PharmaCalcApp() {
       {tab === "body" && (
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <div style={cardStyle}>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: 8,
+              }}
+            >
               <div>
                 <label style={labelStyle}>Cân nặng (kg)</label>
                 <input
@@ -668,28 +717,46 @@ export default function PharmaCalcApp() {
           </div>
 
           {bodyResult ? (
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: 8,
+              }}
+            >
               <div style={cardStyle}>
-                <div style={{ fontSize: 11, color: "#94a3b8" }}>BMI (Châu Á)</div>
-                <div style={{ fontSize: 24, fontWeight: 900, color: "#38bdf8" }}>
+                <div style={{ fontSize: 11, color: "#6b6294" }}>
+                  BMI (Châu Á)
+                </div>
+                <div
+                  style={{ fontSize: 24, fontWeight: 900, color: "#5542c6" }}
+                >
                   {bodyResult.bmi}
                 </div>
-                <div style={{ fontSize: 11.5, color: "#cbd5e1", marginTop: 4 }}>
+                <div
+                  style={{ fontSize: 11.5, color: "#382f5e", marginTop: 4 }}
+                >
                   {bodyResult.bmiCategoryAsia}
                 </div>
               </div>
               <div style={cardStyle}>
-                <div style={{ fontSize: 11, color: "#94a3b8" }}>BSA (Mosteller)</div>
-                <div style={{ fontSize: 24, fontWeight: 900, color: "#34d399" }}>
+                <div style={{ fontSize: 11, color: "#6b6294" }}>
+                  BSA (Mosteller)
+                </div>
+                <div
+                  style={{ fontSize: 24, fontWeight: 900, color: "#4338ca" }}
+                >
                   {bodyResult.bsaMosteller} m²
                 </div>
-                <div style={{ fontSize: 11.5, color: "#cbd5e1", marginTop: 4 }}>
+                <div
+                  style={{ fontSize: 11.5, color: "#382f5e", marginTop: 4 }}
+                >
                   Diện tích bề mặt cơ thể
                 </div>
               </div>
             </div>
           ) : (
-            <div style={{ ...cardStyle, fontSize: 12, color: "#94a3b8" }}>
+            <div style={{ ...cardStyle, fontSize: 12, color: "#6b6294" }}>
               Nhập Cân nặng (kg) và Chiều cao (30–250 cm) để tính BMI &amp; BSA.
             </div>
           )}
@@ -700,7 +767,14 @@ export default function PharmaCalcApp() {
       {tab === "dilution" && (
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <div style={cardStyle}>
-            <div style={{ fontSize: 12, fontWeight: 800, marginBottom: 8 }}>
+            <div
+              style={{
+                fontSize: 12,
+                fontWeight: 800,
+                color: "#2d1e6b",
+                marginBottom: 8,
+              }}
+            >
               Pha loãng dung dịch (C₁ · V₁ = C₂ · V₂)
             </div>
             <div
@@ -743,7 +817,14 @@ export default function PharmaCalcApp() {
             </div>
 
             {parseNum(c2) > parseNum(c1) && (
-              <div style={{ fontSize: 11.5, color: "#fca5a5", marginTop: 8 }}>
+              <div
+                style={{
+                  fontSize: 11.5,
+                  color: "#b91c1c",
+                  fontWeight: 700,
+                  marginTop: 8,
+                }}
+              >
                 ⚠️ Nồng độ đích C₂ phải nhỏ hơn hoặc bằng nồng độ gốc C₁.
               </div>
             )}
@@ -753,19 +834,20 @@ export default function PharmaCalcApp() {
                 style={{
                   marginTop: 10,
                   padding: 10,
-                  borderRadius: 10,
-                  background: "rgba(14, 165, 233, 0.14)",
-                  border: "1px solid rgba(56, 189, 248, 0.35)",
+                  borderRadius: 12,
+                  background: "#f3f0ff",
+                  border: "1px solid #c7bbf5",
                   fontSize: 12.5,
+                  color: "#251c4a",
                   lineHeight: 1.6,
                 }}
               >
                 • Lấy dung dịch gốc (V₁):{" "}
-                <strong style={{ color: "#38bdf8" }}>
+                <strong style={{ color: "#5542c6" }}>
                   {dilutionResult.stockVolume} mL
                 </strong>
                 <br />• Thêm dung môi vừa đủ:{" "}
-                <strong style={{ color: "#6ee7b7" }}>
+                <strong style={{ color: "#3730a3" }}>
                   {dilutionResult.diluentVolume} mL
                 </strong>
               </div>
@@ -773,10 +855,23 @@ export default function PharmaCalcApp() {
           </div>
 
           <div style={cardStyle}>
-            <div style={{ fontSize: 12, fontWeight: 800, marginBottom: 8 }}>
+            <div
+              style={{
+                fontSize: 12,
+                fontWeight: 800,
+                color: "#2d1e6b",
+                marginBottom: 8,
+              }}
+            >
               Quy đổi nhanh tại quầy
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: 8,
+              }}
+            >
               <div>
                 <label style={labelStyle}>mg → mcg (×1000)</label>
                 <input
@@ -787,7 +882,9 @@ export default function PharmaCalcApp() {
                   onChange={(e) => setQuickMg(e.target.value)}
                 />
                 {Number.isFinite(quickMgVal) && (
-                  <div style={{ fontSize: 12, color: "#38bdf8", marginTop: 4 }}>
+                  <div
+                    style={{ fontSize: 12, color: "#5542c6", marginTop: 4 }}
+                  >
                     = <strong>{quickMgVal * 1000} mcg</strong>
                   </div>
                 )}
@@ -802,7 +899,9 @@ export default function PharmaCalcApp() {
                   onChange={(e) => setQuickMl(e.target.value)}
                 />
                 {Number.isFinite(quickMlVal) && (
-                  <div style={{ fontSize: 12, color: "#6ee7b7", marginTop: 4 }}>
+                  <div
+                    style={{ fontSize: 12, color: "#3730a3", marginTop: 4 }}
+                  >
                     ≈ <strong>{Math.round(quickMlVal * 20)} giọt</strong>
                   </div>
                 )}
@@ -818,7 +917,7 @@ export default function PharmaCalcApp() {
           marginTop: "auto",
           paddingTop: 6,
           fontSize: 10.5,
-          color: "#64748b",
+          color: "#6b6294",
           textAlign: "center",
           lineHeight: 1.45,
         }}

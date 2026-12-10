@@ -46,10 +46,10 @@ function escapeHtml(raw: string): string {
 const inputStyle: React.CSSProperties = {
   width: "100%",
   padding: "7px 9px",
-  borderRadius: 8,
-  border: "1px solid rgba(148, 163, 184, 0.3)",
-  background: "rgba(15, 23, 42, 0.8)",
-  color: "#f8fafc",
+  borderRadius: 9,
+  border: "1px solid #d8d0f2",
+  background: "#ffffff",
+  color: "#251c4a",
   fontSize: 12.5,
   outline: "none",
   boxSizing: "border-box",
@@ -109,7 +109,9 @@ export default function MedCardApp() {
   };
 
   const removeRow = (id: string) => {
-    setRows((prev) => (prev.length <= 1 ? [createEmptyRow()] : prev.filter((r) => r.id !== id)));
+    setRows((prev) =>
+      prev.length <= 1 ? [createEmptyRow()] : prev.filter((r) => r.id !== id)
+    );
   };
 
   const handleClearSession = () => {
@@ -143,29 +145,26 @@ export default function MedCardApp() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    // Nền trắng độ tương phản cao
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, width, height);
 
-    // Header xanh đậm
-    ctx.fillStyle = "#0f172a";
+    ctx.fillStyle = "#4b38b3";
     ctx.fillRect(0, 0, width, headerHeight);
     ctx.fillStyle = "#ffffff";
     ctx.font = "bold 34px sans-serif";
     ctx.fillText("PHIẾU HƯỚNG DẪN UỐNG THUỐC", 36, 56);
 
-    ctx.fillStyle = "#7dd3fc";
+    ctx.fillStyle = "#ede9fe";
     ctx.font = "600 20px sans-serif";
     const subTitle = packLabel.trim()
       ? `Nhãn đơn: ${packLabel.trim()}  •  Chế độ Ẩn danh (không lưu thông tin cá nhân)`
       : "Chế độ Ẩn danh  •  Đối chiếu trực tiếp theo vỉ / hộp thuốc";
     ctx.fillText(subTitle, 36, 98);
 
-    // Thanh tiêu đề cột
     const tableY = headerHeight;
-    ctx.fillStyle = "#e2e8f0";
+    ctx.fillStyle = "#f3f0ff";
     ctx.fillRect(0, tableY, width, 52);
-    ctx.fillStyle = "#0f172a";
+    ctx.fillStyle = "#2d1e6b";
     ctx.font = "bold 20px sans-serif";
     ctx.fillText("TÊN THUỐC & THỜI ĐIỂM", 32, tableY + 33);
     ctx.fillText("SÁNG", 470, tableY + 33);
@@ -173,36 +172,35 @@ export default function MedCardApp() {
     ctx.fillText("CHIỀU", 705, tableY + 33);
     ctx.fillText("TỐI", 840, tableY + 33);
 
-    // Các dòng thuốc
     items.forEach((item, idx) => {
       const y = tableY + 52 + idx * rowHeight;
-      ctx.fillStyle = idx % 2 === 0 ? "#ffffff" : "#f8fafc";
+      ctx.fillStyle = idx % 2 === 0 ? "#ffffff" : "#faf8ff";
       ctx.fillRect(0, y, width, rowHeight);
 
-      ctx.strokeStyle = "#cbd5e1";
+      ctx.strokeStyle = "#e6e0f8";
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(0, y + rowHeight);
       ctx.lineTo(width, y + rowHeight);
       ctx.stroke();
 
-      ctx.fillStyle = "#0f172a";
+      ctx.fillStyle = "#251c4a";
       ctx.font = "bold 24px sans-serif";
       const title = item.name.trim() || `Thuốc số ${idx + 1}`;
       ctx.fillText(title.slice(0, 34), 32, y + 38);
 
-      ctx.fillStyle = "#0369a1";
+      ctx.fillStyle = "#5542c6";
       ctx.font = "bold 18px sans-serif";
       ctx.fillText(`⏰ ${item.timing}`, 32, y + 68);
 
       if (item.note.trim()) {
-        ctx.fillStyle = "#475569";
+        ctx.fillStyle = "#5c5282";
         ctx.font = "17px sans-serif";
         ctx.fillText(`Lưu ý: ${item.note.trim().slice(0, 42)}`, 32, y + 96);
       }
 
       const drawSlot = (val: string, x: number) => {
-        ctx.fillStyle = val.trim() ? "#0f172a" : "#94a3b8";
+        ctx.fillStyle = val.trim() ? "#251c4a" : "#a59dc4";
         ctx.font = val.trim() ? "bold 24px sans-serif" : "20px sans-serif";
         ctx.fillText(val.trim() || "—", x, y + 64);
       };
@@ -213,15 +211,14 @@ export default function MedCardApp() {
       drawSlot(item.evening, 832);
     });
 
-    // Lưu ý chung
     const footerY = tableY + 52 + items.length * rowHeight;
-    ctx.fillStyle = "#fef3c7";
+    ctx.fillStyle = "#faf5ff";
     ctx.fillRect(24, footerY + 14, width - 48, 56);
-    ctx.fillStyle = "#92400e";
+    ctx.fillStyle = "#4b38b3";
     ctx.font = "bold 18px sans-serif";
     ctx.fillText(`Lưu ý chung: ${generalNote.slice(0, 82)}`, 38, footerY + 48);
 
-    ctx.fillStyle = "#64748b";
+    ctx.fillStyle = "#6b6294";
     ctx.font = "15px sans-serif";
     ctx.fillText(
       "Phiếu hướng dẫn hỗ trợ ghi nhớ • Không thay thế đơn thuốc của bác sĩ",
@@ -317,8 +314,9 @@ export default function MedCardApp() {
         height: "100%",
         overflowY: "auto",
         padding: 12,
-        background: "linear-gradient(180deg, #0b1324 0%, #0f172a 100%)",
-        color: "#f8fafc",
+        background:
+          "radial-gradient(circle at 85% 8%, rgba(167, 139, 250, 0.24) 0%, transparent 45%), linear-gradient(180deg, #faf8ff 0%, #f3effc 100%)",
+        color: "#251c4a",
         fontFamily: "system-ui, -apple-system, sans-serif",
         display: "flex",
         flexDirection: "column",
@@ -332,24 +330,29 @@ export default function MedCardApp() {
           justifyContent: "space-between",
           alignItems: "center",
           gap: 8,
+          background: "#ffffff",
+          border: "1px solid #e6e0f8",
+          borderRadius: 16,
+          padding: "10px 12px",
+          boxShadow: "0 6px 20px rgba(76, 59, 145, 0.05)",
         }}
       >
         <div>
-          <div style={{ fontSize: 15, fontWeight: 800 }}>
+          <div style={{ fontSize: 15, fontWeight: 900, color: "#2d1e6b" }}>
             📋 Thẻ Uống Thuốc · Ẩn danh
           </div>
-          <div style={{ fontSize: 11, color: "#94a3b8" }}>
+          <div style={{ fontSize: 11, color: "#6b6294" }}>
             Không thu thập tên / SĐT · Xuất ảnh PNG hoặc in phiếu tại chỗ
           </div>
         </div>
         <button
           onClick={handleClearSession}
           style={{
-            border: "1px solid rgba(248, 113, 113, 0.45)",
-            background: "rgba(239, 68, 68, 0.15)",
-            color: "#fecaca",
-            borderRadius: 10,
-            padding: "6px 10px",
+            border: "1px solid #e9d5ff",
+            background: "#faf5ff",
+            color: "#6b21a8",
+            borderRadius: 999,
+            padding: "6px 11px",
             fontSize: 11.5,
             fontWeight: 700,
             cursor: "pointer",
@@ -363,10 +366,11 @@ export default function MedCardApp() {
       {/* Nhãn gợi nhớ tùy chọn */}
       <div
         style={{
-          background: "rgba(30, 41, 59, 0.65)",
-          border: "1px solid rgba(148, 163, 184, 0.22)",
-          borderRadius: 12,
+          background: "#ffffff",
+          border: "1px solid #e6e0f8",
+          borderRadius: 14,
           padding: 10,
+          boxShadow: "0 6px 20px rgba(76, 59, 145, 0.04)",
         }}
       >
         <label
@@ -374,7 +378,7 @@ export default function MedCardApp() {
             display: "block",
             fontSize: 11.5,
             fontWeight: 700,
-            color: "#cbd5e1",
+            color: "#433878",
             marginBottom: 4,
           }}
         >
@@ -393,13 +397,14 @@ export default function MedCardApp() {
         <div
           key={row.id}
           style={{
-            background: "rgba(30, 41, 59, 0.72)",
-            border: "1px solid rgba(148, 163, 184, 0.25)",
-            borderRadius: 14,
+            background: "#ffffff",
+            border: "1px solid #e6e0f8",
+            borderRadius: 16,
             padding: 10,
             display: "flex",
             flexDirection: "column",
             gap: 8,
+            boxShadow: "0 8px 24px rgba(76, 59, 145, 0.06)",
           }}
         >
           <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
@@ -413,9 +418,9 @@ export default function MedCardApp() {
               onClick={() => removeRow(row.id)}
               title="Xóa dòng thuốc"
               style={{
-                border: "1px solid rgba(148,163,184,0.3)",
-                background: "transparent",
-                color: "#fca5a5",
+                border: "1px solid #fecaca",
+                background: "#fef2f2",
+                color: "#b91c1c",
                 borderRadius: 8,
                 padding: "6px 9px",
                 fontSize: 12,
@@ -439,9 +444,9 @@ export default function MedCardApp() {
                 key={p.key}
                 onClick={() => applyPresetToRow(row.id, p.key)}
                 style={{
-                  border: "1px solid rgba(56, 189, 248, 0.35)",
-                  background: "rgba(14, 165, 233, 0.14)",
-                  color: "#7dd3fc",
+                  border: "1px solid #d8d0f2",
+                  background: "#f4f1ff",
+                  color: "#4c35b5",
                   borderRadius: 999,
                   padding: "3px 8px",
                   fontSize: 10.5,
@@ -463,7 +468,14 @@ export default function MedCardApp() {
             }}
           >
             <div>
-              <div style={{ fontSize: 10.5, color: "#fde68a", marginBottom: 3 }}>
+              <div
+                style={{
+                  fontSize: 10.5,
+                  fontWeight: 700,
+                  color: "#6b21a8",
+                  marginBottom: 3,
+                }}
+              >
                 ☀️ Sáng
               </div>
               <input
@@ -474,7 +486,14 @@ export default function MedCardApp() {
               />
             </div>
             <div>
-              <div style={{ fontSize: 10.5, color: "#bae6fd", marginBottom: 3 }}>
+              <div
+                style={{
+                  fontSize: 10.5,
+                  fontWeight: 700,
+                  color: "#4338ca",
+                  marginBottom: 3,
+                }}
+              >
                 🌤️ Trưa
               </div>
               <input
@@ -485,18 +504,34 @@ export default function MedCardApp() {
               />
             </div>
             <div>
-              <div style={{ fontSize: 10.5, color: "#fed7aa", marginBottom: 3 }}>
+              <div
+                style={{
+                  fontSize: 10.5,
+                  fontWeight: 700,
+                  color: "#7c2d12",
+                  marginBottom: 3,
+                }}
+              >
                 🌇 Chiều
               </div>
               <input
                 style={inputStyle}
                 placeholder="—"
                 value={row.afternoon}
-                onChange={(e) => updateRow(row.id, { afternoon: e.target.value })}
+                onChange={(e) =>
+                  updateRow(row.id, { afternoon: e.target.value })
+                }
               />
             </div>
             <div>
-              <div style={{ fontSize: 10.5, color: "#c7d2fe", marginBottom: 3 }}>
+              <div
+                style={{
+                  fontSize: 10.5,
+                  fontWeight: 700,
+                  color: "#312e81",
+                  marginBottom: 3,
+                }}
+              >
                 🌙 Tối
               </div>
               <input
@@ -509,14 +544,20 @@ export default function MedCardApp() {
           </div>
 
           {/* Thời điểm & Ghi chú */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1.3fr", gap: 6 }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1.3fr",
+              gap: 6,
+            }}
+          >
             <select
               style={inputStyle}
               value={row.timing}
               onChange={(e) => updateRow(row.id, { timing: e.target.value })}
             >
               {TIMING_OPTIONS.map((opt) => (
-                <option key={opt} value={opt} style={{ color: "#0f172a" }}>
+                <option key={opt} value={opt}>
                   {opt}
                 </option>
               ))}
@@ -534,9 +575,9 @@ export default function MedCardApp() {
       <button
         onClick={() => setRows((prev) => [...prev, createEmptyRow()])}
         style={{
-          border: "1px dashed rgba(56, 189, 248, 0.55)",
-          background: "rgba(14, 165, 233, 0.1)",
-          color: "#7dd3fc",
+          border: "1.5px dashed #9f8ef7",
+          background: "#f6f3ff",
+          color: "#4c35b5",
           borderRadius: 12,
           padding: "9px 12px",
           fontSize: 12.5,
@@ -550,9 +591,9 @@ export default function MedCardApp() {
       {/* Lưu ý chung */}
       <div
         style={{
-          background: "rgba(30, 41, 59, 0.65)",
-          border: "1px solid rgba(148, 163, 184, 0.22)",
-          borderRadius: 12,
+          background: "#ffffff",
+          border: "1px solid #e6e0f8",
+          borderRadius: 14,
           padding: 10,
         }}
       >
@@ -561,7 +602,7 @@ export default function MedCardApp() {
             display: "block",
             fontSize: 11.5,
             fontWeight: 700,
-            color: "#cbd5e1",
+            color: "#433878",
             marginBottom: 4,
           }}
         >
@@ -578,10 +619,11 @@ export default function MedCardApp() {
       <div
         style={{
           background: "#ffffff",
-          color: "#0f172a",
-          borderRadius: 14,
+          color: "#251c4a",
+          borderRadius: 16,
           padding: 12,
-          boxShadow: "0 10px 28px rgba(0,0,0,0.35)",
+          border: "1.5px solid #c7bbf5",
+          boxShadow: "0 10px 24px rgba(76, 59, 145, 0.08)",
         }}
       >
         <div
@@ -589,7 +631,8 @@ export default function MedCardApp() {
             fontSize: 13.5,
             fontWeight: 900,
             textAlign: "center",
-            borderBottom: "2px solid #0f172a",
+            color: "#2d1e6b",
+            borderBottom: "2px solid #dcd4f5",
             paddingBottom: 6,
             marginBottom: 8,
           }}
@@ -603,14 +646,14 @@ export default function MedCardApp() {
             key={r.id}
             style={{
               padding: "6px 0",
-              borderBottom: "1px solid #e2e8f0",
+              borderBottom: "1px solid #efeafd",
               fontSize: 12,
             }}
           >
-            <div style={{ fontWeight: 800, fontSize: 13 }}>
+            <div style={{ fontWeight: 800, fontSize: 13, color: "#251c4a" }}>
               {i + 1}. {r.name.trim() || "(Chưa nhập tên thuốc)"}
             </div>
-            <div style={{ color: "#0369a1", fontWeight: 700, marginTop: 2 }}>
+            <div style={{ color: "#5542c6", fontWeight: 700, marginTop: 2 }}>
               ⏰ {r.timing}
               {r.note.trim() ? ` · ${r.note.trim()}` : ""}
             </div>
@@ -620,7 +663,8 @@ export default function MedCardApp() {
                 gridTemplateColumns: "repeat(4, 1fr)",
                 gap: 4,
                 marginTop: 5,
-                background: "#f1f5f9",
+                background: "#f5f2ff",
+                color: "#2d1e6b",
                 padding: "5px 6px",
                 borderRadius: 8,
                 textAlign: "center",
@@ -649,13 +693,14 @@ export default function MedCardApp() {
           onClick={handleExportPng}
           style={{
             border: "none",
-            borderRadius: 10,
-            background: "linear-gradient(135deg, #16a34a, #0ea5e9)",
+            borderRadius: 11,
+            background: "linear-gradient(135deg, #6d5dfc, #5741d9)",
             color: "#ffffff",
             padding: "10px 8px",
             fontSize: 12,
             fontWeight: 800,
             cursor: "pointer",
+            boxShadow: "0 6px 16px rgba(87, 65, 217, 0.25)",
           }}
         >
           🖼️ Tải ảnh PNG
@@ -663,10 +708,10 @@ export default function MedCardApp() {
         <button
           onClick={() => handlePrint("a5")}
           style={{
-            border: "1px solid rgba(56, 189, 248, 0.5)",
-            borderRadius: 10,
-            background: "rgba(30, 41, 59, 0.9)",
-            color: "#e0f2fe",
+            border: "1px solid #c7bbf5",
+            borderRadius: 11,
+            background: "#ffffff",
+            color: "#4338ca",
             padding: "10px 8px",
             fontSize: 12,
             fontWeight: 800,
@@ -678,10 +723,10 @@ export default function MedCardApp() {
         <button
           onClick={() => handlePrint("k80")}
           style={{
-            border: "1px solid rgba(148, 163, 184, 0.4)",
-            borderRadius: 10,
-            background: "rgba(30, 41, 59, 0.9)",
-            color: "#f8fafc",
+            border: "1px solid #dcd4f5",
+            borderRadius: 11,
+            background: "#f6f3ff",
+            color: "#2d1e6b",
             padding: "10px 8px",
             fontSize: 12,
             fontWeight: 800,
