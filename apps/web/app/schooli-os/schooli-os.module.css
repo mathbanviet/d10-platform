@@ -1,0 +1,1023 @@
+.stage {
+  min-height: 100vh;
+  background: radial-gradient(circle at 18% 12%, #132544 0%, #070d1a 58%, #030712 100%);
+  color: #f8fafc;
+  padding: 18px 16px 36px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+}
+
+.stageOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow-y: auto;
+  padding: 14px 16px 28px;
+}
+
+.topBar {
+  max-width: 1180px;
+  margin: 0 auto 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  backdrop-filter: blur(18px);
+}
+
+.brandCluster {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brandLogo {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 16px;
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.45);
+}
+
+.brandTitle {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.brandSub {
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+
+.rolePills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rolePill {
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(30, 41, 59, 0.65);
+  color: #cbd5e1;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.rolePill:hover {
+  background: rgba(51, 65, 85, 0.9);
+  color: #fff;
+}
+
+.rolePillActive {
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  border-color: rgba(125, 211, 252, 0.65);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+}
+
+.topActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.actionBtn {
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(30, 41, 59, 0.8);
+  color: #e2e8f0;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-decoration: none;
+}
+
+.actionBtn:hover {
+  background: rgba(59, 130, 246, 0.3);
+  border-color: rgba(125, 211, 252, 0.6);
+}
+
+.workspace {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(320px, 430px) minmax(260px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.workspaceFullscreen {
+  grid-template-columns: 1fr;
+  max-width: 1180px;
+}
+
+/* ===== iFun 19 HP Hardware Shell ===== */
+.phoneWrap {
+  position: relative;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 410px;
+  padding: 6px;
+  transition: all 0.28s ease;
+}
+
+.phoneWrapExpanded {
+  max-width: 100%;
+  padding: 0;
+}
+
+.hardwareBody {
+  position: relative;
+  padding: 7px;
+  transition: all 0.28s ease;
+}
+
+.sideBtnLeft1,
+.sideBtnLeft2,
+.sideBtnLeft3,
+.sideBtnRight {
+  position: absolute;
+  border: none;
+  cursor: pointer;
+  z-index: 4;
+  transition: transform 0.12s ease;
+}
+
+.sideBtnLeft1 {
+  left: -4px;
+  top: 108px;
+  width: 4px;
+  height: 28px;
+  border-radius: 3px 0 0 3px;
+  background: linear-gradient(180deg, #f8fafc, #94a3b8);
+}
+
+.sideBtnLeft2 {
+  left: -4px;
+  top: 152px;
+  width: 4px;
+  height: 46px;
+  border-radius: 3px 0 0 3px;
+  background: linear-gradient(180deg, #e2e8f0, #64748b);
+}
+
+.sideBtnLeft3 {
+  left: -4px;
+  top: 208px;
+  width: 4px;
+  height: 46px;
+  border-radius: 3px 0 0 3px;
+  background: linear-gradient(180deg, #e2e8f0, #64748b);
+}
+
+.sideBtnRight {
+  right: -4px;
+  top: 168px;
+  width: 4px;
+  height: 68px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, #f8fafc, #64748b);
+}
+
+.sideBtnLeft1:active,
+.sideBtnRight:active {
+  transform: scaleX(0.6);
+}
+
+.screen {
+  position: relative;
+  width: 100%;
+  min-height: 770px;
+  max-height: 830px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.screenExpanded {
+  min-height: 78vh;
+  max-height: none;
+  border-radius: 26px !important;
+}
+
+/* ===== Status Bar & Dynamic Island ===== */
+.statusBar {
+  position: relative;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 12px 22px 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fff;
+  user-select: none;
+}
+
+.statusRight {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.batteryPill {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 6px;
+  padding: 1px 5px;
+  font-size: 10px;
+  background: rgba(34, 197, 94, 0.28);
+}
+
+.dynamicIsland {
+  background: #020617;
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  min-width: 112px;
+  height: 28px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.dynamicIslandNotch {
+  border-radius: 0 0 16px 16px;
+  margin-top: -12px;
+  height: 26px;
+}
+
+.dynamicIslandExpanded {
+  min-width: 245px;
+  height: 52px;
+  border-radius: 24px;
+  padding: 6px 14px;
+  justify-content: space-between;
+}
+
+.islandDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+}
+
+.islandMiniBtn {
+  border: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ===== Lock Screen ===== */
+.lockScreen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 42px 24px 28px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+.lockTime {
+  font-size: 64px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.lockDate {
+  font-size: 15px;
+  color: rgba(248, 250, 252, 0.85);
+  margin-bottom: 8px;
+}
+
+.lockNotifCard {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 20px;
+  background: rgba(15, 23, 42, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px);
+  text-align: left;
+  font-size: 12.5px;
+}
+
+.unlockBtn {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+}
+
+/* ===== Home Screen & Folders ===== */
+.homeContent {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.widgetRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.widgetCard {
+  border-radius: 22px;
+  padding: 12px 13px;
+  background: rgba(15, 23, 42, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 108px;
+}
+
+.widgetLabel {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(226, 232, 240, 0.8);
+}
+
+.widgetBig {
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 4px 0;
+}
+
+.widgetSub {
+  font-size: 11px;
+  color: rgba(226, 232, 240, 0.82);
+  line-height: 1.3;
+}
+
+.sectionHeading {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(226, 232, 240, 0.85);
+  margin: 2px 0 -4px 2px;
+}
+
+.appGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px 10px;
+}
+
+.appGridExpanded {
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 18px 14px;
+}
+
+.appTile {
+  border: none;
+  background: transparent;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+}
+
+.appIconBox {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  transition: transform 0.16s ease;
+  position: relative;
+}
+
+.folderIconBox {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  padding: 6px;
+  background: rgba(15, 23, 42, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(18px);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.28);
+  transition: transform 0.16s ease;
+}
+
+.folderMiniIcon {
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+}
+
+.appTile:hover .appIconBox,
+.appTile:hover .folderIconBox {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.appTile:active .appIconBox,
+.appTile:active .folderIconBox {
+  transform: scale(0.94);
+}
+
+.appBadge {
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 5px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(15, 23, 42, 0.85);
+}
+
+.appLabel {
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+  max-width: 78px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===== Folder Popup Modal ===== */
+.folderOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  background: rgba(2, 6, 23, 0.65);
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.folderModal {
+  width: 100%;
+  max-width: 310px;
+  border-radius: 28px;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  padding: 18px 16px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+}
+
+.folderGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px 10px;
+  margin-top: 14px;
+}
+
+.folderAppLink {
+  text-decoration: none;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.folderNotice {
+  margin-top: 14px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(250, 204, 21, 0.12);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  color: #fde68a;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+/* ===== Page Switcher, Spotlight & Dock ===== */
+.bottomArea {
+  padding: 4px 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.pageSwitcher {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 3px 5px;
+  border-radius: 999px;
+  backdrop-filter: blur(14px);
+}
+
+.pageDotBtn {
+  border: none;
+  background: transparent;
+  color: rgba(226, 232, 240, 0.78);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.pageDotBtnActive {
+  background: rgba(255, 255, 255, 0.24);
+  color: #fff;
+}
+
+.spotlightWrap {
+  width: 100%;
+  max-width: 280px;
+  position: relative;
+}
+
+.spotlightInput {
+  width: 100%;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(18px);
+  color: #fff;
+  font-size: 12px;
+  padding: 7px 14px;
+  text-align: center;
+  outline: none;
+}
+
+.spotlightInput::placeholder {
+  color: rgba(241, 245, 249, 0.78);
+}
+
+.spotlightResult {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 38px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  backdrop-filter: blur(20px);
+  padding: 8px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.spotlightItem {
+  border: none;
+  background: rgba(30, 41, 59, 0.78);
+  color: #fff;
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+}
+
+.dock {
+  width: 100%;
+  max-width: 356px;
+  padding: 10px 14px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(24px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  justify-items: center;
+}
+
+.homeIndicator {
+  width: 124px;
+  height: 4.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: none;
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+/* ===== Embedded App Window inside OS ===== */
+.appWindow {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: #0b1220;
+  display: flex;
+  flex-direction: column;
+  animation: popIn 0.2s ease-out;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.appHeader {
+  padding: 46px 14px 10px;
+  background: rgba(15, 23, 42, 0.94);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.appHeaderBtn {
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(30, 41, 59, 0.9);
+  color: #f8fafc;
+  border-radius: 10px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.appBody {
+  flex: 1;
+  overflow-y: auto;
+  position: relative;
+}
+
+.appIframe {
+  width: 100%;
+  height: 100%;
+  min-height: 620px;
+  border: none;
+  background: #0f172a;
+}
+
+/* ===== Side Control & Overview Panel (Desktop) ===== */
+.sidePanel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.panelCard {
+  border-radius: 20px;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  backdrop-filter: blur(18px);
+}
+
+.panelTitle {
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(30, 41, 59, 0.7);
+  color: #cbd5e1;
+  border-radius: 10px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.chipActive {
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  border-color: #7dd3fc;
+  color: #fff;
+}
+
+.swatchRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.swatchBtn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(30, 41, 59, 0.65);
+  color: #e2e8f0;
+  border-radius: 999px;
+  padding: 5px 10px 5px 6px;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.swatchDot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+}
+
+.moduleGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.moduleBtn {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(30, 41, 59, 0.55);
+  color: #f8fafc;
+  border-radius: 14px;
+  padding: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.moduleBtn:hover {
+  border-color: rgba(56, 189, 248, 0.6);
+  background: rgba(30, 58, 138, 0.35);
+}
+
+/* ===== Built-in Mini Apps Styling ===== */
+.builtinWrap {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #f8fafc;
+}
+
+.cardBox {
+  background: rgba(30, 41, 59, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.inputField {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(15, 23, 42, 0.85);
+  color: #fff;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.primaryBtn {
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  color: #fff;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.boardCanvas {
+  width: 100%;
+  height: 390px;
+  background: #ffffff;
+  border-radius: 14px;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* Dialer */
+.dialDisplay {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-align: center;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.dialGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 260px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.dialKey {
+  height: 54px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(30, 41, 59, 0.8);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.dialKey:active {
+  background: rgba(56, 189, 248, 0.4);
+}
+
+.dialActions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.callBtn {
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* Social Tabs & Chat */
+.tabRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.8);
+  padding: 4px;
+  border-radius: 12px;
+}
+
+.tabBtn {
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tabBtnActive {
+  background: #2563eb;
+  color: #fff;
+}
+
+.postCard {
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chatBubbleMe {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 14px 14px 4px 14px;
+  font-size: 12.5px;
+  max-width: 82%;
+}
+
+.chatBubbleOther {
+  align-self: flex-start;
+  background: rgba(51, 65, 85, 0.88);
+  color: #f8fafc;
+  padding: 8px 12px;
+  border-radius: 14px 14px 14px 4px;
+  font-size: 12.5px;
+  max-width: 82%;
+}
+
+.embedFrame {
+  width: 100%;
+  height: 260px;
+  border: none;
+  border-radius: 14px;
+  background: #020617;
+}
+
+.qrCard {
+  background: #fff;
+  color: #0f172a;
+  border-radius: 16px;
+  padding: 14px;
+  text-align: center;
+}
+
+.qrImage {
+  max-width: 230px;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin: 8px auto;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .screen {
+    min-height: 700px;
+  }
+}

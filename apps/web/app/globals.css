@@ -1,1 +1,7 @@
 @import "tailwindcss";
+/* Ẩn khoảng trống thừa của Header khi chạy bên trong Schooli OS iframe */
+html[data-schooli-embed="true"] body,
+html[data-schooli-embed="true"] main {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
