@@ -13,6 +13,9 @@ interface InstallCenterProps {
 }
 
 const PUBLIC_APP_URL = "https://lms.d10hub.io.vn/schooli-os";
+const ANDROID_APK_URL = "https://lms.d10hub.io.vn/downloads/schooli-os.apk";
+
+type QrTab = "android" | "ios";
 
 export default function InstallCenter({
   showQrModal,
@@ -23,20 +26,22 @@ export default function InstallCenter({
   const [isInstalled, setIsInstalled] = useState<boolean>(false);
   const [isInAppBrowser, setIsInAppBrowser] = useState<boolean>(false);
   const [isIosBrowser, setIsIosBrowser] = useState<boolean>(false);
+  const [isAndroidBrowser, setIsAndroidBrowser] = useState<boolean>(false);
   const [dismissBanner, setDismissBanner] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
+  const [qrTab, setQrTab] = useState<QrTab>("android");
 
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    // 1. Đăng ký Service Worker để Android bật nút Cài đặt 1 chạm
+    // 1. Đăng ký Service Worker cho chế độ PWA
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => {
         // Bỏ qua nếu môi trường không hỗ trợ
       });
     }
 
-    // 2. Kiểm tra đã mở dưới dạng App cài đặt chưa
+    // 2. Kiểm tra đã mở dưới dạng ứng dụng cài đặt chưa
     const standalone =
       window.matchMedia("(display-mode: standalone)").matches ||
       Boolean(
@@ -44,15 +49,18 @@ export default function InstallCenter({
       );
     setIsInstalled(standalone);
 
-    // 3. Nhận diện trình duyệt trong Zalo/Facebook và trình duyệt di động iOS
+    // 3. Nhận diện trình duyệt trong Zalo/Facebook và hệ điều hành di động
     const ua = window.navigator.userAgent;
     const inApp = /Zalo|FBAN|FBAV|Instagram|Line/i.test(ua);
+    const androidMobile = /Android/i.test(ua);
     const iosMobile =
-      /Mobile/i.test(ua) && /AppleWebKit/i.test(ua) && !/Android/i.test(ua);
+      /Mobile/i.test(ua) && /AppleWebKit/i.test(ua) && !androidMobile;
+
     setIsInAppBrowser(inApp);
+    setIsAndroidBrowser(androidMobile);
     setIsIosBrowser(iosMobile);
 
-    // 4. Bắt sự kiện cài đặt 1 chạm trên Android / Chrome / Edge
+    // 4. Bắt sự kiện cài đặt 1 chạm trên Chrome / Edge
     const handleBeforeInstall = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e as BeforeInstallPromptEvent);
@@ -80,9 +88,11 @@ export default function InstallCenter({
     }
   };
 
+  const activeTargetUrl = qrTab === "android" ? ANDROID_APK_URL : PUBLIC_APP_URL;
+
   const handleCopyLink = async () => {
     try {
-      await navigator.clipboard.writeText(PUBLIC_APP_URL);
+      await navigator.clipboard.writeText(activeTargetUrl);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -91,17 +101,20 @@ export default function InstallCenter({
   };
 
   const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=12&data=${encodeURIComponent(
-    PUBLIC_APP_URL
+    activeTargetUrl
   )}`;
 
   const showSmartBanner =
     !isInstalled &&
     !dismissBanner &&
-    (Boolean(deferredPrompt) || isInAppBrowser || isIosBrowser);
+    (Boolean(deferredPrompt) ||
+      isInAppBrowser ||
+      isIosBrowser ||
+      isAndroidBrowser);
 
   return (
     <>
-      {/* THANH CÀI ĐẶT THÔNG MINH (TỰ HIỆN KHI MỞ TRÊN ĐIỆN THOẠI) */}
+      {/* THANH CÀI ĐẶT THÔNG MINH */}
       {showSmartBanner && (
         <div
           style={{
@@ -131,6 +144,13 @@ export default function InstallCenter({
                 <strong>⋯</strong> góc trên → chọn{" "}
                 <strong>Mở bằng trình duyệt</strong> (Chrome / Safari).
               </>
+            ) : isAndroidBrowser ? (
+              <>
+                <strong>📲 Tải App Schooli OS (Android)</strong>
+                <div style={{ fontSize: 11.5, color: "#94a3b8" }}>
+                  Cài trực tiếp tệp .apk để mở tràn màn hình.
+                </div>
+              </>
             ) : deferredPrompt ? (
               <>
                 <strong>📲 Cài Schooli OS vào máy</strong>
@@ -140,9 +160,9 @@ export default function InstallCenter({
               </>
             ) : (
               <>
-                <strong>📲 Cài Schooli OS ra màn hình chính:</strong> Bấm nút{" "}
-                <strong>Chia sẻ (↑)</strong> ở cạnh dưới → chọn{" "}
-                <strong>Thêm vào MH chính</strong>.
+                <strong>📲 Cài Schooli OS ra màn hình chính:</strong> Bấm{" "}
+                <strong>•••</strong> (hoặc <strong>Chia sẻ ↑</strong>) ở cạnh
+                dưới → chọn <strong>Thêm vào MH chính</strong>.
               </>
             )}
           </div>
@@ -155,7 +175,25 @@ export default function InstallCenter({
               flexShrink: 0,
             }}
           >
-            {deferredPrompt && !isInAppBrowser && (
+            {isAndroidBrowser && !isInAppBrowser ? (
+              <a
+                href={ANDROID_APK_URL}
+                download="schooli-os.apk"
+                style={{
+                  border: "none",
+                  borderRadius: 10,
+                  background: "linear-gradient(135deg, #16a34a, #0ea5e9)",
+                  color: "#fff",
+                  padding: "8px 12px",
+                  fontSize: 12,
+                  fontWeight: 800,
+                  textDecoration: "none",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                ⬇️ Tải .APK
+              </a>
+            ) : deferredPrompt && !isInAppBrowser ? (
               <button
                 onClick={handleInstallClick}
                 style={{
@@ -172,7 +210,7 @@ export default function InstallCenter({
               >
                 ⬇️ Cài ngay
               </button>
-            )}
+            ) : null}
             <button
               onClick={() => setDismissBanner(true)}
               aria-label="Đóng"
@@ -212,7 +250,7 @@ export default function InstallCenter({
             onClick={(e) => e.stopPropagation()}
             style={{
               width: "100%",
-              maxWidth: 360,
+              maxWidth: 380,
               borderRadius: 24,
               background: "#0f172a",
               border: "1px solid rgba(148, 163, 184, 0.28)",
@@ -225,8 +263,61 @@ export default function InstallCenter({
             <div style={{ fontSize: 18, fontWeight: 800 }}>
               📲 Quét QR Cài Schooli OS
             </div>
-            <div style={{ fontSize: 12, color: "#94a3b8", marginTop: 4 }}>
-              Quét bằng camera điện thoại để mở và cài trực tiếp
+
+            {/* Thanh chọn hệ điều hành */}
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: 6,
+                marginTop: 12,
+                padding: 4,
+                borderRadius: 12,
+                background: "rgba(30, 41, 59, 0.9)",
+              }}
+            >
+              <button
+                onClick={() => {
+                  setQrTab("android");
+                  setCopied(false);
+                }}
+                style={{
+                  border: "none",
+                  borderRadius: 9,
+                  padding: "8px 10px",
+                  fontSize: 12,
+                  fontWeight: 800,
+                  cursor: "pointer",
+                  background:
+                    qrTab === "android"
+                      ? "linear-gradient(135deg, #16a34a, #0ea5e9)"
+                      : "transparent",
+                  color: qrTab === "android" ? "#ffffff" : "#94a3b8",
+                }}
+              >
+                🤖 Android (.APK)
+              </button>
+              <button
+                onClick={() => {
+                  setQrTab("ios");
+                  setCopied(false);
+                }}
+                style={{
+                  border: "none",
+                  borderRadius: 9,
+                  padding: "8px 10px",
+                  fontSize: 12,
+                  fontWeight: 800,
+                  cursor: "pointer",
+                  background:
+                    qrTab === "ios"
+                      ? "linear-gradient(135deg, #2563eb, #0ea5e9)"
+                      : "transparent",
+                  color: qrTab === "ios" ? "#ffffff" : "#94a3b8",
+                }}
+              >
+                📱 iOS / Web App
+              </button>
             </div>
 
             <div
@@ -234,7 +325,7 @@ export default function InstallCenter({
                 background: "#ffffff",
                 borderRadius: 18,
                 padding: 12,
-                margin: "16px auto",
+                margin: "14px auto",
                 width: 240,
               }}
             >
@@ -247,12 +338,15 @@ export default function InstallCenter({
               <div
                 style={{
                   color: "#0f172a",
-                  fontSize: 11,
+                  fontSize: 10.5,
                   fontWeight: 800,
                   marginTop: 6,
+                  wordBreak: "break-all",
                 }}
               >
-                lms.d10hub.io.vn/schooli-os
+                {qrTab === "android"
+                  ? "lms.d10hub.io.vn/downloads/schooli-os.apk"
+                  : "lms.d10hub.io.vn/schooli-os"}
               </div>
             </div>
 
@@ -268,11 +362,22 @@ export default function InstallCenter({
                 marginBottom: 14,
               }}
             >
-              • <strong>Android:</strong> Quét QR → bấm nút{" "}
-              <strong>⬇️ Cài ngay</strong> hiện ở đáy màn hình.
-              <br />• <strong>iOS:</strong> Quét bằng Camera → bấm{" "}
-              <strong>Chia sẻ (↑)</strong> →{" "}
-              <strong>Thêm vào MH chính</strong>.
+              {qrTab === "android" ? (
+                <>
+                  • Quét bằng Camera Android → bấm <strong>Tải xuống</strong>{" "}
+                  tệp <code>schooli-os.apk</code>.
+                  <br />• Mở tệp vừa tải → chọn <strong>Cài đặt</strong> (bật{" "}
+                  <em>Cho phép nguồn này</em> nếu máy hỏi).
+                </>
+              ) : (
+                <>
+                  • Quét bằng Camera để mở bằng <strong>Safari</strong>.
+                  <br />• Bấm <strong>•••</strong> (hoặc{" "}
+                  <strong>Chia sẻ ↑</strong>) ở cạnh dưới → chọn{" "}
+                  <strong>Thêm vào MH chính</strong> → bấm <strong>Thêm</strong>
+                  .
+                </>
+              )}
             </div>
 
             <div
@@ -283,6 +388,23 @@ export default function InstallCenter({
                 flexWrap: "wrap",
               }}
             >
+              {qrTab === "android" && (
+                <a
+                  href={ANDROID_APK_URL}
+                  download="schooli-os.apk"
+                  style={{
+                    borderRadius: 10,
+                    background: "linear-gradient(135deg, #16a34a, #0ea5e9)",
+                    color: "#fff",
+                    padding: "8px 12px",
+                    fontSize: 12,
+                    fontWeight: 700,
+                    textDecoration: "none",
+                  }}
+                >
+                  ⬇️ Tải .APK
+                </a>
+              )}
               <a
                 href={qrImageUrl}
                 target="_blank"
@@ -291,13 +413,13 @@ export default function InstallCenter({
                   borderRadius: 10,
                   background: "linear-gradient(135deg, #2563eb, #0ea5e9)",
                   color: "#fff",
-                  padding: "8px 14px",
+                  padding: "8px 12px",
                   fontSize: 12,
                   fontWeight: 700,
                   textDecoration: "none",
                 }}
               >
-                🖼️ Mở ảnh QR để lưu
+                🖼️ Lưu ảnh QR
               </a>
               <button
                 onClick={handleCopyLink}
@@ -312,7 +434,7 @@ export default function InstallCenter({
                   cursor: "pointer",
                 }}
               >
-                {copied ? "✓ Đã chép link" : "🔗 Chép link"}
+                {copied ? "✓ Đã chép" : "🔗 Chép link"}
               </button>
               <button
                 onClick={onCloseQr}
