@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./schooli-os.module.css";
 import BuiltinApps from "./BuiltinApps";
+import InstallCenter from "./InstallCenter";
 import {
   DEVICE_MODELS,
   DeviceModel,
@@ -111,6 +112,7 @@ export default function SchooliOSPage() {
   const [activeApp, setActiveApp] = useState<OSAppItem | null>(null);
   const [openFolder, setOpenFolder] = useState<OSFolderItem | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [showQrModal, setShowQrModal] = useState<boolean>(false);
 
   // Vuốt ngang giữa Trang 1 và Trang 2
   const touchStartX = useRef<number | null>(null);
@@ -386,6 +388,12 @@ export default function SchooliOSPage() {
         </div>
 
         <div className={styles.topActions}>
+          <button
+            className={styles.actionBtn}
+            onClick={() => setShowQrModal(true)}
+          >
+            📲 Mã QR Cài App
+          </button>
           <button
             className={styles.actionBtn}
             onClick={() => setIsExpandedShell((prev) => !prev)}
@@ -964,6 +972,12 @@ export default function SchooliOSPage() {
               <div className={styles.chipRow}>
                 <button
                   className={styles.chip}
+                  onClick={() => setShowQrModal(true)}
+                >
+                  📲 Chiếu Mã QR Cài App
+                </button>
+                <button
+                  className={styles.chip}
                   onClick={() => setIsLocked((prev) => !prev)}
                 >
                   {isLocked ? "🔓 Mở khóa máy" : "🔒 Xem Màn hình khóa"}
@@ -987,6 +1001,12 @@ export default function SchooliOSPage() {
           </aside>
         )}
       </div>
+
+      {/* Popup Mã QR & Thanh Cài Đặt 1 Chạm trên di động */}
+      <InstallCenter
+        showQrModal={showQrModal}
+        onCloseQr={() => setShowQrModal(false)}
+      />
     </div>
   );
 }
