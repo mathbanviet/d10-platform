@@ -14,8 +14,9 @@ interface InstallCenterProps {
 
 const PUBLIC_APP_URL = "https://lms.d10hub.io.vn/schooli-os";
 const ANDROID_APK_URL = "https://lms.d10hub.io.vn/downloads/schooli-os.apk";
+const IOS_PROFILE_URL = "https://lms.d10hub.io.vn/api/ios-profile";
 
-type QrTab = "android" | "ios";
+type QrTab = "android" | "ios-profile" | "ios-safari";
 
 export default function InstallCenter({
   showQrModal,
@@ -88,7 +89,19 @@ export default function InstallCenter({
     }
   };
 
-  const activeTargetUrl = qrTab === "android" ? ANDROID_APK_URL : PUBLIC_APP_URL;
+  const activeTargetUrl =
+    qrTab === "android"
+      ? ANDROID_APK_URL
+      : qrTab === "ios-profile"
+        ? IOS_PROFILE_URL
+        : PUBLIC_APP_URL;
+
+  const activeDisplayPath =
+    qrTab === "android"
+      ? "lms.d10hub.io.vn/downloads/schooli-os.apk"
+      : qrTab === "ios-profile"
+        ? "lms.d10hub.io.vn/api/ios-profile"
+        : "lms.d10hub.io.vn/schooli-os";
 
   const handleCopyLink = async () => {
     try {
@@ -123,7 +136,7 @@ export default function InstallCenter({
             right: 12,
             bottom: 14,
             zIndex: 10050,
-            maxWidth: 460,
+            maxWidth: 480,
             margin: "0 auto",
             padding: "12px 14px",
             borderRadius: 18,
@@ -160,9 +173,9 @@ export default function InstallCenter({
               </>
             ) : (
               <>
-                <strong>📲 Cài Schooli OS ra màn hình chính:</strong> Bấm{" "}
-                <strong>•••</strong> (hoặc <strong>Chia sẻ ↑</strong>) ở cạnh
-                dưới → chọn <strong>Thêm vào MH chính</strong>.
+                <strong>📲 Cài Schooli OS trên iOS:</strong> Tải hồ sơ bên cạnh,
+                hoặc bấm <strong>•••</strong> (<strong>Chia sẻ ↑</strong>) →{" "}
+                <strong>Thêm vào MH chính</strong>.
               </>
             )}
           </div>
@@ -192,6 +205,23 @@ export default function InstallCenter({
                 }}
               >
                 ⬇️ Tải .APK
+              </a>
+            ) : isIosBrowser && !isInAppBrowser ? (
+              <a
+                href={IOS_PROFILE_URL}
+                style={{
+                  border: "none",
+                  borderRadius: 10,
+                  background: "linear-gradient(135deg, #2563eb, #0ea5e9)",
+                  color: "#fff",
+                  padding: "8px 12px",
+                  fontSize: 12,
+                  fontWeight: 800,
+                  textDecoration: "none",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                ⬇️ Tải hồ sơ
               </a>
             ) : deferredPrompt && !isInAppBrowser ? (
               <button
@@ -250,7 +280,7 @@ export default function InstallCenter({
             onClick={(e) => e.stopPropagation()}
             style={{
               width: "100%",
-              maxWidth: 380,
+              maxWidth: 410,
               borderRadius: 24,
               background: "#0f172a",
               border: "1px solid rgba(148, 163, 184, 0.28)",
@@ -264,12 +294,12 @@ export default function InstallCenter({
               📲 Quét QR Cài Schooli OS
             </div>
 
-            {/* Thanh chọn hệ điều hành */}
+            {/* Thanh chọn chế độ cài đặt */}
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "1fr 1fr",
-                gap: 6,
+                gridTemplateColumns: "repeat(3, 1fr)",
+                gap: 5,
                 marginTop: 12,
                 padding: 4,
                 borderRadius: 12,
@@ -284,8 +314,8 @@ export default function InstallCenter({
                 style={{
                   border: "none",
                   borderRadius: 9,
-                  padding: "8px 10px",
-                  fontSize: 12,
+                  padding: "8px 6px",
+                  fontSize: 11.5,
                   fontWeight: 800,
                   cursor: "pointer",
                   background:
@@ -295,28 +325,49 @@ export default function InstallCenter({
                   color: qrTab === "android" ? "#ffffff" : "#94a3b8",
                 }}
               >
-                🤖 Android (.APK)
+                🤖 Android
               </button>
               <button
                 onClick={() => {
-                  setQrTab("ios");
+                  setQrTab("ios-profile");
                   setCopied(false);
                 }}
                 style={{
                   border: "none",
                   borderRadius: 9,
-                  padding: "8px 10px",
-                  fontSize: 12,
+                  padding: "8px 6px",
+                  fontSize: 11.5,
                   fontWeight: 800,
                   cursor: "pointer",
                   background:
-                    qrTab === "ios"
+                    qrTab === "ios-profile"
                       ? "linear-gradient(135deg, #2563eb, #0ea5e9)"
                       : "transparent",
-                  color: qrTab === "ios" ? "#ffffff" : "#94a3b8",
+                  color: qrTab === "ios-profile" ? "#ffffff" : "#94a3b8",
                 }}
               >
-                📱 iOS / Web App
+                📲 iOS (Cách 1)
+              </button>
+              <button
+                onClick={() => {
+                  setQrTab("ios-safari");
+                  setCopied(false);
+                }}
+                style={{
+                  border: "none",
+                  borderRadius: 9,
+                  padding: "8px 6px",
+                  fontSize: 11.5,
+                  fontWeight: 800,
+                  cursor: "pointer",
+                  background:
+                    qrTab === "ios-safari"
+                      ? "linear-gradient(135deg, #6366f1, #0ea5e9)"
+                      : "transparent",
+                  color: qrTab === "ios-safari" ? "#ffffff" : "#94a3b8",
+                }}
+              >
+                🌐 iOS (Cách 2)
               </button>
             </div>
 
@@ -344,9 +395,7 @@ export default function InstallCenter({
                   wordBreak: "break-all",
                 }}
               >
-                {qrTab === "android"
-                  ? "lms.d10hub.io.vn/downloads/schooli-os.apk"
-                  : "lms.d10hub.io.vn/schooli-os"}
+                {activeDisplayPath}
               </div>
             </div>
 
@@ -369,9 +418,18 @@ export default function InstallCenter({
                   <br />• Mở tệp vừa tải → chọn <strong>Cài đặt</strong> (bật{" "}
                   <em>Cho phép nguồn này</em> nếu máy hỏi).
                 </>
+              ) : qrTab === "ios-profile" ? (
+                <>
+                  • <strong>Cách 1 (Tải hồ sơ):</strong> Quét bằng Camera mở
+                  trong <strong>Safari</strong> → bấm <strong>Cho phép</strong>.
+                  <br />• Mở <strong>Cài đặt</strong> → chọn{" "}
+                  <strong>Đã tải về hồ sơ</strong> → bấm{" "}
+                  <strong>Cài đặt</strong> để gắn biểu tượng ra màn hình chính.
+                </>
               ) : (
                 <>
-                  • Quét bằng Camera để mở bằng <strong>Safari</strong>.
+                  • <strong>Cách 2 (Qua Safari):</strong> Quét bằng Camera để mở
+                  bằng <strong>Safari</strong>.
                   <br />• Bấm <strong>•••</strong> (hoặc{" "}
                   <strong>Chia sẻ ↑</strong>) ở cạnh dưới → chọn{" "}
                   <strong>Thêm vào MH chính</strong> → bấm <strong>Thêm</strong>
@@ -405,13 +463,29 @@ export default function InstallCenter({
                   ⬇️ Tải .APK
                 </a>
               )}
+              {qrTab === "ios-profile" && (
+                <a
+                  href={IOS_PROFILE_URL}
+                  style={{
+                    borderRadius: 10,
+                    background: "linear-gradient(135deg, #2563eb, #0ea5e9)",
+                    color: "#fff",
+                    padding: "8px 12px",
+                    fontSize: 12,
+                    fontWeight: 700,
+                    textDecoration: "none",
+                  }}
+                >
+                  ⬇️ Tải hồ sơ
+                </a>
+              )}
               <a
                 href={qrImageUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
                   borderRadius: 10,
-                  background: "linear-gradient(135deg, #2563eb, #0ea5e9)",
+                  background: "linear-gradient(135deg, #0284c7, #38bdf8)",
                   color: "#fff",
                   padding: "8px 12px",
                   fontSize: 12,
