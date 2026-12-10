@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Link from "next/link";
 import AuthModal from "./AuthModal";
@@ -16,8 +16,26 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Điểm 10⁺ Online | Hệ thống học tập",
-  description: "Nền tảng học trực tuyến chất lượng cao",
+  title: "Điểm 10⁺ Online | Schooli OS",
+  description: "Nền tảng học trực tuyến & hệ sinh thái Schooli All-in-One",
+  manifest: "/manifest.json",
+  icons: {
+    icon: "/api/pwa-icon?size=192",
+    apple: "/api/pwa-icon?size=180",
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Schooli OS",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#070d1a",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
 };
 
 export default function RootLayout({
@@ -35,7 +53,7 @@ export default function RootLayout({
           " min-h-screen flex flex-col bg-gray-50 text-slate-900"
         }
       >
-        {/* HEADER DÙNG CHUNG — TỰ ẨN KHI CHẠY TRONG IFRAME SCHOOLI OS */}
+        {/* HEADER DÙNG CHUNG — TỰ ẨN TRONG IFRAME HOẶC KHI MỞ TỪ APP PWA */}
         <AppChromeGuard>
           <header className="bg-blue-600 text-white shadow-md sticky top-0 z-50">
             <div className="max-w-7xl mx-auto px-3 lg:px-4 py-3 flex items-center justify-between gap-3">
@@ -108,7 +126,7 @@ export default function RootLayout({
         {/* NỘI DUNG TỪNG TRANG */}
         <main className="flex-1">{children}</main>
 
-        {/* CHÂN TRANG (FOOTER) — TỰ ẨN KHI CHẠY TRONG IFRAME SCHOOLI OS */}
+        {/* CHÂN TRANG (FOOTER) — TỰ ẨN TRONG IFRAME HOẶC KHI MỞ TỪ APP PWA */}
         <AppChromeGuard>
           <Footer />
         </AppChromeGuard>

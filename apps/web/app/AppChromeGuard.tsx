@@ -6,14 +6,25 @@ interface AppChromeGuardProps {
   children: React.ReactNode;
 }
 
-function detectEmbedMode(): boolean {
+function detectEmbedOrPwa(): boolean {
   if (typeof window === "undefined") return false;
 
   // 1. Kiểm tra tham số ?embed=1 trên URL
   const params = new URLSearchParams(window.location.search);
   if (params.get("embed") === "1") return true;
 
-  // 2. Tự phát hiện trang đang chạy bên trong iframe của Schooli OS
+  // 2. Tự phát hiện khi mở từ biểu tượng ứng dụng PWA đã cài ra màn hình chính
+  const isStandaloneDisplay = window.matchMedia(
+    "(display-mode: standalone)"
+  ).matches;
+  const isNavigatorStandalone =
+    "standalone" in window.navigator &&
+    Boolean(
+      (window.navigator as Navigator & { standalone?: boolean }).standalone
+    );
+  if (isStandaloneDisplay || isNavigatorStandalone) return true;
+
+  // 3. Tự phát hiện trang đang chạy bên trong iframe của Schooli OS
   try {
     return window.self !== window.top;
   } catch {
@@ -22,18 +33,18 @@ function detectEmbedMode(): boolean {
 }
 
 export default function AppChromeGuard({ children }: AppChromeGuardProps) {
-  const [isEmbedded, setIsEmbedded] = useState<boolean>(false);
+  const [hideChrome, setHideChrome] = useState<boolean>(false);
 
   useEffect(() => {
-    const embedded = detectEmbedMode();
-    setIsEmbedded(embedded);
+    const shouldHide = detectEmbedOrPwa();
+    setHideChrome(shouldHide);
 
-    if (embedded) {
+    if (shouldHide) {
       document.documentElement.setAttribute("data-schooli-embed", "true");
     }
   }, []);
 
-  if (isEmbedded) return null;
+  if (hideChrome) return null;
 
   return <>{children}</>;
 }
