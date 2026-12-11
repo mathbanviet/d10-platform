@@ -13,6 +13,7 @@ import {
   ICD10_CATALOG,
   LAB_TEMPLATES,
   PrescriptionLine,
+  buildAnonymousMedCardFromRx,
   generateNationalRxCode,
   getPrescriptionRemainingBase,
   pharmaLiveStore,
@@ -100,7 +101,10 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
     () => pharmaLiveStore.getPrescriptions()
   );
   const [activeEncounterId, setActiveEncounterId] = useState<string>(
-    () => pharmaLiveStore.getEncounters()[1]?.id ?? pharmaLiveStore.getEncounters()[0]?.id ?? ""
+    () =>
+      pharmaLiveStore.getEncounters()[1]?.id ??
+      pharmaLiveStore.getEncounters()[0]?.id ??
+      ""
   );
   const [toast, setToast] = useState<string>("");
 
@@ -135,7 +139,10 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
   };
 
   const activeEncounter = useMemo(
-    () => encounters.find((e) => e.id === activeEncounterId) ?? encounters[0] ?? null,
+    () =>
+      encounters.find((e) => e.id === activeEncounterId) ??
+      encounters[0] ??
+      null,
     [encounters, activeEncounterId]
   );
 
@@ -293,7 +300,10 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
     );
   };
 
-  const updateDraftDosage = (draftId: string, patch: Partial<StructuredDosage>) => {
+  const updateDraftDosage = (
+    draftId: string,
+    patch: Partial<StructuredDosage>
+  ) => {
     setDraftRxItems((prev) =>
       prev.map((d) =>
         d.draftId === draftId ? { ...d, dosage: { ...d.dosage, ...patch } } : d
@@ -369,6 +379,29 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
     onOpenAppById("pharma-pos");
   };
 
+  // Chặng 4: Chuyển tiếp ẩn danh 1 chạm sang Thẻ uống thuốc (không truyền mã BN / BHYT)
+  const handlePushRxToMedCard = (rx: ElectronicPrescription) => {
+    pharmaLiveStore.setPendingMedCardDraft(buildAnonymousMedCardFromRx(rx));
+    onOpenAppById("med-card");
+  };
+
+  // Chặng 4: Chuyển sinh hiệu & SCr ẩn danh sang Pharma Calc (mở thẳng tab CrCl)
+  const handleOpenCrClFromEncounter = () => {
+    if (!activeEncounter) return;
+    const creaLab = activeEncounter.labOrders.find(
+      (l) => l.code === "CREA" && l.status === "resulted"
+    );
+    pharmaLiveStore.setPendingCalcDraft({
+      targetTab: "crcl",
+      weightKg: activeEncounter.vitals.weightKg,
+      heightCm: activeEncounter.vitals.heightCm,
+      scrValue: creaLab?.resultText?.replace(/[^0-9.,]/g, ""),
+      scrUnit: "umol",
+      sourceLabel: activeEncounter.encounterCode,
+    });
+    onOpenAppById("pharma-calc");
+  };
+
   const printPrescriptionA5 = (rx: ElectronicPrescription) => {
     const win = window.open("", "_blank", "width=680,height=820");
     if (!win) return;
@@ -429,7 +462,10 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
   };
 
   const hasHighCreatinine = activeEncounter?.labOrders.some(
-    (l) => l.code === "CREA" && l.status === "resulted" && l.abnormalFlag === "high"
+    (l) =>
+      l.code === "CREA" &&
+      l.status === "resulted" &&
+      l.abnormalFlag === "high"
   );
 
   return (
@@ -543,13 +579,28 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
       {/* ==================== TAB 1: TIẾP NHẬN & HÀNG ĐỢI ==================== */}
       {tab === "queue" && (
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          <div style={{ ...cardStyle, display: "flex", flexDirection: "column", gap: 8 }}>
+          <div
+            style={{
+              ...cardStyle,
+              display: "flex",
+              flexDirection: "column",
+              gap: 8,
+            }}
+          >
             <div style={{ fontSize: 13, fontWeight: 900, color: "#2d1e6b" }}>
               ➕ Tiếp nhận lượt khám mới (Mã định danh không PII)
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: 8,
+              }}
+            >
               <div>
-                <label style={labelStyle}>Mã BN nội bộ (tự sinh nếu trống)</label>
+                <label style={labelStyle}>
+                  Mã BN nội bộ (tự sinh nếu trống)
+                </label>
                 <input
                   style={inputStyle}
                   placeholder="VD: BN-00425"
@@ -562,7 +613,9 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
                 <select
                   style={inputStyle}
                   value={newCoverage}
-                  onChange={(e) => setNewCoverage(e.target.value as CoverageType)}
+                  onChange={(e) =>
+                    setNewCoverage(e.target.value as CoverageType)
+                  }
                 >
                   <option value="bhyt">BHYT</option>
                   <option value="self_pay">Dịch vụ (Tự trả)</option>
@@ -572,7 +625,13 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
             </div>
 
             {newCoverage === "bhyt" && (
-              <div style={{ display: "grid", gridTemplateColumns: "1.6fr 1fr", gap: 8 }}>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "1.6fr 1fr",
+                  gap: 8,
+                }}
+              >
                 <div>
                   <label style={labelStyle}>Mã thẻ BHYT / CCCD tích hợp</label>
                   <input
@@ -610,28 +669,58 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
               </div>
             )}
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 6 }}>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(4, 1fr)",
+                gap: 6,
+              }}
+            >
               <div>
                 <label style={labelStyle}>HA tâm thu</label>
-                <input style={inputStyle} value={newBpSys} onChange={(e) => setNewBpSys(e.target.value)} />
+                <input
+                  style={inputStyle}
+                  value={newBpSys}
+                  onChange={(e) => setNewBpSys(e.target.value)}
+                />
               </div>
               <div>
                 <label style={labelStyle}>HA tâm trương</label>
-                <input style={inputStyle} value={newBpDia} onChange={(e) => setNewBpDia(e.target.value)} />
+                <input
+                  style={inputStyle}
+                  value={newBpDia}
+                  onChange={(e) => setNewBpDia(e.target.value)}
+                />
               </div>
               <div>
                 <label style={labelStyle}>Nhiệt độ °C</label>
-                <input style={inputStyle} value={newTempC} onChange={(e) => setNewTempC(e.target.value)} />
+                <input
+                  style={inputStyle}
+                  value={newTempC}
+                  onChange={(e) => setNewTempC(e.target.value)}
+                />
               </div>
               <div>
                 <label style={labelStyle}>Cân nặng kg</label>
-                <input style={inputStyle} value={newWeightKg} onChange={(e) => setNewWeightKg(e.target.value)} />
+                <input
+                  style={inputStyle}
+                  value={newWeightKg}
+                  onChange={(e) => setNewWeightKg(e.target.value)}
+                />
               </div>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: 8,
+              }}
+            >
               <div>
-                <label style={{ ...labelStyle, color: "#991b1b" }}>Tiền sử dị ứng thuốc</label>
+                <label style={{ ...labelStyle, color: "#991b1b" }}>
+                  Tiền sử dị ứng thuốc
+                </label>
                 <input
                   style={inputStyle}
                   placeholder="VD: Amoxicillin, Paracetamol"
@@ -681,12 +770,31 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
                       enc.id === activeEncounter?.id ? "#6d5dfc" : "#e6e0f8",
                   }}
                 >
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6 }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      gap: 6,
+                    }}
+                  >
                     <div>
-                      <span style={{ fontSize: 13, fontWeight: 900, color: "#2d1e6b" }}>
+                      <span
+                        style={{
+                          fontSize: 13,
+                          fontWeight: 900,
+                          color: "#2d1e6b",
+                        }}
+                      >
                         {enc.encounterCode}
                       </span>{" "}
-                      <span style={{ fontSize: 11.5, color: "#5542c6", fontWeight: 700 }}>
+                      <span
+                        style={{
+                          fontSize: 11.5,
+                          color: "#5542c6",
+                          fontWeight: 700,
+                        }}
+                      >
                         · {enc.patientRefCode}
                       </span>
                     </div>
@@ -703,7 +811,9 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
                       {st.label}
                     </span>
                   </div>
-                  <div style={{ fontSize: 11.5, color: "#4b436e", marginTop: 4 }}>
+                  <div
+                    style={{ fontSize: 11.5, color: "#4b436e", marginTop: 4 }}
+                  >
                     {enc.chiefComplaint} ·{" "}
                     <strong>
                       {enc.coverageType === "bhyt"
@@ -712,11 +822,24 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
                     </strong>
                   </div>
                   {enc.allergies.length > 0 && (
-                    <div style={{ fontSize: 11, color: "#b91c1c", fontWeight: 800, marginTop: 3 }}>
+                    <div
+                      style={{
+                        fontSize: 11,
+                        color: "#b91c1c",
+                        fontWeight: 800,
+                        marginTop: 3,
+                      }}
+                    >
                       🚨 Dị ứng: {enc.allergies.join(", ")}
                     </div>
                   )}
-                  <div style={{ marginTop: 7, display: "flex", justifyContent: "flex-end" }}>
+                  <div
+                    style={{
+                      marginTop: 7,
+                      display: "flex",
+                      justifyContent: "flex-end",
+                    }}
+                  >
                     <button
                       onClick={() => {
                         setActiveEncounterId(enc.id);
@@ -749,19 +872,64 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
       {tab === "exam" && activeEncounter && (
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           {/* Thông tin lượt khám đang mở */}
-          <div style={{ ...cardStyle, background: "#f6f3ff", borderColor: "#c7bbf5" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <div style={{ fontSize: 13.5, fontWeight: 900, color: "#2d1e6b" }}>
+          <div
+            style={{
+              ...cardStyle,
+              background: "#f6f3ff",
+              borderColor: "#c7bbf5",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            >
+              <div
+                style={{ fontSize: 13.5, fontWeight: 900, color: "#2d1e6b" }}
+              >
                 {activeEncounter.encounterCode} · {activeEncounter.patientRefCode}
               </div>
-              <span style={{ fontSize: 11, fontWeight: 800, color: "#4338ca" }}>
+              <span
+                style={{ fontSize: 11, fontWeight: 800, color: "#4338ca" }}
+              >
                 {activeEncounter.coverageType === "bhyt"
                   ? `BHYT ${activeEncounter.bhytBenefitRate}%`
                   : "Dịch vụ"}
               </span>
             </div>
-            <div style={{ fontSize: 11.5, color: "#382f5e", marginTop: 4 }}>
-              Sinh hiệu: HA {activeEncounter.vitals.bpSys}/{activeEncounter.vitals.bpDia} mmHg · T° {activeEncounter.vitals.tempC}°C · {activeEncounter.vitals.weightKg} kg
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: 6,
+                marginTop: 4,
+                flexWrap: "wrap",
+              }}
+            >
+              <div style={{ fontSize: 11.5, color: "#382f5e" }}>
+                Sinh hiệu: HA {activeEncounter.vitals.bpSys}/
+                {activeEncounter.vitals.bpDia} mmHg · T°{" "}
+                {activeEncounter.vitals.tempC}°C ·{" "}
+                {activeEncounter.vitals.weightKg} kg
+              </div>
+              <button
+                onClick={handleOpenCrClFromEncounter}
+                style={{
+                  border: "1px solid #c7bbf5",
+                  background: "#ffffff",
+                  color: "#4c35b5",
+                  borderRadius: 999,
+                  padding: "3px 9px",
+                  fontSize: 10.5,
+                  fontWeight: 800,
+                  cursor: "pointer",
+                }}
+              >
+                ⚗️ Mở Pharma Calc
+              </button>
             </div>
             {activeEncounter.allergies.length > 0 && (
               <div
@@ -776,13 +944,21 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
                   fontWeight: 800,
                 }}
               >
-                🚨 TIỀN SỬ DỊ ỨNG: {activeEncounter.allergies.join(", ")} (hệ thống tự chặn khi kê trùng)
+                🚨 TIỀN SỬ DỊ ỨNG: {activeEncounter.allergies.join(", ")} (hệ
+                thống tự chặn khi kê trùng)
               </div>
             )}
           </div>
 
           {/* Chẩn đoán ICD-10 */}
-          <div style={{ ...cardStyle, display: "flex", flexDirection: "column", gap: 8 }}>
+          <div
+            style={{
+              ...cardStyle,
+              display: "flex",
+              flexDirection: "column",
+              gap: 8,
+            }}
+          >
             <div style={{ fontSize: 12.5, fontWeight: 900, color: "#2d1e6b" }}>
               1. Chẩn đoán theo chuẩn ICD-10
             </div>
@@ -804,7 +980,9 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
                       })
                     }
                     style={{
-                      border: selected ? "1.5px solid #6d5dfc" : "1px solid #dcd4f5",
+                      border: selected
+                        ? "1.5px solid #6d5dfc"
+                        : "1px solid #dcd4f5",
                       background: selected ? "#ede9fe" : "#faf9ff",
                       color: selected ? "#4338ca" : "#4b436e",
                       borderRadius: 9,
@@ -833,12 +1011,29 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
           </div>
 
           {/* Chỉ định Cận lâm sàng (CLS) */}
-          <div style={{ ...cardStyle, display: "flex", flexDirection: "column", gap: 7 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <div style={{ fontSize: 12.5, fontWeight: 900, color: "#2d1e6b" }}>
+          <div
+            style={{
+              ...cardStyle,
+              display: "flex",
+              flexDirection: "column",
+              gap: 7,
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            >
+              <div
+                style={{ fontSize: 12.5, fontWeight: 900, color: "#2d1e6b" }}
+              >
                 2. Chỉ định Cận lâm sàng (CLS)
               </div>
-              {activeEncounter.labOrders.some((l) => l.status === "ordered") && (
+              {activeEncounter.labOrders.some(
+                (l) => l.status === "ordered"
+              ) && (
                 <button
                   onClick={handleSimulateLabResults}
                   style={{
@@ -937,9 +1132,11 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
                   fontWeight: 700,
                 }}
               >
-                <span>⚠️ Creatinin tăng cao — cân nhắc tính CrCl chỉnh liều thận.</span>
+                <span>
+                  ⚠️ Creatinin tăng cao — cân nhắc tính CrCl chỉnh liều thận.
+                </span>
                 <button
-                  onClick={() => onOpenAppById("pharma-calc")}
+                  onClick={handleOpenCrClFromEncounter}
                   style={{
                     border: "none",
                     background: "#6d5dfc",
@@ -959,7 +1156,14 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
           </div>
 
           {/* Kê đơn điện tử */}
-          <div style={{ ...cardStyle, display: "flex", flexDirection: "column", gap: 8 }}>
+          <div
+            style={{
+              ...cardStyle,
+              display: "flex",
+              flexDirection: "column",
+              gap: 8,
+            }}
+          >
             <div style={{ fontSize: 12.5, fontWeight: 900, color: "#2d1e6b" }}>
               3. Kê đơn thuốc điện tử (liều chuẩn 4 buổi)
             </div>
@@ -1000,7 +1204,8 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
                       borderRadius: 10,
                       fontSize: 11.5,
                       fontWeight: 700,
-                      background: a.severity === "danger" ? "#fef2f2" : "#fffbeb",
+                      background:
+                        a.severity === "danger" ? "#fef2f2" : "#fffbeb",
                       border:
                         a.severity === "danger"
                           ? "1px solid #fca5a5"
@@ -1028,15 +1233,30 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
                   gap: 6,
                 }}
               >
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6 }}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    gap: 6,
+                  }}
+                >
                   <div style={{ fontSize: 12.5, fontWeight: 800 }}>
                     {dr.item.tradeName} ({dr.item.strengthText})
                   </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                  <div
+                    style={{ display: "flex", alignItems: "center", gap: 6 }}
+                  >
                     <input
                       type="number"
                       min={1}
-                      style={{ ...inputStyle, width: 64, padding: "4px 6px", textAlign: "center", fontWeight: 800 }}
+                      style={{
+                        ...inputStyle,
+                        width: 64,
+                        padding: "4px 6px",
+                        textAlign: "center",
+                        fontWeight: 800,
+                      }}
                       value={dr.qtyBase}
                       onChange={(e) =>
                         updateDraftRx(dr.draftId, {
@@ -1044,7 +1264,9 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
                         })
                       }
                     />
-                    <span style={{ fontSize: 11, color: "#6b6294" }}>{dr.item.baseUnit}</span>
+                    <span style={{ fontSize: 11, color: "#6b6294" }}>
+                      {dr.item.baseUnit}
+                    </span>
                     <button
                       onClick={() =>
                         setDraftRxItems((prev) =>
@@ -1064,38 +1286,64 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
                   </div>
                 </div>
 
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 5 }}>
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(4, 1fr)",
+                    gap: 5,
+                  }}
+                >
                   <input
                     style={{ ...inputStyle, padding: "5px 6px", fontSize: 11 }}
                     placeholder="Sáng"
                     value={dr.dosage.morning}
-                    onChange={(e) => updateDraftDosage(dr.draftId, { morning: e.target.value })}
+                    onChange={(e) =>
+                      updateDraftDosage(dr.draftId, { morning: e.target.value })
+                    }
                   />
                   <input
                     style={{ ...inputStyle, padding: "5px 6px", fontSize: 11 }}
                     placeholder="Trưa"
                     value={dr.dosage.noon}
-                    onChange={(e) => updateDraftDosage(dr.draftId, { noon: e.target.value })}
+                    onChange={(e) =>
+                      updateDraftDosage(dr.draftId, { noon: e.target.value })
+                    }
                   />
                   <input
                     style={{ ...inputStyle, padding: "5px 6px", fontSize: 11 }}
                     placeholder="Chiều"
                     value={dr.dosage.afternoon}
-                    onChange={(e) => updateDraftDosage(dr.draftId, { afternoon: e.target.value })}
+                    onChange={(e) =>
+                      updateDraftDosage(dr.draftId, {
+                        afternoon: e.target.value,
+                      })
+                    }
                   />
                   <input
                     style={{ ...inputStyle, padding: "5px 6px", fontSize: 11 }}
                     placeholder="Tối"
                     value={dr.dosage.evening}
-                    onChange={(e) => updateDraftDosage(dr.draftId, { evening: e.target.value })}
+                    onChange={(e) =>
+                      updateDraftDosage(dr.draftId, { evening: e.target.value })
+                    }
                   />
                 </div>
 
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1.4fr", gap: 6 }}>
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "1fr 1.4fr",
+                    gap: 6,
+                  }}
+                >
                   <select
                     style={{ ...inputStyle, padding: "5px 7px", fontSize: 11 }}
                     value={dr.dosage.mealTiming}
-                    onChange={(e) => updateDraftDosage(dr.draftId, { mealTiming: e.target.value })}
+                    onChange={(e) =>
+                      updateDraftDosage(dr.draftId, {
+                        mealTiming: e.target.value,
+                      })
+                    }
                   >
                     <option value="Sau ăn">Sau ăn</option>
                     <option value="Trước ăn 30p">Trước ăn 30p</option>
@@ -1107,7 +1355,11 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
                     style={{ ...inputStyle, padding: "5px 7px", fontSize: 11 }}
                     placeholder="Ghi chú uống thuốc..."
                     value={dr.dosage.usageNote}
-                    onChange={(e) => updateDraftDosage(dr.draftId, { usageNote: e.target.value })}
+                    onChange={(e) =>
+                      updateDraftDosage(dr.draftId, {
+                        usageNote: e.target.value,
+                      })
+                    }
                   />
                 </div>
               </div>
@@ -1135,7 +1387,8 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
                   onChange={(e) => setOverrideAlertChecked(e.target.checked)}
                 />
                 <span>
-                  Bác sĩ đã đánh giá lợi ích/nguy cơ đối với cảnh báo dị ứng hoặc trùng hoạt chất này.
+                  Bác sĩ đã đánh giá lợi ích/nguy cơ đối với cảnh báo dị ứng
+                  hoặc trùng hoạt chất này.
                 </span>
               </label>
             )}
@@ -1172,8 +1425,14 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           {prescriptions.map((rx) => {
             const st = RX_STATUS_BADGE[rx.status];
-            const totalPrescribed = rx.items.reduce((s, i) => s + i.prescribedQtyBase, 0);
-            const totalDispensed = rx.items.reduce((s, i) => s + i.dispensedQtyBase, 0);
+            const totalPrescribed = rx.items.reduce(
+              (s, i) => s + i.prescribedQtyBase,
+              0
+            );
+            const totalDispensed = rx.items.reduce(
+              (s, i) => s + i.dispensedQtyBase,
+              0
+            );
             const pct =
               totalPrescribed > 0
                 ? Math.min(100, Math.round((totalDispensed / totalPrescribed) * 100))
@@ -1181,13 +1440,35 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
 
             return (
               <div key={rx.id} style={cardStyle}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6 }}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    gap: 6,
+                  }}
+                >
                   <div>
-                    <div style={{ fontSize: 13, fontWeight: 900, color: "#2d1e6b" }}>
+                    <div
+                      style={{
+                        fontSize: 13,
+                        fontWeight: 900,
+                        color: "#2d1e6b",
+                      }}
+                    >
                       {rx.rxCode} · {rx.patientRefCode}
                     </div>
-                    <div style={{ fontSize: 10.5, color: "#5542c6", fontWeight: 700 }}>
-                      Mã ĐTQG: {rx.nationalRxCode} · {rx.coverageType === "bhyt" ? `BHYT ${rx.bhytBenefitRate}%` : "Dịch vụ"}
+                    <div
+                      style={{
+                        fontSize: 10.5,
+                        color: "#5542c6",
+                        fontWeight: 700,
+                      }}
+                    >
+                      Mã ĐTQG: {rx.nationalRxCode} ·{" "}
+                      {rx.coverageType === "bhyt"
+                        ? `BHYT ${rx.bhytBenefitRate}%`
+                        : "Dịch vụ"}
                     </div>
                   </div>
                   <span
@@ -1204,12 +1485,21 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
                   </span>
                 </div>
 
-                <div style={{ fontSize: 11.5, color: "#382f5e", marginTop: 5 }}>
+                <div
+                  style={{ fontSize: 11.5, color: "#382f5e", marginTop: 5 }}
+                >
                   Chẩn đoán: <strong>{rx.diagnosisSummary}</strong>
                 </div>
 
                 {/* Chi tiết tiến độ cấp phát từng dòng thuốc */}
-                <div style={{ marginTop: 7, display: "flex", flexDirection: "column", gap: 4 }}>
+                <div
+                  style={{
+                    marginTop: 7,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 4,
+                  }}
+                >
                   {rx.items.map((line) => {
                     const rem = getPrescriptionRemainingBase(line);
                     return (
@@ -1228,8 +1518,14 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
                         <span>
                           <strong>{line.tradeName}</strong> ({line.strengthText})
                         </span>
-                        <span style={{ fontWeight: 800, color: rem === 0 ? "#15803d" : "#4338ca" }}>
-                          Đã cấp {line.dispensedQtyBase}/{line.prescribedQtyBase} {line.baseUnit}
+                        <span
+                          style={{
+                            fontWeight: 800,
+                            color: rem === 0 ? "#15803d" : "#4338ca",
+                          }}
+                        >
+                          Đã cấp {line.dispensedQtyBase}/{line.prescribedQtyBase}{" "}
+                          {line.baseUnit}
                         </span>
                       </div>
                     );
@@ -1238,7 +1534,14 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
 
                 {/* Thanh tiến độ tổng */}
                 <div style={{ marginTop: 8 }}>
-                  <div style={{ height: 6, borderRadius: 999, background: "#ede9fe", overflow: "hidden" }}>
+                  <div
+                    style={{
+                      height: 6,
+                      borderRadius: 999,
+                      background: "#ede9fe",
+                      overflow: "hidden",
+                    }}
+                  >
                     <div
                       style={{
                         width: `${pct}%`,
@@ -1249,24 +1552,48 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
                   </div>
                 </div>
 
-                <div style={{ display: "flex", gap: 6, marginTop: 9, flexWrap: "wrap" }}>
-                  {rx.status !== "fully_dispensed" && rx.status !== "cancelled" && (
-                    <button
-                      onClick={() => handlePushToPos(rx.id)}
-                      style={{
-                        border: "none",
-                        borderRadius: 9,
-                        padding: "7px 11px",
-                        background: "linear-gradient(135deg, #6d5dfc, #5741d9)",
-                        color: "#ffffff",
-                        fontSize: 11.5,
-                        fontWeight: 800,
-                        cursor: "pointer",
-                      }}
-                    >
-                      🏪 Đẩy sang POS cấp phát
-                    </button>
-                  )}
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 6,
+                    marginTop: 9,
+                    flexWrap: "wrap",
+                  }}
+                >
+                  {rx.status !== "fully_dispensed" &&
+                    rx.status !== "cancelled" && (
+                      <button
+                        onClick={() => handlePushToPos(rx.id)}
+                        style={{
+                          border: "none",
+                          borderRadius: 9,
+                          padding: "7px 11px",
+                          background:
+                            "linear-gradient(135deg, #6d5dfc, #5741d9)",
+                          color: "#ffffff",
+                          fontSize: 11.5,
+                          fontWeight: 800,
+                          cursor: "pointer",
+                        }}
+                      >
+                        🏪 Đẩy sang POS cấp phát
+                      </button>
+                    )}
+                  <button
+                    onClick={() => handlePushRxToMedCard(rx)}
+                    style={{
+                      border: "1px solid #b9a8f5",
+                      borderRadius: 9,
+                      padding: "7px 10px",
+                      background: "#f4f1ff",
+                      color: "#4c35b5",
+                      fontSize: 11.5,
+                      fontWeight: 800,
+                      cursor: "pointer",
+                    }}
+                  >
+                    💊 Thẻ uống thuốc
+                  </button>
                   <button
                     onClick={() => printPrescriptionA5(rx)}
                     style={{

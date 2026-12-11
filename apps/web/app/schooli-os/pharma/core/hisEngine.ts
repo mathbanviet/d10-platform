@@ -97,6 +97,15 @@ export interface AnonymousMedCardDraft {
   }[];
 }
 
+export interface AnonymousCalcDraft {
+  targetTab: "crcl" | "dose" | "body" | "dilution";
+  weightKg?: string;
+  heightCm?: string;
+  scrValue?: string;
+  scrUnit?: "umol" | "mgdl";
+  sourceLabel?: string;
+}
+
 export const ICD10_CATALOG: Icd10Entry[] = [
   { code: "J06.9", name: "Nhiễm khuẩn đường hô hấp trên cấp, không đặc hiệu", group: "Hô hấp" },
   { code: "J02.9", name: "Viêm họng cấp, không đặc hiệu", group: "Hô hấp" },
@@ -189,6 +198,52 @@ export function calculateBhytCoverageSplit(
   return {
     bhytCoveredAmount: bhytCovered,
     patientPayableAmount: Math.max(0, gross - bhytCovered),
+  };
+}
+
+/**
+ * Lọc thông tin cá nhân và chuyển đơn điện tử HIS sang bản nháp Thẻ uống thuốc ẩn danh.
+ */
+export function buildAnonymousMedCardFromRx(
+  rx: ElectronicPrescription
+): AnonymousMedCardDraft {
+  return {
+    packLabel: `Đơn ${rx.rxCode}`,
+    items: rx.items.map((line) => ({
+      name: `${line.tradeName} (${line.strengthText})`,
+      morning: line.dosage.morning,
+      noon: line.dosage.noon,
+      afternoon: line.dosage.afternoon,
+      evening: line.dosage.evening,
+      timing: line.dosage.mealTiming || "Sau ăn",
+      note: line.dosage.usageNote,
+    })),
+  };
+}
+
+/**
+ * Chuyển hóa đơn POS sang bản nháp Thẻ uống thuốc ẩn danh;
+ * nếu hóa đơn có gắn đơn HIS thì giữ nguyên liều 4 buổi bác sĩ đã kê.
+ */
+export function buildAnonymousMedCardFromInvoice(
+  invoiceNo: string,
+  lines: { itemId: string; tradeName: string; strengthText: string }[],
+  linkedRx?: ElectronicPrescription | null
+): AnonymousMedCardDraft {
+  return {
+    packLabel: `Phiếu ${invoiceNo}`,
+    items: lines.map((line) => {
+      const rxMatch = linkedRx?.items.find((i) => i.itemId === line.itemId);
+      return {
+        name: `${line.tradeName} (${line.strengthText})`,
+        morning: rxMatch?.dosage.morning ?? "",
+        noon: rxMatch?.dosage.noon ?? "",
+        afternoon: rxMatch?.dosage.afternoon ?? "",
+        evening: rxMatch?.dosage.evening ?? "",
+        timing: rxMatch?.dosage.mealTiming ?? "Sau ăn",
+        note: rxMatch?.dosage.usageNote ?? "",
+      };
+    }),
   };
 }
 
@@ -333,6 +388,7 @@ class PharmaLiveStore {
   private prescriptions: ElectronicPrescription[] = [...INITIAL_PRESCRIPTIONS];
   private pendingPosRxId: string | null = null;
   private pendingMedCardDraft: AnonymousMedCardDraft | null = null;
+  private pendingCalcDraft: AnonymousCalcDraft | null = null;
   private listeners = new Set<StoreListener>();
 
   subscribe(listener: StoreListener): () => void {
@@ -369,6 +425,15 @@ class PharmaLiveStore {
 
   setPendingMedCardDraft(draft: AnonymousMedCardDraft | null) {
     this.pendingMedCardDraft = draft;
+    this.emit();
+  }
+
+  getPendingCalcDraft(): AnonymousCalcDraft | null {
+    return this.pendingCalcDraft;
+  }
+
+  setPendingCalcDraft(draft: AnonymousCalcDraft | null) {
+    this.pendingCalcDraft = draft;
     this.emit();
   }
 

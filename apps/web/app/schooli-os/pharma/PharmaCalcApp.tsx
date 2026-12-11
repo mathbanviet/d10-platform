@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import { AnonymousCalcDraft, pharmaLiveStore } from "./core/hisEngine";
 import {
   BiologicalSex,
   DoseBasis,
@@ -55,6 +56,7 @@ const cardStyle: React.CSSProperties = {
 
 export default function PharmaCalcApp() {
   const [tab, setTab] = useState<CalcTab>("crcl");
+  const [importedBanner, setImportedBanner] = useState<string>("");
 
   // Tab 1: CrCl
   const [sex, setSex] = useState<BiologicalSex>("male");
@@ -83,6 +85,37 @@ export default function PharmaCalcApp() {
   const [v2, setV2] = useState<string>("");
   const [quickMg, setQuickMg] = useState<string>("");
   const [quickMl, setQuickMl] = useState<string>("");
+
+  // Tự động nhận sinh hiệu & SCr ẩn danh đẩy từ HIS, xóa đệm ngay sau khi nạp
+  useEffect(() => {
+    const consumeCalc = (draft: AnonymousCalcDraft | null) => {
+      if (!draft) return;
+      pharmaLiveStore.setPendingCalcDraft(null);
+      setTab(draft.targetTab);
+      if (draft.weightKg) {
+        setWeight(draft.weightKg);
+        setDoseWeight(draft.weightKg);
+        setBodyWeight(draft.weightKg);
+      }
+      if (draft.heightCm) {
+        setHeight(draft.heightCm);
+        setBodyHeight(draft.heightCm);
+      }
+      if (draft.scrValue) setScr(draft.scrValue);
+      if (draft.scrUnit) setScrUnit(draft.scrUnit);
+
+      setImportedBanner(
+        draft.sourceLabel
+          ? `Đã nạp ẩn danh chỉ số từ ${draft.sourceLabel} (không truyền thông tin cá nhân) — nhập thêm Tuổi để tính CrCl.`
+          : "Đã nạp ẩn danh chỉ số từ HIS — nhập thêm Tuổi để tính CrCl."
+      );
+    };
+
+    consumeCalc(pharmaLiveStore.getPendingCalcDraft());
+    return pharmaLiveStore.subscribe(() => {
+      consumeCalc(pharmaLiveStore.getPendingCalcDraft());
+    });
+  }, []);
 
   const crclResult = useMemo(
     () =>
@@ -122,6 +155,7 @@ export default function PharmaCalcApp() {
   );
 
   const handleClearSession = () => {
+    setImportedBanner("");
     setAge("");
     setWeight("");
     setHeight("");
@@ -216,6 +250,39 @@ export default function PharmaCalcApp() {
           🧹 Xóa phiên
         </button>
       </div>
+
+      {/* Thông báo vừa nạp chỉ số ẩn danh từ HIS */}
+      {importedBanner && (
+        <div
+          style={{
+            background: "#f3f0ff",
+            border: "1px solid #b9a8f5",
+            color: "#4338ca",
+            borderRadius: 12,
+            padding: "8px 10px",
+            fontSize: 11.5,
+            fontWeight: 700,
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 8,
+          }}
+        >
+          <span>✨ {importedBanner}</span>
+          <button
+            onClick={() => setImportedBanner("")}
+            style={{
+              border: "none",
+              background: "transparent",
+              color: "#6b6294",
+              cursor: "pointer",
+              fontWeight: 800,
+            }}
+          >
+            ✕
+          </button>
+        </div>
+      )}
 
       {/* 4 Tab chuyên môn */}
       <div

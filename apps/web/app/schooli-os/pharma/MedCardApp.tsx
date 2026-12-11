@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { AnonymousMedCardDraft, pharmaLiveStore } from "./core/hisEngine";
 
 interface MedRow {
   id: string;
@@ -58,9 +59,39 @@ const inputStyle: React.CSSProperties = {
 export default function MedCardApp() {
   const [packLabel, setPackLabel] = useState<string>("");
   const [rows, setRows] = useState<MedRow[]>([createEmptyRow()]);
+  const [importedBanner, setImportedBanner] = useState<string>("");
   const [generalNote, setGeneralNote] = useState<string>(
     "Uống với nước lọc. Nếu có dấu hiệu bất thường, ngưng thuốc và liên hệ dược sĩ / bác sĩ."
   );
+
+  // Tự động nhận bản nháp ẩn danh đẩy từ HIS hoặc POS và xóa đệm ngay lập tức
+  useEffect(() => {
+    const consumeDraft = (draft: AnonymousMedCardDraft | null) => {
+      if (!draft || draft.items.length === 0) return;
+      pharmaLiveStore.setPendingMedCardDraft(null);
+      setPackLabel(draft.packLabel);
+      setRows(
+        draft.items.map((item, idx) => ({
+          id: `imp-${Date.now()}-${idx}`,
+          name: item.name,
+          morning: item.morning,
+          noon: item.noon,
+          afternoon: item.afternoon,
+          evening: item.evening,
+          timing: TIMING_OPTIONS.includes(item.timing) ? item.timing : "Sau ăn",
+          note: item.note,
+        }))
+      );
+      setImportedBanner(
+        `Đã nạp ẩn danh ${draft.items.length} thuốc từ ${draft.packLabel} (đã lược bỏ thông tin cá nhân).`
+      );
+    };
+
+    consumeDraft(pharmaLiveStore.getPendingMedCardDraft());
+    return pharmaLiveStore.subscribe(() => {
+      consumeDraft(pharmaLiveStore.getPendingMedCardDraft());
+    });
+  }, []);
 
   const updateRow = (id: string, patch: Partial<MedRow>) => {
     setRows((prev) =>
@@ -117,6 +148,7 @@ export default function MedCardApp() {
   const handleClearSession = () => {
     setPackLabel("");
     setRows([createEmptyRow()]);
+    setImportedBanner("");
     setGeneralNote(
       "Uống với nước lọc. Nếu có dấu hiệu bất thường, ngưng thuốc và liên hệ dược sĩ / bác sĩ."
     );
@@ -363,6 +395,39 @@ export default function MedCardApp() {
         </button>
       </div>
 
+      {/* Thông báo vừa nạp tự động từ HIS/POS */}
+      {importedBanner && (
+        <div
+          style={{
+            background: "#f3f0ff",
+            border: "1px solid #b9a8f5",
+            color: "#4338ca",
+            borderRadius: 12,
+            padding: "8px 10px",
+            fontSize: 11.5,
+            fontWeight: 700,
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 8,
+          }}
+        >
+          <span>✨ {importedBanner}</span>
+          <button
+            onClick={() => setImportedBanner("")}
+            style={{
+              border: "none",
+              background: "transparent",
+              color: "#6b6294",
+              cursor: "pointer",
+              fontWeight: 800,
+            }}
+          >
+            ✕
+          </button>
+        </div>
+      )}
+
       {/* Nhãn gợi nhớ tùy chọn */}
       <div
         style={{
@@ -386,7 +451,7 @@ export default function MedCardApp() {
         </label>
         <input
           style={inputStyle}
-          placeholder="VD: Đơn ngày 10/12 · Gói số 1"
+          placeholder="VD: Đơn ngày 11/12 · Gói số 1"
           value={packLabel}
           onChange={(e) => setPackLabel(e.target.value)}
         />
