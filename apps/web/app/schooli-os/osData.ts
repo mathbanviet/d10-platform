@@ -21,6 +21,7 @@ export type BuiltinAppId =
   | "core"
   | "settings"
   | "notes"
+  | "pharma-pos"
   | "pharma-calc"
   | "med-card"
   | "phone"
@@ -202,9 +203,9 @@ export const ROLE_META: Record<
     label: "Dược sĩ Pro",
     shortLabel: "Dược sĩ",
     icon: "💊",
-    tagline: "Trợ lý lâm sàng ẩn danh · Tư vấn quầy thuốc",
+    tagline: "POS bán lẻ FEFO · Trợ lý lâm sàng ẩn danh · Tư vấn quầy thuốc",
     isCore: false,
-    dockIds: ["pharma-calc", "med-card", "vietqr", "schooli-ai"],
+    dockIds: ["pharma-pos", "pharma-calc", "med-card", "schooli-ai"],
   },
 };
 
@@ -424,10 +425,24 @@ export const OS_APPS: OSAppItem[] = [
     page: 1,
   },
   {
+    id: "pharma-pos",
+    name: "Pharma POS · FEFO",
+    shortName: "Pharma POS",
+    subtitle: "Bán lẻ Hộp–Vỉ–Viên · Xuất lô FEFO · Chốt ca",
+    icon: "🏪",
+    gradient: "linear-gradient(135deg, #6d5dfc, #5741d9)",
+    type: "builtin",
+    builtinId: "pharma-pos",
+    badge: "POS",
+    roles: ["pharma"],
+    category: "pro",
+    page: 1,
+  },
+  {
     id: "pharma-calc",
     name: "Pharma Calc (Ẩn danh)",
     shortName: "Pharma Calc",
-    subtitle: "BMI · CrCl Cockcroft-Gault · Liều nhi mg/kg",
+    subtitle: "CrCl · Liều/Siro · BMI/BSA · Pha loãng",
     icon: "⚗️",
     gradient: "linear-gradient(135deg, #14b8a6, #0d9488)",
     type: "builtin",

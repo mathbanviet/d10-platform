@@ -12,6 +12,7 @@ import {
 } from "./osData";
 import PharmaCalcApp from "./pharma/PharmaCalcApp";
 import MedCardApp from "./pharma/MedCardApp";
+import PharmaPosApp from "./pharma/PharmaPosApp";
 
 interface BuiltinAppsProps {
   builtinId: BuiltinAppId;
@@ -926,6 +927,10 @@ export default function BuiltinApps({
   if (builtinId === "pharma-calc") {
     return <PharmaCalcApp />;
   }
+
+  if (builtinId === "pharma-pos") {
+  return <PharmaPosApp />;
+}
 
   // ==================== 12. MED CARD (ẨN DANH) ====================
   if (builtinId === "med-card") {
