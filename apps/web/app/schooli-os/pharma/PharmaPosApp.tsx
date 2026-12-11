@@ -1,10 +1,16 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   SEED_CATALOG_ITEMS,
   SEED_INVENTORY_LOTS,
 } from "./core/catalogEngine";
+import {
+  ElectronicPrescription,
+  calculateBhytCoverageSplit,
+  getPrescriptionRemainingBase,
+  pharmaLiveStore,
+} from "./core/hisEngine";
 import { CatalogItem, InventoryLot } from "./core/types";
 import {
   PaymentMethod,
@@ -79,6 +85,12 @@ export default function PharmaPosApp() {
   const [catalog] = useState<CatalogItem[]>(SEED_CATALOG_ITEMS);
   const [lots, setLots] = useState<InventoryLot[]>(SEED_INVENTORY_LOTS);
 
+  // Liên thông đơn thuốc điện tử từ Schooli HIS (Chặng 3)
+  const [hisPrescriptions, setHisPrescriptions] = useState<
+    ElectronicPrescription[]
+  >(() => pharmaLiveStore.getPrescriptions());
+  const [activeRxId, setActiveRxId] = useState<string | null>(null);
+
   // Ca làm việc hiện tại
   const [shift, setShift] = useState<PosShift>(() => ({
     id: "shift-init-1",
@@ -124,6 +136,46 @@ export default function PharmaPosApp() {
   const [voidTargetId, setVoidTargetId] = useState<string | null>(null);
   const [voidReasonInput, setVoidReasonInput] = useState<string>("");
 
+  const showToast = useCallback((msg: string) => {
+    setToastMsg(msg);
+    setTimeout(() => setToastMsg(""), 3200);
+  }, []);
+
+  const loadPrescriptionToCart = useCallback(
+    (rx: ElectronicPrescription) => {
+      const nextLines: PosCartLine[] = [];
+      for (const rxLine of rx.items) {
+        const rem = getPrescriptionRemainingBase(rxLine);
+        if (rem <= 0) continue;
+        const item = catalog.find((c) => c.id === rxLine.itemId);
+        const baseUnitObj =
+          item?.units.find((u) => u.factorToBase === 1) ?? item?.units[0];
+        if (!item || !baseUnitObj) continue;
+        nextLines.push({
+          lineId: `rx-${rx.id}-${item.id}`,
+          itemId: item.id,
+          unitName: baseUnitObj.unitName,
+          qty: rem,
+        });
+      }
+
+      if (nextLines.length === 0) {
+        showToast(`Đơn ${rx.rxCode} đã được cấp phát đủ số lượng.`);
+        return;
+      }
+
+      setActiveRxId(rx.id);
+      setAllergyText(rx.allergies.join(", "));
+      setCart(nextLines);
+      setDiscountInput("");
+      setCashReceivedInput("");
+      setMainTab("sell");
+      showToast(`Đã nạp đơn ${rx.rxCode} (${rx.patientRefCode}) vào giỏ POS.`);
+    },
+    [catalog, showToast]
+  );
+
+  // Đọc VietQR từ localStorage & lắng nghe luồng đơn thuốc HIS
   useEffect(() => {
     try {
       const savedQr = localStorage.getItem("schooli_os_vietqr");
@@ -140,12 +192,37 @@ export default function PharmaPosApp() {
     } catch {
       // Bỏ qua lỗi bộ nhớ cục bộ
     }
-  }, []);
 
-  const showToast = (msg: string) => {
-    setToastMsg(msg);
-    setTimeout(() => setToastMsg(""), 3000);
-  };
+    const syncPendingRx = () => {
+      const pendingId = pharmaLiveStore.getPendingPosRxId();
+      if (!pendingId) return;
+      const rx = pharmaLiveStore
+        .getPrescriptions()
+        .find((p) => p.id === pendingId);
+      pharmaLiveStore.setPendingPosRxId(null);
+      if (rx) loadPrescriptionToCart(rx);
+    };
+
+    syncPendingRx();
+
+    return pharmaLiveStore.subscribe(() => {
+      setHisPrescriptions([...pharmaLiveStore.getPrescriptions()]);
+      syncPendingRx();
+    });
+  }, [loadPrescriptionToCart]);
+
+  const activeRx = useMemo(
+    () => hisPrescriptions.find((p) => p.id === activeRxId) ?? null,
+    [hisPrescriptions, activeRxId]
+  );
+
+  const openHisPrescriptions = useMemo(
+    () =>
+      hisPrescriptions.filter(
+        (p) => p.status !== "fully_dispensed" && p.status !== "cancelled"
+      ),
+    [hisPrescriptions]
+  );
 
   const allergyKeywords = useMemo(
     () =>
@@ -182,10 +259,52 @@ export default function PharmaPosApp() {
     [cart, catalog, lots, discountInput, allergyKeywords]
   );
 
-  // Tự reset ô xác nhận cảnh báo lâm sàng khi nội dung giỏ thay đổi
+  // Tách BHYT chi trả & bệnh nhân đồng chi trả khi gắn đơn từ HIS
+  const bhytSplit = useMemo(() => {
+    if (!activeRx) {
+      return {
+        bhytCoveredAmount: 0,
+        patientPayableAmount: evaluation.grandTotal,
+      };
+    }
+    const split = calculateBhytCoverageSplit(
+      evaluation.lines.map((l) => ({ item: l.item, lineTotal: l.lineTotal })),
+      activeRx.coverageType,
+      activeRx.bhytBenefitRate
+    );
+    return {
+      bhytCoveredAmount: split.bhytCoveredAmount,
+      patientPayableAmount: Math.max(
+        0,
+        split.patientPayableAmount - evaluation.discountAmount
+      ),
+    };
+  }, [activeRx, evaluation]);
+
+  // Kiểm tra nhanh các dòng vượt hạn mức còn lại trên đơn HIS (nếu đang gắn đơn)
+  const rxLimitViolations = useMemo(() => {
+    if (!activeRx) return [];
+    const baseByItem: Record<string, number> = {};
+    for (const l of evaluation.lines) {
+      baseByItem[l.item.id] = (baseByItem[l.item.id] ?? 0) + l.baseQty;
+    }
+    const errors: string[] = [];
+    for (const rxLine of activeRx.items) {
+      const requested = baseByItem[rxLine.itemId] ?? 0;
+      const remaining = getPrescriptionRemainingBase(rxLine);
+      if (requested > remaining) {
+        errors.push(
+          `${rxLine.tradeName}: đang chọn ${requested} ${rxLine.baseUnit}, vượt hạn mức còn lại của đơn (${remaining} ${rxLine.baseUnit}).`
+        );
+      }
+    }
+    return errors;
+  }, [activeRx, evaluation.lines]);
+
+  // Tự reset ô xác nhận cảnh báo lâm sàng khi nội dung giỏ hoặc dị ứng thay đổi
   useEffect(() => {
     setClinicalConfirmed(false);
-  }, [cart.length, allergyText]);
+  }, [cart.length, allergyText, activeRxId]);
 
   const shiftReport = useMemo(
     () =>
@@ -282,7 +401,6 @@ export default function PharmaPosApp() {
   @page { size: 80mm auto; margin: 4mm; }
   body { font-family: Arial, sans-serif; color: #000; margin: 0; font-size: 11px; }
   h1 { font-size: 14px; text-align: center; margin: 0 0 2px; }
-  .center { text-align: center; }
   .meta { font-size: 10px; text-align: center; margin-bottom: 8px; border-bottom: 1px dashed #000; padding-bottom: 6px; }
   table { width: 100%; border-collapse: collapse; }
   td { padding: 4px 0; vertical-align: top; border-bottom: 1px dotted #999; }
@@ -299,15 +417,17 @@ export default function PharmaPosApp() {
   <h1>NHÀ THUỐC SCHOOLI PHARMA</h1>
   <div class="meta">
     Hóa đơn: <strong>${escapeHtml(inv.invoiceNo)}</strong><br/>
+    ${inv.rxCode ? `Đơn HIS: <strong>${escapeHtml(inv.rxCode)}</strong><br/>` : ""}
     ${new Date(inv.createdAt).toLocaleString("vi-VN")}<br/>
     Trạng thái: ${inv.status === "voided" ? "ĐÃ HỦY" : "Hợp lệ"} · HĐĐT: ${escapeHtml(inv.einvoiceStatus.toUpperCase())}
   </div>
   <table><tbody>${linesHtml}</tbody></table>
   <div class="totals">
     <div class="row"><span>Tạm tính:</span><span>${formatVnd(inv.subtotal)}</span></div>
+    ${inv.bhytCoveredAmount && inv.bhytCoveredAmount > 0 ? `<div class="row"><span>BHYT chi trả:</span><span>-${formatVnd(inv.bhytCoveredAmount)}</span></div>` : ""}
     ${inv.discountAmount > 0 ? `<div class="row"><span>Giảm giá:</span><span>-${formatVnd(inv.discountAmount)}</span></div>` : ""}
     <div class="row"><span>VAT (đã gồm trong giá):</span><span>${formatVnd(inv.vatIncludedTotal)}</span></div>
-    <div class="row grand"><span>TỔNG THANH TOÁN:</span><span>${formatVnd(inv.grandTotal)}</span></div>
+    <div class="row grand"><span>KHÁCH THANH TOÁN:</span><span>${formatVnd(inv.grandTotal)}</span></div>
     <div class="row"><span>Hình thức:</span><span>${escapeHtml(inv.paymentMethod.toUpperCase())}</span></div>
     ${inv.cashReceived !== undefined ? `<div class="row"><span>Khách đưa:</span><span>${formatVnd(inv.cashReceived)}</span></div>` : ""}
     ${inv.changeDue !== undefined ? `<div class="row"><span>Tiền thối:</span><span>${formatVnd(inv.changeDue)}</span></div>` : ""}
@@ -322,6 +442,8 @@ export default function PharmaPosApp() {
     win.document.close();
   };
 
+  const payableAmount = bhytSplit.patientPayableAmount;
+
   const handleCheckout = (shouldPrint: boolean) => {
     if (shift.status !== "open") {
       showToast("Ca làm việc đang đóng.");
@@ -335,18 +457,45 @@ export default function PharmaPosApp() {
       showToast("Có mặt hàng vượt quá tồn kho khả dụng (đã khóa lô hết hạn).");
       return;
     }
-    if (evaluation.hasCriticalClinicalAlert && !clinicalConfirmed) {
-      showToast("Cần tick xác nhận đã rà soát cảnh báo lâm sàng trước khi thanh toán.");
+    if (rxLimitViolations.length > 0) {
+      showToast(rxLimitViolations[0] ?? "Số lượng vượt hạn mức đơn thuốc.");
       return;
+    }
+    if (evaluation.hasCriticalClinicalAlert && !clinicalConfirmed) {
+      showToast(
+        "Cần tick xác nhận đã rà soát cảnh báo lâm sàng trước khi thanh toán."
+      );
+      return;
+    }
+
+    // Ghi nhận cấp phát & khóa kiểm soát hạn mức đơn HIS
+    if (activeRx) {
+      const dispensedByItemId: Record<string, number> = {};
+      for (const l of evaluation.lines) {
+        dispensedByItemId[l.item.id] =
+          (dispensedByItemId[l.item.id] ?? 0) + l.baseQty;
+      }
+      const rxCheck = pharmaLiveStore.recordRxDispense(
+        activeRx.id,
+        dispensedByItemId
+      );
+      if (!rxCheck.ok) {
+        showToast(rxCheck.error ?? "Số lượng vượt hạn mức đơn thuốc HIS.");
+        return;
+      }
     }
 
     const cashVal =
       paymentMethod === "cash"
-        ? Math.max(evaluation.grandTotal, parseMoneyInput(cashReceivedInput))
+        ? Math.max(payableAmount, parseMoneyInput(cashReceivedInput))
         : undefined;
 
+    // Truyền grandTotal = số tiền khách thực trả sau BHYT để tiền thối & chốt ca khớp tuyệt đối
     const result = commitPosSale({
-      evaluation,
+      evaluation: {
+        ...evaluation,
+        grandTotal: payableAmount,
+      },
       lots,
       shift,
       paymentMethod,
@@ -355,22 +504,42 @@ export default function PharmaPosApp() {
       sequenceNumber: invoices.length + 1,
     });
 
+    const enrichedInvoice: PosInvoice = {
+      ...result.invoice,
+      rxId: activeRx?.id,
+      rxCode: activeRx?.rxCode,
+      bhytCoveredAmount: bhytSplit.bhytCoveredAmount,
+    };
+
+    const enrichedAuditLog: PosAuditLog = activeRx
+      ? {
+          ...result.auditLog,
+          summary: `${result.auditLog.summary} · Gắn đơn ${activeRx.rxCode} (BHYT trả ${formatVnd(bhytSplit.bhytCoveredAmount)})`,
+        }
+      : result.auditLog;
+
     setLots(result.updatedLots);
-    setInvoices((prev) => [result.invoice, ...prev]);
+    setInvoices((prev) => [enrichedInvoice, ...prev]);
     setLedger((prev) => [...result.ledgerEntries, ...prev]);
-    setAuditLogs((prev) => [result.auditLog, ...prev]);
+    setAuditLogs((prev) => [enrichedAuditLog, ...prev]);
 
     setCart([]);
+    setActiveRxId(null);
     setDiscountInput("");
     setCashReceivedInput("");
     setClinicalConfirmed(false);
 
-    showToast(`Đã chốt đơn ${result.invoice.invoiceNo} và trừ lô FEFO.`);
-    if (shouldPrint) printInvoiceK80(result.invoice);
+    showToast(
+      activeRx
+        ? `Đã cấp đơn ${activeRx.rxCode} · HĐ ${enrichedInvoice.invoiceNo} (trừ lô FEFO).`
+        : `Đã chốt đơn ${enrichedInvoice.invoiceNo} và trừ lô FEFO.`
+    );
+    if (shouldPrint) printInvoiceK80(enrichedInvoice);
   };
 
   const handleConfirmVoid = () => {
     if (!voidTargetId) return;
+    const targetInv = invoices.find((i) => i.id === voidTargetId);
     const res = voidPosInvoice({
       invoiceId: voidTargetId,
       reason: voidReasonInput,
@@ -381,23 +550,41 @@ export default function PharmaPosApp() {
       showToast("Cần nhập lý do hủy hóa đơn hợp lệ.");
       return;
     }
+
+    // Nếu hóa đơn gắn đơn HIS, hoàn trả lại hạn mức đã cấp trên đơn
+    if (targetInv?.rxId) {
+      const revertMap: Record<string, number> = {};
+      for (const l of targetInv.lines) {
+        revertMap[l.itemId] = (revertMap[l.itemId] ?? 0) + l.baseQty;
+      }
+      pharmaLiveStore.revertRxDispense(targetInv.rxId, revertMap);
+    }
+
     setInvoices(res.updatedInvoices);
     setLots(res.updatedLots);
     setLedger((prev) => [...res.ledgerEntries, ...prev]);
     setAuditLogs((prev) => [res.auditLog, ...prev]);
     setVoidTargetId(null);
     setVoidReasonInput("");
-    showToast("Đã hủy hóa đơn và hoàn tồn về đúng lô FEFO.");
+    showToast(
+      targetInv?.rxCode
+        ? `Đã hủy hóa đơn, hoàn lô FEFO và hoàn hạn mức đơn ${targetInv.rxCode}.`
+        : "Đã hủy hóa đơn và hoàn tồn về đúng lô FEFO."
+    );
   };
 
   const handleCloseShift = () => {
     if (shift.status !== "open") return;
     if (shiftReport.countedCash === null) {
-      showToast("Nhập số tiền mặt kiểm đếm thực tế trong két trước khi chốt ca.");
+      showToast(
+        "Nhập số tiền mặt kiểm đếm thực tế trong két trước khi chốt ca."
+      );
       return;
     }
     if (shiftReport.variance !== 0 && !varianceNote.trim()) {
-      showToast("Quỹ có chênh lệch — cần ghi rõ lý do chênh lệch trước khi chốt ca.");
+      showToast(
+        "Quỹ có chênh lệch — cần ghi rõ lý do chênh lệch trước khi chốt ca."
+      );
       return;
     }
 
@@ -455,19 +642,24 @@ export default function PharmaPosApp() {
 
   const cashTyped = parseMoneyInput(cashReceivedInput);
   const previewChange =
-    paymentMethod === "cash" && cashTyped > evaluation.grandTotal
-      ? cashTyped - evaluation.grandTotal
+    paymentMethod === "cash" && cashTyped > payableAmount
+      ? cashTyped - payableAmount
       : 0;
 
   const cleanQrAcc = qrAccount.replace(/\s+/g, "");
   const vietQrImgUrl =
-    paymentMethod === "vietqr" && cleanQrAcc && evaluation.grandTotal > 0
+    paymentMethod === "vietqr" && cleanQrAcc && payableAmount > 0
       ? `https://img.vietqr.io/image/${qrBank}-${encodeURIComponent(
           cleanQrAcc
-        )}-compact2.png?amount=${evaluation.grandTotal}&addInfo=${encodeURIComponent(
-          `POS ${shift.shiftCode}`
+        )}-compact2.png?amount=${payableAmount}&addInfo=${encodeURIComponent(
+          activeRx ? `POS ${activeRx.rxCode}` : `POS ${shift.shiftCode}`
         )}&accountName=${encodeURIComponent(qrAccountName)}`
       : "";
+
+  const checkoutDisabled =
+    evaluation.hasShortage ||
+    rxLimitViolations.length > 0 ||
+    (evaluation.hasCriticalClinicalAlert && !clinicalConfirmed);
 
   return (
     <div
@@ -500,7 +692,7 @@ export default function PharmaPosApp() {
             🏪 Schooli Pharma POS · FEFO
           </div>
           <div style={{ fontSize: 11, color: "#6b6294" }}>
-            {shift.shiftCode} · {shift.cashierName} · Xuất lô theo hạn dùng
+            {shift.shiftCode} · {shift.cashierName} · Liên thông HIS &amp; BHYT
           </div>
         </div>
         <span
@@ -578,8 +770,117 @@ export default function PharmaPosApp() {
       {/* ==================== TAB 1: BÁN HÀNG POS ==================== */}
       {mainTab === "sell" && (
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          {/* Đơn điện tử chờ cấp phát liên thông từ HIS */}
+          {openHisPrescriptions.length > 0 && (
+            <div
+              style={{
+                ...cardStyle,
+                padding: 9,
+                background: "#f4f1ff",
+                borderColor: "#c7bbf5",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  marginBottom: 6,
+                }}
+              >
+                <div
+                  style={{ fontSize: 11.5, fontWeight: 800, color: "#2d1e6b" }}
+                >
+                  📥 Đơn điện tử chờ cấp từ HIS ({openHisPrescriptions.length}):
+                </div>
+                {activeRx && (
+                  <button
+                    onClick={() => {
+                      setActiveRxId(null);
+                      setCart([]);
+                      setAllergyText("");
+                    }}
+                    style={{
+                      border: "1px solid #c7bbf5",
+                      background: "#ffffff",
+                      color: "#6b21a8",
+                      borderRadius: 999,
+                      padding: "2px 8px",
+                      fontSize: 10,
+                      fontWeight: 800,
+                      cursor: "pointer",
+                    }}
+                  >
+                    ✕ Bỏ gắn đơn
+                  </button>
+                )}
+              </div>
+
+              <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                {openHisPrescriptions.map((rx) => (
+                  <button
+                    key={rx.id}
+                    onClick={() => loadPrescriptionToCart(rx)}
+                    style={{
+                      border:
+                        activeRx?.id === rx.id
+                          ? "1.5px solid #5741d9"
+                          : "1px solid #c7bbf5",
+                      background:
+                        activeRx?.id === rx.id ? "#6d5dfc" : "#ffffff",
+                      color: activeRx?.id === rx.id ? "#ffffff" : "#4338ca",
+                      borderRadius: 999,
+                      padding: "4px 10px",
+                      fontSize: 11,
+                      fontWeight: 800,
+                      cursor: "pointer",
+                    }}
+                  >
+                    {rx.rxCode} ({rx.patientRefCode} ·{" "}
+                    {rx.coverageType === "bhyt"
+                      ? `BHYT ${rx.bhytBenefitRate}%`
+                      : "DV"}
+                    )
+                  </button>
+                ))}
+              </div>
+
+              {activeRx && (
+                <div
+                  style={{
+                    marginTop: 7,
+                    paddingTop: 6,
+                    borderTop: "1px solid rgba(109, 93, 252, 0.2)",
+                    fontSize: 11,
+                    color: "#382f5e",
+                    lineHeight: 1.5,
+                  }}
+                >
+                  Đang cấp đơn <strong>{activeRx.nationalRxCode}</strong> · Chẩn
+                  đoán: <strong>{activeRx.diagnosisSummary}</strong>
+                  <br />
+                  BHYT chi trả:{" "}
+                  <strong style={{ color: "#15803d" }}>
+                    {formatVnd(bhytSplit.bhytCoveredAmount)}
+                  </strong>{" "}
+                  · Khách đồng chi trả:{" "}
+                  <strong style={{ color: "#4c35b5" }}>
+                    {formatVnd(bhytSplit.patientPayableAmount)}
+                  </strong>
+                </div>
+              )}
+            </div>
+          )}
+
           {/* Tìm kiếm / Quét mã vạch & Lọc dị ứng */}
-          <div style={{ ...cardStyle, display: "flex", flexDirection: "column", gap: 8 }}>
+          <div
+            style={{
+              ...cardStyle,
+              display: "flex",
+              flexDirection: "column",
+              gap: 8,
+            }}
+          >
             <input
               style={{ ...inputStyle, fontWeight: 700 }}
               placeholder="🔍 Tìm tên thuốc, hoạt chất (Paracetamol, Amoxicillin...) hoặc bắn mã vạch + Enter"
@@ -588,7 +889,14 @@ export default function PharmaPosApp() {
               onKeyDown={handleBarcodeEnter}
             />
             <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-              <span style={{ fontSize: 11, fontWeight: 800, color: "#991b1b", whiteSpace: "nowrap" }}>
+              <span
+                style={{
+                  fontSize: 11,
+                  fontWeight: 800,
+                  color: "#991b1b",
+                  whiteSpace: "nowrap",
+                }}
+              >
                 ⚠️ Tiền sử dị ứng:
               </span>
               <input
@@ -596,10 +904,12 @@ export default function PharmaPosApp() {
                   ...inputStyle,
                   padding: "6px 9px",
                   fontSize: 11.5,
-                  borderColor: allergyKeywords.length > 0 ? "#fca5a5" : "#e6e0f8",
-                  background: allergyKeywords.length > 0 ? "#fef2f2" : "#faf9ff",
+                  borderColor:
+                    allergyKeywords.length > 0 ? "#fca5a5" : "#e6e0f8",
+                  background:
+                    allergyKeywords.length > 0 ? "#fef2f2" : "#faf9ff",
                 }}
-                placeholder="VD: Paracetamol, Amoxicillin (tùy chọn, phân tách dấu phẩy)"
+                placeholder="VD: Paracetamol, Amoxicillin (tự nạp khi gắn đơn HIS)"
                 value={allergyText}
                 onChange={(e) => setAllergyText(e.target.value)}
               />
@@ -659,11 +969,23 @@ export default function PharmaPosApp() {
                       >
                         {badge.label}
                       </span>
-                      <span style={{ fontSize: 10, color: "#6b6294", fontWeight: 700 }}>
+                      <span
+                        style={{
+                          fontSize: 10,
+                          color: "#6b6294",
+                          fontWeight: 700,
+                        }}
+                      >
                         Tồn: {stock.usableBase} {item.baseUnit}
                       </span>
                     </div>
-                    <div style={{ fontSize: 12, fontWeight: 800, color: "#251c4a" }}>
+                    <div
+                      style={{
+                        fontSize: 12,
+                        fontWeight: 800,
+                        color: "#251c4a",
+                      }}
+                    >
                       {item.tradeName}
                     </div>
                     <div style={{ fontSize: 10.5, color: "#5c5282" }}>
@@ -678,7 +1000,13 @@ export default function PharmaPosApp() {
                         paddingTop: 3,
                       }}
                     >
-                      <span style={{ fontSize: 12, fontWeight: 900, color: "#5542c6" }}>
+                      <span
+                        style={{
+                          fontSize: 12,
+                          fontWeight: 900,
+                          color: "#5542c6",
+                        }}
+                      >
                         {defUnit ? formatVnd(defUnit.retailPrice) : "—"}
                       </span>
                       <span style={{ fontSize: 10, color: "#6b6294" }}>
@@ -691,16 +1019,53 @@ export default function PharmaPosApp() {
             </div>
           </div>
 
+          {/* Cảnh báo vượt hạn mức đơn HIS */}
+          {rxLimitViolations.length > 0 && (
+            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+              {rxLimitViolations.map((err, i) => (
+                <div
+                  key={i}
+                  style={{
+                    background: "#fef2f2",
+                    border: "1.5px solid #f87171",
+                    color: "#991b1b",
+                    borderRadius: 12,
+                    padding: "8px 10px",
+                    fontSize: 11.5,
+                    fontWeight: 800,
+                  }}
+                >
+                  🔒 CHẶN VƯỢT ĐƠN HIS: {err}
+                </div>
+              ))}
+            </div>
+          )}
+
           {/* Bảng cảnh báo an toàn lâm sàng tức thời */}
           {evaluation.safetyAlerts.length > 0 && (
             <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
               {evaluation.safetyAlerts.map((alert, idx) => {
                 const palette =
                   alert.severity === "danger"
-                    ? { bg: "#fef2f2", border: "#fca5a5", color: "#991b1b", icon: "🚨" }
+                    ? {
+                        bg: "#fef2f2",
+                        border: "#fca5a5",
+                        color: "#991b1b",
+                        icon: "🚨",
+                      }
                     : alert.severity === "warn"
-                      ? { bg: "#fffbeb", border: "#fcd34d", color: "#92400e", icon: "⚠️" }
-                      : { bg: "#f0f9ff", border: "#7dd3fc", color: "#075985", icon: "❄️" };
+                      ? {
+                          bg: "#fffbeb",
+                          border: "#fcd34d",
+                          color: "#92400e",
+                          icon: "⚠️",
+                        }
+                      : {
+                          bg: "#f0f9ff",
+                          border: "#7dd3fc",
+                          color: "#075985",
+                          icon: "❄️",
+                        };
                 return (
                   <div
                     key={`${alert.code}-${idx}`}
@@ -737,7 +1102,10 @@ export default function PharmaPosApp() {
               </div>
               {cart.length > 0 && (
                 <button
-                  onClick={() => setCart([])}
+                  onClick={() => {
+                    setCart([]);
+                    setActiveRxId(null);
+                  }}
                   style={{
                     border: "1px solid #fecaca",
                     background: "#fef2f2",
@@ -755,177 +1123,296 @@ export default function PharmaPosApp() {
             </div>
 
             {evaluation.lines.length === 0 ? (
-              <div style={{ fontSize: 12, color: "#6b6294", textAlign: "center", padding: "14px 0" }}>
-                Chọn thuốc ở danh mục phía trên hoặc quét mã vạch để bắt đầu bán hàng.
+              <div
+                style={{
+                  fontSize: 12,
+                  color: "#6b6294",
+                  textAlign: "center",
+                  padding: "14px 0",
+                }}
+              >
+                Chọn đơn từ HIS, bấm chọn thuốc ở danh mục phía trên hoặc quét
+                mã vạch để bắt đầu bán hàng.
               </div>
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                {evaluation.lines.map((line) => (
-                  <div
-                    key={line.lineId}
-                    style={{
-                      background: "#faf8ff",
-                      border:
-                        line.fefoPlan.shortageBaseQty > 0
-                          ? "1.5px solid #f87171"
-                          : "1px solid #e6e0f8",
-                      borderRadius: 12,
-                      padding: 9,
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: 6,
-                    }}
-                  >
-                    <div style={{ display: "flex", justifyContent: "space-between", gap: 6 }}>
-                      <div>
-                        <div style={{ fontSize: 12.5, fontWeight: 800, color: "#251c4a" }}>
-                          {line.item.tradeName}{" "}
-                          <span style={{ fontWeight: 600, color: "#6b6294" }}>
-                            ({line.item.strengthText})
-                          </span>
-                        </div>
-                        <div style={{ fontSize: 10.5, color: "#5542c6", fontWeight: 700 }}>
-                          Quy đổi: {line.baseQty} {line.item.baseUnit} · {formatVnd(line.unitPrice)} / {line.unit.unitName}
-                        </div>
-                      </div>
-                      <button
-                        onClick={() => removeCartLine(line.lineId)}
-                        style={{
-                          border: "none",
-                          background: "transparent",
-                          color: "#b91c1c",
-                          fontWeight: 800,
-                          cursor: "pointer",
-                          fontSize: 13,
-                        }}
-                      >
-                        ✕
-                      </button>
-                    </div>
+                {evaluation.lines.map((line) => {
+                  const rxLineMatch = activeRx?.items.find(
+                    (i) => i.itemId === line.item.id
+                  );
+                  const rxRemaining = rxLineMatch
+                    ? getPrescriptionRemainingBase(rxLineMatch)
+                    : null;
 
-                    {/* Chọn đơn vị tính & Số lượng */}
+                  return (
                     <div
+                      key={line.lineId}
                       style={{
-                        display: "grid",
-                        gridTemplateColumns: "1.3fr auto auto",
+                        background: "#faf8ff",
+                        border:
+                          line.fefoPlan.shortageBaseQty > 0 ||
+                          (rxRemaining !== null && line.baseQty > rxRemaining)
+                            ? "1.5px solid #f87171"
+                            : "1px solid #e6e0f8",
+                        borderRadius: 12,
+                        padding: 9,
+                        display: "flex",
+                        flexDirection: "column",
                         gap: 6,
-                        alignItems: "center",
                       }}
                     >
-                      <select
-                        style={{ ...inputStyle, padding: "5px 8px", fontSize: 11.5 }}
-                        value={line.unit.unitName}
-                        onChange={(e) =>
-                          updateCartLine(line.lineId, { unitName: e.target.value })
-                        }
+                      <div
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          gap: 6,
+                        }}
                       >
-                        {line.item.units.map((u) => (
-                          <option key={u.unitName} value={u.unitName}>
-                            {u.unitName} ({formatVnd(u.retailPrice)})
-                          </option>
-                        ))}
-                      </select>
-
-                      <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                        <div>
+                          <div
+                            style={{
+                              fontSize: 12.5,
+                              fontWeight: 800,
+                              color: "#251c4a",
+                            }}
+                          >
+                            {line.item.tradeName}{" "}
+                            <span
+                              style={{ fontWeight: 600, color: "#6b6294" }}
+                            >
+                              ({line.item.strengthText})
+                            </span>
+                            {line.item.isBhytCovered &&
+                              activeRx?.coverageType === "bhyt" && (
+                                <span
+                                  style={{
+                                    marginLeft: 6,
+                                    fontSize: 9.5,
+                                    fontWeight: 800,
+                                    padding: "1px 6px",
+                                    borderRadius: 999,
+                                    background: "#dcfce7",
+                                    color: "#166534",
+                                  }}
+                                >
+                                  BHYT {activeRx.bhytBenefitRate}%
+                                </span>
+                              )}
+                          </div>
+                          <div
+                            style={{
+                              fontSize: 10.5,
+                              color: "#5542c6",
+                              fontWeight: 700,
+                            }}
+                          >
+                            Quy đổi: {line.baseQty} {line.item.baseUnit} ·{" "}
+                            {formatVnd(line.unitPrice)} / {line.unit.unitName}
+                            {rxRemaining !== null && (
+                              <span style={{ color: "#6b6294" }}>
+                                {" "}
+                                · Hạn mức đơn còn: {rxRemaining}{" "}
+                                {line.item.baseUnit}
+                              </span>
+                            )}
+                          </div>
+                        </div>
                         <button
-                          onClick={() =>
-                            line.qty <= 1
-                              ? removeCartLine(line.lineId)
-                              : updateCartLine(line.lineId, { qty: line.qty - 1 })
-                          }
+                          onClick={() => removeCartLine(line.lineId)}
                           style={{
-                            width: 26,
-                            height: 26,
-                            borderRadius: 7,
-                            border: "1px solid #d8d0f2",
-                            background: "#ffffff",
-                            fontWeight: 900,
-                            cursor: "pointer",
-                          }}
-                        >
-                          −
-                        </button>
-                        <span style={{ minWidth: 22, textAlign: "center", fontWeight: 800, fontSize: 12.5 }}>
-                          {line.qty}
-                        </span>
-                        <button
-                          onClick={() =>
-                            updateCartLine(line.lineId, { qty: line.qty + 1 })
-                          }
-                          style={{
-                            width: 26,
-                            height: 26,
-                            borderRadius: 7,
-                            border: "1px solid #d8d0f2",
-                            background: "#ffffff",
-                            fontWeight: 900,
-                            cursor: "pointer",
-                          }}
-                        >
-                          +
-                        </button>
-                      </div>
-
-                      <div style={{ textAlign: "right", fontSize: 13, fontWeight: 900, color: "#2d1e6b" }}>
-                        {formatVnd(line.lineTotal)}
-                      </div>
-                    </div>
-
-                    {/* Hiển thị các lô FEFO được tự động trích xuất */}
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
-                      {line.fefoPlan.slices.map((s) => (
-                        <span
-                          key={`${line.lineId}-${s.lotId}`}
-                          style={{
-                            fontSize: 10,
-                            fontWeight: 700,
-                            padding: "2px 7px",
-                            borderRadius: 999,
-                            background: s.nearExpiryWarning ? "#fef3c7" : "#ede9fe",
-                            color: s.nearExpiryWarning ? "#92400e" : "#4338ca",
-                          }}
-                        >
-                          {s.nearExpiryWarning ? "⏳ Cận date · " : "✓ "}Lô {s.lotNumber} · HSD {s.expiryDate} (lấy {s.allocatedBaseQty} {line.item.baseUnit})
-                        </span>
-                      ))}
-                      {line.fefoPlan.blockedExpiredLotsCount > 0 && (
-                        <span
-                          style={{
-                            fontSize: 10,
-                            fontWeight: 700,
-                            padding: "2px 7px",
-                            borderRadius: 999,
-                            background: "#fee2e2",
-                            color: "#991b1b",
-                          }}
-                        >
-                          🔒 Đã khóa {line.fefoPlan.blockedExpiredLotsCount} lô hết hạn
-                        </span>
-                      )}
-                      {line.fefoPlan.shortageBaseQty > 0 && (
-                        <span
-                          style={{
-                            fontSize: 10.5,
-                            fontWeight: 800,
+                            border: "none",
+                            background: "transparent",
                             color: "#b91c1c",
+                            fontWeight: 800,
+                            cursor: "pointer",
+                            fontSize: 13,
                           }}
                         >
-                          🚨 Thiếu {line.fefoPlan.shortageBaseQty} {line.item.baseUnit} trong kho khả dụng!
-                        </span>
-                      )}
+                          ✕
+                        </button>
+                      </div>
+
+                      {/* Chọn đơn vị tính & Số lượng */}
+                      <div
+                        style={{
+                          display: "grid",
+                          gridTemplateColumns: "1.3fr auto auto",
+                          gap: 6,
+                          alignItems: "center",
+                        }}
+                      >
+                        <select
+                          style={{
+                            ...inputStyle,
+                            padding: "5px 8px",
+                            fontSize: 11.5,
+                          }}
+                          value={line.unit.unitName}
+                          onChange={(e) =>
+                            updateCartLine(line.lineId, {
+                              unitName: e.target.value,
+                            })
+                          }
+                        >
+                          {line.item.units.map((u) => (
+                            <option key={u.unitName} value={u.unitName}>
+                              {u.unitName} ({formatVnd(u.retailPrice)})
+                            </option>
+                          ))}
+                        </select>
+
+                        <div
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 4,
+                          }}
+                        >
+                          <button
+                            onClick={() =>
+                              line.qty <= 1
+                                ? removeCartLine(line.lineId)
+                                : updateCartLine(line.lineId, {
+                                    qty: line.qty - 1,
+                                  })
+                            }
+                            style={{
+                              width: 26,
+                              height: 26,
+                              borderRadius: 7,
+                              border: "1px solid #d8d0f2",
+                              background: "#ffffff",
+                              fontWeight: 900,
+                              cursor: "pointer",
+                            }}
+                          >
+                            −
+                          </button>
+                          <span
+                            style={{
+                              minWidth: 22,
+                              textAlign: "center",
+                              fontWeight: 800,
+                              fontSize: 12.5,
+                            }}
+                          >
+                            {line.qty}
+                          </span>
+                          <button
+                            onClick={() =>
+                              updateCartLine(line.lineId, { qty: line.qty + 1 })
+                            }
+                            style={{
+                              width: 26,
+                              height: 26,
+                              borderRadius: 7,
+                              border: "1px solid #d8d0f2",
+                              background: "#ffffff",
+                              fontWeight: 900,
+                              cursor: "pointer",
+                            }}
+                          >
+                            +
+                          </button>
+                        </div>
+
+                        <div
+                          style={{
+                            textAlign: "right",
+                            fontSize: 13,
+                            fontWeight: 900,
+                            color: "#2d1e6b",
+                          }}
+                        >
+                          {formatVnd(line.lineTotal)}
+                        </div>
+                      </div>
+
+                      {/* Hiển thị các lô FEFO được tự động trích xuất */}
+                      <div
+                        style={{ display: "flex", flexWrap: "wrap", gap: 4 }}
+                      >
+                        {line.fefoPlan.slices.map((s) => (
+                          <span
+                            key={`${line.lineId}-${s.lotId}`}
+                            style={{
+                              fontSize: 10,
+                              fontWeight: 700,
+                              padding: "2px 7px",
+                              borderRadius: 999,
+                              background: s.nearExpiryWarning
+                                ? "#fef3c7"
+                                : "#ede9fe",
+                              color: s.nearExpiryWarning
+                                ? "#92400e"
+                                : "#4338ca",
+                            }}
+                          >
+                            {s.nearExpiryWarning ? "⏳ Cận date · " : "✓ "}Lô{" "}
+                            {s.lotNumber} · HSD {s.expiryDate} (lấy{" "}
+                            {s.allocatedBaseQty} {line.item.baseUnit})
+                          </span>
+                        ))}
+                        {line.fefoPlan.blockedExpiredLotsCount > 0 && (
+                          <span
+                            style={{
+                              fontSize: 10,
+                              fontWeight: 700,
+                              padding: "2px 7px",
+                              borderRadius: 999,
+                              background: "#fee2e2",
+                              color: "#991b1b",
+                            }}
+                          >
+                            🔒 Đã khóa {line.fefoPlan.blockedExpiredLotsCount}{" "}
+                            lô hết hạn
+                          </span>
+                        )}
+                        {line.fefoPlan.shortageBaseQty > 0 && (
+                          <span
+                            style={{
+                              fontSize: 10.5,
+                              fontWeight: 800,
+                              color: "#b91c1c",
+                            }}
+                          >
+                            🚨 Thiếu {line.fefoPlan.shortageBaseQty}{" "}
+                            {line.item.baseUnit} trong kho khả dụng!
+                          </span>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>
 
           {/* Khu vực thanh toán & Xác nhận lâm sàng */}
           {evaluation.lines.length > 0 && (
-            <div style={{ ...cardStyle, display: "flex", flexDirection: "column", gap: 9 }}>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+            <div
+              style={{
+                ...cardStyle,
+                display: "flex",
+                flexDirection: "column",
+                gap: 9,
+              }}
+            >
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "1fr 1fr",
+                  gap: 8,
+                }}
+              >
                 <div>
-                  <label style={{ fontSize: 11, fontWeight: 700, color: "#433878" }}>
+                  <label
+                    style={{
+                      fontSize: 11,
+                      fontWeight: 700,
+                      color: "#433878",
+                    }}
+                  >
                     Giảm giá (VND)
                   </label>
                   <input
@@ -937,20 +1424,43 @@ export default function PharmaPosApp() {
                   />
                 </div>
                 <div>
-                  <div style={{ fontSize: 11, fontWeight: 700, color: "#433878" }}>
-                    Tổng thanh toán
+                  <div
+                    style={{
+                      fontSize: 11,
+                      fontWeight: 700,
+                      color: "#433878",
+                    }}
+                  >
+                    {bhytSplit.bhytCoveredAmount > 0
+                      ? "Khách đồng chi trả"
+                      : "Tổng thanh toán"}
                   </div>
-                  <div style={{ fontSize: 20, fontWeight: 900, color: "#4c35b5", marginTop: 2 }}>
-                    {formatVnd(evaluation.grandTotal)}
+                  <div
+                    style={{
+                      fontSize: 20,
+                      fontWeight: 900,
+                      color: "#4c35b5",
+                      marginTop: 2,
+                    }}
+                  >
+                    {formatVnd(payableAmount)}
                   </div>
                   <div style={{ fontSize: 10, color: "#6b6294" }}>
-                    Đã gồm VAT: {formatVnd(evaluation.vatIncludedTotal)}
+                    {bhytSplit.bhytCoveredAmount > 0
+                      ? `BHYT trả: ${formatVnd(bhytSplit.bhytCoveredAmount)} · VAT gồm: ${formatVnd(evaluation.vatIncludedTotal)}`
+                      : `Đã gồm VAT: ${formatVnd(evaluation.vatIncludedTotal)}`}
                   </div>
                 </div>
               </div>
 
               {/* Chọn hình thức thanh toán */}
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 6 }}>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(3, 1fr)",
+                  gap: 6,
+                }}
+              >
                 {(
                   [
                     { id: "cash", label: "💵 Tiền mặt" },
@@ -966,7 +1476,8 @@ export default function PharmaPosApp() {
                         paymentMethod === pm.id
                           ? "1.5px solid #6d5dfc"
                           : "1px solid #dcd4f5",
-                      background: paymentMethod === pm.id ? "#f1edff" : "#faf9ff",
+                      background:
+                        paymentMethod === pm.id ? "#f1edff" : "#faf9ff",
                       color: paymentMethod === pm.id ? "#4338ca" : "#4b436e",
                       borderRadius: 10,
                       padding: "8px 4px",
@@ -982,8 +1493,22 @@ export default function PharmaPosApp() {
 
               {/* Chi tiết Tiền mặt */}
               {paymentMethod === "cash" && (
-                <div style={{ background: "#faf8ff", padding: 9, borderRadius: 12, border: "1px solid #e6e0f8" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                <div
+                  style={{
+                    background: "#faf8ff",
+                    padding: 9,
+                    borderRadius: 12,
+                    border: "1px solid #e6e0f8",
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      gap: 8,
+                    }}
+                  >
                     <input
                       style={{ ...inputStyle, maxWidth: 160 }}
                       inputMode="numeric"
@@ -991,12 +1516,28 @@ export default function PharmaPosApp() {
                       value={cashReceivedInput}
                       onChange={(e) => setCashReceivedInput(e.target.value)}
                     />
-                    <div style={{ fontSize: 12, fontWeight: 800, color: "#2d1e6b" }}>
-                      Tiền thối: <span style={{ color: "#16a34a" }}>{formatVnd(previewChange)}</span>
+                    <div
+                      style={{
+                        fontSize: 12,
+                        fontWeight: 800,
+                        color: "#2d1e6b",
+                      }}
+                    >
+                      Tiền thối:{" "}
+                      <span style={{ color: "#16a34a" }}>
+                        {formatVnd(previewChange)}
+                      </span>
                     </div>
                   </div>
-                  <div style={{ display: "flex", gap: 5, flexWrap: "wrap", marginTop: 6 }}>
-                    {[evaluation.grandTotal, 100000, 200000, 500000].map((amt, i) => (
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: 5,
+                      flexWrap: "wrap",
+                      marginTop: 6,
+                    }}
+                  >
+                    {[payableAmount, 100000, 200000, 500000].map((amt, i) => (
                       <button
                         key={i}
                         onClick={() => setCashReceivedInput(String(amt))}
@@ -1020,26 +1561,54 @@ export default function PharmaPosApp() {
 
               {/* Chi tiết VietQR */}
               {paymentMethod === "vietqr" && (
-                <div style={{ background: "#faf8ff", padding: 9, borderRadius: 12, border: "1px solid #e6e0f8", textAlign: "center" }}>
+                <div
+                  style={{
+                    background: "#faf8ff",
+                    padding: 9,
+                    borderRadius: 12,
+                    border: "1px solid #e6e0f8",
+                    textAlign: "center",
+                  }}
+                >
                   {vietQrImgUrl ? (
                     <>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={vietQrImgUrl}
                         alt="VietQR Thanh toán POS"
-                        style={{ width: 170, height: "auto", borderRadius: 10, margin: "0 auto", display: "block" }}
+                        style={{
+                          width: 170,
+                          height: "auto",
+                          borderRadius: 10,
+                          margin: "0 auto",
+                          display: "block",
+                        }}
                       />
-                      <div style={{ fontSize: 11, color: "#5c5282", marginTop: 4 }}>
-                        {qrBank} · {cleanQrAcc} · {formatVnd(evaluation.grandTotal)}
+                      <div
+                        style={{
+                          fontSize: 11,
+                          color: "#5c5282",
+                          marginTop: 4,
+                        }}
+                      >
+                        {qrBank} · {cleanQrAcc} · {formatVnd(payableAmount)}
                       </div>
                     </>
                   ) : (
-                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1.6fr", gap: 6 }}>
+                    <div
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns: "1fr 1.6fr",
+                        gap: 6,
+                      }}
+                    >
                       <input
                         style={inputStyle}
                         placeholder="Mã NH (VD: VCB, MB)"
                         value={qrBank}
-                        onChange={(e) => setQrBank(e.target.value.toUpperCase())}
+                        onChange={(e) =>
+                          setQrBank(e.target.value.toUpperCase())
+                        }
                       />
                       <input
                         style={inputStyle}
@@ -1076,50 +1645,49 @@ export default function PharmaPosApp() {
                     style={{ marginTop: 2 }}
                   />
                   <span>
-                    Tôi (Dược sĩ) đã kiểm tra trực tiếp cảnh báo trùng hoạt chất / dị ứng và chịu trách nhiệm chuyên môn khi cấp phát.
+                    Tôi (Dược sĩ) đã kiểm tra trực tiếp cảnh báo trùng hoạt chất
+                    / dị ứng và chịu trách nhiệm chuyên môn khi cấp phát.
                   </span>
                 </label>
               )}
 
-              <div style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr", gap: 8 }}>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "1.3fr 1fr",
+                  gap: 8,
+                }}
+              >
                 <button
                   onClick={() => handleCheckout(true)}
-                  disabled={
-                    evaluation.hasShortage ||
-                    (evaluation.hasCriticalClinicalAlert && !clinicalConfirmed)
-                  }
+                  disabled={checkoutDisabled}
                   style={{
                     border: "none",
                     borderRadius: 12,
                     padding: "11px 10px",
-                    background:
-                      evaluation.hasShortage ||
-                      (evaluation.hasCriticalClinicalAlert && !clinicalConfirmed)
-                        ? "#cbd5e1"
-                        : "linear-gradient(135deg, #6d5dfc, #5741d9)",
+                    background: checkoutDisabled
+                      ? "#cbd5e1"
+                      : "linear-gradient(135deg, #6d5dfc, #5741d9)",
                     color: "#ffffff",
                     fontSize: 12.5,
                     fontWeight: 800,
-                    cursor: "pointer",
+                    cursor: checkoutDisabled ? "not-allowed" : "pointer",
                   }}
                 >
                   ✅ Thanh toán &amp; In K80
                 </button>
                 <button
                   onClick={() => handleCheckout(false)}
-                  disabled={
-                    evaluation.hasShortage ||
-                    (evaluation.hasCriticalClinicalAlert && !clinicalConfirmed)
-                  }
+                  disabled={checkoutDisabled}
                   style={{
                     border: "1px solid #c7bbf5",
                     borderRadius: 12,
                     padding: "11px 10px",
                     background: "#ffffff",
-                    color: "#4338ca",
+                    color: checkoutDisabled ? "#94a3b8" : "#4338ca",
                     fontSize: 12.5,
                     fontWeight: 800,
-                    cursor: "pointer",
+                    cursor: checkoutDisabled ? "not-allowed" : "pointer",
                   }}
                 >
                   💾 Lưu không in
@@ -1145,7 +1713,10 @@ export default function PharmaPosApp() {
                 key={st.id}
                 onClick={() => setInvSubTab(st.id)}
                 style={{
-                  border: invSubTab === st.id ? "1.5px solid #6d5dfc" : "1px solid #dcd4f5",
+                  border:
+                    invSubTab === st.id
+                      ? "1.5px solid #6d5dfc"
+                      : "1px solid #dcd4f5",
                   background: invSubTab === st.id ? "#f1edff" : "#ffffff",
                   color: invSubTab === st.id ? "#4338ca" : "#5c5282",
                   borderRadius: 999,
@@ -1171,7 +1742,9 @@ export default function PharmaPosApp() {
                   today.getMonth(),
                   today.getDate()
                 ).getTime();
-                const daysLeft = Math.floor((expMs - refMs) / (1000 * 60 * 60 * 24));
+                const daysLeft = Math.floor(
+                  (expMs - refMs) / (1000 * 60 * 60 * 24)
+                );
                 const isExpired = daysLeft <= 0;
                 const isNear = !isExpired && daysLeft <= 90;
 
@@ -1193,8 +1766,20 @@ export default function PharmaPosApp() {
                           : "#ffffff",
                     }}
                   >
-                    <div style={{ display: "flex", justifyContent: "space-between", gap: 6 }}>
-                      <div style={{ fontSize: 12.5, fontWeight: 800, color: "#251c4a" }}>
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        gap: 6,
+                      }}
+                    >
+                      <div
+                        style={{
+                          fontSize: 12.5,
+                          fontWeight: 800,
+                          color: "#251c4a",
+                        }}
+                      >
                         {item?.tradeName ?? lot.itemId} · Lô {lot.lotNumber}
                       </div>
                       <span
@@ -1222,7 +1807,13 @@ export default function PharmaPosApp() {
                             : `Còn ${daysLeft} ngày`}
                       </span>
                     </div>
-                    <div style={{ fontSize: 11.5, color: "#5c5282", marginTop: 4 }}>
+                    <div
+                      style={{
+                        fontSize: 11.5,
+                        color: "#5c5282",
+                        marginTop: 4,
+                      }}
+                    >
                       HSD: <strong>{lot.expiryDate}</strong> · Tồn thực:{" "}
                       <strong>
                         {lot.qtyOnHandBase} {item?.baseUnit ?? "đv"}
@@ -1238,40 +1829,103 @@ export default function PharmaPosApp() {
           {invSubTab === "invoices" && (
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               {invoices.length === 0 ? (
-                <div style={{ ...cardStyle, fontSize: 12, color: "#6b6294", textAlign: "center" }}>
+                <div
+                  style={{
+                    ...cardStyle,
+                    fontSize: 12,
+                    color: "#6b6294",
+                    textAlign: "center",
+                  }}
+                >
                   Chưa có hóa đơn nào trong phiên này.
                 </div>
               ) : (
                 invoices.map((inv) => (
                   <div key={inv.id} style={cardStyle}>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                      }}
+                    >
                       <div>
-                        <span style={{ fontSize: 13, fontWeight: 900, color: "#2d1e6b" }}>
+                        <span
+                          style={{
+                            fontSize: 13,
+                            fontWeight: 900,
+                            color: "#2d1e6b",
+                          }}
+                        >
                           {inv.invoiceNo}
                         </span>{" "}
+                        {inv.rxCode && (
+                          <span
+                            style={{
+                              fontSize: 10,
+                              fontWeight: 800,
+                              padding: "2px 6px",
+                              borderRadius: 999,
+                              background: "#ede9fe",
+                              color: "#4338ca",
+                              marginRight: 4,
+                            }}
+                          >
+                            {inv.rxCode}
+                          </span>
+                        )}
                         <span
                           style={{
                             fontSize: 10,
                             fontWeight: 800,
                             padding: "2px 6px",
                             borderRadius: 999,
-                            background: inv.status === "completed" ? "#dcfce7" : "#fee2e2",
-                            color: inv.status === "completed" ? "#166534" : "#991b1b",
+                            background:
+                              inv.status === "completed"
+                                ? "#dcfce7"
+                                : "#fee2e2",
+                            color:
+                              inv.status === "completed"
+                                ? "#166534"
+                                : "#991b1b",
                           }}
                         >
                           {inv.status === "completed" ? "Hợp lệ" : "ĐÃ HỦY"}
                         </span>
                       </div>
-                      <div style={{ fontSize: 13.5, fontWeight: 900, color: "#5542c6" }}>
+                      <div
+                        style={{
+                          fontSize: 13.5,
+                          fontWeight: 900,
+                          color: "#5542c6",
+                        }}
+                      >
                         {formatVnd(inv.grandTotal)}
                       </div>
                     </div>
-                    <div style={{ fontSize: 11, color: "#6b6294", marginTop: 3 }}>
+                    <div
+                      style={{
+                        fontSize: 11,
+                        color: "#6b6294",
+                        marginTop: 3,
+                      }}
+                    >
                       {new Date(inv.createdAt).toLocaleString("vi-VN")} ·{" "}
-                      {inv.paymentMethod.toUpperCase()} · {inv.lines.length} dòng thuốc
+                      {inv.paymentMethod.toUpperCase()} · {inv.lines.length}{" "}
+                      dòng thuốc
+                      {inv.bhytCoveredAmount && inv.bhytCoveredAmount > 0
+                        ? ` · BHYT trả ${formatVnd(inv.bhytCoveredAmount)}`
+                        : ""}
                     </div>
                     {inv.voidReason && (
-                      <div style={{ fontSize: 11, color: "#991b1b", marginTop: 4, fontWeight: 700 }}>
+                      <div
+                        style={{
+                          fontSize: 11,
+                          color: "#991b1b",
+                          marginTop: 4,
+                          fontWeight: 700,
+                        }}
+                      >
                         Lý do hủy: {inv.voidReason}
                       </div>
                     )}
@@ -1375,7 +2029,14 @@ export default function PharmaPosApp() {
           {invSubTab === "audit" && (
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               <div style={cardStyle}>
-                <div style={{ fontSize: 12.5, fontWeight: 900, color: "#2d1e6b", marginBottom: 6 }}>
+                <div
+                  style={{
+                    fontSize: 12.5,
+                    fontWeight: 900,
+                    color: "#2d1e6b",
+                    marginBottom: 6,
+                  }}
+                >
                   🛡️ Nhật ký Kiểm toán Bất biến (Audit Log)
                 </div>
                 {auditLogs.map((log) => (
@@ -1405,7 +2066,14 @@ export default function PharmaPosApp() {
 
               {ledger.length > 0 && (
                 <div style={cardStyle}>
-                  <div style={{ fontSize: 12.5, fontWeight: 900, color: "#2d1e6b", marginBottom: 6 }}>
+                  <div
+                    style={{
+                      fontSize: 12.5,
+                      fontWeight: 900,
+                      color: "#2d1e6b",
+                      marginBottom: 6,
+                    }}
+                  >
                     📒 Sổ cái Biến động Lô (Inventory Ledger)
                   </div>
                   {ledger.map((e) => (
@@ -1421,7 +2089,8 @@ export default function PharmaPosApp() {
                       }}
                     >
                       <div>
-                        <strong>{e.tradeName}</strong> · Lô {e.lotNumber} ({e.refInvoiceNo})
+                        <strong>{e.tradeName}</strong> · Lô {e.lotNumber} (
+                        {e.refInvoiceNo})
                         <div style={{ color: "#6b6294" }}>{e.note}</div>
                       </div>
                       <div
@@ -1432,7 +2101,9 @@ export default function PharmaPosApp() {
                           whiteSpace: "nowrap",
                         }}
                       >
-                        {e.qtyDeltaBase > 0 ? `+${e.qtyDeltaBase}` : e.qtyDeltaBase}
+                        {e.qtyDeltaBase > 0
+                          ? `+${e.qtyDeltaBase}`
+                          : e.qtyDeltaBase}
                         <div style={{ color: "#6b6294", fontWeight: 600 }}>
                           Còn: {e.balanceAfterBase}
                         </div>
@@ -1450,30 +2121,84 @@ export default function PharmaPosApp() {
       {mainTab === "shift" && (
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <div style={cardStyle}>
-            <div style={{ fontSize: 13.5, fontWeight: 900, color: "#2d1e6b", marginBottom: 8 }}>
-              🔐 Đối soát {shift.shiftCode} ({shift.status === "open" ? "Đang hoạt động" : "Đã chốt"})
+            <div
+              style={{
+                fontSize: 13.5,
+                fontWeight: 900,
+                color: "#2d1e6b",
+                marginBottom: 8,
+              }}
+            >
+              🔐 Đối soát {shift.shiftCode} (
+              {shift.status === "open" ? "Đang hoạt động" : "Đã chốt"})
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-              <div style={{ background: "#faf8ff", padding: 9, borderRadius: 10, border: "1px solid #e6e0f8" }}>
-                <div style={{ fontSize: 10.5, color: "#6b6294" }}>Tiền mặt đầu két</div>
-                <div style={{ fontSize: 15, fontWeight: 900, color: "#2d1e6b" }}>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: 8,
+              }}
+            >
+              <div
+                style={{
+                  background: "#faf8ff",
+                  padding: 9,
+                  borderRadius: 10,
+                  border: "1px solid #e6e0f8",
+                }}
+              >
+                <div style={{ fontSize: 10.5, color: "#6b6294" }}>
+                  Tiền mặt đầu két
+                </div>
+                <div
+                  style={{ fontSize: 15, fontWeight: 900, color: "#2d1e6b" }}
+                >
                   {formatVnd(shift.openingCash)}
                 </div>
               </div>
-              <div style={{ background: "#faf8ff", padding: 9, borderRadius: 10, border: "1px solid #e6e0f8" }}>
-                <div style={{ fontSize: 10.5, color: "#6b6294" }}>Tổng doanh thu ca</div>
-                <div style={{ fontSize: 15, fontWeight: 900, color: "#5542c6" }}>
+              <div
+                style={{
+                  background: "#faf8ff",
+                  padding: 9,
+                  borderRadius: 10,
+                  border: "1px solid #e6e0f8",
+                }}
+              >
+                <div style={{ fontSize: 10.5, color: "#6b6294" }}>
+                  Thực thu ca (sau BHYT)
+                </div>
+                <div
+                  style={{ fontSize: 15, fontWeight: 900, color: "#5542c6" }}
+                >
                   {formatVnd(shiftReport.totalRevenue)}
                 </div>
               </div>
-              <div style={{ background: "#faf8ff", padding: 9, borderRadius: 10, border: "1px solid #e6e0f8" }}>
-                <div style={{ fontSize: 10.5, color: "#6b6294" }}>Thu Tiền mặt</div>
+              <div
+                style={{
+                  background: "#faf8ff",
+                  padding: 9,
+                  borderRadius: 10,
+                  border: "1px solid #e6e0f8",
+                }}
+              >
+                <div style={{ fontSize: 10.5, color: "#6b6294" }}>
+                  Thu Tiền mặt
+                </div>
                 <div style={{ fontSize: 14, fontWeight: 800 }}>
                   {formatVnd(shiftReport.cashSales)}
                 </div>
               </div>
-              <div style={{ background: "#faf8ff", padding: 9, borderRadius: 10, border: "1px solid #e6e0f8" }}>
-                <div style={{ fontSize: 10.5, color: "#6b6294" }}>Thu VietQR / Thẻ</div>
+              <div
+                style={{
+                  background: "#faf8ff",
+                  padding: 9,
+                  borderRadius: 10,
+                  border: "1px solid #e6e0f8",
+                }}
+              >
+                <div style={{ fontSize: 10.5, color: "#6b6294" }}>
+                  Thu VietQR / Thẻ
+                </div>
                 <div style={{ fontSize: 14, fontWeight: 800 }}>
                   {formatVnd(shiftReport.vietqrSales + shiftReport.cardSales)}
                 </div>
@@ -1491,8 +2216,8 @@ export default function PharmaPosApp() {
                 lineHeight: 1.6,
               }}
             >
-              • Hóa đơn hợp lệ: <strong>{shiftReport.completedCount}</strong> · Hóa đơn đã hủy:{" "}
-              <strong>{shiftReport.voidedCount}</strong>
+              • Hóa đơn hợp lệ: <strong>{shiftReport.completedCount}</strong> ·
+              Hóa đơn đã hủy: <strong>{shiftReport.voidedCount}</strong>
               <br />• Tiền mặt hệ thống yêu cầu trong két:{" "}
               <strong style={{ color: "#4c35b5", fontSize: 14 }}>
                 {formatVnd(shiftReport.expectedCash)}
@@ -1500,9 +2225,22 @@ export default function PharmaPosApp() {
             </div>
 
             {shift.status === "open" ? (
-              <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 10 }}>
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 8,
+                  marginTop: 10,
+                }}
+              >
                 <div>
-                  <label style={{ fontSize: 11.5, fontWeight: 700, color: "#433878" }}>
+                  <label
+                    style={{
+                      fontSize: 11.5,
+                      fontWeight: 700,
+                      color: "#433878",
+                    }}
+                  >
                     Tiền mặt kiểm đếm thực tế trong két (VND)
                   </label>
                   <input
@@ -1521,8 +2259,10 @@ export default function PharmaPosApp() {
                       borderRadius: 10,
                       fontSize: 12,
                       fontWeight: 800,
-                      background: shiftReport.variance === 0 ? "#dcfce7" : "#fef2f2",
-                      color: shiftReport.variance === 0 ? "#166534" : "#991b1b",
+                      background:
+                        shiftReport.variance === 0 ? "#dcfce7" : "#fef2f2",
+                      color:
+                        shiftReport.variance === 0 ? "#166534" : "#991b1b",
                     }}
                   >
                     {shiftReport.variance === 0
@@ -1531,14 +2271,15 @@ export default function PharmaPosApp() {
                   </div>
                 )}
 
-                {shiftReport.variance !== null && shiftReport.variance !== 0 && (
-                  <input
-                    style={inputStyle}
-                    placeholder="Ghi rõ lý do thừa/thiếu quỹ (bắt buộc)..."
-                    value={varianceNote}
-                    onChange={(e) => setVarianceNote(e.target.value)}
-                  />
-                )}
+                {shiftReport.variance !== null &&
+                  shiftReport.variance !== 0 && (
+                    <input
+                      style={inputStyle}
+                      placeholder="Ghi rõ lý do thừa/thiếu quỹ (bắt buộc)..."
+                      value={varianceNote}
+                      onChange={(e) => setVarianceNote(e.target.value)}
+                    />
+                  )}
 
                 <button
                   onClick={handleCloseShift}
@@ -1557,9 +2298,22 @@ export default function PharmaPosApp() {
                 </button>
               </div>
             ) : (
-              <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 10 }}>
-                <div style={{ fontSize: 12, color: "#166534", fontWeight: 700 }}>
-                  ✓ Ca đã chốt lúc {shift.closedAt ? new Date(shift.closedAt).toLocaleString("vi-VN") : ""}.
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 8,
+                  marginTop: 10,
+                }}
+              >
+                <div
+                  style={{ fontSize: 12, color: "#166534", fontWeight: 700 }}
+                >
+                  ✓ Ca đã chốt lúc{" "}
+                  {shift.closedAt
+                    ? new Date(shift.closedAt).toLocaleString("vi-VN")
+                    : ""}
+                  .
                 </div>
                 <div style={{ display: "flex", gap: 6 }}>
                   <input

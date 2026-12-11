@@ -21,6 +21,7 @@ export type BuiltinAppId =
   | "core"
   | "settings"
   | "notes"
+  | "pharma-his"
   | "pharma-pos"
   | "pharma-calc"
   | "med-card"
@@ -203,9 +204,9 @@ export const ROLE_META: Record<
     label: "Dược sĩ Pro",
     shortLabel: "Dược sĩ",
     icon: "💊",
-    tagline: "POS bán lẻ FEFO · Trợ lý lâm sàng ẩn danh · Tư vấn quầy thuốc",
+    tagline: "HIS khám & kê đơn · POS bán lẻ FEFO · Trợ lý lâm sàng",
     isCore: false,
-    dockIds: ["pharma-pos", "pharma-calc", "med-card", "schooli-ai"],
+    dockIds: ["pharma-his", "pharma-pos", "pharma-calc", "med-card"],
   },
 };
 
@@ -422,6 +423,20 @@ export const OS_APPS: OSAppItem[] = [
     route: "/guide",
     roles: ["student", "teacher", "parent", "manager", "general"],
     category: "tools",
+    page: 1,
+  },
+  {
+    id: "pharma-his",
+    name: "Schooli HIS · Khám & Kê đơn",
+    shortName: "Schooli HIS",
+    subtitle: "Tiếp nhận BHYT · CLS · Kê đơn ICD-10 liên thông POS",
+    icon: "🏥",
+    gradient: "linear-gradient(135deg, #7c3aed, #4f46e5)",
+    type: "builtin",
+    builtinId: "pharma-his",
+    badge: "HIS",
+    roles: ["pharma"],
+    category: "pro",
     page: 1,
   },
   {

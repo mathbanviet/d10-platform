@@ -73,6 +73,9 @@ export interface PosInvoice {
   voidReason?: string;
   voidedAt?: string;
   clinicalOverrideConfirmed: boolean;
+  rxId?: string;
+  rxCode?: string;
+  bhytCoveredAmount?: number;
   lines: PosInvoiceLineSnapshot[];
 }
 
