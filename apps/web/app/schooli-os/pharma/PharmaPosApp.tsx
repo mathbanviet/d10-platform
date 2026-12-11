@@ -7,6 +7,7 @@ import {
 } from "./core/catalogEngine";
 import {
   ElectronicPrescription,
+  buildAnonymousMedCardFromInvoice,
   calculateBhytCoverageSplit,
   getPrescriptionRemainingBase,
   pharmaLiveStore,
@@ -29,6 +30,10 @@ import {
 
 type PosMainTab = "sell" | "inventory" | "shift";
 type InvSubTab = "lots" | "invoices" | "audit";
+
+interface PharmaPosAppProps {
+  onOpenAppById?: (id: string) => void;
+}
 
 function escapeHtml(raw: string): string {
   return raw
@@ -77,7 +82,7 @@ const inputStyle: React.CSSProperties = {
   boxSizing: "border-box",
 };
 
-export default function PharmaPosApp() {
+export default function PharmaPosApp({ onOpenAppById }: PharmaPosAppProps) {
   const [mainTab, setMainTab] = useState<PosMainTab>("sell");
   const [invSubTab, setInvSubTab] = useState<InvSubTab>("lots");
 
@@ -113,6 +118,8 @@ export default function PharmaPosApp() {
   const [cashReceivedInput, setCashReceivedInput] = useState<string>("");
   const [clinicalConfirmed, setClinicalConfirmed] = useState<boolean>(false);
   const [toastMsg, setToastMsg] = useState<string>("");
+  const [lastCompletedInvoice, setLastCompletedInvoice] =
+    useState<PosInvoice | null>(null);
 
   // Cấu hình VietQR đọc từ localStorage nếu đã lưu ở Ví VietQR
   const [qrBank, setQrBank] = useState<string>("VCB");
@@ -169,6 +176,7 @@ export default function PharmaPosApp() {
       setCart(nextLines);
       setDiscountInput("");
       setCashReceivedInput("");
+      setLastCompletedInvoice(null);
       setMainTab("sell");
       showToast(`Đã nạp đơn ${rx.rxCode} (${rx.patientRefCode}) vào giỏ POS.`);
     },
@@ -325,6 +333,7 @@ export default function PharmaPosApp() {
       item.units.find((u) => u.isDefaultSale) ?? item.units[0];
     if (!defaultUnit) return;
 
+    setLastCompletedInvoice(null);
     setCart((prev) => {
       const existing = prev.find(
         (l) => l.itemId === item.id && l.unitName === defaultUnit.unitName
@@ -401,6 +410,7 @@ export default function PharmaPosApp() {
   @page { size: 80mm auto; margin: 4mm; }
   body { font-family: Arial, sans-serif; color: #000; margin: 0; font-size: 11px; }
   h1 { font-size: 14px; text-align: center; margin: 0 0 2px; }
+  .center { text-align: center; }
   .meta { font-size: 10px; text-align: center; margin-bottom: 8px; border-bottom: 1px dashed #000; padding-bottom: 6px; }
   table { width: 100%; border-collapse: collapse; }
   td { padding: 4px 0; vertical-align: top; border-bottom: 1px dotted #999; }
@@ -440,6 +450,17 @@ export default function PharmaPosApp() {
 </body>
 </html>`);
     win.document.close();
+  };
+
+  // Chặng 4: Chuyển tiếp ẩn danh 1 chạm sang Thẻ uống thuốc (giữ liều 4 buổi nếu gắn đơn HIS)
+  const handleSendInvoiceToMedCard = (inv: PosInvoice) => {
+    const linkedRx = inv.rxId
+      ? hisPrescriptions.find((p) => p.id === inv.rxId) ?? null
+      : null;
+    pharmaLiveStore.setPendingMedCardDraft(
+      buildAnonymousMedCardFromInvoice(inv.invoiceNo, inv.lines, linkedRx)
+    );
+    onOpenAppById?.("med-card");
   };
 
   const payableAmount = bhytSplit.patientPayableAmount;
@@ -490,7 +511,7 @@ export default function PharmaPosApp() {
         ? Math.max(payableAmount, parseMoneyInput(cashReceivedInput))
         : undefined;
 
-    // Truyền grandTotal = số tiền khách thực trả sau BHYT để tiền thối & chốt ca khớp tuyệt đối
+    // Truyền grandTotal = số tiền khách thực trả sau BHYT để tiền thối & chốt ca khớp chính xác
     const result = commitPosSale({
       evaluation: {
         ...evaluation,
@@ -522,6 +543,7 @@ export default function PharmaPosApp() {
     setInvoices((prev) => [enrichedInvoice, ...prev]);
     setLedger((prev) => [...result.ledgerEntries, ...prev]);
     setAuditLogs((prev) => [enrichedAuditLog, ...prev]);
+    setLastCompletedInvoice(enrichedInvoice);
 
     setCart([]);
     setActiveRxId(null);
@@ -564,6 +586,9 @@ export default function PharmaPosApp() {
     setLots(res.updatedLots);
     setLedger((prev) => [...res.ledgerEntries, ...prev]);
     setAuditLogs((prev) => [res.auditLog, ...prev]);
+    if (lastCompletedInvoice?.id === voidTargetId) {
+      setLastCompletedInvoice(null);
+    }
     setVoidTargetId(null);
     setVoidReasonInput("");
     showToast(
@@ -603,7 +628,7 @@ export default function PharmaPosApp() {
         action: "CLOSE_SHIFT",
         refCode: shift.shiftCode,
         summary: `Chốt ca ${shift.shiftCode} · DT ${formatVnd(shiftReport.totalRevenue)} · Chênh lệch TM ${formatVnd(shiftReport.variance ?? 0)}`,
-        reason: varianceNote.trim() || "Khớp quỹ 100%",
+        reason: varianceNote.trim() || "Khớp quỹ",
       },
       ...prev,
     ]);
@@ -770,6 +795,84 @@ export default function PharmaPosApp() {
       {/* ==================== TAB 1: BÁN HÀNG POS ==================== */}
       {mainTab === "sell" && (
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          {/* Lối tắt 1 chạm sau khi vừa chốt hóa đơn (Chặng 4) */}
+          {lastCompletedInvoice && (
+            <div
+              style={{
+                ...cardStyle,
+                padding: 10,
+                background: "#f3f0ff",
+                borderColor: "#b9a8f5",
+                display: "flex",
+                flexDirection: "column",
+                gap: 7,
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
+              >
+                <div
+                  style={{ fontSize: 12, fontWeight: 900, color: "#2d1e6b" }}
+                >
+                  ✅ Vừa chốt {lastCompletedInvoice.invoiceNo} ·{" "}
+                  {formatVnd(lastCompletedInvoice.grandTotal)}
+                </div>
+                <button
+                  onClick={() => setLastCompletedInvoice(null)}
+                  style={{
+                    border: "none",
+                    background: "transparent",
+                    color: "#6b6294",
+                    fontWeight: 800,
+                    cursor: "pointer",
+                  }}
+                >
+                  ✕
+                </button>
+              </div>
+              <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                {onOpenAppById && (
+                  <button
+                    onClick={() =>
+                      handleSendInvoiceToMedCard(lastCompletedInvoice)
+                    }
+                    style={{
+                      border: "none",
+                      borderRadius: 9,
+                      padding: "6px 11px",
+                      background: "linear-gradient(135deg, #6d5dfc, #5741d9)",
+                      color: "#ffffff",
+                      fontSize: 11.5,
+                      fontWeight: 800,
+                      cursor: "pointer",
+                    }}
+                  >
+                    💊 Tạo Thẻ uống thuốc ngay
+                  </button>
+                )}
+                <button
+                  onClick={() => printInvoiceK80(lastCompletedInvoice)}
+                  style={{
+                    border: "1px solid #c7bbf5",
+                    borderRadius: 9,
+                    padding: "6px 10px",
+                    background: "#ffffff",
+                    color: "#4338ca",
+                    fontSize: 11.5,
+                    fontWeight: 800,
+                    cursor: "pointer",
+                  }}
+                >
+                  🧾 In lại K80
+                </button>
+              </div>
+            </div>
+          )}
+
           {/* Đơn điện tử chờ cấp phát liên thông từ HIS */}
           {openHisPrescriptions.length > 0 && (
             <div
@@ -1929,7 +2032,14 @@ export default function PharmaPosApp() {
                         Lý do hủy: {inv.voidReason}
                       </div>
                     )}
-                    <div style={{ display: "flex", gap: 6, marginTop: 8 }}>
+                    <div
+                      style={{
+                        display: "flex",
+                        gap: 6,
+                        marginTop: 8,
+                        flexWrap: "wrap",
+                      }}
+                    >
                       <button
                         onClick={() => printInvoiceK80(inv)}
                         style={{
@@ -1945,6 +2055,23 @@ export default function PharmaPosApp() {
                       >
                         🧾 In lại K80
                       </button>
+                      {onOpenAppById && (
+                        <button
+                          onClick={() => handleSendInvoiceToMedCard(inv)}
+                          style={{
+                            border: "1px solid #b9a8f5",
+                            background: "#ede9fe",
+                            color: "#4c35b5",
+                            borderRadius: 8,
+                            padding: "5px 9px",
+                            fontSize: 11,
+                            fontWeight: 800,
+                            cursor: "pointer",
+                          }}
+                        >
+                          💊 Phiếu uống thuốc
+                        </button>
+                      )}
                       {inv.status === "completed" && (
                         <button
                           onClick={() => {
@@ -2266,7 +2393,7 @@ export default function PharmaPosApp() {
                     }}
                   >
                     {shiftReport.variance === 0
-                      ? "✓ Khớp két 100% (Chênh lệch: 0₫)"
+                      ? "✓ Khớp két (Chênh lệch: 0₫)"
                       : `⚠️ Chênh lệch quỹ: ${shiftReport.variance > 0 ? "+" : ""}${formatVnd(shiftReport.variance)}`}
                   </div>
                 )}

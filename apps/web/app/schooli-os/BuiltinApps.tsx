@@ -10,9 +10,10 @@ import {
   SHELL_FINISHES,
   SchooliRole,
 } from "./osData";
+import PharmaHisApp from "./pharma/PharmaHisApp";
+import PharmaPosApp from "./pharma/PharmaPosApp";
 import PharmaCalcApp from "./pharma/PharmaCalcApp";
 import MedCardApp from "./pharma/MedCardApp";
-import PharmaPosApp from "./pharma/PharmaPosApp";
 
 interface BuiltinAppsProps {
   builtinId: BuiltinAppId;
@@ -923,21 +924,27 @@ export default function BuiltinApps({
     );
   }
 
-  // ==================== 11. PHARMA CALC (ẨN DANH) ====================
+  // ==================== 11. SCHOOLI HIS (KHÁM & KÊ ĐƠN ICD-10) ====================
+  if (builtinId === "pharma-his") {
+    return <PharmaHisApp onOpenAppById={onOpenAppById} />;
+  }
+
+  // ==================== 12. PHARMA POS (FEFO · BHYT · CHỐT CA) ====================
+  if (builtinId === "pharma-pos") {
+    return <PharmaPosApp onOpenAppById={onOpenAppById} />;
+  }
+
+  // ==================== 13. PHARMA CALC (ẨN DANH) ====================
   if (builtinId === "pharma-calc") {
     return <PharmaCalcApp />;
   }
 
-  if (builtinId === "pharma-pos") {
-  return <PharmaPosApp />;
-}
-
-  // ==================== 12. MED CARD (ẨN DANH) ====================
+  // ==================== 14. MED CARD (ẨN DANH) ====================
   if (builtinId === "med-card") {
     return <MedCardApp />;
   }
 
-  // ==================== 13. SETTINGS ====================
+  // ==================== 15. SETTINGS ====================
   return (
     <div className={styles.builtinWrap}>
       <div className={styles.cardBox}>
