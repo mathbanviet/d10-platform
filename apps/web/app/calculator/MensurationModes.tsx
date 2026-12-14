@@ -193,7 +193,6 @@ export default function MensurationModes({
                 ].join("\n")}
           </div>
         )}
-        <SolidExtrasPanel />
       </div>
     );
   }
@@ -293,14 +292,11 @@ export default function MensurationModes({
           result: `Diện tích hình tròn S = ${fmtPi(a * a)}\nChu vi đường tròn C = ${fmtPi(2 * a)}`,
           formula: "S = πR²   |   Chu vi C = 2πR",
         };
-      case "SECTOR": {
-        const S = (Math.PI * a * a * b) / 360;
-        const l = (Math.PI * a * b) / 180;
+      case "SECTOR":
         return {
           result: `Diện tích hình quạt S = ${fmtPi((a * a * b) / 360)}\nĐộ dài cung tròn l = ${fmtPi((a * b) / 180)}`,
           formula: "S_quạt = (πR²n) / 360   |   Độ dài cung l = (πRn) / 180   (n°: số đo cung)",
         };
-      }
       case "SEGMENT": {
         const rad = (b * Math.PI) / 180;
         const sSector = (Math.PI * a * a * b) / 360;
@@ -650,6 +646,7 @@ export default function MensurationModes({
         >
           📖 Công thức ghi nhớ (SGK KNTT): <span style={{ fontFamily: "Consolas, monospace" }}>{activeOut.formula}</span>
         </div>
+        <SolidExtrasPanel />
       </div>
     </section>
   );

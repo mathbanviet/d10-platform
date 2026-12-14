@@ -30,10 +30,12 @@ export default function ScienceModes({
   mode,
   angleMode,
   vars,
+  initialPhyTab = "SOLVER",
 }: {
   mode: ExtraMode;
   angleMode: AngleMode;
   vars: VarMap;
+  initialPhyTab?: "UNIT" | "CONST" | "SOLVER";
 }) {
   // ===== 18. BAYES, PHÂN PHỐI & Mô phỏng xác suất =====
   const [probTab, setProbTab] = useState<"BAYES" | "DIST" | "BOX">("BAYES");
@@ -104,7 +106,7 @@ export default function ScienceModes({
   const [hConc, setHConc] = useState("0.001");
 
   // ===== 23. VẬT LÝ & ĐỔI ĐƠN VỊ =====
-  const [phyTab, setPhyTab] = useState<"UNIT" | "CONST" | "SOLVER">("SOLVER");
+  const [phyTab, setPhyTab] = useState<"UNIT" | "CONST" | "SOLVER">(initialPhyTab);
   const [uCat, setUCat] = useState<UnitCategory>("SPEED");
   const [uVal, setUVal] = useState("36");
   const [uFrom, setUFrom] = useState("km/h");

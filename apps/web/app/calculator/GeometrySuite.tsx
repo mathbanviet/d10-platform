@@ -2,80 +2,15 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import {
-  AngleMode,
   ConicResult,
   Ineq2DResult,
   LinearIneq2D,
   Point2D,
   Point3D,
-  VarMap,
-  evaluateExpression,
   formatDecimal,
 } from "./mathEngine";
 
-// ==================== 1. ĐỒ THỊ 2 HÀM f(x), g(x) ====================
-export function GraphCanvas({
-  fxExpr,
-  gxExpr,
-  angleMode,
-  vars,
-  range,
-}: {
-  fxExpr: string;
-  gxExpr: string;
-  angleMode: AngleMode;
-  vars: VarMap;
-  range: number;
-}) {
-  const ref = useRef<HTMLCanvasElement | null>(null);
-  useEffect(() => {
-    const c = ref.current;
-    if (!c) return;
-    const ctx = c.getContext("2d");
-    if (!ctx) return;
-    const W = c.width, H = c.height;
-    const xMin = -range, xMax = range, yMin = -range * (H / W), yMax = range * (H / W);
-    const px = (x: number) => ((x - xMin) / (xMax - xMin)) * W;
-    const py = (y: number) => H - ((y - yMin) / (yMax - yMin)) * H;
-
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, W, H);
-    const step = range <= 5 ? 1 : range <= 14 ? 2 : 5;
-    ctx.strokeStyle = "#e2e8f0";
-    ctx.lineWidth = 1;
-    for (let x = Math.ceil(xMin / step) * step; x <= xMax; x += step) {
-      ctx.beginPath(); ctx.moveTo(px(x), 0); ctx.lineTo(px(x), H); ctx.stroke();
-    }
-    for (let y = Math.ceil(yMin / step) * step; y <= yMax; y += step) {
-      ctx.beginPath(); ctx.moveTo(0, py(y)); ctx.lineTo(W, py(y)); ctx.stroke();
-    }
-    ctx.strokeStyle = "#334155";
-    ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(0, py(0)); ctx.lineTo(W, py(0)); ctx.moveTo(px(0), 0); ctx.lineTo(px(0), H); ctx.stroke();
-
-    const plot = (ex: string, color: string) => {
-      if (!ex.trim()) return;
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      let started = false;
-      for (let i = 0; i <= W; i += 2) {
-        const xv = xMin + (i / W) * (xMax - xMin);
-        const r = evaluateExpression(ex, angleMode, { ...vars, x: xv });
-        const yv = r.ok && r.value !== undefined ? r.value : Number.NaN;
-        if (!Number.isFinite(yv) || Math.abs(yv) > range * 6) { started = false; continue; }
-        if (!started) { ctx.moveTo(i, py(yv)); started = true; } else ctx.lineTo(i, py(yv));
-      }
-      ctx.stroke();
-    };
-    plot(fxExpr, "#004d95");
-    plot(gxExpr, "#dc2626");
-  }, [fxExpr, gxExpr, angleMode, vars, range]);
-
-  return <canvas ref={ref} width={440} height={260} style={{ width: "100%", borderRadius: 8, border: "1px solid #cbd5e1" }} />;
-}
-
-// ==================== 2. MIỀN NGHIỆM HỆ BPT 2 ẨN ====================
+// ==================== 1. MIỀN NGHIỆM HỆ BPT 2 ẨN ====================
 export function Ineq2DCanvas({
   ineqs,
   result,

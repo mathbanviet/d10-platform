@@ -37,10 +37,10 @@ export default function GraphCanvas({
     const toPxY = (y: number) => H - ((y - yMin) / (yMax - yMin)) * H;
 
     // Nền lưới tọa độ
-    ctx.fillStyle = "#f8fafc";
+    ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, W, H);
 
-    const step = range <= 5 ? 1 : range <= 15 ? 2 : 5;
+    const step = range <= 5 ? 1 : range <= 14 ? 2 : 5;
     ctx.strokeStyle = "#e2e8f0";
     ctx.lineWidth = 1;
 
@@ -107,17 +107,29 @@ export default function GraphCanvas({
     const yF = plotFunc(fxExpr, "#004d95");
     const yG = plotFunc(gxExpr, "#dc2626");
 
-    // Tự động chấm đỏ các nghiệm của f(x)=0 hoặc giao điểm f(x)=g(x)
+    // Tự động chấm các nghiệm của f(x)=0 (xanh lá) và giao điểm f(x)=g(x) (cam) có khử trùng
+    const drawnDots: Array<{ x: number; y: number; color: string }> = [];
+    const minSep = Math.max(1e-3, range * 0.04);
     const drawDot = (x: number, y: number, label: string, color: string) => {
+      if (
+        drawnDots.some(
+          (d) =>
+            d.color === color &&
+            Math.hypot(d.x - x, d.y - y) < minSep
+        )
+      ) {
+        return;
+      }
       const px = toPxX(x);
       const py = toPxY(y);
       if (px < 4 || px > W - 4 || py < 4 || py > H - 4) return;
+      drawnDots.push({ x, y, color });
       ctx.fillStyle = color;
       ctx.beginPath();
-      ctx.arc(px, py, 3.5, 0, Math.PI * 2);
+      ctx.arc(px, py, 3.8, 0, Math.PI * 2);
       ctx.fill();
-      ctx.font = "bold 9px Consolas, monospace";
-      ctx.fillText(label, px + 5, py - 4);
+      ctx.font = "bold 9.5px Consolas, monospace";
+      ctx.fillText(label, Math.min(W - 72, px + 5), Math.max(12, py - 4));
     };
 
     for (let i = 1; i < yF.length; i++) {
@@ -152,13 +164,12 @@ export default function GraphCanvas({
   return (
     <canvas
       ref={canvasRef}
-      width={310}
-      height={210}
+      width={440}
+      height={260}
       style={{
         width: "100%",
-        height: "210px",
-        borderRadius: "6px",
-        border: "1px solid #94a3b8",
+        borderRadius: "8px",
+        border: "1px solid #cbd5e1",
         display: "block",
       }}
     />

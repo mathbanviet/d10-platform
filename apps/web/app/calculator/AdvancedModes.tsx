@@ -46,9 +46,9 @@ import {
   Edge3D,
   Geo2DCanvas,
   Geo3DCanvas,
-  GraphCanvas,
   Ineq2DCanvas,
 } from "./GeometrySuite";
+import GraphCanvas from "./GraphCanvas";
 import ScienceModes, { ExtraMode } from "./ScienceModes";
 import MensurationModes, { Feature25_26Mode } from "./MensurationModes";
 import CasAlgebraMode from "./CasAlgebraMode";
@@ -675,10 +675,12 @@ export default function AdvancedModes({
   mode,
   angleMode,
   vars,
+  initialPhyTab,
 }: {
   mode: CalcMode;
   angleMode: AngleMode;
   vars: VarMap;
+  initialPhyTab?: "UNIT" | "CONST" | "SOLVER";
 }) {
   // 1. COMPLEX
   const [z1Re, setZ1Re] = useState("3");
@@ -957,7 +959,15 @@ export default function AdvancedModes({
 
   if (mode === "CALC" || mode === "MENU") return null;
   if (["BAYES", "TRIANGLE", "BASEN", "SHEET", "CHEM", "PHYSICS", "BIO"].includes(mode)) {
-    return <ScienceModes mode={mode as ExtraMode} angleMode={angleMode} vars={vars} />;
+    return (
+      <ScienceModes
+        key={initialPhyTab ?? "SOLVER"}
+        mode={mode as ExtraMode}
+        angleMode={angleMode}
+        vars={vars}
+        initialPhyTab={initialPhyTab}
+      />
+    );
   }
   if (mode === "DERIV" || mode === "MENSURATION") {
     return <MensurationModes mode={mode} angleMode={angleMode} />;

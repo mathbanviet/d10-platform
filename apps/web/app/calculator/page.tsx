@@ -352,6 +352,7 @@ export default function CalculatorPage() {
   const [isAlpha, setIsAlpha] = useState(false);
   const [pendingSto, setPendingSto] = useState(false);
   const [lcdPrompt, setLcdPrompt] = useState<LcdPromptState>(null);
+  const [initialPhyTab, setInitialPhyTab] = useState<"UNIT" | "CONST" | "SOLVER">("SOLVER");
 
   const [vars, setVars] = useState<VarMap>({
     Ans: 0, PreAns: 0, A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, x: 0, y: 0, M: 0,
@@ -1335,6 +1336,7 @@ export default function CalculatorPage() {
                             className={styles.lcdMenuTile}
                             onClick={() => {
                               pushLog(`MENU:${item.code}`);
+                              if (item.id === "PHYSICS") setInitialPhyTab("SOLVER");
                               setMode(item.id);
                             }}
                           >
@@ -1572,7 +1574,22 @@ export default function CalculatorPage() {
                   <div className={styles.numGrid}>
                     <div className={styles.keyWrap}>
                       <div className={styles.legendRow}><span className={styles.legShift}>CONST</span></div>
-                      <button type="button" className={`${styles.btn} ${styles.btnNum}`} onClick={() => handleInsertChar("7")}>7</button>
+                      <button
+                        type="button"
+                        className={`${styles.btn} ${styles.btnNum}`}
+                        onClick={() => {
+                          if (isShift) {
+                            pushLog("SHIFT+CONST");
+                            setInitialPhyTab("CONST");
+                            setMode("PHYSICS");
+                            setIsShift(false);
+                          } else {
+                            handleInsertChar("7");
+                          }
+                        }}
+                      >
+                        7
+                      </button>
                     </div>
                     <div className={styles.keyWrap}>
                       <div className={styles.legendRow}><span className={styles.legShift}>DEG/RAD</span></div>
@@ -1607,11 +1624,52 @@ export default function CalculatorPage() {
                     </div>
                     <div className={styles.keyWrap}>
                       <div className={styles.legendRow}><span className={styles.legShift}>INS</span></div>
-                      <button type="button" className={`${styles.btn} ${styles.btnDel}`} onClick={handleDelete}>DEL</button>
+                      <button
+                        type="button"
+                        className={`${styles.btn} ${styles.btnDel}`}
+                        onClick={() => {
+                          if (isShift) {
+                            pushLog("SHIFT+INS");
+                            setExtraOutput("Chế độ chèn (INS) đang bật — chạm vị trí trên LCD để chèn");
+                            setDisplayMode("EXTRA");
+                            setIsShift(false);
+                          } else {
+                            handleDelete();
+                          }
+                        }}
+                      >
+                        DEL
+                      </button>
                     </div>
                     <div className={styles.keyWrap}>
                       <div className={styles.legendRow}><span className={styles.legShift}>OFF</span></div>
-                      <button type="button" className={`${styles.btn} ${styles.btnAc}`} onClick={handleClear}>AC</button>
+                      <button
+                        type="button"
+                        className={`${styles.btn} ${styles.btnAc}`}
+                        onClick={() => {
+                          if (isShift) {
+                            pushLog("SHIFT+OFF");
+                            const fresh = createEmptyRoot();
+                            setMode("CALC");
+                            setLcdPrompt(null);
+                            setRootSlot(fresh);
+                            setCursor({ slotId: fresh.id, index: 0 });
+                            setResultDecimal("0");
+                            setResultExact(undefined);
+                            setExtraOutput("TENPLUS huy-990 PRO • Tạm tắt (Bấm ON)");
+                            setDisplayMode("EXTRA");
+                            setIsError(false);
+                            setJustEvaluated(false);
+                            setIsShift(false);
+                            setIsAlpha(false);
+                            setPendingSto(false);
+                          } else {
+                            handleClear();
+                          }
+                        }}
+                      >
+                        AC
+                      </button>
                     </div>
 
                     <div className={styles.keyWrap}>
@@ -1761,7 +1819,10 @@ export default function CalculatorPage() {
                     key={item.id}
                     type="button"
                     className={`${styles.modeBtn} ${mode === item.id ? styles.modeBtnOn : ""}`}
-                    onClick={() => setMode(item.id)}
+                    onClick={() => {
+                      if (item.id === "PHYSICS") setInitialPhyTab("SOLVER");
+                      setMode(item.id);
+                    }}
                   >
                     {item.code}. {item.name}
                   </button>
@@ -1770,7 +1831,14 @@ export default function CalculatorPage() {
             </div>
           </section>
 
-          {isGraphicMode && <AdvancedModes mode={mode} angleMode={angleMode} vars={vars} />}
+          {isGraphicMode && (
+            <AdvancedModes
+              mode={mode}
+              angleMode={angleMode}
+              vars={vars}
+              initialPhyTab={initialPhyTab}
+            />
+          )}
 
           {showKeyLog && (
             <aside className={styles.sidePanel}>
