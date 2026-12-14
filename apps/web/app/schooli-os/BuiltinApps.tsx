@@ -14,6 +14,7 @@ import PharmaHisApp from "./pharma/PharmaHisApp";
 import PharmaPosApp from "./pharma/PharmaPosApp";
 import PharmaCalcApp from "./pharma/PharmaCalcApp";
 import MedCardApp from "./pharma/MedCardApp";
+import D10GameHubApp from "./games/D10GameHubApp";
 
 interface BuiltinAppsProps {
   builtinId: BuiltinAppId;
@@ -158,18 +159,31 @@ export default function BuiltinApps({
   const [qrAmount, setQrAmount] = useState<string>("");
   const [qrMemo, setQrMemo] = useState<string>("Chuyen khoan");
 
+  const storageHydratedRef = useRef<boolean>(false);
+
   useEffect(() => {
     try {
       const savedNote = localStorage.getItem("schooli_os_quick_notes");
-      if (savedNote) setNoteText(savedNote);
+      if (savedNote !== null) setNoteText(savedNote);
       const savedPosts = localStorage.getItem("schooli_os_social_posts");
-      if (savedPosts) setPosts(JSON.parse(savedPosts));
+      if (savedPosts !== null) {
+        const parsedPosts: unknown = JSON.parse(savedPosts);
+        if (Array.isArray(parsedPosts)) {
+          setPosts(parsedPosts as SocialPost[]);
+        }
+      }
       const savedQr = localStorage.getItem("schooli_os_vietqr");
-      if (savedQr) {
-        const parsed = JSON.parse(savedQr);
-        if (parsed.bank) setQrBank(parsed.bank);
-        if (parsed.account) setQrAccount(parsed.account);
-        if (parsed.name) setQrName(parsed.name);
+      if (savedQr !== null) {
+        const parsed = JSON.parse(savedQr) as {
+          bank?: unknown;
+          account?: unknown;
+          name?: unknown;
+        };
+        if (typeof parsed.bank === "string" && parsed.bank) {
+          setQrBank(parsed.bank);
+        }
+        if (typeof parsed.account === "string") setQrAccount(parsed.account);
+        if (typeof parsed.name === "string") setQrName(parsed.name);
       }
     } catch {
       // ignore storage errors
@@ -177,6 +191,7 @@ export default function BuiltinApps({
   }, []);
 
   useEffect(() => {
+    if (!storageHydratedRef.current) return;
     try {
       localStorage.setItem("schooli_os_quick_notes", noteText);
     } catch {
@@ -185,6 +200,7 @@ export default function BuiltinApps({
   }, [noteText]);
 
   useEffect(() => {
+    if (!storageHydratedRef.current) return;
     try {
       localStorage.setItem("schooli_os_social_posts", JSON.stringify(posts));
     } catch {
@@ -193,6 +209,7 @@ export default function BuiltinApps({
   }, [posts]);
 
   useEffect(() => {
+    if (!storageHydratedRef.current) return;
     try {
       localStorage.setItem(
         "schooli_os_vietqr",
@@ -202,6 +219,10 @@ export default function BuiltinApps({
       // ignore
     }
   }, [qrBank, qrAccount, qrName]);
+
+  useEffect(() => {
+    storageHydratedRef.current = true;
+  }, []);
 
   // Canvas handlers (đã kiểm tra an toàn touch[0] cho strict TS)
   const getPoint = (
@@ -942,6 +963,11 @@ export default function BuiltinApps({
   // ==================== 14. MED CARD (ẨN DANH) ====================
   if (builtinId === "med-card") {
     return <MedCardApp />;
+  }
+
+  // ==================== 15. D10 GAME CENTER (6 GAME + SEASON PASS) ====================
+  if (builtinId === "d10-games") {
+    return <D10GameHubApp onOpenAppById={onOpenAppById} />;
   }
 
   // ==================== 15. SETTINGS ====================

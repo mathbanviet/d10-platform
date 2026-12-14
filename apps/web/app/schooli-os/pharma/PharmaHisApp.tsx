@@ -8,12 +8,16 @@ import {
 import {
   CoverageType,
   ElectronicPrescription,
+  HisDraftRxItem,
   HisEncounter,
   HisLabOrder,
   ICD10_CATALOG,
   LAB_TEMPLATES,
   PrescriptionLine,
   buildAnonymousMedCardFromRx,
+  formatCoverageLabel,
+  formatLocalDateStamp,
+  formatLocalIsoDate,
   generateNationalRxCode,
   getPrescriptionRemainingBase,
   pharmaLiveStore,
@@ -25,13 +29,6 @@ type HisTab = "queue" | "exam" | "rx_list";
 
 interface PharmaHisAppProps {
   onOpenAppById: (id: string) => void;
-}
-
-interface DraftRxItem {
-  draftId: string;
-  item: CatalogItem;
-  qtyBase: number;
-  dosage: StructuredDosage;
 }
 
 function escapeHtml(raw: string): string {
@@ -100,13 +97,16 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
   const [prescriptions, setPrescriptions] = useState<ElectronicPrescription[]>(
     () => pharmaLiveStore.getPrescriptions()
   );
-  const [activeEncounterId, setActiveEncounterId] = useState<string>(
-    () =>
-      pharmaLiveStore.getEncounters()[1]?.id ??
-      pharmaLiveStore.getEncounters()[0]?.id ??
-      ""
+  const [activeEncounterId, setActiveEncounterIdState] = useState<string>(() =>
+    pharmaLiveStore.getActiveEncounterId()
   );
+  const [storeTick, setStoreTick] = useState<number>(0);
   const [toast, setToast] = useState<string>("");
+
+  const setActiveEncounterId = (id: string) => {
+    setActiveEncounterIdState(id);
+    pharmaLiveStore.setActiveEncounterId(id);
+  };
 
   // Form Tiếp nhận nhanh
   const [newPatientRef, setNewPatientRef] = useState<string>("");
@@ -123,13 +123,14 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
   // Form Khám & Kê đơn
   const [icdQuery, setIcdQuery] = useState<string>("");
   const [drugQuery, setDrugQuery] = useState<string>("");
-  const [draftRxItems, setDraftRxItems] = useState<DraftRxItem[]>([]);
   const [overrideAlertChecked, setOverrideAlertChecked] = useState<boolean>(false);
 
   useEffect(() => {
     return pharmaLiveStore.subscribe(() => {
       setEncounters([...pharmaLiveStore.getEncounters()]);
       setPrescriptions([...pharmaLiveStore.getPrescriptions()]);
+      setActiveEncounterIdState(pharmaLiveStore.getActiveEncounterId());
+      setStoreTick((t) => t + 1);
     });
   }, []);
 
@@ -145,6 +146,22 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
       null,
     [encounters, activeEncounterId]
   );
+
+  const draftRxItems = useMemo<HisDraftRxItem[]>(() => {
+    void storeTick;
+    return activeEncounter
+      ? pharmaLiveStore.getDraftRxItems(activeEncounter.id)
+      : [];
+  }, [activeEncounter, storeTick]);
+
+  const setDraftRxItemsForActive = (
+    updater: (prev: HisDraftRxItem[]) => HisDraftRxItem[],
+    encounterId = activeEncounter?.id
+  ) => {
+    if (!encounterId) return;
+    const current = pharmaLiveStore.getDraftRxItems(encounterId);
+    pharmaLiveStore.setDraftRxItems(encounterId, updater(current));
+  };
 
   const bhytValidation = useMemo(
     () => validateBhytCardFormat(newBhytCard),
@@ -190,7 +207,7 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
       newPatientRef.trim().toUpperCase() ||
       `BN-${String(420 + encounters.length).padStart(5, "0")}`;
     const d = new Date();
-    const datePart = d.toISOString().slice(2, 10).replace(/-/g, "");
+    const datePart = formatLocalDateStamp(d);
     const encCode = `KB-${datePart}-${String(encounters.length + 1).padStart(3, "0")}`;
 
     const created: HisEncounter = {
@@ -225,7 +242,7 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
 
     pharmaLiveStore.addEncounter(created);
     setActiveEncounterId(created.id);
-    setDraftRxItems([]);
+    pharmaLiveStore.setDraftRxItems(created.id, []);
     setOverrideAlertChecked(false);
     setNewPatientRef("");
     setNewBhytCard("");
@@ -244,9 +261,12 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
       name: tpl.name,
       status: "ordered",
     };
+    const preserveFinalStatus =
+      activeEncounter.status === "prescribed" ||
+      activeEncounter.status === "completed";
     pharmaLiveStore.updateEncounter(activeEncounter.id, {
       labOrders: [...activeEncounter.labOrders, nextOrder],
-      status: "awaiting_labs",
+      ...(preserveFinalStatus ? {} : { status: "awaiting_labs" }),
     });
   };
 
@@ -263,9 +283,12 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
         abnormalFlag: tpl?.abnormalFlag ?? "normal",
       };
     });
+    const preserveFinalStatus =
+      activeEncounter.status === "prescribed" ||
+      activeEncounter.status === "completed";
     pharmaLiveStore.updateEncounter(activeEncounter.id, {
       labOrders: resulted,
-      status: "in_exam",
+      ...(preserveFinalStatus ? {} : { status: "in_exam" }),
     });
     showToast("Đã nhận kết quả cận lâm sàng vào bệnh án.");
   };
@@ -275,7 +298,7 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
       showToast(`${item.tradeName} đã có trong đơn nháp.`);
       return;
     }
-    setDraftRxItems((prev) => [
+    setDraftRxItemsForActive((prev) => [
       ...prev,
       {
         draftId: `drx-${Date.now()}-${item.id}`,
@@ -294,8 +317,8 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
     setOverrideAlertChecked(false);
   };
 
-  const updateDraftRx = (draftId: string, patch: Partial<DraftRxItem>) => {
-    setDraftRxItems((prev) =>
+  const updateDraftRx = (draftId: string, patch: Partial<HisDraftRxItem>) => {
+    setDraftRxItemsForActive((prev) =>
       prev.map((d) => (d.draftId === draftId ? { ...d, ...patch } : d))
     );
   };
@@ -304,7 +327,7 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
     draftId: string,
     patch: Partial<StructuredDosage>
   ) => {
-    setDraftRxItems((prev) =>
+    setDraftRxItemsForActive((prev) =>
       prev.map((d) =>
         d.draftId === draftId ? { ...d, dosage: { ...d.dosage, ...patch } } : d
       )
@@ -331,7 +354,7 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
     );
     const seq = prescriptions.length + 1;
     const d = new Date();
-    const datePart = d.toISOString().slice(2, 10).replace(/-/g, "");
+    const datePart = formatLocalDateStamp(d);
     const validUntilDate = new Date();
     validUntilDate.setDate(validUntilDate.getDate() + 5);
 
@@ -360,7 +383,7 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
       diagnosisSummary: icdInfo
         ? `${icdInfo.code} - ${icdInfo.name}`
         : activeEncounter.icd10Primary,
-      validUntil: validUntilDate.toISOString().slice(0, 10),
+      validUntil: formatLocalIsoDate(validUntilDate),
       status: "issued",
       syncStatus: "synced",
       createdAt: d.toISOString(),
@@ -368,7 +391,7 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
     };
 
     pharmaLiveStore.issuePrescription(newRx);
-    setDraftRxItems([]);
+    pharmaLiveStore.setDraftRxItems(activeEncounter.id, []);
     setOverrideAlertChecked(false);
     setTab("rx_list");
     showToast(`Đã ký & liên thông đơn ${newRx.nationalRxCode}.`);
@@ -442,7 +465,7 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
   <h1>ĐƠN THUỐC ĐIỆN TỬ (HIS)</h1>
   <div class="meta">
     Mã đơn quốc gia: <strong>${escapeHtml(rx.nationalRxCode)}</strong> · Mã nội bộ: ${escapeHtml(rx.rxCode)}<br/>
-    Mã bệnh nhân: <strong>${escapeHtml(rx.patientRefCode)}</strong> · Đối tượng: ${rx.coverageType === "bhyt" ? `BHYT (${rx.bhytBenefitRate}%)` : "Dịch vụ"}<br/>
+    Mã bệnh nhân: <strong>${escapeHtml(rx.patientRefCode)}</strong> · Đối tượng: ${escapeHtml(formatCoverageLabel(rx.coverageType, rx.bhytBenefitRate))}<br/>
     Chẩn đoán: <strong>${escapeHtml(rx.diagnosisSummary)}</strong><br/>
     ${rx.allergies.length > 0 ? `Tiền sử dị ứng: <strong>${escapeHtml(rx.allergies.join(", "))}</strong><br/>` : ""}
     Hiệu lực mua thuốc đến: ${escapeHtml(rx.validUntil)}
@@ -816,9 +839,10 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
                   >
                     {enc.chiefComplaint} ·{" "}
                     <strong>
-                      {enc.coverageType === "bhyt"
-                        ? `BHYT ${enc.bhytBenefitRate}%`
-                        : "Dịch vụ"}
+                      {formatCoverageLabel(
+                        enc.coverageType,
+                        enc.bhytBenefitRate
+                      )}
                     </strong>
                   </div>
                   {enc.allergies.length > 0 && (
@@ -843,7 +867,6 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
                     <button
                       onClick={() => {
                         setActiveEncounterId(enc.id);
-                        setDraftRxItems([]);
                         setOverrideAlertChecked(false);
                         setTab("exam");
                       }}
@@ -894,9 +917,10 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
               <span
                 style={{ fontSize: 11, fontWeight: 800, color: "#4338ca" }}
               >
-                {activeEncounter.coverageType === "bhyt"
-                  ? `BHYT ${activeEncounter.bhytBenefitRate}%`
-                  : "Dịch vụ"}
+                {formatCoverageLabel(
+                  activeEncounter.coverageType,
+                  activeEncounter.bhytBenefitRate
+                )}
               </span>
             </div>
             <div
@@ -1269,7 +1293,7 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
                     </span>
                     <button
                       onClick={() =>
-                        setDraftRxItems((prev) =>
+                        setDraftRxItemsForActive((prev) =>
                           prev.filter((x) => x.draftId !== dr.draftId)
                         )
                       }
@@ -1466,9 +1490,7 @@ export default function PharmaHisApp({ onOpenAppById }: PharmaHisAppProps) {
                       }}
                     >
                       Mã ĐTQG: {rx.nationalRxCode} ·{" "}
-                      {rx.coverageType === "bhyt"
-                        ? `BHYT ${rx.bhytBenefitRate}%`
-                        : "Dịch vụ"}
+                      {formatCoverageLabel(rx.coverageType, rx.bhytBenefitRate)}
                     </div>
                   </div>
                   <span

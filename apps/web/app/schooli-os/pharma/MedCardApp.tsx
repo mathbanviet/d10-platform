@@ -198,11 +198,13 @@ export default function MedCardApp() {
     ctx.fillRect(0, tableY, width, 52);
     ctx.fillStyle = "#2d1e6b";
     ctx.font = "bold 20px sans-serif";
-    ctx.fillText("TÊN THUỐC & THỜI ĐIỂM", 32, tableY + 33);
-    ctx.fillText("SÁNG", 470, tableY + 33);
-    ctx.fillText("TRƯA", 590, tableY + 33);
-    ctx.fillText("CHIỀU", 705, tableY + 33);
-    ctx.fillText("TỐI", 840, tableY + 33);
+    ctx.textAlign = "left";
+    ctx.fillText("TÊN THUỐC & THỜI ĐIỂM", 32, tableY + 33, 410);
+    ctx.textAlign = "center";
+    ctx.fillText("SÁNG", 500, tableY + 33, 108);
+    ctx.fillText("TRƯA", 620, tableY + 33, 108);
+    ctx.fillText("CHIỀU", 740, tableY + 33, 108);
+    ctx.fillText("TỐI", 860, tableY + 33, 108);
 
     items.forEach((item, idx) => {
       const y = tableY + 52 + idx * rowHeight;
@@ -216,46 +218,51 @@ export default function MedCardApp() {
       ctx.lineTo(width, y + rowHeight);
       ctx.stroke();
 
+      ctx.textAlign = "left";
       ctx.fillStyle = "#251c4a";
-      ctx.font = "bold 24px sans-serif";
+      ctx.font = "bold 22px sans-serif";
       const title = item.name.trim() || `Thuốc số ${idx + 1}`;
-      ctx.fillText(title.slice(0, 34), 32, y + 38);
+      ctx.fillText(title, 32, y + 38, 410);
 
       ctx.fillStyle = "#5542c6";
       ctx.font = "bold 18px sans-serif";
-      ctx.fillText(`⏰ ${item.timing}`, 32, y + 68);
+      ctx.fillText(`⏰ ${item.timing}`, 32, y + 68, 410);
 
       if (item.note.trim()) {
         ctx.fillStyle = "#5c5282";
-        ctx.font = "17px sans-serif";
-        ctx.fillText(`Lưu ý: ${item.note.trim().slice(0, 42)}`, 32, y + 96);
+        ctx.font = "16.5px sans-serif";
+        ctx.fillText(`Lưu ý: ${item.note.trim()}`, 32, y + 96, 410);
       }
 
-      const drawSlot = (val: string, x: number) => {
+      const drawSlot = (val: string, centerX: number) => {
+        const text = val.trim() || "—";
+        ctx.textAlign = "center";
         ctx.fillStyle = val.trim() ? "#251c4a" : "#a59dc4";
-        ctx.font = val.trim() ? "bold 24px sans-serif" : "20px sans-serif";
-        ctx.fillText(val.trim() || "—", x, y + 64);
+        ctx.font = val.trim() ? "bold 20px sans-serif" : "20px sans-serif";
+        ctx.fillText(text, centerX, y + 64, 108);
       };
 
-      drawSlot(item.morning, 468);
-      drawSlot(item.noon, 588);
-      drawSlot(item.afternoon, 706);
-      drawSlot(item.evening, 832);
+      drawSlot(item.morning, 500);
+      drawSlot(item.noon, 620);
+      drawSlot(item.afternoon, 740);
+      drawSlot(item.evening, 860);
     });
 
+    ctx.textAlign = "left";
     const footerY = tableY + 52 + items.length * rowHeight;
     ctx.fillStyle = "#faf5ff";
     ctx.fillRect(24, footerY + 14, width - 48, 56);
     ctx.fillStyle = "#4b38b3";
     ctx.font = "bold 18px sans-serif";
-    ctx.fillText(`Lưu ý chung: ${generalNote.slice(0, 82)}`, 38, footerY + 48);
+    ctx.fillText(`Lưu ý chung: ${generalNote}`, 38, footerY + 48, width - 76);
 
     ctx.fillStyle = "#6b6294";
     ctx.font = "15px sans-serif";
     ctx.fillText(
       "Phiếu hướng dẫn hỗ trợ ghi nhớ • Không thay thế đơn thuốc của bác sĩ",
       36,
-      footerY + 98
+      footerY + 98,
+      width - 72
     );
 
     const link = document.createElement("a");

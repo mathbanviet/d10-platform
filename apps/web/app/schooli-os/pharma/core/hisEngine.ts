@@ -1,5 +1,51 @@
-import { SEED_CATALOG_ITEMS } from "./catalogEngine";
-import { CatalogItem, StructuredDosage } from "./types";
+import { SEED_CATALOG_ITEMS, SEED_INVENTORY_LOTS } from "./catalogEngine";
+import {
+  PosAuditLog,
+  PosInvoice,
+  PosLedgerEntry,
+  PosShift,
+} from "./posEngine";
+import { CatalogItem, InventoryLot, StructuredDosage } from "./types";
+
+export interface HisDraftRxItem {
+  draftId: string;
+  item: CatalogItem;
+  qtyBase: number;
+  dosage: StructuredDosage;
+}
+
+export interface PosLiveState {
+  lots: InventoryLot[];
+  shift: PosShift;
+  invoices: PosInvoice[];
+  ledger: PosLedgerEntry[];
+  auditLogs: PosAuditLog[];
+}
+
+export function formatLocalIsoDate(d = new Date()): string {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+export function formatLocalDateStamp(d = new Date()): string {
+  return `${String(d.getFullYear()).slice(-2)}${String(
+    d.getMonth() + 1
+  ).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+}
+
+export function formatCoverageLabel(
+  coverageType: CoverageType,
+  benefitRate = 0,
+  short = false
+): string {
+  if (coverageType === "bhyt") return `BHYT ${benefitRate}%`;
+  if (coverageType === "private_insurance") {
+    return short ? "BH tư nhân" : "Bảo hiểm tư nhân";
+  }
+  return short ? "DV" : "Dịch vụ";
+}
 
 export type CoverageType = "bhyt" | "self_pay" | "private_insurance";
 export type EncounterStatus =
@@ -154,12 +200,9 @@ export function validateBhytCardFormat(raw: string): { valid: boolean; note: str
 }
 
 export function generateNationalRxCode(seq: number): string {
-  const d = new Date();
-  const y = String(d.getFullYear()).slice(-2);
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  // Cấu trúc mô phỏng 14 ký tự: 5 ký tự mã cơ sở + 6 ký tự ngày + 3 ký tự số thứ tự
-  return `79012${y}${m}${day}${String(seq).padStart(3, "0")}`;
+  const stamp = formatLocalDateStamp();
+  // Cấu trúc mô phỏng 14 ký tự: 5 ký tự mã cơ sở + 6 ký tự ngày địa phương + 3 ký tự số thứ tự
+  return `79012${stamp}${String(seq).padStart(3, "0")}`;
 }
 
 export function getPrescriptionRemainingBase(line: PrescriptionLine): number {
@@ -250,7 +293,7 @@ export function buildAnonymousMedCardFromInvoice(
 function addDaysIso(days: number): string {
   const d = new Date();
   d.setDate(d.getDate() + days);
-  return d.toISOString().slice(0, 10);
+  return formatLocalIsoDate(d);
 }
 
 // Dữ liệu mẫu khởi tạo để kiểm thử ngay luồng HIS → POS
@@ -386,6 +429,31 @@ type StoreListener = () => void;
 class PharmaLiveStore {
   private encounters: HisEncounter[] = [...INITIAL_ENCOUNTERS];
   private prescriptions: ElectronicPrescription[] = [...INITIAL_PRESCRIPTIONS];
+  private activeEncounterId: string =
+    INITIAL_ENCOUNTERS[1]?.id ?? INITIAL_ENCOUNTERS[0]?.id ?? "";
+  private draftRxByEncounterId: Record<string, HisDraftRxItem[]> = {};
+  private posState: PosLiveState = {
+    lots: SEED_INVENTORY_LOTS.map((l) => ({ ...l })),
+    shift: {
+      id: "shift-init-1",
+      shiftCode: "CA-01",
+      cashierName: "Dược sĩ Trực quầy",
+      openedAt: new Date().toISOString(),
+      openingCash: 1000000,
+      status: "open",
+    },
+    invoices: [],
+    ledger: [],
+    auditLogs: [
+      {
+        id: "aud-open-1",
+        createdAt: new Date().toISOString(),
+        action: "OPEN_SHIFT",
+        refCode: "CA-01",
+        summary: "Mở ca quầy thuốc · Tiền mặt đầu két 1.000.000₫",
+      },
+    ],
+  };
   private pendingPosRxId: string | null = null;
   private pendingMedCardDraft: AnonymousMedCardDraft | null = null;
   private pendingCalcDraft: AnonymousCalcDraft | null = null;
@@ -408,6 +476,36 @@ class PharmaLiveStore {
 
   getPrescriptions(): ElectronicPrescription[] {
     return this.prescriptions;
+  }
+
+  getActiveEncounterId(): string {
+    return this.activeEncounterId;
+  }
+
+  setActiveEncounterId(id: string) {
+    this.activeEncounterId = id;
+    this.emit();
+  }
+
+  getDraftRxItems(encounterId: string): HisDraftRxItem[] {
+    return this.draftRxByEncounterId[encounterId] ?? [];
+  }
+
+  setDraftRxItems(encounterId: string, items: HisDraftRxItem[]) {
+    this.draftRxByEncounterId = {
+      ...this.draftRxByEncounterId,
+      [encounterId]: items,
+    };
+    this.emit();
+  }
+
+  getPosState(): PosLiveState {
+    return this.posState;
+  }
+
+  updatePosState(patch: Partial<PosLiveState>) {
+    this.posState = { ...this.posState, ...patch };
+    this.emit();
   }
 
   getPendingPosRxId(): string | null {
@@ -470,6 +568,13 @@ class PharmaLiveStore {
     if (target.status === "cancelled") {
       return { ok: false, error: "Đơn thuốc đã bị hủy, không thể cấp phát." };
     }
+    const todayIso = formatLocalIsoDate();
+    if (target.validUntil && target.validUntil < todayIso) {
+      return {
+        ok: false,
+        error: `Đơn thuốc ${target.rxCode} đã quá hạn hiệu lực (${target.validUntil}), không thể cấp phát.`,
+      };
+    }
 
     for (const line of target.items) {
       const addQty = dispensedBaseByItemId[line.itemId] ?? 0;
@@ -529,6 +634,13 @@ class PharmaLiveStore {
     this.prescriptions = this.prescriptions.map((p) =>
       p.id === rxId ? { ...p, items: updatedItems, status: nextStatus } : p
     );
+    if (nextStatus !== "fully_dispensed") {
+      this.encounters = this.encounters.map((enc) =>
+        enc.id === target.encounterId && enc.status === "completed"
+          ? { ...enc, status: "prescribed" }
+          : enc
+      );
+    }
     this.emit();
   }
 }

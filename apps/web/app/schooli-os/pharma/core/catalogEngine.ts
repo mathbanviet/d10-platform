@@ -108,9 +108,19 @@ export function evaluateCartSafety(
 ): ClinicalSafetyAlert[] {
   const alerts: ClinicalSafetyAlert[] = [];
 
+  // Khử trùng lặp theo item.id khi cùng 1 thuốc xuất hiện ở nhiều dòng giỏ (khác đơn vị)
+  const uniqueItems: CatalogItem[] = [];
+  const seenItemIds = new Set<string>();
+  for (const item of items) {
+    if (!seenItemIds.has(item.id)) {
+      seenItemIds.add(item.id);
+      uniqueItems.push(item);
+    }
+  }
+
   // 1. Trùng hoạt chất (Ingredient Duplication)
   const ingredientMap = new Map<string, { innName: string; itemIds: Set<string>; tradeNames: Set<string> }>();
-  for (const item of items) {
+  for (const item of uniqueItems) {
     for (const ing of item.ingredients) {
       const key = ing.ingredientId;
       const existing = ingredientMap.get(key) ?? {
@@ -135,20 +145,22 @@ export function evaluateCartSafety(
     }
   }
 
-  // 2. Kiểm tra dị ứng
+  // 2. Kiểm tra dị ứng (yêu cầu từ khóa tối thiểu 2 ký tự; 2 ký tự khớp nguyên từ để tránh báo giả)
   const normalizedAllergies = patientAllergyKeywords
     .map((k) => k.trim().toLowerCase())
-    .filter(Boolean);
+    .filter((k) => k.length >= 2);
 
   if (normalizedAllergies.length > 0) {
-    for (const item of items) {
-      const matchedIng = item.ingredients.find((ing) =>
-        normalizedAllergies.some(
-          (kw) =>
-            ing.innName.toLowerCase().includes(kw) ||
-            kw.includes(ing.innName.toLowerCase())
-        )
-      );
+    for (const item of uniqueItems) {
+      const matchedIng = item.ingredients.find((ing) => {
+        const innLower = ing.innName.toLowerCase();
+        const innTokens = innLower.split(/[\s/+,-]+/).filter(Boolean);
+        return normalizedAllergies.some((kw) =>
+          kw.length === 2
+            ? innTokens.includes(kw)
+            : innLower.includes(kw) || kw.includes(innLower)
+        );
+      });
       if (matchedIng) {
         alerts.push({
           severity: "danger",
@@ -161,7 +173,7 @@ export function evaluateCartSafety(
   }
 
   // 3. Phân nhóm kiểm soát & bảo quản
-  for (const item of items) {
+  for (const item of uniqueItems) {
     if (
       item.controlClass === "narcotic" ||
       item.controlClass === "psychotropic" ||

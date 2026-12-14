@@ -236,10 +236,14 @@ export function evaluatePosCart(
     Math.max(0, Number.isFinite(rawDiscount) ? Math.round(rawDiscount) : 0)
   );
   const grandTotal = Math.max(0, subtotal - safeDiscount);
-  const vatIncludedTotal = evaluatedLines.reduce(
+  const rawVatIncludedTotal = evaluatedLines.reduce(
     (sum, l) => sum + l.vatIncluded,
     0
   );
+  const vatIncludedTotal =
+    subtotal > 0
+      ? Math.round(rawVatIncludedTotal * (grandTotal / subtotal))
+      : 0;
 
   const safetyAlerts = evaluateCartSafety(itemsInCart, allergyKeywords);
   const hasShortage = evaluatedLines.some(
@@ -289,8 +293,11 @@ export function commitPosSale(params: {
     sequenceNumber,
   } = params;
 
-  const nowIso = new Date().toISOString();
-  const datePart = nowIso.slice(2, 10).replace(/-/g, "");
+  const now = new Date();
+  const nowIso = now.toISOString();
+  const datePart = `${String(now.getFullYear()).slice(-2)}${String(
+    now.getMonth() + 1
+  ).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
   const invoiceNo = `HD-${datePart}-${String(sequenceNumber).padStart(4, "0")}`;
   const invoiceId = `inv-${Date.now()}-${sequenceNumber}`;
 

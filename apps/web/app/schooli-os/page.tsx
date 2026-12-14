@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./schooli-os.module.css";
 import BuiltinApps from "./BuiltinApps";
 import InstallCenter from "./InstallCenter";
+import { d10GameStore, getArenaRankInfo } from "./games/gameStore";
 import {
   DEVICE_MODELS,
   DeviceModel,
@@ -121,6 +122,25 @@ export default function SchooliOSPage() {
   const [islandOpen, setIslandOpen] = useState<boolean>(false);
   const [pomoRunning, setPomoRunning] = useState<boolean>(false);
   const [pomoSeconds, setPomoSeconds] = useState<number>(25 * 60);
+  const [gameSummary, setGameSummary] = useState<{
+    rankLabel: string;
+    lp: number;
+    coins: number;
+  }>({ rankLabel: "🥈 Bạc", lp: 140, coins: 280 });
+
+  useEffect(() => {
+    const syncGame = () => {
+      const p = d10GameStore.getProfile();
+      const rk = getArenaRankInfo(p.stats.arenaPoints);
+      setGameSummary({
+        rankLabel: `${rk.badge} ${rk.tierName}`,
+        lp: p.stats.arenaPoints,
+        coins: p.coins,
+      });
+    };
+    syncGame();
+    return d10GameStore.subscribe(syncGame);
+  }, []);
 
   // Đồng hồ
   const [timeText, setTimeText] = useState<string>("09:41");
@@ -148,7 +168,13 @@ export default function SchooliOSPage() {
   useEffect(() => {
     if (!pomoRunning) return;
     const t = setInterval(() => {
-      setPomoSeconds((prev) => (prev > 0 ? prev - 1 : 0));
+      setPomoSeconds((prev) => {
+        if (prev <= 1) {
+          setPomoRunning(false);
+          return 0;
+        }
+        return prev - 1;
+      });
     }, 1000);
     return () => clearInterval(t);
   }, [pomoRunning]);
@@ -263,10 +289,17 @@ export default function SchooliOSPage() {
             <div className={styles.widgetBig}>Toán 12</div>
             <span className={styles.widgetSub}>18:00 · Schooli Meet · Phòng A2</span>
           </div>
-          <div className={styles.widgetCard}>
-            <span className={styles.widgetLabel}>🔥 Daily Streak</span>
-            <div className={styles.widgetBig}>5 Ngày</div>
-            <span className={styles.widgetSub}>490 EXP · Sẵn sàng thử thách 5&apos;</span>
+          <div
+            className={styles.widgetCard}
+            onClick={() => openAppById("d10-games")}
+            style={{ cursor: "pointer" }}
+            title="Mở D10 Game Center"
+          >
+            <span className={styles.widgetLabel}>🎮 Top Thách Đấu · Games</span>
+            <div className={styles.widgetBig}>{gameSummary.rankLabel}</div>
+            <span className={styles.widgetSub}>
+              {gameSummary.lp} LP · 🪙 {gameSummary.coins} Xu chung
+            </span>
           </div>
         </>
       );
@@ -323,14 +356,14 @@ export default function SchooliOSPage() {
       return (
         <>
           <div className={styles.widgetCard}>
-            <span className={styles.widgetLabel}>💊 Chế độ Ẩn danh</span>
-            <div className={styles.widgetBig}>Local</div>
-            <span className={styles.widgetSub}>Không lưu thông tin bệnh nhân</span>
+            <span className={styles.widgetLabel}>🏥 Liên thông HIS ↔ POS</span>
+            <div className={styles.widgetBig}>FEFO · BHYT</div>
+            <span className={styles.widgetSub}>Kê đơn ICD-10, trừ lô &amp; chốt ca</span>
           </div>
           <div className={styles.widgetCard}>
-            <span className={styles.widgetLabel}>⚗️ Công cụ nhanh</span>
-            <div className={styles.widgetBig}>CrCl · Liều</div>
-            <span className={styles.widgetSub}>Mở Pharma Calc hoặc Phiếu thuốc</span>
+            <span className={styles.widgetLabel}>⚗️ Ẩn danh Zero-PII</span>
+            <div className={styles.widgetBig}>Calc · Phiếu</div>
+            <span className={styles.widgetSub}>CrCl, chỉnh liều &amp; thẻ uống thuốc</span>
           </div>
         </>
       );
@@ -489,7 +522,12 @@ export default function SchooliOSPage() {
                       className={styles.islandMiniBtn}
                       onClick={(e) => {
                         e.stopPropagation();
-                        setPomoRunning((prev) => !prev);
+                        setPomoRunning((prev) => {
+                          if (!prev && pomoSeconds === 0) {
+                            setPomoSeconds(25 * 60);
+                          }
+                          return !prev;
+                        });
                       }}
                     >
                       {pomoRunning ? "Tạm dừng" : "Tập trung 25'"}

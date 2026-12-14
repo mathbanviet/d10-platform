@@ -1,25 +1,22 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import {
-  SEED_CATALOG_ITEMS,
-  SEED_INVENTORY_LOTS,
-} from "./core/catalogEngine";
+import { SEED_CATALOG_ITEMS } from "./core/catalogEngine";
 import {
   ElectronicPrescription,
+  PosLiveState,
   buildAnonymousMedCardFromInvoice,
   calculateBhytCoverageSplit,
+  formatCoverageLabel,
   getPrescriptionRemainingBase,
   pharmaLiveStore,
 } from "./core/hisEngine";
-import { CatalogItem, InventoryLot } from "./core/types";
+import { CatalogItem } from "./core/types";
 import {
   PaymentMethod,
   PosAuditLog,
   PosCartLine,
   PosInvoice,
-  PosLedgerEntry,
-  PosShift,
   commitPosSale,
   evaluatePosCart,
   formatVnd,
@@ -86,9 +83,12 @@ export default function PharmaPosApp({ onOpenAppById }: PharmaPosAppProps) {
   const [mainTab, setMainTab] = useState<PosMainTab>("sell");
   const [invSubTab, setInvSubTab] = useState<InvSubTab>("lots");
 
-  // Danh mục & Kho Lô (khởi tạo từ Seed Chặng 1)
+  // Danh mục & Trạng thái POS đồng bộ qua pharmaLiveStore (không mất khi chuyển app)
   const [catalog] = useState<CatalogItem[]>(SEED_CATALOG_ITEMS);
-  const [lots, setLots] = useState<InventoryLot[]>(SEED_INVENTORY_LOTS);
+  const [posState, setPosState] = useState<PosLiveState>(() =>
+    pharmaLiveStore.getPosState()
+  );
+  const { lots, shift, invoices, ledger, auditLogs } = posState;
 
   // Liên thông đơn thuốc điện tử từ Schooli HIS (Chặng 3)
   const [hisPrescriptions, setHisPrescriptions] = useState<
@@ -96,15 +96,6 @@ export default function PharmaPosApp({ onOpenAppById }: PharmaPosAppProps) {
   >(() => pharmaLiveStore.getPrescriptions());
   const [activeRxId, setActiveRxId] = useState<string | null>(null);
 
-  // Ca làm việc hiện tại
-  const [shift, setShift] = useState<PosShift>(() => ({
-    id: "shift-init-1",
-    shiftCode: "CA-01",
-    cashierName: "Dược sĩ Trực quầy",
-    openedAt: new Date().toISOString(),
-    openingCash: 1000000,
-    status: "open",
-  }));
   const [newOpeningCash, setNewOpeningCash] = useState<string>("1000000");
   const [countedCashInput, setCountedCashInput] = useState<string>("");
   const [varianceNote, setVarianceNote] = useState<string>("");
@@ -125,19 +116,6 @@ export default function PharmaPosApp({ onOpenAppById }: PharmaPosAppProps) {
   const [qrBank, setQrBank] = useState<string>("VCB");
   const [qrAccount, setQrAccount] = useState<string>("");
   const [qrAccountName, setQrAccountName] = useState<string>("");
-
-  // Hóa đơn, Sổ cái kho & Nhật ký kiểm toán bất biến
-  const [invoices, setInvoices] = useState<PosInvoice[]>([]);
-  const [ledger, setLedger] = useState<PosLedgerEntry[]>([]);
-  const [auditLogs, setAuditLogs] = useState<PosAuditLog[]>(() => [
-    {
-      id: "aud-open-1",
-      createdAt: new Date().toISOString(),
-      action: "OPEN_SHIFT",
-      refCode: "CA-01",
-      summary: "Mở ca quầy thuốc · Tiền mặt đầu két 1.000.000₫",
-    },
-  ]);
 
   // Hủy hóa đơn (Void)
   const [voidTargetId, setVoidTargetId] = useState<string | null>(null);
@@ -215,6 +193,7 @@ export default function PharmaPosApp({ onOpenAppById }: PharmaPosAppProps) {
 
     return pharmaLiveStore.subscribe(() => {
       setHisPrescriptions([...pharmaLiveStore.getPrescriptions()]);
+      setPosState({ ...pharmaLiveStore.getPosState() });
       syncPendingRx();
     });
   }, [loadPrescriptionToCart]);
@@ -267,27 +246,43 @@ export default function PharmaPosApp({ onOpenAppById }: PharmaPosAppProps) {
     [cart, catalog, lots, discountInput, allergyKeywords]
   );
 
-  // Tách BHYT chi trả & bệnh nhân đồng chi trả khi gắn đơn từ HIS
+  const rxItemIds = useMemo(
+    () => new Set(activeRx?.items.map((i) => i.itemId) ?? []),
+    [activeRx]
+  );
+
+  // Tách BHYT chi trả & bệnh nhân đồng chi trả (chỉ áp BHYT cho các thuốc thuộc đơn HIS đang gắn)
   const bhytSplit = useMemo(() => {
     if (!activeRx) {
       return {
         bhytCoveredAmount: 0,
+        appliedDiscount: evaluation.discountAmount,
         patientPayableAmount: evaluation.grandTotal,
       };
     }
+    const rxLines = evaluation.lines.filter((l) => rxItemIds.has(l.item.id));
     const split = calculateBhytCoverageSplit(
-      evaluation.lines.map((l) => ({ item: l.item, lineTotal: l.lineTotal })),
+      rxLines.map((l) => ({ item: l.item, lineTotal: l.lineTotal })),
       activeRx.coverageType,
       activeRx.bhytBenefitRate
     );
+    const preDiscountPatientPayable = Math.max(
+      0,
+      evaluation.subtotal - split.bhytCoveredAmount
+    );
+    const appliedDiscount = Math.min(
+      preDiscountPatientPayable,
+      evaluation.discountAmount
+    );
     return {
       bhytCoveredAmount: split.bhytCoveredAmount,
+      appliedDiscount,
       patientPayableAmount: Math.max(
         0,
-        split.patientPayableAmount - evaluation.discountAmount
+        preDiscountPatientPayable - appliedDiscount
       ),
     };
-  }, [activeRx, evaluation]);
+  }, [activeRx, rxItemIds, evaluation]);
 
   // Kiểm tra nhanh các dòng vượt hạn mức còn lại trên đơn HIS (nếu đang gắn đơn)
   const rxLimitViolations = useMemo(() => {
@@ -312,7 +307,7 @@ export default function PharmaPosApp({ onOpenAppById }: PharmaPosAppProps) {
   // Tự reset ô xác nhận cảnh báo lâm sàng khi nội dung giỏ hoặc dị ứng thay đổi
   useEffect(() => {
     setClinicalConfirmed(false);
-  }, [cart.length, allergyText, activeRxId]);
+  }, [cart, allergyText, activeRxId]);
 
   const shiftReport = useMemo(
     () =>
@@ -464,6 +459,10 @@ export default function PharmaPosApp({ onOpenAppById }: PharmaPosAppProps) {
   };
 
   const payableAmount = bhytSplit.patientPayableAmount;
+  const hasTypedCash = cashReceivedInput.trim().length > 0;
+  const cashTyped = parseMoneyInput(cashReceivedInput);
+  const isCashInsufficient =
+    paymentMethod === "cash" && hasTypedCash && cashTyped < payableAmount;
 
   const handleCheckout = (shouldPrint: boolean) => {
     if (shift.status !== "open") {
@@ -482,6 +481,12 @@ export default function PharmaPosApp({ onOpenAppById }: PharmaPosAppProps) {
       showToast(rxLimitViolations[0] ?? "Số lượng vượt hạn mức đơn thuốc.");
       return;
     }
+    if (isCashInsufficient) {
+      showToast(
+        `Tiền khách đưa chưa đủ (còn thiếu ${formatVnd(payableAmount - cashTyped)}).`
+      );
+      return;
+    }
     if (evaluation.hasCriticalClinicalAlert && !clinicalConfirmed) {
       showToast(
         "Cần tick xác nhận đã rà soát cảnh báo lâm sàng trước khi thanh toán."
@@ -493,6 +498,7 @@ export default function PharmaPosApp({ onOpenAppById }: PharmaPosAppProps) {
     if (activeRx) {
       const dispensedByItemId: Record<string, number> = {};
       for (const l of evaluation.lines) {
+        if (!rxItemIds.has(l.item.id)) continue;
         dispensedByItemId[l.item.id] =
           (dispensedByItemId[l.item.id] ?? 0) + l.baseQty;
       }
@@ -508,14 +514,29 @@ export default function PharmaPosApp({ onOpenAppById }: PharmaPosAppProps) {
 
     const cashVal =
       paymentMethod === "cash"
-        ? Math.max(payableAmount, parseMoneyInput(cashReceivedInput))
+        ? hasTypedCash
+          ? cashTyped
+          : payableAmount
         : undefined;
 
-    // Truyền grandTotal = số tiền khách thực trả sau BHYT để tiền thối & chốt ca khớp chính xác
+    const netRatio =
+      evaluation.subtotal > 0
+        ? Math.max(0, evaluation.subtotal - bhytSplit.appliedDiscount) /
+          evaluation.subtotal
+        : 0;
+    const rawVatTotal = evaluation.lines.reduce(
+      (sum, l) => sum + l.vatIncluded,
+      0
+    );
+    const adjustedVatIncludedTotal = Math.round(rawVatTotal * netRatio);
+
+    // Truyền grandTotal = số tiền khách thực trả sau BHYT & discount khớp công thức hóa đơn
     const result = commitPosSale({
       evaluation: {
         ...evaluation,
+        discountAmount: bhytSplit.appliedDiscount,
         grandTotal: payableAmount,
+        vatIncludedTotal: adjustedVatIncludedTotal,
       },
       lots,
       shift,
@@ -539,14 +560,17 @@ export default function PharmaPosApp({ onOpenAppById }: PharmaPosAppProps) {
         }
       : result.auditLog;
 
-    setLots(result.updatedLots);
-    setInvoices((prev) => [enrichedInvoice, ...prev]);
-    setLedger((prev) => [...result.ledgerEntries, ...prev]);
-    setAuditLogs((prev) => [enrichedAuditLog, ...prev]);
+    pharmaLiveStore.updatePosState({
+      lots: result.updatedLots,
+      invoices: [enrichedInvoice, ...invoices],
+      ledger: [...result.ledgerEntries, ...ledger],
+      auditLogs: [enrichedAuditLog, ...auditLogs],
+    });
     setLastCompletedInvoice(enrichedInvoice);
 
     setCart([]);
     setActiveRxId(null);
+    setAllergyText("");
     setDiscountInput("");
     setCashReceivedInput("");
     setClinicalConfirmed(false);
@@ -582,10 +606,12 @@ export default function PharmaPosApp({ onOpenAppById }: PharmaPosAppProps) {
       pharmaLiveStore.revertRxDispense(targetInv.rxId, revertMap);
     }
 
-    setInvoices(res.updatedInvoices);
-    setLots(res.updatedLots);
-    setLedger((prev) => [...res.ledgerEntries, ...prev]);
-    setAuditLogs((prev) => [res.auditLog, ...prev]);
+    pharmaLiveStore.updatePosState({
+      invoices: res.updatedInvoices,
+      lots: res.updatedLots,
+      ledger: [...res.ledgerEntries, ...ledger],
+      auditLogs: [res.auditLog, ...auditLogs],
+    });
     if (lastCompletedInvoice?.id === voidTargetId) {
       setLastCompletedInvoice(null);
     }
@@ -614,24 +640,26 @@ export default function PharmaPosApp({ onOpenAppById }: PharmaPosAppProps) {
     }
 
     const nowIso = new Date().toISOString();
-    setShift((prev) => ({
-      ...prev,
-      closedAt: nowIso,
-      countedCash: shiftReport.countedCash ?? 0,
-      varianceNote: varianceNote.trim() || undefined,
-      status: "closed",
-    }));
-    setAuditLogs((prev) => [
-      {
-        id: `aud-close-${Date.now()}`,
-        createdAt: nowIso,
-        action: "CLOSE_SHIFT",
-        refCode: shift.shiftCode,
-        summary: `Chốt ca ${shift.shiftCode} · DT ${formatVnd(shiftReport.totalRevenue)} · Chênh lệch TM ${formatVnd(shiftReport.variance ?? 0)}`,
-        reason: varianceNote.trim() || "Khớp quỹ",
+    pharmaLiveStore.updatePosState({
+      shift: {
+        ...shift,
+        closedAt: nowIso,
+        countedCash: shiftReport.countedCash ?? 0,
+        varianceNote: varianceNote.trim() || undefined,
+        status: "closed",
       },
-      ...prev,
-    ]);
+      auditLogs: [
+        {
+          id: `aud-close-${Date.now()}`,
+          createdAt: nowIso,
+          action: "CLOSE_SHIFT",
+          refCode: shift.shiftCode,
+          summary: `Chốt ca ${shift.shiftCode} · DT ${formatVnd(shiftReport.totalRevenue)} · Chênh lệch TM ${formatVnd(shiftReport.variance ?? 0)}`,
+          reason: varianceNote.trim() || "Khớp quỹ",
+        },
+        ...auditLogs,
+      ],
+    });
     showToast(`Đã chốt ca ${shift.shiftCode}.`);
   };
 
@@ -642,30 +670,31 @@ export default function PharmaPosApp({ onOpenAppById }: PharmaPosAppProps) {
     ).padStart(2, "0")}`;
     const nowIso = new Date().toISOString();
 
-    setShift({
-      id: `shift-${Date.now()}`,
-      shiftCode: nextCode,
-      cashierName: "Dược sĩ Trực quầy",
-      openedAt: nowIso,
-      openingCash: opening,
-      status: "open",
+    pharmaLiveStore.updatePosState({
+      shift: {
+        id: `shift-${Date.now()}`,
+        shiftCode: nextCode,
+        cashierName: "Dược sĩ Trực quầy",
+        openedAt: nowIso,
+        openingCash: opening,
+        status: "open",
+      },
+      auditLogs: [
+        {
+          id: `aud-open-${Date.now()}`,
+          createdAt: nowIso,
+          action: "OPEN_SHIFT",
+          refCode: nextCode,
+          summary: `Mở ca ${nextCode} · Tiền mặt đầu két ${formatVnd(opening)}`,
+        },
+        ...auditLogs,
+      ],
     });
     setCountedCashInput("");
     setVarianceNote("");
-    setAuditLogs((prev) => [
-      {
-        id: `aud-open-${Date.now()}`,
-        createdAt: nowIso,
-        action: "OPEN_SHIFT",
-        refCode: nextCode,
-        summary: `Mở ca ${nextCode} · Tiền mặt đầu két ${formatVnd(opening)}`,
-      },
-      ...prev,
-    ]);
     showToast(`Đã mở ${nextCode}.`);
   };
 
-  const cashTyped = parseMoneyInput(cashReceivedInput);
   const previewChange =
     paymentMethod === "cash" && cashTyped > payableAmount
       ? cashTyped - payableAmount
@@ -684,6 +713,7 @@ export default function PharmaPosApp({ onOpenAppById }: PharmaPosAppProps) {
   const checkoutDisabled =
     evaluation.hasShortage ||
     rxLimitViolations.length > 0 ||
+    isCashInsufficient ||
     (evaluation.hasCriticalClinicalAlert && !clinicalConfirmed);
 
   return (
@@ -940,9 +970,11 @@ export default function PharmaPosApp({ onOpenAppById }: PharmaPosAppProps) {
                     }}
                   >
                     {rx.rxCode} ({rx.patientRefCode} ·{" "}
-                    {rx.coverageType === "bhyt"
-                      ? `BHYT ${rx.bhytBenefitRate}%`
-                      : "DV"}
+                    {formatCoverageLabel(
+                      rx.coverageType,
+                      rx.bhytBenefitRate,
+                      true
+                    )}
                     )
                   </button>
                 ))}
@@ -1286,7 +1318,8 @@ export default function PharmaPosApp({ onOpenAppById }: PharmaPosAppProps) {
                               ({line.item.strengthText})
                             </span>
                             {line.item.isBhytCovered &&
-                              activeRx?.coverageType === "bhyt" && (
+                              activeRx?.coverageType === "bhyt" &&
+                              rxItemIds.has(line.item.id) && (
                                 <span
                                   style={{
                                     marginLeft: 6,
@@ -1626,10 +1659,18 @@ export default function PharmaPosApp({ onOpenAppById }: PharmaPosAppProps) {
                         color: "#2d1e6b",
                       }}
                     >
-                      Tiền thối:{" "}
-                      <span style={{ color: "#16a34a" }}>
-                        {formatVnd(previewChange)}
-                      </span>
+                      {isCashInsufficient ? (
+                        <span style={{ color: "#b91c1c" }}>
+                          Thiếu {formatVnd(payableAmount - cashTyped)}
+                        </span>
+                      ) : (
+                        <>
+                          Tiền thối:{" "}
+                          <span style={{ color: "#16a34a" }}>
+                            {formatVnd(previewChange)}
+                          </span>
+                        </>
+                      )}
                     </div>
                   </div>
                   <div

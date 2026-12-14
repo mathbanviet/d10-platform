@@ -25,6 +25,7 @@ export type BuiltinAppId =
   | "pharma-pos"
   | "pharma-calc"
   | "med-card"
+  | "d10-games"
   | "phone"
   | "social"
   | "youtube"
@@ -291,6 +292,20 @@ export const OS_APPS: OSAppItem[] = [
     route: "/ichat",
     badge: "AI",
     roles: ["student", "teacher", "parent", "manager", "general", "pharma"],
+    category: "schooli",
+    page: 1,
+  },
+  {
+    id: "d10-games",
+    name: "D10 Game Center · 7 Tựa Game",
+    shortName: "D10 Games",
+    subtitle: "Crush · Royale · Studio · Craft · Squad 4v4 · Arena + Pass",
+    icon: "🎮",
+    gradient: "linear-gradient(135deg, #ec4899, #6366f1)",
+    type: "builtin",
+    builtinId: "d10-games",
+    badge: "HOT",
+    roles: ["student", "teacher", "parent", "manager", "general"],
     category: "schooli",
     page: 1,
   },
