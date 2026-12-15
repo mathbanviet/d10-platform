@@ -535,6 +535,65 @@ export function getPresetExamPacks(): ExamPresetPack[] {
         },
       ],
     },
+    {
+      id: "pack-ngu-van-thpt-10-12-kntt",
+      title: "Đề luyện Đọc hiểu & Lí luận Ngữ văn THPT (Lớp 10–12 KNTT) — Chuẩn TN THPT từ năm 2026",
+      subject: "Ngữ văn",
+      grade: "Lớp 10–12",
+      durationMinutes: 15,
+      questions: [
+        {
+          id: "nv1012-1",
+          prompt: "[Ngữ văn 10] Nhân vật trung tâm của thể loại Sử thi mang đặc trưng nổi bật nào?",
+          options: [
+            "Người anh hùng phi thường đại diện cho lí tưởng, sức mạnh của cộng đồng",
+            "Các loài vật được nhân hóa để răn dạy đạo lí ngắn gọn",
+            "Nhân vật bi kịch luôn giằng xé trong không gian gia đình hiện đại",
+            "Người kể chuyện xưng 'tôi' ghi chép nhật kí cá nhân",
+          ],
+          correctIndex: 0,
+          explanation: "Nhân vật anh hùng sử thi đại diện cho ý chí và danh dự chung của cả cộng đồng.",
+        },
+        {
+          id: "nv1012-2",
+          prompt: "[Ngữ văn 11] Kiểu người kể chuyện ngôi thứ ba biết mọi sự việc và đi sâu vào nội tâm tất cả nhân vật gọi là:",
+          options: [
+            "Người kể chuyện toàn tri",
+            "Người kể chuyện hạn tri",
+            "Người kể chuyện nhân chứng",
+            "Người kể chuyện ngôi thứ nhất",
+          ],
+          correctIndex: 0,
+          explanation: "Người kể chuyện toàn tri bao quát toàn bộ không gian, thời gian và nội tâm các nhân vật.",
+        },
+        {
+          id: "nv1012-3",
+          prompt: "[Ngữ văn 12] Cụm từ 'Hạnh phúc của một tang gia' sử dụng biện pháp tu từ nào là nổi bật nhất?",
+          options: ["Nghịch ngữ", "Nhân hóa", "Hoán dụ", "So sánh"],
+          correctIndex: 0,
+          explanation: "Kết hợp hai khái niệm đối lập ('hạnh phúc' – 'tang gia') tạo nên Nghịch ngữ châm biếm.",
+        },
+        {
+          id: "nv1012-4",
+          prompt: "[Ngữ văn 12] Theo cấu trúc đề thi Tốt nghiệp THPT từ năm 2025–2026, tỉ lệ điểm giữa Phần Đọc hiểu và Phần Viết là:",
+          options: ["4,0 điểm – 6,0 điểm", "3,0 điểm – 7,0 điểm", "5,0 điểm – 5,0 điểm", "2,0 điểm – 8,0 điểm"],
+          correctIndex: 0,
+          explanation: "Cấu trúc mới gồm Phần I Đọc hiểu (4,0 điểm, ngữ liệu ngoài SGK) và Phần II Viết (6,0 điểm).",
+        },
+        {
+          id: "nv1012-5",
+          prompt: "[Ngữ văn 12] Thể loại phóng sự và hồi kí đều có điểm chung cốt lõi nào về tính chất thông tin?",
+          options: [
+            "Tính xác thực cao, gắn với người thật – việc thật và thời gian, địa điểm cụ thể",
+            "Hoàn toàn hư cấu bằng trí tưởng tượng kì ảo, hoang đường",
+            "Chỉ viết bằng văn vần theo luật bằng trắc chặt chẽ",
+            "Bắt buộc có xung đột kịch và lời thoại sân khấu",
+          ],
+          correctIndex: 0,
+          explanation: "Phóng sự và hồi kí thuộc nhóm thể loại Kí — đề cao tính xác thực của sự kiện, con người.",
+        },
+      ],
+    },
   ];
 }
 

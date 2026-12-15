@@ -14,6 +14,7 @@ import { PHYSICS_THPT_DRIVE_CATALOG } from "./physicsThptDriveCatalog";
 import { CHEMISTRY_THPT_DRIVE_CATALOG } from "./chemistryThptDriveCatalog";
 import { BIOLOGY_THPT_DRIVE_CATALOG } from "./biologyThptDriveCatalog";
 import { LITERATURE_THCS_DRIVE_CATALOG } from "./literatureThcsDriveCatalog";
+import { LITERATURE_THPT_DRIVE_CATALOG } from "./literatureThptDriveCatalog";
 
 // ============================================================================
 // MMP 2.0 KNOWLEDGE MESH & GENERATIVE UI TYPES (DATA-FIRST + OOP)
@@ -2473,6 +2474,188 @@ export const QUANTUM_MESH_NODES: readonly BaseQuantumNode[] = [
         "Song thất (hai câu 7 tiếng) nối tiếp bởi lục bát (một câu 6 tiếng và một câu 8 tiếng) ⇒ 7 – 7 – 6 – 8.",
       followUpPrompt:
         "Tạo giúp mình 1 đề đọc hiểu Ngữ văn 9 (ngữ liệu ngoài SGK) kèm đáp án chuẩn và gợi ý viết đoạn nghị luận xã hội 200 chữ thi vào 10.",
+    },
+  }),
+
+  // ==================== BỔ SUNG CHUYÊN ĐỀ NGỮ VĂN THPT 10–12 TỪ KHO NGU_VAN_THPT_SGK_SBT ====================
+  new SubjectTopicNode({
+    id: "lit-10-than-thoai-su-thi-tho-truyen-nghi-luan",
+    subject: "Ngữ văn",
+    grades: ["10"],
+    title: "Ngữ văn 10 KNTT: Thần thoại – Sử thi, Thơ ca – Sân khấu dân gian & Viết bài phân tích tác phẩm",
+    summary:
+      "Trọn bộ kiến thức Ngữ văn Lớp 10 thống nhất từ năm 2026: Đặc trưng Thần thoại – Sử thi (không gian vũ trụ, nhân vật anh hùng cộng đồng), Vẻ đẹp thơ ca (nhân vật trữ tình, vần nhịp, hình ảnh), Nghệ thuật Chèo/Tuồng, Sửa lỗi dùng từ – lỗi trật tự từ – lỗi liên kết đoạn văn và kỹ năng viết bài nghị luận phân tích, đánh giá một tác phẩm truyện/thơ.",
+    keywords: [
+      "ngu van 10",
+      "van 10",
+      "than thoai",
+      "su thi",
+      "nhan vat tru tinh",
+      "cheo tuong",
+      "loi dung tu",
+      "loi trat tu tu",
+      "phan tich tac pham",
+      "nghi luan van hoc 10",
+    ],
+    formulaHints: [
+      "Thần thoại: Giải thích nguồn gốc vũ trụ/tự nhiên bằng trí tưởng tượng hoang đường; Sử thi: Ca ngợi người anh hùng đại diện cho sức mạnh và danh dự của cả cộng đồng",
+      "Cấu trúc bài Phân tích – Đánh giá một tác phẩm truyện (Lớp 10): Mở bài (tác phẩm + chủ đề) → Thân bài (Chủ đề & tình huống → Phân tích nhân vật/chi tiết tiêu biểu → Đánh giá nghệ thuật kể chuyện) → Kết bài",
+      "Sửa lỗi tiếng Việt trọng tâm: Lỗi lặp từ, lẫn lộn từ gần âm (VD: 'bàng quan' vs 'bàng quang'), sai trật tự từ làm mờ nghĩa câu",
+    ],
+    pitfalls: [
+      "Nhầm 'nhân vật trữ tình' trong thơ (hình tượng bộc lộ cảm xúc trực tiếp trong bài thơ) với nhân vật trong truyện tự sự",
+      "Viết bài phân tích tác phẩm văn học nhưng chỉ tóm tắt lại cốt truyện mà thiếu đánh giá nét đặc sắc về hình thức nghệ thuật",
+    ],
+    workedExample: {
+      problem:
+        "Phát hiện và sửa lỗi dùng từ trong câu: 'Nhờ có tinh thần cứu chữa tận tình, bệnh nhân đã qua cơn nguy kịch một cách yếu điểm.'",
+      steps: [
+        "Xác định lỗi: Dùng sai nghĩa từ Hán Việt 'yếu điểm' ('yếu điểm' nghĩa là điểm quan trọng bậc nhất, không phải 'điểm yếu' hay 'nguy hiểm', và ở đây ngữ cảnh hoàn toàn không hợp).",
+        "Đề xuất sửa câu tự nhiên, chuẩn xác: 'Nhờ được bác sĩ cứu chữa tận tình, bệnh nhân đã vượt qua cơn nguy kịch.'",
+      ],
+      finalAnswer: "Lỗi dùng sai nghĩa từ 'yếu điểm' → lược bỏ/thay bằng diễn đạt chuẩn xác.",
+    },
+    faqs: [
+      {
+        q: "Làm thế nào phân biệt nhanh Thần thoại và Sử thi trong đề đọc hiểu Ngữ văn 10?",
+        a: "Thần thoại thường ngắn, kể về các vị thần khai thiên lập địa; Sử thi có quy mô đồ sộ, lời văn trang trọng giàu so sánh phóng đại, ca ngợi chiến công của người anh hùng bộ tộc/cộng đồng.",
+      },
+    ],
+    driveResources: LITERATURE_THPT_DRIVE_CATALOG["10"].resources,
+    quiz: {
+      question:
+        "Đặc trưng nổi bật nhất của nhân vật trung tâm trong thể loại Sử thi là:",
+      options: [
+        "Người anh hùng có sức mạnh phi thường, đại diện cho lí tưởng và danh dự cộng đồng",
+        "Người nông dân bình thường có số phận bất hạnh trong gia đình",
+        "Các loài vật được nhân hóa để gửi gắm bài học đạo lí ngắn gọn",
+        "Nhân vật bi kịch luôn đối mặt với mâu thuẫn nội tâm giằng xé đời thường",
+      ],
+      correctIndex: 0,
+      explanation:
+        "Nhân vật anh hùng sử thi (như Đăm Săn, Ô-đi-xê) kết tinh vẻ đẹp thể chất, trí tuệ và khát vọng chung của cả cộng đồng.",
+      followUpPrompt:
+        "Lập giúp mình dàn ý chuẩn viết bài nghị luận phân tích, đánh giá chủ đề và nghệ thuật của một bài thơ (Ngữ văn 10 KNTT).",
+    },
+  }),
+
+  new SubjectTopicNode({
+    id: "lit-11-truyen-tho-tuong-trung-ki-bi-kich",
+    subject: "Ngữ văn",
+    grades: ["11"],
+    title: "Ngữ văn 11 KNTT: Điểm nhìn trần thuật, Thơ có yếu tố tượng trưng, Kí – Bi kịch & Nghị luận",
+    summary:
+      "Hệ thống hóa trọng tâm Ngữ văn Lớp 11 thống nhất từ năm 2026: Ngôi kể & Điểm nhìn trần thuật (toàn tri, hạn tri, dịch chuyển điểm nhìn) trong truyện ngắn hiện đại, Yếu tố tượng trưng trong thơ, Tùy bút – Tản văn – Bi kịch (xung đột bi kịch, hiệu ứng thanh lọc), Biện pháp lặp cấu trúc – Đối và Viết văn bản nghị luận xã hội/văn học sắc bén.",
+    keywords: [
+      "ngu van 11",
+      "van 11",
+      "diem nhin tran thuat",
+      "ngoi ke",
+      "tho tuong trung",
+      "tuy but",
+      "tan van",
+      "bi kich",
+      "lap cau truc",
+      "nghi luan 11",
+    ],
+    formulaHints: [
+      "Phân loại điểm nhìn: Điểm nhìn bên ngoài (quan sát hành vi, lời nói) vs Điểm nhìn bên trong (đi sâu vào tâm trạng, dòng ý thức nhân vật)",
+      "Yếu tố tượng trưng trong thơ: Hình ảnh cụ thể nhưng gợi mở nhiều tầng nghĩa ẩn sâu, khơi gợi cảm giác tương giao (âm thanh – màu sắc – mùi vị)",
+      "Đặc trưng Bi kịch: Xung đột không thể hòa giải giữa khát vọng cao đẹp với hoàn cảnh khắc nghiệt hoặc sai lầm nội tại của nhân vật anh hùng bi kịch",
+    ],
+    pitfalls: [
+      "Đồng nhất 'ngôi kể' (ngôi thứ nhất 'tôi' / ngôi thứ ba) với 'điểm nhìn' (một truyện ngôi thứ ba vẫn có thể dịch chuyển điểm nhìn vào bên trong nhiều nhân vật khác nhau)",
+      "Nhầm Tùy bút (giàu chất trữ tình, cái tôi phóng khoáng chủ quan) với Truyện ngắn (có cốt truyện chặt chẽ, xung đột và hệ thống nhân vật)",
+    ],
+    workedExample: {
+      problem:
+        "Giải thích ngắn gọn tác dụng của việc dịch chuyển điểm nhìn trần thuật trong truyện ngắn hiện đại (Ngữ văn 11).",
+      steps: [
+        "Dịch chuyển điểm nhìn (từ người kể chuyện sang điểm nhìn của từng nhân vật) giúp câu chuyện hiện lên đa chiều, khách quan và sống động hơn.",
+        "Đồng thời mở rộng khả năng khám phá chiều sâu tâm lí phức tạp của nhân vật và lôi cuốn người đọc đồng cảm, tự suy ngẫm.",
+      ],
+      finalAnswer: "Tạo cái nhìn đa chiều, khắc họa sâu tâm lí nhân vật và tăng tính hấp dẫn tự sự.",
+    },
+    faqs: [
+      {
+        q: "Trong tùy bút và tản văn, yếu tố nào đóng vai trò sợi chỉ đỏ kết nối toàn bộ văn bản?",
+        a: "Đó là hình tượng 'cái tôi' trữ tình của tác giả (với cảm xúc, suy tư, trải nghiệm và vốn hiểu biết phong phú) chứ không phải một cốt truyện có mở đầu – cao trào – kết thúc cố định.",
+      },
+    ],
+    driveResources: LITERATURE_THPT_DRIVE_CATALOG["11"].resources,
+    quiz: {
+      question:
+        "Khi người kể chuyện ngôi thứ ba biết hết mọi sự việc quá khứ, hiện tại và đi sâu vào mọi suy nghĩ thầm kín của tất cả nhân vật, đó là kiểu người kể chuyện:",
+      options: [
+        "Người kể chuyện toàn tri",
+        "Người kể chuyện hạn tri",
+        "Người kể chuyện ngôi thứ nhất xưng 'tôi'",
+        "Người kể chuyện nhân chứng bên ngoài",
+      ],
+      correctIndex: 0,
+      explanation:
+        "Người kể chuyện toàn tri (omniscient) có khả năng bao quát mọi không gian, thời gian và thế giới nội tâm của mọi nhân vật.",
+      followUpPrompt:
+        "Hướng dẫn mình cách phân tích điểm nhìn trần thuật và ngôi kể trong một đoạn trích truyện ngắn (Ngữ văn 11 KNTT).",
+    },
+  }),
+
+  new SubjectTopicNode({
+    id: "lit-12-on-thi-thpt-doc-hieu-nghi-luan-600-chu",
+    subject: "Ngữ văn",
+    grades: ["12"],
+    title: "Ngữ văn 12 Ôn thi TN THPT: Đọc hiểu ngoài SGK, Biện pháp Nói mỉa – Nghịch ngữ & Viết 200/600 chữ",
+    summary:
+      "Cẩm nang về đích 9+ kỳ thi Tốt nghiệp THPT từ năm 2026 (100% ngữ liệu ngoài SGK — Đọc hiểu 4 điểm + Viết 6 điểm): Tiểu thuyết hiện đại – Thơ có yếu tố siêu thực – Hài kịch – Phóng sự/Hồi kí – Văn nghị luận, Phong cách sáng tác (Cổ điển, Hiện thực, Lãng mạn), Biện pháp Nói mỉa – Nghịch ngữ, Đoạn Nghị luận 200 chữ và Bài Nghị luận xã hội/văn học 600 chữ.",
+    keywords: [
+      "ngu van 12",
+      "van 12",
+      "on thi thpt ngu van",
+      "doc hieu thpt",
+      "nghi luan 600 chu",
+      "doan van 200 chu",
+      "noi mia",
+      "nghich ngu",
+      "phong cach hien thuc",
+      "phong cach lang man",
+      "so sanh hai tac pham",
+      "phong su hoi ki",
+    ],
+    formulaHints: [
+      "Cấu trúc đề thi TN THPT từ 2025–2026 (120 phút): Phần I Đọc hiểu (4,0đ — 5 câu từ nhận biết đến vận dụng) + Phần II Viết (6,0đ — 1 đoạn văn 200 chữ 2,0đ + 1 bài văn 600 chữ 4,0đ)",
+      "Nghịch ngữ: Kết hợp hai từ ngữ biểu thị hai khái niệm đối lập nhau trong cùng một cụm từ nhằm tạo ấn tượng mạnh, lật mở bản chất sâu sắc (VD: 'hạnh phúc của một tang gia')",
+      "Bài Nghị luận xã hội 600 chữ: Mở bài (dẫn dắt trực tiếp/gián tiếp) → Giải thích → Phân tích & Chứng minh (ít nhất 2 luận điểm + 2 dẫn chứng xác thực) → Bàn luận mở rộng / Phản biện → Bài học nhận thức & hành động của thế hệ trẻ → Kết bài",
+    ],
+    pitfalls: [
+      "Phân bổ thời gian mất cân đối (sa đà quá 35 phút cho Đọc hiểu khiến bài Nghị luận 600 chữ 4 điểm bị viết vội, thiếu kết bài)",
+      "Dùng dẫn chứng quá chung chung, thiếu tên nhân vật/sự kiện cụ thể hoặc sao chép lại ngữ liệu Đọc hiểu mà không phát triển lập luận riêng",
+    ],
+    workedExample: {
+      problem:
+        "Phân bổ thời gian chuẩn chiến thuật 120 phút làm bài thi Tốt nghiệp THPT môn Ngữ văn đạt điểm tối ưu.",
+      steps: [
+        "Phần I — Đọc hiểu (4,0 điểm): Dành tối đa 25–30 phút, trả lời đúng trọng tâm từng câu bằng gạch đầu dòng/đoạn ngắn rõ ý.",
+        "Phần II, Câu 1 — Đoạn văn 200 chữ (2,0 điểm): Dành 25 phút, đảm bảo đúng hình thức 1 đoạn văn duy nhất (khoảng 2/3 trang giấy thi).",
+        "Phần II, Câu 2 — Bài văn 600 chữ (4,0 điểm): Dành 55–60 phút, trình bày đủ 3 phần Mở – Thân – Kết rõ luận điểm, có dẫn chứng thời sự/văn học và lập luận phản biện; dành 5 phút cuối rà lỗi chính tả.",
+      ],
+      finalAnswer: "Chiến thuật 30 – 25 – 60 – 5 phút (tổng 120 phút).",
+    },
+    faqs: [
+      {
+        q: "Đề thi TN THPT mới yêu cầu so sánh, đánh giá hai tác phẩm truyện hoặc thơ thì triển khai thân bài thế nào?",
+        a: "Theo 4 bước rõ ràng: (1) Khái quát 2 tác giả/tác phẩm và vấn đề cần so sánh, (2) Phân tích ngắn gọn từng đối tượng, (3) Chỉ ra điểm TƯƠNG ĐỒNG và KHÁC BIỆT về nội dung lẫn nghệ thuật, (4) Lí giải nguyên nhân (phong cách tác giả, bối cảnh thời đại) và đánh giá giá trị đóng góp.",
+      },
+    ],
+    driveResources: LITERATURE_THPT_DRIVE_CATALOG["12"].resources,
+    quiz: {
+      question:
+        "Cụm từ 'Hạnh phúc của một tang gia' (Vũ Trọng Phụng) sử dụng biện pháp tu từ nào để tạo hiệu ứng châm biếm sâu cay?",
+      options: ["Nghịch ngữ (kết hợp nói mỉa)", "So sánh ngang bằng", "Nhân hóa", "Hoán dụ"],
+      correctIndex: 0,
+      explanation:
+        "Ghép hai khái niệm đối lập hoàn toàn ('hạnh phúc' và 'tang gia') tạo nên Nghịch ngữ mang sắc thái châm biếm, phơi bày sự giả dối của xã hội thượng lưu rởm.",
+      followUpPrompt:
+        "Tạo giúp mình 1 đề thi thử Ngữ văn TN THPT 2026 chuẩn cấu trúc 4đ Đọc hiểu + 6đ Viết (đoạn 200 chữ & bài 600 chữ) kèm hướng dẫn chấm chi tiết.",
     },
   }),
 
