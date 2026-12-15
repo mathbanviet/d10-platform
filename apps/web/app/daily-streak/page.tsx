@@ -3,6 +3,11 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import {
+  d10GameStore,
+  getTodayDateKey,
+  type StudyRewardGrantResult,
+} from "../schooli-os/games/gameStore";
+import {
   ArrowLeft,
   Flame,
   Trophy,
@@ -53,13 +58,26 @@ export default function DailyStreakPage() {
   const [activeTab, setActiveTab] = useState<"challenge" | "voice" | "leaderboard">("challenge");
   
   // --- STREAK & CHALLENGE STATE ---
-  const [streakDays, setStreakDays] = useState<number>(14);
+  const [streakDays, setStreakDays] = useState<number>(3);
+  const [walletCoins, setWalletCoins] = useState<number>(280);
+  const [challengeReward, setChallengeReward] = useState<StudyRewardGrantResult | null>(null);
   const [isChallengeActive, setIsChallengeActive] = useState<boolean>(false);
   const [timeLeft, setTimeLeft] = useState<number>(5 * 60); // 5 phút
   const [currentQIndex, setCurrentQIndex] = useState<number>(0);
   const [score, setScore] = useState<number>(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [isFinished, setIsFinished] = useState<boolean>(false);
+
+  // Đồng bộ Streak & Ví Xu từ 1 Ví chung Games D10hub
+  useEffect(() => {
+    const sync = () => {
+      const p = d10GameStore.getProfile();
+      setStreakDays(p.streakDays);
+      setWalletCoins(p.coins);
+    };
+    sync();
+    return d10GameStore.subscribe(sync);
+  }, []);
 
   // --- VOICE NOTE STATE ---
   const [isRecording, setIsRecording] = useState<boolean>(false);
@@ -83,6 +101,7 @@ export default function DailyStreakPage() {
   const handleStartChallenge = () => {
     setIsChallengeActive(true);
     setIsFinished(false);
+    setChallengeReward(null);
     setTimeLeft(5 * 60);
     setCurrentQIndex(0);
     setScore(0);
@@ -94,8 +113,9 @@ export default function DailyStreakPage() {
     setSelectedOption(index);
     
     const currentQ = MOCK_QUESTIONS[currentQIndex]!;
+    const nextScore = index === currentQ.correctAnswer ? score + 1 : score;
     if (index === currentQ.correctAnswer) {
-      setScore((prev) => prev + 1);
+      setScore(nextScore);
     }
 
     setTimeout(() => {
@@ -103,16 +123,27 @@ export default function DailyStreakPage() {
         setCurrentQIndex((prev) => prev + 1);
         setSelectedOption(null);
       } else {
-        handleFinishChallenge();
+        handleFinishChallenge(nextScore);
       }
     }, 1000);
   };
 
-  const handleFinishChallenge = () => {
+  const handleFinishChallenge = (finalScore?: number) => {
+    const achieved = typeof finalScore === "number" ? finalScore : score;
     setIsFinished(true);
     setIsChallengeActive(false);
-    if (score >= MOCK_QUESTIONS.length / 2) {
-      setStreakDays((prev) => prev + 1);
+    if (achieved >= MOCK_QUESTIONS.length / 2) {
+      const res = d10GameStore.grantStudyReward({
+        rewardKey: `daily_streak:${getTodayDateKey()}`,
+        source: "daily_streak",
+        label: `Hoàn thành Thử thách 5 phút (${achieved}/${MOCK_QUESTIONS.length})`,
+        coins: 120,
+        passXp: 180,
+        gems: 10,
+        incrementStreak: true,
+        refillHeart: true,
+      });
+      setChallengeReward(res);
     }
   };
 
@@ -166,9 +197,17 @@ export default function DailyStreakPage() {
             <ArrowLeft className="w-4 h-4" />
             <span>Quay lại Kho Ứng Dụng</span>
           </Link>
-          <div className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30 font-bold shadow-lg shadow-orange-500/10">
-            <Flame className="w-5 h-5 fill-orange-500" />
-            <span>{streakDays} Ngày Chuỗi Lửa</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/schooli-os?app=d10-games"
+              className="px-3.5 py-1.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 text-xs font-extrabold hover:bg-amber-500/30 transition"
+            >
+              🪙 {walletCoins} Xu D10
+            </Link>
+            <div className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30 font-bold shadow-lg shadow-orange-500/10">
+              <Flame className="w-5 h-5 fill-orange-500" />
+              <span>{streakDays} Ngày Chuỗi Lửa</span>
+            </div>
           </div>
         </div>
 
@@ -216,12 +255,34 @@ export default function DailyStreakPage() {
                 <Trophy className={`w-20 h-20 mb-2 ${score >= 2 ? "text-yellow-400 fill-yellow-400" : "text-slate-500"}`} />
                 <h2 className="text-3xl font-black">{score >= 2 ? "Thử Thách Thành Công!" : "Cố Gắng Lần Sau"}</h2>
                 <p className="text-slate-300">Bạn trả lời đúng {score}/{MOCK_QUESTIONS.length} câu hỏi.</p>
-                <button 
-                  onClick={handleStartChallenge}
-                  className="mt-6 px-6 py-3 bg-slate-800 hover:bg-slate-700 text-white rounded-xl font-bold transition flex items-center gap-2"
-                >
-                  <RefreshCcw className="w-4 h-4" /> Luyện tập lại
-                </button>
+                {challengeReward && (
+                  <div className="mt-2 rounded-2xl bg-amber-500/15 border border-amber-400/40 px-5 py-3 text-xs md:text-sm text-amber-200 max-w-md">
+                    {challengeReward.granted ? (
+                      <span className="font-bold">
+                        🪙 +{challengeReward.coins} Xu • ✨ +{challengeReward.passXp} Season Pass XP • 💎 +{challengeReward.gems} Kim Cương
+                        {challengeReward.heartRefilled ? " • ❤️ +1 Tim D10 Crush" : ""} đã cộng vào Ví Games D10hub!
+                      </span>
+                    ) : (
+                      <span>
+                        ✓ Bạn đã nhận thưởng Chuỗi Lửa hôm nay rồi (Ví hiện có <strong>🪙 {challengeReward.totalCoins} Xu</strong>).
+                      </span>
+                    )}
+                  </div>
+                )}
+                <div className="mt-6 flex flex-wrap justify-center gap-3">
+                  <button 
+                    onClick={handleStartChallenge}
+                    className="px-6 py-3 bg-slate-800 hover:bg-slate-700 text-white rounded-xl font-bold transition flex items-center gap-2"
+                  >
+                    <RefreshCcw className="w-4 h-4" /> Luyện tập lại
+                  </button>
+                  <Link
+                    href="/schooli-os?app=d10-games"
+                    className="px-6 py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl font-extrabold transition"
+                  >
+                    🎮 Mở Games D10hub dùng Xu
+                  </Link>
+                </div>
               </div>
             ) : (
               <div className="w-full max-w-2xl flex flex-col">

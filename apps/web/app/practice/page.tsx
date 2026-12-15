@@ -94,7 +94,38 @@ export default function PracticeMenuPage() {
 
   return (
     <div className="min-h-screen bg-[#f4f6f8] flex flex-col font-sans text-gray-800 pb-20">
-      <div className="flex flex-1 max-w-[1500px] w-full mx-auto p-4 md:p-6 pt-6 gap-8">
+      {/* Banner nổi bật: Phòng thi mã 6 số cho Giáo viên & Lớp học */}
+      <div className="max-w-[1500px] w-full mx-auto px-4 md:px-6 pt-5">
+        <div className="rounded-2xl bg-gradient-to-r from-indigo-900 via-blue-800 to-cyan-700 text-white p-4 md:p-5 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div>
+            <div className="text-[11px] font-bold text-amber-300 uppercase tracking-wider">
+              🏫 Azota Mini • Tích hợp Ví Games D10hub
+            </div>
+            <h2 className="text-base md:text-lg font-extrabold mt-0.5">
+              Phòng Thi Trực Tuyến Mã 6 Số — Tạo Đề Trong 10 Giây &amp; Báo Cáo Câu Sai
+            </h2>
+            <p className="text-xs text-blue-100 mt-0.5">
+              Giáo viên tạo đề từ ngân hàng KNTT hoặc dán văn bản Word/Zalo, học sinh vào thi bằng mã 6 số nhận ngay Xu &amp; Season Pass XP.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <Link
+              href="/exam-room?tab=student"
+              className="rounded-xl bg-amber-400 hover:bg-amber-300 text-blue-950 font-extrabold text-xs px-4 py-2.5 transition"
+            >
+              🎒 Vào thi mã 6 số
+            </Link>
+            <Link
+              href="/exam-room?tab=teacher"
+              className="rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-xs px-4 py-2.5 transition"
+            >
+              👩‍🏫 Giáo viên tạo đề →
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      <div className="flex flex-1 max-w-[1500px] w-full mx-auto p-4 md:p-6 pt-5 gap-8">
         
         {/* SIDEBAR BÊN TRÁI NÂNG CẤP MENU SỔ XUỐNG */}
         <div className="hidden md:flex w-64 flex-col gap-6 flex-shrink-0">

@@ -78,6 +78,9 @@ export default function RootLayout({
                 <Link href="/courses" className="hover:text-yellow-300 transition-colors">
                   Khóa học
                 </Link>
+                <Link href="/tri-thuc" className="hover:text-yellow-300 transition-colors font-semibold">
+                  Kho Tri Thức
+                </Link>
                 <Link href="/practice" className="text-yellow-300 font-bold drop-shadow-sm">
                   Phòng luyện
                 </Link>

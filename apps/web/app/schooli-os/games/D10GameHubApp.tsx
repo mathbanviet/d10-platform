@@ -605,6 +605,81 @@ export default function D10GameHubApp({ onOpenAppById }: D10GameHubAppProps) {
                   })}
                 </div>
               </div>
+
+              {/* Nhật ký Học để cày Game (Study-to-Play Ledger) */}
+              <div style={sectionBox}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    gap: 8,
+                    marginBottom: 8,
+                  }}
+                >
+                  <div style={{ fontSize: 12.5, fontWeight: 900 }}>
+                    📚 Nhật ký Học để cày Game (Ví chung)
+                  </div>
+                  <div style={{ display: "flex", gap: 6 }}>
+                    <a
+                      href="/tri-thuc"
+                      style={{
+                        fontSize: 10.5,
+                        fontWeight: 800,
+                        color: "#38bdf8",
+                        textDecoration: "underline",
+                      }}
+                    >
+                      Làm Quiz kiếm Xu
+                    </a>
+                    <a
+                      href="/practice"
+                      style={{
+                        fontSize: 10.5,
+                        fontWeight: 800,
+                        color: "#fbbf24",
+                        textDecoration: "underline",
+                      }}
+                    >
+                      Phòng luyện
+                    </a>
+                  </div>
+                </div>
+                {profile.studyLedger.length === 0 ? (
+                  <div style={{ fontSize: 11, color: "#94a3b8", lineHeight: 1.45 }}>
+                    Chưa có lượt nhận thưởng học tập hôm nay. Hãy làm bài ở{" "}
+                    <strong>Phòng luyện</strong>, <strong>Daily Streak</strong> hoặc trả lời đúng{" "}
+                    <strong>Quiz trong iChat / Kho Tri Thức</strong> để nhận Xu, XP &amp; hồi Tim ngay!
+                  </div>
+                ) : (
+                  <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                    {profile.studyLedger.slice(0, 6).map((entry) => (
+                      <div
+                        key={entry.id}
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: 8,
+                          background: "rgba(15,23,42,0.7)",
+                          border: "1px solid rgba(56,189,248,0.22)",
+                          borderRadius: 10,
+                          padding: "6px 9px",
+                          fontSize: 11,
+                        }}
+                      >
+                        <div style={{ fontWeight: 700, color: "#e2e8f0" }}>
+                          {entry.label}
+                        </div>
+                        <div style={{ color: "#fde047", fontWeight: 800, whiteSpace: "nowrap" }}>
+                          +{entry.coins}🪙 · +{entry.passXp}XP
+                          {entry.gems > 0 ? ` · +${entry.gems}💎` : ""}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
           )}
 

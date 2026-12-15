@@ -181,9 +181,23 @@ export abstract class BaseQuantumNode {
 // SUBCLASS 1: SUBJECT TOPIC NODE (KNTT KNOWLEDGE + HUY-990 + INTERACTIVE QUIZ)
 // ============================================================================
 
+export interface WorkedExample {
+  problem: string;
+  steps: string[];
+  finalAnswer: string;
+}
+
+export interface TopicFaq {
+  q: string;
+  a: string;
+}
+
 export interface SubjectTopicNodeConfig extends Omit<BaseQuantumNodeConfig, "kind"> {
   formulaHints: string[];
   pitfalls: string[];
+  workedExample?: WorkedExample;
+  sampleCasPrompt?: string;
+  faqs?: TopicFaq[];
   huy990Guide?: Omit<Huy990GuideBlock, "type" | "nodeId">;
   quiz?: Omit<InteractiveQuizBlock, "type" | "nodeId">;
 }
@@ -191,6 +205,9 @@ export interface SubjectTopicNodeConfig extends Omit<BaseQuantumNodeConfig, "kin
 export class SubjectTopicNode extends BaseQuantumNode {
   public readonly formulaHints: string[];
   public readonly pitfalls: string[];
+  public readonly workedExample?: WorkedExample;
+  public readonly sampleCasPrompt?: string;
+  public readonly faqs: TopicFaq[];
   public readonly huy990Guide?: Omit<Huy990GuideBlock, "type" | "nodeId">;
   public readonly quiz?: Omit<InteractiveQuizBlock, "type" | "nodeId">;
 
@@ -198,6 +215,9 @@ export class SubjectTopicNode extends BaseQuantumNode {
     super({ ...config, kind: "topic" });
     this.formulaHints = config.formulaHints;
     this.pitfalls = config.pitfalls;
+    this.workedExample = config.workedExample;
+    this.sampleCasPrompt = config.sampleCasPrompt;
+    this.faqs = config.faqs ?? [];
     this.huy990Guide = config.huy990Guide;
     this.quiz = config.quiz;
   }
@@ -247,10 +267,28 @@ export class SubjectTopicNode extends BaseQuantumNode {
       about: this.subject,
       keywords: this.keywords.join(", "),
       dateModified: this.updatedAt,
+      url: `${SITE_BASE_URL}/tri-thuc/${this.id}`,
       provider: {
         "@type": "EducationalOrganization",
         name: "Điểm 10+ Online",
+        url: SITE_BASE_URL,
       },
+    };
+  }
+
+  public toFaqJsonLd(): Record<string, unknown> | null {
+    if (this.faqs.length === 0) return null;
+    return {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: this.faqs.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
     };
   }
 
@@ -402,6 +440,22 @@ export const QUANTUM_MESH_NODES: readonly BaseQuantumNode[] = [
       "Quên đặt nhân tử chung trước khi áp dụng hằng đẳng thức",
       "Sai dấu khi phá ngoặc có dấu trừ phía trước",
     ],
+    sampleCasPrompt: "Phân tích đa thức thành nhân tử x^2 - 5x + 6",
+    workedExample: {
+      problem: "Phân tích đa thức A = x³ - 5x² + 6x thành nhân tử.",
+      steps: [
+        "Bước 1 — Đặt nhân tử chung x: A = x(x² - 5x + 6).",
+        "Bước 2 — Tách hạng tử bậc nhất: x² - 5x + 6 = x² - 2x - 3x + 6 = x(x - 2) - 3(x - 2) = (x - 2)(x - 3).",
+        "Bước 3 — Ghép lại hoàn chỉnh: A = x(x - 2)(x - 3).",
+      ],
+      finalAnswer: "A = x(x - 2)(x - 3).",
+    },
+    faqs: [
+      {
+        q: "Thứ tự ưu tiên các phương pháp phân tích đa thức thành nhân tử là gì?",
+        a: "Luôn kiểm tra đặt nhân tử chung trước, tiếp theo là 7 hằng đẳng thức đáng nhớ, nhóm hạng tử, và cuối cùng là tách hạng tử bậc hai.",
+      },
+    ],
     huy990Guide: {
       title: "Kiểm tra phân tích / khai triển trên huy-990 PRO",
       modeName: "CAS Đại số (Expand / Factor)",
@@ -450,6 +504,23 @@ export const QUANTUM_MESH_NODES: readonly BaseQuantumNode[] = [
     pitfalls: [
       "Quên điều kiện a ≠ 0 khi tham số m đứng trước x²",
       "Quên kiểm tra điều kiện Δ ≥ 0 trước khi áp dụng hệ thức Viète",
+    ],
+    sampleCasPrompt: "Giải phương trình 2x^2 - 5x + 2 = 0",
+    workedExample: {
+      problem: "Giải phương trình 2x² - 5x + 2 = 0 và tính tổng, tích hai nghiệm.",
+      steps: [
+        "Xác định hệ số: a = 2, b = -5, c = 2.",
+        "Tính biệt thức Δ = (-5)² - 4·2·2 = 25 - 16 = 9 > 0 ⇒ √Δ = 3.",
+        "Hai nghiệm phân biệt: x₁ = (5 - 3)/4 = 1/2; x₂ = (5 + 3)/4 = 2.",
+        "Kiểm tra nhanh theo Viète: S = x₁ + x₂ = 5/2; P = x₁·x₂ = 1.",
+      ],
+      finalAnswer: "x₁ = 1/2; x₂ = 2.",
+    },
+    faqs: [
+      {
+        q: "Khi tìm tham số m bằng định lí Viète hay bị trừ điểm nhất ở đâu?",
+        a: "Nhiều học sinh quên viết điều kiện tồn tại 2 nghiệm (a ≠ 0 và Δ ≥ 0 hoặc Δ > 0) và quên đối chiếu lại giá trị m vừa tìm được với điều kiện đó.",
+      },
     ],
     huy990Guide: {
       title: "Giải nhanh phương trình bậc 2 trên huy-990 PRO",
@@ -659,6 +730,301 @@ export const QUANTUM_MESH_NODES: readonly BaseQuantumNode[] = [
       keys: ["MODE", "VẬT LÍ", "Chọn hằng số / Đổi đơn vị SI", "Tính toán"],
       tip: "Luôn đổi toàn bộ đại lượng sang hệ SI trước khi bấm máy để tránh sai bậc 10.",
       calculatorHref: "/calculator",
+    },
+    workedExample: {
+      problem:
+        "Đặt hiệu điện thế U = 12 V vào hai đầu điện trở R = 24 Ω. Tính cường độ dòng điện I chạy qua điện trở và công suất tỏa nhiệt P.",
+      steps: [
+        "Tóm tắt chuẩn SI: U = 12 V, R = 24 Ω.",
+        "Áp dụng định luật Ôm: I = U / R = 12 / 24 = 0,5 (A).",
+        "Công suất tiêu thụ: P = U · I = 12 · 0,5 = 6 (W).",
+      ],
+      finalAnswer: "I = 0,5 A và P = 6 W.",
+    },
+    faqs: [
+      {
+        q: "Khi nào cần đổi đơn vị trước khi tính công suất điện?",
+        a: "Luôn đổi mA sang A (chia 1000), kΩ sang Ω (nhân 1000), phút sang giây trước khi thay vào P = U·I hay Q = I²Rt.",
+      },
+    ],
+  }),
+
+  new SubjectTopicNode({
+    id: "math-06-ucln-bcnn",
+    subject: "Toán học",
+    grades: ["6", "7"],
+    title: "Ước chung lớn nhất (ƯCLN) & Bội chung nhỏ nhất (BCNN) — Toán 6 KNTT",
+    summary:
+      "Phân tích số ra thừa số nguyên tố để tìm ƯCLN (tích thừa số chung, số mũ nhỏ nhất) và BCNN (tích thừa số chung & riêng, số mũ lớn nhất).",
+    keywords: [
+      "ucln",
+      "bcnn",
+      "uoc chung lon nhat",
+      "boi chung nho nhat",
+      "thua so nguyen to",
+      "so nguyen to",
+      "chia het",
+      "toan 6",
+    ],
+    formulaHints: [
+      "ƯCLN(a, b) × BCNN(a, b) = a × b (với a, b nguyên dương)",
+      "Hai số nguyên tố cùng nhau khi ƯCLN(a, b) = 1",
+    ],
+    pitfalls: [
+      "Nhầm quy tắc lấy số mũ nhỏ nhất (ƯCLN) với số mũ lớn nhất (BCNN)",
+      "Quên lấy cả thừa số nguyên tố riêng khi tìm BCNN",
+    ],
+    workedExample: {
+      problem: "Tìm ƯCLN(24, 36) và BCNN(24, 36) bằng cách phân tích ra thừa số nguyên tố.",
+      steps: [
+        "Phân tích: 24 = 2³ · 3 và 36 = 2² · 3².",
+        "Thừa số nguyên tố chung là 2 và 3 → ƯCLN(24, 36) = 2² · 3 = 12.",
+        "Lấy số mũ lớn nhất của các thừa số → BCNN(24, 36) = 2³ · 3² = 8 · 9 = 72.",
+      ],
+      finalAnswer: "ƯCLN(24, 36) = 12; BCNN(24, 36) = 72.",
+    },
+    faqs: [
+      {
+        q: "Làm sao phân biệt nhanh bài toán lời văn dùng ƯCLN hay BCNN?",
+        a: "Bài toán chia đều thành nhiều phần/nhóm lớn nhất thường dùng ƯCLN; bài toán tìm thời điểm cùng gặp lại/xếp vừa đủ nhỏ nhất thường dùng BCNN.",
+      },
+    ],
+    huy990Guide: {
+      title: "Tìm nhanh ƯCLN (GCD), BCNN (LCM) & FACT trên huy-990 PRO",
+      modeName: "Số học (GCD / LCM / FACT)",
+      keys: ["ALPHA", "GCD / LCM", "Nhập 24, 36", "="],
+      tip: "Dùng phím FACT để phân tích tức thì một số lớn ra tích các thừa số nguyên tố.",
+      calculatorHref: "/calculator",
+    },
+    quiz: {
+      question: "Giá trị của ƯCLN(18, 24) và BCNN(18, 24) lần lượt là:",
+      options: ["6 và 72", "3 và 72", "6 và 48", "12 và 36"],
+      correctIndex: 0,
+      explanation:
+        "18 = 2 · 3², 24 = 2³ · 3 ⇒ ƯCLN = 2 · 3 = 6 và BCNN = 2³ · 3² = 72.",
+      followUpPrompt:
+        "Cho mình thêm 2 bài toán lời văn thực tế ứng dụng ƯCLN và BCNN (Toán 6 KNTT) có lời giải từng bước.",
+    },
+  }),
+
+  new SubjectTopicNode({
+    id: "math-07-ti-le-thuc",
+    subject: "Toán học",
+    grades: ["7", "8"],
+    title: "Tỉ lệ thức & Tính chất của dãy tỉ số bằng nhau — Toán 7 KNTT",
+    summary:
+      "Nhận biết tỉ lệ thức a/b = c/d ⇔ a·d = b·c và vận dụng tính chất dãy tỉ số bằng nhau để giải bài toán chia tỉ lệ trong thực tế.",
+    keywords: [
+      "ti le thuc",
+      "day ti so bang nhau",
+      "ti le thuan",
+      "ti le nghich",
+      "toan 7",
+    ],
+    formulaHints: [
+      "a/b = c/d ⇔ a·d = b·c (b, d ≠ 0)",
+      "a/b = c/d = (a + c)/(b + d) = (a - c)/(b - d)",
+    ],
+    pitfalls: [
+      "Cộng tử với nhau nhưng quên kiểm tra mẫu cộng lại có khác 0 không",
+      "Nhầm hệ số khi đề cho dạng 2x = 3y (phải viết thành x/3 = y/2)",
+    ],
+    workedExample: {
+      problem: "Tìm hai số x, y biết x/3 = y/5 và x + y = 32.",
+      steps: [
+        "Áp dụng tính chất dãy tỉ số bằng nhau: x/3 = y/5 = (x + y)/(3 + 5) = 32/8 = 4.",
+        "Suy ra x = 3 · 4 = 12 và y = 5 · 4 = 20.",
+      ],
+      finalAnswer: "x = 12 và y = 20.",
+    },
+    faqs: [
+      {
+        q: "Làm thế nào đổi đẳng thức 2x = 3y sang tỉ lệ thức chuẩn?",
+        a: "Chia cả hai vế cho 6 (BCNN của 2 và 3), ta được x/3 = y/2.",
+      },
+    ],
+    quiz: {
+      question: "Biết x/2 = y/5 và y - x = 15. Giá trị của x và y lần lượt là:",
+      options: ["x = 10; y = 25", "x = 5; y = 20", "x = 6; y = 21", "x = 12; y = 27"],
+      correctIndex: 0,
+      explanation:
+        "x/2 = y/5 = (y - x)/(5 - 2) = 15/3 = 5 ⇒ x = 10, y = 25.",
+      followUpPrompt:
+        "Cho mình 2 bài tập nâng cao về dãy tỉ số bằng nhau Toán 7 KNTT có liên quan đến 3 đại lượng x, y, z.",
+    },
+  }),
+
+  new SubjectTopicNode({
+    id: "math-09-he-phuong-trinh",
+    subject: "Toán học",
+    grades: ["9", "10"],
+    title: "Hệ phương trình bậc nhất hai ẩn & Giải bài toán bằng cách lập hệ",
+    summary:
+      "Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế, cộng đại số và đặt ẩn phụ — dạng bài chắc chắn có trong đề thi vào lớp 10.",
+    keywords: [
+      "he phuong trinh",
+      "bac nhat hai an",
+      "phuong phap the",
+      "cong dai so",
+      "lap he phuong trinh",
+      "thi vao 10",
+    ],
+    formulaHints: [
+      "Hệ { a₁x + b₁y = c₁ ; a₂x + b₂y = c₂ } có nghiệm duy nhất khi a₁/a₂ ≠ b₁/b₂",
+      "4 bước lập hệ: Chọn ẩn & đặt ĐK → Biểu diễn đại lượng → Lập & giải hệ → Đối chiếu ĐK & kết luận",
+    ],
+    pitfalls: [
+      "Quên điều kiện xác định của ẩn (nguyên dương, lớn hơn 0, vận tốc > vận tốc dòng nước)",
+      "Không đổi đơn vị thời gian sang giờ (ví dụ 30 phút = 1/2 giờ)",
+    ],
+    workedExample: {
+      problem: "Giải hệ phương trình: { 2x + y = 7 ; x - y = 2 }.",
+      steps: [
+        "Cộng từng vế hai phương trình: (2x + y) + (x - y) = 7 + 2 ⇔ 3x = 9 ⇔ x = 3.",
+        "Thay x = 3 vào phương trình thứ hai: 3 - y = 2 ⇔ y = 1.",
+      ],
+      finalAnswer: "Hệ phương trình có nghiệm duy nhất (x; y) = (3; 1).",
+    },
+    faqs: [
+      {
+        q: "Khi giải hệ trên máy tính huy-990 PRO cần lưu ý điều gì?",
+        a: "Phải chuyển hệ về đúng dạng chuẩn ax + by = c (hằng số c nằm ở vế phải) trước khi nhập hệ số.",
+      },
+    ],
+    huy990Guide: {
+      title: "Giải nhanh hệ phương trình 2 ẩn / 3 ẩn trên huy-990 PRO",
+      modeName: "EQN → Hệ phương trình tuyến tính",
+      keys: ["MODE", "EQN", "Hệ 2 ẩn (ax+by=c)", "Nhập a₁, b₁, c₁, a₂, b₂, c₂", "="],
+      tip: "Luôn đưa hệ số tự do sang vế phải (dạng ax + by = c) trước khi bấm máy kiểm tra.",
+      calculatorHref: "/calculator",
+    },
+    quiz: {
+      question: "Nghiệm (x; y) của hệ phương trình { x + y = 5 ; 2x - y = 1 } là:",
+      options: ["(2; 3)", "(3; 2)", "(1; 4)", "(4; 1)"],
+      correctIndex: 0,
+      explanation:
+        "Cộng hai phương trình: 3x = 6 ⇒ x = 2, suy ra y = 5 - 2 = 3.",
+      followUpPrompt:
+        "Cho mình 1 bài toán năng suất/chuyển động giải bằng cách lập hệ phương trình chuẩn đề thi vào lớp 10.",
+    },
+  }),
+
+  new SubjectTopicNode({
+    id: "math-11-luong-giac",
+    subject: "Toán học",
+    grades: ["10", "11", "12"],
+    title: "Công thức lượng giác & Phương trình lượng giác cơ bản — Toán 11 KNTT",
+    summary:
+      "Hệ thống công thức cộng, nhân đôi, hạ bậc và cách giải 4 phương trình lượng giác cơ bản sin x = m, cos x = m, tan x = m, cot x = m.",
+    keywords: [
+      "luong giac",
+      "phuong trinh luong giac",
+      "sin",
+      "cos",
+      "tan",
+      "cot",
+      "cong thuc nhan doi",
+      "ha bac",
+      "toan 11",
+    ],
+    formulaHints: [
+      "sin²x + cos²x = 1; sin(2x) = 2·sin(x)·cos(x); cos(2x) = 2cos²x - 1 = 1 - 2sin²x",
+      "sin x = sin α ⇔ x = α + k2π hoặc x = π - α + k2π (k ∈ ℤ)",
+      "cos x = cos α ⇔ x = ±α + k2π (k ∈ ℤ)",
+    ],
+    pitfalls: [
+      "Nhầm đơn vị độ (°) và radian (rad) trong cùng một họ nghiệm",
+      "Quên điều kiện xác định của tan x (cos x ≠ 0) và cot x (sin x ≠ 0)",
+    ],
+    workedExample: {
+      problem: "Giải phương trình lượng giác cơ bản: 2·sin(x) - 1 = 0.",
+      steps: [
+        "Biến đổi: sin(x) = 1/2 = sin(π/6).",
+        "Áp dụng công thức nghiệm sin x = sin α: x = π/6 + k2π hoặc x = π - π/6 + k2π = 5π/6 + k2π (k ∈ ℤ).",
+      ],
+      finalAnswer: "x = π/6 + k2π hoặc x = 5π/6 + k2π (k ∈ ℤ).",
+    },
+    faqs: [
+      {
+        q: "Khi nào phương trình sin x = m vô nghiệm?",
+        a: "Vì -1 ≤ sin x ≤ 1 với mọi x ∈ ℝ nên phương trình vô nghiệm khi |m| > 1 (tức m < -1 hoặc m > 1).",
+      },
+    ],
+    huy990Guide: {
+      title: "Chuyển chế độ Radian & kiểm tra nghiệm lượng giác trên huy-990 PRO",
+      modeName: "DEG / RAD & TABLE",
+      keys: ["SHIFT", "SETUP", "Đơn vị góc → RAD", "Thử giá trị x"],
+      tip: "Khi đề bài có π, luôn kiểm tra biểu tượng RAD trên màn hình máy tính để tránh sai giá trị sin/cos.",
+      calculatorHref: "/calculator",
+    },
+    quiz: {
+      question: "Phương trình cos(x) = 1/2 có họ nghiệm là (với k ∈ ℤ):",
+      options: [
+        "x = ±π/3 + k2π",
+        "x = ±π/6 + k2π",
+        "x = π/3 + kπ",
+        "x = ±2π/3 + k2π",
+      ],
+      correctIndex: 0,
+      explanation: "Ta có cos(π/3) = 1/2 ⇒ x = ±π/3 + k2π (k ∈ ℤ).",
+      followUpPrompt:
+        "Hướng dẫn mình mẹo nhớ nhanh bảng giá trị lượng giác đặc biệt và giải 2 phương trình lượng giác Toán 11 KNTT.",
+    },
+  }),
+
+  new SubjectTopicNode({
+    id: "math-12-tich-phan",
+    subject: "Toán học",
+    grades: ["12"],
+    title: "Nguyên hàm, Tích phân & Ứng dụng diện tích – thể tích — Toán 12 KNTT",
+    summary:
+      "Bảng nguyên hàm cơ bản, công thức Newton–Leibniz tính tích phân xác định và ứng dụng tính diện tích hình phẳng, thể tích khối tròn xoay.",
+    keywords: [
+      "nguyen ham",
+      "tich phan",
+      "dien tich hinh phang",
+      "the tich khoi tron xoay",
+      "newton leibniz",
+      "toan 12",
+      "thi thpt",
+    ],
+    formulaHints: [
+      "∫ x^α dx = x^(α+1)/(α+1) + C (α ≠ -1); ∫ (1/x) dx = ln|x| + C",
+      "∫[a→b] f(x) dx = F(b) - F(a)",
+      "Diện tích hình phẳng: S = ∫[a→b] |f(x) - g(x)| dx; Thể tích tròn xoay Ox: V = π ∫[a→b] [f(x)]² dx",
+    ],
+    pitfalls: [
+      "Quên hằng số + C khi tìm họ nguyên hàm",
+      "Quên dấu giá trị tuyệt đối |f(x) - g(x)| khi tính diện tích hình phẳng hoặc quên nhân hệ số π khi tính thể tích",
+    ],
+    workedExample: {
+      problem: "Tính tích phân I = ∫[0→2] (3x² - 2x + 1) dx.",
+      steps: [
+        "Tìm một nguyên hàm: F(x) = x³ - x² + x.",
+        "Áp dụng công thức Newton–Leibniz: I = F(2) - F(0) = (2³ - 2² + 2) - 0 = 8 - 4 + 2 = 6.",
+      ],
+      finalAnswer: "I = 6.",
+    },
+    faqs: [
+      {
+        q: "Làm sao kiểm tra nhanh kết quả tích phân trắc nghiệm bằng máy tính?",
+        a: "Bấm phím tích phân ∫dx trên huy-990 PRO để tính giá trị thập phân gần đúng rồi trừ đi từng đáp án A, B, C, D — đáp án nào cho kết quả bằng 0 là chính xác.",
+      },
+    ],
+    huy990Guide: {
+      title: "Tính tích phân xác định & kiểm tra nguyên hàm trên huy-990 PRO",
+      modeName: "Giải tích (∫dx & d/dx)",
+      keys: ["∫dx", "Nhập hàm 3x²-2x+1", "Nhập cận 0 và 2", "="],
+      tip: "Để kiểm tra nguyên hàm F(x), tính đạo hàm d/dx của F(x) tại x = 1.5 và so với f(1.5).",
+      calculatorHref: "/calculator",
+    },
+    quiz: {
+      question: "Giá trị của tích phân ∫[0→1] (2x + 1) dx bằng:",
+      options: ["2", "1", "3", "3/2"],
+      correctIndex: 0,
+      explanation: "Nguyên hàm là x² + x. Thay cận từ 0 đến 1: (1² + 1) - 0 = 2.",
+      followUpPrompt:
+        "Cho mình 2 câu hỏi ứng dụng tích phân tính diện tích hình phẳng và thể tích khối tròn xoay chuẩn đề THPT 2026.",
     },
   }),
 
@@ -1059,6 +1425,35 @@ export function queryMeshNodes(filters: {
     }
     return true;
   });
+}
+
+export const SITE_BASE_URL = "https://lms.d10hub.io.vn";
+
+export function getMeshNodeById(id: string): BaseQuantumNode | undefined {
+  return QUANTUM_MESH_NODES.find((node) => node.id === id);
+}
+
+export function getAllTopicNodes(): SubjectTopicNode[] {
+  return QUANTUM_MESH_NODES.filter(
+    (node): node is SubjectTopicNode => node instanceof SubjectTopicNode
+  );
+}
+
+export function getRelatedNodes(
+  current: BaseQuantumNode,
+  limit = 4
+): BaseQuantumNode[] {
+  return QUANTUM_MESH_NODES.filter((n) => n.id !== current.id)
+    .sort((a, b) => {
+      const aScore =
+        (a.subject === current.subject ? 2 : 0) +
+        (a.grades.some((g) => current.grades.includes(g)) ? 1 : 0);
+      const bScore =
+        (b.subject === current.subject ? 2 : 0) +
+        (b.grades.some((g) => current.grades.includes(g)) ? 1 : 0);
+      return bScore - aScore;
+    })
+    .slice(0, limit);
 }
 
 export function getMcpToolManifest() {

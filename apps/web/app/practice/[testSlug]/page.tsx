@@ -4,6 +4,11 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import 'katex/dist/katex.min.css';
 import Latex from 'react-latex-next';
+import {
+  d10GameStore,
+  getTodayDateKey,
+  type StudyRewardGrantResult,
+} from '../../schooli-os/games/gameStore';
 
 const MOCK_QUESTIONS = [
   { id: 1, content: 'Hàm số $y = x^3 - 3x + 1$ đồng biến trên khoảng nào dưới đây?', options: ['A. $(-1; 1)$', 'B. $(1; +\\infty)$', 'C. $(-\\infty; 1)$', 'D. $\\mathbb{R}$'], correct: 1 },
@@ -26,6 +31,7 @@ export default function PracticeRoomPage() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [score, setScore] = useState(0);
   const [timeSpent, setTimeSpent] = useState(0);
+  const [studyReward, setStudyReward] = useState<StudyRewardGrantResult | null>(null);
 
   useEffect(() => {
     if (isSubmitted || timeLeft <= 0) {
@@ -61,6 +67,24 @@ export default function PracticeRoomPage() {
     setScore(correctCount);
     setTimeSpent(15 * 60 - timeLeft); 
     setIsSubmitted(true);
+
+    if (correctCount > 0) {
+      const slug =
+        typeof window !== "undefined" ? window.location.pathname : "/practice";
+      const earnedCoins = correctCount * 15;
+      const earnedXp = correctCount * 20;
+      const earnedGems = correctCount >= 8 ? 10 : 0;
+      const res = d10GameStore.grantStudyReward({
+        rewardKey: `practice:${slug}:${getTodayDateKey()}`,
+        source: "practice",
+        label: `Hoàn thành đề luyện (${correctCount}/${MOCK_QUESTIONS.length} câu đúng)`,
+        coins: earnedCoins,
+        passXp: earnedXp,
+        gems: earnedGems,
+        refillHeart: correctCount >= 5,
+      });
+      setStudyReward(res);
+    }
   };
 
   const currentQ = MOCK_QUESTIONS[currentQuestionIdx];
@@ -103,10 +127,32 @@ export default function PracticeRoomPage() {
               </div>
             </div>
 
-            <div className="flex justify-center gap-4">
+            {studyReward && (
+              <div className="mb-8 rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 p-4 text-center space-y-2">
+                <div className="text-sm font-extrabold text-amber-900">
+                  🎮 Phần thưởng Học để cày Game — Ví Games D10hub
+                </div>
+                {studyReward.granted ? (
+                  <p className="text-sm font-bold text-amber-800">
+                    🪙 +{studyReward.coins} Xu • ✨ +{studyReward.passXp} Season Pass XP
+                    {studyReward.gems > 0 ? ` • 💎 +${studyReward.gems} Kim Cương` : ""}
+                    {studyReward.heartRefilled ? " • ❤️ +1 Tim D10 Crush" : ""}
+                  </p>
+                ) : (
+                  <p className="text-xs text-amber-800">
+                    Bạn đã nhận thưởng đề này hôm nay (Ví hiện có <strong>🪙 {studyReward.totalCoins} Xu</strong>). Hãy luyện đề mới để nhận thêm Xu!
+                  </p>
+                )}
+              </div>
+            )}
+
+            <div className="flex flex-wrap justify-center gap-3">
               <button onClick={() => window.location.reload()} className="px-6 py-3 bg-gray-100 text-gray-700 font-bold rounded-xl hover:bg-gray-200 transition">
                 Làm lại bài thi
               </button>
+              <Link href="/schooli-os?app=d10-games" className="px-6 py-3 bg-amber-500 text-white font-bold rounded-xl hover:bg-amber-600 transition">
+                🎮 Vào Games D10hub đổi quà
+              </Link>
               <Link href="/" className="px-6 py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition">
                 Về trang chủ
               </Link>

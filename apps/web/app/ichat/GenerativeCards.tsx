@@ -9,6 +9,11 @@ import type {
   Huy990GuideBlock,
   InteractiveQuizBlock,
 } from "../../lib/quantumMesh";
+import {
+  d10GameStore,
+  getTodayDateKey,
+  type StudyRewardGrantResult,
+} from "../schooli-os/games/gameStore";
 
 interface GenerativeCardsProps {
   blocks?: GenerativeBlock[];
@@ -99,9 +104,30 @@ function InteractiveQuizCard({
   onAskFollowUp: (prompt: string) => void;
 }) {
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
+  const [rewardInfo, setRewardInfo] = useState<StudyRewardGrantResult | null>(null);
   const answered = selectedIdx !== null;
   const isCorrect = selectedIdx === block.correctIndex;
   const labels = ["A", "B", "C", "D"] as const;
+
+  const handlePickOption = (idx: number) => {
+    if (answered) return;
+    setSelectedIdx(idx);
+    if (idx === block.correctIndex) {
+      const todayKey = getTodayDateKey();
+      const isKnowledgePage =
+        typeof window !== "undefined" &&
+        window.location.pathname.startsWith("/tri-thuc");
+      const res = d10GameStore.grantStudyReward({
+        rewardKey: `quiz:${block.nodeId}:${todayKey}`,
+        source: isKnowledgePage ? "knowledge_quiz" : "ichat_quiz",
+        label: `Trả lời đúng Quiz (${block.nodeId})`,
+        coins: 35,
+        passXp: 45,
+        refillHeart: true,
+      });
+      setRewardInfo(res);
+    }
+  };
 
   return (
     <div className="rounded-xl border border-violet-200 bg-gradient-to-br from-violet-50/90 to-fuchsia-50/50 p-3.5 text-slate-800 shadow-2xs">
@@ -147,9 +173,11 @@ function InteractiveQuizCard({
             <button
               key={`${block.nodeId}-opt-${idx}`}
               type="button"
-              onClick={() => setSelectedIdx(idx)}
+              onClick={() => handlePickOption(idx)}
+              disabled={answered}
               className={
-                "flex items-center gap-2 rounded-lg border px-3 py-2 text-left text-xs md:text-sm transition cursor-pointer " +
+                "flex items-center gap-2 rounded-lg border px-3 py-2 text-left text-xs md:text-sm transition " +
+                (answered ? "cursor-default " : "cursor-pointer ") +
                 btnClass
               }
             >
@@ -167,6 +195,26 @@ function InteractiveQuizCard({
           <p>
             <strong className="text-violet-900">Giải thích:</strong> {block.explanation}
           </p>
+          {isCorrect && rewardInfo && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-amber-50 border border-amber-200 px-2.5 py-1.5 text-[11px] text-amber-900">
+              {rewardInfo.granted ? (
+                <span className="font-bold">
+                  🪙 +{rewardInfo.coins} Xu &amp; +{rewardInfo.passXp} Season Pass XP
+                  {rewardInfo.heartRefilled ? " • ❤️ +1 Tim D10 Crush" : ""} đã vào Ví Games D10hub!
+                </span>
+              ) : (
+                <span>
+                  ✓ Bạn đã nhận thưởng Quiz này hôm nay (Ví hiện có <strong>🪙 {rewardInfo.totalCoins}</strong>).
+                </span>
+              )}
+              <Link
+                href="/schooli-os?app=d10-games"
+                className="font-extrabold text-amber-800 hover:text-amber-950 underline underline-offset-2"
+              >
+                Mở Games D10hub →
+              </Link>
+            </div>
+          )}
           <button
             type="button"
             onClick={() => onAskFollowUp(block.followUpPrompt)}

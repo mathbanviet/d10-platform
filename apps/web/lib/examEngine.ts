@@ -1,0 +1,643 @@
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { getAllTopicNodes } from "./quantumMesh";
+
+// ============================================================================
+// EXAM ROOM ENGINE (AZOTA / ONLUYEN LITE — DETERMINISTIC ACID GRADING)
+// ============================================================================
+
+export interface ExamQuestion {
+  id: string;
+  prompt: string;
+  options: [string, string, string, string];
+  correctIndex: 0 | 1 | 2 | 3;
+  explanation?: string;
+}
+
+export interface ExamRoom {
+  code: string; // 6-digit code
+  title: string;
+  teacherName: string;
+  subject: string;
+  grade: string;
+  durationMinutes: number;
+  shuffleQuestions: boolean;
+  antiCheatTabAlert: boolean;
+  questions: ExamQuestion[];
+  createdAt: string;
+}
+
+export interface ExamSubmission {
+  id: string;
+  roomCode: string;
+  studentName: string;
+  studentClass: string;
+  answers: Record<string, number>;
+  correctCount: number;
+  totalQuestions: number;
+  score10: number;
+  elapsedSeconds: number;
+  tabSwitches: number;
+  wrongQuestionIds: string[];
+  submittedAt: string;
+}
+
+export interface QuestionMissStat {
+  questionIndex: number;
+  questionId: string;
+  prompt: string;
+  wrongCount: number;
+  totalAttempts: number;
+  wrongRate: number;
+}
+
+export interface ExamAnalytics {
+  totalSubmissions: number;
+  avgScore10: number;
+  maxScore10: number;
+  minScore10: number;
+  distribution: {
+    excellent: number; // >= 8
+    good: number; // 6.5 - < 8
+    average: number; // 5 - < 6.5
+    needsHelp: number; // < 5
+  };
+  hardestQuestions: QuestionMissStat[];
+}
+
+const ROOMS_STORAGE_KEY = "d10_exam_rooms_v1";
+const SUBMISSIONS_STORAGE_KEY = "d10_exam_submissions_v1";
+
+let cachedSupabase: SupabaseClient | null | undefined;
+function getOptionalSupabase(): SupabaseClient | null {
+  if (cachedSupabase !== undefined) return cachedSupabase;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) {
+    cachedSupabase = null;
+    return null;
+  }
+  cachedSupabase = createClient(url, key);
+  return cachedSupabase;
+}
+
+export function generateExamCode6(): string {
+  return String(Math.floor(100000 + Math.random() * 900000));
+}
+
+// ============================================================================
+// PRESET KNTT QUESTION PACKS (REUSES quantumMesh — CONSTRUCTIVE INTERFERENCE)
+// ============================================================================
+
+export interface ExamPresetPack {
+  id: string;
+  title: string;
+  subject: string;
+  grade: string;
+  durationMinutes: number;
+  questions: ExamQuestion[];
+}
+
+export function getPresetExamPacks(): ExamPresetPack[] {
+  const meshTopics = getAllTopicNodes().filter((n) => Boolean(n.quiz));
+  const meshQuestions: ExamQuestion[] = meshTopics.map((node, idx) => ({
+    id: `mesh-q-${idx + 1}`,
+    prompt: `[${node.subject} • Lớp ${node.grades.join("/")}] ${node.quiz!.question}`,
+    options: node.quiz!.options,
+    correctIndex: node.quiz!.correctIndex,
+    explanation: node.quiz!.explanation,
+  }));
+
+  return [
+    {
+      id: "pack-kntt-mesh-mix",
+      title: "Kiểm tra nhanh 15 phút — Tổng hợp KNTT (Lưới Tri Thức Điểm 10+)",
+      subject: "Toán học & Tin học",
+      grade: "Lớp 6–12",
+      durationMinutes: 15,
+      questions: meshQuestions,
+    },
+    {
+      id: "pack-toan-9-vao-10",
+      title: "Đề kiểm tra 15 phút Toán 9 — Phương trình, Hệ PT & Viète (Ôn vào 10)",
+      subject: "Toán học",
+      grade: "Lớp 9",
+      durationMinutes: 15,
+      questions: [
+        {
+          id: "t9-1",
+          prompt: "Phương trình 2x² - 5x + 2 = 0 có tổng hai nghiệm x₁ + x₂ bằng:",
+          options: ["5/2", "-5/2", "1", "2"],
+          correctIndex: 0,
+          explanation: "Theo định lí Viète: x₁ + x₂ = -b/a = 5/2 (với Δ = 9 > 0).",
+        },
+        {
+          id: "t9-2",
+          prompt: "Hệ phương trình { x + y = 5 ; 2x - y = 1 } có nghiệm duy nhất (x; y) là:",
+          options: ["(2; 3)", "(3; 2)", "(1; 4)", "(4; 1)"],
+          correctIndex: 0,
+          explanation: "Cộng vế theo vế: 3x = 6 ⇒ x = 2 ⇒ y = 3.",
+        },
+        {
+          id: "t9-3",
+          prompt: "Điều kiện để phương trình x² - 2x + m = 0 có hai nghiệm phân biệt là:",
+          options: ["m < 1", "m ≤ 1", "m > 1", "m ≥ 1"],
+          correctIndex: 0,
+          explanation: "Δ' = (-1)² - 1·m = 1 - m > 0 ⇔ m < 1.",
+        },
+        {
+          id: "t9-4",
+          prompt: "Phân tích đa thức x² - 5x + 6 thành nhân tử ta được:",
+          options: ["(x - 2)(x - 3)", "(x + 2)(x + 3)", "(x - 1)(x - 6)", "(x + 1)(x - 6)"],
+          correctIndex: 0,
+          explanation: "x² - 5x + 6 = x² - 2x - 3x + 6 = (x - 2)(x - 3).",
+        },
+        {
+          id: "t9-5",
+          prompt: "Đồ thị hàm số y = 2x² đi qua điểm nào dưới đây?",
+          options: ["A(2; 8)", "B(2; 4)", "C(-1; -2)", "D(1; 4)"],
+          correctIndex: 0,
+          explanation: "Thay x = 2 vào y = 2x² ta được y = 2 · 4 = 8.",
+        },
+      ],
+    },
+    {
+      id: "pack-toan-12-thpt",
+      title: "Đề kiểm tra 15 phút Toán 12 KNTT — Đạo hàm, Cực trị & Tích phân",
+      subject: "Toán học",
+      grade: "Lớp 12",
+      durationMinutes: 15,
+      questions: [
+        {
+          id: "t12-1",
+          prompt: "Hàm số y = x³ - 3x + 2 đạt cực đại tại điểm:",
+          options: ["x = -1", "x = 1", "x = 0", "x = 2"],
+          correctIndex: 0,
+          explanation: "y' = 3x² - 3 = 0 ⇔ x = ±1; y' đổi dấu từ + sang - qua x = -1.",
+        },
+        {
+          id: "t12-2",
+          prompt: "Giá trị của tích phân ∫[0→1] (2x + 1) dx bằng:",
+          options: ["2", "1", "3", "3/2"],
+          correctIndex: 0,
+          explanation: "Nguyên hàm là x² + x. Thay cận [0→1]: (1 + 1) - 0 = 2.",
+        },
+        {
+          id: "t12-3",
+          prompt: "Đường tiệm cận đứng của đồ thị hàm số y = (2x + 1)/(x - 1) là:",
+          options: ["x = 1", "x = 2", "y = 2", "y = 1"],
+          correctIndex: 0,
+          explanation: "Nghiệm mẫu x - 1 = 0 ⇔ x = 1 không phải nghiệm tử nên x = 1 là TCĐ.",
+        },
+        {
+          id: "t12-4",
+          prompt: "Trong Oxyz, mặt cầu tâm I(1; -2; 3), bán kính R = 5 có phương trình:",
+          options: [
+            "(x - 1)² + (y + 2)² + (z - 3)² = 25",
+            "(x + 1)² + (y - 2)² + (z + 3)² = 25",
+            "(x - 1)² + (y + 2)² + (z - 3)² = 5",
+            "(x - 1)² + (y - 2)² + (z - 3)² = 25",
+          ],
+          correctIndex: 0,
+          explanation: "Phương trình mặt cầu: (x - a)² + (y - b)² + (z - c)² = R².",
+        },
+      ],
+    },
+  ];
+}
+
+// ============================================================================
+// AZOTA-STYLE RAPID TEXT PARSER (WORD / ZALO / PLAIN TEXT -> QUESTIONS)
+// ============================================================================
+
+export function parseAzotaText(raw: string): ExamQuestion[] {
+  const lines = raw
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l.length > 0);
+
+  const questions: ExamQuestion[] = [];
+  let currentPrompt = "";
+  let currentOptions: string[] = [];
+  let currentCorrect: 0 | 1 | 2 | 3 = 0;
+  let currentExplanation = "";
+
+  const flush = () => {
+    if (currentPrompt && currentOptions.length === 4) {
+      questions.push({
+        id: `q-${questions.length + 1}-${Date.now().toString(36).slice(-3)}`,
+        prompt: currentPrompt,
+        options: [
+          currentOptions[0]!,
+          currentOptions[1]!,
+          currentOptions[2]!,
+          currentOptions[3]!,
+        ],
+        correctIndex: currentCorrect,
+        explanation: currentExplanation || undefined,
+      });
+    }
+    currentPrompt = "";
+    currentOptions = [];
+    currentCorrect = 0;
+    currentExplanation = "";
+  };
+
+  for (const line of lines) {
+    // Question header: "Câu 1: ...", "Bài 1. ...", "1. ..."
+    const qMatch = line.match(/^(?:câu|bài)\s*\d+\s*[:.)-]?\s*(.+)$/i);
+    if (qMatch && qMatch[1]) {
+      flush();
+      currentPrompt = qMatch[1].trim();
+      continue;
+    }
+
+    // Explanation line
+    const expMatch = line.match(/^(?:giải thích|lời giải|hd)\s*[:.-]\s*(.+)$/i);
+    if (expMatch && expMatch[1]) {
+      currentExplanation = expMatch[1].trim();
+      continue;
+    }
+
+    // Option line: "*A. ...", "A. ...", "B) ...", "*C) ..."
+    const optMatch = line.match(/^(\*)?\s*([A-D])(\*)?\s*[.):-]\s*(.+)$/i);
+    if (optMatch && optMatch[2] && optMatch[4]) {
+      const isStarred = Boolean(optMatch[1] || optMatch[3]);
+      const letter = optMatch[2].toUpperCase();
+      const idx = (letter.charCodeAt(0) - 65) as 0 | 1 | 2 | 3;
+      if (idx >= 0 && idx <= 3) {
+        currentOptions[idx] = optMatch[4].trim();
+        if (isStarred) currentCorrect = idx;
+      }
+      continue;
+    }
+
+    // Continuation of prompt if options haven't started
+    if (currentPrompt && currentOptions.length === 0) {
+      currentPrompt += " " + line;
+    }
+  }
+  flush();
+
+  return questions;
+}
+
+// ============================================================================
+// DETERMINISTIC ACID GRADING & ANALYTICS
+// ============================================================================
+
+export function gradeExamSubmission(params: {
+  room: ExamRoom;
+  studentName: string;
+  studentClass: string;
+  answers: Record<string, number>;
+  elapsedSeconds: number;
+  tabSwitches: number;
+}): ExamSubmission {
+  const { room, studentName, studentClass, answers, elapsedSeconds, tabSwitches } = params;
+  const total = room.questions.length;
+  let correctCount = 0;
+  const wrongQuestionIds: string[] = [];
+
+  for (const q of room.questions) {
+    if (answers[q.id] === q.correctIndex) {
+      correctCount += 1;
+    } else {
+      wrongQuestionIds.push(q.id);
+    }
+  }
+
+  const rawScore = total > 0 ? (correctCount / total) * 10 : 0;
+  const score10 = Math.round(rawScore * 100) / 100;
+
+  return {
+    id: `sub-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    roomCode: room.code,
+    studentName: studentName.trim() || "Học sinh ẩn danh",
+    studentClass: studentClass.trim() || "Chưa ghi lớp",
+    answers,
+    correctCount,
+    totalQuestions: total,
+    score10,
+    elapsedSeconds: Math.max(1, Math.round(elapsedSeconds)),
+    tabSwitches: Math.max(0, Math.round(tabSwitches)),
+    wrongQuestionIds,
+    submittedAt: new Date().toISOString(),
+  };
+}
+
+export function computeExamAnalytics(
+  room: ExamRoom,
+  submissions: ExamSubmission[]
+): ExamAnalytics {
+  if (submissions.length === 0) {
+    return {
+      totalSubmissions: 0,
+      avgScore10: 0,
+      maxScore10: 0,
+      minScore10: 0,
+      distribution: { excellent: 0, good: 0, average: 0, needsHelp: 0 },
+      hardestQuestions: [],
+    };
+  }
+
+  let sum = 0;
+  let maxScore10 = -1;
+  let minScore10 = 11;
+  const distribution = { excellent: 0, good: 0, average: 0, needsHelp: 0 };
+
+  for (const sub of submissions) {
+    sum += sub.score10;
+    if (sub.score10 > maxScore10) maxScore10 = sub.score10;
+    if (sub.score10 < minScore10) minScore10 = sub.score10;
+    if (sub.score10 >= 8) distribution.excellent += 1;
+    else if (sub.score10 >= 6.5) distribution.good += 1;
+    else if (sub.score10 >= 5) distribution.average += 1;
+    else distribution.needsHelp += 1;
+  }
+
+  const hardestQuestions: QuestionMissStat[] = room.questions
+    .map((q, idx) => {
+      let wrongCount = 0;
+      for (const sub of submissions) {
+        if (sub.wrongQuestionIds.includes(q.id)) wrongCount += 1;
+      }
+      return {
+        questionIndex: idx + 1,
+        questionId: q.id,
+        prompt: q.prompt,
+        wrongCount,
+        totalAttempts: submissions.length,
+        wrongRate: Math.round((wrongCount / submissions.length) * 100),
+      };
+    })
+    .sort((a, b) => b.wrongRate - a.wrongRate);
+
+  return {
+    totalSubmissions: submissions.length,
+    avgScore10: Math.round((sum / submissions.length) * 100) / 100,
+    maxScore10,
+    minScore10,
+    distribution,
+    hardestQuestions,
+  };
+}
+
+function escapeCsvCell(val: string | number): string {
+  const s = String(val);
+  if (/[",\n\r]/.test(s)) {
+    return `"${s.replace(/"/g, '""')}"`;
+  }
+  return s;
+}
+
+export function buildExamCsvReport(
+  room: ExamRoom,
+  submissions: ExamSubmission[]
+): string {
+  const headers = [
+    "STT",
+    "Họ và tên",
+    "Lớp",
+    "Mã phòng",
+    "Số câu đúng",
+    "Tổng câu",
+    "Điểm (thang 10)",
+    "Thời gian (giây)",
+    "Số lần chuyển tab",
+    "Thời điểm nộp",
+  ];
+  const rows = submissions.map((s, idx) => [
+    idx + 1,
+    s.studentName,
+    s.studentClass,
+    room.code,
+    s.correctCount,
+    s.totalQuestions,
+    s.score10.toFixed(2),
+    s.elapsedSeconds,
+    s.tabSwitches,
+    new Date(s.submittedAt).toLocaleString("vi-VN"),
+  ]);
+  const csvLines = [
+    headers.map(escapeCsvCell).join(","),
+    ...rows.map((r) => r.map(escapeCsvCell).join(",")),
+  ];
+  // UTF-8 BOM so Microsoft Excel renders Vietnamese accents cleanly
+  return "\uFEFF" + csvLines.join("\r\n");
+}
+
+// ============================================================================
+// ZERO-BACKEND SHARE PAYLOAD (BASE64URL UTF-8 FOR INSTANT ZALO/CLASS SHARING)
+// ============================================================================
+
+export function encodeRoomSharePayload(room: ExamRoom): string {
+  const json = JSON.stringify(room);
+  const bytes = new TextEncoder().encode(json);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]!);
+  }
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+
+export function decodeRoomSharePayload(encoded: string): ExamRoom | null {
+  try {
+    const pad = encoded.length % 4 === 0 ? "" : "=".repeat(4 - (encoded.length % 4));
+    const base64 = encoded.replace(/-/g, "+").replace(/_/g, "/") + pad;
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    const json = new TextDecoder().decode(bytes);
+    const parsed = JSON.parse(json) as ExamRoom;
+    if (
+      parsed &&
+      typeof parsed.code === "string" &&
+      Array.isArray(parsed.questions) &&
+      parsed.questions.length > 0
+    ) {
+      return parsed;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+// ============================================================================
+// HYBRID STORAGE (LOCALSTORAGE + NON-BLOCKING SUPABASE SYNC)
+// ============================================================================
+
+export function loadLocalExamRooms(): ExamRoom[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(ROOMS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as ExamRoom[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function saveExamRoom(room: ExamRoom): Promise<void> {
+  if (typeof window !== "undefined") {
+    try {
+      const existing = loadLocalExamRooms().filter((r) => r.code !== room.code);
+      const next = [room, ...existing].slice(0, 30);
+      window.localStorage.setItem(ROOMS_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // ignore quota error
+    }
+  }
+
+  try {
+    const client = getOptionalSupabase();
+    if (!client) return;
+    await client.from("d10_exam_rooms").upsert({
+      room_code: room.code,
+      title: room.title,
+      teacher_name: room.teacherName,
+      subject: room.subject,
+      grade: room.grade,
+      duration_minutes: room.durationMinutes,
+      shuffle_questions: room.shuffleQuestions,
+      anti_cheat_tab_alert: room.antiCheatTabAlert,
+      questions_json: room.questions,
+    });
+  } catch {
+    // Non-blocking fallback when Supabase tables are not provisioned yet
+  }
+}
+
+export async function findExamRoomByCode(code: string): Promise<ExamRoom | null> {
+  const cleanCode = code.replace(/\D+/g, "").slice(0, 6);
+  if (cleanCode.length !== 6) return null;
+
+  const localHit = loadLocalExamRooms().find((r) => r.code === cleanCode);
+  if (localHit) return localHit;
+
+  try {
+    const client = getOptionalSupabase();
+    if (!client) return null;
+    const { data, error } = await client
+      .from("d10_exam_rooms")
+      .select("*")
+      .eq("room_code", cleanCode)
+      .maybeSingle();
+    if (error || !data) return null;
+    const room: ExamRoom = {
+      code: String(data.room_code),
+      title: String(data.title),
+      teacherName: String(data.teacher_name || "Giáo viên Điểm 10+"),
+      subject: String(data.subject || "Toán học"),
+      grade: String(data.grade || "Lớp 9"),
+      durationMinutes: Number(data.duration_minutes || 15),
+      shuffleQuestions: Boolean(data.shuffle_questions),
+      antiCheatTabAlert: Boolean(data.anti_cheat_tab_alert ?? true),
+      questions: Array.isArray(data.questions_json)
+        ? (data.questions_json as ExamQuestion[])
+        : [],
+      createdAt: String(data.created_at || new Date().toISOString()),
+    };
+    if (room.questions.length > 0) {
+      await saveExamRoom(room);
+      return room;
+    }
+  } catch {
+    // ignore
+  }
+  return null;
+}
+
+export function loadLocalSubmissions(roomCode: string): ExamSubmission[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(SUBMISSIONS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return (parsed as ExamSubmission[]).filter((s) => s.roomCode === roomCode);
+  } catch {
+    return [];
+  }
+}
+
+export async function saveExamSubmission(sub: ExamSubmission): Promise<void> {
+  if (typeof window !== "undefined") {
+    try {
+      const raw = window.localStorage.getItem(SUBMISSIONS_STORAGE_KEY);
+      const all: ExamSubmission[] = raw ? (JSON.parse(raw) as ExamSubmission[]) : [];
+      const next = [sub, ...all.filter((x) => x.id !== sub.id)].slice(0, 300);
+      window.localStorage.setItem(SUBMISSIONS_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+  }
+
+  try {
+    const client = getOptionalSupabase();
+    if (!client) return;
+    await client.from("d10_exam_submissions").insert({
+      submission_id: sub.id,
+      room_code: sub.roomCode,
+      student_name: sub.studentName,
+      student_class: sub.studentClass,
+      answers_json: sub.answers,
+      correct_count: sub.correctCount,
+      total_questions: sub.totalQuestions,
+      score_10: sub.score10,
+      elapsed_seconds: sub.elapsedSeconds,
+      tab_switches: sub.tabSwitches,
+      wrong_question_ids: sub.wrongQuestionIds,
+    });
+  } catch {
+    // Non-blocking fallback
+  }
+}
+
+export async function loadAllRoomSubmissions(
+  roomCode: string
+): Promise<ExamSubmission[]> {
+  const localSubs = loadLocalSubmissions(roomCode);
+  try {
+    const client = getOptionalSupabase();
+    if (!client) return localSubs;
+    const { data, error } = await client
+      .from("d10_exam_submissions")
+      .select("*")
+      .eq("room_code", roomCode)
+      .order("submitted_at", { ascending: false })
+      .limit(200);
+    if (error || !Array.isArray(data)) return localSubs;
+
+    const remoteSubs: ExamSubmission[] = data.map((row) => ({
+      id: String(row.submission_id || row.id),
+      roomCode: String(row.room_code),
+      studentName: String(row.student_name),
+      studentClass: String(row.student_class || ""),
+      answers: (row.answers_json as Record<string, number>) ?? {},
+      correctCount: Number(row.correct_count || 0),
+      totalQuestions: Number(row.total_questions || 0),
+      score10: Number(row.score_10 || 0),
+      elapsedSeconds: Number(row.elapsed_seconds || 0),
+      tabSwitches: Number(row.tab_switches || 0),
+      wrongQuestionIds: Array.isArray(row.wrong_question_ids)
+        ? (row.wrong_question_ids as string[])
+        : [],
+      submittedAt: String(row.submitted_at || new Date().toISOString()),
+    }));
+
+    const mergedMap = new Map<string, ExamSubmission>();
+    for (const s of [...remoteSubs, ...localSubs]) {
+      mergedMap.set(s.id, s);
+    }
+    return Array.from(mergedMap.values()).sort(
+      (a, b) =>
+        new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime()
+    );
+  } catch {
+    return localSubs;
+  }
+}

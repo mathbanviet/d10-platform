@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { d10GameStore } from "../schooli-os/games/gameStore";
 import {
   Calculator,
   Camera,
@@ -23,6 +24,8 @@ import {
   LockOpen,
   Smartphone,
   Gamepad2,
+  BookOpen,
+  ClipboardCheck,
 } from "lucide-react";
 
 interface AppItem {
@@ -67,6 +70,34 @@ const D10_APPS: AppItem[] = [
     icon: <Gamepad2 className="w-7 h-7 text-amber-400" />,
     gradient: "from-violet-600/25 via-fuchsia-500/15 to-slate-900",
     features: ["D10 Arena & Royale", "6 Game toàn màn hình", "Season Pass & Ví chung", "Không Pay-to-Win"],
+  },
+  {
+    id: "tri-thuc-kntt",
+    title: "Kho Tri Thức KNTT & Thử CAS (Lớp 6–12)",
+    subtitle:
+      "Tra cứu công thức chuẩn SGK Kết Nối Tri Thức, ví dụ mẫu giải từng bước, lỗi hay sai, thử CAS huy-990 PRO tức thì & làm Quiz tự chấm.",
+    category: "life",
+    badge: "Mới · SEO + CAS",
+    badgeColor: "bg-indigo-500/25 text-indigo-200 border-indigo-400/50",
+    href: "/tri-thuc",
+    status: "ready",
+    icon: <BookOpen className="w-7 h-7 text-indigo-400" />,
+    gradient: "from-indigo-600/25 via-blue-500/15 to-slate-900",
+    features: ["SGK KNTT Lớp 6–12", "Ví dụ mẫu từng bước", "Thử CAS 0đ tức thì", "Quiz tự chấm"],
+  },
+  {
+    id: "exam-room-6",
+    title: "Phòng Thi Mã 6 Số (Giáo Viên & Lớp Học)",
+    subtitle:
+      "Tạo đề trong 10 giây từ ngân hàng KNTT hoặc dán văn bản kiểu Azota, phát link gửi lớp, chấm tự động, thống kê câu sai & xuất Excel CSV.",
+    category: "life",
+    badge: "Mới · Azota Mini",
+    badgeColor: "bg-cyan-500/25 text-cyan-200 border-cyan-400/50",
+    href: "/exam-room",
+    status: "ready",
+    icon: <ClipboardCheck className="w-7 h-7 text-cyan-400" />,
+    gradient: "from-cyan-600/25 via-blue-500/15 to-slate-900",
+    features: ["Tạo đề kiểu Azota", "Phòng thi mã 6 số", "Thống kê câu sai", "Xuất Excel CSV"],
   },
   {
     id: "huy-990-pro",
@@ -165,16 +196,21 @@ const D10_APPS: AppItem[] = [
 export default function AppsHubPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [streakDays, setStreakDays] = useState<number>(5);
-  const [expPoints, setExpPoints] = useState<number>(450);
+  const [streakDays, setStreakDays] = useState<number>(3);
+  const [expPoints, setExpPoints] = useState<number>(90);
+  const [walletCoins, setWalletCoins] = useState<number>(280);
   const [isListening, setIsListening] = useState<boolean>(false);
 
-  // Đồng bộ Streak & EXP tại trình duyệt (Offline-first & Zero-friction)
+  // Đồng bộ Chuỗi lửa, Ví Xu chung & Season Pass XP trực tiếp từ d10GameStore
   useEffect(() => {
-    const savedStreak = localStorage.getItem("d10_streak");
-    const savedExp = localStorage.getItem("d10_exp");
-    if (savedStreak) setStreakDays(Number(savedStreak));
-    if (savedExp) setExpPoints(Number(savedExp));
+    const syncWallet = () => {
+      const p = d10GameStore.getProfile();
+      setStreakDays(p.streakDays);
+      setExpPoints(p.passXp);
+      setWalletCoins(p.coins);
+    };
+    syncWallet();
+    return d10GameStore.subscribe(syncWallet);
   }, []);
 
   // Tìm kiếm bằng giọng nói (Voice Search tiêu chuẩn 2026)
@@ -225,8 +261,8 @@ export default function AppsHubPage() {
             </p>
           </div>
 
-          {/* Gamification Widget: Streak & EXP */}
-          <div className="flex items-center gap-4 bg-slate-950/80 p-4 rounded-2xl border border-white/10 self-stretch lg:self-auto justify-around">
+          {/* Gamification Widget: Streak, Ví Xu D10 chung & Season Pass XP */}
+          <div className="flex flex-wrap items-center gap-4 bg-slate-950/80 p-4 rounded-2xl border border-white/10 self-stretch lg:self-auto justify-around">
             <div className="flex items-center gap-3 pr-4 border-r border-slate-800">
               <div className="p-3 rounded-2xl bg-orange-500/20 border border-orange-500/40 text-orange-400">
                 <Flame className="w-6 h-6 fill-orange-400 animate-pulse" />
@@ -237,13 +273,27 @@ export default function AppsHubPage() {
               </div>
             </div>
 
+            <Link
+              href="/schooli-os?app=d10-games"
+              className="flex items-center gap-3 pr-4 border-r border-slate-800 hover:opacity-90 transition"
+              title="Ví Xu chung dùng để đổi Skin & quà trong Games D10hub"
+            >
+              <div className="p-3 rounded-2xl bg-yellow-500/20 border border-yellow-400/40 text-yellow-300 text-xl leading-none">
+                🪙
+              </div>
+              <div>
+                <p className="text-xs text-slate-400 font-medium">Ví Xu D10</p>
+                <p className="text-xl font-black text-yellow-300">{walletCoins} Xu</p>
+              </div>
+            </Link>
+
             <div className="flex items-center gap-3">
               <div className="p-3 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-300">
                 <Trophy className="w-6 h-6" />
               </div>
               <div>
-                <p className="text-xs text-slate-400 font-medium">Điểm năng lượng</p>
-                <p className="text-xl font-black text-amber-300">{expPoints} EXP</p>
+                <p className="text-xs text-slate-400 font-medium">Season Pass</p>
+                <p className="text-xl font-black text-amber-300">{expPoints} XP</p>
               </div>
             </div>
           </div>
@@ -348,11 +398,6 @@ export default function AppsHubPage() {
 
                 <Link
                   href={app.href}
-                  onClick={() => {
-                    const nextExp = expPoints + 10;
-                    setExpPoints(nextExp);
-                    localStorage.setItem("d10_exp", String(nextExp));
-                  }}
                   className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-lg shadow-blue-600/30 transition"
                 >
                   <span>Mở App</span>

@@ -357,7 +357,7 @@ export default function IChatPage() {
     >
   >(new Map());
 
-  // Tự động đồng bộ Khối lớp nếu học sinh đã đăng nhập trên thanh menu
+  // Tự động đồng bộ Khối lớp nếu học sinh đã đăng nhập trên thanh menu và nhận câu hỏi mẫu qua ?q=
   useEffect(() => {
     try {
       const savedProfile = localStorage.getItem("d10_user_profile");
@@ -371,6 +371,15 @@ export default function IChatPage() {
       }
     } catch {
       // Bỏ qua nếu chưa đăng nhập
+    }
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qParam = params.get("q")?.trim();
+      if (qParam) {
+        setInput(qParam);
+      }
+    } catch {
+      // Bỏ qua nếu URL không hợp lệ
     }
   }, []);
 

@@ -52,6 +52,34 @@ export interface ArenaRankInfo {
   nextPoints: number | null;
 }
 
+export type StudyRewardSource =
+  | "practice"
+  | "ichat_quiz"
+  | "knowledge_quiz"
+  | "daily_streak";
+
+export interface StudyRewardEntry {
+  id: string;
+  rewardKey: string;
+  source: StudyRewardSource;
+  label: string;
+  coins: number;
+  passXp: number;
+  gems: number;
+  createdAt: string;
+}
+
+export interface StudyRewardGrantResult {
+  granted: boolean;
+  coins: number;
+  passXp: number;
+  gems: number;
+  totalCoins: number;
+  totalPassXp: number;
+  streakDays: number;
+  heartRefilled: boolean;
+}
+
 export interface D10GameProfile {
   playerName: string;
   coins: number;
@@ -84,6 +112,8 @@ export interface D10GameProfile {
     arenaWins: number;
   };
   quests: SeasonQuest[];
+  claimedStudyKeys: string[];
+  studyLedger: StudyRewardEntry[];
 }
 
 export interface RoomMember {
@@ -369,9 +399,19 @@ const INITIAL_PROFILE: D10GameProfile = {
     arenaWins: 1,
   },
   quests: DEFAULT_QUESTS,
+  claimedStudyKeys: [],
+  studyLedger: [],
 };
 
 const STORAGE_KEY = "d10_game_ecosystem_v1";
+
+export function getTodayDateKey(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
 
 type Listener = () => void;
 
@@ -380,9 +420,10 @@ class D10GameStore {
   private hydrated = false;
   private listeners = new Set<Listener>();
 
-  private ensureHydrated() {
-    if (this.hydrated || typeof window === "undefined") return;
-    this.hydrated = true;
+  private storageListenerAttached = false;
+
+  private loadFromStorage() {
+    if (typeof window === "undefined") return;
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
@@ -402,6 +443,12 @@ class D10GameStore {
             Array.isArray(parsed.quests) && parsed.quests.length > 0
               ? parsed.quests
               : DEFAULT_QUESTS,
+          claimedStudyKeys: Array.isArray(parsed.claimedStudyKeys)
+            ? parsed.claimedStudyKeys
+            : [],
+          studyLedger: Array.isArray(parsed.studyLedger)
+            ? parsed.studyLedger
+            : [],
         };
       }
       this.refreshHeartsInternal();
@@ -410,10 +457,27 @@ class D10GameStore {
     }
   }
 
+  private ensureHydrated() {
+    if (this.hydrated || typeof window === "undefined") return;
+    this.hydrated = true;
+    this.loadFromStorage();
+    if (!this.storageListenerAttached) {
+      this.storageListenerAttached = true;
+      window.addEventListener("storage", (event) => {
+        if (event.key === STORAGE_KEY) {
+          this.loadFromStorage();
+          this.listeners.forEach((fn) => fn());
+        }
+      });
+    }
+  }
+
   private persist() {
     if (typeof window === "undefined") return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(this.profile));
+      window.localStorage.setItem("d10_streak", String(this.profile.streakDays));
+      window.localStorage.setItem("d10_exp", String(this.profile.passXp));
     } catch {
       // Bỏ qua lỗi quota
     }
@@ -486,6 +550,106 @@ class D10GameStore {
       passXp: Math.max(0, this.profile.passXp + Math.round(passXp)),
     };
     this.emit();
+  }
+
+  // Cầu nối Học để cày Game (Idempotent theo rewardKey chống bấm lặp farm xu)
+  grantStudyReward(params: {
+    rewardKey: string;
+    source: StudyRewardSource;
+    label: string;
+    coins: number;
+    passXp: number;
+    gems?: number;
+    incrementStreak?: boolean;
+    refillHeart?: boolean;
+  }): StudyRewardGrantResult {
+    this.ensureHydrated();
+    const safeCoins = Math.max(0, Math.round(params.coins));
+    const safeXp = Math.max(0, Math.round(params.passXp));
+    const safeGems = Math.max(0, Math.round(params.gems ?? 0));
+
+    if (this.profile.claimedStudyKeys.includes(params.rewardKey)) {
+      return {
+        granted: false,
+        coins: 0,
+        passXp: 0,
+        gems: 0,
+        totalCoins: this.profile.coins,
+        totalPassXp: this.profile.passXp,
+        streakDays: this.profile.streakDays,
+        heartRefilled: false,
+      };
+    }
+
+    const canRefillHeart =
+      Boolean(params.refillHeart) && this.profile.hearts < this.profile.maxHearts;
+    const nextHearts = canRefillHeart
+      ? Math.min(this.profile.maxHearts, this.profile.hearts + 1)
+      : this.profile.hearts;
+
+    const entry: StudyRewardEntry = {
+      id: `sr-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      rewardKey: params.rewardKey,
+      source: params.source,
+      label: params.label,
+      coins: safeCoins,
+      passXp: safeXp,
+      gems: safeGems,
+      createdAt: new Date().toISOString(),
+    };
+
+    const nextQuests = this.profile.quests.map((q) => {
+      if (q.id !== "q-study-streak" || q.claimed) return q;
+      return { ...q, progress: Math.min(q.target, q.progress + 1) };
+    });
+
+    this.profile = {
+      ...this.profile,
+      coins: this.profile.coins + safeCoins,
+      gems: this.profile.gems + safeGems,
+      passXp: this.profile.passXp + safeXp,
+      streakDays: params.incrementStreak
+        ? this.profile.streakDays + 1
+        : this.profile.streakDays,
+      hearts: nextHearts,
+      lastHeartLostAt:
+        nextHearts >= this.profile.maxHearts ? null : this.profile.lastHeartLostAt,
+      quests: nextQuests,
+      claimedStudyKeys: [...this.profile.claimedStudyKeys.slice(-199), params.rewardKey],
+      studyLedger: [entry, ...this.profile.studyLedger].slice(0, 40),
+    };
+    this.emit();
+    void this.syncStudyRewardToSupabase(entry);
+
+    return {
+      granted: true,
+      coins: safeCoins,
+      passXp: safeXp,
+      gems: safeGems,
+      totalCoins: this.profile.coins,
+      totalPassXp: this.profile.passXp,
+      streakDays: this.profile.streakDays,
+      heartRefilled: canRefillHeart,
+    };
+  }
+
+  private async syncStudyRewardToSupabase(entry: StudyRewardEntry) {
+    try {
+      const client = getOptionalSupabaseClient();
+      if (!client) return;
+      const playerKey = this.profile.playerName.trim() || "Học sinh D10";
+      await client.from("d10_study_reward_ledger").insert({
+        player_key: playerKey,
+        reward_key: entry.rewardKey,
+        source: entry.source,
+        label: entry.label,
+        coins: entry.coins,
+        pass_xp: entry.passXp,
+        gems: entry.gems,
+      });
+    } catch {
+      // Đồng bộ nền tự nguyện: không làm gián đoạn trải nghiệm offline/localStorage
+    }
   }
 
   advanceQuest(questId: string, delta = 1) {
