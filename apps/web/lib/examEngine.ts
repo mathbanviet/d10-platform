@@ -251,6 +251,50 @@ export function getPresetExamPacks(): ExamPresetPack[] {
         },
       ],
     },
+    {
+      id: "pack-toan-thcs-6-8-kntt",
+      title: "Đề kiểm tra Toán THCS (Lớp 6–8 KNTT) — Đồng bộ SGK từ năm 2026",
+      subject: "Toán học",
+      grade: "Lớp 6–8",
+      durationMinutes: 15,
+      questions: [
+        {
+          id: "t68-1",
+          prompt: "[Toán 6] Giá trị của ƯCLN(18, 24) và BCNN(18, 24) lần lượt là:",
+          options: ["6 và 72", "3 và 72", "6 và 48", "12 và 36"],
+          correctIndex: 0,
+          explanation: "18 = 2·3², 24 = 2³·3 ⇒ ƯCLN = 6, BCNN = 72.",
+        },
+        {
+          id: "t68-2",
+          prompt: "[Toán 7] Biết x/2 = y/5 và y - x = 15. Giá trị của x và y lần lượt là:",
+          options: ["x = 10; y = 25", "x = 5; y = 20", "x = 6; y = 21", "x = 12; y = 27"],
+          correctIndex: 0,
+          explanation: "x/2 = y/5 = (y - x)/(5 - 2) = 5 ⇒ x = 10, y = 25.",
+        },
+        {
+          id: "t68-3",
+          prompt: "[Toán 8] Phân tích đa thức x² - 5x + 6 thành nhân tử ta được:",
+          options: ["(x - 2)(x - 3)", "(x + 2)(x + 3)", "(x - 1)(x - 6)", "(x + 1)(x - 6)"],
+          correctIndex: 0,
+          explanation: "x² - 5x + 6 = (x - 2)(x - 3).",
+        },
+        {
+          id: "t68-4",
+          prompt: "[Toán 8] Đường thẳng y = (m + 1)x + 2 song song với y = 3x - 5 khi:",
+          options: ["m = 2", "m = 3", "m = -2", "m = 4"],
+          correctIndex: 0,
+          explanation: "m + 1 = 3 và 2 ≠ -5 ⇔ m = 2.",
+        },
+        {
+          id: "t68-5",
+          prompt: "[Toán 9] Thể tích hình nón có bán kính đáy R = 3 cm và chiều cao h = 4 cm là:",
+          options: ["12π cm³", "36π cm³", "24π cm³", "16π cm³"],
+          correctIndex: 0,
+          explanation: "V = (1/3)·π·3²·4 = 12π cm³.",
+        },
+      ],
+    },
   ];
 }
 

@@ -8,6 +8,7 @@ import {
   KHTN_DRIVE_CATALOG,
   type DriveResourceRef,
 } from "./khtnDriveCatalog";
+import { MATH_THCS_DRIVE_CATALOG } from "./mathThcsDriveCatalog";
 
 // ============================================================================
 // MMP 2.0 KNOWLEDGE MESH & GENERATIVE UI TYPES (DATA-FIRST + OOP)
@@ -463,6 +464,7 @@ export const QUANTUM_MESH_NODES: readonly BaseQuantumNode[] = [
         a: "Luôn kiểm tra đặt nhân tử chung trước, tiếp theo là 7 hằng đẳng thức đáng nhớ, nhóm hạng tử, và cuối cùng là tách hạng tử bậc hai.",
       },
     ],
+    driveResources: MATH_THCS_DRIVE_CATALOG["8"].resources,
     huy990Guide: {
       title: "Kiểm tra phân tích / khai triển trên huy-990 PRO",
       modeName: "CAS Đại số (Expand / Factor)",
@@ -529,6 +531,7 @@ export const QUANTUM_MESH_NODES: readonly BaseQuantumNode[] = [
         a: "Nhiều học sinh quên viết điều kiện tồn tại 2 nghiệm (a ≠ 0 và Δ ≥ 0 hoặc Δ > 0) và quên đối chiếu lại giá trị m vừa tìm được với điều kiện đó.",
       },
     ],
+    driveResources: MATH_THCS_DRIVE_CATALOG["9"].resources,
     huy990Guide: {
       title: "Giải nhanh phương trình bậc 2 trên huy-990 PRO",
       modeName: "EQN → Phương trình đa thức bậc 2",
@@ -796,6 +799,7 @@ export const QUANTUM_MESH_NODES: readonly BaseQuantumNode[] = [
         a: "Bài toán chia đều thành nhiều phần/nhóm lớn nhất thường dùng ƯCLN; bài toán tìm thời điểm cùng gặp lại/xếp vừa đủ nhỏ nhất thường dùng BCNN.",
       },
     ],
+    driveResources: MATH_THCS_DRIVE_CATALOG["6"].resources,
     huy990Guide: {
       title: "Tìm nhanh ƯCLN (GCD), BCNN (LCM) & FACT trên huy-990 PRO",
       modeName: "Số học (GCD / LCM / FACT)",
@@ -850,6 +854,7 @@ export const QUANTUM_MESH_NODES: readonly BaseQuantumNode[] = [
         a: "Chia cả hai vế cho 6 (BCNN của 2 và 3), ta được x/3 = y/2.",
       },
     ],
+    driveResources: MATH_THCS_DRIVE_CATALOG["7"].resources,
     quiz: {
       question: "Biết x/2 = y/5 và y - x = 15. Giá trị của x và y lần lượt là:",
       options: ["x = 10; y = 25", "x = 5; y = 20", "x = 6; y = 21", "x = 12; y = 27"],
@@ -898,6 +903,7 @@ export const QUANTUM_MESH_NODES: readonly BaseQuantumNode[] = [
         a: "Phải chuyển hệ về đúng dạng chuẩn ax + by = c (hằng số c nằm ở vế phải) trước khi nhập hệ số.",
       },
     ],
+    driveResources: MATH_THCS_DRIVE_CATALOG["9"].resources,
     huy990Guide: {
       title: "Giải nhanh hệ phương trình 2 ẩn / 3 ẩn trên huy-990 PRO",
       modeName: "EQN → Hệ phương trình tuyến tính",
@@ -1283,6 +1289,129 @@ export const QUANTUM_MESH_NODES: readonly BaseQuantumNode[] = [
       explanation: "R_tđ = (6 · 12) / (6 + 12) = 72 / 18 = 4 Ω.",
       followUpPrompt:
         "Cho mình 1 đề ôn tập tổng hợp KHTN 9 gồm 3 câu (1 câu mạch điện Định luật Ohm, 1 câu dãy hoạt động kim loại, 1 câu nguyên phân – giảm phân) kèm đáp án chi tiết.",
+    },
+  }),
+
+  // ==================== BỔ SUNG CHUYÊN ĐỀ TOÁN THCS 8–9 TỪ KHO TOAN_THCS_SGK_SBT ====================
+  new SubjectTopicNode({
+    id: "math-08-ham-so-bac-nhat-thales",
+    subject: "Toán học",
+    grades: ["8", "9"],
+    title: "Toán 8 KNTT: Hàm số bậc nhất y = ax + b & Định lí Thalès – Tam giác đồng dạng",
+    summary:
+      "Nắm vững hệ số góc đường thẳng y = ax + b (a ≠ 0), hai đường thẳng song song/cắt nhau, định lí Thalès thuận – đảo và 3 trường hợp đồng dạng của tam giác.",
+    keywords: [
+      "ham so bac nhat",
+      "he so goc",
+      "thales",
+      "ta-let",
+      "tam giac dong dang",
+      "toan 8",
+      "duong thang song song",
+    ],
+    formulaHints: [
+      "Hai đường thẳng y = ax + b và y = a'x + b' song song khi a = a' và b ≠ b'; cắt nhau khi a ≠ a'",
+      "Định lí Thalès: Nếu DE // BC (D ∈ AB, E ∈ AC) thì AD/AB = AE/AC = DE/BC",
+      "3 trường hợp đồng dạng tam giác: (c.c.c), (c.g.c), (g.g)",
+    ],
+    pitfalls: [
+      "Quên điều kiện a ≠ 0 khi bài toán hỏi tìm m để y = (m - 1)x + 2 là hàm số bậc nhất",
+      "Viết sai thứ tự đỉnh tương ứng khi ký hiệu hai tam giác đồng dạng (△ABC ∽ △DEF)",
+    ],
+    sampleCasPrompt: "Giải phương trình 3x - 6 = 0",
+    workedExample: {
+      problem:
+        "Cho tam giác ABC có AB = 6 cm, AC = 9 cm. Lấy điểm D trên AB sao cho AD = 2 cm, kẻ DE // BC (E ∈ AC). Tính độ dài AE.",
+      steps: [
+        "Vì DE // BC nên áp dụng định lí Thalès trong △ABC ta có: AD / AB = AE / AC.",
+        "Thay số: 2 / 6 = AE / 9 ⇒ AE = (2 · 9) / 6 = 3 (cm).",
+      ],
+      finalAnswer: "AE = 3 cm.",
+    },
+    faqs: [
+      {
+        q: "Đường thẳng y = 2x - 3 có hệ số góc bằng bao nhiêu và cắt trục tung tại điểm nào?",
+        a: "Hệ số góc a = 2 (> 0 nên góc tạo với trục Ox là góc nhọn) và cắt trục tung Oy tại điểm (0; -3).",
+      },
+    ],
+    driveResources: MATH_THCS_DRIVE_CATALOG["8"].resources,
+    huy990Guide: {
+      title: "Vẽ đồ thị hàm số bậc nhất y = ax + b trên huy-990 PRO",
+      modeName: "GRAPH 2D / TABLE",
+      keys: ["MODE", "GRAPH 2D", "Nhập 2x - 3", "Xem giao điểm Ox, Oy"],
+      tip: "Dùng chế độ GRAPH 2D để kiểm tra ngay độ dốc và giao điểm của hai đường thẳng.",
+      calculatorHref: "/calculator",
+    },
+    quiz: {
+      question:
+        "Hai đường thẳng y = (m + 1)x + 2 và y = 3x - 5 song song với nhau khi giá trị của m là:",
+      options: ["m = 2", "m = 3", "m = -2", "m = 4"],
+      correctIndex: 0,
+      explanation: "Hai đường thẳng song song khi a = a' và b ≠ b' ⇔ m + 1 = 3 (và 2 ≠ -5) ⇔ m = 2.",
+      followUpPrompt:
+        "Cho mình 2 bài tập Toán 8 KNTT về hàm số bậc nhất và ứng dụng định lí Thalès có lời giải chi tiết.",
+    },
+  }),
+
+  new SubjectTopicNode({
+    id: "math-09-duong-tron-he-thuc-luong",
+    subject: "Toán học",
+    grades: ["9"],
+    title: "Toán 9 Ôn vào 10: Tỉ số lượng giác, Đường tròn, Tứ giác nội tiếp & Hình khối",
+    summary:
+      "Tổng ôn toàn diện Hình học Lớp 9 thi vào 10: Tỉ số lượng giác góc nhọn (sin, cos, tan, cot), tiếp tuyến đường tròn, góc nội tiếp, tứ giác nội tiếp và diện tích/thể tích Hình trụ – Nón – Cầu.",
+    keywords: [
+      "ti so luong giac",
+      "duong tron",
+      "tiep tuyen",
+      "goc noi tiep",
+      "tu giac noi tiep",
+      "hinh tru",
+      "hinh non",
+      "hinh cau",
+      "hinh hoc 9",
+      "on thi vao 10",
+    ],
+    formulaHints: [
+      "Tam giác vuông: sin α = Đối/Huyền; cos α = Kề/Huyền; tan α = Đối/Kề; sin²α + cos²α = 1",
+      "Tứ giác nội tiếp: Tổng hai góc đối bằng 180° (hoặc hai đỉnh kề cùng nhìn 1 cạnh dưới góc bằng nhau)",
+      "Thể tích: Hình trụ V = πR²h; Hình nón V = (1/3)πR²h; Hình cầu V = (4/3)πR³",
+    ],
+    pitfalls: [
+      "Nhầm đường kính d với bán kính R (quên chia đôi R = d/2) khi tính thể tích trụ/nón/cầu",
+      "Quên chứng minh góc vuông tại tiếp điểm khi dùng tính chất tiếp tuyến vuông góc với bán kính",
+    ],
+    workedExample: {
+      problem:
+        "Một lon nước hình trụ có bán kính đáy R = 3 cm và chiều cao h = 10 cm. Tính diện tích xung quanh và thể tích của lon nước (lấy π ≈ 3,14).",
+      steps: [
+        "Diện tích xung quanh hình trụ: S_xq = 2πRh = 2 · 3,14 · 3 · 10 = 188,4 (cm²).",
+        "Thể tích hình trụ: V = πR²h = 3,14 · 3² · 10 = 282,6 (cm³).",
+      ],
+      finalAnswer: "S_xq ≈ 188,4 cm²; V ≈ 282,6 cm³.",
+    },
+    faqs: [
+      {
+        q: "Cách chứng minh nhanh nhất một tứ giác nội tiếp đường tròn trong đề thi vào 10 là gì?",
+        a: "Phổ biến nhất (chiếm >80% đề thi) là chứng minh tổng hai góc đối bằng 180° (thường do có hai góc vuông 90° + 90° = 180°).",
+      },
+    ],
+    driveResources: MATH_THCS_DRIVE_CATALOG["9"].resources,
+    huy990Guide: {
+      title: "Tính nhanh tỉ số lượng giác & hình khối (Trụ, Nón, Cầu) trên huy-990 PRO",
+      modeName: "Hình học 2D/3D & Đo lường",
+      keys: ["MODE", "HÌNH 2D/3D / ĐO LƯỜNG", "Chọn Hình trụ / Nón / Cầu", "Nhập R, h"],
+      tip: "Kiểm tra biểu tượng DEG (Độ) trên màn hình máy tính khi tính sin, cos, tan của góc nhọn.",
+      calculatorHref: "/calculator",
+    },
+    quiz: {
+      question:
+        "Thể tích của một hình nón có bán kính đáy R = 3 cm và chiều cao h = 4 cm là:",
+      options: ["12π cm³", "36π cm³", "24π cm³", "16π cm³"],
+      correctIndex: 0,
+      explanation: "V = (1/3) · π · R² · h = (1/3) · π · 3² · 4 = 12π (cm³).",
+      followUpPrompt:
+        "Cho mình 1 bài toán thực tế về hình trụ/hình nón và 1 bài chứng minh tứ giác nội tiếp chuẩn đề thi vào lớp 10.",
     },
   }),
 
