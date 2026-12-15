@@ -11,6 +11,7 @@ import {
 import { MATH_THCS_DRIVE_CATALOG } from "./mathThcsDriveCatalog";
 import { MATH_THPT_DRIVE_CATALOG } from "./mathThptDriveCatalog";
 import { PHYSICS_THPT_DRIVE_CATALOG } from "./physicsThptDriveCatalog";
+import { CHEMISTRY_THPT_DRIVE_CATALOG } from "./chemistryThptDriveCatalog";
 
 // ============================================================================
 // MMP 2.0 KNOWLEDGE MESH & GENERATIVE UI TYPES (DATA-FIRST + OOP)
@@ -736,6 +737,23 @@ export const QUANTUM_MESH_NODES: readonly BaseQuantumNode[] = [
       "Vẫn dùng 22.4 L/mol thay vì 24.79 L/mol cho điều kiện chuẩn (25°C, 1 bar) của GDPT 2018",
       "Gọi sai tên nguyên tố theo danh pháp cũ thay vì chuẩn IUPAC mới",
     ],
+    workedExample: {
+      problem:
+        "Cho 5,6 gam iron (Fe) tác dụng hoàn toàn với dung dịch hydrochloric acid (HCl) dư. Tính thể tích khí hydrogen (H₂) thu được ở điều kiện chuẩn (25°C, 1 bar).",
+      steps: [
+        "Tính số mol Fe: n(Fe) = 5,6 / 56 = 0,1 (mol).",
+        "Phương trình hóa học: Fe + 2HCl → FeCl₂ + H₂↑ ⇒ n(H₂) = n(Fe) = 0,1 (mol).",
+        "Thể tích khí H₂ ở điều kiện chuẩn (24,79 L/mol): V = 0,1 · 24,79 = 2,479 (lít).",
+      ],
+      finalAnswer: "V = 2,479 lít.",
+    },
+    faqs: [
+      {
+        q: "Tại sao chương trình Hóa học mới dùng 24,79 L/mol thay vì 22,4 L/mol?",
+        a: "Theo chuẩn IUPAC và GDPT 2018, điều kiện chuẩn được quy ước ở 25°C (298 K) và áp suất 1 bar, nên 1 mol khí bất kì chiếm thể tích 24,79 lít.",
+      },
+    ],
+    driveResources: CHEMISTRY_THPT_DRIVE_CATALOG["10"].resources,
     huy990Guide: {
       title: "Tra nguyên tử khối & tính mol nhanh trên huy-990 PRO",
       modeName: "Hóa học (Bảng tuần hoàn & Mol)",
@@ -1827,6 +1845,213 @@ export const QUANTUM_MESH_NODES: readonly BaseQuantumNode[] = [
       explanation: "Q = m·c·ΔT = 2 · 4200 · 10 = 84 000 J = 84 kJ.",
       followUpPrompt:
         "Cho mình 1 đề ôn 3 câu Vật lí 12 chuẩn cấu trúc THPT 2026 gồm: 1 câu Khí lí tưởng, 1 câu Từ thông – Cảm ứng điện từ và 1 câu Chu kì bán rã phóng xạ.",
+    },
+  }),
+
+  // ==================== BỔ SUNG CHUYÊN ĐỀ HÓA HỌC THPT 10–12 TỪ KHO HOA_HOC_THPT_SGK_SBT ====================
+  new SubjectTopicNode({
+    id: "chem-10-nguyen-tu-lien-ket-enthalpy",
+    subject: "Hóa học",
+    grades: ["10"],
+    title: "Hóa học 10 KNTT: Cấu tạo Nguyên tử, Liên kết hóa học, Oxi hóa – khử & Biến thiên Enthalpy",
+    summary:
+      "Trọn bộ kiến thức nền tảng Hóa học Lớp 10 thống nhất từ năm 2026: Cấu hình electron – Bảng tuần hoàn, Liên kết ion/cộng hóa trị/hydrogen, Cân bằng phản ứng oxi hóa – khử theo thăng bằng electron, Biến thiên Enthalpy (Δ_rH°_298), Tốc độ phản ứng và Nhóm Halogen.",
+    keywords: [
+      "hoa 10",
+      "hoa hoc 10",
+      "cau hinh electron",
+      "lien ket hoa hoc",
+      "oxi hoa khu",
+      "thang bang electron",
+      "enthalpy",
+      "bien thien enthalpy",
+      "toc do phan ung",
+      "halogen",
+    ],
+    formulaHints: [
+      "Biến thiên enthalpy theo nhiệt tạo thành: Δ_rH°_298 = ∑ Δ_fH°_298(sp) - ∑ Δ_fH°_298(cđ)",
+      "Biến thiên enthalpy theo năng lượng liên kết: Δ_rH°_298 = ∑ E_b(cđ) - ∑ E_b(sp)",
+      "Δ_rH°_298 < 0: phản ứng tỏa nhiệt; Δ_rH°_298 > 0: phản ứng thu nhiệt",
+    ],
+    pitfalls: [
+      "Đảo ngược chiều trừ giữa 2 công thức enthalpy: theo nhiệt tạo thành là (Sản phẩm − Chất đầu), còn theo năng lượng liên kết E_b là (Chất đầu − Sản phẩm)",
+      "Quên nhân hệ số tỉ lượng của phương trình hóa học vào từng giá trị Δ_fH°_298 hoặc E_b",
+    ],
+    workedExample: {
+      problem:
+        "Cho phản ứng nhiệt phân: CaCO₃(s) → CaO(s) + CO₂(g). Biết Δ_fH°_298 (kJ/mol) của CaCO₃, CaO, CO₂ lần lượt là -1207,6; -634,9; -393,5. Tính Δ_rH°_298 và cho biết phản ứng tỏa hay thu nhiệt.",
+      steps: [
+        "Áp dụng công thức: Δ_rH°_298 = Δ_fH°(CaO) + Δ_fH°(CO₂) - Δ_fH°(CaCO₃).",
+        "Thay số: Δ_rH°_298 = (-634,9) + (-393,5) - (-1207,6) = +179,2 (kJ).",
+        "Vì Δ_rH°_298 > 0 nên phản ứng nhiệt phân đá vôi là phản ứng thu nhiệt.",
+      ],
+      finalAnswer: "Δ_rH°_298 = +179,2 kJ (phản ứng thu nhiệt).",
+    },
+    faqs: [
+      {
+        q: "Quy tắc nhớ nhanh phản ứng oxi hóa – khử là gì?",
+        a: "Ghi nhớ câu 'Khử cho – O nhận': Chất khử nhường electron (số oxi hóa tăng sau phản ứng), chất oxi hóa nhận electron (số oxi hóa giảm sau phản ứng).",
+      },
+    ],
+    driveResources: CHEMISTRY_THPT_DRIVE_CATALOG["10"].resources,
+    huy990Guide: {
+      title: "Tra Bảng tuần hoàn, nguyên tử khối & tính Enthalpy trên huy-990 PRO",
+      modeName: "Hóa học (Bảng tuần hoàn & Nguyên tử khối)",
+      keys: ["MODE", "HÓA HỌC", "Tra Z, M của nguyên tố", "Tính Δ_rH°_298"],
+      tip: "Nhớ để nguyên dấu âm trong ngoặc đơn khi bấm máy tính Δ_rH°_298 để tránh nhầm dấu trừ liên tiếp.",
+      calculatorHref: "/calculator",
+    },
+    quiz: {
+      question:
+        "Một phản ứng hóa học có giá trị biến thiên enthalpy chuẩn Δ_rH°_298 = -890 kJ. Kết luận nào sau đây đúng?",
+      options: [
+        "Phản ứng tỏa nhiệt",
+        "Phản ứng thu nhiệt",
+        "Phản ứng không trao đổi nhiệt",
+        "Phản ứng chỉ xảy ra khi đun nóng liên tục",
+      ],
+      correctIndex: 0,
+      explanation: "Δ_rH°_298 < 0 chứng tỏ năng lượng của hệ giảm và nhiệt lượng được giải phóng ra môi trường (phản ứng tỏa nhiệt).",
+      followUpPrompt:
+        "Cho mình 2 bài tập Hóa học 10 KNTT: 1 bài cân bằng oxi hóa – khử bằng phương pháp thăng bằng electron và 1 bài tính Δ_rH°_298 theo năng lượng liên kết E_b.",
+    },
+  }),
+
+  new SubjectTopicNode({
+    id: "chem-11-can-bang-ph-huu-co-alcohol",
+    subject: "Hóa học",
+    grades: ["11", "12"],
+    title: "Hóa học 11 KNTT: Cân bằng hóa học – pH – Chuẩn độ, Nitrogen – Sulfur & Hóa Hữu cơ",
+    summary:
+      "Hệ thống toàn diện Hóa học Lớp 11 thống nhất từ năm 2026: Hằng số cân bằng K_C & Chuyển dịch cân bằng (Le Chatelier), Thuyết Brønsted–Lowry & Tính pH – Chuẩn độ acid–base, Nitrogen – Ammonia – Sulfuric acid, và Đại cương Hữu cơ (phổ IR/MS) – Hydrocarbon – Alcohol – Phenol – Aldehyde – Carboxylic acid.",
+    keywords: [
+      "hoa 11",
+      "hoa hoc 11",
+      "can bang hoa hoc",
+      "le chatelier",
+      "tinh ph",
+      "chuan do acid base",
+      "bronsted lowry",
+      "ammonia",
+      "hydrocarbon",
+      "alkane",
+      "alkene",
+      "alcohol",
+      "carboxylic acid",
+    ],
+    formulaHints: [
+      "pH = -log[H⁺]; pOH = -log[OH⁻]; pH + pOH = 14 (ở 25°C)",
+      "Chuẩn độ acid mạnh bằng base mạnh (tỉ lệ 1:1): C_A · V_A = C_B · V_B",
+      "Nguyên lí Le Chatelier: Khi tăng nhiệt độ cân bằng chuyển dịch theo chiều thu nhiệt (Δ_rH > 0); tăng áp suất chuyển dịch về phía ít mol khí hơn",
+    ],
+    pitfalls: [
+      "Tính pH của dung dịch base (như NaOH, Ba(OH)₂) nhưng lấy thẳng -log[OH⁻] mà quên trừ đi từ 14 (pH = 14 - pOH)",
+      "Quên nhân hệ số 2 khi tính [H⁺] từ H₂SO₄ hoặc [OH⁻] từ Ba(OH)₂",
+    ],
+    workedExample: {
+      problem:
+        "Tính giá trị pH của dung dịch NaOH có nồng độ 0,01 M ở 25°C.",
+      steps: [
+        "NaOH là base mạnh, phân li hoàn toàn: NaOH → Na⁺ + OH⁻ ⇒ [OH⁻] = 0,01 M = 10⁻² M.",
+        "Tính pOH = -log(10⁻²) = 2.",
+        "Suy ra pH = 14 - pOH = 14 - 2 = 12.",
+      ],
+      finalAnswer: "pH = 12.",
+    },
+    faqs: [
+      {
+        q: "Chất xúc tác có làm chuyển dịch cân bằng hóa học không?",
+        a: "Không. Chất xúc tác chỉ làm tăng tốc độ phản ứng thuận và phản ứng nghịch như nhau, giúp hệ nhanh đạt trạng thái cân bằng hơn chứ không làm chuyển dịch cân bằng.",
+      },
+    ],
+    driveResources: CHEMISTRY_THPT_DRIVE_CATALOG["11"].resources,
+    huy990Guide: {
+      title: "Tính nhanh logarit pH & nồng độ chuẩn độ trên huy-990 PRO",
+      modeName: "COMP (log) & Hóa học",
+      keys: ["-", "log", "Nhập nồng độ [H⁺]", "="],
+      tip: "Với dung dịch base mạnh, bấm thẳng 14 + log([OH⁻]) để ra ngay giá trị pH trong 1 bước.",
+      calculatorHref: "/calculator",
+    },
+    quiz: {
+      question: "Giá trị pH của dung dịch HCl có nồng độ 0,001 M là:",
+      options: ["3", "11", "2", "4"],
+      correctIndex: 0,
+      explanation: "HCl là acid mạnh ⇒ [H⁺] = 0,001 = 10⁻³ M ⇒ pH = -log(10⁻³) = 3.",
+      followUpPrompt:
+        "Cho mình 2 bài tập Hóa học 11 KNTT: 1 bài chuẩn độ dung dịch NaOH bằng HCl và 1 bài gọi tên IUPAC + viết đồng phân của alkene/alcohol.",
+    },
+  }),
+
+  new SubjectTopicNode({
+    id: "chem-12-ester-amine-pin-dien-kim-loai",
+    subject: "Hóa học",
+    grades: ["12"],
+    title: "Hóa học 12 KNTT: Ester – Carbohydrate – Amine – Polymer, Pin điện & Kim loại – Phức chất",
+    summary:
+      "Trọn bộ kiến thức trọng tâm 100% cấu trúc đề thi Tốt nghiệp THPT từ năm 2026: Ester – Lipid & Xà phòng hóa, Carbohydrate (Glucose, Saccharose, Tinh bột, Cellulose), Amine – Amino acid – Peptide – Protein, Polymer, Thế điện cực chuẩn – Pin điện hóa – Điện phân, và Đại cương Kim loại – Nguyên tố nhóm IA/IIA – Kim loại chuyển tiếp & Phức chất.",
+    keywords: [
+      "hoa 12",
+      "hoa hoc 12",
+      "ester",
+      "xa phong hoa",
+      "carbohydrate",
+      "glucose",
+      "amine",
+      "amino acid",
+      "peptide",
+      "polymer",
+      "pin dien hoa",
+      "the dien cuc chuan",
+      "dien phan",
+      "phuc chat",
+      "kim loai chuyen tiep",
+    ],
+    formulaHints: [
+      "Ester no, đơn chức, mạch hở: C_nH_(2n)O₂ (n ≥ 2); RCOOR' + NaOH —(t°)→ RCOONa + R'OH",
+      "Sức điện động chuẩn của pin Galvani: E°_pin = E°_cathode(+) - E°_anode(-) (quy tắc alpha)",
+      "Điện phân (Faraday): n_e = (I · t) / F với F = 96 500 C/mol; m = (A · I · t) / (n · F)",
+    ],
+    pitfalls: [
+      "Đổi ngược cực trong công thức E°_pin = E°(+) - E°(-) hoặc nhầm Anode (xảy ra oxi hóa) với Cathode (xảy ra khử)",
+      "Quên tên IUPAC mới của các hợp chất hữu cơ (ví dụ: Ethyl acetate thay cho Etyl axetat; Aniline, Glycine, Alanine)",
+    ],
+    workedExample: {
+      problem:
+        "Cho thế điện cực chuẩn E°(Zn²⁺/Zn) = -0,762 V và E°(Cu²⁺/Cu) = +0,340 V. Xác định anode, cathode và tính sức điện động chuẩn E°_pin của pin điện hóa Zn–Cu.",
+      steps: [
+        "So sánh thế điện cực chuẩn: E°(Zn²⁺/Zn) < E°(Cu²⁺/Cu) ⇒ Cực âm (anode) là Zn, cực dương (cathode) là Cu.",
+        "Tính sức điện động chuẩn: E°_pin = E°(Cu²⁺/Cu) - E°(Zn²⁺/Zn) = 0,340 - (-0,762) = 1,102 (V).",
+      ],
+      finalAnswer: "Anode: Zn; Cathode: Cu; E°_pin = 1,102 V.",
+    },
+    faqs: [
+      {
+        q: "Trong pin điện hóa và bình điện phân, cực Anode và Cathode giống hay khác nhau?",
+        a: "Bản chất phản ứng GIỐNG NHAU hoàn toàn: Tại Anode luôn xảy ra quá trình oxi hóa (nhường e), tại Cathode luôn xảy ra quá trình khử (nhận e). Chỉ khác dấu điện cực: ở Pin điện Anode là cực âm (-), còn ở Điện phân Anode nối cực dương (+) nguồn điện.",
+      },
+    ],
+    driveResources: CHEMISTRY_THPT_DRIVE_CATALOG["12"].resources,
+    huy990Guide: {
+      title: "Tính khối lượng điện phân Faraday & số mol Ester trên huy-990 PRO",
+      modeName: "Hóa học (Hằng số Faraday F = 96500 & Mol)",
+      keys: ["MODE", "HÓA HỌC", "Tra M của Ester / Kim loại", "Tính m = AIt/(nF)"],
+      tip: "Trong công thức điện phân m = A·I·t / (n·96500), luôn đổi thời gian t từ phút hoặc giờ sang giây (s).",
+      calculatorHref: "/calculator",
+    },
+    quiz: {
+      question:
+        "Thủy phân hoàn toàn ethyl acetate (CH₃COOC₂H₅) trong dung dịch NaOH đun nóng thu được muối và alcohol nào?",
+      options: [
+        "CH₃COONa và C₂H₅OH",
+        "C₂H₅COONa và CH₃OH",
+        "CH₃COOH và C₂H₅OH",
+        "HCOONa và C₂H₅OH",
+      ],
+      correctIndex: 0,
+      explanation:
+        "Phản ứng xà phòng hóa: CH₃COOC₂H₅ + NaOH —(t°)→ CH₃COONa (sodium acetate) + C₂H₅OH (ethanol).",
+      followUpPrompt:
+        "Cho mình 1 đề ôn 3 câu Hóa học 12 chuẩn đề THPT 2026 gồm: 1 câu Ester – Xà phòng hóa, 1 câu Amino acid – Peptide và 1 câu Pin điện hóa E°_pin.",
     },
   }),
 

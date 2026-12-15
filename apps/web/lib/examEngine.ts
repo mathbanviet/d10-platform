@@ -383,6 +383,60 @@ export function getPresetExamPacks(): ExamPresetPack[] {
         },
       ],
     },
+    {
+      id: "pack-hoa-hoc-thpt-10-12-kntt",
+      title: "Đề tổng ôn Hóa học THPT (Lớp 10–12 KNTT) — Đồng bộ SGK thống nhất từ năm 2026",
+      subject: "Hóa học",
+      grade: "Lớp 10–12",
+      durationMinutes: 15,
+      questions: [
+        {
+          id: "hh1012-1",
+          prompt: "[Hóa 10] Một phản ứng hóa học có Δ_rH°_298 = -890 kJ. Kết luận nào đúng?",
+          options: [
+            "Phản ứng tỏa nhiệt",
+            "Phản ứng thu nhiệt",
+            "Phản ứng không trao đổi nhiệt",
+            "Phản ứng không thể xảy ra ở 25°C",
+          ],
+          correctIndex: 0,
+          explanation: "Δ_rH°_298 < 0 là phản ứng tỏa nhiệt.",
+        },
+        {
+          id: "hh1012-2",
+          prompt: "[Hóa 11] Giá trị pH của dung dịch HCl có nồng độ 0,001 M ở 25°C bằng:",
+          options: ["3", "11", "2", "4"],
+          correctIndex: 0,
+          explanation: "[H⁺] = 10⁻³ M ⇒ pH = -log(10⁻³) = 3.",
+        },
+        {
+          id: "hh1012-3",
+          prompt: "[Hóa 12] Đun nóng ethyl acetate (CH₃COOC₂H₅) với dung dịch NaOH dư thu được sản phẩm là:",
+          options: [
+            "CH₃COONa và C₂H₅OH",
+            "C₂H₅COONa và CH₃OH",
+            "CH₃COOH và C₂H₅OH",
+            "HCOONa và C₂H₅OH",
+          ],
+          correctIndex: 0,
+          explanation: "CH₃COOC₂H₅ + NaOH → CH₃COONa + C₂H₅OH.",
+        },
+        {
+          id: "hh1012-4",
+          prompt: "[Hóa 12] Cho E°(Zn²⁺/Zn) = -0,762 V và E°(Cu²⁺/Cu) = +0,340 V. Sức điện động chuẩn E°_pin của pin Zn–Cu là:",
+          options: ["1,102 V", "0,422 V", "-1,102 V", "0,762 V"],
+          correctIndex: 0,
+          explanation: "E°_pin = E°(Cu²⁺/Cu) - E°(Zn²⁺/Zn) = 0,340 - (-0,762) = 1,102 V.",
+        },
+        {
+          id: "hh1012-5",
+          prompt: "[Hóa 10–12] Theo chương trình GDPT 2018, 1 mol khí ở điều kiện chuẩn (25°C, 1 bar) có thể tích bằng:",
+          options: ["24,79 lít", "22,40 lít", "24,00 lít", "25,00 lít"],
+          correctIndex: 0,
+          explanation: "Thể tích mol khí ở điều kiện chuẩn (25°C, 1 bar) là 24,79 lít/mol.",
+        },
+      ],
+    },
   ];
 }
 
