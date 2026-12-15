@@ -7,7 +7,7 @@
 export interface DriveResourceRef {
   fileId: string;
   title: string;
-  kind: "sgk" | "sbt" | "ppct" | "sgv";
+  kind: "sgk" | "sbt" | "cd" | "ppct" | "sgv";
   sizeLabel: string;
   audience: "student" | "teacher";
 }

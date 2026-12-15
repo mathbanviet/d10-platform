@@ -28,13 +28,15 @@ interface KnowledgeHubClientProps {
   items: KnowledgeCardItem[];
 }
 
-const SUBJECT_TABS = [
-  "Tất cả",
+const PREFERRED_SUBJECT_ORDER = [
   "Toán học",
   "Khoa học tự nhiên",
   "Vật lí",
   "Hóa học",
+  "Sinh học",
   "Tin học",
+  "Ngữ văn",
+  "Tiếng Anh",
 ];
 const GRADE_FILTERS = ["Tất cả", "6", "7", "8", "9", "10", "11", "12"];
 
@@ -42,6 +44,20 @@ export default function KnowledgeHubClient({ items }: KnowledgeHubClientProps) {
   const [subject, setSubject] = useState("Tất cả");
   const [grade, setGrade] = useState("Tất cả");
   const [query, setQuery] = useState("");
+
+  const subjectTabs = useMemo(() => {
+    const present = new Set<string>();
+    for (const item of items) {
+      if (item.subject && item.subject !== "Tất cả") {
+        present.add(item.subject);
+      }
+    }
+    const ordered = PREFERRED_SUBJECT_ORDER.filter((s) => present.has(s));
+    for (const s of present) {
+      if (!ordered.includes(s)) ordered.push(s);
+    }
+    return ["Tất cả", ...ordered];
+  }, [items]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -68,7 +84,7 @@ export default function KnowledgeHubClient({ items }: KnowledgeHubClientProps) {
       <div className="rounded-2xl bg-white border border-slate-200 p-4 md:p-5 shadow-xs space-y-4">
         <div className="flex flex-col md:flex-row gap-3 md:items-center justify-between">
           <div className="flex flex-wrap gap-1.5">
-            {SUBJECT_TABS.map((tab) => (
+            {subjectTabs.map((tab) => (
               <button
                 key={tab}
                 type="button"

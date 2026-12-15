@@ -260,7 +260,10 @@ export default async function KnowledgeDetailPage({ params }: PageProps) {
                             : "bg-sky-100 text-[#005896]")
                         }
                       >
-                        {doc.kind.toUpperCase()} •{" "}
+                        {doc.kind === "cd"
+                          ? "CHUYÊN ĐỀ"
+                          : doc.kind.toUpperCase()}{" "}
+                        •{" "}
                         {doc.audience === "teacher" ? "Nội bộ GV" : "Học sinh"}
                       </span>
                       <span className="text-[11px] text-slate-400">{doc.sizeLabel}</span>

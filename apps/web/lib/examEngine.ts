@@ -437,6 +437,50 @@ export function getPresetExamPacks(): ExamPresetPack[] {
         },
       ],
     },
+    {
+      id: "pack-sinh-hoc-thpt-10-12-kntt",
+      title: "Đề tổng ôn Sinh học THPT (Lớp 10–12 KNTT) — Đồng bộ SGK thống nhất từ năm 2026",
+      subject: "Sinh học",
+      grade: "Lớp 10–12",
+      durationMinutes: 15,
+      questions: [
+        {
+          id: "sh1012-1",
+          prompt: "[Sinh 10] Từ 3 tế bào sinh dưỡng nguyên phân liên tiếp 3 lần sẽ tạo ra bao nhiêu tế bào con?",
+          options: ["24 tế bào", "9 tế bào", "18 tế bào", "27 tế bào"],
+          correctIndex: 0,
+          explanation: "Số tế bào con = 3 · 2³ = 24 tế bào.",
+        },
+        {
+          id: "sh1012-2",
+          prompt: "[Sinh 11] Trong quang hợp ở thực vật, khí O₂ được giải phóng có nguồn gốc trực tiếp từ phân tử nào?",
+          options: ["H₂O", "CO₂", "C₆H₁₂O₆", "ATP"],
+          correctIndex: 0,
+          explanation: "Khí O₂ sinh ra từ quá trình quang phân li nước (H₂O) ở pha sáng.",
+        },
+        {
+          id: "sh1012-3",
+          prompt: "[Sinh 12] Một phân tử DNA có 600 nucleotide loại A và 900 nucleotide loại G. Số liên kết hydrogen của DNA là:",
+          options: ["3900", "3000", "3600", "4200"],
+          correctIndex: 0,
+          explanation: "H = 2A + 3G = 2·600 + 3·900 = 1200 + 2700 = 3900 liên kết hydrogen.",
+        },
+        {
+          id: "sh1012-4",
+          prompt: "[Sinh 12] Một quần thể cân bằng Hardy–Weinberg có tần số allele lặn q(a) = 0,3. Tỉ lệ kiểu gene dị hợp Aa là:",
+          options: ["42%", "49%", "9%", "21%"],
+          correctIndex: 0,
+          explanation: "p = 1 - 0,3 = 0,7 ⇒ Aa = 2pq = 2 · 0,7 · 0,3 = 0,42 (42%).",
+        },
+        {
+          id: "sh1012-5",
+          prompt: "[Sinh 12] Trong chuỗi thức ăn: Cỏ → Châu chấu → Ếch → Rắn, sinh vật tiêu thụ bậc 2 là:",
+          options: ["Ếch", "Châu chấu", "Rắn", "Cỏ"],
+          correctIndex: 0,
+          explanation: "Cỏ (sinh vật sản xuất) → Châu chấu (tiêu thụ bậc 1) → Ếch (tiêu thụ bậc 2).",
+        },
+      ],
+    },
   ];
 }
 

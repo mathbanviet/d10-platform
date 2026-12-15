@@ -12,6 +12,7 @@ import { MATH_THCS_DRIVE_CATALOG } from "./mathThcsDriveCatalog";
 import { MATH_THPT_DRIVE_CATALOG } from "./mathThptDriveCatalog";
 import { PHYSICS_THPT_DRIVE_CATALOG } from "./physicsThptDriveCatalog";
 import { CHEMISTRY_THPT_DRIVE_CATALOG } from "./chemistryThptDriveCatalog";
+import { BIOLOGY_THPT_DRIVE_CATALOG } from "./biologyThptDriveCatalog";
 
 // ============================================================================
 // MMP 2.0 KNOWLEDGE MESH & GENERATIVE UI TYPES (DATA-FIRST + OOP)
@@ -2052,6 +2053,195 @@ export const QUANTUM_MESH_NODES: readonly BaseQuantumNode[] = [
         "Phản ứng xà phòng hóa: CH₃COOC₂H₅ + NaOH —(t°)→ CH₃COONa (sodium acetate) + C₂H₅OH (ethanol).",
       followUpPrompt:
         "Cho mình 1 đề ôn 3 câu Hóa học 12 chuẩn đề THPT 2026 gồm: 1 câu Ester – Xà phòng hóa, 1 câu Amino acid – Peptide và 1 câu Pin điện hóa E°_pin.",
+    },
+  }),
+
+  // ==================== BỔ SUNG CHUYÊN ĐỀ SINH HỌC THPT 10–12 TỪ KHO SINH_HOC_THPT_SGK_SBT ====================
+  new SubjectTopicNode({
+    id: "bio-10-te-bao-chu-ki-vi-sinh-vat",
+    subject: "Sinh học",
+    grades: ["10"],
+    title: "Sinh học 10 KNTT: Cấu trúc Tế bào, Chuyển hóa năng lượng – Chu kì tế bào & Vi sinh vật – Virus",
+    summary:
+      "Hệ thống hóa 3 phần trọng tâm Sinh học Lớp 10 thống nhất từ năm 2026: Các phân tử sinh học (Carbohydrate, Lipid, Protein, DNA/RNA), Tế bào nhân sơ & nhân thực, Hô hấp tế bào – Quang hợp, Chu kì tế bào (Nguyên phân, Giảm phân), Công nghệ tế bào và Sinh học Vi sinh vật – Virus.",
+    keywords: [
+      "sinh 10",
+      "sinh hoc 10",
+      "te bao nhan so",
+      "te bao nhan thuc",
+      "chu ki te bao",
+      "nguyen phan",
+      "giam phan",
+      "atp",
+      "enzyme",
+      "vi sinh vat",
+      "virus",
+    ],
+    formulaHints: [
+      "Nguyên phân k lần từ a tế bào (2n): Số tế bào con tạo thành = a · 2^k (vẫn giữ nguyên bộ NST 2n)",
+      "Giảm phân từ 1 tế bào sinh dục chín (2n): Tạo ra 4 tế bào đơn bội (n) có hàm lượng DNA giảm một nửa",
+      "Cấu trúc DNA (nguyên tắc bổ sung): A = T, G = C; Tổng số nucleotide N = 2A + 2G; Liên kết hydrogen H = 2A + 3G",
+    ],
+    pitfalls: [
+      "Nhầm số NST ở kì sau nguyên phân (4n đơn, mỗi tế bào đang tách 2 cực) với kì giữa (2n kép xếp 1 hàng trên mặt phẳng xích đạo)",
+      "Quên rằng Virus chưa có cấu tạo tế bào và sống kí sinh nội bào bắt buộc",
+    ],
+    workedExample: {
+      problem:
+        "Một tế bào sinh dưỡng có bộ nhiễm sắc thể lưỡng bội 2n = 8 thực hiện nguyên phân liên tiếp 4 lần. Tính số tế bào con tạo thành và tổng số NST trong các tế bào con.",
+      steps: [
+        "Số tế bào con tạo thành sau 4 lần nguyên phân: 2⁴ = 16 (tế bào).",
+        "Mỗi tế bào con đều có bộ NST 2n = 8 ⇒ Tổng số NST trong các tế bào con là: 16 · 8 = 128 (NST).",
+      ],
+      finalAnswer: "16 tế bào con và tổng cộng 128 NST.",
+    },
+    faqs: [
+      {
+        q: "Sự khác biệt cốt lõi giữa tế bào nhân sơ và tế bào nhân thực là gì?",
+        a: "Tế bào nhân sơ (vi khuẩn) chưa có màng nhân bao bọc vật chất di truyền và không có các bào quan có màng (ti thể, lục lạp, lưới nội chất); tế bào nhân thực có nhân hoàn chỉnh và hệ thống nội màng phức tạp.",
+      },
+    ],
+    driveResources: BIOLOGY_THPT_DRIVE_CATALOG["10"].resources,
+    huy990Guide: {
+      title: "Tính nhanh số tế bào nguyên phân 2^k & liên kết DNA trên huy-990 PRO",
+      modeName: "Sinh học (DNA / Nguyên phân)",
+      keys: ["MODE", "SINH HỌC", "Nhập số lần phân bào k hoặc A, G", "="],
+      tip: "Dùng chế độ Sinh học tích hợp trên huy-990 PRO để tính ngay chiều dài L, khối lượng M và số liên kết H của DNA.",
+      calculatorHref: "/calculator",
+    },
+    quiz: {
+      question:
+        "Từ 3 tế bào sinh dưỡng thực hiện nguyên phân liên tiếp 3 lần sẽ tạo ra bao nhiêu tế bào con?",
+      options: ["24 tế bào", "9 tế bào", "18 tế bào", "27 tế bào"],
+      correctIndex: 0,
+      explanation: "Số tế bào con tạo thành = a · 2^k = 3 · 2³ = 3 · 8 = 24 (tế bào).",
+      followUpPrompt:
+        "Cho mình bảng so sánh chi tiết Nguyên phân và Giảm phân kèm 2 bài tập tính toán Sinh học 10 KNTT.",
+    },
+  }),
+
+  new SubjectTopicNode({
+    id: "bio-11-trao-doi-chat-quang-hop-mien-dich",
+    subject: "Sinh học",
+    grades: ["11", "12"],
+    title: "Sinh học 11 KNTT: Trao đổi chất – Quang hợp – Hô hấp, Tuần hoàn – Miễn dịch & Cảm ứng – Sinh sản",
+    summary:
+      "Trọn bộ kiến thức Sinh học cơ thể Lớp 11 thống nhất từ năm 2026: Trao đổi nước & khoáng ở thực vật, Quang hợp (C3, C4, CAM) & Hô hấp thực vật, Tiêu hóa – Hô hấp – Tuần hoàn – Miễn dịch ở động vật, Cảm ứng (Xináp, Cung phản xạ), Sinh trưởng – Phát triển và Sinh sản ở sinh vật.",
+    keywords: [
+      "sinh 11",
+      "sinh hoc 11",
+      "quang hop c3 c4 cam",
+      "ho hap thuc vat",
+      "tuan hoan mau",
+      "mien dich",
+      "vac xin",
+      "cam ung dong vat",
+      "xinap",
+      "hormone thuc vat",
+      "sinh san",
+    ],
+    formulaHints: [
+      "Quang hợp: 6CO₂ + 12H₂O —(Ánh sáng, Diệp lục)→ C₆H₁₂O₆ + 6O₂ + 6H₂O (O₂ sinh ra có nguồn gốc từ H₂O)",
+      "Thực vật C4 & CAM: Cố định CO₂ đầu tiên tạo hợp chất 4 carbon (OAA) nhờ enzyme PEP-carboxylase — không có hô hấp sáng",
+      "Miễn dịch ở người: Miễn dịch không đặc hiệu (hàng rào da, đại thực bào) & Miễn dịch đặc hiệu (tế bào lympho B sinh kháng thể và lympho T)",
+    ],
+    pitfalls: [
+      "Nhầm nguồn gốc khí O₂ tạo ra trong quang hợp đến từ CO₂ (thực tế O₂ sinh ra từ quá trình quang phân li nước H₂O ở pha sáng)",
+      "Nhầm đặc điểm phân tách thời gian cố định CO₂ ở thực vật CAM (đêm cố định CO₂, ngày chu trình Calvin) với phân tách không gian ở thực vật C4",
+    ],
+    workedExample: {
+      problem:
+        "Phân biệt nhanh pha sáng và pha tối (chu trình Calvin) của quang hợp về nơi diễn ra, nguyên liệu đầu vào và sản phẩm chính.",
+      steps: [
+        "Pha sáng: Diễn ra tại màng thylakoid của lục lạp; dùng ánh sáng, H₂O, NADP⁺, ADP → tạo ra O₂, ATP và NADPH.",
+        "Pha tối (chu trình Calvin): Diễn ra tại chất nền (stroma) của lục lạp; dùng CO₂ cùng ATP và NADPH từ pha sáng → tạo ra đường (G3P → Glucose).",
+      ],
+      finalAnswer:
+        "Pha sáng (thylakoid): H₂O → O₂ + ATP + NADPH; Pha tối (stroma): CO₂ + ATP + NADPH → Chất hữu cơ.",
+    },
+    faqs: [
+      {
+        q: "Tại sao tiêm vaccine giúp cơ thể phòng ngừa bệnh truyền nhiễm hiệu quả?",
+        a: "Vaccine chứa kháng nguyên đã làm suy yếu hoặc bất hoạt, kích thích hệ miễn dịch đặc hiệu tạo ra tế bào nhớ (lympho B và T nhớ). Khi mầm bệnh thật xâm nhập, cơ thể tạo đáp ứng miễn dịch thứ phát nhanh và mạnh gấp nhiều lần.",
+      },
+    ],
+    driveResources: BIOLOGY_THPT_DRIVE_CATALOG["11"].resources,
+    quiz: {
+      question:
+        "Trong quang hợp ở thực vật, khí O₂ được giải phóng có nguồn gốc trực tiếp từ phân tử nào?",
+      options: ["H₂O", "CO₂", "C₆H₁₂O₆", "ATP"],
+      correctIndex: 0,
+      explanation:
+        "Khí O₂ được tạo ra từ quá trình quang phân li nước (H₂O) diễn ra ở pha sáng trên màng thylakoid.",
+      followUpPrompt:
+        "So sánh giúp mình quang hợp ở thực vật C3, C4, CAM và cho 2 câu trắc nghiệm Sinh học 11 KNTT về hệ tuần hoàn – miễn dịch.",
+    },
+  }),
+
+  new SubjectTopicNode({
+    id: "bio-12-di-truyen-mendel-tien-hoa-sinh-thai",
+    subject: "Sinh học",
+    grades: ["12"],
+    title: "Sinh học 12 KNTT: Di truyền phân tử, Quy luật Mendel – Quần thể, Tiến hóa & Sinh thái học",
+    summary:
+      "Trọn bộ kiến thức trọng tâm 100% cấu trúc đề thi Tốt nghiệp THPT từ năm 2026: Cơ chế tái bản DNA – Phiên mã – Dịch mã – Điều hòa Operon lac, Đột biến gene & NST, Quy luật di truyền Mendel – Tương tác – Liên kết/Hoán vị gene – Phả hệ, Di truyền quần thể (Hardy–Weinberg), Tiến hóa hiện đại và Sinh thái học.",
+    keywords: [
+      "sinh 12",
+      "sinh hoc 12",
+      "tai ban dna",
+      "phien ma",
+      "dich ma",
+      "operon lac",
+      "dot bien gene",
+      "quy luat mendel",
+      "hoan vi gene",
+      "pha he",
+      "hardy weinberg",
+      "tien hoa",
+      "sinh thai hoc",
+      "chuoi thuc an",
+    ],
+    formulaHints: [
+      "Cấu trúc gene: L = (N/2)·3,4 Å; Số bộ ba mã hóa axit amin (codon) = N/6 - 1; Liên kết H = 2A + 3G",
+      "Quần thể cân bằng Hardy–Weinberg: p² AA + 2pq Aa + q² aa = 1 (với p + q = 1)",
+      "Hoán vị gene (tần số f ≤ 50%): Giao tử hoán vị mỗi loại = f/2; Giao tử liên kết mỗi loại = (1 - f)/2",
+    ],
+    pitfalls: [
+      "Quên trừ bộ ba kết thúc (UAA, UAG, UGA) khi tính số amino acid của chuỗi polypeptide hoàn chỉnh (bằng N/6 - 2 nếu trừ cả Met mở đầu)",
+      "Áp dụng công thức quần thể cân bằng Hardy–Weinberg khi quần thể đang tự thụ phấn (tự phối làm giảm dị hợp Aa đi 1/2 sau mỗi thế hệ, KHÔNG cân bằng)",
+    ],
+    workedExample: {
+      problem:
+        "Một quần thể thực vật ngẫu phối đang ở trạng thái cân bằng di truyền Hardy–Weinberg có tỉ lệ kiểu hình hoa trắng (aa) chiếm 16%. Tính tần số allele a, A và tỉ lệ kiểu gene dị hợp Aa.",
+      steps: [
+        "Vì quần thể cân bằng di truyền nên q²(aa) = 0,16 ⇒ Tần số allele lặn q(a) = √0,16 = 0,4.",
+        "Tần số allele trội p(A) = 1 - q = 1 - 0,4 = 0,6.",
+        "Tỉ lệ kiểu gene dị hợp Aa = 2·p·q = 2 · 0,6 · 0,4 = 0,48 (tức 48%).",
+      ],
+      finalAnswer: "q(a) = 0,4; p(A) = 0,6; tỉ lệ Aa = 48%.",
+    },
+    faqs: [
+      {
+        q: "Khi nào cần biết một gene nằm trên NST thường hay NST giới tính X khi giải bài tập phả hệ?",
+        a: "Nếu bố mẹ bình thường sinh con gái bị bệnh thì chắc chắn do gene lặn trên NST thường; nếu bệnh di truyền chéo (ông ngoại bệnh → mẹ bình thường → cháu trai bệnh) thì ưu tiên kiểm tra gene lặn trên vùng không tương đồng của NST X.",
+      },
+    ],
+    driveResources: BIOLOGY_THPT_DRIVE_CATALOG["12"].resources,
+    huy990Guide: {
+      title: "Tính nhanh thông số DNA, RNA & tần số Hardy–Weinberg trên huy-990 PRO",
+      modeName: "Sinh học (DNA / Di truyền quần thể)",
+      keys: ["MODE", "SINH HỌC", "Nhập N / L / A, G hoặc q²", "="],
+      tip: "Kiểm tra nhanh quần thể cân bằng: nếu √(AA) + √(aa) = 1 thì quần thể đạt cân bằng Hardy–Weinberg.",
+      calculatorHref: "/calculator",
+    },
+    quiz: {
+      question:
+        "Một quần thể ngẫu phối cân bằng Hardy–Weinberg có tần số allele lặn q(a) = 0,3. Tỉ lệ kiểu gene dị hợp Aa trong quần thể là:",
+      options: ["0,42 (42%)", "0,49 (49%)", "0,09 (9%)", "0,21 (21%)"],
+      correctIndex: 0,
+      explanation: "p(A) = 1 - 0,3 = 0,7 ⇒ Tỉ lệ kiểu gene dị hợp Aa = 2·p·q = 2 · 0,7 · 0,3 = 0,42 (42%).",
+      followUpPrompt:
+        "Cho mình 1 đề ôn 3 câu Sinh học 12 chuẩn cấu trúc THPT 2026 gồm: 1 câu Operon lac / Dịch mã, 1 câu Hoán vị gene và 1 câu Di truyền quần thể – Phả hệ.",
     },
   }),
 
