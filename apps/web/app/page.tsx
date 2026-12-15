@@ -2,16 +2,17 @@
 
 import { useState, useEffect } from 'react';
 import Link from "next/link";
+import { d10GameStore } from "./schooli-os/games/gameStore";
 
 // DANH MỤC MENU BÊN TRÁI (Biên soạn riêng cho Điểm 10+)
 const SIDEBAR_MENU = [
-  { id: 1, title: 'Đánh giá năng lực (HSA/APT)', icon: '🎓', isBold: true },
-  { id: 2, title: 'Bồi dưỡng học sinh giỏi', icon: '🏆' },
-  { id: 3, title: 'LUYỆN THI THPT QUỐC GIA', icon: '🔥', isBold: true, isUppercase: true },
-  { id: 4, title: 'Lớp 10 - Lớp 11 - Lớp 12', icon: '📚' },
-  { id: 5, title: 'Luyện thi vào 10 chuyên', icon: '⭐', isBold: true },
-  { id: 6, title: 'Lớp 6 - Lớp 7 - Lớp 8 - Lớp 9', icon: '🎒' },
-  { id: 7, title: 'Đề thi & Tài liệu miễn phí', icon: '📄' },
+  { id: 1, title: 'Đánh giá năng lực (HSA/APT)', icon: '🎓', isBold: true, href: '/courses' },
+  { id: 2, title: 'Bồi dưỡng học sinh giỏi', icon: '🏆', href: '/courses' },
+  { id: 3, title: 'LUYỆN THI THPT QUỐC GIA', icon: '🔥', isBold: true, isUppercase: true, href: '/courses' },
+  { id: 4, title: 'Lớp 10 - Lớp 11 - Lớp 12', icon: '📚', href: '/courses' },
+  { id: 5, title: 'Luyện thi vào 10 chuyên', icon: '⭐', isBold: true, href: '/courses' },
+  { id: 6, title: 'Lớp 6 - Lớp 7 - Lớp 8 - Lớp 9', icon: '🎒', href: '/courses' },
+  { id: 7, title: 'Kho Tri Thức & Đề thi miễn phí', icon: '📄', href: '/tri-thuc' },
 ];
 
 // BANNER TRƯỢT Ở GIỮA
@@ -24,6 +25,19 @@ const BANNERS = [
 
 export default function HomePage() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [walletCoins, setWalletCoins] = useState(280);
+  const [passXp, setPassXp] = useState(90);
+
+  // Đồng bộ Ví Xu D10 & Season Pass XP trực tiếp lên trang chủ
+  useEffect(() => {
+    const sync = () => {
+      const p = d10GameStore.getProfile();
+      setWalletCoins(p.coins);
+      setPassXp(p.passXp);
+    };
+    sync();
+    return d10GameStore.subscribe(sync);
+  }, []);
 
   // LOGIC SLIDER TỰ ĐỘNG
   useEffect(() => {
@@ -48,7 +62,7 @@ export default function HomePage() {
             {SIDEBAR_MENU.map((item) => (
               <Link 
                 key={item.id} 
-                href="/courses"
+                href={item.href}
                 className={`flex items-center px-5 py-3.5 hover:bg-[#f0f4fb] hover:text-blue-600 transition-colors border-l-4 border-transparent hover:border-blue-600 ${item.isBold ? 'font-bold text-gray-800' : 'font-medium text-gray-600'}`}
               >
                 <span className="w-7 flex-shrink-0 text-xl opacity-70">{item.icon}</span>
@@ -147,8 +161,151 @@ export default function HomePage() {
         </div>
       </div>
 
+      {/* ================= 3 MŨI NHỌN HỆ SINH THÁI THÔNG MINH 2026 ================= */}
+      <section className="max-w-[1350px] mx-auto w-full px-4 mt-10">
+        <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
+          <div>
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-100 text-blue-800 px-3 py-1 text-xs font-extrabold mb-2">
+              <span>⚡ HỆ SINH THÁI AI-NATIVE &amp; MMP 2.0</span>
+            </div>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-800 uppercase tracking-wide flex items-center gap-3">
+              <span className="w-1.5 h-8 bg-blue-600 rounded-full"></span>
+              3 Mũi Nhọn Học Tập &amp; Thi Cử Đột Phá
+            </h2>
+          </div>
+          <Link
+            href="/apps-new"
+            className="text-sm font-bold text-blue-600 hover:text-blue-800 hover:underline"
+          >
+            Xem toàn bộ Siêu Ứng Dụng →
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* MŨI NHỌN 1: KHO TRI THỨC KNTT + THỬ CAS 0Đ */}
+          <div className="rounded-2xl bg-white border border-indigo-200/80 p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between gap-5">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-2xl">
+                  📚
+                </span>
+                <span className="rounded-full bg-indigo-100 text-indigo-800 px-3 py-1 text-[11px] font-extrabold">
+                  MŨI NHỌN 1 • SEO + CAS
+                </span>
+              </div>
+              <h3 className="text-lg md:text-xl font-extrabold text-slate-900">
+                Kho Tri Thức KNTT &amp; Thử CAS 0đ
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Hệ thống công thức chuẩn SGK Kết Nối Tri Thức (Lớp 6–12), ví dụ mẫu giải từng bước, lỗi hay sai — tích hợp hộp kiểm chứng <strong>CAS huy-990 PRO</strong> tức thì và Quiz tự chấm.
+              </p>
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700">✓ 14 chuyên đề KNTT</span>
+                <span className="rounded-lg bg-emerald-50 text-emerald-800 px-2.5 py-1 text-[11px] font-bold">✓ Thử CAS không làm tròn</span>
+                <span className="rounded-lg bg-blue-50 text-blue-800 px-2.5 py-1 text-[11px] font-semibold">✓ Hỏi tiếp iChat AI</span>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2 pt-4 border-t border-slate-100">
+              <Link
+                href="/tri-thuc"
+                className="flex-1 text-center rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs md:text-sm px-4 py-2.5 transition"
+              >
+                Mở Kho Tri Thức →
+              </Link>
+              <Link
+                href="/calculator"
+                className="rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-bold text-xs md:text-sm px-3.5 py-2.5 transition"
+              >
+                🧮 huy-990 PRO
+              </Link>
+            </div>
+          </div>
+
+          {/* MŨI NHỌN 2: HỌC ĐỂ CÀY GAME — 1 VÍ CHUNG */}
+          <div className="rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 border border-amber-400/40 p-6 text-white shadow-md hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between gap-5">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-2xl">
+                  🎮
+                </span>
+                <span className="rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 px-3 py-1 text-[11px] font-extrabold">
+                  MŨI NHỌN 2 • HỌC ĐỂ CÀY GAME
+                </span>
+              </div>
+              <h3 className="text-lg md:text-xl font-extrabold text-white">
+                Games D10hub &amp; Schooli OS (1 Ví Chung)
+              </h3>
+              <p className="text-sm text-slate-300 leading-relaxed">
+                Làm bài ở Phòng luyện, Daily Streak hoặc giải đúng Quiz trong iChat để tự động nhận <strong>Xu D10, Season Pass XP &amp; hồi Tim</strong> cho 6 game HTML5 toàn màn hình.
+              </p>
+              <div className="flex flex-wrap items-center gap-2 rounded-xl bg-white/10 border border-white/15 px-3 py-2 text-xs">
+                <span className="text-amber-300 font-extrabold">🪙 {walletCoins} Xu D10</span>
+                <span className="text-slate-400">•</span>
+                <span className="text-sky-300 font-extrabold">✨ {passXp} Season Pass XP</span>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2 pt-4 border-t border-white/15">
+              <Link
+                href="/schooli-os?app=d10-games"
+                className="flex-1 text-center rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs md:text-sm px-4 py-2.5 transition"
+              >
+                Chơi Games D10hub →
+              </Link>
+              <Link
+                href="/daily-streak"
+                className="rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs md:text-sm px-3.5 py-2.5 transition"
+              >
+                🔥 Kiếm Xu 5p
+              </Link>
+            </div>
+          </div>
+
+          {/* MŨI NHỌN 3: PHÒNG THI MÃ 6 SỐ GIÁO VIÊN & LỚP HỌC */}
+          <div className="rounded-2xl bg-white border border-cyan-200/90 p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between gap-5">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="w-12 h-12 rounded-2xl bg-cyan-50 border border-cyan-100 flex items-center justify-center text-2xl">
+                  🏫
+                </span>
+                <span className="rounded-full bg-cyan-100 text-cyan-900 px-3 py-1 text-[11px] font-extrabold">
+                  MŨI NHỌN 3 • AZOTA MINI
+                </span>
+              </div>
+              <h3 className="text-lg md:text-xl font-extrabold text-slate-900">
+                Phòng Thi Mã 6 Số (Giáo Viên &amp; Lớp)
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Giáo viên tạo đề trong 10 giây (từ ngân hàng KNTT hoặc dán Word/Zalo), phát mã 6 số &amp; link gửi nhóm lớp, chấm tự động, thống kê câu sai nhiều nhất và xuất Excel CSV.
+              </p>
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                <span className="rounded-lg bg-cyan-50 text-cyan-900 px-2.5 py-1 text-[11px] font-bold">✓ Chấm tự động ACID</span>
+                <span className="rounded-lg bg-rose-50 text-rose-800 px-2.5 py-1 text-[11px] font-semibold">✓ Báo cáo câu sai</span>
+                <span className="rounded-lg bg-emerald-50 text-emerald-800 px-2.5 py-1 text-[11px] font-semibold">✓ Xuất Excel CSV</span>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2 pt-4 border-t border-slate-100">
+              <Link
+                href="/exam-room?tab=student"
+                className="flex-1 text-center rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs md:text-sm px-4 py-2.5 transition"
+              >
+                🎒 Vào thi mã 6 số →
+              </Link>
+              <Link
+                href="/exam-room?tab=teacher"
+                className="rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-900 font-bold text-xs md:text-sm px-3.5 py-2.5 transition"
+              >
+                👩‍🏫 Tạo đề
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ================= PHẦN 3: CHƯƠNG TRÌNH ĐÀO TẠO TRỌNG TÂM ================= */}
-      <section className="max-w-[1350px] mx-auto w-full px-4 mt-16">
+      <section className="max-w-[1350px] mx-auto w-full px-4 mt-14">
         <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-8 uppercase tracking-wide flex items-center gap-3">
           <span className="w-1.5 h-8 bg-blue-600 rounded-full"></span>
           Chương trình đào tạo trọng tâm
