@@ -295,6 +295,50 @@ export function getPresetExamPacks(): ExamPresetPack[] {
         },
       ],
     },
+    {
+      id: "pack-toan-thpt-10-12-kntt",
+      title: "Đề tổng ôn Toán THPT (Lớp 10–12 KNTT) — Đồng bộ SGK từ năm 2026",
+      subject: "Toán học",
+      grade: "Lớp 10–12",
+      durationMinutes: 15,
+      questions: [
+        {
+          id: "t1012-1",
+          prompt: "[Toán 10] Tập nghiệm của bất phương trình bậc hai x² - 4x + 3 < 0 là:",
+          options: ["(1; 3)", "[1; 3]", "(-∞; 1) ∪ (3; +∞)", "(1; 4)"],
+          correctIndex: 0,
+          explanation: "Tam thức có a = 1 > 0 và 2 nghiệm x = 1, x = 3 nên nhận giá trị âm trên (1; 3).",
+        },
+        {
+          id: "t1012-2",
+          prompt: "[Toán 11] Cho cấp số cộng (u_n) có u₁ = 3 và công sai d = 4. Giá trị của u₅ bằng:",
+          options: ["19", "23", "15", "20"],
+          correctIndex: 0,
+          explanation: "u₅ = u₁ + 4d = 3 + 4·4 = 19.",
+        },
+        {
+          id: "t1012-3",
+          prompt: "[Toán 12] Hàm số y = x³ - 3x + 2 đạt cực đại tại điểm nào?",
+          options: ["x = -1", "x = 1", "x = 0", "x = 2"],
+          correctIndex: 0,
+          explanation: "y' = 3x² - 3 đổi dấu từ (+) sang (-) khi đi qua x = -1.",
+        },
+        {
+          id: "t1012-4",
+          prompt: "[Toán 12] Giá trị của tích phân ∫[0→1] (2x + 1) dx bằng:",
+          options: ["2", "1", "3", "3/2"],
+          correctIndex: 0,
+          explanation: "F(x) = x² + x ⇒ F(1) - F(0) = 2.",
+        },
+        {
+          id: "t1012-5",
+          prompt: "[Toán 12] Cho P(B) = 0,5 và P(A ∩ B) = 0,2. Xác suất có điều kiện P(A|B) bằng:",
+          options: ["0,4", "0,1", "0,25", "0,7"],
+          correctIndex: 0,
+          explanation: "P(A|B) = P(A ∩ B) / P(B) = 0,2 / 0,5 = 0,4.",
+        },
+      ],
+    },
   ];
 }
 

@@ -9,6 +9,7 @@ import {
   type DriveResourceRef,
 } from "./khtnDriveCatalog";
 import { MATH_THCS_DRIVE_CATALOG } from "./mathThcsDriveCatalog";
+import { MATH_THPT_DRIVE_CATALOG } from "./mathThptDriveCatalog";
 
 // ============================================================================
 // MMP 2.0 KNOWLEDGE MESH & GENERATIVE UI TYPES (DATA-FIRST + OOP)
@@ -579,6 +580,24 @@ export const QUANTUM_MESH_NODES: readonly BaseQuantumNode[] = [
       "Kết luận đồng biến trên ℝ \\ {x₀} bằng dấu hợp ∪ thay vì từ 'và'",
       "Quên loại điểm làm mẫu bằng 0 khỏi tập xác định trước khi kết luận cực trị",
     ],
+    workedExample: {
+      problem: "Tìm các khoảng đơn điệu và điểm cực trị của hàm số y = x³ - 3x + 2.",
+      steps: [
+        "Tập xác định: D = ℝ. Tính đạo hàm: y' = 3x² - 3.",
+        "Giải y' = 0 ⇔ x = -1 hoặc x = 1.",
+        "Xét dấu y': y' > 0 trên (-∞; -1) và (1; +∞); y' < 0 trên (-1; 1).",
+        "Kết luận cực trị: Hàm số đạt cực đại tại x = -1 (y_CĐ = 4) và đạt cực tiểu tại x = 1 (y_CT = 0).",
+      ],
+      finalAnswer:
+        "Đồng biến trên (-∞; -1) và (1; +∞); nghịch biến trên (-1; 1); CĐ(-1; 4), CT(1; 0).",
+    },
+    faqs: [
+      {
+        q: "Hàm số phân thức (ax² + bx + c)/(dx + e) có tiệm cận xiên khi nào?",
+        a: "Khi tử thức không chia hết cho mẫu thức (nghiệm của mẫu không là nghiệm của tử), chia đa thức tử cho mẫu ta được y = px + q + r/(dx + e) thì y = px + q là đường tiệm cận xiên.",
+      },
+    ],
+    driveResources: MATH_THPT_DRIVE_CATALOG["12"].resources,
     huy990Guide: {
       title: "Kiểm tra đạo hàm & vẽ đồ thị 2D trên huy-990 PRO",
       modeName: "TABLE / Đồ thị 2D & Đạo hàm d/dx",
@@ -624,6 +643,23 @@ export const QUANTUM_MESH_NODES: readonly BaseQuantumNode[] = [
       "Nhầm vectơ pháp tuyến n⃗ với vectơ chỉ phương u⃗",
       "Quên dấu giá trị tuyệt đối trong công thức khoảng cách",
     ],
+    workedExample: {
+      problem:
+        "Trong không gian Oxyz, tính khoảng cách từ điểm M(1; 2; -1) đến mặt phẳng (P): 2x - y + 2z - 4 = 0.",
+      steps: [
+        "Thay tọa độ M(1; 2; -1) vào vế trái phương trình (P): |2·1 - 2 + 2·(-1) - 4| = |-6| = 6.",
+        "Tính độ dài vectơ pháp tuyến n⃗ = (2; -1; 2): √(2² + (-1)² + 2²) = √9 = 3.",
+        "Khoảng cách: d(M, (P)) = 6 / 3 = 2.",
+      ],
+      finalAnswer: "d(M, (P)) = 2.",
+    },
+    faqs: [
+      {
+        q: "Làm sao đọc nhanh tâm và bán kính mặt cầu từ phương trình tổng quát?",
+        a: "Với x² + y² + z² - 2ax - 2by - 2cz + d = 0, tâm I(a; b; c) là hệ số của x, y, z chia cho (-2) và bán kính R = √(a² + b² + c² - d) với điều kiện a² + b² + c² - d > 0.",
+      },
+    ],
+    driveResources: MATH_THPT_DRIVE_CATALOG["12"].resources,
     huy990Guide: {
       title: "Tính nhanh Oxyz & Vectơ 3D trên huy-990 PRO",
       modeName: "VECTOR / OXYZ 3D",
@@ -963,6 +999,7 @@ export const QUANTUM_MESH_NODES: readonly BaseQuantumNode[] = [
         a: "Vì -1 ≤ sin x ≤ 1 với mọi x ∈ ℝ nên phương trình vô nghiệm khi |m| > 1 (tức m < -1 hoặc m > 1).",
       },
     ],
+    driveResources: MATH_THPT_DRIVE_CATALOG["11"].resources,
     huy990Guide: {
       title: "Chuyển chế độ Radian & kiểm tra nghiệm lượng giác trên huy-990 PRO",
       modeName: "DEG / RAD & TABLE",
@@ -1024,6 +1061,7 @@ export const QUANTUM_MESH_NODES: readonly BaseQuantumNode[] = [
         a: "Bấm phím tích phân ∫dx trên huy-990 PRO để tính giá trị thập phân gần đúng rồi trừ đi từng đáp án A, B, C, D — đáp án nào cho kết quả bằng 0 là chính xác.",
       },
     ],
+    driveResources: MATH_THPT_DRIVE_CATALOG["12"].resources,
     huy990Guide: {
       title: "Tính tích phân xác định & kiểm tra nguyên hàm trên huy-990 PRO",
       modeName: "Giải tích (∫dx & d/dx)",
@@ -1412,6 +1450,189 @@ export const QUANTUM_MESH_NODES: readonly BaseQuantumNode[] = [
       explanation: "V = (1/3) · π · R² · h = (1/3) · π · 3² · 4 = 12π (cm³).",
       followUpPrompt:
         "Cho mình 1 bài toán thực tế về hình trụ/hình nón và 1 bài chứng minh tứ giác nội tiếp chuẩn đề thi vào lớp 10.",
+    },
+  }),
+
+  // ==================== BỔ SUNG CHUYÊN ĐỀ TOÁN THPT 10–12 TỪ KHO TOAN_THPT_SGK_SBT ====================
+  new SubjectTopicNode({
+    id: "math-10-ham-so-bac-hai-he-thuc-luong",
+    subject: "Toán học",
+    grades: ["10"],
+    title: "Toán 10 KNTT: Hàm số bậc hai, Dấu tam thức bậc hai & Hệ thức lượng tam giác",
+    summary:
+      "Khảo sát parabol y = ax² + bx + c, xét dấu tam thức bậc hai (quy tắc trong trái – ngoài cùng), giải bất phương trình bậc hai và vận dụng định lí Côsin – Sin – công thức Heron trong tam giác.",
+    keywords: [
+      "toan 10",
+      "ham so bac hai",
+      "parabol",
+      "tam thuc bac hai",
+      "bat phuong trinh bac hai",
+      "dinh li cosin",
+      "dinh li sin",
+      "cong thuc heron",
+      "he thuc luong tam giac",
+    ],
+    formulaHints: [
+      "Đỉnh Parabol y = ax² + bx + c (a ≠ 0): I(-b/(2a); -Δ/(4a)); trục đối xứng x = -b/(2a)",
+      "Tam thức f(x) = ax² + bx + c luôn cùng dấu với a (∀x ∈ ℝ) khi và chỉ khi Δ < 0",
+      "Định lí Côsin: a² = b² + c² - 2bc·cos A; Định lí Sin: a/sin A = b/sin B = c/sin C = 2R",
+    ],
+    pitfalls: [
+      "Quên xét trường hợp hệ số a = 0 khi bài toán tìm tham số m để f(x) > 0 với mọi x ∈ ℝ",
+      "Lẫn lộn dấu ngoặc vuông [ ] (lấy dấu bằng) và ngoặc tròn ( ) khi kết luận tập nghiệm bất phương trình",
+    ],
+    sampleCasPrompt: "Giải phương trình x^2 - 5x + 6 = 0",
+    workedExample: {
+      problem: "Giải bất phương trình bậc hai: x² - 5x + 6 ≤ 0.",
+      steps: [
+        "Xét tam thức f(x) = x² - 5x + 6 có hệ số a = 1 > 0 và hai nghiệm x₁ = 2, x₂ = 3.",
+        "Áp dụng quy tắc 'trong trái – ngoài cùng': f(x) ≤ 0 khi x nằm trong đoạn hai nghiệm [2; 3].",
+      ],
+      finalAnswer: "Tập nghiệm S = [2; 3].",
+    },
+    faqs: [
+      {
+        q: "Điều kiện để tam thức bậc hai ax² + bx + c > 0 với mọi x ∈ ℝ là gì?",
+        a: "Cần đồng thời hai điều kiện: hệ số a > 0 và biệt thức Δ = b² - 4ac < 0 (nếu có chứa tham số m trước x² thì phải kiểm tra riêng trường hợp hệ số đó bằng 0).",
+      },
+    ],
+    driveResources: MATH_THPT_DRIVE_CATALOG["10"].resources,
+    huy990Guide: {
+      title: "Giải bất phương trình bậc 2 & tìm đỉnh Parabol trên huy-990 PRO",
+      modeName: "INEQ / EQN Bậc 2",
+      keys: ["MODE", "EQN / GRAPH 2D", "Nhập a, b, c", "Xem nghiệm & đỉnh I(x; y)"],
+      tip: "Chế độ GRAPH 2D vẽ ngay Parabol để bạn nhìn trực quan khoảng f(x) nằm trên hay dưới trục Ox.",
+      calculatorHref: "/calculator",
+    },
+    quiz: {
+      question: "Tập nghiệm của bất phương trình x² - 4x + 3 < 0 là:",
+      options: ["(1; 3)", "[1; 3]", "(-∞; 1) ∪ (3; +∞)", "(1; 4)"],
+      correctIndex: 0,
+      explanation:
+        "Tam thức x² - 4x + 3 có a = 1 > 0 và hai nghiệm x = 1, x = 3 ⇒ nhận giá trị âm trên khoảng (1; 3).",
+      followUpPrompt:
+        "Cho mình 2 bài tập Toán 10 KNTT về dấu tam thức bậc hai chứa tham số m và ứng dụng định lí Côsin đo khoảng cách thực tế.",
+    },
+  }),
+
+  new SubjectTopicNode({
+    id: "math-11-mu-logarit-day-so",
+    subject: "Toán học",
+    grades: ["11", "12"],
+    title: "Toán 11 KNTT: Hàm số Mũ – Lôgarit & Cấp số cộng – Cấp số nhân",
+    summary:
+      "Hệ thống toàn bộ quy tắc lũy thừa – lôgarit, giải phương trình/bất phương trình mũ – lôgarit cơ bản và công thức số hạng tổng quát, tổng n số hạng đầu của cấp số cộng, cấp số nhân.",
+    keywords: [
+      "toan 11",
+      "ham so mu",
+      "logarit",
+      "phuong trinh mu",
+      "phuong trinh logarit",
+      "cap so cong",
+      "cap so nhan",
+      "day so",
+      "lai kep",
+    ],
+    formulaHints: [
+      "log_a(b·c) = log_a(b) + log_a(c); log_a(b^α) = α·log_a(b) (0 < a ≠ 1; b, c > 0)",
+      "Cấp số cộng: u_n = u₁ + (n - 1)d; S_n = n(u₁ + u_n) / 2",
+      "Cấp số nhân: u_n = u₁ · q^(n - 1); S_n = u₁(1 - q^n) / (1 - q) (q ≠ 1)",
+    ],
+    pitfalls: [
+      "Quên đặt điều kiện xác định f(x) > 0 cho biểu thức bên trong dấu log trước khi giải phương trình lôgarit",
+      "Quên đảo chiều bất đẳng thức khi cơ số 0 < a < 1 trong bất phương trình mũ/lôgarit",
+    ],
+    workedExample: {
+      problem: "Giải phương trình lôgarit: log₂(x - 1) = 3.",
+      steps: [
+        "Điều kiện xác định: x - 1 > 0 ⇔ x > 1.",
+        "Biến đổi theo định nghĩa lôgarit: x - 1 = 2³ = 8 ⇔ x = 9 (thỏa mãn x > 1).",
+      ],
+      finalAnswer: "x = 9.",
+    },
+    faqs: [
+      {
+        q: "Khi giải bất phương trình log_a(f(x)) > b cần nhớ quy tắc nào để không sai chiều?",
+        a: "Nếu cơ số a > 1 thì giữ nguyên chiều (f(x) > a^b); nếu 0 < a < 1 thì phải đảo chiều và giữ điều kiện dương (0 < f(x) < a^b).",
+      },
+    ],
+    driveResources: MATH_THPT_DRIVE_CATALOG["11"].resources,
+    huy990Guide: {
+      title: "Tính nhanh log_a(b) & kiểm tra dãy số trên huy-990 PRO",
+      modeName: "COMP / TABLE (log□, Σ)",
+      keys: ["log□", "Nhập cơ số a và biểu thức b", "Hoặc dùng phím Σ tính tổng cấp số"],
+      tip: "Với bài toán lãi kép T = A(1 + r)^n, dùng phím log để tìm nhanh số kỳ gửi n.",
+      calculatorHref: "/calculator",
+    },
+    quiz: {
+      question: "Cho cấp số cộng (u_n) có u₁ = 3 và công sai d = 4. Giá trị của u₅ bằng:",
+      options: ["19", "23", "15", "20"],
+      correctIndex: 0,
+      explanation: "Áp dụng u_n = u₁ + (n - 1)d ⇒ u₅ = 3 + 4·4 = 19.",
+      followUpPrompt:
+        "Cho mình 2 bài tập Toán 11 KNTT: 1 bài bất phương trình lôgarit cơ số 1/2 và 1 bài toán thực tế lãi kép/cấp số nhân.",
+    },
+  }),
+
+  new SubjectTopicNode({
+    id: "math-12-xac-suat-co-dieu-kien-bayes",
+    subject: "Toán học",
+    grades: ["12"],
+    title: "Toán 12 KNTT: Xác suất có điều kiện, Công thức Bayes & Mẫu số liệu ghép nhóm",
+    summary:
+      "Chuyên đề mới trọng tâm trong đề thi Tốt nghiệp THPT & ĐGNL từ năm 2026: Xác suất có điều kiện P(A|B), công thức xác suất toàn phần, công thức Bayes (sơ đồ hình cây) và các số đặc trưng đo mức độ phân tán mẫu số liệu ghép nhóm.",
+    keywords: [
+      "toan 12",
+      "xac suat co dieu kien",
+      "cong thuc bayes",
+      "xac suat toan phan",
+      "so do hinh cay",
+      "mau so lieu ghep nhom",
+      "phuong sai",
+      "do lech chuan",
+      "khoang tu phan vi",
+    ],
+    formulaHints: [
+      "Xác suất có điều kiện: P(A|B) = P(A ∩ B) / P(B) (với P(B) > 0)",
+      "Xác suất toàn phần: P(B) = P(A)·P(B|A) + P(Ā)·P(B|Ā)",
+      "Công thức Bayes: P(A|B) = [P(A)·P(B|A)] / P(B)",
+    ],
+    pitfalls: [
+      "Đảo ngược P(A|B) với P(B|A) khi đọc đề bài toán xét nghiệm y khoa hoặc phân loại sản phẩm từ hai phân xưởng",
+      "Lấy sai giá trị đại diện c_i (trung bình cộng hai đầu mút nhóm) khi tính số trung bình và phương sai mẫu ghép nhóm",
+    ],
+    workedExample: {
+      problem:
+        "Một hộp có 6 bi đỏ và 4 bi xanh. Lấy ngẫu nhiên lần lượt 2 viên bi không hoàn lại. Tính xác suất để viên thứ hai là bi đỏ biết rằng viên thứ nhất đã là bi đỏ.",
+      steps: [
+        "Gọi A là biến cố 'viên thứ nhất là bi đỏ', B là biến cố 'viên thứ hai là bi đỏ'.",
+        "Sau khi lấy 1 viên bi đỏ đầu tiên không hoàn lại, trong hộp còn lại 9 viên bi, trong đó có 5 viên bi đỏ.",
+        "Suy ra xác suất có điều kiện: P(B|A) = 5 / 9.",
+      ],
+      finalAnswer: "P(B|A) = 5/9.",
+    },
+    faqs: [
+      {
+        q: "Làm cách nào để không bao giờ nhầm công thức Bayes trong bài toán thực tế?",
+        a: "Hãy vẽ ngay sơ đồ hình cây 2 tầng: Tầng 1 là các nguyên nhân (A và Ā), Tầng 2 là kết quả (B và B̄). Xác suất toàn phần P(B) bằng tổng tích các nhánh dẫn tới B, còn P(A|B) là tỉ số của nhánh A→B chia cho tổng P(B).",
+      },
+    ],
+    driveResources: MATH_THPT_DRIVE_CATALOG["12"].resources,
+    huy990Guide: {
+      title: "Tính nhanh thống kê mẫu ghép nhóm & xác suất trên huy-990 PRO",
+      modeName: "STAT (Thống kê 1 biến có tần số)",
+      keys: ["MODE", "STAT", "Nhập giá trị đại diện c_i và tần số n_i", "Đọc x̄, σ, s²"],
+      tip: "Nhập giá trị đại diện của từng nhóm vào cột X và tần số vào cột FREQ để lấy ngay số trung bình và độ lệch chuẩn.",
+      calculatorHref: "/calculator",
+    },
+    quiz: {
+      question:
+        "Cho hai biến cố A, B có P(B) = 0,5 và P(A ∩ B) = 0,2. Xác suất có điều kiện P(A|B) bằng:",
+      options: ["0,4", "0,1", "0,25", "0,7"],
+      correctIndex: 0,
+      explanation: "Áp dụng công thức P(A|B) = P(A ∩ B) / P(B) = 0,2 / 0,5 = 0,4.",
+      followUpPrompt:
+        "Cho mình 1 bài toán ứng dụng công thức Bayes (xét nghiệm y tế hoặc 2 phân xưởng sản xuất) chuẩn đề thi THPT 2026 kèm sơ đồ cây.",
     },
   }),
 
