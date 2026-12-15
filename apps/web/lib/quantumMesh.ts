@@ -4,6 +4,10 @@ import {
   casPolyDivide,
   type CasToolOutput,
 } from "../app/calculator/casAlgebraEngine";
+import {
+  KHTN_DRIVE_CATALOG,
+  type DriveResourceRef,
+} from "./khtnDriveCatalog";
 
 // ============================================================================
 // MMP 2.0 KNOWLEDGE MESH & GENERATIVE UI TYPES (DATA-FIRST + OOP)
@@ -198,6 +202,7 @@ export interface SubjectTopicNodeConfig extends Omit<BaseQuantumNodeConfig, "kin
   workedExample?: WorkedExample;
   sampleCasPrompt?: string;
   faqs?: TopicFaq[];
+  driveResources?: DriveResourceRef[];
   huy990Guide?: Omit<Huy990GuideBlock, "type" | "nodeId">;
   quiz?: Omit<InteractiveQuizBlock, "type" | "nodeId">;
 }
@@ -208,6 +213,7 @@ export class SubjectTopicNode extends BaseQuantumNode {
   public readonly workedExample?: WorkedExample;
   public readonly sampleCasPrompt?: string;
   public readonly faqs: TopicFaq[];
+  public readonly driveResources: DriveResourceRef[];
   public readonly huy990Guide?: Omit<Huy990GuideBlock, "type" | "nodeId">;
   public readonly quiz?: Omit<InteractiveQuizBlock, "type" | "nodeId">;
 
@@ -218,6 +224,7 @@ export class SubjectTopicNode extends BaseQuantumNode {
     this.workedExample = config.workedExample;
     this.sampleCasPrompt = config.sampleCasPrompt;
     this.faqs = config.faqs ?? [];
+    this.driveResources = config.driveResources ?? [];
     this.huy990Guide = config.huy990Guide;
     this.quiz = config.quiz;
   }
@@ -1025,6 +1032,257 @@ export const QUANTUM_MESH_NODES: readonly BaseQuantumNode[] = [
       explanation: "Nguyên hàm là x² + x. Thay cận từ 0 đến 1: (1² + 1) - 0 = 2.",
       followUpPrompt:
         "Cho mình 2 câu hỏi ứng dụng tích phân tính diện tích hình phẳng và thể tích khối tròn xoay chuẩn đề THPT 2026.",
+    },
+  }),
+
+  // ==================== KHO TRI THỨC KHTN 6–9 (ĐỒNG BỘ TỪ GOOGLE DRIVE KHTN_SGK_SBT NH 26–27) ====================
+  new SubjectTopicNode({
+    id: "khtn-06-luc-nang-luong-te-bao",
+    subject: "Khoa học tự nhiên",
+    grades: ["6"],
+    title: "KHTN 6 KNTT: Đo lường, Tế bào, Chất quanh ta, Lực & Năng lượng (NH 26–27)",
+    summary:
+      "Trọn bộ kiến thức lõi KHTN Lớp 6 theo PPCT 2026–2027: Đo chiều dài/khối lượng/thời gian/nhiệt độ, Tế bào & Đa dạng sinh vật (Vi khuẩn, Virus, Khóa lưỡng phân), Oxygen – Không khí, Biểu diễn lực, Lực ma sát và Chuyển hóa năng lượng.",
+    keywords: [
+      "khtn 6",
+      "khoa hoc tu nhien 6",
+      "te bao",
+      "khoa luong phan",
+      "luc ma sat",
+      "trong luong",
+      "bien dang lo xo",
+      "oxygen",
+      "chuyen hoa nang luong",
+    ],
+    formulaHints: [
+      "Liên hệ trọng lượng và khối lượng: P = 10 · m (P tính bằng Newton N, m tính bằng kg)",
+      "Đổi nhiệt độ: T(°C) → t(°F) = 1,8 · t(°C) + 32; 1 m = 100 cm = 1000 mm",
+      "Tế bào là đơn vị cấu trúc và chức năng cơ bản của mọi cơ thể sống (màng tế bào, tế bào chất, vùng nhân/nhân)",
+    ],
+    pitfalls: [
+      "Nhầm khối lượng m (kg) với trọng lượng P (N) khi tính lực hút của Trái Đất",
+      "Quên đặt mắt nhìn vuông góc với vạch chia khi đo chiều dài bằng thước hoặc đo thể tích bằng bình chia độ",
+    ],
+    workedExample: {
+      problem:
+        "Một túi sách có khối lượng 2,5 kg. Tính trọng lượng của túi sách và nêu phương, chiều của trọng lực tác dụng lên túi.",
+      steps: [
+        "Đổi đơn vị chuẩn: m = 2,5 kg.",
+        "Áp dụng công thức trọng lượng: P = 10 · m = 10 · 2,5 = 25 (N).",
+        "Trọng lực có phương thẳng đứng và chiều hướng về tâm Trái Đất (từ trên xuống dưới).",
+      ],
+      finalAnswer: "P = 25 N; phương thẳng đứng, chiều hướng xuống dưới.",
+    },
+    faqs: [
+      {
+        q: "Lực ma sát có phải lúc nào cũng có hại không?",
+        a: "Không. Lực ma sát trượt có thể cản trở chuyển động, nhưng lực ma sát nghỉ và ma sát giữa đế giày/lốp xe với mặt đường lại cực kỳ có ích giúp người đi lại và xe phanh an toàn.",
+      },
+    ],
+    driveResources: KHTN_DRIVE_CATALOG["6"].resources,
+    huy990Guide: {
+      title: "Đổi đơn vị đo chiều dài, khối lượng & nhiệt độ trên huy-990 PRO",
+      modeName: "Vật lí & Đổi đơn vị SI",
+      keys: ["MODE", "VẬT LÍ", "Đổi đơn vị", "Nhập giá trị", "="],
+      tip: "Luôn đổi khối lượng từ gam (g) sang kilôgam (kg) bằng cách chia 1000 trước khi tính trọng lượng P = 10m.",
+      calculatorHref: "/calculator",
+    },
+    quiz: {
+      question: "Một vật có khối lượng 500 g thì có trọng lượng bằng bao nhiêu Newton?",
+      options: ["5 N", "50 N", "500 N", "0,5 N"],
+      correctIndex: 0,
+      explanation: "Đổi 500 g = 0,5 kg ⇒ Trọng lượng P = 10 · 0,5 = 5 N.",
+      followUpPrompt:
+        "Tóm tắt cho mình sơ đồ so sánh tế bào nhân sơ, tế bào nhân thực và bài tập về lực ma sát KHTN 6 KNTT.",
+    },
+  }),
+
+  new SubjectTopicNode({
+    id: "khtn-07-toc-do-nguyen-tu-quang-hop",
+    subject: "Khoa học tự nhiên",
+    grades: ["7"],
+    title: "KHTN 7 KNTT: Nguyên tử – Bảng tuần hoàn, Tốc độ – Âm thanh & Quang hợp – Hô hấp (NH 26–27)",
+    summary:
+      "Hệ thống hóa 4 mạch lõi KHTN Lớp 7 theo PPCT 2026–2027: Cấu tạo nguyên tử & Phân tử, Tốc độ chuyển động & Đồ thị quãng đường – thời gian, Sóng âm & Phản xạ âm, Quang hợp – Hô hấp tế bào & Sinh sản ở sinh vật.",
+    keywords: [
+      "khtn 7",
+      "khoa hoc tu nhien 7",
+      "toc do",
+      "do thi quang duong thoi gian",
+      "nguyen tu",
+      "bang tuan hoan",
+      "song am",
+      "quang hop",
+      "ho hap te bao",
+    ],
+    formulaHints: [
+      "Tốc độ chuyển động: v = s / t (1 m/s = 3,6 km/h; đổi km/h sang m/s chia cho 3,6)",
+      "Nguyên tử trung hòa về điện: Số proton (p) = Số electron (e); Khối lượng nguyên tử ≈ số p + số n (amu)",
+      "Phương trình chữ Quang hợp: Nước + Carbon dioxide —(Ánh sáng, Diệp lục)→ Glucose + Oxygen",
+    ],
+    pitfalls: [
+      "Lấy quãng đường (km) chia cho thời gian (phút) mà quên đổi phút sang giờ",
+      "Nhầm tốc độ truyền âm: âm truyền nhanh nhất trong chất rắn > chất lỏng > chất khí và KHÔNG truyền được trong chân không",
+    ],
+    workedExample: {
+      problem:
+        "Một học sinh đạp xe từ nhà đến trường dài 3,6 km hết 15 phút. Tính tốc độ của học sinh theo đơn vị km/h và m/s.",
+      steps: [
+        "Đổi thời gian: t = 15 phút = 15 / 60 = 0,25 giờ.",
+        "Tính tốc độ theo km/h: v = s / t = 3,6 / 0,25 = 14,4 km/h.",
+        "Đổi sang m/s: v = 14,4 / 3,6 = 4 m/s.",
+      ],
+      finalAnswer: "v = 14,4 km/h = 4 m/s.",
+    },
+    faqs: [
+      {
+        q: "Làm sao phân biệt nhanh đơn chất và hợp chất ở KHTN 7?",
+        a: "Đơn chất chỉ tạo nên từ 1 nguyên tố hóa học (VD: O₂, Fe, H₂); hợp chất tạo nên từ 2 nguyên tố hóa học trở lên (VD: H₂O, CO₂, NaCl).",
+      },
+    ],
+    driveResources: KHTN_DRIVE_CATALOG["7"].resources,
+    huy990Guide: {
+      title: "Tra Bảng tuần hoàn & đổi đơn vị tốc độ trên huy-990 PRO",
+      modeName: "Hóa học / Vật lí",
+      keys: ["MODE", "HÓA HỌC / VẬT LÍ", "Tra khối lượng nguyên tử / Đổi km/h ↔ m/s"],
+      tip: "Nhớ mẹo: m/s → km/h nhân 3,6; km/h → m/s chia 3,6.",
+      calculatorHref: "/calculator",
+    },
+    quiz: {
+      question: "Một ô tô chạy với tốc độ 72 km/h. Tốc độ đó theo đơn vị m/s là:",
+      options: ["20 m/s", "7,2 m/s", "15 m/s", "36 m/s"],
+      correctIndex: 0,
+      explanation: "Đổi từ km/h sang m/s: 72 / 3,6 = 20 m/s.",
+      followUpPrompt:
+        "Cho mình 2 bài tập vẽ và đọc đồ thị quãng đường – thời gian kèm câu hỏi về cấu tạo nguyên tử KHTN 7 KNTT.",
+    },
+  }),
+
+  new SubjectTopicNode({
+    id: "khtn-08-mol-ap-suat-archimedes",
+    subject: "Khoa học tự nhiên",
+    grades: ["8"],
+    title: "KHTN 8 KNTT: Mol – Nồng độ – Acid/Base/Muối, Khối lượng riêng, Áp suất & Archimedes (NH 26–27)",
+    summary:
+      "Trọn bộ kiến thức trọng tâm KHTN Lớp 8 theo PPCT 2026–2027: Phản ứng hóa học, Định luật bảo toàn khối lượng, Mol & 24,79 L/mol, Nồng độ C% / C_M, Acid–Base–pH–Oxide–Muối, Khối lượng riêng, Áp suất, Lực đẩy Archimedes, Moment lực và Mạch điện.",
+    keywords: [
+      "khtn 8",
+      "khoa hoc tu nhien 8",
+      "mol",
+      "nong do phan tram",
+      "bao toan khoi luong",
+      "thang ph",
+      "khoi luong rieng",
+      "ap suat",
+      "luc day archimedes",
+      "moment luc",
+    ],
+    formulaHints: [
+      "Số mol khí ở điều kiện chuẩn (25°C, 1 bar): n = V / 24,79; C% = (m_ct / m_dd) · 100%; C_M = n / V_dd",
+      "Khối lượng riêng: D = m / V; Áp suất: p = F / S (Pa = N/m²); Lực đẩy Archimedes: F_A = d · V",
+      "Thang pH: pH < 7 môi trường Acid; pH = 7 trung tính; pH > 7 môi trường Base",
+    ],
+    pitfalls: [
+      "Vẫn chia thể tích khí cho 22,4 thay vì 24,79 L/mol theo chuẩn điều kiện chuẩn GDPT 2018",
+      "Quên đổi diện tích bị ép S từ cm² sang m² (1 m² = 10.000 cm²) khi tính áp suất p = F / S",
+    ],
+    workedExample: {
+      problem:
+        "Hòa tan 20 g muối ăn (NaCl) vào 180 g nước thu được dung dịch muối. Tính nồng độ phần trăm (C%) của dung dịch thu được.",
+      steps: [
+        "Tính khối lượng dung dịch: m_dd = m_ct + m_dm = 20 + 180 = 200 (g).",
+        "Áp dụng công thức nồng độ phần trăm: C% = (m_ct / m_dd) · 100% = (20 / 200) · 100% = 10%.",
+      ],
+      finalAnswer: "Nồng độ phần trăm của dung dịch là C% = 10%.",
+    },
+    faqs: [
+      {
+        q: "Khi nào một vật nổi lên, lơ lửng hay chìm xuống trong chất lỏng?",
+        a: "So sánh lực đẩy Archimedes F_A với trọng lượng P (hoặc khối lượng riêng D_vật với D_lỏng): nếu F_A > P (D_vật < D_lỏng) thì vật nổi lên; F_A = P vật lơ lửng; F_A < P vật chìm xuống.",
+      },
+    ],
+    driveResources: KHTN_DRIVE_CATALOG["8"].resources,
+    huy990Guide: {
+      title: "Tính số mol, C%, C_M và áp suất nhanh trên huy-990 PRO",
+      modeName: "Hóa học KNTT & Vật lí",
+      keys: ["MODE", "HÓA HỌC / VẬT LÍ", "Chọn Mol (24,79) hoặc Áp suất"],
+      tip: "Kiểm tra khối lượng mol M trực tiếp trong chế độ Hóa KNTT của huy-990 PRO.",
+      calculatorHref: "/calculator",
+    },
+    quiz: {
+      question: "Ở điều kiện chuẩn (25°C, 1 bar), 0,5 mol khí Oxygen (O₂) chiếm thể tích là:",
+      options: ["12,395 lít", "11,2 lít", "24,79 lít", "22,4 lít"],
+      correctIndex: 0,
+      explanation: "Theo GDPT 2018: V = n · 24,79 = 0,5 · 24,79 = 12,395 lít.",
+      followUpPrompt:
+        "Cho mình 2 bài tập tính toán theo phương trình hóa học kết hợp 1 bài lực đẩy Archimedes KHTN 8 KNTT.",
+    },
+  }),
+
+  new SubjectTopicNode({
+    id: "khtn-09-dinh-luat-ohm-kim-loai-di-truyen",
+    subject: "Khoa học tự nhiên",
+    grades: ["9"],
+    title: "KHTN 9 KNTT: Định luật Ohm – Điện từ, Kim loại – Dãy hoạt động & Di truyền – Tiến hóa (NH 26–27)",
+    summary:
+      "Hệ thống hóa đầy đủ trọng tâm KHTN Lớp 9 theo PPCT 2026–2027: Điện trở & Định luật Ohm, Mạch nối tiếp – song song, Công suất điện & Cảm ứng điện từ, Tính chất kim loại & Dãy hoạt động hóa học, Nguyên phân – Giảm phân, NST giới tính, Đột biến & Tiến hóa.",
+    keywords: [
+      "khtn 9",
+      "khoa hoc tu nhien 9",
+      "dinh luat ohm",
+      "doan mach noi tiep",
+      "doan mach song song",
+      "cam ung dien tu",
+      "day hoat dong hoa hoc",
+      "kim loai",
+      "nguyen phan",
+      "giam phan",
+      "di truyen lien ket",
+      "dot bien nhiem sac the",
+    ],
+    formulaHints: [
+      "Định luật Ohm: I = U / R; Mạch nối tiếp: R_tđ = R₁ + R₂; Mạch song song: 1/R_tđ = 1/R₁ + 1/R₂",
+      "Công suất & Điện năng: P = U·I = I²R = U²/R; W = P·t = U·I·t",
+      "Dãy hoạt động hóa học kim loại: K, Na, Ca, Mg, Al, Zn, Fe, Pb, (H), Cu, Ag, Au",
+      "Từ 1 tế bào (2n): Nguyên phân tạo 2 tế bào con (2n); Giảm phân tạo 4 giao tử (n)",
+    ],
+    pitfalls: [
+      "Nhầm công thức điện trở tương đương của mạch song song: 1/R_tđ = 1/R₁ + 1/R₂ (quên nghịch đảo lại để ra R_tđ)",
+      "Cho kim loại đứng sau (H) như Cu, Ag tác dụng với dung dịch HCl / H₂SO₄ loãng (thực tế không phản ứng)",
+      "Nhầm kết quả số NST giữa nguyên phân (giữ nguyên 2n) và giảm phân (giảm một nửa còn n)",
+    ],
+    workedExample: {
+      problem:
+        "Cho hai điện trở R₁ = 6 Ω và R₂ = 12 Ω mắc song song vào hiệu điện thế U = 12 V. Tính điện trở tương đương R_tđ, cường độ dòng điện mạch chính I và công suất mạch P.",
+      steps: [
+        "Mắc song song: R_tđ = (R₁ · R₂) / (R₁ + R₂) = (6 · 12) / (6 + 12) = 72 / 18 = 4 (Ω).",
+        "Cường độ dòng điện mạch chính: I = U / R_tđ = 12 / 4 = 3 (A).",
+        "Công suất tiêu thụ toàn mạch: P = U · I = 12 · 3 = 36 (W).",
+      ],
+      finalAnswer: "R_tđ = 4 Ω; I = 3 A; P = 36 W.",
+    },
+    faqs: [
+      {
+        q: "Ý nghĩa thực tế của dãy hoạt động hóa học kim loại ở KHTN 9 là gì?",
+        a: "Giúp dự đoán ngay kim loại nào đẩy được Hydrogen ra khỏi dung dịch acid (đứng trước H), kim loại nào tác dụng với nước ở nhiệt độ thường (K, Na, Ca) và kim loại mạnh hơn đẩy kim loại yếu hơn ra khỏi dung dịch muối (từ Mg trở đi).",
+      },
+    ],
+    driveResources: KHTN_DRIVE_CATALOG["9"].resources,
+    huy990Guide: {
+      title: "Tính nhanh mạch điện song song & bài tập KHTN 9 trên huy-990 PRO",
+      modeName: "Vật lí / Hóa học / Sinh học",
+      keys: ["MODE", "VẬT LÍ", "Nhập R₁, R₂ song song (1/(1/6+1/12))", "="],
+      tip: "Mẹo bấm nhanh R_tđ song song trên máy tính: nhập (6⁻¹ + 12⁻¹)⁻¹ rồi bấm =.",
+      calculatorHref: "/calculator",
+    },
+    quiz: {
+      question:
+        "Hai điện trở R₁ = 6 Ω và R₂ = 12 Ω mắc song song có điện trở tương đương bằng:",
+      options: ["4 Ω", "18 Ω", "9 Ω", "3 Ω"],
+      correctIndex: 0,
+      explanation: "R_tđ = (6 · 12) / (6 + 12) = 72 / 18 = 4 Ω.",
+      followUpPrompt:
+        "Cho mình 1 đề ôn tập tổng hợp KHTN 9 gồm 3 câu (1 câu mạch điện Định luật Ohm, 1 câu dãy hoạt động kim loại, 1 câu nguyên phân – giảm phân) kèm đáp án chi tiết.",
     },
   }),
 

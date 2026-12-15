@@ -202,6 +202,55 @@ export function getPresetExamPacks(): ExamPresetPack[] {
         },
       ],
     },
+    {
+      id: "pack-khtn-6-9-drive",
+      title: "Đề kiểm tra KHTN THCS (Lớp 6–9) — Đồng bộ PPCT 2026–2027",
+      subject: "Khoa học tự nhiên",
+      grade: "Lớp 6–9",
+      durationMinutes: 15,
+      questions: [
+        {
+          id: "khtn-1",
+          prompt: "[KHTN 6] Một vật có khối lượng 500 g thì có trọng lượng bằng bao nhiêu Newton?",
+          options: ["5 N", "50 N", "500 N", "0,5 N"],
+          correctIndex: 0,
+          explanation: "Đổi 500 g = 0,5 kg ⇒ Trọng lượng P = 10 · 0,5 = 5 N.",
+        },
+        {
+          id: "khtn-2",
+          prompt: "[KHTN 7] Một ô tô chạy với tốc độ 72 km/h. Tốc độ đó theo đơn vị m/s là:",
+          options: ["20 m/s", "7,2 m/s", "15 m/s", "36 m/s"],
+          correctIndex: 0,
+          explanation: "Đổi từ km/h sang m/s: 72 / 3,6 = 20 m/s.",
+        },
+        {
+          id: "khtn-3",
+          prompt: "[KHTN 8] Ở điều kiện chuẩn (25°C, 1 bar), 0,5 mol khí Oxygen (O₂) chiếm thể tích là:",
+          options: ["12,395 lít", "11,2 lít", "24,79 lít", "22,4 lít"],
+          correctIndex: 0,
+          explanation: "Theo GDPT 2018: V = n · 24,79 = 0,5 · 24,79 = 12,395 lít.",
+        },
+        {
+          id: "khtn-4",
+          prompt: "[KHTN 9] Hai điện trở R₁ = 6 Ω và R₂ = 12 Ω mắc song song có điện trở tương đương là:",
+          options: ["4 Ω", "18 Ω", "9 Ω", "3 Ω"],
+          correctIndex: 0,
+          explanation: "R_tđ = (6 · 12) / (6 + 12) = 4 Ω.",
+        },
+        {
+          id: "khtn-5",
+          prompt: "[KHTN 9] Từ 1 tế bào lưỡng bội (2n) trải qua 1 lần giảm phân bình thường tạo ra:",
+          options: [
+            "4 tế bào con có bộ NST đơn bội (n)",
+            "2 tế bào con có bộ NST lưỡng bội (2n)",
+            "4 tế bào con có bộ NST lưỡng bội (2n)",
+            "2 tế bào con có bộ NST đơn bội (n)",
+          ],
+          correctIndex: 0,
+          explanation: "Giảm phân tạo ra 4 tế bào giao tử có số lượng NST giảm đi một nửa (n).",
+        },
+      ],
+    },
   ];
 }
 

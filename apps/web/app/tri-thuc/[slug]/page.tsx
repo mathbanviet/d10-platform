@@ -5,11 +5,14 @@ import {
   AlertTriangle,
   BookOpen,
   CheckCircle2,
+  ExternalLink,
   FileText,
+  FolderOpen,
   GraduationCap,
   HelpCircle,
   Link2,
 } from "lucide-react";
+import { buildDriveViewUrl } from "../../../lib/khtnDriveCatalog";
 import {
   CourseCatalogNode,
   QUANTUM_MESH_NODES,
@@ -222,6 +225,56 @@ export default async function KnowledgeDetailPage({ params }: PageProps) {
           defaultCasPrompt={isTopic ? node.sampleCasPrompt : undefined}
           ichatSeedPrompt={ichatSeedPrompt}
         />
+
+        {/* Kho tài liệu gốc đồng bộ từ Google Drive (SGK, SBT, PPCT NH 26–27) */}
+        {isTopic && node.driveResources.length > 0 && (
+          <section className="rounded-xl bg-white border border-slate-200 p-5 md:p-6 shadow-2xs space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-base md:text-lg font-bold text-slate-900 flex items-center gap-2">
+                <FolderOpen className="w-5 h-5 text-[#0072bc] shrink-0" />
+                <span>Tài liệu SGK / SBT &amp; PPCT gốc (Google Drive)</span>
+              </h2>
+              <span className="rounded bg-sky-50 border border-sky-200 px-2.5 py-0.5 text-[11px] font-semibold text-[#005896]">
+                Năm học 2026–2027
+              </span>
+            </div>
+            <p className="text-xs text-slate-500">
+              Liên kết trực tiếp tới kho tài liệu gốc trên Google Drive (tối ưu tốc độ trang, không tải tệp nặng vào máy chủ web). Các tệp đánh dấu <strong>Nội bộ GV</strong> yêu cầu tài khoản giáo viên được phân quyền.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {node.driveResources.map((doc) => (
+                <a
+                  key={doc.fileId}
+                  href={buildDriveViewUrl(doc.fileId)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group rounded-lg border border-slate-200 hover:border-[#0072bc] bg-slate-50/70 hover:bg-sky-50/40 p-3.5 transition flex items-start justify-between gap-3"
+                >
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span
+                        className={
+                          "px-1.5 py-0.5 rounded text-[10px] font-bold uppercase " +
+                          (doc.audience === "teacher"
+                            ? "bg-amber-100 text-amber-900"
+                            : "bg-sky-100 text-[#005896]")
+                        }
+                      >
+                        {doc.kind.toUpperCase()} •{" "}
+                        {doc.audience === "teacher" ? "Nội bộ GV" : "Học sinh"}
+                      </span>
+                      <span className="text-[11px] text-slate-400">{doc.sizeLabel}</span>
+                    </div>
+                    <div className="text-xs md:text-sm font-bold text-slate-900 group-hover:text-[#0072bc] leading-snug">
+                      {doc.title}
+                    </div>
+                  </div>
+                  <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-[#0072bc] shrink-0 mt-1" />
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* FAQ chuẩn Schema.org */}
         {isTopic && node.faqs.length > 0 && (

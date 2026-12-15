@@ -28,7 +28,14 @@ interface KnowledgeHubClientProps {
   items: KnowledgeCardItem[];
 }
 
-const SUBJECT_TABS = ["Tất cả", "Toán học", "Vật lí", "Hóa học", "Tin học"];
+const SUBJECT_TABS = [
+  "Tất cả",
+  "Toán học",
+  "Khoa học tự nhiên",
+  "Vật lí",
+  "Hóa học",
+  "Tin học",
+];
 const GRADE_FILTERS = ["Tất cả", "6", "7", "8", "9", "10", "11", "12"];
 
 export default function KnowledgeHubClient({ items }: KnowledgeHubClientProps) {
