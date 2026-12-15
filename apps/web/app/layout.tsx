@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Link from "next/link";
+import { Phone } from "lucide-react";
 import AuthModal from "./AuthModal";
 import Footer from "./Footer";
 import AppChromeGuard from "./AppChromeGuard";
+import HeaderSearch from "./HeaderSearch";
 import "./globals.css";
 
 const geistSans = localFont({
@@ -53,75 +55,93 @@ export default function RootLayout({
           " min-h-screen flex flex-col bg-gray-50 text-slate-900"
         }
       >
-        {/* HEADER DÙNG CHUNG — TỰ ẨN TRONG IFRAME HOẶC KHI MỞ TỪ APP PWA */}
+        {/* HEADER 2 TẦNG NỀN TRẮNG THANH LỊCH — TỰ ẨN TRONG IFRAME HOẶC KHI MỞ TỪ APP PWA */}
         <AppChromeGuard>
-          <header className="bg-blue-600 text-white shadow-md sticky top-0 z-50">
-            <div className="max-w-7xl mx-auto px-3 lg:px-4 py-3 flex items-center justify-between gap-3">
-              {/* Logo */}
-              <div className="flex items-center shrink-0">
+          <header className="bg-white text-slate-800 border-b border-slate-200 sticky top-0 z-50 shadow-2xs">
+            {/* Tầng trên: Logo + Tìm kiếm + Hotline + Đăng nhập + Nút nổi bật */}
+            <div className="max-w-[1350px] mx-auto px-4 py-2.5 flex items-center justify-between gap-4 border-b border-slate-100">
+              <div className="flex items-center gap-5 flex-1 min-w-0">
                 <Link
                   href="/"
-                  className="text-xl lg:text-2xl font-bold tracking-wider cursor-pointer whitespace-nowrap"
+                  className="flex items-center gap-2.5 shrink-0 group"
                 >
-                  <span className="text-yellow-400">ĐIỂM 10⁺</span> ONLINE
+                  <div className="w-10 h-10 rounded-lg bg-[#0072bc] text-white flex flex-col items-center justify-center leading-none shadow-xs group-hover:bg-[#005f9e] transition-colors">
+                    <span className="text-base font-black tracking-tight">10+</span>
+                    <span className="text-[7px] font-bold tracking-widest uppercase text-sky-200 mt-0.5">
+                      D10HUB
+                    </span>
+                  </div>
+                  <div className="flex flex-col leading-tight">
+                    <span className="text-base lg:text-lg font-extrabold tracking-tight text-[#0072bc]">
+                      ĐIỂM 10⁺ ONLINE
+                    </span>
+                    <span className="text-[10px] font-medium text-slate-500 hidden sm:block">
+                      Hệ sinh thái Học tập &amp; Khảo thí Số
+                    </span>
+                  </div>
                 </Link>
+
+                <HeaderSearch />
               </div>
 
-              {/* Menu */}
-              <nav className="hidden md:flex items-center space-x-3 lg:space-x-4 text-sm lg:text-[15px] font-medium whitespace-nowrap overflow-x-auto">
-                <Link href="/" className="hover:text-yellow-300 transition-colors">
-                  Trang chủ
+              <div className="flex items-center gap-3 shrink-0">
+                <a
+                  href="tel:0933398787"
+                  className="hidden lg:flex items-center gap-1.5 text-sm font-bold text-[#f59e0b] hover:text-amber-600 pr-3 border-r border-slate-200"
+                >
+                  <Phone className="w-4 h-4" />
+                  <span>0933 39 8787</span>
+                </a>
+                <AuthModal />
+                <Link
+                  href="/exam-room"
+                  className="bg-[#f59e0b] hover:bg-amber-600 text-white px-4 py-2 rounded-md font-semibold text-sm shadow-2xs transition-colors whitespace-nowrap"
+                >
+                  Phòng thi 6 số
                 </Link>
-                <Link href="/about" className="hover:text-yellow-300 transition-colors">
+              </div>
+            </div>
+
+            {/* Tầng dưới: Thanh điều hướng chữ gọn gàng, không thanh cuộn ngang */}
+            <div className="max-w-[1350px] mx-auto px-4">
+              <nav className="flex items-center gap-5 lg:gap-7 py-2.5 text-[13.5px] font-medium text-slate-700 overflow-x-auto no-scrollbar whitespace-nowrap">
+                <Link href="/about" className="hover:text-[#0072bc] transition-colors">
                   Giới thiệu
                 </Link>
-                <Link href="/courses" className="hover:text-yellow-300 transition-colors">
+                <Link href="/courses" className="hover:text-[#0072bc] transition-colors">
                   Khóa học
                 </Link>
-                <Link href="/tri-thuc" className="hover:text-yellow-300 transition-colors font-semibold">
+                <Link href="/tri-thuc" className="hover:text-[#0072bc] transition-colors">
                   Kho Tri Thức
                 </Link>
-                <Link href="/practice" className="text-yellow-300 font-bold drop-shadow-sm">
+                <Link href="/practice" className="hover:text-[#0072bc] transition-colors">
                   Phòng luyện
                 </Link>
-                <Link
-                  href="/live-class"
-                  className="bg-rose-500 hover:bg-rose-600 text-white px-2.5 py-1 rounded-full font-bold shadow-xs transition-colors flex items-center gap-1"
-                >
-                  <span>🎥 Lớp Live</span>
-                </Link>
-                <Link href="/teachers" className="hover:text-yellow-300 transition-colors">
+                <Link href="/teachers" className="hover:text-[#0072bc] transition-colors">
                   Giáo viên
                 </Link>
                 <Link
                   href="/ichat"
-                  className="hover:text-yellow-300 transition-colors flex items-center gap-1 font-semibold"
+                  className="hover:text-[#0072bc] transition-colors font-semibold text-[#0072bc]"
                 >
-                  iChat - Hỏi đáp AI
+                  iChat - Hỏi đáp với AI
+                </Link>
+                <Link href="/live-class" className="hover:text-[#0072bc] transition-colors">
+                  Lớp Live
                 </Link>
                 <Link
                   href="/apps-new"
-                  className="bg-amber-400 hover:bg-amber-500 text-blue-950 px-2.5 py-1 rounded-full font-bold shadow-xs transition-colors flex items-center gap-1"
+                  className="hover:text-[#0072bc] transition-colors font-semibold text-slate-900"
                 >
-                  <span>🚀 Apps &amp; Ứng dụng</span>
+                  Apps &amp; Schooli OS
                 </Link>
-                <Link href="/guide" className="hover:text-yellow-300 transition-colors">
-                  Hướng dẫn Đăng ký
+                <Link href="/calculator" className="hover:text-[#0072bc] transition-colors">
+                  Máy tính huy-990
                 </Link>
-                <a
-                  href="https://d10hub.io.vn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-yellow-300 transition-colors"
-                >
-                  Tài liệu
-                </a>
+                <Link href="/guide" className="hover:text-[#0072bc] transition-colors">
+                  Hướng dẫn
+                </Link>
               </nav>
-
-              {/* Nút Đăng nhập */}
-              <div className="flex items-center shrink-0 whitespace-nowrap">
-                <AuthModal />
-              </div>
             </div>
           </header>
         </AppChromeGuard>

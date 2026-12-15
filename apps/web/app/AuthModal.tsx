@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { User } from "lucide-react";
 
 export interface UserProfile {
   fullName: string;
@@ -92,15 +93,16 @@ export default function AuthModal() {
   return (
     <>
       {user ? (
-        <div className="flex items-center gap-2 bg-white/15 border border-white/30 px-3.5 py-1.5 rounded-full text-white text-sm backdrop-blur-sm whitespace-nowrap shrink-0">
-          <span className="font-bold text-yellow-300 whitespace-nowrap">🎓 {user.fullName}</span>
-          <span className="text-xs font-semibold bg-blue-900/70 px-2.5 py-0.5 rounded-full hidden lg:inline-block whitespace-nowrap">
+        <div className="flex items-center gap-2 bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-md text-slate-800 text-sm whitespace-nowrap shrink-0">
+          <User className="w-4 h-4 text-[#0072bc]" />
+          <span className="font-semibold text-slate-800 whitespace-nowrap">{user.fullName}</span>
+          <span className="text-xs font-medium bg-white border border-blue-200 text-[#0072bc] px-2 py-0.5 rounded hidden lg:inline-block whitespace-nowrap">
             {user.grade}
           </span>
           <button
             onClick={handleLogout}
             title="Đăng xuất"
-            className="text-xs text-blue-200 hover:text-white hover:underline ml-1 whitespace-nowrap"
+            className="text-xs text-slate-500 hover:text-rose-600 hover:underline ml-1 whitespace-nowrap cursor-pointer"
           >
             Thoát
           </button>
@@ -108,7 +110,7 @@ export default function AuthModal() {
       ) : (
         <button
           onClick={() => setIsOpen(true)}
-          className="bg-white text-blue-600 hover:bg-yellow-400 hover:text-blue-900 px-5 py-2 rounded-full font-bold shadow-sm transition-colors text-sm whitespace-nowrap shrink-0"
+          className="bg-white text-slate-700 border border-slate-300 hover:border-[#0072bc] hover:text-[#0072bc] px-4 py-2 rounded-md font-medium transition-colors text-sm whitespace-nowrap shrink-0 cursor-pointer"
         >
           Đăng nhập
         </button>
