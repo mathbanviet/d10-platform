@@ -1,6 +1,23 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import GenerativeCards from "./GenerativeCards";
+import type { GenerativeBlock } from "../../lib/quantumMesh";
+
+const ICHAT_JSON_LD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "iChat — Gia sư AI Lưới Lượng Tử Điểm 10+",
+  applicationCategory: "EducationalApplication",
+  inLanguage: "vi-VN",
+  description:
+    "Trợ lý học tập AI chuẩn SGK Kết Nối Tri Thức (Lớp 6–12), tích hợp kiểm chứng đại số CAS huy-990 PRO và Generative UI tương tác.",
+  potentialAction: {
+    "@type": "SearchAction",
+    target: "/api/knowledge?q={search_term_string}",
+    "query-input": "required name=search_term_string",
+  },
+});
 
 interface Message {
   sender: "user" | "ai";
@@ -85,6 +102,7 @@ interface MessageMeta {
   text: string;
   nodeInfo?: string;
   latencyMs?: number;
+  generativeBlocks?: GenerativeBlock[];
 }
 
 const SUBJECT_NODES = [
@@ -327,12 +345,17 @@ export default function IChatPage() {
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [selectedModel, setSelectedModel] = useState("gemini-3.8-flash");
+  const [selectedModel, setSelectedModel] = useState("gemini-4-hydrogen");
   const [selectedSubject, setSelectedSubject] = useState("auto");
   const [selectedGrade, setSelectedGrade] = useState("Lớp 9");
   const [, setKatexTick] = useState(0);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const localQuantumCacheRef = useRef<Map<string, { reply: string; nodeInfo: string }>>(new Map());
+  const localQuantumCacheRef = useRef<
+    Map<
+      string,
+      { reply: string; nodeInfo: string; generativeBlocks?: GenerativeBlock[] }
+    >
+  >(new Map());
 
   // Tự động đồng bộ Khối lớp nếu học sinh đã đăng nhập trên thanh menu
   useEffect(() => {
@@ -1564,6 +1587,7 @@ export default function IChatPage() {
           text: cachedHit.reply,
           nodeInfo: cachedHit.nodeInfo + " • ⚡ Cache Lượng Tử",
           latencyMs: 5,
+          generativeBlocks: cachedHit.generativeBlocks,
         },
       ]);
       return;
@@ -1587,12 +1611,18 @@ export default function IChatPage() {
       const elapsed = Math.round(performance.now() - startTime);
 
       if (data.reply) {
+        const blocks: GenerativeBlock[] | undefined = Array.isArray(
+          data.generativeBlocks
+        )
+          ? data.generativeBlocks
+          : undefined;
         const nodeBadge =
           (activeSubjLabel + " • " + selectedGrade) +
           (data.usedModel ? " • " + data.usedModel : "");
         localQuantumCacheRef.current.set(clientCacheKey, {
           reply: data.reply,
           nodeInfo: nodeBadge,
+          generativeBlocks: blocks,
         });
         setMessages((prev) => [
           ...prev,
@@ -1601,6 +1631,7 @@ export default function IChatPage() {
             text: data.reply,
             nodeInfo: nodeBadge,
             latencyMs: elapsed,
+            generativeBlocks: blocks,
           },
         ]);
       } else {
@@ -1628,6 +1659,10 @@ export default function IChatPage() {
 
   return (
     <div className="min-h-screen bg-[#f4f6f8] font-sans py-4 px-3 md:px-4 flex justify-center">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: ICHAT_JSON_LD }}
+      />
       <div className="w-full max-w-5xl bg-white rounded-2xl shadow-xl border border-gray-100 flex flex-col h-[86vh]">
         {/* HEADER LƯỚI LƯỢNG TỬ + MENU THẢ CHỌN KHỐI LỚP & MODEL */}
         <div className="bg-gradient-to-r from-blue-800 via-blue-700 to-indigo-700 p-3.5 md:p-4 text-white rounded-t-2xl flex flex-wrap items-center justify-between gap-3 shadow-sm">
@@ -1676,9 +1711,9 @@ export default function IChatPage() {
               className="bg-blue-900/70 hover:bg-blue-950 text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-blue-400/40 focus:outline-none cursor-pointer"
             >
               <option value="gemini-3.5-flash-lite">⚡ 3.5 Flash-Lite (Siêu tốc)</option>
-              <option value="gemini-3.8-flash">✨ 3.8 Flash (Toàn diện)</option>
-              <option value="gemini-3.1-pro">🧠 3.1 Pro (Suy luận sâu)</option>
-              <option value="gemini-4-argon">🚀 4 Argon (Phức tạp)</option>
+              <option value="gemini-4-hydrogen">✨ 4 Hydrogen (Toàn diện)</option>
+              <option value="gemini-4-neon">🧠 4 Neon (Thông minh nhanh)</option>
+              <option value="gemini-4-carbon">🚀 4 Carbon (Suy luận sâu nhất)</option>
             </select>
           </div>
         </div>
@@ -1757,6 +1792,14 @@ export default function IChatPage() {
                 }
               >
                 {msg.sender === "user" ? msg.text : formatAIMessage(msg.text)}
+                {msg.sender === "ai" &&
+                  msg.generativeBlocks &&
+                  msg.generativeBlocks.length > 0 && (
+                    <GenerativeCards
+                      blocks={msg.generativeBlocks}
+                      onAskFollowUp={(prompt) => handleSend(prompt)}
+                    />
+                  )}
               </div>
             </div>
           ))}

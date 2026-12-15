@@ -1,8 +1,55 @@
 import { NextResponse } from "next/server";
+import { GoogleGenAI } from "@google/genai";
+import {
+  resolveQuantumMesh,
+  type GenerativeBlock,
+} from "../../../lib/quantumMesh";
+
+const DEFAULT_GEMINI_MODEL = "gemini-4-hydrogen";
+const FALLBACK_GEMINI_MODELS = [
+  "gemini-4-hydrogen",
+  "gemini-3.5-flash-lite",
+  "gemini-4-neon",
+  "gemini-3.1-flash-lite",
+  "gemini-4-carbon",
+] as const;
+
+function normalizeRequestedModel(raw: unknown): string {
+  const m = typeof raw === "string" ? raw.trim() : "";
+  if (!m) return DEFAULT_GEMINI_MODEL;
+  if (m === "gemini-3.8-flash" || m === "gemini-4-argon") {
+    return "gemini-4-hydrogen";
+  }
+  if (m === "gemini-3.1-pro") {
+    return "gemini-4-neon";
+  }
+  if (/^gemini-(1\.5|2\.0|2\.5)-/i.test(m)) {
+    return DEFAULT_GEMINI_MODEL;
+  }
+  return m;
+}
+
+interface CachedQuantumAnswer {
+  reply: string;
+  generativeBlocks: GenerativeBlock[];
+  matchedNodeIds: string[];
+}
 
 // BỘ NHỚ ĐỆM LƯỢNG TỬ TRÊN SERVER (Giúp trả lời tức thì 0.01s nếu trùng câu hỏi tĩnh)
-const QUANTUM_CACHE = new Map<string, string>();
+const QUANTUM_CACHE = new Map<string, CachedQuantumAnswer>();
 const MAX_CACHE_SIZE = 200;
+
+const SUBJECT_CODE_TO_MESH_LABEL: Record<string, string> = {
+  toan: "Toán học",
+  vatli: "Vật lí",
+  hoahoc: "Hóa học",
+  sinhhoc: "Sinh học",
+  khtn: "Khoa học tự nhiên",
+  tinhoc: "Tin học",
+  nguvan: "Ngữ văn",
+  tienganh: "Tiếng Anh",
+  giaosu: "Giáo sư",
+};
 
 // LÕI ĐỊNH DANH SIÊU NHẸ
 const CORE_IDENTITY =
@@ -355,28 +402,34 @@ export async function POST(req: Request) {
 
     const activeSubject = detectSubjectNode(cleanMsg, subject, grade);
     const activeGrade = String(grade || "Lớp 9").trim();
-    const requestedModel =
-      typeof model === "string" && model.trim() ? model.trim() : "gemini-3.8-flash";
+    const requestedModel = normalizeRequestedModel(model);
     const isRealtimeQuery = needsRealtimeWebData(cleanMsg);
 
     // 1. KIỂM TRA BỘ NHỚ ĐỆM LƯỢNG TỬ (Không dùng cache cũ nếu là câu hỏi giá cổ phiếu/thời gian thực)
     const cacheKey =
       activeSubject + "|" + activeGrade + "|" + requestedModel + "|" + cleanMsg.toLowerCase();
     if (!isRealtimeQuery) {
-      const cachedReply = QUANTUM_CACHE.get(cacheKey);
-      if (cachedReply) {
+      const cachedHit = QUANTUM_CACHE.get(cacheKey);
+      if (cachedHit) {
         return NextResponse.json({
-          reply: cachedReply,
+          reply: cachedHit.reply,
           usedModel: requestedModel + " (Quantum Cache ⚡)",
           quantumNode: activeSubject + " • " + activeGrade,
+          generativeBlocks: cachedHit.generativeBlocks,
+          matchedNodeIds: cachedHit.matchedNodeIds,
         });
       }
     }
 
+    // 1.5. ĐỊNH TUYẾN LƯỚI TRI THỨC MMP 2.0 + KIỂM CHỨNG ĐẠI SỐ CAS XÁC ĐỊNH
+    const meshSubjectLabel =
+      SUBJECT_CODE_TO_MESH_LABEL[activeSubject] || activeSubject;
+    const mesh = resolveQuantumMesh(cleanMsg, meshSubjectLabel, activeGrade);
+
     // 2. TRA CỨU DỮ LIỆU THỜI GIAN THỰC (Chứng khoán / Tin tức mới nhất) NẾU CẦN
     const realtimeDataBlock = await buildRealtimeContext(cleanMsg);
 
-    // 3. THU GỌN HÀM SÓNG: Chỉ ghép đúng Nút Môn học + Nút Khối lớp
+    // 3. THU GỌN HÀM SÓNG: Chỉ ghép đúng Nút Môn học + Nút Khối lớp + Micro-Prompt nút khớp
     const subjectPrompt = SUBJECT_QUANTUM_NODES[activeSubject] || SUBJECT_QUANTUM_NODES.toan;
     const gradeKey = Object.keys(GRADE_CONSTRAINTS).find((k) => activeGrade.includes(k)) || "";
     const gradePrompt = gradeKey ? GRADE_CONSTRAINTS[gradeKey] : "TỌA ĐỘ LỚP: " + activeGrade;
@@ -385,7 +438,10 @@ export async function POST(req: Request) {
       CORE_IDENTITY,
       subjectPrompt,
       gradePrompt,
-    ].join("\n\n");
+      mesh.microPromptAddon,
+    ]
+      .filter((part) => Boolean(part && part.trim()))
+      .join("\n\n");
 
     const userContext =
       "[Tọa độ Lưới: " +
@@ -413,9 +469,27 @@ export async function POST(req: Request) {
     const openaiKey = cleanKey(process.env.OPENAI_API_KEY);
 
     if (geminiKeys.length === 0 && !deepseekKey && !openaiKey) {
+      if (mesh.casVerification) {
+        return NextResponse.json({
+          reply:
+            "⚡ **Kết quả xác thực cục bộ (CAS huy-990 PRO — không cần API Key):**\n\n" +
+            `- Biểu thức: \`${mesh.casVerification.inputExpression}\`\n` +
+            `- Kết quả chính xác: \`${mesh.casVerification.verifiedText}\`` +
+            (mesh.casVerification.rootsSummary
+              ? `\n- Kết luận nghiệm: **${mesh.casVerification.rootsSummary}**`
+              : "") +
+            "\n\n*(Lưu ý: Hệ thống AI đám mây chưa cấu hình API Key trên máy chủ hiện tại; các thẻ tương tác bên dưới vẫn hoạt động đầy đủ từ Lưới Tri Thức MMP 2.0.)*",
+          usedModel: "CAS huy-990 PRO Local",
+          quantumNode: activeSubject + " • " + activeGrade,
+          generativeBlocks: mesh.generativeBlocks,
+          matchedNodeIds: mesh.matchedNodeIds,
+        });
+      }
       return NextResponse.json({
         reply:
-          "⚠️ Hệ thống chưa nhận được API Key trên Vercel. Thầy vui lòng kiểm tra mục Settings -> Environment Variables trên Vercel rồi Redeploy nhé!",
+          "⚠️ Hệ thống chưa nhận được API Key AI (`GEMINI_API_KEY`). Nếu đang chạy cục bộ, hãy kiểm tra tệp `apps/web/.env.local` và khởi động lại `npm run dev`; nếu đang chạy trên Vercel, hãy cấu hình trong Settings -> Environment Variables rồi Redeploy nhé!",
+        generativeBlocks: mesh.generativeBlocks,
+        matchedNodeIds: mesh.matchedNodeIds,
       });
     }
 
@@ -425,97 +499,84 @@ export async function POST(req: Request) {
         const firstKey = QUANTUM_CACHE.keys().next().value;
         if (firstKey) QUANTUM_CACHE.delete(firstKey);
       }
-      QUANTUM_CACHE.set(cacheKey, replyText);
+      QUANTUM_CACHE.set(cacheKey, {
+        reply: replyText,
+        generativeBlocks: mesh.generativeBlocks,
+        matchedNodeIds: mesh.matchedNodeIds,
+      });
     };
 
     const errorLogs: string[] = [];
 
-    // 4. LỰA CHỌN 1: GOOGLE GEMINI (Tích hợp Google Search Grounding + Radar Chứng khoán trực tiếp)
+    // 4. LỰA CHỌN 1: GOOGLE GEMINI (@google/genai Interactions API v1 + tự động xoay vòng khóa & model dự phòng)
     if (geminiKeys.length > 0) {
-      const defaultModels = [
-        "gemini-3.8-flash",
-        "gemini-3.5-flash-lite",
-        "gemini-3.1-pro",
-      ];
-      const geminiModels = Array.from(new Set([requestedModel, ...defaultModels]));
+      const geminiModels = Array.from(
+        new Set([requestedModel, ...FALLBACK_GEMINI_MODELS])
+      );
 
       for (let kIdx = 0; kIdx < geminiKeys.length; kIdx++) {
         const apiKey = geminiKeys[kIdx];
+        if (!apiKey) continue;
+        const ai = new GoogleGenAI({
+          apiKey,
+          httpOptions: { timeout: 25_000 },
+        });
+
+        let keyDead = false;
+
         for (const modelName of geminiModels) {
-          // Nếu câu hỏi cần tra cứu web thực tế mà chưa lấy được từ Radar riêng, thử bật công cụ google_search của Gemini trước
+          if (keyDead) break;
+
+          // Nếu câu hỏi cần tra cứu web thực tế mà chưa lấy được từ Radar riêng, thử bật công cụ google_search trước
           const attemptConfigs =
-            isRealtimeQuery && !realtimeDataBlock
-              ? [true, false]
-              : [false];
+            isRealtimeQuery && !realtimeDataBlock ? [true, false] : [false];
 
           for (const useGoogleSearchTool of attemptConfigs) {
             try {
-              const payload: Record<string, unknown> = {
-                contents: [
-                  {
-                    role: "user",
-                    parts: [{ text: dynamicQuantumPrompt + "\n\n" + userContext }],
-                  },
-                ],
-                generationConfig: {
-                  temperature: 0.3,
-                },
-              };
+              const interaction = await ai.interactions.create({
+                model: modelName,
+                input: userContext,
+                system_instruction: dynamicQuantumPrompt,
+                store: false,
+                ...(useGoogleSearchTool
+                  ? { tools: [{ type: "google_search" as const }] }
+                  : {}),
+              });
+              const replyText = (interaction.output_text || "").trim();
 
-              if (useGoogleSearchTool) {
-                payload.tools = [{ google_search: {} }];
+              if (replyText) {
+                saveToCache(replyText);
+                return NextResponse.json({
+                  reply: replyText,
+                  usedModel:
+                    modelName +
+                    (realtimeDataBlock || useGoogleSearchTool
+                      ? " 🌐 Live Web"
+                      : ""),
+                  quantumNode: activeSubject + " • " + activeGrade,
+                  generativeBlocks: mesh.generativeBlocks,
+                  matchedNodeIds: mesh.matchedNodeIds,
+                });
               }
-
-              const geminiRes = await fetch(
-                "https://generativelanguage.googleapis.com/v1beta/models/" +
-                  modelName +
-                  ":generateContent?key=" +
-                  apiKey,
-                {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify(payload),
-                }
-              );
-              const geminiData = await geminiRes.json();
-
-              if (geminiRes.ok && !geminiData.error) {
-                const parts = geminiData?.candidates?.[0]?.content?.parts || [];
-                const replyText = parts
-                  .map((p: { text?: string }) => p.text || "")
-                  .join("");
-                if (replyText) {
-                  saveToCache(replyText);
-                  return NextResponse.json({
-                    reply: replyText,
-                    usedModel:
-                      modelName +
-                      (realtimeDataBlock || useGoogleSearchTool ? " 🌐 Live Web" : ""),
-                    quantumNode: activeSubject + " • " + activeGrade,
-                  });
-                }
-              }
-
+            } catch (error) {
               const errMsg =
-                geminiData?.error?.message || ("HTTP " + geminiRes.status);
+                error instanceof Error ? error.message : String(error);
               if (!useGoogleSearchTool) {
-                errorLogs.push("Gemini(" + modelName + "): " + errMsg);
+                errorLogs.push("Gemini(" + modelName + "): " + errMsg.slice(0, 140));
               }
 
               if (
                 errMsg.includes("API_KEY_INVALID") ||
+                errMsg.includes("API key not valid") ||
                 errMsg.includes("leaked") ||
                 errMsg.includes("expired") ||
-                errMsg.includes("PERMISSION_DENIED")
+                errMsg.includes("PERMISSION_DENIED") ||
+                errMsg.includes("UNAUTHENTICATED")
               ) {
-                kIdx = geminiKeys.length; // Chuyển sang key khác
+                // Khóa này lỗi hoặc hết hạn -> bỏ qua các model còn lại, chuyển sang khóa kế tiếp
+                keyDead = true;
                 break;
               }
-            } catch (error) {
-              if (!useGoogleSearchTool) {
-                errorLogs.push("Gemini(" + modelName + "): Lỗi kết nối mạng");
-              }
-              console.error("Lỗi mạng khi gọi " + modelName + ":", error);
             }
           }
         }
@@ -551,6 +612,8 @@ export async function POST(req: Request) {
             reply: replyText,
             usedModel: "deepseek-chat" + (realtimeDataBlock ? " 🌐 Live Web" : ""),
             quantumNode: activeSubject + " • " + activeGrade,
+            generativeBlocks: mesh.generativeBlocks,
+            matchedNodeIds: mesh.matchedNodeIds,
           });
         }
         errorLogs.push(
@@ -591,6 +654,8 @@ export async function POST(req: Request) {
             reply: replyText,
             usedModel: "gpt-4o-mini" + (realtimeDataBlock ? " 🌐 Live Web" : ""),
             quantumNode: activeSubject + " • " + activeGrade,
+            generativeBlocks: mesh.generativeBlocks,
+            matchedNodeIds: mesh.matchedNodeIds,
           });
         }
         errorLogs.push(
@@ -607,6 +672,8 @@ export async function POST(req: Request) {
         "Xin lỗi Thầy/Cô và các em học sinh, hệ thống AI hiện đang bảo trì hoặc mạng quá tải. Vui lòng thử lại sau ít phút nhé!\n\n*(Chi tiết kỹ thuật: " +
         errorLogs.slice(0, 3).join(" | ") +
         ")*",
+      generativeBlocks: mesh.generativeBlocks,
+      matchedNodeIds: mesh.matchedNodeIds,
     });
   } catch (error) {
     console.error("Lỗi Server Tổng:", error);

@@ -16,6 +16,7 @@
     - `PharmaCalcApp.tsx` + `pharmaEngine.ts`: Tính CrCl, liều theo cân nặng, BMI/BSA, pha loãng (ẩn danh).
     - `MedCardApp.tsx`: Phiếu hướng dẫn dùng thuốc ẩn danh, hỗ trợ in an toàn.
     - `core/catalogEngine.ts`, `core/types.ts`: Danh mục thuốc/hoạt chất, quy đổi đơn vị, engine FEFO & cảnh báo lâm sàng.
+  - `app/schooli-os/games/`: **D10 Game Center** gồm 6 game HTML5 Canvas toàn màn hình Portal (`D10ArenaGame`, `D10RoyaleGame`, `SquadOpsGame`, `D10CrushGame`, `D10CraftGame`, `D10StudioGame`), `D10GameHubApp` (Season Pass, 1 Ví chung, Kho đồ không Pay-to-Win, Phòng mã 6 số), `gameStore.ts`, `soundFx.ts`, `spriteUtils.ts` + bộ ảnh Sprite/Splash trong `public/games/`.
   - `app/calculator/`: Máy tính khoa học **huy-990 PRO / 880BTG Plus** (24+ chế độ Toán–Lý–Hóa–Sinh KNTT, `NaturalEditor`, CAS, đồ thị 2D/3D, Oxyz, skin `ifunSkins`).
   - Các phân hệ LMS & tiện ích: `/courses`, `/practice`, `/teachers`, `/live-class` (Jitsi + PeerJS), `/ichat` (Trợ lý AI), `/edutok`, `/daily-streak`, `/apps-new`, `/pdf-studio` (`pdf-lib`), `/media-studio`, `/camera-studio` (+ `modules/camera-studio/`).
   - `app/api/`: Route Handlers gồm `chat` (Gemini -> DeepSeek -> OpenAI), `lead` (Google Sheets webhook), `ios-profile` (`.mobileconfig`), `pwa-icon` (`next/og`).
@@ -46,3 +47,33 @@ Chạy từ thư mục gốc monorepo:
   - Luôn `escapeHtml` nội dung người dùng khi sinh HTML in phiếu/hóa đơn.
   - Không phá vỡ luật an toàn FEFO (chặn xuất lô hết hạn, giữ audit trail khi hủy hóa đơn/điều chỉnh tồn).
 - **Git**: Commit theo chuẩn Conventional Commits (`feat(scope): ...`, `fix(scope): ...`) như lịch sử hiện tại trên nhánh `main`.
+
+## 5. Hệ tư duy kiến trúc ưu tiên: MMP 2.0 (Multiverse Mesh Programming) & AI-Native
+
+Khi thiết kế, tái cấu trúc hoặc viết mã cho dự án web (Next.js / TypeScript / Vercel / GitHub / Supabase / AI), luôn tuân thủ quy trình suy luận 2 bước sau:
+- **Bước 1 — Tư duy theo MMP 2.0 trước tiên**: Phân tích bài toán qua 4 trụ cột MMP 2.0 bên dưới trước khi nghĩ đến kiến trúc nguyên khối (Monolithic) truyền thống.
+- **Bước 2 — Kiểm định ngân sách & chọn cách hiệu quả nhất**: Đối chiếu với Biên giới áp dụng và Ngân sách tài nguyên (`C_total ≤ C_budget`). Nếu cách truyền thống đơn giản hơn, ít rủi ro hơn hoặc rẻ tài nguyên hơn rõ rệt cho tác vụ nhỏ, hãy chỉ rõ lý do đánh đổi và chọn phương án hiệu quả nhất (không lạm dụng kỹ thuật phức tạp khi chưa cần).
+
+### 5.1. Bốn Nguyên lý Cốt lõi (Ánh xạ thực chiến Web & AI-Native)
+1. **Lưới nút tọa độ & Định tuyến theo Ý định (Mesh Nodes + Intent Routing · Data-First)**:
+   - Tách dữ liệu tri thức khỏi giao diện thành các nút dữ liệu độc lập, có cấu trúc (JSON/Markdown/OOP kế thừa nút chuẩn trên GitHub hoặc bảng chuẩn hóa) để phục vụ qua API Routes / Edge và sẵn sàng cho tác tử AI (Schema JSON-LD / MCP).
+   - Giao tiếp giữa các module qua **Ý định (Intent)** hoặc sự kiện bất đồng bộ, tránh hard-code phụ thuộc chéo nguyên khối.
+2. **Thu gọn hàm sóng & Kinh tế học Tính toán (Lazy Collapse · `C_total ≤ C_budget`)**:
+   - Chỉ tải mã/tài nguyên (`next/dynamic`, tách Sprite/Canvas) và chỉ chạy tính toán nặng tại đúng thời điểm người dùng quan sát; tạm dừng vòng lặp khi ẩn tab.
+   - Với AI: **không nhồi Mega-Prompt**. Chỉ nạp đúng **Micro-Prompt** của nút tọa độ liên quan và ưu tiên **Generative UI** (trả về khối tương tác: biểu đồ, bảng so sánh, bài tập động) thay vì vẽ sẵn hàng chục màn hình tĩnh.
+3. **Cô lập Bất biến & Đa vũ trụ Tự phục hồi (Immutable Sandbox + Self-Healing)**:
+   - Dữ liệu gốc là bất biến; mọi thao tác biến đổi lớn đều chạy thử/kiểm định trên bản sao nhẹ (Copy-on-Write / dry-run) trước khi ghi vào dòng chính.
+   - Với dịch vụ ngoài & AI: thiết kế đa nhánh dự phòng (multi-provider fallback `Gemini / DeepSeek / OpenAI`, xoay vòng key, kiểm chứng chéo bằng engine xác định như CAS khi cần), chỉ mở rộng nhánh song song khi nằm trong `C_budget`.
+4. **Giao thoa Xây dựng (Constructive Interference · Caching & Tái sử dụng)**:
+   - Tái sử dụng engine/kết quả trung gian giữa các phân hệ (tránh viết trùng logic).
+   - Áp dụng bộ nhớ đệm đa tầng theo khóa định danh nút tọa độ để giảm độ trễ và cắt chi phí API lặp lại.
+
+### 5.2. Biên giới Áp dụng Bắt buộc (ACID Boundary)
+- **Dùng MMP 2.0** cho: lớp học liệu/tri thức, định tuyến ý định, giao diện động (Generative UI), gợi ý/phân tích AI, caching, thương mại tác tử, đồng bộ trạng thái phản ứng (Eventual Consistency).
+- **Khóa chặt nhất quán mạnh (ACID / Deterministic)** cho: hạch toán tài chính, thanh toán, trừ lô kho FEFO & Audit Log bất biến (Pharma), ví giao dịch, và chấm điểm thi chính thức — chỉ dùng MMP cho lớp phân tích/suy luận bên ngoài.
+
+### 5.3. Quy tắc Phản hồi khi Đề xuất Giải pháp
+Trước khi code tính năng mới hoặc tái cấu trúc lớn, hãy trình bày ngắn gọn trong 3 dòng:
+1. **Góc nhìn MMP 2.0**: Cách tổ chức theo Nút dữ liệu / Lazy / Sandbox / Cache.
+2. **Kiểm tra Biên giới & Ngân sách (`C_budget`)**: Có chạm vùng ACID không? Chi phí độ phức tạp có xứng đáng không?
+3. **Phương án chốt hiệu quả nhất**: Chọn MMP 2.0 thuần, lai (Hybrid), hay cổ điển tối giản — và thực thi ngay.

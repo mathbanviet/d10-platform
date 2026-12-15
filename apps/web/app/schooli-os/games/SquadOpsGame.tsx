@@ -1,8 +1,13 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { d10GameStore } from "./gameStore";
 import { gameSfx } from "./soundFx";
+import { loadChromaSprite } from "./spriteUtils";
+
+const MAP_W = 1360;
+const MAP_H = 840;
 
 interface SquadUnit {
   id: string;
@@ -17,7 +22,7 @@ interface SquadUnit {
   bleedTimer: number;
   angle: number;
   lastShotAt: number;
-  scopeBonus: boolean;
+  damageBonus: number;
 }
 
 interface OpsBullet {
@@ -35,19 +40,94 @@ interface CoverBox {
   y: number;
   w: number;
   h: number;
+  color: string;
 }
 
-const COVERS: CoverBox[] = [
-  { x: 90, y: 70, w: 32, h: 65 },
-  { x: 215, y: 70, w: 32, h: 65 },
-  { x: 150, y: 145, w: 42, h: 32 },
-  { x: 80, y: 205, w: 48, h: 24 },
-  { x: 215, y: 205, w: 48, h: 24 },
+interface BlastVfx {
+  x: number;
+  y: number;
+  r: number;
+  life: number;
+}
+
+const CONTAINERS: CoverBox[] = [
+  { x: 340, y: 200, w: 120, h: 52, color: "#1d4ed8" },
+  { x: 900, y: 200, w: 120, h: 52, color: "#b91c1c" },
+  { x: 610, y: 380, w: 140, h: 68, color: "#b45309" },
+  { x: 310, y: 560, w: 130, h: 54, color: "#3f6212" },
+  { x: 920, y: 560, w: 130, h: 54, color: "#475569" },
 ];
 
+function createTacticalBaseMap(): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = MAP_W;
+  c.height = MAP_H;
+  const ctx = c.getContext("2d");
+  if (!ctx) return c;
+
+  // Nền bê tông căn cứ quân sự
+  const g = ctx.createLinearGradient(0, 0, MAP_W, MAP_H);
+  g.addColorStop(0, "#1e293b");
+  g.addColorStop(0.5, "#2b3648");
+  g.addColorStop(1, "#25202e");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, MAP_W, MAP_H);
+
+  // Vạch ô bê tông sân bay quân sự
+  ctx.strokeStyle = "rgba(148,163,184,0.1)";
+  ctx.lineWidth = 2;
+  for (let x = 0; x < MAP_W; x += 85) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, MAP_H);
+    ctx.stroke();
+  }
+  for (let y = 0; y < MAP_H; y += 85) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(MAP_W, y);
+    ctx.stroke();
+  }
+
+  // Vạch vàng cảnh báo khu giao tranh trung tâm
+  ctx.strokeStyle = "rgba(250,204,21,0.35)";
+  ctx.lineWidth = 4;
+  ctx.strokeRect(240, 120, MAP_W - 480, MAP_H - 240);
+
+  // Điểm tập kết 2 đội Xanh / Đỏ
+  ctx.fillStyle = "rgba(56,189,248,0.12)";
+  ctx.fillRect(30, 160, 170, MAP_H - 320);
+  ctx.fillStyle = "rgba(239,68,68,0.12)";
+  ctx.fillRect(MAP_W - 200, 160, 170, MAP_H - 320);
+
+  // Container thép 2.5D có đổ bóng
+  for (const box of CONTAINERS) {
+    ctx.fillStyle = "rgba(2,6,23,0.48)";
+    ctx.fillRect(box.x + 10, box.y + 12, box.w, box.h);
+    ctx.fillStyle = box.color;
+    ctx.fillRect(box.x, box.y, box.w, box.h);
+    // Nóc container sáng hơn
+    ctx.fillStyle = "rgba(255,255,255,0.15)";
+    ctx.fillRect(box.x, box.y, box.w, 12);
+    // Gân sóng container
+    ctx.strokeStyle = "rgba(0,0,0,0.28)";
+    ctx.lineWidth = 2;
+    for (let sx = box.x + 14; sx < box.x + box.w - 8; sx += 16) {
+      ctx.beginPath();
+      ctx.moveTo(sx, box.y + 4);
+      ctx.lineTo(sx, box.y + box.h - 4);
+      ctx.stroke();
+    }
+    ctx.strokeStyle = "rgba(255,255,255,0.3)";
+    ctx.strokeRect(box.x, box.y, box.w, box.h);
+  }
+
+  return c;
+}
+
 export default function SquadOpsGame() {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [phase, setPhase] = useState<"ready" | "playing" | "ended">("ready");
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(true);
   const [hud, setHud] = useState({
     blueAlive: 4,
     redAlive: 4,
@@ -55,7 +135,8 @@ export default function SquadOpsGame() {
     kills: 0,
     revives: 0,
     canRevive: false,
-    feed: "Lập tổ đội 4v4 — Ping vị trí địch & Cứu đồng đội bị gục!",
+    grenadeCd: 0,
+    feed: "Đội hình 4v4 sẵn sàng! Dùng 📍 Ping gọi đồng đội & 🩹 Cứu khi đồng đội gục.",
   });
   const [summary, setSummary] = useState<{
     won: boolean;
@@ -66,40 +147,81 @@ export default function SquadOpsGame() {
     unlockedFrame: boolean;
   } | null>(null);
 
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const mapRef = useRef<HTMLCanvasElement | null>(null);
+  const spritesRef = useRef<{
+    blue: HTMLCanvasElement | null;
+    red: HTMLCanvasElement | null;
+    crate: HTMLCanvasElement | null;
+  }>({ blue: null, red: null, crate: null });
+
   const keysRef = useRef<Record<string, boolean>>({});
-  const padRef = useRef({ dx: 0, dy: 0, shoot: false });
+  const joyRef = useRef({ active: false, dx: 0, dy: 0, ox: 0, oy: 0 });
+  const [joyKnob, setJoyKnob] = useState({ x: 0, y: 0 });
+  const shootRef = useRef(false);
+
   const stateRef = useRef<{
     units: SquadUnit[];
     bullets: OpsBullet[];
+    blasts: BlastVfx[];
     ping: { x: number; y: number; ttl: number } | null;
+    cratePos: { x: number; y: number; taken: boolean };
     kills: number;
     revives: number;
+    grenadeCd: number;
+    shake: number;
+    camX: number;
+    camY: number;
     feed: string;
     ended: boolean;
   } | null>(null);
 
+  useEffect(() => {
+    let mounted = true;
+    void Promise.all([
+      loadChromaSprite("/games/royale/hero.jpg", 256),
+      loadChromaSprite("/games/royale/enemy.jpg", 256),
+      loadChromaSprite("/games/royale/crate.jpg", 180),
+    ]).then(([blue, red, crate]) => {
+      if (mounted) spritesRef.current = { blue, red, crate };
+    });
+    if (typeof document !== "undefined" && !mapRef.current) {
+      mapRef.current = createTacticalBaseMap();
+    }
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
   const startMatch = useCallback(() => {
     const profile = d10GameStore.getProfile();
     const units: SquadUnit[] = [
-      { id: "p1", name: profile.playerName, team: "blue", isPlayer: true, x: 56, y: 255, hp: 100, maxHp: 100, state: "alive", bleedTimer: 12, angle: -Math.PI / 2, lastShotAt: 0, scopeBonus: false },
-      { id: "b2", name: "Đồng đội Minh", team: "blue", isPlayer: false, x: 120, y: 262, hp: 95, maxHp: 95, state: "alive", bleedTimer: 12, angle: -Math.PI / 2, lastShotAt: 0, scopeBonus: false },
-      { id: "b3", name: "Đồng đội Lan", team: "blue", isPlayer: false, x: 210, y: 262, hp: 95, maxHp: 95, state: "alive", bleedTimer: 12, angle: -Math.PI / 2, lastShotAt: 0, scopeBonus: false },
-      { id: "b4", name: "Đồng đội Khoa", team: "blue", isPlayer: false, x: 280, y: 255, hp: 95, maxHp: 95, state: "alive", bleedTimer: 12, angle: -Math.PI / 2, lastShotAt: 0, scopeBonus: false },
-      { id: "r1", name: "Địch Alpha", team: "red", isPlayer: false, x: 60, y: 36, hp: 90, maxHp: 90, state: "alive", bleedTimer: 8, angle: Math.PI / 2, lastShotAt: 0, scopeBonus: false },
-      { id: "r2", name: "Địch Bravo", team: "red", isPlayer: false, x: 135, y: 32, hp: 90, maxHp: 90, state: "alive", bleedTimer: 8, angle: Math.PI / 2, lastShotAt: 0, scopeBonus: false },
-      { id: "r3", name: "Địch Delta", team: "red", isPlayer: false, x: 210, y: 32, hp: 90, maxHp: 90, state: "alive", bleedTimer: 8, angle: Math.PI / 2, lastShotAt: 0, scopeBonus: false },
-      { id: "r4", name: "Địch Sniper", team: "red", isPlayer: false, x: 280, y: 36, hp: 90, maxHp: 90, state: "alive", bleedTimer: 8, angle: Math.PI / 2, lastShotAt: 0, scopeBonus: false },
+      { id: "p1", name: profile.playerName, team: "blue", isPlayer: true, x: 140, y: 420, hp: 120, maxHp: 120, state: "alive", bleedTimer: 15, angle: 0, lastShotAt: 0, damageBonus: 0 },
+      { id: "b2", name: "Minh Assault", team: "blue", isPlayer: false, x: 140, y: 260, hp: 110, maxHp: 110, state: "alive", bleedTimer: 15, angle: 0, lastShotAt: 0, damageBonus: 0 },
+      { id: "b3", name: "Lan Medic", team: "blue", isPlayer: false, x: 140, y: 580, hp: 110, maxHp: 110, state: "alive", bleedTimer: 15, angle: 0, lastShotAt: 0, damageBonus: 0 },
+      { id: "b4", name: "Khoa Sniper", team: "blue", isPlayer: false, x: 185, y: 420, hp: 110, maxHp: 110, state: "alive", bleedTimer: 15, angle: 0, lastShotAt: 0, damageBonus: 0 },
+      { id: "r1", name: "Địch Alpha", team: "red", isPlayer: false, x: MAP_W - 140, y: 260, hp: 105, maxHp: 105, state: "alive", bleedTimer: 10, angle: Math.PI, lastShotAt: 0, damageBonus: 0 },
+      { id: "r2", name: "Địch Bravo", team: "red", isPlayer: false, x: MAP_W - 140, y: 420, hp: 105, maxHp: 105, state: "alive", bleedTimer: 10, angle: Math.PI, lastShotAt: 0, damageBonus: 0 },
+      { id: "r3", name: "Địch Delta", team: "red", isPlayer: false, x: MAP_W - 140, y: 580, hp: 105, maxHp: 105, state: "alive", bleedTimer: 10, angle: Math.PI, lastShotAt: 0, damageBonus: 0 },
+      { id: "r4", name: "Địch Boss", team: "red", isPlayer: false, x: MAP_W - 190, y: 420, hp: 120, maxHp: 120, state: "alive", bleedTimer: 10, angle: Math.PI, lastShotAt: 0, damageBonus: 0 },
     ];
     stateRef.current = {
       units,
       bullets: [],
+      blasts: [],
       ping: null,
+      cratePos: { x: MAP_W / 2, y: 250, taken: false },
       kills: 0,
       revives: 0,
-      feed: "⚔️ Trận 4v4 bắt đầu! Nhấn 📍 Ping để chỉ huy đồng đội tập trung hỏa lực.",
+      grenadeCd: 0,
+      shake: 0,
+      camX: 0,
+      camY: 160,
+      feed: "⚔️ Trận 4v4 bắt đầu! Nhặt thùng phụ kiện giữa sân hoặc Ping địch!",
       ended: false,
     };
     setSummary(null);
+    setIsFullscreen(true);
     setPhase("playing");
     gameSfx.playSkill();
   }, []);
@@ -107,21 +229,21 @@ export default function SquadOpsGame() {
   const pingNearestEnemy = useCallback(() => {
     const st = stateRef.current;
     if (!st || st.ended) return;
-    const player = st.units[0];
-    if (!player) return;
+    const p = st.units[0];
+    if (!p) return;
     let nearest: SquadUnit | null = null;
-    let best = 9999;
+    let best = 99999;
     for (const u of st.units) {
       if (u.team !== "red" || u.state === "dead") continue;
-      const d = Math.hypot(u.x - player.x, u.y - player.y);
+      const d = Math.hypot(u.x - p.x, u.y - p.y);
       if (d < best) {
         best = d;
         nearest = u;
       }
     }
     if (nearest) {
-      st.ping = { x: nearest.x, y: nearest.y, ttl: 4 };
-      st.feed = `📍 Đã Ping vị trí ${nearest.name} — đồng đội đang áp sát hỗ trợ!`;
+      st.ping = { x: nearest.x, y: nearest.y, ttl: 5 };
+      st.feed = `📍 Đã Ping ${nearest.name} — 3 đồng đội đang tập trung hỏa lực!`;
       gameSfx.playSkill();
     }
   }, []);
@@ -129,30 +251,55 @@ export default function SquadOpsGame() {
   const reviveAlly = useCallback(() => {
     const st = stateRef.current;
     if (!st || st.ended) return;
-    const player = st.units[0];
-    if (!player || player.state !== "alive") return;
+    const p = st.units[0];
+    if (!p || p.state !== "alive") return;
     const knocked = st.units.find(
       (u) =>
         u.team === "blue" &&
         !u.isPlayer &&
         u.state === "knocked" &&
-        Math.hypot(u.x - player.x, u.y - player.y) < 42
+        Math.hypot(u.x - p.x, u.y - p.y) < 72
     );
     if (!knocked) return;
     knocked.state = "alive";
-    knocked.hp = 65;
-    knocked.bleedTimer = 12;
+    knocked.hp = 75;
+    knocked.bleedTimer = 15;
     st.revives += 1;
-    st.feed = `🩹 Bạn đã cứu sống ${knocked.name}! (+20 Xu thưởng tổ đội)`;
+    st.feed = `🩹 Đã cứu sống ${knocked.name}! (+20 Xu thưởng đồng đội)`;
     gameSfx.playVictory();
   }, []);
 
+  const throwGrenade = useCallback(() => {
+    const st = stateRef.current;
+    if (!st || st.ended || st.grenadeCd > 0) return;
+    const p = st.units[0];
+    if (!p || p.state !== "alive") return;
+    st.grenadeCd = 7;
+    const tx = Math.min(MAP_W - 40, Math.max(40, p.x + Math.cos(p.angle) * 210));
+    const ty = Math.min(MAP_H - 40, Math.max(40, p.y + Math.sin(p.angle) * 210));
+    st.blasts.push({ x: tx, y: ty, r: 105, life: 1 });
+    st.shake = 10;
+    gameSfx.playBoom();
+    for (const u of st.units) {
+      if (u.team === "red" && u.state !== "dead" && Math.hypot(u.x - tx, u.y - ty) <= 115) {
+        u.hp -= 52;
+        if (u.hp <= 0) {
+          u.state = "dead";
+          st.kills += 1;
+          st.feed = `💣 Lựu đạn hạ gục ${u.name}!`;
+        }
+      }
+    }
+  }, []);
+
   useEffect(() => {
+    if (phase !== "playing") return;
     const onDown = (e: KeyboardEvent) => {
       const k = e.key.toLowerCase();
       keysRef.current[k] = true;
-      if (k === "f") reviveAlly();
       if (k === "q") pingNearestEnemy();
+      if (k === "f") reviveAlly();
+      if (k === "g") throwGrenade();
     };
     const onUp = (e: KeyboardEvent) => {
       keysRef.current[e.key.toLowerCase()] = false;
@@ -163,7 +310,7 @@ export default function SquadOpsGame() {
       window.removeEventListener("keydown", onDown);
       window.removeEventListener("keyup", onUp);
     };
-  }, [reviveAlly, pingNearestEnemy]);
+  }, [phase, pingNearestEnemy, reviveAlly, throwGrenade]);
 
   useEffect(() => {
     if (phase !== "playing") return;
@@ -172,7 +319,7 @@ export default function SquadOpsGame() {
     let hudAt = 0;
 
     const hitsCover = (x: number, y: number, pad = 0) =>
-      COVERS.some(
+      CONTAINERS.some(
         (b) => x >= b.x - pad && x <= b.x + b.w + pad && y >= b.y - pad && y <= b.y + b.h + pad
       );
 
@@ -186,6 +333,14 @@ export default function SquadOpsGame() {
         return;
       }
 
+      const rect = canvas.getBoundingClientRect();
+      const cw = Math.max(320, Math.round(rect.width));
+      const ch = Math.max(240, Math.round(rect.height));
+      if (canvas.width !== cw || canvas.height !== ch) {
+        canvas.width = cw;
+        canvas.height = ch;
+      }
+
       const player = st.units[0]!;
       if (st.ping) {
         st.ping.ttl -= dt;
@@ -193,119 +348,123 @@ export default function SquadOpsGame() {
       }
 
       if (!st.ended) {
-        // Di chuyển người chơi
+        st.grenadeCd = Math.max(0, st.grenadeCd - dt);
+        st.shake = Math.max(0, st.shake - dt * 24);
+
         if (player.state === "alive") {
-          let mx = padRef.current.dx;
-          let my = padRef.current.dy;
+          let mx = joyRef.current.dx;
+          let my = joyRef.current.dy;
           if (keysRef.current["w"] || keysRef.current["arrowup"]) my -= 1;
           if (keysRef.current["s"] || keysRef.current["arrowdown"]) my += 1;
           if (keysRef.current["a"] || keysRef.current["arrowleft"]) mx -= 1;
           if (keysRef.current["d"] || keysRef.current["arrowright"]) mx += 1;
           const len = Math.hypot(mx, my);
           if (len > 0.05) {
-            const nx = Math.min(328, Math.max(12, player.x + (mx / len) * 118 * dt));
-            const ny = Math.min(286, Math.max(12, player.y + (my / len) * 118 * dt));
-            if (!hitsCover(nx, ny, 9)) {
+            const nx = Math.min(MAP_W - 40, Math.max(40, player.x + (mx / len) * 210 * dt));
+            const ny = Math.min(MAP_H - 40, Math.max(40, player.y + (my / len) * 210 * dt));
+            if (!hitsCover(nx, ny, 16)) {
               player.x = nx;
               player.y = ny;
             }
           }
+          // Nhặt thùng phụ kiện x4 giữa sân
+          if (!st.cratePos.taken && Math.hypot(player.x - st.cratePos.x, player.y - st.cratePos.y) < 42) {
+            st.cratePos.taken = true;
+            player.damageBonus = 10;
+            player.hp = player.maxHp;
+            st.feed = "🔭 Đã nhặt Ống Ngắm x4 + Tay Cầm (+10 Sát thương & Hồi đầy máu)!";
+            gameSfx.playVictory();
+          }
         }
 
-        // Cập nhật toàn bộ 8 lính (4v4)
         for (const u of st.units) {
           if (u.state === "dead") continue;
           if (u.state === "knocked") {
             u.bleedTimer -= dt;
             if (u.bleedTimer <= 0) {
               u.state = "dead";
-              st.feed = `☠️ ${u.name} đã bị loại hoàn toàn!`;
+              st.feed = `☠️ ${u.name} đã bị loại!`;
             }
             continue;
           }
 
-          // Tìm mục tiêu đối phương gần nhất
           let target: SquadUnit | null = null;
-          let bestDist = 9999;
+          let bestD = 99999;
           for (const o of st.units) {
             if (o.team === u.team || o.state === "dead") continue;
             const d = Math.hypot(o.x - u.x, o.y - u.y);
-            if (d < bestDist) {
-              bestDist = d;
+            if (d < bestD) {
+              bestD = d;
               target = o;
             }
           }
-
-          if (target) {
-            u.angle = Math.atan2(target.y - u.y, target.x - u.x);
-          }
+          if (target) u.angle = Math.atan2(target.y - u.y, target.x - u.x);
 
           if (u.isPlayer) {
-            if ((padRef.current.shoot || keysRef.current[" "]) && now - u.lastShotAt > 240 && target) {
+            if ((shootRef.current || keysRef.current[" "]) && now - u.lastShotAt > 210 && target) {
               u.lastShotAt = now;
               gameSfx.playShoot(false);
               st.bullets.push({
-                x: u.x + Math.cos(u.angle) * 12,
-                y: u.y + Math.sin(u.angle) * 12,
-                vx: Math.cos(u.angle) * 7.2,
-                vy: Math.sin(u.angle) * 7.2,
+                x: u.x + Math.cos(u.angle) * 20,
+                y: u.y - 20 + Math.sin(u.angle) * 14,
+                vx: Math.cos(u.angle) * 720,
+                vy: Math.sin(u.angle) * 720,
                 team: "blue",
                 ownerIsPlayer: true,
-                damage: 20,
+                damage: 22 + u.damageBonus,
               });
             }
           } else {
-            // AI di chuyển theo ping (nếu phe xanh) hoặc tiến tới mục tiêu
-            const goalX = u.team === "blue" && st.ping ? st.ping.x : target?.x ?? 170;
-            const goalY = u.team === "blue" && st.ping ? st.ping.y : target?.y ?? 150;
-            const dGoal = Math.hypot(goalX - u.x, goalY - u.y);
-            if (dGoal > 75) {
-              const ang = Math.atan2(goalY - u.y, goalX - u.x);
-              const nx = Math.min(328, Math.max(12, u.x + Math.cos(ang) * 58 * dt));
-              const ny = Math.min(286, Math.max(12, u.y + Math.sin(ang) * 58 * dt));
-              if (!hitsCover(nx, ny, 9)) {
+            const gx = u.team === "blue" && st.ping ? st.ping.x : target?.x ?? MAP_W / 2;
+            const gy = u.team === "blue" && st.ping ? st.ping.y : target?.y ?? MAP_H / 2;
+            const dg = Math.hypot(gx - u.x, gy - u.y);
+            if (dg > 165) {
+              const ang = Math.atan2(gy - u.y, gx - u.x);
+              const nx = Math.min(MAP_W - 40, Math.max(40, u.x + Math.cos(ang) * 115 * dt));
+              const ny = Math.min(MAP_H - 40, Math.max(40, u.y + Math.sin(ang) * 115 * dt));
+              if (!hitsCover(nx, ny, 16)) {
                 u.x = nx;
                 u.y = ny;
               }
             }
-            if (target && bestDist < 220 && now - u.lastShotAt > 560) {
+            if (target && bestD < 400 && now - u.lastShotAt > 540) {
               u.lastShotAt = now;
-              const spread = (Math.random() - 0.5) * 0.22;
+              const spread = (Math.random() - 0.5) * 0.18;
               st.bullets.push({
-                x: u.x + Math.cos(u.angle) * 12,
-                y: u.y + Math.sin(u.angle) * 12,
-                vx: Math.cos(u.angle + spread) * 5.8,
-                vy: Math.sin(u.angle + spread) * 5.8,
+                x: u.x + Math.cos(u.angle) * 18,
+                y: u.y - 20 + Math.sin(u.angle) * 14,
+                vx: Math.cos(u.angle + spread) * 600,
+                vy: Math.sin(u.angle + spread) * 600,
                 team: u.team,
                 ownerIsPlayer: false,
-                damage: 11,
+                damage: 12,
               });
             }
           }
         }
 
-        // Đạn bay
         st.bullets = st.bullets.filter((b) => {
-          b.x += b.vx;
-          b.y += b.vy;
-          if (b.x < 0 || b.x > 340 || b.y < 0 || b.y > 300 || hitsCover(b.x, b.y)) {
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          if (b.x < 0 || b.x > MAP_W || b.y < 0 || b.y > MAP_H || hitsCover(b.x, b.y)) {
             return false;
           }
           for (const u of st.units) {
             if (u.team === b.team || u.state === "dead") continue;
-            if (Math.hypot(b.x - u.x, b.y - u.y) < 12) {
+            if (Math.hypot(b.x - u.x, b.y - (u.y - 20)) < 22) {
               u.hp -= b.damage;
               if (u.hp <= 0) {
                 if (u.state === "alive" && u.team === "blue" && !u.isPlayer) {
                   u.state = "knocked";
-                  u.hp = 30;
-                  u.bleedTimer = 12;
-                  st.feed = `🆘 ${u.name} bị gục! Lại gần bấm 🩹 Cứu ngay!`;
+                  u.hp = 35;
+                  u.bleedTimer = 15;
+                  st.feed = `🆘 ${u.name} bị gục! Lại gần bấm 🩹 Cứu (F)!`;
                   gameSfx.playHit();
                 } else {
                   u.state = "dead";
                   if (b.ownerIsPlayer) {
                     st.kills += 1;
+                    st.shake = 6;
                     st.feed = `🎯 Bạn hạ gục ${u.name}!`;
                     gameSfx.playCoin();
                   }
@@ -317,88 +476,133 @@ export default function SquadOpsGame() {
           return true;
         });
 
-        const blueRemain = st.units.filter((u) => u.team === "blue" && u.state !== "dead").length;
-        const redRemain = st.units.filter((u) => u.team === "red" && u.state !== "dead").length;
-        if (blueRemain === 0 || redRemain === 0) {
+        const blueLeft = st.units.filter((u) => u.team === "blue" && u.state !== "dead").length;
+        const redLeft = st.units.filter((u) => u.team === "red" && u.state !== "dead").length;
+        if (blueLeft === 0 || redLeft === 0) {
           st.ended = true;
-          const won = redRemain === 0;
+          const won = redLeft === 0;
           if (won) gameSfx.playVictory();
           const rew = d10GameStore.recordSquadOpsResult(won, st.kills, st.revives);
-          setSummary({
-            won,
-            kills: st.kills,
-            revives: st.revives,
-            coins: rew.coins,
-            xp: rew.xp,
-            unlockedFrame: rew.unlockedFrame,
-          });
+          setSummary({ won, kills: st.kills, revives: st.revives, coins: rew.coins, xp: rew.xp, unlockedFrame: rew.unlockedFrame });
           setPhase("ended");
         }
       }
 
-      // Render Canvas
+      const tCamX = Math.min(MAP_W - cw, Math.max(0, player.x - cw / 2));
+      const tCamY = Math.min(MAP_H - ch, Math.max(0, player.y - ch / 2));
+      st.camX += (tCamX - st.camX) * Math.min(1, dt * 8);
+      st.camY += (tCamY - st.camY) * Math.min(1, dt * 8);
+      const sx = st.shake > 0 ? (Math.random() - 0.5) * st.shake : 0;
+      const sy = st.shake > 0 ? (Math.random() - 0.5) * st.shake : 0;
+
       const ctx = canvas.getContext("2d");
       if (ctx) {
-        ctx.fillStyle = "#1e293b";
-        ctx.fillRect(0, 0, 340, 300);
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.save();
+        ctx.translate(-st.camX + sx, -st.camY + sy);
 
-        // Vật cản chiến thuật
-        for (const box of COVERS) {
-          ctx.fillStyle = "#475569";
-          ctx.fillRect(box.x, box.y, box.w, box.h);
-          ctx.strokeStyle = "#94a3b8";
-          ctx.strokeRect(box.x, box.y, box.w, box.h);
-        }
+        if (mapRef.current) ctx.drawImage(mapRef.current, 0, 0);
 
-        // Ping chiến thuật
-        if (st.ping) {
-          ctx.strokeStyle = "#facc15";
+        const sprites = spritesRef.current;
+        // Thùng phụ kiện giữa sân
+        if (!st.cratePos.taken && sprites.crate) {
+          const h = 50;
+          const w = h * (sprites.crate.width / sprites.crate.height);
+          ctx.strokeStyle = "rgba(250,204,21,0.7)";
           ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.arc(st.ping.x, st.ping.y, 18 + Math.sin(now / 120) * 4, 0, Math.PI * 2);
+          ctx.arc(st.cratePos.x, st.cratePos.y, 30 + Math.sin(now / 180) * 4, 0, Math.PI * 2);
           ctx.stroke();
+          ctx.drawImage(sprites.crate, st.cratePos.x - w / 2, st.cratePos.y - h + 12, w, h);
         }
 
-        // Đơn vị 4v4
-        for (const u of st.units) {
-          if (u.state === "dead") continue;
-          ctx.fillStyle =
-            u.state === "knocked"
-              ? "#f59e0b"
-              : u.isPlayer
-                ? "#38bdf8"
-                : u.team === "blue"
-                  ? "#22c55e"
-                  : "#ef4444";
+        // Ping radar vàng
+        if (st.ping) {
+          ctx.strokeStyle = "#facc15";
+          ctx.lineWidth = 3;
           ctx.beginPath();
-          ctx.arc(u.x, u.y, u.state === "knocked" ? 9 : 11, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.strokeStyle = "#fff";
-          ctx.lineWidth = u.isPlayer ? 2.5 : 1;
+          ctx.arc(st.ping.x, st.ping.y, 32 + Math.sin(now / 120) * 6, 0, Math.PI * 2);
           ctx.stroke();
-
-          ctx.fillStyle = "rgba(0,0,0,0.6)";
-          ctx.fillRect(u.x - 13, u.y - 18, 26, 3.5);
-          ctx.fillStyle = u.team === "blue" ? "#4ade80" : "#f87171";
-          ctx.fillRect(u.x - 13, u.y - 18, 26 * Math.max(0, u.hp / u.maxHp), 3.5);
         }
 
+        // 8 chiến binh 4v4 đứng 3/4 (Y-sort)
+        const sorted = [...st.units].filter((u) => u.state !== "dead").sort((a, b) => a.y - b.y);
+        for (const u of sorted) {
+          const sp = u.team === "blue" ? sprites.blue : sprites.red;
+          ctx.fillStyle = "rgba(2,6,23,0.48)";
+          ctx.beginPath();
+          ctx.ellipse(u.x, u.y + 8, 22, 10, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Vòng chân phân biệt phe / trạng thái gục
+          ctx.save();
+          ctx.translate(u.x, u.y + 8);
+          ctx.scale(1, 0.5);
+          ctx.strokeStyle =
+            u.state === "knocked" ? "#f59e0b" : u.isPlayer ? "#4ade80" : u.team === "blue" ? "#38bdf8" : "#ef4444";
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, 26, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+
+          if (sp && sp.width > 0) {
+            const h = u.isPlayer ? 82 : 76;
+            const w = h * (sp.width / sp.height);
+            const flip = Math.cos(u.angle) < -0.05;
+            ctx.save();
+            ctx.translate(u.x, u.y + 10);
+            if (u.state === "knocked") ctx.rotate(0.65);
+            if (flip) ctx.scale(-1, 1);
+            ctx.drawImage(sp, -w / 2, -h, w, h);
+            ctx.restore();
+          }
+
+          const by = u.y - 84;
+          ctx.font = "bold 10.5px sans-serif";
+          ctx.textAlign = "center";
+          ctx.strokeStyle = "#020617";
+          ctx.lineWidth = 3;
+          const label = u.state === "knocked" ? `🆘 CỨU (${Math.ceil(u.bleedTimer)}s)` : u.name;
+          ctx.strokeText(label, u.x, by - 4);
+          ctx.fillStyle = u.state === "knocked" ? "#fbbf24" : u.isPlayer ? "#fef08a" : "#fff";
+          ctx.fillText(label, u.x, by - 4);
+
+          ctx.fillStyle = "rgba(2,6,23,0.85)";
+          ctx.fillRect(u.x - 28, by, 56, 7);
+          ctx.fillStyle = u.state === "knocked" ? "#f59e0b" : u.team === "blue" ? "#22c55e" : "#ef4444";
+          ctx.fillRect(u.x - 27, by + 1, 54 * Math.max(0, u.hp / u.maxHp), 5);
+        }
+
+        // Đạn & Vụ nổ lựu đạn
         for (const b of st.bullets) {
-          ctx.fillStyle = b.team === "blue" ? "#38bdf8" : "#fb7185";
+          ctx.strokeStyle = b.team === "blue" ? "#38bdf8" : "#fb7185";
+          ctx.lineWidth = 3.5;
           ctx.beginPath();
-          ctx.arc(b.x, b.y, 3, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.moveTo(b.x, b.y);
+          ctx.lineTo(b.x - b.vx * 0.025, b.y - b.vy * 0.025);
+          ctx.stroke();
         }
+        st.blasts = st.blasts.filter((bl) => bl.life > 0);
+        for (const bl of st.blasts) {
+          bl.life -= dt * 2.2;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, bl.life * 0.45);
+          ctx.fillStyle = "#f97316";
+          ctx.beginPath();
+          ctx.arc(bl.x, bl.y, bl.r * (1.2 - bl.life * 0.4), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.restore();
       }
 
-      if (now - hudAt > 150) {
+      if (now - hudAt > 140) {
         hudAt = now;
         const canRevive = st.units.some(
-          (u) =>
-            u.team === "blue" &&
-            !u.isPlayer &&
-            u.state === "knocked" &&
-            Math.hypot(u.x - player.x, u.y - player.y) < 42
+          (u) => u.team === "blue" && !u.isPlayer && u.state === "knocked" && Math.hypot(u.x - player.x, u.y - player.y) < 72
         );
         setHud({
           blueAlive: st.units.filter((u) => u.team === "blue" && u.state !== "dead").length,
@@ -407,6 +611,7 @@ export default function SquadOpsGame() {
           kills: st.kills,
           revives: st.revives,
           canRevive,
+          grenadeCd: Number(st.grenadeCd.toFixed(1)),
           feed: st.feed,
         });
       }
@@ -417,179 +622,182 @@ export default function SquadOpsGame() {
     return () => cancelAnimationFrame(rafId);
   }, [phase]);
 
-  return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          background: "rgba(15,23,42,0.85)",
-          borderRadius: 11,
-          padding: "7px 10px",
-          fontSize: 11.5,
-          fontWeight: 800,
-        }}
-      >
-        <span style={{ color: "#4ade80" }}>Đội Xanh: {hud.blueAlive}/4</span>
-        <span>❤️ {hud.hp} · 🎯 {hud.kills}</span>
-        <span style={{ color: "#f87171" }}>Đội Đỏ: {hud.redAlive}/4</span>
+  const startJoy = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    const r = e.currentTarget.getBoundingClientRect();
+    joyRef.current = { active: true, dx: 0, dy: 0, ox: r.left + r.width / 2, oy: r.top + r.height / 2 };
+    moveJoy(e.clientX, e.clientY);
+  };
+  const moveJoy = (cx: number, cy: number) => {
+    const dx = cx - joyRef.current.ox;
+    const dy = cy - joyRef.current.oy;
+    const d = Math.hypot(dx, dy);
+    const cl = Math.min(36, d);
+    const nx = d > 0 ? (dx / d) * (cl / 36) : 0;
+    const ny = d > 0 ? (dy / d) * (cl / 36) : 0;
+    joyRef.current.dx = nx;
+    joyRef.current.dy = ny;
+    setJoyKnob({ x: nx * 36, y: ny * 36 });
+  };
+  const endJoy = () => {
+    joyRef.current.active = false;
+    joyRef.current.dx = 0;
+    joyRef.current.dy = 0;
+    setJoyKnob({ x: 0, y: 0 });
+  };
+
+  const profile = d10GameStore.getProfile();
+
+  if (phase === "ready") {
+    return (
+      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+        <div style={{ position: "relative", borderRadius: 16, overflow: "hidden", border: "2px solid #38bdf8" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/games/royale/splash.jpg" alt="Squad Ops 4v4" style={{ width: "100%", height: 170, objectFit: "cover", display: "block" }} />
+          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(2,6,23,0.2), rgba(2,6,23,0.92))", padding: 12, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+            <div style={{ display: "flex", justifyContent: "space-between" }}>
+              <span style={{ background: "#0ea5e9", color: "#fff", fontSize: 10, fontWeight: 900, padding: "3px 8px", borderRadius: 999 }}>
+                🪖 SQUAD OPS 4v4
+              </span>
+              <span style={{ background: "rgba(2,6,23,0.75)", color: "#fde047", fontSize: 10.5, fontWeight: 800, padding: "3px 8px", borderRadius: 999 }}>
+                🔥 Chuỗi thắng: {profile.stats.squadWinStreak}
+              </span>
+            </div>
+            <div>
+              <div style={{ fontSize: 17, fontWeight: 900 }}>CHIẾN THUẬT TỔ ĐỘI 4 NGƯỜI</div>
+              <div style={{ fontSize: 11, color: "#cbd5e1" }}>
+                Cứu đồng đội bị gục (F) · Ping gọi đội (Q) · Ném lựu đạn (G) · Thắng 2 trận liên tiếp mở Khung Tổ Đội!
+              </div>
+            </div>
+          </div>
+        </div>
+        <button
+          onClick={startMatch}
+          style={{
+            border: "none",
+            borderRadius: 13,
+            padding: "12px 16px",
+            background: "linear-gradient(135deg, #2563eb, #22c55e)",
+            color: "#fff",
+            fontWeight: 900,
+            fontSize: 14,
+            cursor: "pointer",
+          }}
+        >
+          🪖 VÀO TRẬN 4v4 (TOÀN MÀN HÌNH)
+        </button>
+      </div>
+    );
+  }
+
+  const view = (
+    <div
+      style={
+        isFullscreen
+          ? { position: "fixed", inset: 0, zIndex: 999999, background: "#020617", display: "flex", flexDirection: "column", overflow: "hidden", userSelect: "none" }
+          : { position: "relative", height: 450, borderRadius: 14, overflow: "hidden", background: "#020617", userSelect: "none" }
+      }
+    >
+      <canvas ref={canvasRef} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", touchAction: "none" }} />
+
+      {/* Scoreboard 4v4 */}
+      <div style={{ position: "relative", zIndex: 15, display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 12px", background: "linear-gradient(180deg, rgba(2,6,23,0.92), rgba(2,6,23,0.2))", fontSize: 12, fontWeight: 900 }}>
+        <span style={{ color: "#4ade80" }}>ĐỘI XANH: {hud.blueAlive}/4</span>
+        <span style={{ color: "#fde047", fontSize: 11 }}>❤️ {hud.hp} · 🎯 {hud.kills} · 🩹 {hud.revives}</span>
+        <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
+          <span style={{ color: "#f87171" }}>ĐỘI ĐỎ: {hud.redAlive}/4</span>
+          <button onClick={() => setIsFullscreen((f) => !f)} style={btnTop("#0ea5e9")}>
+            {isFullscreen ? "⤡" : "⤢"}
+          </button>
+          <button onClick={() => { setIsFullscreen(false); setPhase("ready"); }} style={btnTop("#ef4444")}>
+            ✕
+          </button>
+        </div>
       </div>
 
-      <div style={{ fontSize: 11, color: "#fde047", fontWeight: 700 }}>{hud.feed}</div>
+      <div style={{ position: "absolute", top: 46, left: "50%", transform: "translateX(-50%)", zIndex: 15, background: "rgba(2,6,23,0.82)", border: "1px solid rgba(56,189,248,0.45)", color: "#fde047", padding: "4px 12px", borderRadius: 999, fontSize: 11, fontWeight: 800, pointerEvents: "none" }}>
+        {hud.feed}
+      </div>
 
-      <div style={{ position: "relative", width: "100%", maxWidth: 360, margin: "0 auto" }}>
-        <canvas
-          ref={canvasRef}
-          width={340}
-          height={300}
-          style={{
-            width: "100%",
-            height: "auto",
-            borderRadius: 12,
-            border: "2px solid rgba(56,189,248,0.45)",
-            display: "block",
-          }}
-        />
-        {phase !== "playing" && (
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              borderRadius: 12,
-              background: "rgba(2,6,23,0.86)",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 9,
-              padding: 16,
-              textAlign: "center",
-            }}
-          >
-            <div style={{ fontSize: 32 }}>{summary?.won ? "🏆" : "🪖"}</div>
-            <div style={{ fontSize: 16, fontWeight: 900 }}>
-              {phase === "ready"
-                ? "SQUAD OPS 4v4 · CHIẾN THUẬT TỔ ĐỘI"
-                : summary?.won
-                  ? "CHIẾN THẮNG TỔ ĐỘI!"
-                  : "TỔ ĐỘI BỊ HẠ GỤC"}
-            </div>
-            {summary && (
-              <div style={{ fontSize: 11.5, color: "#fde047", fontWeight: 700 }}>
-                Hạ gục: {summary.kills} · Cứu đồng đội: {summary.revives} · +{summary.coins} Xu
-                {summary.unlockedFrame && " · 🛡️ Mở Khung Tổ Đội Bất Bại!"}
-              </div>
-            )}
-            <button
-              onClick={startMatch}
-              style={{
-                border: "none",
-                borderRadius: 11,
-                padding: "10px 18px",
-                background: "linear-gradient(135deg, #2563eb, #22c55e)",
-                color: "#fff",
-                fontWeight: 900,
-                cursor: "pointer",
-              }}
-            >
-              {phase === "ready" ? "▶ BẮT ĐẦU 4v4" : "🔄 Đấu lại trận mới"}
+      {/* Joystick trái */}
+      <div style={{ position: "absolute", left: 18, bottom: 18, zIndex: 15 }}>
+        <div
+          onPointerDown={startJoy}
+          onPointerMove={(e) => { if (joyRef.current.active) moveJoy(e.clientX, e.clientY); }}
+          onPointerUp={endJoy}
+          onPointerCancel={endJoy}
+          style={{ width: 100, height: 100, borderRadius: 999, background: "rgba(15,23,42,0.55)", border: "2px solid rgba(148,163,184,0.45)", display: "grid", placeItems: "center", touchAction: "none" }}
+        >
+          <div style={{ width: 38, height: 38, borderRadius: 999, background: "radial-gradient(circle, #38bdf8, #1d4ed8)", border: "2px solid #fff", transform: `translate(${joyKnob.x}px, ${joyKnob.y}px)`, pointerEvents: "none" }} />
+        </div>
+      </div>
+
+      {/* Cụm nút chiến thuật phải */}
+      <div style={{ position: "absolute", right: 16, bottom: 16, zIndex: 15, display: "flex", gap: 8, alignItems: "flex-end" }}>
+        <button onClick={pingNearestEnemy} style={roundAct(48, "#eab308", false)}>📍</button>
+        <button onClick={reviveAlly} disabled={!hud.canRevive} style={roundAct(50, "#22c55e", !hud.canRevive)}>🩹</button>
+        <button onClick={throwGrenade} disabled={hud.grenadeCd > 0} style={roundAct(50, "#f97316", hud.grenadeCd > 0)}>
+          {hud.grenadeCd > 0 ? hud.grenadeCd : "💣"}
+        </button>
+        <button
+          onPointerDown={() => (shootRef.current = true)}
+          onPointerUp={() => (shootRef.current = false)}
+          onPointerLeave={() => (shootRef.current = false)}
+          style={roundAct(72, "#ef4444", false)}
+        >
+          🔥
+        </button>
+      </div>
+
+      {phase === "ended" && summary && (
+        <div style={{ position: "absolute", inset: 0, zIndex: 40, background: "rgba(2,6,23,0.9)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, textAlign: "center", padding: 20 }}>
+          <div style={{ fontSize: 48 }}>{summary.won ? "🏆" : "🪖"}</div>
+          <div style={{ fontSize: 26, fontWeight: 900, color: summary.won ? "#fde047" : "#f87171" }}>
+            {summary.won ? "CHIẾN THẮNG TỔ ĐỘI!" : "TỔ ĐỘI THẤT THỦ"}
+          </div>
+          <div style={{ fontSize: 13, color: "#93c5fd", fontWeight: 700 }}>
+            Kills: {summary.kills} · Cứu đồng đội: {summary.revives} · +{summary.coins} Xu · +{summary.xp} XP
+            {summary.unlockedFrame && " · 🛡️ Mở Khung Tổ Đội Bất Bại!"}
+          </div>
+          <div style={{ display: "flex", gap: 10 }}>
+            <button onClick={startMatch} style={{ border: "none", borderRadius: 12, padding: "10px 20px", background: "linear-gradient(135deg, #2563eb, #22c55e)", color: "#fff", fontWeight: 900, cursor: "pointer" }}>
+              🔄 Đấu trận mới
+            </button>
+            <button onClick={() => { setIsFullscreen(false); setPhase("ready"); }} style={{ border: "none", borderRadius: 12, padding: "10px 18px", background: "#334155", color: "#fff", fontWeight: 800, cursor: "pointer" }}>
+              Về Sảnh
             </button>
           </div>
-        )}
-      </div>
-
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          background: "rgba(15,23,42,0.7)",
-          borderRadius: 12,
-          padding: "7px 10px",
-          gap: 8,
-        }}
-      >
-        <div style={{ display: "grid", gridTemplateColumns: "32px 32px 32px", gap: 3 }}>
-          <div />
-          <button
-            onPointerDown={() => (padRef.current.dy = -1)}
-            onPointerUp={() => (padRef.current.dy = 0)}
-            onPointerLeave={() => (padRef.current.dy = 0)}
-            style={btnSmall}
-          >
-            ▲
-          </button>
-          <div />
-          <button
-            onPointerDown={() => (padRef.current.dx = -1)}
-            onPointerUp={() => (padRef.current.dx = 0)}
-            onPointerLeave={() => (padRef.current.dx = 0)}
-            style={btnSmall}
-          >
-            ◀
-          </button>
-          <button
-            onPointerDown={() => (padRef.current.dy = 1)}
-            onPointerUp={() => (padRef.current.dy = 0)}
-            onPointerLeave={() => (padRef.current.dy = 0)}
-            style={btnSmall}
-          >
-            ▼
-          </button>
-          <button
-            onPointerDown={() => (padRef.current.dx = 1)}
-            onPointerUp={() => (padRef.current.dx = 0)}
-            onPointerLeave={() => (padRef.current.dx = 0)}
-            style={btnSmall}
-          >
-            ▶
-          </button>
         </div>
-
-        <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "flex-end" }}>
-          <button onClick={pingNearestEnemy} style={actBtn("#eab308")}>
-            📍 Ping (Q)
-          </button>
-          <button
-            onClick={reviveAlly}
-            disabled={!hud.canRevive}
-            style={actBtn(hud.canRevive ? "#22c55e" : "#475569")}
-          >
-            🩹 Cứu (F)
-          </button>
-          <button
-            onPointerDown={() => (padRef.current.shoot = true)}
-            onPointerUp={() => (padRef.current.shoot = false)}
-            onPointerLeave={() => (padRef.current.shoot = false)}
-            style={actBtn("#ef4444")}
-          >
-            🔥 Bắn
-          </button>
-        </div>
-      </div>
+      )}
     </div>
   );
+
+  if (isFullscreen && typeof document !== "undefined") {
+    return createPortal(view, document.body);
+  }
+  return view;
 }
 
-const btnSmall: React.CSSProperties = {
-  border: "1px solid rgba(148,163,184,0.3)",
-  background: "rgba(30,41,59,0.9)",
-  color: "#fff",
-  borderRadius: 7,
-  height: 28,
-  fontWeight: 800,
-  cursor: "pointer",
-  userSelect: "none",
-};
-
-const actBtn = (bg: string): React.CSSProperties => ({
+const btnTop = (bg: string): React.CSSProperties => ({
   border: "none",
+  borderRadius: 7,
   background: bg,
   color: "#fff",
-  borderRadius: 9,
-  padding: "8px 10px",
+  padding: "4px 8px",
   fontSize: 11,
   fontWeight: 800,
   cursor: "pointer",
-  userSelect: "none",
+});
+
+const roundAct = (size: number, color: string, disabled: boolean): React.CSSProperties => ({
+  width: size,
+  height: size,
+  borderRadius: 999,
+  border: "2px solid #fff",
+  background: disabled ? "#334155" : `radial-gradient(circle, ${color}, #0f172a)`,
+  color: "#fff",
+  fontSize: disabled ? 12 : 20,
+  fontWeight: 900,
+  cursor: disabled ? "not-allowed" : "pointer",
+  touchAction: "none",
 });

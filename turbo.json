@@ -2,7 +2,11 @@
   "$schema": "https://turbo.build/schema.json",
   "globalEnv": [
     "GEMINI_API_KEY",
+    "GEMINI_API_KEY_1",
+    "GEMINI_API_KEY_2",
+    "GEMINI_API_KEY_3",
     "GEMINI_API_KEY_4",
+    "GEMINI_API_KEY_5",
     "DEEPSEEK_API_KEY",
     "OPENAI_API_KEY",
     "NEXT_PUBLIC_SUPABASE_URL",
@@ -13,7 +17,11 @@
       "dependsOn": ["^build"],
       "env": [
         "GEMINI_API_KEY",
+        "GEMINI_API_KEY_1",
+        "GEMINI_API_KEY_2",
+        "GEMINI_API_KEY_3",
         "GEMINI_API_KEY_4",
+        "GEMINI_API_KEY_5",
         "DEEPSEEK_API_KEY",
         "OPENAI_API_KEY",
         "NEXT_PUBLIC_SUPABASE_URL",

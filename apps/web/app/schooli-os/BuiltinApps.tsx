@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import styles from "./schooli-os.module.css";
 import {
   BuiltinAppId,
@@ -10,11 +11,49 @@ import {
   SHELL_FINISHES,
   SchooliRole,
 } from "./osData";
-import PharmaHisApp from "./pharma/PharmaHisApp";
-import PharmaPosApp from "./pharma/PharmaPosApp";
-import PharmaCalcApp from "./pharma/PharmaCalcApp";
-import MedCardApp from "./pharma/MedCardApp";
-import D10GameHubApp from "./games/D10GameHubApp";
+
+function AppChunkLoader({ label }: { label: string }) {
+  return (
+    <div
+      style={{
+        height: "100%",
+        minHeight: 280,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 10,
+        color: "#cbd5e1",
+        fontSize: 12.5,
+        fontWeight: 700,
+      }}
+    >
+      <div style={{ fontSize: 26 }}>⚡</div>
+      <div>Đang tải phân hệ {label}...</div>
+    </div>
+  );
+}
+
+const PharmaHisApp = dynamic(() => import("./pharma/PharmaHisApp"), {
+  ssr: false,
+  loading: () => <AppChunkLoader label="Schooli HIS" />,
+});
+const PharmaPosApp = dynamic(() => import("./pharma/PharmaPosApp"), {
+  ssr: false,
+  loading: () => <AppChunkLoader label="Pharma POS" />,
+});
+const PharmaCalcApp = dynamic(() => import("./pharma/PharmaCalcApp"), {
+  ssr: false,
+  loading: () => <AppChunkLoader label="Pharma Calc" />,
+});
+const MedCardApp = dynamic(() => import("./pharma/MedCardApp"), {
+  ssr: false,
+  loading: () => <AppChunkLoader label="Thẻ Uống Thuốc" />,
+});
+const D10GameHubApp = dynamic(() => import("./games/D10GameHubApp"), {
+  ssr: false,
+  loading: () => <AppChunkLoader label="D10 Game Center" />,
+});
 
 interface BuiltinAppsProps {
   builtinId: BuiltinAppId;

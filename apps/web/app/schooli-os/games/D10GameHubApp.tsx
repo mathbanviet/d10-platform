@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import {
   COSMETIC_CATALOG,
   D10GameProfile,
@@ -13,12 +14,55 @@ import {
   subscribeRealtimeRoom,
 } from "./gameStore";
 import { gameSfx } from "./soundFx";
-import D10CrushGame from "./D10CrushGame";
-import D10RoyaleGame from "./D10RoyaleGame";
-import D10StudioGame from "./D10StudioGame";
-import D10CraftGame from "./D10CraftGame";
-import SquadOpsGame from "./SquadOpsGame";
-import D10ArenaGame from "./D10ArenaGame";
+
+function GameChunkLoader({ name }: { name: string }) {
+  return (
+    <div
+      style={{
+        minHeight: 240,
+        borderRadius: 14,
+        background: "rgba(15, 23, 42, 0.78)",
+        border: "1px solid rgba(148, 163, 184, 0.25)",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 8,
+        color: "#e2e8f0",
+        fontSize: 12.5,
+        fontWeight: 800,
+      }}
+    >
+      <div style={{ fontSize: 28 }}>🎮</div>
+      <div>Đang nạp {name}...</div>
+    </div>
+  );
+}
+
+const D10CrushGame = dynamic(() => import("./D10CrushGame"), {
+  ssr: false,
+  loading: () => <GameChunkLoader name="D10 Crush" />,
+});
+const D10RoyaleGame = dynamic(() => import("./D10RoyaleGame"), {
+  ssr: false,
+  loading: () => <GameChunkLoader name="D10 Royale" />,
+});
+const D10StudioGame = dynamic(() => import("./D10StudioGame"), {
+  ssr: false,
+  loading: () => <GameChunkLoader name="D10 Studio" />,
+});
+const D10CraftGame = dynamic(() => import("./D10CraftGame"), {
+  ssr: false,
+  loading: () => <GameChunkLoader name="D10 Craft" />,
+});
+const SquadOpsGame = dynamic(() => import("./SquadOpsGame"), {
+  ssr: false,
+  loading: () => <GameChunkLoader name="Squad Ops 4v4" />,
+});
+const D10ArenaGame = dynamic(() => import("./D10ArenaGame"), {
+  ssr: false,
+  loading: () => <GameChunkLoader name="D10 Arena" />,
+});
 
 type HubTab = "games" | "pass" | "shop" | "lobby";
 
