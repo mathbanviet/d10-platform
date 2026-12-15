@@ -481,6 +481,60 @@ export function getPresetExamPacks(): ExamPresetPack[] {
         },
       ],
     },
+    {
+      id: "pack-ngu-van-thcs-6-9-kntt",
+      title: "Đề luyện Đọc hiểu & Tiếng Việt Ngữ văn THCS (Lớp 6–9 KNTT) — Chuẩn thi vào 10",
+      subject: "Ngữ văn",
+      grade: "Lớp 6–9",
+      durationMinutes: 15,
+      questions: [
+        {
+          id: "nv69-1",
+          prompt: "[Ngữ văn 6] Trong câu 'Áo chàm đưa buổi phân li', hình ảnh 'Áo chàm' sử dụng biện pháp tu từ nào?",
+          options: ["Hoán dụ", "So sánh", "Nhân hóa", "Điệp ngữ"],
+          correctIndex: 0,
+          explanation: "'Áo chàm' lấy trang phục đặc trưng để chỉ đồng bào Việt Bắc (quan hệ gần gũi) ⇒ Hoán dụ.",
+        },
+        {
+          id: "nv69-2",
+          prompt: "[Ngữ văn 7] Trong câu 'Cả lớp đã hoàn thành bài tập nhóm rất sớm', các phó từ là:",
+          options: ["đã, rất", "cả, lớp", "hoàn thành, sớm", "bài tập, nhóm"],
+          correctIndex: 0,
+          explanation: "'đã' là phó từ chỉ thời gian; 'rất' là phó từ chỉ mức độ.",
+        },
+        {
+          id: "nv69-3",
+          prompt: "[Ngữ văn 8] Bố cục chuẩn của một bài thơ Thất ngôn bát cú Đường luật gồm 4 phần theo thứ tự:",
+          options: [
+            "Đề – Thực – Luận – Kết",
+            "Mở – Thân – Luận – Kết",
+            "Khai – Thừa – Chuyển – Hợp",
+            "Đề – Luận – Thực – Kết",
+          ],
+          correctIndex: 0,
+          explanation: "Thơ thất ngôn bát cú (8 câu) gồm 4 cặp câu: Đề (1–2), Thực (3–4), Luận (5–6), Kết (7–8).",
+        },
+        {
+          id: "nv69-4",
+          prompt: "[Ngữ văn 9] Một khổ thơ chuẩn thể Song thất lục bát có số tiếng ở 4 dòng lần lượt là:",
+          options: ["7 – 7 – 6 – 8", "6 – 8 – 6 – 8", "7 – 7 – 7 – 7", "5 – 5 – 6 – 8"],
+          correctIndex: 0,
+          explanation: "Song thất (2 câu 7 chữ) + Lục bát (câu 6 chữ, câu 8 chữ).",
+        },
+        {
+          id: "nv69-5",
+          prompt: "[Ngữ văn 9] Đặc điểm hình thức bắt buộc của cách dẫn trực tiếp lời nói/ý nghĩ của nhân vật là:",
+          options: [
+            "Đặt nguyên văn lời dẫn trong dấu ngoặc kép",
+            "Không cần dùng dấu ngoặc kép",
+            "Bắt buộc phải đổi ngôi xưng hô",
+            "Chỉ được thuật lại ý chính ngắn gọn",
+          ],
+          correctIndex: 0,
+          explanation: "Cách dẫn trực tiếp nhắc lại nguyên văn lời nói hay ý nghĩ và đặt trong dấu ngoặc kép.",
+        },
+      ],
+    },
   ];
 }
 

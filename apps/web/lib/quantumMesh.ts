@@ -13,6 +13,7 @@ import { MATH_THPT_DRIVE_CATALOG } from "./mathThptDriveCatalog";
 import { PHYSICS_THPT_DRIVE_CATALOG } from "./physicsThptDriveCatalog";
 import { CHEMISTRY_THPT_DRIVE_CATALOG } from "./chemistryThptDriveCatalog";
 import { BIOLOGY_THPT_DRIVE_CATALOG } from "./biologyThptDriveCatalog";
+import { LITERATURE_THCS_DRIVE_CATALOG } from "./literatureThcsDriveCatalog";
 
 // ============================================================================
 // MMP 2.0 KNOWLEDGE MESH & GENERATIVE UI TYPES (DATA-FIRST + OOP)
@@ -2242,6 +2243,236 @@ export const QUANTUM_MESH_NODES: readonly BaseQuantumNode[] = [
       explanation: "p(A) = 1 - 0,3 = 0,7 ⇒ Tỉ lệ kiểu gene dị hợp Aa = 2·p·q = 2 · 0,7 · 0,3 = 0,42 (42%).",
       followUpPrompt:
         "Cho mình 1 đề ôn 3 câu Sinh học 12 chuẩn cấu trúc THPT 2026 gồm: 1 câu Operon lac / Dịch mã, 1 câu Hoán vị gene và 1 câu Di truyền quần thể – Phả hệ.",
+    },
+  }),
+
+  // ==================== BỔ SUNG CHUYÊN ĐỀ NGỮ VĂN THCS 6–9 TỪ KHO NGU_VAN_THCS_SGK_SBT ====================
+  new SubjectTopicNode({
+    id: "lit-06-truyen-tu-tu-ke-trai-nghiem",
+    subject: "Ngữ văn",
+    grades: ["6"],
+    title: "Ngữ văn 6 KNTT: Truyện đồng thoại – Truyền thuyết – Cổ tích, Biện pháp tu từ & Kể lại trải nghiệm",
+    summary:
+      "Hệ thống hóa kiến thức Ngữ văn Lớp 6 theo SGK thống nhất: Nhận diện cốt truyện, nhân vật, ngôi kể (ngôi thứ nhất & thứ ba), cụm danh từ – cụm động từ, các biện pháp tu từ (So sánh, Nhân hóa, Ẩn dụ, Hoán dụ) và dàn ý viết bài văn kể lại một trải nghiệm đáng nhớ.",
+    keywords: [
+      "ngu van 6",
+      "van 6",
+      "truyen dong thoai",
+      "truyen thuyet",
+      "co tich",
+      "bien phap tu tu",
+      "so sanh",
+      "nhan hoa",
+      "an du",
+      "hoan du",
+      "ke lai trai nghiem",
+    ],
+    formulaHints: [
+      "Phân biệt nhanh: Ẩn dụ dựa trên quan hệ TƯƠNG ĐỒNG (giống nhau); Hoán dụ dựa trên quan hệ TƯƠNG CẬN (gần gũi, đi liền nhau)",
+      "Công thức trả lời tác dụng biện pháp tu từ: (1) Gọi tên + chỉ rõ từ ngữ → (2) Về nghệ thuật (sinh động, gợi hình, gợi cảm) → (3) Về nội dung (nhấn mạnh điều gì, bộc lộ cảm xúc gì)",
+      "Dàn ý kể trải nghiệm: Dùng ngôi kể thứ nhất ('tôi'), trình bày theo trình tự thời gian và nêu rõ bài học/cảm xúc đọng lại",
+    ],
+    pitfalls: [
+      "Chỉ gọi tên biện pháp tu từ mà quên trích dẫn từ ngữ thể hiện trong văn bản và quên nêu tác dụng cụ thể về nội dung",
+      "Lẫn lộn giữa Ẩn dụ (tương đồng) và Hoán dụ (lấy bộ phận chỉ toàn thể, dấu hiệu chỉ sự vật)",
+    ],
+    workedExample: {
+      problem:
+        "Chỉ ra và nêu tác dụng của biện pháp tu từ trong câu văn: 'Những giọt sương sớm long lanh như những viên ngọc nhỏ đọng trên lá cỏ.'",
+      steps: [
+        "Gọi tên & chỉ rõ dấu hiệu: Biện pháp tu từ So sánh ('những giọt sương sớm' được so sánh với 'những viên ngọc nhỏ' qua từ so sánh 'như').",
+        "Tác dụng nghệ thuật: Giúp câu văn thêm giàu hình ảnh, sinh động và tăng sức gợi tả.",
+        "Tác dụng nội dung: Làm nổi bật vẻ đẹp trong trẻo, tinh khôi, lấp lánh của thiên nhiên buổi sớm mai và thể hiện tình yêu thiên nhiên của người viết.",
+      ],
+      finalAnswer: "Biện pháp So sánh — gợi tả vẻ đẹp trong sáng, quý giá của giọt sương sớm.",
+    },
+    faqs: [
+      {
+        q: "Làm sao phân biệt nhanh Truyền thuyết và Truyện cổ tích ở Ngữ văn 6?",
+        a: "Truyền thuyết gắn với các nhân vật, sự kiện lịch sử có thật của dân tộc (như Thánh Gióng, Sơn Tinh – Thủy Tinh); còn Truyện cổ tích kể về số phận con người bình thường trong xã hội (người mồ côi, người em út, người dũng sĩ) thể hiện ước mơ công bằng.",
+      },
+    ],
+    driveResources: LITERATURE_THCS_DRIVE_CATALOG["6"].resources,
+    quiz: {
+      question:
+        "Trong câu thơ 'Áo chàm đưa buổi phân li / Cầm tay nhau biết nói gì hôm nay', hình ảnh 'Áo chàm' sử dụng biện pháp tu từ nào?",
+      options: ["Hoán dụ", "So sánh", "Nhân hóa", "Điệp ngữ"],
+      correctIndex: 0,
+      explanation:
+        "'Áo chàm' là trang phục đặc trưng dùng để chỉ đồng bào Việt Bắc (lấy dấu hiệu của sự vật để gọi sự vật) ⇒ Hoán dụ.",
+      followUpPrompt:
+        "Lập giúp mình dàn ý chi tiết bài văn kể lại một trải nghiệm đáng nhớ với gia đình (Ngữ văn 6 KNTT).",
+    },
+  }),
+
+  new SubjectTopicNode({
+    id: "lit-07-tho-4-5-chu-phan-tich-nhan-vat",
+    subject: "Ngữ văn",
+    grades: ["7"],
+    title: "Ngữ văn 7 KNTT: Thơ 4 chữ – 5 chữ, Ngụ ngôn – Khoa học viễn tưởng & Phân tích đặc điểm nhân vật",
+    summary:
+      "Nắm chắc thể thơ bốn chữ – năm chữ (vần chân, vần lưng, ngắt nhịp), đặc trưng truyện ngụ ngôn – tục ngữ – truyện khoa học viễn tưởng, kiến thức Tiếng Việt (Phó từ, Số từ, Mở rộng thành phần câu bằng cụm từ, Liên kết đoạn văn) và cách viết bài phân tích đặc điểm nhân vật.",
+    keywords: [
+      "ngu van 7",
+      "van 7",
+      "tho bon chu",
+      "tho nam chu",
+      "truyen ngu ngon",
+      "khoa hoc vien tuong",
+      "pho tu",
+      "so tu",
+      "phan tich nhan vat",
+      "bieu cam",
+    ],
+    formulaHints: [
+      "Mở rộng thành phần chính (CN/VN) bằng cụm danh từ, cụm động từ, cụm tính từ giúp câu văn cụ thể, sinh động và giàu thông tin hơn",
+      "Phân tích đặc điểm nhân vật: Nêu khái quát nhân vật → Chứng minh từng phẩm chất qua ngoại hình, lời nói, hành động, tâm trạng → Đánh giá nghệ thuật xây dựng nhân vật",
+      "Phó từ đi kèm động từ/tính từ để bổ sung ý nghĩa về thời gian (đã, đang, sẽ), mức độ (rất, lắm), phủ định (không, chưa)...",
+    ],
+    pitfalls: [
+      "Khi viết bài phân tích đặc điểm nhân vật lại sa vào kể lể lại toàn bộ cốt truyện mà không chốt thành từng luận điểm phẩm chất",
+      "Nhầm Số từ (chỉ số lượng chính xác đứng trước danh từ, VD: 'ba quyển sách') với Danh từ chỉ đơn vị hoặc Lượng từ ('những', 'các')",
+    ],
+    workedExample: {
+      problem:
+        "Xác định phó từ trong câu: 'Em bé đang chăm chú đọc cuốn sách rất hay.' và nêu ý nghĩa bổ sung của chúng.",
+      steps: [
+        "Phó từ 'đang' đứng trước động từ 'chăm chú đọc' → bổ sung ý nghĩa chỉ thời gian (hành động đang diễn ra).",
+        "Phó từ 'rất' đứng trước tính từ 'hay' → bổ sung ý nghĩa chỉ mức độ.",
+      ],
+      finalAnswer: "Hai phó từ: 'đang' (chỉ thời gian) và 'rất' (chỉ mức độ).",
+    },
+    faqs: [
+      {
+        q: "Làm thế nào viết mở bài hay cho bài phân tích một nhân vật văn học Lớp 7?",
+        a: "Gồm 3 ý ngắn gọn: (1) Giới thiệu tác phẩm và tác giả, (2) Giới thiệu tên nhân vật cần phân tích, (3) Nêu khái quát ấn tượng/đặc điểm nổi bật nhất của nhân vật đó.",
+      },
+    ],
+    driveResources: LITERATURE_THCS_DRIVE_CATALOG["7"].resources,
+    quiz: {
+      question:
+        "Trong câu 'Cả lớp đã hoàn thành bài tập nhóm rất sớm', các phó từ là:",
+      options: ["đã, rất", "cả, lớp", "hoàn thành, sớm", "bài tập, nhóm"],
+      correctIndex: 0,
+      explanation:
+        "'đã' là phó từ chỉ thời gian (đi kèm động từ 'hoàn thành'); 'rất' là phó từ chỉ mức độ (đi kèm tính từ 'sớm').",
+      followUpPrompt:
+        "Hướng dẫn mình cách lập dàn ý bài văn phân tích một đặc điểm nổi bật của nhân vật văn học (Ngữ văn 7 KNTT).",
+    },
+  }),
+
+  new SubjectTopicNode({
+    id: "lit-08-tho-duong-luat-nghi-luan-xa-hoi",
+    subject: "Ngữ văn",
+    grades: ["8"],
+    title: "Ngữ văn 8 KNTT: Thơ Đường luật, Truyện lịch sử – Hài kịch, Trợ từ – Đảo ngữ & Nghị luận xã hội",
+    summary:
+      "Tổng hợp trọng tâm Ngữ văn Lớp 8 theo SGK thống nhất: Luật bằng trắc – niêm – đối của Thơ thất ngôn bát cú & tứ tuyệt Đường luật, Truyện lịch sử & Hài kịch, Biện pháp tu từ Đảo ngữ – Câu hỏi tu từ, Thành phần biệt lập, và kỹ năng viết bài văn Nghị luận về một vấn đề đời sống.",
+    keywords: [
+      "ngu van 8",
+      "van 8",
+      "tho duong luat",
+      "that ngon bat cu",
+      "tu tuyet",
+      "truyen lich su",
+      "hai kich",
+      "dao ngu",
+      "cau hoi tu tu",
+      "tro tu",
+      "than tu",
+      "nghi luan xa hoi",
+    ],
+    formulaHints: [
+      "Bố cục Thơ thất ngôn bát cú Đường luật (8 câu × 7 chữ): Đề (câu 1–2) → Thực (câu 3–4, đối nhau) → Luận (câu 5–6, đối nhau) → Kết (câu 7–8)",
+      "4 thành phần biệt lập trong câu: Tình thái (chắc hẳn, có lẽ), Cảm thán (ôi, trời ơi), Gọi – đáp (thưa, vâng), Chêm xen (đặt trong ngoặc đơn hoặc gạch ngang)",
+      "Biện pháp Đảo ngữ: Thay đổi trật tự cú pháp thông thường (đưa vị ngữ/tính từ lên đầu câu) nhằm nhấn mạnh hình ảnh, cảm xúc",
+    ],
+    pitfalls: [
+      "Quên phân biệt giữa câu hỏi tu từ (dùng hình thức nghi vấn để khẳng định/bộc lộ cảm xúc, không nhằm tìm câu trả lời) với câu hỏi thông thường",
+      "Viết bài nghị luận xã hội thiếu dẫn chứng thực tế tiêu biểu hoặc không có phần phản đề/bài học hành động",
+    ],
+    workedExample: {
+      problem:
+        "Xác định biện pháp tu từ cú pháp trong hai câu thơ của Bà Huyện Thanh Quan: 'Lom khom dưới núi, tiều vài chú / Lác đác bên sông, chợ mấy nhà.'",
+      steps: [
+        "Gọi tên biện pháp: Đảo ngữ (đưa từ láy vị ngữ 'Lom khom', 'Lác đác' lên đầu câu trước chủ ngữ 'tiều vài chú', 'chợ mấy nhà') kết hợp nghệ thuật Đối giữa hai câu Thực.",
+        "Tác dụng: Nhấn mạnh sự nhỏ bé, thưa thớt, tiêu điều của con người và cảnh vật trước không gian mênh mông của Đèo Ngang, gợi nỗi buồn man mác.",
+      ],
+      finalAnswer: "Biện pháp Đảo ngữ kết hợp phép Đối.",
+    },
+    faqs: [
+      {
+        q: "Cách nhận biết nhanh thơ thất ngôn bát cú Đường luật trong bài đọc hiểu là gì?",
+        a: "Đếm đúng 8 dòng thơ, mỗi dòng 7 tiếng, gieo một vần (độc vận) ở cuối các câu 1, 2, 4, 6, 8 và có phép đối chặt chẽ ở cặp câu 3–4 và cặp câu 5–6.",
+      },
+    ],
+    driveResources: LITERATURE_THCS_DRIVE_CATALOG["8"].resources,
+    quiz: {
+      question:
+        "Trong câu 'Bác ấy — người hàng xóm tốt bụng của gia đình tôi — vừa chuyển đi nơi khác', phần đặt giữa hai dấu gạch ngang là thành phần biệt lập nào?",
+      options: ["Thành phần chêm xen (phụ chú)", "Thành phần tình thái", "Thành phần cảm thán", "Thành phần gọi – đáp"],
+      correctIndex: 0,
+      explanation:
+        "Cụm 'người hàng xóm tốt bụng của gia đình tôi' bổ sung thông tin giải thích rõ hơn cho chủ ngữ 'Bác ấy' ⇒ Thành phần chêm xen (phụ chú).",
+      followUpPrompt:
+        "Hướng dẫn mình cấu trúc viết bài văn nghị luận về một vấn đề của đời sống (Ngữ văn 8 KNTT) có dẫn chứng thực tế hay.",
+    },
+  }),
+
+  new SubjectTopicNode({
+    id: "lit-09-on-vao-10-doc-hieu-nghi-luan",
+    subject: "Ngữ văn",
+    grades: ["9"],
+    title: "Ngữ văn 9 Ôn thi vào 10: Đọc hiểu văn bản ngoài SGK, Tiếng Việt & Viết Nghị luận Văn học – Xã hội",
+    summary:
+      "Cẩm nang thực chiến thi vào lớp 10 theo cấu trúc đề mới (ngữ liệu hoàn toàn ngoài SGK): Nhận diện Thơ song thất lục bát – Truyện truyền kì – Truyện thơ Nôm – Bi kịch, Biện pháp chơi chữ – Điệp thanh – Điệp vần, Cách dẫn trực tiếp/gián tiếp, và khung viết đoạn/bài Nghị luận Văn học & Nghị luận Xã hội đạt 8,5+.",
+    keywords: [
+      "ngu van 9",
+      "van 9",
+      "on thi vao 10",
+      "doc hieu ngoai sgk",
+      "song that luc bat",
+      "truyen tho nom",
+      "truyen truyen ki",
+      "dan truc tiep",
+      "dan gian tiep",
+      "nghi luan van hoc",
+      "nghi luan xa hoi",
+    ],
+    formulaHints: [
+      "Thơ song thất lục bát: Cứ 1 khổ 4 câu gồm 2 câu 7 chữ (song thất) + 1 câu 6 chữ (lục) + 1 câu 8 chữ (bát), giàu chất trữ tình ai oán",
+      "Cách dẫn trực tiếp: Nhắc lại nguyên văn lời nói/ý nghĩ, đặt trong dấu ngoặc kép (\"...\"); Cách dẫn gián tiếp: Thuật lại có điều chỉnh ngôi/từ ngữ, KHÔNG dùng ngoặc kép",
+      "Khung đoạn văn Nghị luận xã hội 200 chữ: Mở đoạn (nêu vấn đề) → Giải thích ngắn → Bàn luận (tại sao? biểu hiện?) → Dẫn chứng thực tế → Mở rộng/Phản đề → Bài học nhận thức & hành động",
+    ],
+    pitfalls: [
+      "Viết đoạn văn 200 chữ nhưng lại xuống dòng tách thành nhiều đoạn (bị trừ điểm hình thức đoạn văn)",
+      "Phân tích thơ ngoài SGK chỉ diễn xuôi lại nội dung bài thơ mà quên bám vào từ ngữ đặc sắc, hình ảnh, nhịp điệu và biện pháp tu từ",
+    ],
+    workedExample: {
+      problem:
+        "Chuyển câu có lời dẫn trực tiếp sau sang cách dẫn gián tiếp: Cô giáo dặn chúng em: \"Các em nhớ đọc kĩ đề trước khi làm bài.\"",
+      steps: [
+        "Bỏ dấu hai chấm và dấu ngoặc kép.",
+        "Điều chỉnh đại từ xưng hô cho phù hợp ('Các em' → 'chúng em') và dùng từ kết nối 'rằng' (hoặc bỏ nếu tự nhiên).",
+      ],
+      finalAnswer: "Cô giáo dặn chúng em rằng phải nhớ đọc kĩ đề trước khi làm bài.",
+    },
+    faqs: [
+      {
+        q: "Thi vào 10 dùng ngữ liệu ngoài SGK thì cần ôn theo chiến thuật nào để đạt điểm cao?",
+        a: "Không học thuộc văn mẫu. Hãy nắm chắc 3 trụ cột: (1) Đặc trưng thể loại (thơ tự do/song thất lục bát/truyện ngắn), (2) Công thức trả lời câu hỏi Đọc hiểu theo mức độ (nhận biết – thông hiểu – vận dụng), và (3) Khung lập luận + kho dẫn chứng đời sống cập nhật cho Nghị luận xã hội.",
+      },
+    ],
+    driveResources: LITERATURE_THCS_DRIVE_CATALOG["9"].resources,
+    quiz: {
+      question:
+        "Một khổ thơ chuẩn thể Song thất lục bát có số tiếng ở 4 dòng lần lượt là:",
+      options: ["7 – 7 – 6 – 8", "6 – 8 – 6 – 8", "7 – 7 – 7 – 7", "5 – 5 – 6 – 8"],
+      correctIndex: 0,
+      explanation:
+        "Song thất (hai câu 7 tiếng) nối tiếp bởi lục bát (một câu 6 tiếng và một câu 8 tiếng) ⇒ 7 – 7 – 6 – 8.",
+      followUpPrompt:
+        "Tạo giúp mình 1 đề đọc hiểu Ngữ văn 9 (ngữ liệu ngoài SGK) kèm đáp án chuẩn và gợi ý viết đoạn nghị luận xã hội 200 chữ thi vào 10.",
     },
   }),
 
