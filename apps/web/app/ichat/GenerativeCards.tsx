@@ -2,6 +2,15 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import {
+  Award,
+  Calculator,
+  CheckCircle2,
+  Coins,
+  GraduationCap,
+  HelpCircle,
+  Sparkles,
+} from "lucide-react";
 import type {
   CasVerifyBlock,
   CourseCardBlock,
@@ -61,8 +70,8 @@ function Huy990GuideCard({ block }: { block: Huy990GuideBlock }) {
   return (
     <div className="rounded-xl border border-blue-200 bg-gradient-to-br from-blue-50/90 to-indigo-50/60 p-3.5 text-slate-800 shadow-2xs">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <div className="text-xs font-bold text-blue-900 flex items-center gap-1.5">
-          <span>🧮</span>
+        <div className="text-xs font-bold text-[#005896] flex items-center gap-1.5">
+          <Calculator className="w-4 h-4 text-[#0072bc]" />
           <span>{block.title}</span>
         </div>
         <span className="rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-semibold text-blue-800">
@@ -132,8 +141,9 @@ function InteractiveQuizCard({
   return (
     <div className="rounded-xl border border-violet-200 bg-gradient-to-br from-violet-50/90 to-fuchsia-50/50 p-3.5 text-slate-800 shadow-2xs">
       <div className="flex items-center justify-between gap-2 mb-2">
-        <span className="text-xs font-bold text-violet-900">
-          ⚡ Kiểm tra hiểu bài nhanh (Generative Quiz)
+        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-900">
+          <HelpCircle className="w-4 h-4 text-[#0072bc]" />
+          <span>Kiểm tra hiểu bài nhanh (Generative Quiz)</span>
         </span>
         {answered && (
           <span
@@ -198,29 +208,36 @@ function InteractiveQuizCard({
           {isCorrect && rewardInfo && (
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-amber-50 border border-amber-200 px-2.5 py-1.5 text-[11px] text-amber-900">
               {rewardInfo.granted ? (
-                <span className="font-bold">
-                  🪙 +{rewardInfo.coins} Xu &amp; +{rewardInfo.passXp} Season Pass XP
-                  {rewardInfo.heartRefilled ? " • ❤️ +1 Tim D10 Crush" : ""} đã vào Ví Games D10hub!
+                <span className="inline-flex items-center gap-1.5 font-bold">
+                  <Coins className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                  <span>
+                    +{rewardInfo.coins} Xu &amp; +{rewardInfo.passXp} Season Pass XP
+                    {rewardInfo.heartRefilled ? " • +1 Tim D10 Crush" : ""} đã vào Ví Games D10hub
+                  </span>
                 </span>
               ) : (
-                <span>
-                  ✓ Bạn đã nhận thưởng Quiz này hôm nay (Ví hiện có <strong>🪙 {rewardInfo.totalCoins}</strong>).
+                <span className="inline-flex items-center gap-1">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  <span>
+                    Bạn đã nhận thưởng Quiz này hôm nay (Ví hiện có <strong>{rewardInfo.totalCoins} Xu</strong>).
+                  </span>
                 </span>
               )}
               <Link
                 href="/schooli-os?app=d10-games"
-                className="font-extrabold text-amber-800 hover:text-amber-950 underline underline-offset-2"
+                className="font-bold text-[#0072bc] hover:underline"
               >
-                Mở Games D10hub →
+                Mở Games D10hub &rarr;
               </Link>
             </div>
           )}
           <button
             type="button"
             onClick={() => onAskFollowUp(block.followUpPrompt)}
-            className="inline-flex items-center gap-1 rounded-lg bg-violet-600 hover:bg-violet-700 px-2.5 py-1 text-[11px] font-semibold text-white transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0072bc] hover:bg-[#005896] px-3 py-1.5 text-[11px] font-semibold text-white transition cursor-pointer"
           >
-            ✨ Hỏi AI thêm bài tương tự
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Hỏi AI thêm bài tương tự</span>
           </button>
         </div>
       )}
@@ -232,11 +249,13 @@ function CourseGroundTruthCard({ block }: { block: CourseCardBlock }) {
   return (
     <div className="rounded-xl border border-amber-200 bg-gradient-to-br from-amber-50/90 to-orange-50/60 p-3.5 text-slate-800 shadow-2xs">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-        <div className="text-xs md:text-sm font-bold text-amber-950">
-          🎓 {block.title}
+        <div className="inline-flex items-center gap-1.5 text-xs md:text-sm font-bold text-amber-950">
+          <GraduationCap className="w-4 h-4 text-amber-700 shrink-0" />
+          <span>{block.title}</span>
         </div>
-        <span className="rounded-full bg-amber-200/80 px-2 py-0.5 text-[10px] font-bold text-amber-900">
-          {block.badge}
+        <span className="inline-flex items-center gap-1 rounded-full bg-amber-200/80 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+          <Award className="w-3 h-3" />
+          <span>{block.badge}</span>
         </span>
       </div>
 

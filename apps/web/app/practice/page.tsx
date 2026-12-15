@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from 'react';
-import Link from 'next/link';
+import { useState } from "react";
+import Link from "next/link";
+import { ClipboardCheck, FileEdit } from "lucide-react";
+import PageBanner from "../../components/PageBanner";
 
 // DỮ LIỆU CẤU TRÚC CHƯƠNG TRÌNH TOÁN 12 - KNTT
 const CURRICULUM = [
@@ -62,13 +64,13 @@ const CURRICULUM = [
 // DANH MỤC KHỐI LỚP VÀ MÔN HỌC CHUẨN CỦA ĐIỂM 10+
 const GRADES = ['6', '7', '8', '9', '10', '11', '12'];
 const SUBJECTS = [
-  { id: 'toan', name: 'Toán học', icon: '📐' },
-  { id: 'van', name: 'Ngữ văn', icon: '📚' },
-  { id: 'anh', name: 'Tiếng Anh', icon: '🌍' },
-  { id: 'ly', name: 'Vật lý', icon: '⚡' },
-  { id: 'hoa', name: 'Hóa học', icon: '🧪' },
-  { id: 'khtn', name: 'Khoa học Tự nhiên', icon: '🌿' },
-  { id: 'tin', name: 'Tin học', icon: '💻' }
+  { id: 'toan', name: 'Toán học', icon: '' },
+  { id: 'van', name: 'Ngữ văn', icon: '' },
+  { id: 'anh', name: 'Tiếng Anh', icon: '' },
+  { id: 'ly', name: 'Vật lý', icon: '' },
+  { id: 'hoa', name: 'Hóa học', icon: '' },
+  { id: 'khtn', name: 'Khoa học Tự nhiên', icon: '' },
+  { id: 'tin', name: 'Tin học', icon: '' }
 ];
 
 export default function PracticeMenuPage() {
@@ -93,39 +95,36 @@ export default function PracticeMenuPage() {
   const currentSubjectName = SUBJECTS.find(s => s.id === selectedSubject)?.name || 'Môn học';
 
   return (
-    <div className="min-h-screen bg-[#f4f6f8] flex flex-col font-sans text-gray-800 pb-20">
-      {/* Banner nổi bật: Phòng thi mã 6 số cho Giáo viên & Lớp học */}
-      <div className="max-w-[1500px] w-full mx-auto px-4 md:px-6 pt-5">
-        <div className="rounded-2xl bg-gradient-to-r from-indigo-900 via-blue-800 to-cyan-700 text-white p-4 md:p-5 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div>
-            <div className="text-[11px] font-bold text-amber-300 uppercase tracking-wider">
-              🏫 Azota Mini • Tích hợp Ví Games D10hub
-            </div>
-            <h2 className="text-base md:text-lg font-extrabold mt-0.5">
-              Phòng Thi Trực Tuyến Mã 6 Số — Tạo Đề Trong 10 Giây &amp; Báo Cáo Câu Sai
-            </h2>
-            <p className="text-xs text-blue-100 mt-0.5">
-              Giáo viên tạo đề từ ngân hàng KNTT hoặc dán văn bản Word/Zalo, học sinh vào thi bằng mã 6 số nhận ngay Xu &amp; Season Pass XP.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2 shrink-0">
+    <div className="min-h-screen bg-[#f5f7fa] flex flex-col font-sans text-slate-800 pb-20">
+      <PageBanner
+        eyebrow="Ngân hàng đề chuẩn SGK Kết Nối Tri Thức"
+        title="Phòng luyện thi & Đánh giá năng lực"
+        description="Luyện đề trắc nghiệm tự chấm theo từng chương học, tích lũy Xu D10 & Season Pass XP vào Ví Games D10hub hoặc tham gia Phòng thi mã 6 số cùng lớp."
+        breadcrumbs={[
+          { label: "Trang chủ", href: "/" },
+          { label: "Phòng luyện" },
+        ]}
+        actions={
+          <>
             <Link
               href="/exam-room?tab=student"
-              className="rounded-xl bg-amber-400 hover:bg-amber-300 text-blue-950 font-extrabold text-xs px-4 py-2.5 transition"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs md:text-sm px-4 py-2.5 transition"
             >
-              🎒 Vào thi mã 6 số
+              <ClipboardCheck className="w-4 h-4" />
+              <span>Vào thi mã 6 số</span>
             </Link>
             <Link
               href="/exam-room?tab=teacher"
-              className="rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-xs px-4 py-2.5 transition"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-xs md:text-sm px-4 py-2.5 transition"
             >
-              👩‍🏫 Giáo viên tạo đề →
+              <FileEdit className="w-4 h-4" />
+              <span>Giáo viên tạo đề</span>
             </Link>
-          </div>
-        </div>
-      </div>
+          </>
+        }
+      />
 
-      <div className="flex flex-1 max-w-[1500px] w-full mx-auto p-4 md:p-6 pt-5 gap-8">
+      <div className="flex flex-1 max-w-[1350px] w-full mx-auto px-4 pt-6 gap-6">
         
         {/* SIDEBAR BÊN TRÁI NÂNG CẤP MENU SỔ XUỐNG */}
         <div className="hidden md:flex w-64 flex-col gap-6 flex-shrink-0">

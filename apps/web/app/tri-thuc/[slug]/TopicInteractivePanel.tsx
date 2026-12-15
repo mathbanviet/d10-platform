@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import { ArrowRight, Calculator, CheckCircle2, MessageSquare } from "lucide-react";
 import GenerativeCards from "../../ichat/GenerativeCards";
 import {
   verifyMathWithCas,
@@ -51,13 +52,14 @@ export default function TopicInteractivePanel({
     <div className="space-y-5">
       {/* Hộp thực hành CAS huy-990 PRO chạy tức thì 0đ trên trình duyệt */}
       {defaultCasPrompt && (
-        <div className="rounded-2xl bg-white border border-emerald-200 p-5 shadow-xs space-y-3">
+        <div className="rounded-xl bg-white border border-emerald-200 p-5 shadow-2xs space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-base font-extrabold text-emerald-900">
-              ⚡ Thử kiểm chứng trực tiếp bằng lõi CAS huy-990 PRO (0đ • Tức thì)
+            <h2 className="text-base font-bold text-emerald-900 flex items-center gap-2">
+              <Calculator className="w-5 h-5 text-emerald-600 shrink-0" />
+              <span>Thử kiểm chứng trực tiếp bằng lõi CAS huy-990 PRO</span>
             </h2>
-            <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
-              Không làm tròn
+            <span className="rounded bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
+              Miễn phí • Không làm tròn
             </span>
           </div>
 
@@ -94,9 +96,10 @@ export default function TopicInteractivePanel({
 
       {/* Thẻ tương tác GenerativeCards (Hướng dẫn bấm huy-990 PRO, Quiz 4 đáp án, Lộ trình) */}
       {blocks.length > 0 && (
-        <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs">
-          <h2 className="text-base font-extrabold text-slate-900 mb-1">
-            🎯 Thực hành tương tác &amp; Kiểm tra hiểu bài
+        <div className="rounded-xl bg-white border border-slate-200 p-5 shadow-2xs">
+          <h2 className="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+            <CheckCircle2 className="w-5 h-5 text-[#0072bc] shrink-0" />
+            <span>Thực hành tương tác &amp; Kiểm tra hiểu bài</span>
           </h2>
           <p className="text-xs text-slate-500">
             Làm nhanh câu hỏi trắc nghiệm và thực hành bấm máy tính ngay bên dưới:
@@ -106,21 +109,23 @@ export default function TopicInteractivePanel({
       )}
 
       {/* Nút hỏi tiếp trên iChat với câu hỏi đã nạp sẵn */}
-      <div className="rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 p-5 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+      <div className="rounded-xl bg-gradient-to-r from-[#005896] via-[#0072bc] to-[#0284c7] p-5 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
         <div>
-          <h3 className="text-sm md:text-base font-extrabold">
+          <h3 className="text-sm md:text-base font-bold">
             Cần giải thêm bài tập SGK hoặc bài nâng cao dạng này?
           </h3>
-          <p className="text-xs text-blue-100 mt-0.5">
+          <p className="text-xs text-sky-100 mt-0.5">
             Mở Gia sư AI iChat (Gemini 4 + CAS xác thực) đã khóa sẵn đúng tọa độ kiến thức.
           </p>
         </div>
         <button
           type="button"
           onClick={() => handleAskInIChat(ichatSeedPrompt)}
-          className="rounded-xl bg-amber-400 hover:bg-amber-300 text-blue-950 font-extrabold text-xs md:text-sm px-4 py-2.5 transition cursor-pointer shrink-0"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs md:text-sm px-4 py-2.5 transition cursor-pointer shrink-0"
         >
-          ✨ Hỏi ngay trên iChat →
+          <MessageSquare className="w-4 h-4" />
+          <span>Hỏi ngay trên iChat</span>
+          <ArrowRight className="w-4 h-4" />
         </button>
       </div>
     </div>

@@ -3,6 +3,15 @@
 import { JitsiMeeting } from "@jitsi/react-sdk";
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
+import {
+  BookOpen,
+  Check,
+  Link2,
+  PhoneCall,
+  Radio,
+  Users,
+  Video,
+} from "lucide-react";
 
 interface ChatItem {
   sender: string;
@@ -489,8 +498,8 @@ export default function LiveClassPage() {
 
   return (
     <div className="min-h-screen bg-gray-900 flex flex-col font-sans text-white">
-      {/* THANH HEADER (Giữ nguyên phong cách gốc của Thầy + Nâng cấp chọn chế độ) */}
-      <div className="bg-gray-800 text-white px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shadow-md z-10 border-b border-gray-700">
+      {/* THANH HEADER ĐỒNG BỘ THƯƠNG HIỆU ĐIỂM 10+ */}
+      <div className="bg-gradient-to-r from-[#004f85] via-[#0072bc] to-[#0284c7] text-white px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm z-10 border-b border-sky-700/50">
         <div className="flex items-center gap-3">
           <Link
             href="/"
@@ -530,7 +539,7 @@ export default function LiveClassPage() {
 
         {/* Cụm chuyển đổi giữa Gọi Nhanh PeerJS và Phòng Học Jitsi + Nút Tài liệu */}
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center bg-gray-900 p-1 rounded-xl border border-gray-700">
+          <div className="flex items-center bg-slate-900/40 p-1 rounded-lg border border-white/20">
             <button
               type="button"
               onClick={() => {
@@ -538,13 +547,14 @@ export default function LiveClassPage() {
                 setMode("peerjs");
               }}
               className={
-                "px-3 py-1.5 rounded-lg text-xs font-bold transition " +
+                "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition cursor-pointer " +
                 (mode === "peerjs"
-                  ? "bg-blue-600 text-white shadow"
-                  : "text-gray-400 hover:text-white")
+                  ? "bg-white text-[#005896] shadow-2xs"
+                  : "text-sky-100 hover:text-white")
               }
             >
-              ⚡ Gọi Web-to-Web (1–1 / Nhóm)
+              <Radio className="w-3.5 h-3.5" />
+              <span>Gọi Web-to-Web (1–1 / Nhóm)</span>
             </button>
             <button
               type="button"
@@ -553,39 +563,40 @@ export default function LiveClassPage() {
                 setMode("jitsi");
               }}
               className={
-                "px-3 py-1.5 rounded-lg text-xs font-bold transition " +
+                "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition cursor-pointer " +
                 (mode === "jitsi"
-                  ? "bg-emerald-600 text-white shadow"
-                  : "text-gray-400 hover:text-white")
+                  ? "bg-white text-emerald-700 shadow-2xs"
+                  : "text-sky-100 hover:text-white")
               }
             >
-              🏫 Phòng Học Jitsi (Lớp Lớn)
+              <Users className="w-3.5 h-3.5" />
+              <span>Phòng Học Jitsi (Lớp Lớn)</span>
             </button>
           </div>
 
           <button
             type="button"
             onClick={copyInviteLink}
-            className="bg-indigo-600 hover:bg-indigo-500 text-white px-3.5 py-2 rounded-lg font-bold text-xs transition"
+            className="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 border border-white/25 text-white px-3.5 py-2 rounded-lg font-semibold text-xs transition cursor-pointer"
           >
-            {copiedLink ? "✅ Đã chép Link!" : "🔗 Copy Link Lớp"}
+            {copiedLink ? <Check className="w-3.5 h-3.5" /> : <Link2 className="w-3.5 h-3.5" />}
+            <span>{copiedLink ? "Đã chép Link" : "Copy Link Lớp"}</span>
           </button>
 
-          <a
-            href="https://d10hub.io.vn"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-blue-600 hover:bg-blue-500 text-white px-3.5 py-2 rounded-lg font-bold text-xs transition"
+          <Link
+            href="/tri-thuc"
+            className="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 px-3.5 py-2 rounded-lg font-bold text-xs transition"
           >
-            📚 Tài liệu buổi học
-          </a>
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>Tài liệu buổi học</span>
+          </Link>
         </div>
       </div>
 
       {/* THANH CÔNG CỤ CHỌN LỚP & NÚT GỌI THOẠI / GỌI VIDEO / CÚP MÁY */}
       <div className="bg-gray-800/70 border-b border-gray-700 px-4 md:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs text-gray-300 font-semibold">🏫 Chọn lớp:</span>
+          <span className="text-xs text-slate-300 font-semibold">Chọn lớp:</span>
           <select
             value={roomCode}
             disabled={inCall}
@@ -634,16 +645,18 @@ export default function LiveClassPage() {
                 <button
                   type="button"
                   onClick={() => startCall(false)}
-                  className="bg-green-500 hover:bg-green-600 text-white font-bold px-4 py-2 rounded-lg text-xs md:text-sm shadow transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-lg text-xs md:text-sm shadow transition cursor-pointer"
                 >
-                  📞 Gọi thoại
+                  <PhoneCall className="w-4 h-4" />
+                  <span>Gọi thoại</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => startCall(true)}
-                  className="bg-blue-500 hover:bg-blue-600 text-white font-bold px-4 py-2 rounded-lg text-xs md:text-sm shadow transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 bg-[#0072bc] hover:bg-[#0284c7] text-white font-bold px-4 py-2 rounded-lg text-xs md:text-sm shadow transition cursor-pointer"
                 >
-                  🎥 Gọi video
+                  <Video className="w-4 h-4" />
+                  <span>Gọi video</span>
                 </button>
               </>
             ) : (

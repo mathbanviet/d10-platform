@@ -10,7 +10,7 @@ export default function AboutPage() {
     <div className="min-h-screen bg-[#f4f6f8] font-sans pb-20">
       
       {/* 1. HERO BANNER - TẦM NHÌN & SỨ MỆNH */}
-      <div className="relative bg-blue-700 text-white overflow-hidden">
+      <div className="relative bg-gradient-to-r from-[#005896] via-[#0072bc] to-[#0284c7] text-white overflow-hidden">
         {/* Pattern nền chìm */}
         <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
         
@@ -115,10 +115,10 @@ export default function AboutPage() {
             Gia nhập cộng đồng Điểm 10+ ngay hôm nay để trải nghiệm môi trường học tập trực tuyến chuẩn quốc tế.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Link href="/register" className="bg-yellow-400 text-blue-900 font-bold px-8 py-4 rounded-full hover:bg-yellow-300 transition-colors shadow-lg">
-              Đăng ký tài khoản miễn phí
+            <Link href="/guide" className="bg-amber-400 text-slate-950 font-bold px-8 py-3.5 rounded-lg hover:bg-amber-300 transition-colors shadow-md">
+              Xem hướng dẫn bắt đầu
             </Link>
-            <Link href="/courses" className="bg-transparent border-2 border-white text-white font-bold px-8 py-4 rounded-full hover:bg-white hover:text-blue-600 transition-colors">
+            <Link href="/courses" className="bg-transparent border-2 border-white text-white font-bold px-8 py-3.5 rounded-lg hover:bg-white hover:text-[#0072bc] transition-colors">
               Khám phá Khóa học
             </Link>
           </div>

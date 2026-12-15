@@ -1100,13 +1100,13 @@ export default function CalculatorPage() {
               className={styles.toolIconBtn}
               onClick={() => setLcdTheme((t) => (t === "CLASSIC" ? "HD" : "CLASSIC"))}
             >
-              🖥 {lcdTheme === "CLASSIC" ? "LCD Xanh" : "LCD Sáng"}
+              {lcdTheme === "CLASSIC" ? "LCD Xanh" : "LCD Sáng"}
             </button>
             <button type="button" className={styles.toolIconBtn} onClick={openPopupDisplay}>
-              ⧉ Pop-up
+              Pop-up
             </button>
             <button type="button" className={styles.toolIconBtn} onClick={captureLcdPng}>
-              📷 Chụp
+              Chụp LCD
             </button>
           </div>
 
@@ -1134,7 +1134,7 @@ export default function CalculatorPage() {
                     className={`${styles.skinSegBtn} ${skin === "glass" ? styles.skinSegBtnOn : ""}`}
                     onClick={() => handleSelectSkin("glass")}
                   >
-                    ✨ iFun Huy Pro
+                    iFun Huy Pro
                   </button>
                 </div>
                 <button

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Calculator, MessageSquare } from "lucide-react";
+import PageBanner from "../../components/PageBanner";
 import {
   QUANTUM_MESH_NODES,
   SITE_BASE_URL,
@@ -54,47 +56,41 @@ export default function KnowledgeHubPage() {
   });
 
   return (
-    <div className="min-h-screen bg-slate-50 py-8 px-4 md:px-6">
+    <div className="min-h-screen bg-[#f5f7fa] pb-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: collectionJsonLd }}
       />
 
-      <div className="max-w-7xl mx-auto space-y-6">
-        {/* Hero SEO + AIO */}
-        <section className="rounded-3xl bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white p-6 md:p-8 shadow-lg">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-            <div className="max-w-3xl space-y-2.5">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/15 border border-white/20 px-3 py-1 text-xs font-bold text-amber-300">
-                <span>📚 LƯỚI TRI THỨC MMP 2.0 • CHUẨN SGK KẾT NỐI TRI THỨC</span>
-              </div>
-              <h1 className="text-2xl md:text-4xl font-extrabold tracking-tight">
-                Kho Tri Thức, Bài Mẫu &amp; Thực Hành CAS (Lớp 6–12)
-              </h1>
-              <p className="text-sm md:text-base text-blue-100/90 leading-relaxed">
-                Hệ thống hóa công thức trọng tâm, bài mẫu có lời giải chi tiết, lỗi hay sai khi đi thi
-                — gắn trực tiếp máy tính đại số <strong>CAS huy-990 PRO</strong>, Quiz tự chấm và{" "}
-                <strong>Gia sư AI iChat</strong>.
-              </p>
-            </div>
+      <PageBanner
+        eyebrow="Lưới Tri Thức MMP 2.0 • Chuẩn SGK Kết Nối Tri Thức"
+        title="Kho Tri Thức, Bài Mẫu & Thực Hành CAS (Lớp 6–12)"
+        description="Hệ thống hóa công thức trọng tâm, bài mẫu có lời giải từng bước, lỗi hay sai khi đi thi — gắn trực tiếp máy tính đại số CAS huy-990 PRO, Quiz tự chấm cộng Xu và Gia sư AI iChat."
+        breadcrumbs={[
+          { label: "Trang chủ", href: "/" },
+          { label: "Kho Tri Thức KNTT" },
+        ]}
+        actions={
+          <>
+            <Link
+              href="/ichat"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs md:text-sm px-4 py-2.5 transition"
+            >
+              <MessageSquare className="w-4 h-4" />
+              <span>Hỏi Gia sư AI iChat</span>
+            </Link>
+            <Link
+              href="/calculator"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-xs md:text-sm px-4 py-2.5 transition"
+            >
+              <Calculator className="w-4 h-4" />
+              <span>Mở huy-990 PRO</span>
+            </Link>
+          </>
+        }
+      />
 
-            <div className="flex flex-wrap gap-2.5 shrink-0">
-              <Link
-                href="/ichat"
-                className="rounded-xl bg-amber-400 hover:bg-amber-300 text-blue-950 font-extrabold text-xs md:text-sm px-4 py-2.5 shadow-sm transition"
-              >
-                ✨ Hỏi Gia sư AI iChat
-              </Link>
-              <Link
-                href="/calculator"
-                className="rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-xs md:text-sm px-4 py-2.5 transition"
-              >
-                🧮 Mở huy-990 PRO
-              </Link>
-            </div>
-          </div>
-        </section>
-
+      <div className="max-w-[1350px] mx-auto px-4 pt-6 space-y-6">
         <KnowledgeHubClient items={items} />
       </div>
     </div>

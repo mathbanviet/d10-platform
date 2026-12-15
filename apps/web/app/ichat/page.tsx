@@ -106,15 +106,15 @@ interface MessageMeta {
 }
 
 const SUBJECT_NODES = [
-  { id: "auto", label: "🌐 Tự động", color: "from-indigo-600 to-blue-600" },
-  { id: "toan", label: "📐 Toán", color: "from-blue-600 to-cyan-600" },
-  { id: "vatli", label: "⚡ Vật lí", color: "from-amber-500 to-orange-600" },
-  { id: "hoahoc", label: "🧪 Hóa học", color: "from-emerald-600 to-teal-600" },
-  { id: "sinhhoc", label: "🧬 Sinh học", color: "from-green-600 to-lime-600" },
-  { id: "khtn", label: "🔬 KHTN (6-9)", color: "from-purple-600 to-indigo-600" },
-  { id: "tinhoc", label: "💻 Tin học", color: "from-cyan-600 to-blue-700" },
-  { id: "nguvan", label: "📖 Ngữ văn", color: "from-rose-600 to-pink-600" },
-  { id: "tienganh", label: "🇬🇧 Tiếng Anh", color: "from-sky-600 to-blue-700" },
+  { id: "auto", label: "Tự động", color: "from-[#005896] to-[#0072bc]" },
+  { id: "toan", label: "Toán học", color: "from-[#005896] to-[#0284c7]" },
+  { id: "vatli", label: "Vật lí", color: "from-[#0369a1] to-[#0284c7]" },
+  { id: "hoahoc", label: "Hóa học", color: "from-[#0f766e] to-[#0d9488]" },
+  { id: "sinhhoc", label: "Sinh học", color: "from-[#047857] to-[#059669]" },
+  { id: "khtn", label: "KHTN (6–9)", color: "from-[#1d4ed8] to-[#0284c7]" },
+  { id: "tinhoc", label: "Tin học", color: "from-[#0e7490] to-[#0284c7]" },
+  { id: "nguvan", label: "Ngữ văn", color: "from-[#be123c] to-[#e11d48]" },
+  { id: "tienganh", label: "Tiếng Anh", color: "from-[#0369a1] to-[#1d4ed8]" },
 ];
 
 const GRADE_LIST = [
@@ -387,11 +387,11 @@ export default function IChatPage() {
   const getActiveQuickPrompts = (): string[] => {
     if (selectedSubject === "auto" && selectedGrade === "Giáo sư") {
       return [
-        "👑 Giáo sư (IQ Vô Cực): Giải thích nguyên lý Máy tính lượng tử và Trí tuệ nhân tạo đa vũ trụ từ gốc rễ",
-        "👑 Giáo sư Toán - Lý: Mối liên hệ giữa Giả thuyết Riemann, Số nguyên tố và Mức năng lượng Lượng tử",
-        "👑 Giáo sư Kinh tế & Chiến lược: Phân tích vĩ mô, Lý thuyết Trò chơi (Nash Equilibrium) và ứng dụng thực tiễn",
-        "👑 Giáo sư Y Sinh & Công nghệ: Cơ chế chỉnh sửa gene CRISPR-Cas9 và tương lai công nghệ trường thọ",
-        "👑 Giáo sư Bách khoa: Giải đáp chuyên sâu bất kỳ bài toán Olympic (IMO/IPhO/IChO/IOI) hoặc câu hỏi học thuật nào",
+        "Giáo sư: Giải thích nguyên lý Máy tính lượng tử và Trí tuệ nhân tạo đa vũ trụ từ gốc rễ",
+        "Giáo sư Toán - Lý: Mối liên hệ giữa Giả thuyết Riemann, Số nguyên tố và Mức năng lượng Lượng tử",
+        "Giáo sư Kinh tế & Chiến lược: Phân tích vĩ mô, Lý thuyết Trò chơi (Nash Equilibrium) và ứng dụng thực tiễn",
+        "Giáo sư Y Sinh & Công nghệ: Cơ chế chỉnh sửa gene CRISPR-Cas9 và tương lai công nghệ trường thọ",
+        "Giáo sư Bách khoa: Giải đáp chuyên sâu bất kỳ bài toán Olympic (IMO/IPhO/IChO/IOI) hoặc câu hỏi học thuật nào",
       ];
     }
     if (selectedSubject === "auto") {
@@ -1667,70 +1667,70 @@ export default function IChatPage() {
     SUBJECT_NODES.find((s) => s.id === selectedSubject) || SUBJECT_NODES[0];
 
   return (
-    <div className="min-h-screen bg-[#f4f6f8] font-sans py-4 px-3 md:px-4 flex justify-center">
+    <div className="min-h-screen bg-[#f5f7fa] font-sans py-4 px-3 md:px-4 flex justify-center">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: ICHAT_JSON_LD }}
       />
-      <div className="w-full max-w-5xl bg-white rounded-2xl shadow-xl border border-gray-100 flex flex-col h-[86vh]">
-        {/* HEADER LƯỚI LƯỢNG TỬ + MENU THẢ CHỌN KHỐI LỚP & MODEL */}
-        <div className="bg-gradient-to-r from-blue-800 via-blue-700 to-indigo-700 p-3.5 md:p-4 text-white rounded-t-2xl flex flex-wrap items-center justify-between gap-3 shadow-sm">
+      <div className="w-full max-w-5xl bg-white rounded-xl shadow-md border border-slate-200 flex flex-col h-[84vh]">
+        {/* HEADER ĐỒNG BỘ THƯƠNG HIỆU ĐIỂM 10+ */}
+        <div className="bg-gradient-to-r from-[#005896] via-[#0072bc] to-[#0284c7] p-3.5 md:p-4 text-white rounded-t-xl flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-yellow-400 text-blue-900 rounded-full flex items-center justify-center font-black text-xl shadow-md shrink-0">
-              10<sup className="text-xs -top-2">+</sup>
+            <div className="w-10 h-10 bg-white text-[#0072bc] rounded-lg flex items-center justify-center font-black text-lg shadow-xs shrink-0">
+              10<sup className="text-xs -top-1.5">+</sup>
             </div>
             <div>
               <h1 className="font-bold text-base md:text-lg leading-tight flex items-center gap-2">
-                <span>iChat - Lưới Lượng Tử Đa Vũ Trụ</span>
-                <span className="hidden sm:inline-block text-[11px] bg-yellow-400/20 text-yellow-300 border border-yellow-300/40 px-2 py-0.5 rounded-full font-semibold">
+                <span>iChat — Gia sư AI Điểm 10⁺</span>
+                <span className="hidden sm:inline-block text-[11px] bg-white/15 text-amber-200 border border-white/25 px-2 py-0.5 rounded font-semibold">
                   SGK Kết nối tri thức
                 </span>
               </h1>
-              <p className="text-xs text-blue-100 flex items-center gap-1.5 mt-0.5">
-                <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>{" "}
-                Đang khóa tọa độ: <strong className="text-yellow-300">{currentSubjObj?.label} • {selectedGrade}</strong>
+              <p className="text-xs text-sky-100 flex items-center gap-1.5 mt-0.5">
+                <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
+                <span>
+                  Tọa độ: <strong className="text-white">{currentSubjObj?.label} • {selectedGrade}</strong>
+                </span>
               </p>
             </div>
           </div>
 
-          {/* BỘ ĐIỀU KHIỂN MENU THẢ: CHỌN KHỐI LỚP (6 -> 12) & CẤP ĐỘ TƯ DUY GEMINI */}
+          {/* BỘ ĐIỀU KHIỂN MENU THẢ: CHỌN KHỐI LỚP & MODEL */}
           <div className="flex flex-wrap items-center gap-2">
-            {/* Menu thả chọn Khối lớp 6 -> 12 */}
-            <div className="flex items-center bg-white/15 hover:bg-white/25 border border-white/30 rounded-full px-3 py-1 transition">
-              <span className="text-[11px] text-blue-100 mr-1.5 font-medium">🎓 Khối:</span>
+            <div className="flex items-center bg-white/15 hover:bg-white/25 border border-white/25 rounded-lg px-3 py-1.5 transition">
+              <span className="text-[11px] text-sky-100 mr-1.5 font-medium">Khối:</span>
               <select
                 value={selectedGrade}
                 onChange={(e) => setSelectedGrade(e.target.value)}
                 title="Chọn Khối lớp (Lớp 6 đến Lớp 12)"
-                className="bg-transparent text-yellow-300 text-xs font-extrabold focus:outline-none cursor-pointer"
+                className="bg-transparent text-amber-200 text-xs font-bold focus:outline-none cursor-pointer"
               >
                 {GRADE_LIST.map((g) => (
-                  <option key={g} value={g} className="text-gray-900 font-bold">
-                    {g === "Giáo sư" ? "👑 Giáo sư (IQ Vô Cực)" : g}
+                  <option key={g} value={g} className="text-slate-900 font-semibold">
+                    {g === "Giáo sư" ? "Giáo sư (Chuyên sâu)" : g}
                   </option>
                 ))}
               </select>
             </div>
 
-            {/* Menu thả chọn Model Gemini */}
             <select
               value={selectedModel}
               onChange={(e) => setSelectedModel(e.target.value)}
               title="Chọn cấp độ tư duy Gemini"
-              className="bg-blue-900/70 hover:bg-blue-950 text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-blue-400/40 focus:outline-none cursor-pointer"
+              className="bg-[#004a7c] hover:bg-[#003b63] text-white text-xs font-semibold px-3 py-1.5 rounded-lg border border-white/25 focus:outline-none cursor-pointer"
             >
-              <option value="gemini-3.5-flash-lite">⚡ 3.5 Flash-Lite (Siêu tốc)</option>
-              <option value="gemini-4-hydrogen">✨ 4 Hydrogen (Toàn diện)</option>
-              <option value="gemini-4-neon">🧠 4 Neon (Thông minh nhanh)</option>
-              <option value="gemini-4-carbon">🚀 4 Carbon (Suy luận sâu nhất)</option>
+              <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Siêu tốc)</option>
+              <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (Toàn diện)</option>
+              <option value="gemini-4-neon">Gemini 4 Neon (Thông minh nhanh)</option>
+              <option value="gemini-4-carbon">Gemini 4 Carbon (Suy luận sâu)</option>
             </select>
           </div>
         </div>
 
-        {/* THANH NÚT BẤM CHỌN MÔN HỌC (QUANTUM SUBJECT NODES) */}
-        <div className="px-3.5 py-2.5 bg-slate-50 border-b border-gray-200 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
-          <span className="text-[11px] font-bold text-gray-500 uppercase tracking-wider mr-1 shrink-0">
-            Vũ trụ môn:
+        {/* THANH NÚT BẤM CHỌN MÔN HỌC */}
+        <div className="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
+          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mr-1 shrink-0">
+            Môn học:
           </span>
           {SUBJECT_NODES.map((subj) => {
             const isActive = selectedSubject === subj.id;
@@ -1740,12 +1740,12 @@ export default function IChatPage() {
                 type="button"
                 onClick={() => setSelectedSubject(subj.id)}
                 className={
-                  "px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-150 shrink-0 flex items-center gap-1 " +
+                  "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 shrink-0 cursor-pointer " +
                   (isActive
                     ? "bg-gradient-to-r " +
                       subj.color +
-                      " text-white shadow-md scale-[1.03]"
-                    : "bg-white text-gray-700 border border-gray-200 hover:border-blue-400 hover:text-blue-700")
+                      " text-white shadow-2xs"
+                    : "bg-white text-slate-700 border border-slate-200 hover:border-[#0072bc] hover:text-[#0072bc]")
                 }
               >
                 {subj.label}
@@ -1754,10 +1754,10 @@ export default function IChatPage() {
           })}
         </div>
 
-        {/* THANH GỢI Ý NHANH ĐỘNG THEO ĐÚNG [MÔN HỌC x KHỐI LỚP] */}
-        <div className="px-3.5 py-2 bg-blue-50/60 border-b border-blue-100 flex items-center gap-2 overflow-x-auto whitespace-nowrap">
-          <span className="text-xs font-bold text-blue-900 shrink-0">
-            ⚡ Gợi ý ({selectedGrade}):
+        {/* THANH GỢI Ý NHANH */}
+        <div className="px-3.5 py-2 bg-sky-50/70 border-b border-sky-100 flex items-center gap-2 overflow-x-auto whitespace-nowrap">
+          <span className="text-xs font-bold text-[#005896] shrink-0">
+            Gợi ý ({selectedGrade}):
           </span>
           {activePrompts.map((prompt, index) => (
             <button
@@ -1765,7 +1765,7 @@ export default function IChatPage() {
               type="button"
               onClick={() => handleSend(prompt)}
               disabled={loading}
-              className="text-xs bg-white hover:bg-blue-600 hover:text-white text-blue-800 border border-blue-200 px-3 py-1 rounded-full transition shadow-2xs shrink-0 disabled:opacity-50"
+              className="text-xs bg-white hover:bg-[#0072bc] hover:text-white text-[#005896] border border-sky-200 px-3 py-1 rounded-full transition shrink-0 disabled:opacity-50 cursor-pointer"
             >
               {prompt}
             </button>

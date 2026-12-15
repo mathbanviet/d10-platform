@@ -2,6 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
+  AlertTriangle,
+  BookOpen,
+  CheckCircle2,
+  FileText,
+  GraduationCap,
+  HelpCircle,
+  Link2,
+} from "lucide-react";
+import {
   CourseCatalogNode,
   QUANTUM_MESH_NODES,
   SITE_BASE_URL,
@@ -134,15 +143,16 @@ export default async function KnowledgeDetailPage({ params }: PageProps) {
         {isTopic && (
           <>
             {/* Công thức trọng tâm */}
-            <section className="rounded-2xl bg-white border border-slate-200 p-5 md:p-6 shadow-xs space-y-3">
-              <h2 className="text-base md:text-lg font-extrabold text-slate-900">
-                📐 Công thức &amp; Quy tắc trọng tâm (SGK Kết Nối Tri Thức)
+            <section className="rounded-xl bg-white border border-slate-200 p-5 md:p-6 shadow-2xs space-y-3">
+              <h2 className="text-base md:text-lg font-bold text-slate-900 flex items-center gap-2">
+                <BookOpen className="w-5 h-5 text-[#0072bc] shrink-0" />
+                <span>Công thức &amp; Quy tắc trọng tâm (SGK Kết Nối Tri Thức)</span>
               </h2>
               <ul className="space-y-2">
                 {node.formulaHints.map((formula, idx) => (
                   <li
                     key={`f-${idx}`}
-                    className="rounded-xl bg-blue-50/70 border border-blue-100 px-4 py-2.5 text-sm font-semibold text-blue-950"
+                    className="rounded-lg bg-sky-50/70 border border-sky-100 px-4 py-2.5 text-sm font-semibold text-slate-900"
                   >
                     {formula}
                   </li>
@@ -152,11 +162,12 @@ export default async function KnowledgeDetailPage({ params }: PageProps) {
 
             {/* Ví dụ mẫu có lời giải chi tiết */}
             {node.workedExample && (
-              <section className="rounded-2xl bg-white border border-slate-200 p-5 md:p-6 shadow-xs space-y-3">
-                <h2 className="text-base md:text-lg font-extrabold text-slate-900">
-                  📝 Ví dụ mẫu &amp; Hướng dẫn giải từng bước
+              <section className="rounded-xl bg-white border border-slate-200 p-5 md:p-6 shadow-2xs space-y-3">
+                <h2 className="text-base md:text-lg font-bold text-slate-900 flex items-center gap-2">
+                  <FileText className="w-5 h-5 text-[#0072bc] shrink-0" />
+                  <span>Ví dụ mẫu &amp; Hướng dẫn giải từng bước</span>
                 </h2>
-                <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm font-bold text-slate-900">
+                <div className="rounded-lg bg-slate-50 border border-slate-200 p-4 text-sm font-bold text-slate-900">
                   Đề bài: {node.workedExample.problem}
                 </div>
                 <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700 leading-relaxed">
@@ -164,16 +175,18 @@ export default async function KnowledgeDetailPage({ params }: PageProps) {
                     <li key={`s-${idx}`}>{step}</li>
                   ))}
                 </ol>
-                <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-2.5 text-sm font-bold text-emerald-900">
-                  ✓ Kết luận: {node.workedExample.finalAnswer}
+                <div className="rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-2.5 text-sm font-bold text-emerald-900 flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Kết luận: {node.workedExample.finalAnswer}</span>
                 </div>
               </section>
             )}
 
             {/* Lỗi học sinh hay sai */}
-            <section className="rounded-2xl bg-amber-50/70 border border-amber-200 p-5 md:p-6 space-y-2.5">
-              <h2 className="text-base font-extrabold text-amber-950">
-                ⚠️ Lỗi học sinh hay gặp khi làm bài kiểm tra
+            <section className="rounded-xl bg-amber-50/70 border border-amber-200 p-5 md:p-6 space-y-2.5">
+              <h2 className="text-base font-bold text-amber-950 flex items-center gap-2">
+                <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
+                <span>Lỗi học sinh hay gặp khi làm bài kiểm tra</span>
               </h2>
               <ul className="list-disc pl-5 space-y-1.5 text-sm text-amber-950/90">
                 {node.pitfalls.map((pitfall, idx) => (
@@ -186,9 +199,10 @@ export default async function KnowledgeDetailPage({ params }: PageProps) {
 
         {/* Phần nội dung chi tiết cho nút Course */}
         {isCourse && (
-          <section className="rounded-2xl bg-white border border-slate-200 p-5 md:p-6 shadow-xs space-y-3">
-            <h2 className="text-base md:text-lg font-extrabold text-slate-900">
-              🎓 Điểm nổi bật của lộ trình chính thức
+          <section className="rounded-xl bg-white border border-slate-200 p-5 md:p-6 shadow-2xs space-y-3">
+            <h2 className="text-base md:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <GraduationCap className="w-5 h-5 text-[#0072bc] shrink-0" />
+              <span>Điểm nổi bật của lộ trình chính thức</span>
             </h2>
             <p className="text-sm text-slate-600">
               <strong>Đối tượng:</strong> {node.targetAudience} •{" "}
@@ -211,15 +225,16 @@ export default async function KnowledgeDetailPage({ params }: PageProps) {
 
         {/* FAQ chuẩn Schema.org */}
         {isTopic && node.faqs.length > 0 && (
-          <section className="rounded-2xl bg-white border border-slate-200 p-5 md:p-6 shadow-xs space-y-3">
-            <h2 className="text-base md:text-lg font-extrabold text-slate-900">
-              ❓ Câu hỏi thường gặp (FAQ)
+          <section className="rounded-xl bg-white border border-slate-200 p-5 md:p-6 shadow-2xs space-y-3">
+            <h2 className="text-base md:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <HelpCircle className="w-5 h-5 text-[#0072bc] shrink-0" />
+              <span>Câu hỏi thường gặp (FAQ)</span>
             </h2>
             <div className="space-y-3">
               {node.faqs.map((faq, idx) => (
                 <div
                   key={`faq-${idx}`}
-                  className="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1"
+                  className="rounded-lg bg-slate-50 border border-slate-200 p-4 space-y-1"
                 >
                   <h3 className="text-sm font-bold text-slate-900">{faq.q}</h3>
                   <p className="text-xs md:text-sm text-slate-600 leading-relaxed">
@@ -234,8 +249,9 @@ export default async function KnowledgeDetailPage({ params }: PageProps) {
         {/* Internal linking — Nút tri thức liên quan */}
         <section className="space-y-3 pt-2">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-extrabold text-slate-900">
-              🔗 Chuyên đề liên quan cùng hệ thống
+            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+              <Link2 className="w-4 h-4 text-[#0072bc]" />
+              <span>Chuyên đề liên quan cùng hệ thống</span>
             </h2>
             <Link
               href="/tri-thuc"

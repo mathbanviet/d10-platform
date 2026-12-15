@@ -3,6 +3,23 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
+  BarChart3,
+  CheckCircle2,
+  ClipboardCheck,
+  Clock,
+  Copy,
+  Download,
+  FileEdit,
+  Gamepad2,
+  GraduationCap,
+  Play,
+  ShieldAlert,
+  Sparkles,
+  Target,
+  Trash2,
+} from "lucide-react";
+import PageBanner from "../../components/PageBanner";
+import {
   buildExamCsvReport,
   computeExamAnalytics,
   decodeRoomSharePayload,
@@ -364,81 +381,82 @@ export default function ExamRoomPage() {
   const optionLabels = ["A", "B", "C", "D"] as const;
 
   return (
-    <div className="min-h-screen bg-slate-50 py-6 px-4 md:px-6">
+    <div className="min-h-screen bg-[#f5f7fa] pb-16">
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 rounded-xl bg-slate-900 text-white px-4 py-3 text-xs md:text-sm font-bold shadow-xl border border-slate-700 max-w-sm">
+        <div className="fixed bottom-5 right-5 z-50 rounded-xl bg-slate-900 text-white px-4 py-3 text-xs md:text-sm font-semibold shadow-xl border border-slate-700 max-w-sm">
           {toast}
         </div>
       )}
 
-      <div className="max-w-6xl mx-auto space-y-6">
-        {/* Hero Header */}
-        <div className="rounded-3xl bg-gradient-to-r from-indigo-900 via-blue-800 to-cyan-800 p-6 md:p-7 text-white shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/15 border border-white/20 px-3 py-1 text-[11px] font-bold text-amber-300">
-              <span>🏫 PHÒNG THI MÃ 6 SỐ • CHẤM TỰ ĐỘNG &amp; CHẨN ĐOÁN LỖ HỔNG</span>
-            </div>
-            <h1 className="text-2xl md:text-3xl font-extrabold">
-              Phòng Thi Trực Tuyến Điểm 10⁺ (Giáo Viên &amp; Học Sinh)
-            </h1>
-            <p className="text-xs md:text-sm text-blue-100 max-w-2xl">
-              Giáo viên tạo đề trong 10 giây (từ ngân hàng SGK KNTT hoặc dán văn bản kiểu Azota),
-              phát mã 6 số &amp; link gửi nhóm lớp, tự chấm điểm, thống kê câu sai nhiều nhất và xuất Excel.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
+      <PageBanner
+        eyebrow="Khảo thí trực tuyến • Chấm tự động ACID"
+        title="Phòng Thi Mã 6 Số (Giáo Viên & Học Sinh)"
+        description="Giáo viên tạo đề trong 10 giây từ ngân hàng SGK KNTT hoặc dán văn bản kiểu Azota, phát mã 6 số & link gửi lớp, tự chấm điểm, thống kê câu sai và xuất Excel CSV."
+        breadcrumbs={[
+          { label: "Trang chủ", href: "/" },
+          { label: "Phòng luyện", href: "/practice" },
+          { label: "Phòng thi 6 số" },
+        ]}
+        actions={
+          <>
             <Link
               href="/practice"
-              className="rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 px-3.5 py-2 text-xs font-bold transition"
+              className="rounded-lg bg-white/15 hover:bg-white/25 border border-white/30 px-3.5 py-2 text-xs font-semibold transition"
             >
-              ← Phòng tự luyện
+              Phòng tự luyện
             </Link>
             <Link
               href="/schooli-os?app=d10-games"
-              className="rounded-xl bg-amber-400 hover:bg-amber-300 text-blue-950 px-3.5 py-2 text-xs font-extrabold transition"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 px-3.5 py-2 text-xs font-bold transition"
             >
-              🎮 Ví Games D10hub
+              <Gamepad2 className="w-4 h-4" />
+              <span>Ví Games D10hub</span>
             </Link>
-          </div>
-        </div>
+          </>
+        }
+      />
 
+      <div className="max-w-6xl mx-auto px-4 pt-6 space-y-6">
         {/* 3 Main Tabs */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-2xs">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-white p-1.5 rounded-xl border border-slate-200 shadow-2xs">
           <button
             type="button"
             onClick={() => setActiveTab("student")}
             className={
-              "py-2.5 px-4 rounded-xl text-xs md:text-sm font-extrabold transition cursor-pointer " +
+              "py-2.5 px-4 rounded-lg text-xs md:text-sm font-bold transition cursor-pointer inline-flex items-center justify-center gap-2 " +
               (activeTab === "student"
-                ? "bg-blue-600 text-white shadow-sm"
+                ? "bg-[#0072bc] text-white shadow-2xs"
                 : "text-slate-600 hover:bg-slate-100")
             }
           >
-            🎒 Học sinh vào thi (Mã 6 số)
+            <GraduationCap className="w-4 h-4" />
+            <span>Học sinh vào thi (Mã 6 số)</span>
           </button>
           <button
             type="button"
             onClick={() => setActiveTab("teacher")}
             className={
-              "py-2.5 px-4 rounded-xl text-xs md:text-sm font-extrabold transition cursor-pointer " +
+              "py-2.5 px-4 rounded-lg text-xs md:text-sm font-bold transition cursor-pointer inline-flex items-center justify-center gap-2 " +
               (activeTab === "teacher"
-                ? "bg-indigo-600 text-white shadow-sm"
+                ? "bg-[#0072bc] text-white shadow-2xs"
                 : "text-slate-600 hover:bg-slate-100")
             }
           >
-            👩‍🏫 Giáo viên tạo đề &amp; mở phòng
+            <FileEdit className="w-4 h-4" />
+            <span>Giáo viên tạo đề &amp; mở phòng</span>
           </button>
           <button
             type="button"
             onClick={() => setActiveTab("report")}
             className={
-              "py-2.5 px-4 rounded-xl text-xs md:text-sm font-extrabold transition cursor-pointer " +
+              "py-2.5 px-4 rounded-lg text-xs md:text-sm font-bold transition cursor-pointer inline-flex items-center justify-center gap-2 " +
               (activeTab === "report"
-                ? "bg-emerald-600 text-white shadow-sm"
+                ? "bg-emerald-600 text-white shadow-2xs"
                 : "text-slate-600 hover:bg-slate-100")
             }
           >
-            📊 Báo cáo lớp &amp; Xuất Excel
+            <BarChart3 className="w-4 h-4" />
+            <span>Báo cáo lớp &amp; Xuất Excel</span>
           </button>
         </div>
 
@@ -580,17 +598,19 @@ export default function ExamRoomPage() {
                       </div>
 
                       {activeRoom.antiCheatTabAlert && (
-                        <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
-                          🛡️ Phòng thi đang bật chế độ ghi nhận số lần chuyển tab trình duyệt.
+                        <p className="flex items-center gap-2 text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                          <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0" />
+                          <span>Phòng thi đang bật chế độ ghi nhận số lần chuyển tab trình duyệt.</span>
                         </p>
                       )}
 
                       <button
                         type="button"
                         onClick={handleStartExam}
-                        className="w-full rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-3 text-sm shadow-sm transition cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#0072bc] hover:bg-[#005896] text-white font-bold py-3 text-sm shadow-2xs transition cursor-pointer"
                       >
-                        🚀 Bắt đầu làm bài ngay
+                        <Play className="w-4 h-4" />
+                        <span>Bắt đầu làm bài ngay</span>
                       </button>
                     </>
                   ) : (
@@ -627,13 +647,14 @@ export default function ExamRoomPage() {
                   <div className="flex items-center gap-3">
                     <div
                       className={
-                        "rounded-xl px-3.5 py-1.5 font-mono text-lg font-black " +
+                        "inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 font-mono text-lg font-black " +
                         (secondsLeft < 60
                           ? "bg-rose-100 text-rose-700 animate-pulse"
-                          : "bg-blue-50 text-blue-700")
+                          : "bg-sky-50 text-[#0072bc]")
                       }
                     >
-                      ⏱ {formatTimer(secondsLeft)}
+                      <Clock className="w-4 h-4" />
+                      <span>{formatTimer(secondsLeft)}</span>
                     </div>
                     <button
                       type="button"
@@ -982,16 +1003,18 @@ export default function ExamRoomPage() {
                   <button
                     type="button"
                     onClick={handleParseAzota}
-                    className="rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs px-4 py-2 transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#0072bc] hover:bg-[#005896] text-white font-bold text-xs px-4 py-2 transition cursor-pointer"
                   >
-                    ⚡ Tách &amp; thêm câu hỏi
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Tách &amp; thêm câu hỏi</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setQuestions([])}
-                    className="rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs px-3 py-2 transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs px-3 py-2 transition cursor-pointer"
                   >
-                    Xóa toàn bộ câu hiện tại
+                    <Trash2 className="w-3.5 h-3.5" />
+                    <span>Xóa toàn bộ câu hiện tại</span>
                   </button>
                 </div>
               </div>
@@ -1016,9 +1039,10 @@ export default function ExamRoomPage() {
                     <button
                       type="button"
                       onClick={() => void handleCopyShareLink(publishedRoom)}
-                      className="flex-1 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-3 py-2 transition cursor-pointer"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs px-3 py-2 transition cursor-pointer"
                     >
-                      📋 Copy link gửi Zalo/Lớp
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>Copy link gửi Zalo/Lớp</span>
                     </button>
                     <button
                       type="button"
@@ -1027,25 +1051,26 @@ export default function ExamRoomPage() {
                         setJoinCode(publishedRoom.code);
                         setActiveTab("student");
                       }}
-                      className="rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold text-xs px-3 py-2 transition cursor-pointer"
+                      className="rounded-lg bg-white/20 hover:bg-white/30 text-white font-bold text-xs px-3 py-2 transition cursor-pointer"
                     >
-                      Thi thử →
+                      Thi thử &rarr;
                     </button>
                   </div>
                 </div>
               )}
 
-              <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs space-y-3">
+              <div className="rounded-xl bg-white border border-slate-200 p-5 shadow-2xs space-y-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-base font-extrabold text-slate-900">
+                  <h2 className="text-base font-bold text-slate-900">
                     Đề hiện tại ({questions.length} câu)
                   </h2>
                   <button
                     type="button"
                     onClick={() => void handlePublishRoom()}
-                    className="rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs px-4 py-2 shadow-sm transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#0072bc] hover:bg-[#005896] text-white font-bold text-xs px-4 py-2 shadow-2xs transition cursor-pointer"
                   >
-                    🚀 Phát hành mã 6 số
+                    <ClipboardCheck className="w-3.5 h-3.5" />
+                    <span>Phát hành mã 6 số</span>
                   </button>
                 </div>
 
@@ -1126,17 +1151,19 @@ export default function ExamRoomPage() {
                   <button
                     type="button"
                     onClick={() => void handleCopyShareLink(reportRoom)}
-                    className="rounded-xl bg-blue-50 border border-blue-200 text-blue-700 hover:bg-blue-100 font-bold text-xs px-3.5 py-2 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-sky-50 border border-sky-200 text-[#005896] hover:bg-sky-100 font-bold text-xs px-3.5 py-2 cursor-pointer"
                   >
-                    📋 Copy link phòng
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>Copy link phòng</span>
                   </button>
                   <button
                     type="button"
                     onClick={handleDownloadCsv}
                     disabled={reportSubmissions.length === 0}
-                    className="rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white font-bold text-xs px-4 py-2 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white font-bold text-xs px-4 py-2 cursor-pointer"
                   >
-                    📥 Xuất bảng điểm Excel (CSV)
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Xuất bảng điểm Excel (CSV)</span>
                   </button>
                 </div>
               )}
@@ -1187,9 +1214,10 @@ export default function ExamRoomPage() {
                 </div>
 
                 {/* Top câu học sinh sai nhiều nhất (Chẩn đoán lỗ hổng) */}
-                <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs space-y-3">
-                  <h2 className="text-base font-extrabold text-slate-900">
-                    🎯 Chẩn đoán lỗ hổng — Câu hỏi học sinh sai nhiều nhất
+                <div className="rounded-xl bg-white border border-slate-200 p-5 shadow-2xs space-y-3">
+                  <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                    <Target className="w-5 h-5 text-[#0072bc]" />
+                    <span>Chẩn đoán lỗ hổng — Câu hỏi học sinh sai nhiều nhất</span>
                   </h2>
                   <div className="space-y-2.5">
                     {analytics.hardestQuestions.slice(0, 5).map((stat) => (
@@ -1230,9 +1258,10 @@ export default function ExamRoomPage() {
                 </div>
 
                 {/* Bảng danh sách học sinh đã nộp */}
-                <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs overflow-x-auto">
-                  <h2 className="text-base font-extrabold text-slate-900 mb-3">
-                    📋 Bảng điểm chi tiết ({reportSubmissions.length} học sinh)
+                <div className="rounded-xl bg-white border border-slate-200 p-5 shadow-2xs overflow-x-auto">
+                  <h2 className="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                    <span>Bảng điểm chi tiết ({reportSubmissions.length} học sinh)</span>
                   </h2>
                   <table className="w-full text-left text-xs md:text-sm border-collapse">
                     <thead>
