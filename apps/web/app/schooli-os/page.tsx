@@ -142,6 +142,28 @@ export default function SchooliOSPage() {
     return d10GameStore.subscribe(syncGame);
   }, []);
 
+  // Mở thẳng ứng dụng con khi truy cập qua ?app=d10-games (hoặc bất kỳ app id nào trong Schooli OS)
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const appParam = params.get("app")?.trim();
+      if (!appParam) return;
+      const targetApp = OS_APPS.find(
+        (a) => a.id === appParam || a.builtinId === appParam
+      );
+      if (targetApp) {
+        setIsLocked(false);
+        setOpenFolder(null);
+        setActiveApp(targetApp);
+        if (targetApp.builtinId === "d10-games") {
+          setIsExpandedShell(true);
+        }
+      }
+    } catch {
+      // Bỏ qua nếu URL không hợp lệ
+    }
+  }, []);
+
   // Đồng hồ
   const [timeText, setTimeText] = useState<string>("09:41");
   const [dateText, setDateText] = useState<string>("Thứ Năm, 10 tháng 12");

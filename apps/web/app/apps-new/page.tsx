@@ -21,6 +21,8 @@ import {
   Zap,
   CheckCircle2,
   LockOpen,
+  Smartphone,
+  Gamepad2,
 } from "lucide-react";
 
 interface AppItem {
@@ -38,6 +40,34 @@ interface AppItem {
 }
 
 const D10_APPS: AppItem[] = [
+  {
+    id: "schooli-os",
+    title: "Schooli OS — Siêu Ứng Dụng Điểm 10+",
+    subtitle:
+      "Điện thoại học tập thông minh ngay trên trình duyệt: tích hợp trọn bộ LMS, hệ sinh thái Dược – Y tế Pharma HIS/POS, Pomodoro & cài PWA/APK/iOS.",
+    category: "life",
+    badge: "Siêu ứng dụng",
+    badgeColor: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+    href: "/schooli-os",
+    status: "ready",
+    icon: <Smartphone className="w-7 h-7 text-emerald-400" />,
+    gradient: "from-emerald-600/25 via-teal-500/15 to-slate-900",
+    features: ["iFun 19 Huy Pro", "Pharma HIS/POS", "Cài PWA / APK / iOS", "Tất cả trong 1"],
+  },
+  {
+    id: "d10-games-hub",
+    title: "Games D10hub — D10 Game Center (6 Game)",
+    subtitle:
+      "6 game HTML5 toàn màn hình cực cuốn (D10 Arena MOBA, Royale, Squad Ops, Crush, Craft, Studio) kèm Season Pass, 1 Ví chung & Phòng mã 6 số.",
+    category: "social",
+    badge: "HOT · 6 Game",
+    badgeColor: "bg-amber-500/25 text-amber-300 border-amber-400/50",
+    href: "/schooli-os?app=d10-games",
+    status: "ready",
+    icon: <Gamepad2 className="w-7 h-7 text-amber-400" />,
+    gradient: "from-violet-600/25 via-fuchsia-500/15 to-slate-900",
+    features: ["D10 Arena & Royale", "6 Game toàn màn hình", "Season Pass & Ví chung", "Không Pay-to-Win"],
+  },
   {
     id: "huy-990-pro",
     title: "Máy Tính Khoa Học huy-990 PRO",
@@ -89,7 +119,7 @@ const D10_APPS: AppItem[] = [
     status: "ready",
     icon: <Sparkles className="w-7 h-7 text-amber-400" />,
     gradient: "from-blue-600/20 via-indigo-500/10 to-slate-900",
-    features: ["Chuẩn SGK 6-12", "Vẽ đồ thị & Hình học", "Giải chi tiết", "Gemini 3.8 / Argon"],
+    features: ["Chuẩn SGK 6-12", "Vẽ đồ thị & Hình học", "CAS xác thực", "Gemini 4 + MMP 2.0"],
   },
   {
     id: "canva-capcut-edu",
@@ -228,7 +258,7 @@ export default function AppsHubPage() {
               { id: "studio", label: "Camera Studio" },
               { id: "pdf", label: "iLovePDF Công cụ" },
               { id: "media", label: "Sáng tạo Canva/Video" },
-              { id: "social", label: "Giải trí & Lofi" },
+              { id: "social", label: "Games D10hub & Lofi" },
               { id: "life", label: "Học tập & Đời sống" },
             ].map((cat) => (
               <button
