@@ -339,6 +339,50 @@ export function getPresetExamPacks(): ExamPresetPack[] {
         },
       ],
     },
+    {
+      id: "pack-vat-li-thpt-10-12-kntt",
+      title: "Đề tổng ôn Vật lí THPT (Lớp 10–12 KNTT) — Đồng bộ SGK thống nhất từ năm 2026",
+      subject: "Vật lí",
+      grade: "Lớp 10–12",
+      durationMinutes: 15,
+      questions: [
+        {
+          id: "vl1012-1",
+          prompt: "[Vật lí 10] Một vật khối lượng 2 kg chuyển động với tốc độ 4 m/s. Động năng của vật bằng:",
+          options: ["16 J", "8 J", "32 J", "4 J"],
+          correctIndex: 0,
+          explanation: "W_đ = (1/2)·m·v² = 0,5 · 2 · 4² = 16 J.",
+        },
+        {
+          id: "vl1012-2",
+          prompt: "[Vật lí 11] Nguồn điện có suất điện động E = 12 V, r = 1 Ω nối với R = 5 Ω. Cường độ dòng điện I bằng:",
+          options: ["2 A", "2,4 A", "12 A", "1,5 A"],
+          correctIndex: 0,
+          explanation: "I = E / (R + r) = 12 / (5 + 1) = 2 A.",
+        },
+        {
+          id: "vl1012-3",
+          prompt: "[Vật lí 12] Nhiệt lượng cần đun 2 kg nước (c = 4200 J/(kg·K)) tăng thêm 10°C là:",
+          options: ["84 kJ", "42 kJ", "8,4 kJ", "420 kJ"],
+          correctIndex: 0,
+          explanation: "Q = m·c·ΔT = 2 · 4200 · 10 = 84 000 J = 84 kJ.",
+        },
+        {
+          id: "vl1012-4",
+          prompt: "[Vật lí 12] Nén đẳng nhiệt một khối khí lí tưởng từ thể tích 6 lít (áp suất 2 atm) xuống 3 lít. Áp suất mới là:",
+          options: ["4 atm", "1 atm", "3 atm", "6 atm"],
+          correctIndex: 0,
+          explanation: "Định luật Boyle: p₁V₁ = p₂V₂ ⇒ p₂ = (2 · 6) / 3 = 4 atm.",
+        },
+        {
+          id: "vl1012-5",
+          prompt: "[Vật lí 12] Một chất phóng xạ có chu kì bán rã T = 2 ngày. Sau 4 ngày, tỉ lệ số hạt nhân còn lại so với ban đầu là:",
+          options: ["25%", "50%", "12,5%", "75%"],
+          correctIndex: 0,
+          explanation: "N / N₀ = 2^(-t/T) = 2^(-4/2) = 1/4 = 25%.",
+        },
+      ],
+    },
   ];
 }
 

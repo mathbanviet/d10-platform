@@ -10,6 +10,7 @@ import {
 } from "./khtnDriveCatalog";
 import { MATH_THCS_DRIVE_CATALOG } from "./mathThcsDriveCatalog";
 import { MATH_THPT_DRIVE_CATALOG } from "./mathThptDriveCatalog";
+import { PHYSICS_THPT_DRIVE_CATALOG } from "./physicsThptDriveCatalog";
 
 // ============================================================================
 // MMP 2.0 KNOWLEDGE MESH & GENERATIVE UI TYPES (DATA-FIRST + OOP)
@@ -793,6 +794,7 @@ export const QUANTUM_MESH_NODES: readonly BaseQuantumNode[] = [
         a: "Luôn đổi mA sang A (chia 1000), kΩ sang Ω (nhân 1000), phút sang giây trước khi thay vào P = U·I hay Q = I²Rt.",
       },
     ],
+    driveResources: PHYSICS_THPT_DRIVE_CATALOG["11"].resources,
   }),
 
   new SubjectTopicNode({
@@ -1633,6 +1635,198 @@ export const QUANTUM_MESH_NODES: readonly BaseQuantumNode[] = [
       explanation: "Áp dụng công thức P(A|B) = P(A ∩ B) / P(B) = 0,2 / 0,5 = 0,4.",
       followUpPrompt:
         "Cho mình 1 bài toán ứng dụng công thức Bayes (xét nghiệm y tế hoặc 2 phân xưởng sản xuất) chuẩn đề thi THPT 2026 kèm sơ đồ cây.",
+    },
+  }),
+
+  // ==================== BỔ SUNG CHUYÊN ĐỀ VẬT LÍ THPT 10–12 TỪ KHO VAT_LI_THPT_SGK_SBT ====================
+  new SubjectTopicNode({
+    id: "phys-10-dong-luc-hoc-newton-nang-luong",
+    subject: "Vật lí",
+    grades: ["10"],
+    title: "Vật lí 10 KNTT: Động học, 3 Định luật Newton, Công – Cơ năng & Bảo toàn Động lượng",
+    summary:
+      "Hệ thống hóa 4 mạch lõi Vật lí Lớp 10 thống nhất từ năm 2026: Chuyển động thẳng biến đổi đều – Rơi tự do – Ném ngang, 3 Định luật Newton & Hợp lực, Công – Công suất – Định luật bảo toàn Cơ năng, và Động lượng – Va chạm.",
+    keywords: [
+      "vat li 10",
+      "dinh luat newton",
+      "chuyen dong bien doi deu",
+      "roi tu do",
+      "nem ngang",
+      "dong nang",
+      "the nang",
+      "bao toan co nang",
+      "dong luong",
+      "cong suat",
+    ],
+    formulaHints: [
+      "Chuyển động biến đổi đều: v = v₀ + a·t; d = v₀·t + (1/2)a·t²; v² - v₀² = 2a·d",
+      "Định luật II Newton: F⃗_hl = m·a⃗; Lực ma sát trượt: F_ms = μ·N",
+      "Cơ năng & Động lượng: W = W_đ + W_t = (1/2)mv² + mgh; p⃗ = m·v⃗ (bảo toàn trong hệ kín)",
+    ],
+    pitfalls: [
+      "Quên chọn chiều dương trước khi chiếu phương trình vectơ F⃗_hl = m·a⃗ nên sai dấu gia tốc hoặc lực ma sát",
+      "Nhầm độ dịch chuyển d (đại lượng vectơ có dấu) với quãng đường s (luôn dương) khi vật đổi chiều chuyển động",
+    ],
+    workedExample: {
+      problem:
+        "Một vật khối lượng m = 2 kg đang đứng yên trên mặt phẳng ngang không ma sát chịu tác dụng của lực kéo ngang F = 6 N. Tính gia tốc của vật và quãng đường vật đi được sau t = 4 s.",
+      steps: [
+        "Áp dụng định luật II Newton theo phương ngang: a = F / m = 6 / 2 = 3 (m/s²).",
+        "Vì vật bắt đầu từ trạng thái đứng yên (v₀ = 0), quãng đường sau 4 s là: s = (1/2)·a·t² = 0,5 · 3 · 4² = 24 (m).",
+      ],
+      finalAnswer: "a = 3 m/s² và s = 24 m.",
+    },
+    faqs: [
+      {
+        q: "Khi nào cơ năng của vật được bảo toàn?",
+        a: "Cơ năng W = W_đ + W_t được bảo toàn khi vật chỉ chịu tác dụng của lực bảo toàn (như trọng lực, lực đàn hồi) và bỏ qua mọi lực cản, lực ma sát.",
+      },
+    ],
+    driveResources: PHYSICS_THPT_DRIVE_CATALOG["10"].resources,
+    huy990Guide: {
+      title: "Giải nhanh phương trình động học & đổi đơn vị SI trên huy-990 PRO",
+      modeName: "Vật lí & Hằng số SI (g = 9,8 m/s²)",
+      keys: ["MODE", "VẬT LÍ", "Chọn hằng số g / Đổi km/h ↔ m/s", "="],
+      tip: "Nhớ đổi vận tốc từ km/h sang m/s (chia 3,6) và khối lượng từ gam sang kg (chia 1000) trước khi tính động năng.",
+      calculatorHref: "/calculator",
+    },
+    quiz: {
+      question:
+        "Một vật khối lượng 2 kg chuyển động với tốc độ 4 m/s. Động năng của vật bằng:",
+      options: ["16 J", "8 J", "32 J", "4 J"],
+      correctIndex: 0,
+      explanation: "W_đ = (1/2)·m·v² = 0,5 · 2 · 4² = 16 (J).",
+      followUpPrompt:
+        "Cho mình 2 bài tập Vật lí 10 KNTT về Định luật II Newton trên mặt phẳng nghiêng và Bảo toàn cơ năng có lời giải từng bước.",
+    },
+  }),
+
+  new SubjectTopicNode({
+    id: "phys-11-dao-dong-song-dien-truong",
+    subject: "Vật lí",
+    grades: ["11", "12"],
+    title: "Vật lí 11 KNTT: Dao động điều hòa, Sóng cơ – Giao thoa, Điện trường & Mạch điện",
+    summary:
+      "Trọn bộ kiến thức lõi Vật lí Lớp 11 thống nhất từ năm 2026: Dao động điều hòa & Năng lượng dao động, Sóng ngang/dọc – Giao thoa sóng ánh sáng (Young) – Sóng dừng, Định luật Coulomb – Điện trường – Tụ điện, và Nguồn điện – Định luật Ohm toàn mạch.",
+    keywords: [
+      "vat li 11",
+      "dao dong dieu hoa",
+      "con lac lo xo",
+      "song co",
+      "giao thoa song",
+      "song dung",
+      "thi nghiem young",
+      "dinh luat coulomb",
+      "dien truong",
+      "tu dien",
+      "suat dien dong",
+    ],
+    formulaHints: [
+      "Dao động điều hòa: x = A·cos(ωt + φ); ω = 2π/T = 2πf; A² = x² + (v/ω)²",
+      "Sóng & Giao thoa Young: λ = v·T = v/f; khoảng vân i = (λ·D)/a",
+      "Điện trường & Toàn mạch: F = k·|q₁q₂|/(ε·r²); E = U/d; I = E / (R_N + r)",
+    ],
+    pitfalls: [
+      "Nhầm tần số góc ω (rad/s) với tần số f (Hz) hoặc quên đổi đơn vị li độ x từ cm sang m khi tính cơ năng W = (1/2)mω²A²",
+      "Đổi sai đơn vị bước sóng λ (μm = 10⁻⁶ m), khoảng cách khe a (mm = 10⁻³ m) trong công thức khoảng vân i = λD/a",
+    ],
+    workedExample: {
+      problem:
+        "Trong thí nghiệm Young về giao thoa ánh sáng, hai khe cách nhau a = 1 mm, màn quan sát cách mặt phẳng hai khe D = 2 m, ánh sáng đơn sắc có bước sóng λ = 0,6 μm. Tính khoảng vân giao thoa i.",
+      steps: [
+        "Đổi đơn vị chuẩn SI: a = 1 mm = 10⁻³ m; D = 2 m; λ = 0,6 μm = 0,6 · 10⁻⁶ m.",
+        "Áp dụng công thức khoảng vân: i = (λ · D) / a = (0,6 · 10⁻⁶ · 2) / 10⁻³ = 1,2 · 10⁻³ (m) = 1,2 mm.",
+      ],
+      finalAnswer: "Khoảng vân i = 1,2 mm.",
+    },
+    faqs: [
+      {
+        q: "Mẹo tính nhanh khoảng vân i mà không cần đổi sang mét là gì?",
+        a: "Khi λ tính bằng μm, D tính bằng m và a tính bằng mm thì công thức i = (λ · D) / a cho ra kết quả trực tiếp theo đơn vị mm!",
+      },
+    ],
+    driveResources: PHYSICS_THPT_DRIVE_CATALOG["11"].resources,
+    huy990Guide: {
+      title: "Tính sóng giao thoa & dao động lượng giác trên huy-990 PRO",
+      modeName: "RAD & Vật lí (Hằng số k, c)",
+      keys: ["SHIFT", "SETUP → RAD", "MODE VẬT LÍ", "Nhập λ, D, a"],
+      tip: "Trong bài toán pha dao động ωt + φ (chứa π), luôn để máy ở chế độ RAD.",
+      calculatorHref: "/calculator",
+    },
+    quiz: {
+      question:
+        "Một nguồn điện có suất điện động E = 12 V, điện trở trong r = 1 Ω nối với mạch ngoài R = 5 Ω. Cường độ dòng điện trong mạch là:",
+      options: ["2 A", "2,4 A", "12 A", "1,5 A"],
+      correctIndex: 0,
+      explanation: "Áp dụng định luật Ohm toàn mạch: I = E / (R + r) = 12 / (5 + 1) = 2 (A).",
+      followUpPrompt:
+        "Cho mình 2 bài tập Vật lí 11 KNTT: 1 bài viết phương trình dao động điều hòa và 1 bài giao thoa sóng dừng/Young có lời giải chi tiết.",
+    },
+  }),
+
+  new SubjectTopicNode({
+    id: "phys-12-nhiet-khi-tu-truong-hat-nhan",
+    subject: "Vật lí",
+    grades: ["12"],
+    title: "Vật lí 12 KNTT: Vật lí nhiệt, Khí lí tưởng, Từ trường & Vật lí Hạt nhân",
+    summary:
+      "Trọn bộ 4 chương trọng tâm 100% cấu trúc đề thi Tốt nghiệp THPT từ năm 2026: Nội năng & Nhiệt dung riêng – Nhiệt nóng chảy/hóa hơi, Phương trình trạng thái khí lí tưởng pV = nRT, Từ trường – Lực từ – Cảm ứng điện từ (Faraday), và Năng lượng liên kết – Phóng xạ hạt nhân.",
+    keywords: [
+      "vat li 12",
+      "vat li nhiet",
+      "noi nang",
+      "nhiet dung rieng",
+      "nhiet nong chay",
+      "khi li tuong",
+      "boyle",
+      "charles",
+      "tu truong",
+      "cam ung dien tu",
+      "tu thong",
+      "hat nhan",
+      "phong xa",
+      "chu ki ban ra",
+    ],
+    formulaHints: [
+      "Vật lí nhiệt: ΔU = A + Q; Q = m·c·ΔT; Q_nc = λ·m; Q_hh = L·m; T(K) = t(°C) + 273",
+      "Khí lí tưởng: p·V / T = hằng số; p·V = n·R·T (R = 8,31 J/(mol·K)); p = (1/3)μ·m·v̄²",
+      "Từ trường & Hạt nhân: Φ = B·S·cos α; e_c = -ΔΦ/Δt; ΔE = Δm·c²; N(t) = N₀·2^(-t/T)",
+    ],
+    pitfalls: [
+      "Quên đổi nhiệt độ từ độ C sang Kelvin (T = t + 273) khi áp dụng phương trình trạng thái khí lí tưởng pV/T = const",
+      "Nhầm góc α trong công thức từ thông Φ = BScos α (α là góc giữa vectơ cảm ứng từ B⃗ và vectơ PHÁP TUYẾN n⃗ của mặt phẳng khung dây, không phải góc với mặt phẳng khung)",
+    ],
+    workedExample: {
+      problem:
+        "Một lượng khí lí tưởng ở nhiệt độ 27°C có thể tích 6 lít và áp suất 2 atm. Nén đẳng nhiệt lượng khí này để thể tích giảm còn 3 lít. Tính áp suất mới của khối khí.",
+      steps: [
+        "Vì quá trình là đẳng nhiệt (T = 27 + 273 = 300 K không đổi), áp dụng định luật Boyle: p₁·V₁ = p₂·V₂.",
+        "Thay số: 2 · 6 = p₂ · 3 ⇒ p₂ = 12 / 3 = 4 (atm).",
+      ],
+      finalAnswer: "Áp suất mới p₂ = 4 atm.",
+    },
+    faqs: [
+      {
+        q: "Quy ước dấu của định luật I Nhiệt động lực học ΔU = A + Q trong SGK Vật lí 12 mới là gì?",
+        a: "Q > 0: vật nhận nhiệt lượng; Q < 0: vật truyền nhiệt lượng; A > 0: vật nhận công; A < 0: vật thực hiện công.",
+      },
+    ],
+    driveResources: PHYSICS_THPT_DRIVE_CATALOG["12"].resources,
+    huy990Guide: {
+      title: "Tính nhanh hằng số R, k_B, tốc độ ánh sáng c & phóng xạ trên huy-990 PRO",
+      modeName: "Vật lí 12 (Hằng số khí & Hạt nhân)",
+      keys: ["MODE", "VẬT LÍ", "Chọn R = 8,31 / u·c² = 931,5 MeV", "Tính toán"],
+      tip: "Trong bài toán năng lượng liên kết hạt nhân, dùng ngay 1 u·c² ≈ 931,5 MeV để bấm cực nhanh.",
+      calculatorHref: "/calculator",
+    },
+    quiz: {
+      question:
+        "Nhiệt lượng cần cung cấp để đun nóng 2 kg nước (c = 4200 J/(kg·K)) tăng thêm 10°C là:",
+      options: ["84 kJ", "42 kJ", "8,4 kJ", "420 kJ"],
+      correctIndex: 0,
+      explanation: "Q = m·c·ΔT = 2 · 4200 · 10 = 84 000 J = 84 kJ.",
+      followUpPrompt:
+        "Cho mình 1 đề ôn 3 câu Vật lí 12 chuẩn cấu trúc THPT 2026 gồm: 1 câu Khí lí tưởng, 1 câu Từ thông – Cảm ứng điện từ và 1 câu Chu kì bán rã phóng xạ.",
     },
   }),
 
