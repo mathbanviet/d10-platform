@@ -7,6 +7,8 @@ import {
   BarChart3,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   ClipboardCheck,
   Clock,
   Copy,
@@ -15,18 +17,19 @@ import {
   FileCode2,
   FileEdit,
   FileText,
+  FileUp,
   Gamepad2,
   GraduationCap,
   Lock,
   Play,
   ShieldAlert,
+  SlidersHorizontal,
   Sparkles,
   Target,
   Trash2,
   Upload,
   XCircle,
 } from "lucide-react";
-import PageBanner from "../../components/PageBanner";
 import MathContent from "../../components/MathContent";
 import Math9BankPanel from "./Math9BankPanel";
 import {
@@ -69,7 +72,8 @@ import {
 } from "../schooli-os/games/gameStore";
 
 type MainTab = "student" | "teacher" | "report";
-type ImportMode = "extest" | "azota" | "math9bank";
+type ImportMode = "word" | "extest" | "math9bank" | "presets";
+type PresetSubMode = "kntt" | "azota";
 
 const SAMPLE_AZOTA_TEXT = `Câu 1: Nghiệm của phương trình $2x - 6 = 0$ là:
 *A. $x = 3$
@@ -169,11 +173,17 @@ export default function ExamRoomPage() {
     () => presetPacks[1]?.questions ?? []
   );
 
-  const [importMode, setImportMode] = useState<ImportMode>("extest");
+  const [importMode, setImportMode] = useState<ImportMode>("word");
+  const [presetSubMode, setPresetSubMode] = useState<PresetSubMode>("kntt");
+  const [replaceOnImport, setReplaceOnImport] = useState(true);
+  const [showAdvancedConfig, setShowAdvancedConfig] = useState(false);
+  const [showFormulaBar, setShowFormulaBar] = useState(false);
+  const [isDraggingDocx, setIsDraggingDocx] = useState(false);
   const [azotaInput, setAzotaInput] = useState("");
   const [exTestInput, setExTestInput] = useState("");
   const [exTestErrors, setExTestErrors] = useState<string[]>([]);
   const [docxReport, setDocxReport] = useState<DocxResult | null>(null);
+  const [docxFileName, setDocxFileName] = useState<string | null>(null);
   const [docxError, setDocxError] = useState<string | null>(null);
   const [publishing, setPublishing] = useState(false);
   const [publishedRoom, setPublishedRoom] = useState<ExamRoom | null>(null);
@@ -221,6 +231,14 @@ export default function ExamRoomPage() {
     for (const v of questionValidations.values()) count += v.errors.length;
     return count;
   }, [questionValidations]);
+
+  const questionTypeCounts = useMemo(() => {
+    const counts = { tn: 0, dung_sai: 0, tra_loi_ngan: 0, tu_luan: 0 };
+    for (const q of questions) {
+      counts[getQuestionType(q)] += 1;
+    }
+    return counts;
+  }, [questions]);
 
   // Nạp danh sách phòng cục bộ + mở phòng từ link chia sẻ (?code=...&token=... hoặc ?pack= cũ)
   useEffect(() => {
@@ -475,14 +493,18 @@ export default function ExamRoomPage() {
   }, [secondsLeft, isTakingExam]);
 
   // ==================== PHẦN 1: DÁN EX_TEST LATEX ====================
-  const handleParseExTest = () => {
-    const parsed = parseExTest(exTestInput);
+  const applyExTestSource = (
+    rawText: string,
+    mode: "replace" | "append",
+    sourceLabel?: string
+  ) => {
+    const parsed = parseExTest(rawText);
     setExTestErrors(parsed.errors);
     if (parsed.questions.length === 0) {
       showToast(
         parsed.errors[0] ?? "Chưa nhận diện được câu hỏi theo khuôn ex_test."
       );
-      return;
+      return 0;
     }
 
     const prefix = `ex-${Date.now().toString(36).slice(-4)}`;
@@ -494,14 +516,27 @@ export default function ExamRoomPage() {
       return cauHoiToExamQuestion(cauHoi);
     });
 
-    setQuestions((prev) => [...prev, ...converted]);
+    setQuestions((prev) =>
+      mode === "replace" ? converted : [...prev, ...converted]
+    );
     showToast(
-      `Đã tách ${converted.length} câu hỏi LaTeX (ex_test)${
+      `${sourceLabel ?? (mode === "replace" ? "Đã nạp mới" : "Đã thêm")} ${converted.length} câu sang cột Xem trước${
         parsed.errors.length > 0
-          ? ` — có ${parsed.errors.length} lưu ý cần xem lại`
-          : " không lỗi!"
+          ? ` (${parsed.errors.length} lưu ý cần kiểm tra)`
+          : "!"
       }`
     );
+    return converted.length;
+  };
+
+  const handleParseExTest = () => {
+    applyExTestSource(exTestInput, replaceOnImport ? "replace" : "append");
+  };
+
+  const handleLoadSample4Types = () => {
+    setExTestInput(SAMPLE_4_TYPES_EXTEST);
+    setTitle("Đề mẫu chuẩn 4 dạng (Trắc nghiệm · Đúng/Sai · Trả lời ngắn · Tự luận)");
+    applyExTestSource(SAMPLE_4_TYPES_EXTEST, "replace", "Đã nạp đề mẫu 4 dạng:");
   };
 
   const handleInsertSnippet = (latex: string) => {
@@ -511,13 +546,15 @@ export default function ExamRoomPage() {
   };
 
   // ==================== PHẦN 2: NHẬP FILE WORD (.DOCX) ====================
-  const handleDocxUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = "";
-    if (!file) return;
-
+  const processDocxFile = async (file: File) => {
     setDocxError(null);
     setDocxReport(null);
+    setDocxFileName(file.name);
+
+    if (!file.name.toLowerCase().endsWith(".docx")) {
+      setDocxError("Vui lòng chọn tệp Word định dạng .docx.");
+      return;
+    }
 
     if (file.size > MAX_DOCX_BYTES) {
       setDocxError("Tệp lớn quá 10 MB. Vui lòng tách đề thành tệp nhỏ hơn.");
@@ -529,9 +566,12 @@ export default function ExamRoomPage() {
       const result = readDocx(new Uint8Array(buf));
       setDocxReport(result);
       setExTestInput(result.exTest);
-      setImportMode("extest");
-      showToast(
-        `Đã đọc Word: ${result.stats.questions} câu, ${result.stats.formulas} công thức Equation.`
+      const cleanName = file.name.replace(/\.docx$/i, "").replace(/[-_]+/g, " ");
+      if (cleanName) setTitle(cleanName);
+      applyExTestSource(
+        result.exTest,
+        replaceOnImport ? "replace" : "append",
+        `Đã đọc file Word (${result.stats.formulas} công thức Equation) → nạp`
       );
     } catch (err) {
       setDocxError(
@@ -540,18 +580,36 @@ export default function ExamRoomPage() {
     }
   };
 
+  const handleDocxUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    await processDocxFile(file);
+  };
+
+  const handleDocxDrop = async (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setIsDraggingDocx(false);
+    const file = e.dataTransfer.files?.[0];
+    if (!file) return;
+    await processDocxFile(file);
+  };
+
   // ==================== AZOTA PARSER (GIỮ SONG SONG) ====================
-  const handleParseAzota = () => {
-    const parsed = parseAzotaText(azotaInput);
+  const handleParseAzota = (rawText = azotaInput) => {
+    const parsed = parseAzotaText(rawText);
     if (parsed.length === 0) {
       showToast(
         "Chưa nhận diện được câu hỏi. Dùng dạng: Câu 1: ... *A. ... B. ... C. ... D. ..."
       );
       return;
     }
-    setQuestions((prev) => [...prev, ...parsed]);
-    setAzotaInput("");
-    showToast(`Đã tách tự động ${parsed.length} câu hỏi kiểu Azota!`);
+    setQuestions((prev) =>
+      replaceOnImport ? parsed : [...prev, ...parsed]
+    );
+    showToast(
+      `${replaceOnImport ? "Đã thay đề bằng" : "Đã thêm"} ${parsed.length} câu kiểu Azota!`
+    );
   };
 
   // ==================== PHÁT HÀNH PHÒNG (LƯU & MÃ HÓA Ở MÁY CHỦ) ====================
@@ -793,77 +851,79 @@ export default function ExamRoomPage() {
         </div>
       )}
 
-      <PageBanner
-        eyebrow="Khảo thí trực tuyến • KaTeX 4 dạng câu &amp; Chấm máy chủ ACID"
-        title="Phòng Thi Mã 6 Số (Giáo Viên & Học Sinh)"
-        description="Hỗ trợ đầy đủ 4 dạng câu chuẩn đề thi mới (Trắc nghiệm, Đúng/Sai 4 ý, Trả lời ngắn, Tự luận), hiển thị công thức LaTeX bằng KaTeX, nhập đề trực tiếp từ Word (.docx) hoặc dán ex_test / Azota, giấu đáp án và chấm bài ở máy chủ."
-        breadcrumbs={[
-          { label: "Trang chủ", href: "/" },
-          { label: "Phòng luyện", href: "/practice" },
-          { label: "Phòng thi 6 số" },
-        ]}
-        actions={
-          <>
-            <Link
-              href="/practice"
-              className="rounded-lg bg-white/15 hover:bg-white/25 border border-white/30 px-3.5 py-2 text-xs font-semibold transition"
-            >
-              Phòng tự luyện
-            </Link>
+      {/* Thanh tiêu đề & điều hướng gọn (1 màn hình làm việc) */}
+      <div className="bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-lg md:text-xl font-extrabold text-slate-900 tracking-tight">
+                Phòng Thi Mã 6 Số
+              </h1>
+              <span className="inline-flex items-center gap-1 rounded-full bg-sky-50 border border-sky-200 px-2.5 py-0.5 text-[11px] font-bold text-[#005896]">
+                <Lock className="w-3 h-3" />
+                <span>KaTeX 4 dạng • Chấm máy chủ ACID</span>
+              </span>
+            </div>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Tải file Word (.docx), dán LaTeX ex_test hoặc chọn Kho Toán 9 — giấu đáp án phía học sinh, chấm điểm tự động trên máy chủ.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div className="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+              <button
+                type="button"
+                onClick={() => setActiveTab("student")}
+                className={
+                  "px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer inline-flex items-center gap-1.5 " +
+                  (activeTab === "student"
+                    ? "bg-[#0072bc] text-white shadow-2xs"
+                    : "text-slate-600 hover:text-slate-900")
+                }
+              >
+                <GraduationCap className="w-3.5 h-3.5" />
+                <span>Học sinh</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab("teacher")}
+                className={
+                  "px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer inline-flex items-center gap-1.5 " +
+                  (activeTab === "teacher"
+                    ? "bg-[#0072bc] text-white shadow-2xs"
+                    : "text-slate-600 hover:text-slate-900")
+                }
+              >
+                <FileEdit className="w-3.5 h-3.5" />
+                <span>Giáo viên</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab("report")}
+                className={
+                  "px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer inline-flex items-center gap-1.5 " +
+                  (activeTab === "report"
+                    ? "bg-emerald-600 text-white shadow-2xs"
+                    : "text-slate-600 hover:text-slate-900")
+                }
+              >
+                <BarChart3 className="w-3.5 h-3.5" />
+                <span>Báo cáo</span>
+              </button>
+            </div>
+
             <Link
               href="/schooli-os?app=d10-games"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 px-3.5 py-2 text-xs font-bold transition"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 px-3 py-2 text-xs font-bold transition"
             >
-              <Gamepad2 className="w-4 h-4" />
-              <span>Ví Games D10hub</span>
+              <Gamepad2 className="w-3.5 h-3.5" />
+              <span>Ví Games</span>
             </Link>
-          </>
-        }
-      />
-
-      <div className="max-w-6xl mx-auto px-4 pt-6 space-y-6">
-        {/* 3 Main Tabs */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-white p-1.5 rounded-xl border border-slate-200 shadow-2xs">
-          <button
-            type="button"
-            onClick={() => setActiveTab("student")}
-            className={
-              "py-2.5 px-4 rounded-lg text-xs md:text-sm font-bold transition cursor-pointer inline-flex items-center justify-center gap-2 " +
-              (activeTab === "student"
-                ? "bg-[#0072bc] text-white shadow-2xs"
-                : "text-slate-600 hover:bg-slate-100")
-            }
-          >
-            <GraduationCap className="w-4 h-4" />
-            <span>Học sinh vào thi (Mã 6 số)</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("teacher")}
-            className={
-              "py-2.5 px-4 rounded-lg text-xs md:text-sm font-bold transition cursor-pointer inline-flex items-center justify-center gap-2 " +
-              (activeTab === "teacher"
-                ? "bg-[#0072bc] text-white shadow-2xs"
-                : "text-slate-600 hover:bg-slate-100")
-            }
-          >
-            <FileEdit className="w-4 h-4" />
-            <span>Giáo viên tạo đề &amp; mở phòng</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("report")}
-            className={
-              "py-2.5 px-4 rounded-lg text-xs md:text-sm font-bold transition cursor-pointer inline-flex items-center justify-center gap-2 " +
-              (activeTab === "report"
-                ? "bg-emerald-600 text-white shadow-2xs"
-                : "text-slate-600 hover:bg-slate-100")
-            }
-          >
-            <BarChart3 className="w-4 h-4" />
-            <span>Báo cáo lớp &amp; Xuất Excel</span>
-          </button>
+          </div>
         </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 pt-5 space-y-5">
 
         {/* ==================== TAB 1: HỌC SINH VÀO THI ==================== */}
         {activeTab === "student" && (
@@ -1566,202 +1626,213 @@ export default function ExamRoomPage() {
           </div>
         )}
 
-        {/* ==================== TAB 2: GIÁO VIÊN TẠO ĐỀ ==================== */}
+        {/* ==================== TAB 2: GIÁO VIÊN TẠO ĐỀ (2 CỘT GỌN, CỘT PHẢI STICKY) ==================== */}
         {activeTab === "teacher" && (
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
-            {/* Cột trái (3/5): Cấu hình + Bộ mẫu + Dán ex_test / Word / Azota / Kho Toán 9 */}
-            <div className="lg:col-span-3 space-y-5">
-              <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs space-y-4">
-                <h2 className="text-base font-extrabold text-slate-900">
-                  1. Cấu hình phòng thi
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="sm:col-span-2">
-                    <label className="block text-xs font-bold text-slate-600 mb-1">
-                      Tên bài kiểm tra
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            {/* CỘT TRÁI (7/12): Thanh cấu hình mảnh + 1 khu Chọn nguồn đề duy nhất (4 tab) */}
+            <div className="lg:col-span-7 space-y-4">
+              {/* Khối 1: Thanh thông tin đề siêu gọn */}
+              <div className="rounded-2xl bg-white border border-slate-200 p-4 shadow-2xs space-y-3">
+                <div className="flex flex-col sm:flex-row gap-2.5">
+                  <div className="flex-1 min-w-0">
+                    <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wide mb-1">
+                      Tên đề kiểm tra
                     </label>
                     <input
                       type="text"
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
-                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900"
+                      placeholder="Nhập tên đề kiểm tra..."
+                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:border-[#0072bc]"
                     />
                   </div>
-                  <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">
-                      Giáo viên phụ trách
+                  <div className="w-full sm:w-28 shrink-0">
+                    <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wide mb-1">
+                      Thời gian (phút)
                     </label>
                     <input
-                      type="text"
-                      value={teacherName}
-                      onChange={(e) => setTeacherName(e.target.value)}
-                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900"
+                      type="number"
+                      min={1}
+                      max={180}
+                      value={durationMinutes}
+                      onChange={(e) =>
+                        setDurationMinutes(Number(e.target.value) || 15)
+                      }
+                      className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-[#0072bc]"
                     />
                   </div>
-                  <div className="grid grid-cols-3 gap-2">
+                </div>
+
+                {/* Công tắc dạng chip gọn 1 hàng + nút mở rộng tùy chọn phụ */}
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                  <div className="flex flex-wrap gap-1.5 text-xs">
+                    <label
+                      className={
+                        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-semibold cursor-pointer transition " +
+                        (shuffleQuestions
+                          ? "border-sky-300 bg-sky-50 text-[#005896]"
+                          : "border-slate-200 bg-slate-50 text-slate-600")
+                      }
+                    >
+                      <input
+                        type="checkbox"
+                        checked={shuffleQuestions}
+                        onChange={(e) => setShuffleQuestions(e.target.checked)}
+                        className="accent-[#0072bc]"
+                      />
+                      <span>Trộn câu hỏi</span>
+                    </label>
+                    <label
+                      className={
+                        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-semibold cursor-pointer transition " +
+                        (antiCheatTabAlert
+                          ? "border-sky-300 bg-sky-50 text-[#005896]"
+                          : "border-slate-200 bg-slate-50 text-slate-600")
+                      }
+                    >
+                      <input
+                        type="checkbox"
+                        checked={antiCheatTabAlert}
+                        onChange={(e) => setAntiCheatTabAlert(e.target.checked)}
+                        className="accent-[#0072bc]"
+                      />
+                      <span>Đếm chuyển tab</span>
+                    </label>
+                    <label
+                      className={
+                        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-semibold cursor-pointer transition " +
+                        (revealAfterSubmit
+                          ? "border-emerald-300 bg-emerald-50 text-emerald-800"
+                          : "border-slate-200 bg-slate-50 text-slate-600")
+                      }
+                    >
+                      <input
+                        type="checkbox"
+                        checked={revealAfterSubmit}
+                        onChange={(e) => setRevealAfterSubmit(e.target.checked)}
+                        className="accent-emerald-600"
+                      />
+                      <span>Mở lời giải sau nộp</span>
+                    </label>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowAdvancedConfig((v) => !v)}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-[#0072bc] cursor-pointer"
+                  >
+                    <SlidersHorizontal className="w-3.5 h-3.5" />
+                    <span>{showAdvancedConfig ? "Thu gọn" : "GV · Môn · Khối"}</span>
+                    {showAdvancedConfig ? (
+                      <ChevronUp className="w-3.5 h-3.5" />
+                    ) : (
+                      <ChevronDown className="w-3.5 h-3.5" />
+                    )}
+                  </button>
+                </div>
+
+                {showAdvancedConfig && (
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-slate-100">
                     <div>
-                      <label className="block text-xs font-bold text-slate-600 mb-1">
-                        Môn
+                      <label className="block text-[11px] font-bold text-slate-500 mb-1">
+                        Giáo viên phụ trách
+                      </label>
+                      <input
+                        type="text"
+                        value={teacherName}
+                        onChange={(e) => setTeacherName(e.target.value)}
+                        className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-500 mb-1">
+                        Môn học
                       </label>
                       <input
                         type="text"
                         value={subject}
                         onChange={(e) => setSubject(e.target.value)}
-                        className="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs text-slate-900"
+                        className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-600 mb-1">
-                        Khối
+                      <label className="block text-[11px] font-bold text-slate-500 mb-1">
+                        Khối lớp
                       </label>
                       <input
                         type="text"
                         value={grade}
                         onChange={(e) => setGrade(e.target.value)}
-                        className="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs text-slate-900"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-600 mb-1">
-                        Phút
-                      </label>
-                      <input
-                        type="number"
-                        min={1}
-                        max={180}
-                        value={durationMinutes}
-                        onChange={(e) =>
-                          setDurationMinutes(Number(e.target.value) || 15)
-                        }
-                        className="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs text-slate-900"
+                        className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900"
                       />
                     </div>
                   </div>
-                </div>
-
-                <div className="flex flex-wrap gap-4 pt-1 text-xs font-semibold text-slate-700">
-                  <label className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={shuffleQuestions}
-                      onChange={(e) => setShuffleQuestions(e.target.checked)}
-                    />
-                    <span>Trộn thứ tự câu hỏi mỗi học sinh</span>
-                  </label>
-                  <label className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={antiCheatTabAlert}
-                      onChange={(e) => setAntiCheatTabAlert(e.target.checked)}
-                    />
-                    <span>Ghi nhận số lần chuyển tab</span>
-                  </label>
-                  <label className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={revealAfterSubmit}
-                      onChange={(e) => setRevealAfterSubmit(e.target.checked)}
-                    />
-                    <span>Hiện đáp án &amp; lời giải sau khi nộp bài</span>
-                  </label>
-                </div>
+                )}
               </div>
 
-              {/* Nạp nhanh gói đề KNTT */}
-              <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs space-y-3">
-                <h2 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-[#0072bc]" />
-                  <span>2. Nạp nhanh từ bộ đề chuẩn SGK KNTT</span>
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 max-h-52 overflow-y-auto pr-1">
-                  {presetPacks.map((pack) => (
-                    <button
-                      key={pack.id}
-                      type="button"
-                      onClick={() => {
-                        setTitle(pack.title);
-                        setSubject(pack.subject);
-                        setGrade(pack.grade);
-                        setDurationMinutes(pack.durationMinutes);
-                        setQuestions(pack.questions);
-                        showToast(
-                          `Đã nạp ${pack.questions.length} câu từ gói mẫu!`
-                        );
-                      }}
-                      className="rounded-xl border border-sky-200 bg-sky-50/60 hover:bg-sky-100/70 p-3 text-left transition cursor-pointer"
-                    >
-                      <div className="text-xs font-extrabold text-slate-900 line-clamp-2">
-                        {pack.title}
-                      </div>
-                      <div className="text-[11px] text-[#005896] mt-1">
-                        {pack.questions.length} câu • {pack.durationMinutes} phút
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Khung nhập đề đa nguồn: LaTeX ex_test + Word .docx | Azota | Kho Toán 9 */}
-              <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="text-base font-extrabold text-slate-900">
-                    3. Nhập đề từ Word (.docx), LaTeX ex_test, Azota hoặc Kho Toán 9
-                  </h2>
-                </div>
-
-                {/* 3 tab nguồn nhập */}
-                <div className="flex flex-wrap gap-1.5 border-b border-slate-200 pb-3">
+              {/* Khối 2: 1 Khu duy nhất — Chọn nguồn đề (4 tab gọn 1 hàng) */}
+              <div className="rounded-2xl bg-white border border-slate-200 shadow-2xs overflow-hidden">
+                {/* Thanh 4 tab ngang */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-slate-200 bg-slate-50/70">
+                  <button
+                    type="button"
+                    onClick={() => setImportMode("word")}
+                    className={
+                      "px-3 py-3 text-xs font-bold transition cursor-pointer inline-flex items-center justify-center gap-1.5 border-b-2 " +
+                      (importMode === "word"
+                        ? "border-[#0072bc] bg-white text-[#0072bc]"
+                        : "border-transparent text-slate-600 hover:text-slate-900 hover:bg-white/60")
+                    }
+                  >
+                    <FileUp className="w-4 h-4 shrink-0" />
+                    <span>File Word (.docx)</span>
+                  </button>
                   <button
                     type="button"
                     onClick={() => setImportMode("extest")}
                     className={
-                      "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition cursor-pointer " +
+                      "px-3 py-3 text-xs font-bold transition cursor-pointer inline-flex items-center justify-center gap-1.5 border-b-2 " +
                       (importMode === "extest"
-                        ? "bg-[#0072bc] text-white"
-                        : "bg-slate-100 text-slate-700 hover:bg-slate-200")
+                        ? "border-[#0072bc] bg-white text-[#0072bc]"
+                        : "border-transparent text-slate-600 hover:text-slate-900 hover:bg-white/60")
                     }
                   >
-                    <FileCode2 className="w-3.5 h-3.5" />
-                    <span>Dán LaTeX (ex_test) &amp; Word (.docx)</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setImportMode("azota")}
-                    className={
-                      "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition cursor-pointer " +
-                      (importMode === "azota"
-                        ? "bg-[#0072bc] text-white"
-                        : "bg-slate-100 text-slate-700 hover:bg-slate-200")
-                    }
-                  >
-                    <FileText className="w-3.5 h-3.5" />
-                    <span>Dán kiểu Azota (*A.)</span>
+                    <FileCode2 className="w-4 h-4 shrink-0" />
+                    <span>LaTeX (ex_test)</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setImportMode("math9bank")}
                     className={
-                      "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition cursor-pointer " +
+                      "px-3 py-3 text-xs font-bold transition cursor-pointer inline-flex items-center justify-center gap-1.5 border-b-2 " +
                       (importMode === "math9bank"
-                        ? "bg-[#0072bc] text-white"
-                        : "bg-slate-100 text-slate-700 hover:bg-slate-200")
+                        ? "border-[#0072bc] bg-white text-[#0072bc]"
+                        : "border-transparent text-slate-600 hover:text-slate-900 hover:bg-white/60")
                     }
                   >
-                    <Database className="w-3.5 h-3.5" />
-                    <span>Nạp từ Kho Toán 9 (54 dạng TS10)</span>
+                    <Database className="w-4 h-4 shrink-0" />
+                    <span>Kho Toán 9</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setImportMode("presets")}
+                    className={
+                      "px-3 py-3 text-xs font-bold transition cursor-pointer inline-flex items-center justify-center gap-1.5 border-b-2 " +
+                      (importMode === "presets"
+                        ? "border-[#0072bc] bg-white text-[#0072bc]"
+                        : "border-transparent text-slate-600 hover:text-slate-900 hover:bg-white/60")
+                    }
+                  >
+                    <BookOpen className="w-4 h-4 shrink-0" />
+                    <span>SGK &amp; Azota</span>
                   </button>
                 </div>
 
-                {/* Chế độ A: Dán ex_test + Nhập Word .docx */}
-                {importMode === "extest" && (
-                  <div className="space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-sky-50/70 border border-sky-200 p-3">
-                      <div className="text-xs text-slate-700">
-                        <strong className="text-[#005896]">
-                          Nhập trực tiếp file Word (.docx ≤ 10 MB)
-                        </strong>{" "}
-                        có công thức Equation (gạch chân/chữ đỏ/tô nền đáp án đúng) — tự chuyển sang <code>ex_test</code> để xem trước &amp; sửa.
-                      </div>
+                {/* Nội dung tab đang chọn */}
+                <div className="p-4 sm:p-5 space-y-4">
+                  {/* TAB A: FILE WORD (.DOCX) — Kéo thả & tự đẩy sang Xem trước */}
+                  {importMode === "word" && (
+                    <div className="space-y-4">
                       <input
                         ref={fileInputRef}
                         type="file"
@@ -1769,198 +1840,368 @@ export default function ExamRoomPage() {
                         onChange={(e) => void handleDocxUpload(e)}
                         className="hidden"
                       />
-                      <button
-                        type="button"
+
+                      <div
+                        onDragOver={(e) => {
+                          e.preventDefault();
+                          setIsDraggingDocx(true);
+                        }}
+                        onDragLeave={() => setIsDraggingDocx(false)}
+                        onDrop={(e) => void handleDocxDrop(e)}
                         onClick={() => fileInputRef.current?.click()}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#0072bc] hover:bg-[#005896] text-white font-bold text-xs px-3.5 py-2 shrink-0 cursor-pointer"
+                        className={
+                          "rounded-2xl border-2 border-dashed p-7 text-center transition cursor-pointer space-y-2.5 " +
+                          (isDraggingDocx
+                            ? "border-[#0072bc] bg-sky-50"
+                            : "border-slate-300 bg-slate-50/70 hover:border-[#0072bc] hover:bg-sky-50/40")
+                        }
                       >
-                        <Upload className="w-3.5 h-3.5" />
-                        <span>Tải file Word (.docx)</span>
-                      </button>
-                    </div>
-
-                    {docxError && (
-                      <div className="rounded-lg bg-rose-50 border border-rose-200 p-3 text-xs text-rose-700 font-semibold">
-                        {docxError}
-                      </div>
-                    )}
-
-                    {docxReport && (
-                      <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs space-y-1.5">
-                        <div className="font-bold text-slate-800">
-                          Kết quả đọc Word: {docxReport.stats.questions} câu •{" "}
-                          {docxReport.stats.formulas} công thức Equation •{" "}
-                          {docxReport.stats.images} hình ảnh
-                          {docxReport.stats.mathType > 0 && (
-                            <span className="text-rose-700">
-                              {" "}
-                              • {docxReport.stats.mathType} công thức MathType chưa đọc
-                            </span>
-                          )}
+                        <div className="mx-auto w-12 h-12 rounded-2xl bg-[#0072bc]/10 text-[#0072bc] flex items-center justify-center">
+                          <Upload className="w-6 h-6" />
                         </div>
-                        {docxReport.warnings.length > 0 && (
-                          <ul className="list-disc pl-5 text-amber-800 space-y-0.5">
-                            {docxReport.warnings.map((w, i) => (
-                              <li key={i}>{w}</li>
-                            ))}
-                          </ul>
-                        )}
+                        <div className="space-y-1">
+                          <p className="text-sm font-extrabold text-slate-900">
+                            Kéo thả file Word (.docx) vào đây hoặc bấm để chọn
+                          </p>
+                          <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
+                            Hỗ trợ tệp ≤ 10 MB, công thức Word Equation, tự nhận diện đáp án gạch chân / chữ đỏ / tô nền và tự đẩy thẳng sang cột <strong>Xem trước</strong> bên phải.
+                          </p>
+                        </div>
+                        <div className="pt-1 flex flex-wrap items-center justify-center gap-2">
+                          <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#0072bc] text-white font-bold text-xs px-4 py-2 shadow-2xs">
+                            <Upload className="w-3.5 h-3.5" />
+                            <span>Chọn file .docx từ máy</span>
+                          </span>
+                        </div>
                       </div>
-                    )}
 
-                    {/* Thanh chèn nhanh công thức Toán 9 / THPT */}
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-bold text-slate-500">
-                          Chèn nhanh công thức LaTeX:
-                        </span>
+                      {/* Chế độ Thay đề / Thêm câu + nút dùng thử nhanh 1 bấm */}
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs bg-slate-50 rounded-xl px-3.5 py-2.5 border border-slate-200">
+                        <div className="flex items-center gap-3">
+                          <span className="font-bold text-slate-600">
+                            Khi nạp file:
+                          </span>
+                          <label className="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-slate-800">
+                            <input
+                              type="radio"
+                              name="import-behavior-word"
+                              checked={replaceOnImport}
+                              onChange={() => setReplaceOnImport(true)}
+                              className="accent-[#0072bc]"
+                            />
+                            <span>Tạo đề mới (thay thế)</span>
+                          </label>
+                          <label className="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-slate-800">
+                            <input
+                              type="radio"
+                              name="import-behavior-word"
+                              checked={!replaceOnImport}
+                              onChange={() => setReplaceOnImport(false)}
+                              className="accent-[#0072bc]"
+                            />
+                            <span>Thêm vào đề</span>
+                          </label>
+                        </div>
                         <button
                           type="button"
-                          onClick={() => setExTestInput(SAMPLE_4_TYPES_EXTEST)}
-                          className="text-xs font-bold text-[#0072bc] hover:underline cursor-pointer"
+                          onClick={handleLoadSample4Types}
+                          className="inline-flex items-center gap-1 text-xs font-bold text-[#0072bc] hover:underline cursor-pointer"
                         >
-                          Chèn đề mẫu đủ 4 dạng (ex_test)
+                          <Sparkles className="w-3.5 h-3.5" />
+                          <span>Thử ngay đề mẫu 4 dạng</span>
                         </button>
                       </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {FORMULA_SNIPPETS.slice(0, 10).map((s) => (
+
+                      {docxError && (
+                        <div className="rounded-xl bg-rose-50 border border-rose-200 p-3 text-xs text-rose-700 font-semibold">
+                          {docxError}
+                        </div>
+                      )}
+
+                      {docxReport && (
+                        <div className="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3.5 text-xs space-y-2">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="font-bold text-emerald-950">
+                              ✓ Đã đọc {docxFileName ?? "file Word"}:{" "}
+                              {docxReport.stats.questions} câu •{" "}
+                              {docxReport.stats.formulas} công thức Equation •{" "}
+                              {docxReport.stats.images} hình
+                              {docxReport.stats.mathType > 0 && (
+                                <span className="text-rose-700">
+                                  {" "}
+                                  • {docxReport.stats.mathType} MathType chưa đọc
+                                </span>
+                              )}
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => setImportMode("extest")}
+                              className="rounded-lg bg-white border border-emerald-300 px-2.5 py-1 text-[11px] font-bold text-emerald-800 hover:bg-emerald-100 cursor-pointer"
+                            >
+                              Sửa mã LaTeX &rarr;
+                            </button>
+                          </div>
+                          {docxReport.warnings.length > 0 && (
+                            <ul className="list-disc pl-5 text-amber-900 space-y-0.5">
+                              {docxReport.warnings.map((w, i) => (
+                                <li key={i}>{w}</li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* TAB B: DÁN LATEX (EX_TEST) */}
+                  {importMode === "extest" && (
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="text-xs text-slate-600">
+                          Dán mã khuôn <code>ex_test</code> (hỗ trợ{" "}
+                          <code>\choice</code>, <code>\choiceTF</code>,{" "}
+                          <code>\shortans</code>, <code>\loigiai</code>).
+                        </p>
+                        <div className="flex items-center gap-2">
                           <button
-                            key={s.label}
                             type="button"
-                            onClick={() => handleInsertSnippet(s.latex)}
-                            className="rounded border border-slate-200 bg-slate-50 hover:bg-sky-50 hover:border-sky-300 px-2 py-1 text-[11px] font-medium text-slate-700 cursor-pointer"
+                            onClick={() => setShowFormulaBar((v) => !v)}
+                            className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700 cursor-pointer"
                           >
-                            {s.label}
+                            {showFormulaBar
+                              ? "Ẩn thanh công thức"
+                              : "+ Chèn nhanh LaTeX"}
                           </button>
-                        ))}
+                          <button
+                            type="button"
+                            onClick={handleLoadSample4Types}
+                            className="inline-flex items-center gap-1 rounded-lg bg-sky-50 border border-sky-200 hover:bg-sky-100 px-2.5 py-1 text-xs font-bold text-[#005896] cursor-pointer"
+                          >
+                            <Sparkles className="w-3.5 h-3.5" />
+                            <span>Nạp đề mẫu 4 dạng</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      {showFormulaBar && (
+                        <div className="flex flex-wrap gap-1.5 rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+                          {FORMULA_SNIPPETS.slice(0, 10).map((s) => (
+                            <button
+                              key={s.label}
+                              type="button"
+                              onClick={() => handleInsertSnippet(s.latex)}
+                              className="rounded border border-slate-200 bg-white hover:bg-sky-50 hover:border-sky-300 px-2 py-1 text-[11px] font-medium text-slate-700 cursor-pointer"
+                            >
+                              {s.label}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+
+                      <textarea
+                        rows={9}
+                        value={exTestInput}
+                        onChange={(e) => setExTestInput(e.target.value)}
+                        placeholder={
+                          "Dán mã LaTeX (\\begin{ex}...\\end{ex}) vào đây, hoặc bấm nút \"Nạp đề mẫu 4 dạng\" ở góc trên để xem ngay kết quả bên cột phải..."
+                        }
+                        className="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono text-slate-800 focus:outline-none focus:border-[#0072bc]"
+                      />
+
+                      {exTestErrors.length > 0 && (
+                        <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 space-y-1">
+                          <div className="font-bold">
+                            Lưu ý từ bộ đọc ex_test:
+                          </div>
+                          {exTestErrors.map((err, i) => (
+                            <div key={i}>• {err}</div>
+                          ))}
+                        </div>
+                      )}
+
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <div className="flex items-center gap-3 text-xs">
+                          <label className="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-slate-700">
+                            <input
+                              type="radio"
+                              name="import-behavior-ex"
+                              checked={replaceOnImport}
+                              onChange={() => setReplaceOnImport(true)}
+                              className="accent-[#0072bc]"
+                            />
+                            <span>Thay đề mới</span>
+                          </label>
+                          <label className="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-slate-700">
+                            <input
+                              type="radio"
+                              name="import-behavior-ex"
+                              checked={!replaceOnImport}
+                              onChange={() => setReplaceOnImport(false)}
+                              className="accent-[#0072bc]"
+                            />
+                            <span>Thêm vào đề</span>
+                          </label>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={handleParseExTest}
+                          disabled={!exTestInput.trim()}
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#0072bc] hover:bg-[#005896] disabled:opacity-40 text-white font-bold text-xs px-4 py-2.5 shadow-2xs transition cursor-pointer"
+                        >
+                          <Sparkles className="w-3.5 h-3.5" />
+                          <span>
+                            {replaceOnImport
+                              ? "Tách & thay sang Xem trước →"
+                              : "Tách & thêm sang Xem trước →"}
+                          </span>
+                        </button>
                       </div>
                     </div>
+                  )}
 
-                    <textarea
-                      rows={8}
-                      value={exTestInput}
-                      onChange={(e) => setExTestInput(e.target.value)}
-                      placeholder={
-                        "Dán mã LaTeX theo khuôn ex_test (\\begin{ex}...\\choice / \\choiceTF / \\shortans{} / \\loigiai{} ... \\end{ex}) hoặc bấm Tải file Word ở trên..."
-                      }
-                      className="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono text-slate-800 focus:outline-none focus:border-[#0072bc]"
+                  {/* TAB C: KHO TOÁN 9 (57 NÚT KNTT · 54 DẠNG TS10 · VẼ .VE) */}
+                  {importMode === "math9bank" && (
+                    <Math9BankPanel
+                      onAddQuestions={(newQs, label, mode) => {
+                        setQuestions((prev) =>
+                          mode === "replace" ? newQs : [...prev, ...newQs]
+                        );
+                        showToast(label);
+                      }}
                     />
+                  )}
 
-                    {exTestErrors.length > 0 && (
-                      <div className="rounded-lg bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 space-y-1">
-                        <div className="font-bold">Lưu ý từ bộ đọc ex_test:</div>
-                        {exTestErrors.map((err, i) => (
-                          <div key={i}>• {err}</div>
-                        ))}
+                  {/* TAB D: BỘ ĐỀ CHUẨN SGK KNTT & DÁN KIỂU AZOTA */}
+                  {importMode === "presets" && (
+                    <div className="space-y-3.5">
+                      <div className="inline-flex rounded-lg bg-slate-100 p-1 border border-slate-200 text-xs">
+                        <button
+                          type="button"
+                          onClick={() => setPresetSubMode("kntt")}
+                          className={
+                            "px-3 py-1.5 rounded-md font-bold transition cursor-pointer inline-flex items-center gap-1.5 " +
+                            (presetSubMode === "kntt"
+                              ? "bg-white text-[#0072bc] shadow-2xs"
+                              : "text-slate-600 hover:text-slate-900")
+                          }
+                        >
+                          <BookOpen className="w-3.5 h-3.5" />
+                          <span>Bộ đề chuẩn SGK KNTT ({presetPacks.length})</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setPresetSubMode("azota")}
+                          className={
+                            "px-3 py-1.5 rounded-md font-bold transition cursor-pointer inline-flex items-center gap-1.5 " +
+                            (presetSubMode === "azota"
+                              ? "bg-white text-[#0072bc] shadow-2xs"
+                              : "text-slate-600 hover:text-slate-900")
+                          }
+                        >
+                          <FileText className="w-3.5 h-3.5" />
+                          <span>Dán nhanh kiểu Azota (*A.)</span>
+                        </button>
                       </div>
-                    )}
 
-                    <div className="flex flex-wrap gap-2">
-                      <button
-                        type="button"
-                        onClick={handleParseExTest}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#0072bc] hover:bg-[#005896] text-white font-bold text-xs px-4 py-2 transition cursor-pointer"
-                      >
-                        <Sparkles className="w-3.5 h-3.5" />
-                        <span>Tách &amp; thêm câu hỏi (ex_test)</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setQuestions([]);
-                          setExTestErrors([]);
-                        }}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs px-3 py-2 transition cursor-pointer"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                        <span>Xóa toàn bộ câu hiện tại</span>
-                      </button>
+                      {presetSubMode === "kntt" ? (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[380px] overflow-y-auto pr-1">
+                          {presetPacks.map((pack) => (
+                            <button
+                              key={pack.id}
+                              type="button"
+                              onClick={() => {
+                                setTitle(pack.title);
+                                setSubject(pack.subject);
+                                setGrade(pack.grade);
+                                setDurationMinutes(pack.durationMinutes);
+                                setQuestions(pack.questions);
+                                showToast(
+                                  `Đã nạp ${pack.questions.length} câu từ "${pack.title}" sang Xem trước!`
+                                );
+                              }}
+                              className="rounded-xl border border-slate-200 hover:border-[#0072bc] bg-slate-50/70 hover:bg-sky-50/60 p-3 text-left transition cursor-pointer"
+                            >
+                              <div className="text-xs font-extrabold text-slate-900 line-clamp-2">
+                                {pack.title}
+                              </div>
+                              <div className="text-[11px] font-semibold text-[#005896] mt-1">
+                                {pack.questions.length} câu •{" "}
+                                {pack.durationMinutes} phút
+                              </div>
+                            </button>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="space-y-3">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <p className="text-xs text-slate-500">
+                              Đánh dấu <code>*</code> trước đáp án đúng (VD:{" "}
+                              <code>*A. $x = 3$</code>), hỗ trợ KaTeX trong{" "}
+                              <code>$...$</code>.
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setAzotaInput(SAMPLE_AZOTA_TEXT);
+                                handleParseAzota(SAMPLE_AZOTA_TEXT);
+                              }}
+                              className="text-xs font-bold text-[#0072bc] hover:underline shrink-0 cursor-pointer"
+                            >
+                              Nạp mẫu Azota
+                            </button>
+                          </div>
+                          <textarea
+                            rows={7}
+                            value={azotaInput}
+                            onChange={(e) => setAzotaInput(e.target.value)}
+                            placeholder={SAMPLE_AZOTA_TEXT}
+                            className="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono text-slate-800 focus:outline-none focus:border-[#0072bc]"
+                          />
+                          <div className="flex justify-end">
+                            <button
+                              type="button"
+                              disabled={!azotaInput.trim()}
+                              onClick={() => handleParseAzota()}
+                              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0072bc] hover:bg-[#005896] disabled:opacity-40 text-white font-bold text-xs px-4 py-2.5 transition cursor-pointer"
+                            >
+                              <Sparkles className="w-3.5 h-3.5" />
+                              <span>Tách &amp; nạp sang Xem trước →</span>
+                            </button>
+                          </div>
+                        </div>
+                      )}
                     </div>
-                  </div>
-                )}
-
-                {/* Chế độ B: Dán nhanh kiểu Azota (giữ nguyên cho GV quen) */}
-                {importMode === "azota" && (
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="text-xs text-slate-500">
-                        Đánh dấu dấu sao <code>*</code> trước đáp án đúng (VD:{" "}
-                        <code>*A. $x = 3$</code>), hỗ trợ cả công thức LaTeX trong{" "}
-                        <code>$...$</code>.
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => setAzotaInput(SAMPLE_AZOTA_TEXT)}
-                        className="text-xs font-bold text-[#0072bc] hover:underline shrink-0 cursor-pointer"
-                      >
-                        Chèn mẫu Azota
-                      </button>
-                    </div>
-                    <textarea
-                      rows={6}
-                      value={azotaInput}
-                      onChange={(e) => setAzotaInput(e.target.value)}
-                      placeholder={SAMPLE_AZOTA_TEXT}
-                      className="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono text-slate-800 focus:outline-none focus:border-[#0072bc]"
-                    />
-                    <div className="flex flex-wrap gap-2">
-                      <button
-                        type="button"
-                        onClick={handleParseAzota}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#0072bc] hover:bg-[#005896] text-white font-bold text-xs px-4 py-2 transition cursor-pointer"
-                      >
-                        <Sparkles className="w-3.5 h-3.5" />
-                        <span>Tách &amp; thêm câu (Azota)</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setQuestions([])}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs px-3 py-2 transition cursor-pointer"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                        <span>Xóa toàn bộ câu hiện tại</span>
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                {/* Chế độ C: Nạp từ Kho Toán 9 & TS10 + Thử vẽ hình SVG */}
-                {importMode === "math9bank" && (
-                  <Math9BankPanel
-                    onAddQuestions={(newQs, label) => {
-                      setQuestions((prev) => [...prev, ...newQs]);
-                      showToast(label);
-                    }}
-                  />
-                )}
+                  )}
+                </div>
               </div>
             </div>
 
-            {/* Cột phải (2/5): Xem trước KaTeX + Kiểm định kiemCau + Phát hành mã 6 số */}
-            <div className="lg:col-span-2 space-y-5">
+            {/* CỘT PHẢI (5/12): LUÔN GHIM CỐ ĐỊNH (STICKY) — Xem trước KaTeX + Kiểm định + Phát hành mã 6 số */}
+            <div className="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
               {publishedRoom && (
-                <div className="rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 p-5 text-white shadow-md space-y-3">
-                  <div className="text-xs font-bold text-emerald-100 uppercase flex items-center gap-1.5">
-                    <Lock className="w-3.5 h-3.5" />
-                    <span>PHÒNG THI BẢO MẬT ĐÃ SẴN SÀNG</span>
-                  </div>
+                <div className="rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 p-4 text-white shadow-md space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-3xl font-mono font-black tracking-widest">
-                      {publishedRoom.code}
-                    </span>
-                    <span className="rounded-full bg-white/20 px-2.5 py-1 text-xs font-bold">
+                    <div className="text-[11px] font-bold text-emerald-100 uppercase flex items-center gap-1.5">
+                      <Lock className="w-3.5 h-3.5" />
+                      <span>PHÒNG THI BẢO MẬT ĐÃ MỞ</span>
+                    </div>
+                    <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold">
                       {publishedRoom.questions.length} câu •{" "}
                       {publishedRoom.durationMinutes}p
                     </span>
+                  </div>
+                  <div className="text-3xl font-mono font-black tracking-widest">
+                    {publishedRoom.code}
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <button
                       type="button"
                       onClick={() => void handleCopyShareLink(publishedRoom)}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs px-3 py-2 transition cursor-pointer"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs px-3 py-2 transition cursor-pointer"
                     >
                       <Copy className="w-3.5 h-3.5" />
-                      <span>Copy link gửi Zalo/Lớp</span>
+                      <span>Copy link gửi lớp</span>
                     </button>
                     <button
                       type="button"
@@ -1969,7 +2210,7 @@ export default function ExamRoomPage() {
                           setActiveTab("student")
                         );
                       }}
-                      className="rounded-lg bg-white/20 hover:bg-white/30 text-white font-bold text-xs px-3 py-2 transition cursor-pointer"
+                      className="rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold text-xs px-3.5 py-2 transition cursor-pointer"
                     >
                       Thi thử &rarr;
                     </button>
@@ -1977,34 +2218,79 @@ export default function ExamRoomPage() {
                 </div>
               )}
 
-              <div className="rounded-xl bg-white border border-slate-200 p-5 shadow-2xs space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <div>
-                    <h2 className="text-base font-bold text-slate-900">
-                      Xem trước đề ({questions.length} câu)
-                    </h2>
-                    {totalErrorCount > 0 && (
-                      <p className="text-[11px] font-bold text-rose-600">
-                        Có {totalErrorCount} lỗi kiểm định cần sửa/xóa trước khi phát mã
-                      </p>
+              <div className="rounded-2xl bg-white border border-slate-200 shadow-2xs flex flex-col overflow-hidden">
+                {/* Đầu cột Xem trước */}
+                <div className="px-4 py-3.5 border-b border-slate-200 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <h2 className="text-sm font-extrabold text-slate-900">
+                        Xem trước đề ({questions.length} câu)
+                      </h2>
+                      {questions.length > 0 &&
+                        (totalErrorCount > 0 ? (
+                          <span className="rounded-full bg-rose-100 text-rose-700 px-2 py-0.5 text-[10px] font-bold">
+                            {totalErrorCount} lỗi
+                          </span>
+                        ) : (
+                          <span className="rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 text-[10px] font-bold">
+                            Hợp lệ
+                          </span>
+                        ))}
+                    </div>
+                    {questions.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setQuestions([]);
+                          setExTestErrors([]);
+                        }}
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 hover:text-rose-600 cursor-pointer"
+                        title="Xóa toàn bộ câu trong đề hiện tại"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        <span>Xóa hết</span>
+                      </button>
                     )}
                   </div>
-                  <button
-                    type="button"
-                    disabled={publishing || questions.length === 0 || totalErrorCount > 0}
-                    onClick={() => void handlePublishRoom()}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#0072bc] hover:bg-[#005896] disabled:opacity-40 text-white font-bold text-xs px-4 py-2 shadow-2xs transition cursor-pointer shrink-0"
-                  >
-                    <ClipboardCheck className="w-3.5 h-3.5" />
-                    <span>{publishing ? "Đang tạo..." : "Phát hành mã 6 số"}</span>
-                  </button>
+
+                  {/* Thống kê nhanh 4 dạng câu */}
+                  {questions.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                      {questionTypeCounts.tn > 0 && (
+                        <span className="rounded bg-sky-50 border border-sky-200 text-[#005896] px-2 py-0.5">
+                          {questionTypeCounts.tn} Trắc nghiệm
+                        </span>
+                      )}
+                      {questionTypeCounts.dung_sai > 0 && (
+                        <span className="rounded bg-violet-50 border border-violet-200 text-violet-800 px-2 py-0.5">
+                          {questionTypeCounts.dung_sai} Đúng/Sai
+                        </span>
+                      )}
+                      {questionTypeCounts.tra_loi_ngan > 0 && (
+                        <span className="rounded bg-teal-50 border border-teal-200 text-teal-800 px-2 py-0.5">
+                          {questionTypeCounts.tra_loi_ngan} Trả lời ngắn
+                        </span>
+                      )}
+                      {questionTypeCounts.tu_luan > 0 && (
+                        <span className="rounded bg-amber-50 border border-amber-200 text-amber-800 px-2 py-0.5">
+                          {questionTypeCounts.tu_luan} Tự luận
+                        </span>
+                      )}
+                    </div>
+                  )}
                 </div>
 
-                <div className="space-y-2.5 max-h-[540px] overflow-y-auto pr-1">
+                {/* Danh sách câu hỏi xem trước (cuộn độc lập) */}
+                <div className="p-3.5 space-y-2.5 max-h-[calc(100vh-320px)] min-h-[260px] overflow-y-auto bg-slate-50/40">
                   {questions.length === 0 ? (
-                    <p className="text-xs text-slate-500 text-center py-6">
-                      Chưa có câu hỏi nào. Hãy chọn 1 bộ đề KNTT, tải file Word (.docx), dán ex_test hoặc lọc từ Kho Toán 9 ở cột bên trái.
-                    </p>
+                    <div className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center space-y-2">
+                      <p className="text-xs font-bold text-slate-700">
+                        Đề hiện đang trống
+                      </p>
+                      <p className="text-[11px] text-slate-500 leading-relaxed">
+                        Hãy tải file Word (.docx), bấm <strong>Nạp đề mẫu 4 dạng</strong> hoặc chọn câu từ Kho Toán 9 ở cột bên trái — câu hỏi sẽ hiện ngay tại đây.
+                      </p>
+                    </div>
                   ) : (
                     questions.map((q, idx) => {
                       const qType = getQuestionType(q);
@@ -2015,10 +2301,10 @@ export default function ExamRoomPage() {
                         <div
                           key={q.id}
                           className={
-                            "rounded-xl border p-3 text-xs space-y-2 " +
+                            "rounded-xl border p-3 text-xs space-y-2 bg-white " +
                             (hasErr
-                              ? "border-rose-300 bg-rose-50/50"
-                              : "border-slate-200 bg-slate-50/70")
+                              ? "border-rose-300 bg-rose-50/40"
+                              : "border-slate-200")
                           }
                         >
                           <div className="flex items-start justify-between gap-2">
@@ -2032,11 +2318,13 @@ export default function ExamRoomPage() {
                                 </span>
                                 {q.status && q.status !== "da_duyet" && (
                                   <span className="rounded bg-amber-100 text-amber-900 px-1.5 py-0.5 text-[10px] font-bold">
-                                    {q.status === "mau" ? "Mẫu thử" : "Chưa duyệt"}
+                                    {q.status === "mau"
+                                      ? "Mẫu thử"
+                                      : "Chưa duyệt"}
                                   </span>
                                 )}
                               </div>
-                              <div className="font-semibold text-slate-900 leading-relaxed">
+                              <div className="font-medium text-slate-900 leading-relaxed">
                                 <MathContent text={q.prompt} as="div" />
                               </div>
                             </div>
@@ -2047,7 +2335,7 @@ export default function ExamRoomPage() {
                                   prev.filter((item) => item.id !== q.id)
                                 )
                               }
-                              className="text-rose-500 hover:text-rose-700 font-bold shrink-0 cursor-pointer px-1"
+                              className="text-slate-400 hover:text-rose-600 font-bold shrink-0 cursor-pointer px-1"
                               title="Xóa câu này"
                             >
                               ✕
@@ -2060,7 +2348,7 @@ export default function ExamRoomPage() {
                               {q.images.map((img, i) => (
                                 <div
                                   key={`${q.id}-pv-img-${i}`}
-                                  className="rounded border border-slate-200 bg-white p-1.5 text-center"
+                                  className="rounded border border-slate-200 bg-slate-50 p-1.5 text-center"
                                 >
                                   {/* eslint-disable-next-line @next/next/no-img-element */}
                                   <img
@@ -2069,7 +2357,9 @@ export default function ExamRoomPage() {
                                     className="max-h-24 w-auto object-contain mx-auto"
                                   />
                                   <span className="text-[10px] text-slate-500">
-                                    {img.vi_tri === "de" ? "Hình đề" : "Hình lời giải"}
+                                    {img.vi_tri === "de"
+                                      ? "Hình đề"
+                                      : "Hình lời giải"}
                                   </span>
                                 </div>
                               ))}
@@ -2153,6 +2443,30 @@ export default function ExamRoomPage() {
                       );
                     })
                   )}
+                </div>
+
+                {/* Nút Phát hành luôn ghim sẵn dưới chân cột Xem trước */}
+                <div className="p-3.5 border-t border-slate-200 bg-white space-y-1.5">
+                  {totalErrorCount > 0 && (
+                    <p className="text-[11px] font-bold text-rose-600 text-center">
+                      Hãy sửa hoặc xóa {totalErrorCount} lỗi kiểm định ở trên để mở khóa phát hành
+                    </p>
+                  )}
+                  <button
+                    type="button"
+                    disabled={
+                      publishing || questions.length === 0 || totalErrorCount > 0
+                    }
+                    onClick={() => void handlePublishRoom()}
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0072bc] hover:bg-[#005896] disabled:opacity-40 text-white font-extrabold text-xs md:text-sm px-4 py-3 shadow-sm transition cursor-pointer"
+                  >
+                    <ClipboardCheck className="w-4 h-4" />
+                    <span>
+                      {publishing
+                        ? "Đang khởi tạo phòng bảo mật..."
+                        : `Phát hành mã 6 số (${questions.length} câu • ${durationMinutes}p)`}
+                    </span>
+                  </button>
                 </div>
               </div>
             </div>
