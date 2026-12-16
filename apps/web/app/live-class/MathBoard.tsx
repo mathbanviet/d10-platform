@@ -2033,13 +2033,46 @@ export default function MathBoard({
                     ))}
                   </div>
 
-                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-2 flex items-center justify-center">
+                  <div
+                    onPointerDown={(e) => {
+                      e.preventDefault();
+                      const startX = e.clientX;
+                      const startY = e.clientY;
+                      const startYaw = yawDeg;
+                      const startPitch = pitchDeg;
+                      const onMove = (ev: PointerEvent) => {
+                        const dx = ev.clientX - startX;
+                        const dy = ev.clientY - startY;
+                        let nextYaw = Math.round(startYaw + dx * 0.9);
+                        while (nextYaw > 180) nextYaw -= 360;
+                        while (nextYaw < -180) nextYaw += 360;
+                        const nextPitch = Math.max(
+                          -45,
+                          Math.min(60, Math.round(startPitch + dy * 0.6))
+                        );
+                        setYawDeg(nextYaw);
+                        setPitchDeg(nextPitch);
+                      };
+                      const onUp = () => {
+                        window.removeEventListener("pointermove", onMove);
+                        window.removeEventListener("pointerup", onUp);
+                      };
+                      window.addEventListener("pointermove", onMove);
+                      window.addEventListener("pointerup", onUp);
+                    }}
+                    className="relative rounded-xl border border-slate-200 bg-slate-50 p-2 flex items-center justify-center cursor-grab active:cursor-grabbing select-none touch-none"
+                    title="Kéo chuột trực tiếp lên hình để xoay 3D 360°"
+                  >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={preview3DSvg}
                       alt="Xem trước hình 3D"
-                      className="h-44 w-auto object-contain"
+                      draggable={false}
+                      className="h-44 w-auto object-contain pointer-events-none"
                     />
+                    <span className="pointer-events-none absolute bottom-1.5 right-2 rounded-md bg-white/85 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 border border-slate-200/80">
+                      Kéo để xoay 360°
+                    </span>
                   </div>
 
                   <div className="space-y-2 text-xs">

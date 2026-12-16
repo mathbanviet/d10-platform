@@ -1324,9 +1324,16 @@ export default function LiveClassPage() {
 
       {/* KHU VỰC HIỂN THỊ CHÍNH (CÓ OVERLAY EMOJI BAY · PHỤ ĐỀ · HẸN GIỜ · GIƠ TAY · THẺ MỜI HỌP) */}
       <div className="flex-1 flex flex-col relative bg-gray-950">
-        {/* Thanh nổi góc trên: Đồng hồ Hẹn giờ + Người đang giơ tay (giống Google Meet ảnh 5) */}
+        {/* Thanh nổi: Đồng hồ Hẹn giờ + Người đang giơ tay (tự tránh thanh công cụ D10π khi đang mở bảng) */}
         {(timerSecondsLeft > 0 || attendance.some((a) => a.raisedHand)) && (
-          <div className="pointer-events-none absolute top-3 left-4 z-30 flex flex-wrap items-center gap-2">
+          <div
+            className={
+              "pointer-events-none absolute z-30 flex flex-wrap items-center gap-2 " +
+              (boardLayout === "video"
+                ? "top-3 left-4"
+                : "bottom-3 left-20")
+            }
+          >
             {timerSecondsLeft > 0 && (
               <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-slate-900/90 border border-violet-400/60 px-3.5 py-1.5 text-xs font-extrabold text-white shadow-xl">
                 <Timer className="w-4 h-4 text-violet-400 animate-pulse" />

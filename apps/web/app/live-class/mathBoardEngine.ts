@@ -218,6 +218,88 @@ export function build3DSolidSvg(
 
   const parts: string[] = [];
 
+  const render3DLoop = (
+    pts: { x: number; y: number; depth: number }[],
+    opts: {
+      color?: string;
+      width?: number;
+      dashWidth?: number;
+      refDepth?: number;
+      allSolid?: boolean;
+      fill?: string;
+    } = {}
+  ) => {
+    const {
+      color = ink,
+      width = 1.9,
+      dashWidth = 1.5,
+      refDepth = 0,
+      allSolid = false,
+      fill,
+    } = opts;
+    if (pts.length < 3) return;
+
+    if (fill) {
+      const poly = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+      parts.push(`<polygon points="${poly}" fill="${fill}" stroke="none"/>`);
+    }
+
+    if (allSolid) {
+      const first = pts[0];
+      if (!first) return;
+      let d = `M ${first.x.toFixed(1)} ${first.y.toFixed(1)}`;
+      for (let i = 1; i < pts.length; i++) {
+        const p = pts[i];
+        if (!p) continue;
+        d += ` L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+      }
+      d += " Z";
+      parts.push(
+        `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"/>`
+      );
+      return;
+    }
+
+    // Gom các đoạn liên tiếp cùng trạng thái (trước/sau) vào 1 chuỗi path để nét đứt đều đẹp
+    let solidD = "";
+    let dashedD = "";
+    let prevSolid = false;
+    let prevDashed = false;
+
+    for (let i = 0; i < pts.length; i++) {
+      const p0 = pts[i];
+      const p1 = pts[(i + 1) % pts.length];
+      if (!p0 || !p1) continue;
+      const isFront = (p0.depth + p1.depth) * 0.5 <= refDepth;
+      if (isFront) {
+        if (!prevSolid) {
+          solidD += ` M ${p0.x.toFixed(1)} ${p0.y.toFixed(1)}`;
+        }
+        solidD += ` L ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+        prevSolid = true;
+        prevDashed = false;
+      } else {
+        if (!prevDashed) {
+          dashedD += ` M ${p0.x.toFixed(1)} ${p0.y.toFixed(1)}`;
+        }
+        dashedD += ` L ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+        prevDashed = true;
+        prevSolid = false;
+      }
+    }
+
+    if (dashedD) {
+      parts.push(
+        `<path d="${dashedD.trim()}" fill="none" stroke="${color}" stroke-width="${dashWidth}" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round"/>`
+      );
+    }
+    if (solidD) {
+      parts.push(
+        `<path d="${solidD.trim()}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"/>`
+      );
+    }
+  };
+
   if (preset === "pyramid-sabcd") {
     const A = pt({ x: -0.9, y: 0.7, z: 0 });
     const B = pt({ x: -1.25, y: -0.65, z: 0 });
@@ -377,69 +459,266 @@ export function build3DSolidSvg(
     parts.push(lbl(B1, "B'", -8, -10));
     parts.push(lbl(C1, "C'", 10, -6));
   } else if (preset === "cylinder") {
-    const rx = 86;
-    const ry = 28;
-    const topY = 82;
-    const botY = 262;
+    const cyCyl = 172;
+    const ptC = (v: Vec3) => project3D(v, yawDeg, pitchDeg, cx, cyCyl, scale);
+    const R = 0.94;
+    const zTop = 0.96;
+    const zBot = -0.96;
+    const N = 72;
+
+    const OTop = ptC({ x: 0, y: 0, z: zTop });
+    const OBot = ptC({ x: 0, y: 0, z: zBot });
+    const topPts: { x: number; y: number; depth: number }[] = [];
+    const botPts: { x: number; y: number; depth: number }[] = [];
+    for (let i = 0; i < N; i++) {
+      const t = (i / N) * Math.PI * 2;
+      topPts.push(ptC({ x: R * Math.cos(t), y: R * Math.sin(t), z: zTop }));
+      botPts.push(ptC({ x: R * Math.cos(t), y: R * Math.sin(t), z: zBot }));
+    }
+
+    const yawRad = (yawDeg * Math.PI) / 180;
+    const pitchRad = (pitchDeg * Math.PI) / 180;
+    const lookingFromAbove = Math.sin(pitchRad) >= 0;
+
+    // 2 đường sinh biên luôn đạt cực trị theo x1 = R cos(t + yaw) tại t = -yaw và t = π - yaw
+    const tRight = -yawRad;
+    const tLeft = Math.PI - yawRad;
+    const topL = ptC({ x: R * Math.cos(tLeft), y: R * Math.sin(tLeft), z: zTop });
+    const topR = ptC({ x: R * Math.cos(tRight), y: R * Math.sin(tRight), z: zTop });
+    const botL = ptC({ x: R * Math.cos(tLeft), y: R * Math.sin(tLeft), z: zBot });
+    const botR = ptC({ x: R * Math.cos(tRight), y: R * Math.sin(tRight), z: zBot });
+
+    // Thiết diện qua trục ABB'A' xoay 3D theo yawDeg
+    const A = ptC({ x: R, y: 0, z: zBot });
+    const B = ptC({ x: -R, y: 0, z: zBot });
+    const A1 = ptC({ x: R, y: 0, z: zTop });
+    const B1 = ptC({ x: -R, y: 0, z: zTop });
+
+    if (showCrossSection) {
+      parts.push(
+        `<polygon points="${A.x.toFixed(1)},${A.y.toFixed(1)} ${B.x.toFixed(1)},${B.y.toFixed(1)} ${B1.x.toFixed(1)},${B1.y.toFixed(1)} ${A1.x.toFixed(1)},${A1.y.toFixed(1)}" fill="rgba(59,130,246,0.14)" stroke="#2563eb" stroke-width="1.35" stroke-dasharray="5 3"/>`
+      );
+    }
+
+    render3DLoop(botPts, {
+      color: ink,
+      width: 1.9,
+      dashWidth: 1.5,
+      refDepth: OBot.depth,
+      allSolid: !lookingFromAbove,
+      fill: !lookingFromAbove ? "rgba(59,130,246,0.06)" : undefined,
+    });
+    render3DLoop(topPts, {
+      color: ink,
+      width: 1.9,
+      dashWidth: 1.5,
+      refDepth: OTop.depth,
+      allSolid: lookingFromAbove,
+      fill: lookingFromAbove ? "rgba(59,130,246,0.07)" : undefined,
+    });
+
+    parts.push(seg(topL, botL, false, ink, 1.9));
+    parts.push(seg(topR, botR, false, ink, 1.9));
+    parts.push(seg(OTop, OBot, true, "#2563eb", 1.55));
+    parts.push(seg(OBot, A, true, "#2563eb", 1.6));
+
+    [OTop, OBot].forEach((p) => parts.push(dot(p, 3, "#1d4ed8")));
+    parts.push(dot(A, 3, "#1d4ed8"));
+    if (showCrossSection) {
+      [B, A1, B1].forEach((p) => parts.push(dot(p, 2.5, "#2563eb")));
+      parts.push(lbl(A, "A", 7, 10, "#1d4ed8"));
+      parts.push(lbl(B, "B", -18, 10, "#1d4ed8"));
+    }
+    parts.push(lbl(OTop, "O'", -20, 4));
+    parts.push(lbl(OBot, "O", -20, 14));
     parts.push(
-      `<ellipse cx="${cx}" cy="${topY}" rx="${rx}" ry="${ry}" fill="rgba(59,130,246,0.06)" stroke="${ink}" stroke-width="1.9"/>`
+      lbl({ x: (OTop.x + OBot.x) / 2, y: (OTop.y + OBot.y) / 2 }, "h", 8, 4, "#1d4ed8")
     );
     parts.push(
-      `<path d="M ${cx - rx} ${botY} A ${rx} ${ry} 0 0 0 ${cx + rx} ${botY}" fill="none" stroke="${ink}" stroke-width="1.9"/>`
+      lbl({ x: (OBot.x + A.x) / 2, y: (OBot.y + A.y) / 2 }, "R", -4, -7, "#1d4ed8")
     );
-    parts.push(
-      `<path d="M ${cx - rx} ${botY} A ${rx} ${ry} 0 0 1 ${cx + rx} ${botY}" fill="none" stroke="${ink}" stroke-width="1.6" stroke-dasharray="6 4"/>`
-    );
-    parts.push(seg({ x: cx - rx, y: topY }, { x: cx - rx, y: botY }, false));
-    parts.push(seg({ x: cx + rx, y: topY }, { x: cx + rx, y: botY }, false));
-    parts.push(seg({ x: cx, y: topY }, { x: cx, y: botY }, true, "#2563eb", 1.5));
-    parts.push(seg({ x: cx, y: botY }, { x: cx + rx, y: botY }, true, "#2563eb", 1.5));
-    parts.push(dot({ x: cx, y: topY }));
-    parts.push(dot({ x: cx, y: botY }));
-    parts.push(lbl({ x: cx, y: topY }, "O'", -20, 4));
-    parts.push(lbl({ x: cx, y: botY }, "O", -20, 14));
-    parts.push(lbl({ x: cx + 8, y: (topY + botY) / 2 }, "h", 0, 4, "#1d4ed8"));
-    parts.push(lbl({ x: cx + rx / 2, y: botY }, "R", -6, -6, "#1d4ed8"));
   } else if (preset === "cone") {
-    const rx = 95;
-    const ry = 30;
-    const topY = 58;
-    const botY = 266;
+    const cyCone = 196;
+    const ptN = (v: Vec3) => project3D(v, yawDeg, pitchDeg, cx, cyCone, scale);
+    const R = 1.04;
+    const zBot = -0.68;
+    const zTop = 1.48;
+    const N = 120;
+
+    const S = ptN({ x: 0, y: 0, z: zTop });
+    const O = ptN({ x: 0, y: 0, z: zBot });
+    const botPts: { x: number; y: number; depth: number }[] = [];
+    for (let i = 0; i < N; i++) {
+      const t = (i / N) * Math.PI * 2;
+      botPts.push(ptN({ x: R * Math.cos(t), y: R * Math.sin(t), z: zBot }));
+    }
+
+    const pitchRad = (pitchDeg * Math.PI) / 180;
+    const lookingFromAbove = Math.sin(pitchRad) >= 0;
+
+    // Tìm 2 điểm tiếp tuyến biên thực sự từ đỉnh S tới elip đáy ở mọi góc xoay 3D
+    const baseAngle = Math.atan2(O.y - S.y, O.x - S.x);
+    let minRel = Infinity;
+    let maxRel = -Infinity;
+    let tanA = botPts[0]!;
+    let tanB = botPts[Math.floor(N / 2)]!;
+    for (const p of botPts) {
+      let rel = Math.atan2(p.y - S.y, p.x - S.x) - baseAngle;
+      while (rel > Math.PI) rel -= Math.PI * 2;
+      while (rel < -Math.PI) rel += Math.PI * 2;
+      if (rel < minRel) {
+        minRel = rel;
+        tanA = p;
+      }
+      if (rel > maxRel) {
+        maxRel = rel;
+        tanB = p;
+      }
+    }
+
+    const A = ptN({ x: R, y: 0, z: zBot });
+    const B = ptN({ x: -R, y: 0, z: zBot });
+
+    if (showCrossSection) {
+      parts.push(
+        `<polygon points="${S.x.toFixed(1)},${S.y.toFixed(1)} ${A.x.toFixed(1)},${A.y.toFixed(1)} ${B.x.toFixed(1)},${B.y.toFixed(1)}" fill="rgba(59,130,246,0.15)" stroke="#2563eb" stroke-width="1.35" stroke-dasharray="5 3"/>`
+      );
+    }
+
+    render3DLoop(botPts, {
+      color: ink,
+      width: 1.9,
+      dashWidth: 1.5,
+      refDepth: O.depth,
+      allSolid: !lookingFromAbove,
+      fill: !lookingFromAbove ? "rgba(59,130,246,0.07)" : "rgba(59,130,246,0.04)",
+    });
+
+    parts.push(seg(S, tanA, false, ink, 1.95));
+    parts.push(seg(S, tanB, false, ink, 1.95));
+    parts.push(seg(S, O, true, "#2563eb", 1.55));
+    parts.push(seg(O, A, true, "#2563eb", 1.6));
+
+    parts.push(dot(S, 3, ink));
+    parts.push(dot(O, 3, "#1d4ed8"));
+    parts.push(dot(A, 3, "#1d4ed8"));
+    if (showCrossSection) {
+      parts.push(dot(B, 2.5, "#2563eb"));
+      parts.push(lbl(A, "A", 8, 10, "#1d4ed8"));
+      parts.push(lbl(B, "B", -18, 10, "#1d4ed8"));
+    }
+    parts.push(lbl(S, "S", -5, -10));
+    parts.push(lbl(O, "O", -20, 14));
     parts.push(
-      `<path d="M ${cx - rx} ${botY} A ${rx} ${ry} 0 0 0 ${cx + rx} ${botY}" fill="none" stroke="${ink}" stroke-width="1.9"/>`
+      lbl({ x: (S.x + O.x) / 2, y: (S.y + O.y) / 2 }, "h", 8, 4, "#1d4ed8")
     );
     parts.push(
-      `<path d="M ${cx - rx} ${botY} A ${rx} ${ry} 0 0 1 ${cx + rx} ${botY}" fill="none" stroke="${ink}" stroke-width="1.6" stroke-dasharray="6 4"/>`
+      lbl({ x: (O.x + A.x) / 2, y: (O.y + A.y) / 2 }, "R", -4, -6, "#1d4ed8")
     );
-    parts.push(seg({ x: cx, y: topY }, { x: cx - rx, y: botY }, false));
-    parts.push(seg({ x: cx, y: topY }, { x: cx + rx, y: botY }, false));
-    parts.push(seg({ x: cx, y: topY }, { x: cx, y: botY }, true, "#2563eb", 1.5));
-    parts.push(seg({ x: cx, y: botY }, { x: cx + rx, y: botY }, true, "#2563eb", 1.5));
-    parts.push(dot({ x: cx, y: topY }));
-    parts.push(dot({ x: cx, y: botY }));
-    parts.push(lbl({ x: cx, y: topY }, "S", -4, -10));
-    parts.push(lbl({ x: cx, y: botY }, "O", -20, 14));
-    parts.push(lbl({ x: cx + 8, y: 175 }, "h", 0, 0, "#1d4ed8"));
-    parts.push(lbl({ x: cx + rx / 2, y: botY }, "R", -4, -6, "#1d4ed8"));
-    parts.push(lbl({ x: cx + rx / 2 + 12, y: 155 }, "l", 0, 0));
+    parts.push(
+      lbl(
+        { x: (S.x + tanA.x) / 2, y: (S.y + tanA.y) / 2 },
+        "l",
+        tanA.x >= cx ? 10 : -16,
+        -2,
+        ink
+      )
+    );
   } else if (preset === "sphere") {
-    const r = 112;
-    const scy = 172;
+    const scy = 170;
+    const ptS = (v: Vec3) => project3D(v, yawDeg, pitchDeg, cx, scy, scale);
+    const R = 1.28;
+    const rPx = R * scale;
+    const N = 84;
+
+    // Gradient tạo cảm giác khối cầu 3D mềm mại
     parts.push(
-      `<circle cx="${cx}" cy="${scy}" r="${r}" fill="rgba(59,130,246,0.06)" stroke="${ink}" stroke-width="2"/>`
+      `<defs><radialGradient id="d10SphereShade" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#eff6ff" stop-opacity="0.72"/><stop offset="65%" stop-color="#dbeafe" stop-opacity="0.28"/><stop offset="100%" stop-color="#93c5fd" stop-opacity="0.22"/></radialGradient></defs>`
     );
     parts.push(
-      `<path d="M ${cx - r} ${scy} A ${r} 34 0 0 0 ${cx + r} ${scy}" fill="none" stroke="${ink}" stroke-width="1.6"/>`
+      `<circle cx="${cx}" cy="${scy}" r="${rPx.toFixed(1)}" fill="url(#d10SphereShade)" stroke="${ink}" stroke-width="2"/>`
     );
+
+    // 1. Đường tròn lớn Xích đạo (z = 0) — xoay nghiêng theo pitchDeg & yawDeg
+    const equatorPts: { x: number; y: number; depth: number }[] = [];
+    for (let i = 0; i < N; i++) {
+      const t = (i / N) * Math.PI * 2;
+      equatorPts.push(ptS({ x: R * Math.cos(t), y: R * Math.sin(t), z: 0 }));
+    }
+    render3DLoop(equatorPts, {
+      color: ink,
+      width: 1.75,
+      dashWidth: 1.45,
+      refDepth: 0,
+    });
+
+    // 2. Đường tròn Kinh tuyến chính (y = 0) — xoay ngang rõ rệt theo yawDeg
+    const meridian1Pts: { x: number; y: number; depth: number }[] = [];
+    for (let i = 0; i < N; i++) {
+      const t = (i / N) * Math.PI * 2;
+      meridian1Pts.push(ptS({ x: R * Math.cos(t), y: 0, z: R * Math.sin(t) }));
+    }
+    render3DLoop(meridian1Pts, {
+      color: "#64748b",
+      width: 1.25,
+      dashWidth: 1.05,
+      refDepth: 0,
+    });
+
+    // 3. Thiết diện mặt phẳng (P) cắt mặt cầu theo đường tròn (C) tâm H bán kính r
+    const I = ptS({ x: 0, y: 0, z: 0 });
+    if (showCrossSection) {
+      const zCut = 0.56 * R;
+      const rCut = Math.sqrt(Math.max(0.01, R * R - zCut * zCut));
+      const cutPts: { x: number; y: number; depth: number }[] = [];
+      for (let i = 0; i < N; i++) {
+        const t = (i / N) * Math.PI * 2;
+        cutPts.push(
+          ptS({ x: rCut * Math.cos(t), y: rCut * Math.sin(t), z: zCut })
+        );
+      }
+      render3DLoop(cutPts, {
+        color: "#2563eb",
+        width: 1.7,
+        dashWidth: 1.35,
+        refDepth: 0,
+        fill: "rgba(59,130,246,0.16)",
+      });
+
+      const Hpt = ptS({ x: 0, y: 0, z: zCut });
+      const Apt = ptS({ x: rCut, y: 0, z: zCut });
+      parts.push(seg(I, Hpt, true, "#0284c7", 1.5));
+      parts.push(seg(Hpt, Apt, true, "#0284c7", 1.4));
+      parts.push(dot(Hpt, 3, "#0284c7"));
+      parts.push(dot(Apt, 2.8, "#0284c7"));
+      parts.push(lbl(Hpt, "H", -18, 4, "#0284c7"));
+      parts.push(
+        lbl({ x: (Hpt.x + Apt.x) / 2, y: (Hpt.y + Apt.y) / 2 }, "r", -2, -6, "#0284c7")
+      );
+    }
+
+    // 4. Điểm M nằm đúng trên mặt cầu & bán kính R = IM xoay mượt theo 3D
+    const mDir = { x: 0.78, y: -0.32, z: 0.54 };
+    const mLen = Math.hypot(mDir.x, mDir.y, mDir.z);
+    const M = ptS({
+      x: (mDir.x / mLen) * R,
+      y: (mDir.y / mLen) * R,
+      z: (mDir.z / mLen) * R,
+    });
+    const northPole = ptS({ x: 0, y: 0, z: R });
+    const southPole = ptS({ x: 0, y: 0, z: -R });
+
+    parts.push(seg(northPole, southPole, true, "#94a3b8", 1.1));
+    parts.push(seg(I, M, true, "#2563eb", 1.85));
+    parts.push(dot(I, 3.4, "#1d4ed8"));
+    parts.push(dot(M, 3.4, M.depth <= 0 ? "#1d4ed8" : "#60a5fa"));
+    parts.push(dot(northPole, 2.2, "#64748b"));
+    parts.push(dot(southPole, 2.2, "#64748b"));
+    parts.push(lbl(I, "I", -16, 16, "#1d4ed8"));
     parts.push(
-      `<path d="M ${cx - r} ${scy} A ${r} 34 0 0 1 ${cx + r} ${scy}" fill="none" stroke="${ink}" stroke-width="1.5" stroke-dasharray="6 4"/>`
+      lbl({ x: (I.x + M.x) / 2, y: (I.y + M.y) / 2 }, "R", -6, -6, "#1d4ed8")
     );
-    parts.push(seg({ x: cx, y: scy }, { x: cx + r * 0.72, y: scy - r * 0.56 }, true, "#2563eb", 1.8));
-    parts.push(dot({ x: cx, y: scy }, 3.2, "#2563eb"));
-    parts.push(dot({ x: cx + r * 0.72, y: scy - r * 0.56 }, 3.2, "#2563eb"));
-    parts.push(lbl({ x: cx, y: scy }, "I", -16, 16, "#1d4ed8"));
-    parts.push(lbl({ x: cx + r * 0.38, y: scy - r * 0.34 }, "R", -8, -4, "#1d4ed8"));
-    parts.push(lbl({ x: cx + r * 0.76, y: scy - r * 0.58 }, "M", 4, -2, "#1d4ed8"));
+    parts.push(lbl(M, "M", M.x >= I.x ? 7 : -18, M.y <= I.y ? -4 : 14, "#1d4ed8"));
   } else {
     // Hệ trục không gian Oxyz xoay 3D
     const O = pt({ x: 0, y: 0, z: 0 });
@@ -912,16 +1191,16 @@ export function detectAutoDrawFromPrompt(prompt: string): AutoDrawSuggestion {
     return { title: "Lăng trụ đứng ABC.A'B'C'", src: svgToDataUri(build3DSolidSvg(solid3D.preset, solid3D.yawDeg, solid3D.pitchDeg, solid3D.showCrossSection)), w: 420, h: 340, solid3D };
   }
   if (/hình trụ/.test(lower)) {
-    const solid3D: Solid3DMeta = { preset: "cylinder", yawDeg: 0, pitchDeg: 0, showCrossSection: true };
-    return { title: "Hình trụ", src: svgToDataUri(build3DSolidSvg("cylinder")), w: 390, h: 320, solid3D };
+    const solid3D: Solid3DMeta = { preset: "cylinder", yawDeg: 26, pitchDeg: 18, showCrossSection: true };
+    return { title: "Hình trụ", src: svgToDataUri(build3DSolidSvg("cylinder", 26, 18, true)), w: 390, h: 320, solid3D };
   }
   if (/hình nón/.test(lower)) {
-    const solid3D: Solid3DMeta = { preset: "cone", yawDeg: 0, pitchDeg: 0, showCrossSection: true };
-    return { title: "Hình nón", src: svgToDataUri(build3DSolidSvg("cone")), w: 390, h: 320, solid3D };
+    const solid3D: Solid3DMeta = { preset: "cone", yawDeg: 26, pitchDeg: 18, showCrossSection: true };
+    return { title: "Hình nón", src: svgToDataUri(build3DSolidSvg("cone", 26, 18, true)), w: 390, h: 320, solid3D };
   }
   if (/mặt cầu|hình cầu/.test(lower)) {
-    const solid3D: Solid3DMeta = { preset: "sphere", yawDeg: 0, pitchDeg: 0, showCrossSection: true };
-    return { title: "Mặt cầu tâm I bán kính R", src: svgToDataUri(build3DSolidSvg("sphere")), w: 390, h: 320, solid3D };
+    const solid3D: Solid3DMeta = { preset: "sphere", yawDeg: 26, pitchDeg: 18, showCrossSection: true };
+    return { title: "Mặt cầu tâm I bán kính R", src: svgToDataUri(build3DSolidSvg("sphere", 26, 18, true)), w: 390, h: 320, solid3D };
   }
   if (/oxyz|không gian tọa độ|vectơ pháp tuyến|mặt phẳng \(p\)/.test(lower)) {
     const solid3D: Solid3DMeta = { preset: "oxyz", yawDeg: 30, pitchDeg: 20, showCrossSection: true };
