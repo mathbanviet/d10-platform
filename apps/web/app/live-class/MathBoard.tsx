@@ -45,6 +45,7 @@ import {
   ZoomOut,
 } from "lucide-react";
 import MathContent from "../../components/MathContent";
+import LiveBroadcastBug from "./LiveBroadcastBug";
 import {
   docMa,
   MA_MAU_DO_THI,
@@ -92,6 +93,7 @@ import {
 interface MathBoardProps {
   roomTitle?: string;
   isFullscreen?: boolean;
+  isRecording?: boolean;
   onToggleFullscreen?: () => void;
   onDocChange?: (doc: MathBoardDoc) => void;
   externalDoc?: MathBoardDoc | null;
@@ -177,6 +179,7 @@ function hitTestEraser(el: BoardElement, x: number, y: number): boolean {
 export default function MathBoard({
   roomTitle = "Vở số Toán – Lý – Hóa Điểm 10⁺",
   isFullscreen = false,
+  isRecording = false,
   onToggleFullscreen,
   onDocChange,
   externalDoc,
@@ -206,6 +209,9 @@ export default function MathBoard({
   const [strokeWidth, setStrokeWidth] = useState<number>(2.5);
   const [zoomPct, setZoomPct] = useState<number>(100);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  // Magic Share (Lark): cho phép HS tự lật xem trang trước mà không bị kéo về trang GV
+  const [followPresenter, setFollowPresenter] = useState<boolean>(true);
+  const [presenterPageIdx, setPresenterPageIdx] = useState<number | null>(null);
 
   const [activePanel, setActivePanel] = useState<LeftToolPanel>(null);
   const [showCalculator, setShowCalculator] = useState(false);
@@ -298,13 +304,19 @@ export default function MathBoard({
     }
   }, [doc]);
 
-  // Đồng bộ từ PeerJS
+  // Đồng bộ từ PeerJS (hỗ trợ Magic Share: nếu đang tắt "Theo GV" thì không ép chuyển trang)
   useEffect(() => {
     if (externalDoc && externalDoc.rev > lastRevRef.current) {
       lastRevRef.current = externalDoc.rev;
-      setDoc(externalDoc);
+      setPresenterPageIdx(externalDoc.activePageIndex);
+      setDoc((prev) => ({
+        ...externalDoc,
+        activePageIndex: followPresenter
+          ? externalDoc.activePageIndex
+          : Math.min(prev.activePageIndex, externalDoc.pages.length - 1),
+      }));
     }
-  }, [externalDoc]);
+  }, [externalDoc, followPresenter]);
 
   const commitDoc = useCallback(
     (updater: (prev: MathBoardDoc) => MathBoardDoc, pushHistory = true) => {
@@ -1229,15 +1241,16 @@ export default function MathBoard({
             <button
               type="button"
               disabled={doc.activePageIndex === 0}
-              onClick={() =>
+              onClick={() => {
+                if (presenterPageIdx !== null) setFollowPresenter(false);
                 commitDoc(
                   (p) => ({
                     ...p,
                     activePageIndex: Math.max(0, p.activePageIndex - 1),
                   }),
                   false
-                )
-              }
+                );
+              }}
               className="p-0.5 disabled:opacity-30 cursor-pointer"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
@@ -1248,7 +1261,8 @@ export default function MathBoard({
             <button
               type="button"
               disabled={doc.activePageIndex >= doc.pages.length - 1}
-              onClick={() =>
+              onClick={() => {
+                if (presenterPageIdx !== null) setFollowPresenter(false);
                 commitDoc(
                   (p) => ({
                     ...p,
@@ -1258,13 +1272,43 @@ export default function MathBoard({
                     ),
                   }),
                   false
-                )
-              }
+                );
+              }}
               className="p-0.5 disabled:opacity-30 cursor-pointer"
             >
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
+
+          {presenterPageIdx !== null && (
+            <button
+              type="button"
+              onClick={() => {
+                const next = !followPresenter;
+                setFollowPresenter(next);
+                if (next) {
+                  setDoc((prev) => ({
+                    ...prev,
+                    activePageIndex: Math.min(
+                      presenterPageIdx,
+                      prev.pages.length - 1
+                    ),
+                  }));
+                }
+              }}
+              className={
+                "rounded-lg px-2 py-1 text-[10px] font-bold border transition cursor-pointer " +
+                (followPresenter
+                  ? "bg-sky-50 border-sky-200 text-[#005896]"
+                  : "bg-amber-100 border-amber-300 text-amber-900")
+              }
+              title="Magic Share: tự lật trang xem lại không ảnh hưởng trang giáo viên đang giảng"
+            >
+              {followPresenter
+                ? "Theo GV"
+                : `Tự xem (GV ở Tr.${presenterPageIdx + 1})`}
+            </button>
+          )}
 
           <button
             type="button"
@@ -1574,6 +1618,17 @@ export default function MathBoard({
               (doc.darkMode ? "border-slate-700" : "border-slate-300/90 bg-white")
             }
           >
+            {/* Logo truyền hình ĐIỂM 10⁺ ONLINE góc trên bên phải khi chiếu F5 hoặc đang ghi hình */}
+            {(isFullscreen || isRecording) && (
+              <div className="absolute top-3 right-3 z-30">
+                <LiveBroadcastBug
+                  isLive
+                  isRecording={isRecording}
+                  compact={!isFullscreen}
+                />
+              </div>
+            )}
+
             {/* LỚP 0: TRANG PDF NỀN CHỮA BÀI (NẾU CÓ) */}
             {currentPage.backgroundImage && (
               // eslint-disable-next-line @next/next/no-img-element

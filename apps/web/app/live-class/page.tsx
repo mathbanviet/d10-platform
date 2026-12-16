@@ -7,16 +7,24 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import {
   BookOpen,
   Check,
+  Circle,
   Columns2,
   Link2,
-  Maximize2,
   PhoneCall,
   Presentation,
   Radio,
+  Square,
   Users,
   Video,
 } from "lucide-react";
 import type { MathBoardDoc } from "./mathBoardEngine";
+import LiveBroadcastBug from "./LiveBroadcastBug";
+import LiveClassroomTools, {
+  type AttendanceRecord,
+  type LiveChatItem,
+  type LivePollOption,
+  type LivePollState,
+} from "./LiveClassroomTools";
 
 const MathBoard = dynamic(() => import("./MathBoard"), {
   ssr: false,
@@ -26,12 +34,6 @@ const MathBoard = dynamic(() => import("./MathBoard"), {
     </div>
   ),
 });
-
-interface ChatItem {
-  sender: string;
-  text: string;
-  time: string;
-}
 
 interface RemotePeerStream {
   peerId: string;
@@ -104,20 +106,66 @@ export default function LiveClassPage() {
   const [copiedLink, setCopiedLink] = useState(false);
 
   const [remoteStreams, setRemoteStreams] = useState<RemotePeerStream[]>([]);
-  const [chatMessages, setChatMessages] = useState<ChatItem[]>([
+  const [chatMessages, setChatMessages] = useState<LiveChatItem[]>([
     {
       sender: "Hệ thống Điểm 10⁺",
       text: "Chào mừng bạn! Chọn lớp học và bấm Gọi thoại hoặc Gọi video để kết nối trực tiếp, hoặc chuyển sang chế độ Phòng Học Jitsi cho lớp đông người.",
       time: "Bây giờ",
     },
   ]);
-  const [chatInput, setChatInput] = useState("");
+
+  // ==================== BỘ 4 TÍNH NĂNG VÀNG (0Đ HẠ TẦNG) ====================
+  // 1. Ghi hình bài giảng cục bộ 60fps (MediaRecorder + trộn Micro)
+  const [isRecording, setIsRecording] = useState(false);
+  const [recordingSec, setRecordingSec] = useState(0);
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const recordedChunksRef = useRef<Blob[]>([]);
+  const recordingStreamsRef = useRef<MediaStream[]>([]);
+  const recordingAudioCtxRef = useRef<AudioContext | null>(null);
+
+  // 2. Poll câu hỏi nhanh 1 chạm + Điểm danh & Giơ tay
+  const [activePoll, setActivePoll] = useState<LivePollState | null>(null);
+  const [myHandRaised, setMyHandRaised] = useState(false);
+  const [attendance, setAttendance] = useState<AttendanceRecord[]>(() => [
+    {
+      id: "self",
+      name: "Học sinh Điểm 10⁺ (Bạn)",
+      joinedAt: new Date().toLocaleTimeString("vi-VN", {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+      lastSeenAt: new Date().toLocaleTimeString("vi-VN", {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+      online: true,
+      raisedHand: false,
+      chatCount: 0,
+      pollAnswered: 0,
+    },
+  ]);
 
   const localVideoRef = useRef<HTMLVideoElement>(null);
   const localStreamRef = useRef<MediaStream | null>(null);
   const peerRef = useRef<any>(null);
   const activeCallsRef = useRef<Map<string, any>>(new Map());
   const dataConnsRef = useRef<Map<string, any>>(new Map());
+
+  // Đồng bộ tên bản thân vào dòng đầu danh sách điểm danh
+  useEffect(() => {
+    setAttendance((prev) =>
+      prev.map((a) =>
+        a.id === "self" ? { ...a, name: `${userName} (Bạn)` } : a
+      )
+    );
+  }, [userName]);
+
+  // Đếm thời gian đang ghi hình
+  useEffect(() => {
+    if (!isRecording) return;
+    const t = setInterval(() => setRecordingSec((s) => s + 1), 1000);
+    return () => clearInterval(t);
+  }, [isRecording]);
 
   // 1. Tự động đồng bộ Họ tên học sinh từ AuthModal (localStorage) và đọc mã phòng từ link ?room=...
   useEffect(() => {
@@ -200,18 +248,53 @@ export default function LiveClassPage() {
       const filtered = prev.filter((item) => item.peerId !== peerId);
       return [...filtered, { peerId, displayName, stream, isVideo }];
     });
+    const now = new Date().toLocaleTimeString("vi-VN", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    setAttendance((prev) => {
+      const exists = prev.find((a) => a.id === peerId);
+      if (exists) {
+        return prev.map((a) =>
+          a.id === peerId
+            ? { ...a, name: displayName, online: true, lastSeenAt: now }
+            : a
+        );
+      }
+      return [
+        ...prev,
+        {
+          id: peerId,
+          name: displayName,
+          joinedAt: now,
+          lastSeenAt: now,
+          online: true,
+          raisedHand: false,
+          chatCount: 0,
+          pollAnswered: 0,
+        },
+      ];
+    });
   };
 
   const removeRemoteStream = (peerId: string) => {
     setRemoteStreams((prev) => prev.filter((item) => item.peerId !== peerId));
     activeCallsRef.current.delete(peerId);
     dataConnsRef.current.delete(peerId);
+    const now = new Date().toLocaleTimeString("vi-VN", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    setAttendance((prev) =>
+      prev.map((a) =>
+        a.id === peerId ? { ...a, online: false, lastSeenAt: now } : a
+      )
+    );
   };
 
   const setupDataConnection = (conn: any) => {
     conn.on("open", () => {
       dataConnsRef.current.set(conn.peer, conn);
-      // Gửi ngay bản chụp bảng giảng hiện tại cho học sinh vừa vào lớp
       if (latestBoardDocRef.current) {
         try {
           conn.send({ type: "board_sync", doc: latestBoardDocRef.current });
@@ -221,21 +304,55 @@ export default function LiveClassPage() {
       }
     });
     conn.on("data", (data: any) => {
+      const now = new Date().toLocaleTimeString("vi-VN", {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
       if (data && data.type === "chat") {
+        const senderName = String(data.sender || "Thành viên");
         setChatMessages((prev) => [
           ...prev,
-          {
-            sender: String(data.sender || "Thành viên"),
-            text: String(data.text || ""),
-            time: new Date().toLocaleTimeString("vi-VN", {
-              hour: "2-digit",
-              minute: "2-digit",
-            }),
-          },
+          { sender: senderName, text: String(data.text || ""), time: now },
         ]);
+        setAttendance((prev) =>
+          prev.map((a) =>
+            a.id === conn.peer || a.name === senderName
+              ? { ...a, chatCount: a.chatCount + 1, lastSeenAt: now }
+              : a
+          )
+        );
       } else if (data && data.type === "board_sync" && data.doc) {
         latestBoardDocRef.current = data.doc as MathBoardDoc;
         setIncomingBoardDoc(data.doc as MathBoardDoc);
+      } else if (data && data.type === "poll_start" && data.poll) {
+        setActivePoll(data.poll as LivePollState);
+      } else if (data && data.type === "poll_vote" && data.voter && data.optionKey) {
+        const voter = String(data.voter);
+        const optionKey = String(data.optionKey);
+        setActivePoll((prev) =>
+          prev
+            ? { ...prev, votes: { ...prev.votes, [voter]: optionKey } }
+            : prev
+        );
+        setAttendance((prev) =>
+          prev.map((a) =>
+            a.id === conn.peer || a.name === voter
+              ? { ...a, pollAnswered: a.pollAnswered + 1, lastSeenAt: now }
+              : a
+          )
+        );
+      } else if (data && data.type === "poll_close") {
+        setActivePoll((prev) => (prev ? { ...prev, closed: true } : prev));
+      } else if (data && data.type === "raise_hand") {
+        const raised = Boolean(data.raised);
+        const sender = String(data.sender || "Học sinh");
+        setAttendance((prev) =>
+          prev.map((a) =>
+            a.id === conn.peer || a.name === sender
+              ? { ...a, raisedHand: raised, lastSeenAt: now }
+              : a
+          )
+        );
       }
     });
     conn.on("close", () => {
@@ -511,29 +628,206 @@ export default function LiveClassPage() {
     setStatusText("Sẵn sàng kết nối");
   };
 
-  const handleSendChat = (e: React.FormEvent) => {
-    e.preventDefault();
-    const msg = chatInput.trim();
-    if (!msg) return;
+  const broadcastPeerPayload = (payload: Record<string, unknown>) => {
+    dataConnsRef.current.forEach((conn) => {
+      if (conn.open) {
+        try {
+          conn.send(payload);
+        } catch {
+          // ignore
+        }
+      }
+    });
+  };
 
+  const handleSendChatMessage = (text: string) => {
+    const msg = text.trim();
+    if (!msg) return;
     const timeNow = new Date().toLocaleTimeString("vi-VN", {
       hour: "2-digit",
       minute: "2-digit",
     });
-
     setChatMessages((prev) => [
       ...prev,
       { sender: userName + " (Bạn)", text: msg, time: timeNow },
     ]);
-
-    dataConnsRef.current.forEach((conn) => {
-      if (conn.open) {
-        conn.send({ type: "chat", sender: userName, text: msg });
-      }
-    });
-
-    setChatInput("");
+    setAttendance((prev) =>
+      prev.map((a) =>
+        a.id === "self"
+          ? { ...a, chatCount: a.chatCount + 1, lastSeenAt: timeNow }
+          : a
+      )
+    );
+    broadcastPeerPayload({ type: "chat", sender: userName, text: msg });
   };
+
+  const handleStartPoll = (question: string, options: LivePollOption[]) => {
+    const poll: LivePollState = {
+      id: `poll_${Date.now().toString(36)}`,
+      question,
+      options,
+      votes: {},
+      closed: false,
+      createdAt: new Date().toLocaleTimeString("vi-VN", {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+    };
+    setActivePoll(poll);
+    broadcastPeerPayload({ type: "poll_start", poll });
+  };
+
+  const handleVotePoll = (optionKey: string) => {
+    setActivePoll((prev) =>
+      prev && !prev.closed
+        ? { ...prev, votes: { ...prev.votes, [userName]: optionKey } }
+        : prev
+    );
+    setAttendance((prev) =>
+      prev.map((a) =>
+        a.id === "self" ? { ...a, pollAnswered: a.pollAnswered + 1 } : a
+      )
+    );
+    broadcastPeerPayload({ type: "poll_vote", voter: userName, optionKey });
+  };
+
+  const handleClosePoll = () => {
+    setActivePoll((prev) => (prev ? { ...prev, closed: true } : prev));
+    broadcastPeerPayload({ type: "poll_close" });
+  };
+
+  const handleToggleRaiseHand = () => {
+    const next = !myHandRaised;
+    setMyHandRaised(next);
+    setAttendance((prev) =>
+      prev.map((a) => (a.id === "self" ? { ...a, raisedHand: next } : a))
+    );
+    broadcastPeerPayload({ type: "raise_hand", sender: userName, raised: next });
+  };
+
+  const handleAddManualAttendee = (name: string) => {
+    const now = new Date().toLocaleTimeString("vi-VN", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    setAttendance((prev) => [
+      ...prev,
+      {
+        id: `manual_${Date.now().toString(36)}`,
+        name,
+        joinedAt: now,
+        lastSeenAt: now,
+        online: true,
+        raisedHand: false,
+        chatCount: 0,
+        pollAnswered: 0,
+      },
+    ]);
+  };
+
+  // ==================== GHI HÌNH CỤC BỘ 60FPS MIỄN PHÍ VỀ MÁY (0Đ SERVER) ====================
+  const stopLocalRecording = () => {
+    if (
+      mediaRecorderRef.current &&
+      mediaRecorderRef.current.state !== "inactive"
+    ) {
+      mediaRecorderRef.current.stop();
+    }
+    recordingStreamsRef.current.forEach((s) =>
+      s.getTracks().forEach((t) => t.stop())
+    );
+    recordingStreamsRef.current = [];
+    if (recordingAudioCtxRef.current) {
+      void recordingAudioCtxRef.current.close();
+      recordingAudioCtxRef.current = null;
+    }
+    setIsRecording(false);
+  };
+
+  const toggleLocalRecording = async () => {
+    if (isRecording) {
+      stopLocalRecording();
+      return;
+    }
+    try {
+      const displayStream = await navigator.mediaDevices.getDisplayMedia({
+        video: { frameRate: { ideal: 60, max: 60 } },
+        audio: true,
+      });
+      const streamsToStop: MediaStream[] = [displayStream];
+
+      // Trộn âm thanh hệ thống + micro giảng bài bằng AudioContext
+      const audioCtx = new AudioContext();
+      recordingAudioCtxRef.current = audioCtx;
+      const dest = audioCtx.createMediaStreamDestination();
+      let hasAudio = false;
+
+      if (displayStream.getAudioTracks().length > 0) {
+        audioCtx.createMediaStreamSource(displayStream).connect(dest);
+        hasAudio = true;
+      }
+
+      try {
+        const micStream =
+          localStreamRef.current &&
+          localStreamRef.current.getAudioTracks().length > 0
+            ? localStreamRef.current
+            : await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (micStream !== localStreamRef.current) {
+          streamsToStop.push(micStream);
+        }
+        audioCtx.createMediaStreamSource(micStream).connect(dest);
+        hasAudio = true;
+      } catch {
+        // nếu không có micro vẫn ghi hình bình thường
+      }
+
+      const combinedTracks = [
+        ...displayStream.getVideoTracks(),
+        ...(hasAudio ? dest.stream.getAudioTracks() : []),
+      ];
+      const combinedStream = new MediaStream(combinedTracks);
+      recordingStreamsRef.current = streamsToStop;
+
+      const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")
+        ? "video/webm;codecs=vp9,opus"
+        : "video/webm";
+      const recorder = new MediaRecorder(combinedStream, { mimeType });
+      recordedChunksRef.current = [];
+
+      recorder.ondataavailable = (ev) => {
+        if (ev.data.size > 0) recordedChunksRef.current.push(ev.data);
+      };
+      recorder.onstop = () => {
+        const blob = new Blob(recordedChunksRef.current, { type: "video/webm" });
+        if (blob.size > 0) {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `bai-giang-${normalizeRoomKey(roomCode)}-${new Date().toISOString().slice(0, 10)}.webm`;
+          a.click();
+          URL.revokeObjectURL(url);
+        }
+        setIsRecording(false);
+        setRecordingSec(0);
+      };
+
+      const vTrack = displayStream.getVideoTracks()[0];
+      if (vTrack) {
+        vTrack.onended = () => stopLocalRecording();
+      }
+
+      recorder.start(1000);
+      mediaRecorderRef.current = recorder;
+      setRecordingSec(0);
+      setIsRecording(true);
+    } catch {
+      // người dùng hủy chọn màn hình ghi
+    }
+  };
+
+  const formatRecTimer = (sec: number) =>
+    `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
 
   const copyInviteLink = () => {
     if (typeof window === "undefined") return;
@@ -735,77 +1029,103 @@ export default function LiveClassPage() {
           </div>
         </div>
 
-        {/* CỤM NÚT GỌI THOẠI / GỌI VIDEO / CÚP MÁY (Chuẩn theo tài liệu PeerJS) */}
-        {mode === "peerjs" && (
-          <div className="flex flex-wrap items-center gap-2">
-            {!inCall ? (
+        {/* CỤM NÚT GHI HÌNH 60FPS + GỌI THOẠI / GỌI VIDEO / CÚP MÁY */}
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => void toggleLocalRecording()}
+            className={
+              "inline-flex items-center gap-1.5 font-bold px-3.5 py-2 rounded-lg text-xs shadow transition cursor-pointer " +
+              (isRecording
+                ? "bg-rose-600 hover:bg-rose-700 text-white animate-pulse"
+                : "bg-gray-900 hover:bg-gray-700 border border-rose-500/50 text-rose-300")
+            }
+            title="Ghi hình bài giảng + giọng nói 60fps miễn phí lưu trực tiếp về máy (0đ server)"
+          >
+            {isRecording ? (
               <>
-                <button
-                  type="button"
-                  onClick={() => startCall(false)}
-                  className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-lg text-xs md:text-sm shadow transition cursor-pointer"
-                >
-                  <PhoneCall className="w-4 h-4" />
-                  <span>Gọi thoại</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => startCall(true)}
-                  className="inline-flex items-center gap-1.5 bg-[#0072bc] hover:bg-[#0284c7] text-white font-bold px-4 py-2 rounded-lg text-xs md:text-sm shadow transition cursor-pointer"
-                >
-                  <Video className="w-4 h-4" />
-                  <span>Gọi video</span>
-                </button>
+                <Square className="w-3.5 h-3.5 fill-white" />
+                <span>Dừng ghi ({formatRecTimer(recordingSec)})</span>
               </>
             ) : (
               <>
-                <button
-                  type="button"
-                  onClick={toggleMic}
-                  className={
-                    "px-3 py-1.5 rounded-lg text-xs font-bold transition " +
-                    (micEnabled
-                      ? "bg-gray-700 hover:bg-gray-600 text-white"
-                      : "bg-amber-600 text-white")
-                  }
-                >
-                  {micEnabled ? "🎙️ Tắt Mic" : "🔇 Bật Mic"}
-                </button>
-                <button
-                  type="button"
-                  onClick={toggleCam}
-                  className={
-                    "px-3 py-1.5 rounded-lg text-xs font-bold transition " +
-                    (camEnabled
-                      ? "bg-gray-700 hover:bg-gray-600 text-white"
-                      : "bg-amber-600 text-white")
-                  }
-                >
-                  {camEnabled ? "📷 Tắt Cam" : "🚫 Bật Cam"}
-                </button>
-                <button
-                  type="button"
-                  onClick={toggleScreenShare}
-                  className={
-                    "px-3 py-1.5 rounded-lg text-xs font-bold transition " +
-                    (screenSharing
-                      ? "bg-purple-600 text-white"
-                      : "bg-gray-700 hover:bg-gray-600 text-cyan-300")
-                  }
-                >
-                  {screenSharing ? "🖥️ Dừng chia sẻ" : "🖥️ Chia sẻ màn hình"}
-                </button>
-                <button
-                  type="button"
-                  onClick={hangUpAll}
-                  className="bg-red-500 hover:bg-red-600 text-white font-bold px-4 py-1.5 rounded-lg text-xs md:text-sm shadow transition cursor-pointer"
-                >
-                  ☎️ Cúp máy
-                </button>
+                <Circle className="w-3.5 h-3.5 fill-rose-500 text-rose-500" />
+                <span>Ghi hình 60fps</span>
               </>
             )}
-          </div>
-        )}
+          </button>
+
+          {mode === "peerjs" && (
+            <>
+              {!inCall ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => startCall(false)}
+                    className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-lg text-xs md:text-sm shadow transition cursor-pointer"
+                  >
+                    <PhoneCall className="w-4 h-4" />
+                    <span>Gọi thoại</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => startCall(true)}
+                    className="inline-flex items-center gap-1.5 bg-[#0072bc] hover:bg-[#0284c7] text-white font-bold px-4 py-2 rounded-lg text-xs md:text-sm shadow transition cursor-pointer"
+                  >
+                    <Video className="w-4 h-4" />
+                    <span>Gọi video</span>
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={toggleMic}
+                    className={
+                      "px-3 py-1.5 rounded-lg text-xs font-bold transition " +
+                      (micEnabled
+                        ? "bg-gray-700 hover:bg-gray-600 text-white"
+                        : "bg-amber-600 text-white")
+                    }
+                  >
+                    {micEnabled ? "🎙️ Tắt Mic" : "🔇 Bật Mic"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={toggleCam}
+                    className={
+                      "px-3 py-1.5 rounded-lg text-xs font-bold transition " +
+                      (camEnabled
+                        ? "bg-gray-700 hover:bg-gray-600 text-white"
+                        : "bg-amber-600 text-white")
+                    }
+                  >
+                    {camEnabled ? "📷 Tắt Cam" : "🚫 Bật Cam"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={toggleScreenShare}
+                    className={
+                      "px-3 py-1.5 rounded-lg text-xs font-bold transition " +
+                      (screenSharing
+                        ? "bg-purple-600 text-white"
+                        : "bg-gray-700 hover:bg-gray-600 text-cyan-300")
+                    }
+                  >
+                    {screenSharing ? "🖥️ Dừng chia sẻ" : "🖥️ Chia sẻ màn hình"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={hangUpAll}
+                    className="bg-red-500 hover:bg-red-600 text-white font-bold px-4 py-1.5 rounded-lg text-xs md:text-sm shadow transition cursor-pointer"
+                  >
+                    ☎️ Cúp máy
+                  </button>
+                </>
+              )}
+            </>
+          )}
+        </div>
       </div>
 
       {/* KHU VỰC HIỂN THỊ CHÍNH: HỖ TRỢ 3 BỐ CỤC (BẢNG + VIDEO | CHỈ BẢNG F5 | CHỈ VIDEO) */}
@@ -814,6 +1134,7 @@ export default function LiveClassPage() {
           <MathBoard
             roomTitle={currentClassTitle}
             isFullscreen={isBoardFullscreen}
+            isRecording={isRecording}
             onToggleFullscreen={() => setIsBoardFullscreen((v) => !v)}
             onDocChange={handleBroadcastBoardDoc}
             externalDoc={incomingBoardDoc}
@@ -826,17 +1147,17 @@ export default function LiveClassPage() {
             <MathBoard
               roomTitle={currentClassTitle}
               isFullscreen={isBoardFullscreen}
+              isRecording={isRecording}
               onToggleFullscreen={() => setIsBoardFullscreen((v) => !v)}
               onDocChange={handleBroadcastBoardDoc}
               externalDoc={incomingBoardDoc}
             />
           </div>
 
-          {/* CỘT PHẢI (3/12 CỘT): VIDEO + CHAT (PEERJS HOẶC JITSI THU GỌN) */}
-          <div className="xl:col-span-3 flex flex-col gap-3 min-h-[520px]">
+          {/* CỘT PHẢI (3/12 CỘT): VIDEO + BỘ CÔNG CỤ LỚP HỌC (CHAT · POLL · ĐIỂM DANH · AI TÓM TẮT) */}
+          <div className="xl:col-span-3 flex flex-col gap-3 min-h-[540px]">
             {mode === "peerjs" ? (
               <>
-                {/* Khung Camera nhỏ gọn (tối đa 2 ô xếp dọc) */}
                 <div className="space-y-2.5">
                   <div className="relative bg-black border border-blue-500/60 rounded-xl overflow-hidden aspect-video flex items-center justify-center shadow">
                     <video
@@ -846,6 +1167,14 @@ export default function LiveClassPage() {
                       playsInline
                       className="w-full h-full object-cover"
                     />
+                    {/* Logo truyền hình ĐIỂM 10⁺ ONLINE góc trên bên phải xuyên suốt video */}
+                    <div className="absolute top-2 right-2 z-30">
+                      <LiveBroadcastBug
+                        isLive={inCall}
+                        isRecording={isRecording}
+                        compact
+                      />
+                    </div>
                     {!inCall && (
                       <div className="absolute inset-0 flex flex-col items-center justify-center bg-gray-900/90 p-3 text-center">
                         <p className="text-xs font-bold text-white">
@@ -862,108 +1191,102 @@ export default function LiveClassPage() {
                   </div>
 
                   {remoteStreams.map((remote) => (
-                    <RemoteVideoTile key={remote.peerId} item={remote} />
+                    <RemoteVideoTile
+                      key={remote.peerId}
+                      item={remote}
+                      isRecording={isRecording}
+                    />
                   ))}
                 </div>
 
-                {/* Khung Chat trực tiếp */}
-                <div className="bg-gray-800 border border-gray-700 rounded-xl flex flex-col flex-1 min-h-[260px]">
-                  <div className="p-2.5 border-b border-gray-700 font-bold text-xs text-blue-300 flex items-center justify-between">
-                    <span>💬 Chat lớp ({remoteStreams.length + 1} người)</span>
-                    <button
-                      type="button"
-                      onClick={() => setIsBoardFullscreen(true)}
-                      className="inline-flex items-center gap-1 text-[10px] text-amber-300 hover:underline cursor-pointer"
-                    >
-                      <Maximize2 className="w-3 h-3" />
-                      <span>Chiếu F5</span>
-                    </button>
-                  </div>
-
-                  <div className="flex-1 p-2.5 overflow-y-auto space-y-2 text-xs max-h-[260px]">
-                    {chatMessages.map((m, i) => (
-                      <div
-                        key={i}
-                        className="bg-gray-900/90 border border-gray-700/70 rounded-lg p-2"
-                      >
-                        <div className="flex justify-between text-[10px] text-yellow-300 font-bold mb-0.5">
-                          <span>{m.sender}</span>
-                          <span className="text-gray-500 font-normal">
-                            {m.time}
-                          </span>
-                        </div>
-                        <div className="text-gray-200 leading-relaxed break-words">
-                          {m.text}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <form
-                    onSubmit={handleSendChat}
-                    className="p-2 border-t border-gray-700 flex gap-1.5"
-                  >
-                    <input
-                      type="text"
-                      value={chatInput}
-                      onChange={(e) => setChatInput(e.target.value)}
-                      placeholder="Trao đổi bài..."
-                      className="flex-1 bg-gray-900 border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500"
-                    />
-                    <button
-                      type="submit"
-                      className="bg-blue-600 hover:bg-blue-500 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition cursor-pointer"
-                    >
-                      Gửi
-                    </button>
-                  </form>
-                </div>
+                <LiveClassroomTools
+                  roomTitle={currentClassTitle}
+                  roomCode={normalizeRoomKey(roomCode)}
+                  userName={userName}
+                  participantCount={remoteStreams.length + 1}
+                  chatMessages={chatMessages}
+                  onSendChat={handleSendChatMessage}
+                  activePoll={activePoll}
+                  onStartPoll={handleStartPoll}
+                  onVotePoll={handleVotePoll}
+                  onClosePoll={handleClosePoll}
+                  attendance={attendance}
+                  myHandRaised={myHandRaised}
+                  onToggleRaiseHand={handleToggleRaiseHand}
+                  onAddManualAttendee={handleAddManualAttendee}
+                />
               </>
             ) : (
-              /* Jitsi thu gọn bên cột phải song song với Bảng giảng */
-              <div className="flex-1 bg-gray-900 border border-gray-700 rounded-xl overflow-hidden flex flex-col min-h-[540px]">
-                {!isJoinedJitsi ? (
-                  <div className="flex-1 flex flex-col items-center justify-center p-5 text-center space-y-3">
-                    <div className="w-14 h-14 bg-emerald-900/40 text-emerald-400 rounded-full flex items-center justify-center">
-                      <Users className="w-7 h-7" />
-                    </div>
-                    <h3 className="font-bold text-sm text-white">
-                      Phòng Jitsi lớp đông
-                    </h3>
-                    <p className="text-xs text-gray-400">
-                      Bật Jitsi ở cột bên phải để vừa nói chuyện với cả lớp vừa viết bảng Toán bên trái.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => setIsJoinedJitsi(true)}
-                      className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs transition cursor-pointer"
-                    >
-                      Tham gia Jitsi ngay
-                    </button>
-                  </div>
-                ) : (
-                  <div className="flex-1 w-full h-full min-h-[540px]">
-                    <JitsiMeeting
-                      domain="meet.jit.si"
-                      roomName={currentJitsiRoomName}
-                      configOverwrite={{
-                        startWithAudioMuted: false,
-                        disableModeratorIndicator: true,
-                        startScreenSharing: false,
-                        enableEmailInStats: false,
-                        prejoinPageEnabled: false,
-                      }}
-                      userInfo={{
-                        displayName: userName,
-                        email: "hocsinh@diem10.edu.vn",
-                      }}
-                      getIFrameRef={(iframeRef) => {
-                        iframeRef.style.height = "100%";
-                        iframeRef.style.width = "100%";
-                      }}
+              /* Jitsi thu gọn bên cột phải song song với Bảng giảng + Logo ĐIỂM 10⁺ ONLINE */
+              <div className="flex flex-col gap-3 flex-1">
+                <div className="relative bg-gray-900 border border-gray-700 rounded-xl overflow-hidden flex flex-col min-h-[300px]">
+                  <div className="absolute top-2 right-2 z-30">
+                    <LiveBroadcastBug
+                      isLive={isJoinedJitsi}
+                      isRecording={isRecording}
+                      compact
                     />
                   </div>
-                )}
+                  {!isJoinedJitsi ? (
+                    <div className="flex-1 flex flex-col items-center justify-center p-5 text-center space-y-3">
+                      <div className="w-12 h-12 bg-emerald-900/40 text-emerald-400 rounded-full flex items-center justify-center">
+                        <Users className="w-6 h-6" />
+                      </div>
+                      <h3 className="font-bold text-sm text-white">
+                        Phòng Jitsi lớp đông
+                      </h3>
+                      <p className="text-xs text-gray-400">
+                        Vừa nói chuyện Jitsi ở đây vừa viết Vở số Toán–Lý–Hóa bên trái.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setIsJoinedJitsi(true)}
+                        className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 rounded-xl text-xs transition cursor-pointer"
+                      >
+                        Tham gia Jitsi ngay
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="flex-1 w-full h-full min-h-[300px]">
+                      <JitsiMeeting
+                        domain="meet.jit.si"
+                        roomName={currentJitsiRoomName}
+                        configOverwrite={{
+                          startWithAudioMuted: false,
+                          disableModeratorIndicator: true,
+                          startScreenSharing: false,
+                          enableEmailInStats: false,
+                          prejoinPageEnabled: false,
+                        }}
+                        userInfo={{
+                          displayName: userName,
+                          email: "hocsinh@diem10.edu.vn",
+                        }}
+                        getIFrameRef={(iframeRef) => {
+                          iframeRef.style.height = "100%";
+                          iframeRef.style.width = "100%";
+                        }}
+                      />
+                    </div>
+                  )}
+                </div>
+
+                <LiveClassroomTools
+                  roomTitle={currentClassTitle}
+                  roomCode={normalizeRoomKey(roomCode)}
+                  userName={userName}
+                  participantCount={attendance.length}
+                  chatMessages={chatMessages}
+                  onSendChat={handleSendChatMessage}
+                  activePoll={activePoll}
+                  onStartPoll={handleStartPoll}
+                  onVotePoll={handleVotePoll}
+                  onClosePoll={handleClosePoll}
+                  attendance={attendance}
+                  myHandRaised={myHandRaised}
+                  onToggleRaiseHand={handleToggleRaiseHand}
+                  onAddManualAttendee={handleAddManualAttendee}
+                />
               </div>
             )}
           </div>
@@ -989,6 +1312,10 @@ export default function LiveClassPage() {
                   playsInline
                   className="w-full h-full object-cover"
                 />
+                {/* Logo truyền hình ĐIỂM 10⁺ ONLINE góc trên bên phải */}
+                <div className="absolute top-3 right-3 z-30">
+                  <LiveBroadcastBug isLive={inCall} isRecording={isRecording} />
+                </div>
                 {!inCall && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center bg-gray-900/90 p-4 text-center">
                     <div className="text-4xl mb-2">🎥</div>
@@ -1007,7 +1334,11 @@ export default function LiveClassPage() {
 
               {/* Camera của người bên kia / các thành viên trong nhóm */}
               {remoteStreams.map((remote) => (
-                <RemoteVideoTile key={remote.peerId} item={remote} />
+                <RemoteVideoTile
+                  key={remote.peerId}
+                  item={remote}
+                  isRecording={isRecording}
+                />
               ))}
 
               {/* Khung chờ người bên kia khi chưa có ai vào */}
@@ -1023,7 +1354,6 @@ export default function LiveClassPage() {
                     <strong>Gọi thoại / Gọi video</strong> là 2 bên tự động kết nối!
                   </p>
 
-                  {/* Ô nhập ID người nhận thủ công (như trong tài liệu docx) */}
                   <div className="mt-4 flex items-center gap-2 w-full max-w-xs">
                     <input
                       type="text"
@@ -1045,53 +1375,35 @@ export default function LiveClassPage() {
             </div>
           </div>
 
-          {/* KHUNG CHAT NHANH TRONG PHÒNG (1 CỘT) */}
-          <div className="bg-gray-800 border border-gray-700 rounded-2xl flex flex-col h-[400px] lg:h-auto">
-            <div className="p-3 border-b border-gray-700 font-bold text-xs text-blue-300 flex items-center justify-between">
-              <span>💬 Chat trực tiếp ({remoteStreams.length + 1} người)</span>
-              <span className="w-2 h-2 rounded-full bg-green-400"></span>
-            </div>
-
-            <div className="flex-1 p-3 overflow-y-auto space-y-2.5 text-xs">
-              {chatMessages.map((m, i) => (
-                <div
-                  key={i}
-                  className="bg-gray-900/90 border border-gray-700/70 rounded-xl p-2.5"
-                >
-                  <div className="flex justify-between text-[11px] text-yellow-300 font-bold mb-1">
-                    <span>{m.sender}</span>
-                    <span className="text-gray-500 font-normal">{m.time}</span>
-                  </div>
-                  <div className="text-gray-200 leading-relaxed break-words">
-                    {m.text}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <form
-              onSubmit={handleSendChat}
-              className="p-2.5 border-t border-gray-700 flex gap-1.5"
-            >
-              <input
-                type="text"
-                value={chatInput}
-                onChange={(e) => setChatInput(e.target.value)}
-                placeholder="Nhập tin nhắn trao đổi bài..."
-                className="flex-1 bg-gray-900 border border-gray-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
-              />
-              <button
-                type="submit"
-                className="bg-blue-600 hover:bg-blue-500 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition"
-              >
-                Gửi
-              </button>
-            </form>
+          {/* CỘT PHẢI: CHAT · POLL · ĐIỂM DANH · AI TÓM TẮT */}
+          <div className="flex flex-col h-[500px] lg:h-auto">
+            <LiveClassroomTools
+              roomTitle={currentClassTitle}
+              roomCode={normalizeRoomKey(roomCode)}
+              userName={userName}
+              participantCount={remoteStreams.length + 1}
+              chatMessages={chatMessages}
+              onSendChat={handleSendChatMessage}
+              activePoll={activePoll}
+              onStartPoll={handleStartPoll}
+              onVotePoll={handleVotePoll}
+              onClosePoll={handleClosePoll}
+              attendance={attendance}
+              myHandRaised={myHandRaised}
+              onToggleRaiseHand={handleToggleRaiseHand}
+              onAddManualAttendee={handleAddManualAttendee}
+            />
           </div>
         </div>
       ) : (
-        /* CHẾ ĐỘ 2: PHÒNG HỌC LỚN DÙNG @jitsi/react-sdk CÓ SẴN CỦA THẦY */
+        /* CHẾ ĐỘ 2: PHÒNG HỌC LỚN DÙNG @jitsi/react-sdk + LOGO TRUYỀN HÌNH ĐIỂM 10⁺ ONLINE */
         <div className="flex-1 w-full flex items-center justify-center bg-black relative min-h-[75vh]">
+          <div className="absolute top-3 right-3 z-30">
+            <LiveBroadcastBug
+              isLive={isJoinedJitsi}
+              isRecording={isRecording}
+            />
+          </div>
           {!isJoinedJitsi ? (
             <div className="text-center p-8 bg-gray-800 rounded-2xl border border-gray-700 shadow-2xl max-w-md w-full m-4">
               <div className="w-20 h-20 bg-blue-900/50 text-blue-500 rounded-full flex items-center justify-center mx-auto mb-6">
@@ -1181,7 +1493,13 @@ export default function LiveClassPage() {
   );
 }
 
-function RemoteVideoTile({ item }: { item: RemotePeerStream }) {
+function RemoteVideoTile({
+  item,
+  isRecording,
+}: {
+  item: RemotePeerStream;
+  isRecording: boolean;
+}) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -1198,6 +1516,9 @@ function RemoteVideoTile({ item }: { item: RemotePeerStream }) {
         playsInline
         className="w-full h-full object-cover"
       />
+      <div className="absolute top-2.5 right-2.5 z-30">
+        <LiveBroadcastBug isLive isRecording={isRecording} compact />
+      </div>
       <div className="absolute bottom-2.5 left-2.5 bg-black/70 px-3 py-1 rounded-lg text-xs font-bold text-green-300">
         🟢 {item.displayName}
       </div>
