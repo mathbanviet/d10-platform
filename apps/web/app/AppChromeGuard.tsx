@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 interface AppChromeGuardProps {
   children: React.ReactNode;
@@ -33,7 +34,11 @@ function detectEmbedOrPwa(): boolean {
 }
 
 export default function AppChromeGuard({ children }: AppChromeGuardProps) {
+  const pathname = usePathname();
   const [hideChrome, setHideChrome] = useState<boolean>(false);
+
+  // Phòng học trực tuyến (/live-class) luôn tràn toàn màn hình như Google Meet (ẩn Header & Footer web)
+  const isImmersiveRoute = pathname?.startsWith("/live-class") ?? false;
 
   useEffect(() => {
     const shouldHide = detectEmbedOrPwa();
@@ -44,7 +49,7 @@ export default function AppChromeGuard({ children }: AppChromeGuardProps) {
     }
   }, []);
 
-  if (hideChrome) return null;
+  if (hideChrome || isImmersiveRoute) return null;
 
   return <>{children}</>;
 }

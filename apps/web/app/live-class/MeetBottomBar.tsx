@@ -23,9 +23,16 @@ import {
   Timer,
   Video,
   VideoOff,
+  Wand2,
 } from "lucide-react";
 
-export type MeetSideDrawer = "chat" | "tools" | "host" | "gemini" | null;
+export type MeetSideDrawer =
+  | "chat"
+  | "tools"
+  | "host"
+  | "gemini"
+  | "effects"
+  | null;
 
 export const MEET_REACTIONS = [
   "💖",
@@ -260,6 +267,18 @@ export default function MeetBottomBar({
             <button
               type="button"
               onClick={() => {
+                toggleDrawer("effects");
+                setShowMoreMenu(false);
+              }}
+              className="w-full px-3.5 py-2.5 hover:bg-white/10 flex items-center gap-2.5 font-semibold cursor-pointer"
+            >
+              <Wand2 className="w-4 h-4 text-sky-400" />
+              <span>Nền và hiệu ứng</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
                 onToggleFullscreen();
                 setShowMoreMenu(false);
               }}
@@ -458,8 +477,22 @@ export default function MeetBottomBar({
         )}
       </div>
 
-      {/* ==================== PHẢI: 3 NÚT NGĂN MEET (TIN NHẮN · CÔNG CỤ · NGƯỜI TỔ CHỨC) ==================== */}
+      {/* ==================== PHẢI: CÁC NÚT NGĂN MEET (NỀN & HIỆU ỨNG · TIN NHẮN · CÔNG CỤ · NGƯỜI TỔ CHỨC) ==================== */}
       <div className="flex items-center gap-1">
+        <button
+          type="button"
+          onClick={() => toggleDrawer("effects")}
+          title="Nền và hiệu ứng (Nền ảo · Làm mờ · Bộ lọc · Trang điểm)"
+          className={
+            "p-2.5 rounded-full transition cursor-pointer " +
+            (activeDrawer === "effects"
+              ? "bg-[#a8c7fa]/20 text-[#a8c7fa]"
+              : "text-gray-300 hover:bg-white/10 hover:text-white")
+          }
+        >
+          <Wand2 className="w-4 h-4" />
+        </button>
+
         <button
           type="button"
           onClick={() => toggleDrawer("chat")}

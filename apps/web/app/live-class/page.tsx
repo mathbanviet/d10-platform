@@ -15,11 +15,13 @@ import {
   PhoneCall,
   Presentation,
   Radio,
+  Settings2,
   Square,
   Timer,
   UserPlus,
   Users,
   Video,
+  Wand2,
   X,
 } from "lucide-react";
 import type { MathBoardDoc } from "./mathBoardEngine";
@@ -33,6 +35,13 @@ import LiveClassroomTools, {
   type LivePollState,
   type TranscriptLine,
 } from "./LiveClassroomTools";
+import VideoEffectsDrawer from "./VideoEffectsDrawer";
+import {
+  DEFAULT_VIDEO_EFFECTS,
+  isVideoEffectsActive,
+  VideoEffectsProcessor,
+  type VideoEffectsState,
+} from "./videoEffectsEngine";
 
 const MathBoard = dynamic(() => import("./MathBoard"), {
   ssr: false,
@@ -92,7 +101,7 @@ export default function LiveClassPage() {
   // - "peerjs": Gọi trực tiếp Web-qua-Web 1-1 & Nhóm nhỏ (2 - 6 người) bằng PeerJS
   const [mode, setMode] = useState<"peerjs" | "jitsi">("peerjs");
   const [boardLayout, setBoardLayout] = useState<"split" | "board" | "video">(
-    "split"
+    "video"
   );
   const [isBoardFullscreen, setIsBoardFullscreen] = useState(false);
   const [incomingBoardDoc, setIncomingBoardDoc] = useState<MathBoardDoc | null>(
@@ -134,8 +143,17 @@ export default function LiveClassPage() {
   // 2. Poll câu hỏi nhanh 1 chạm + Điểm danh & Giơ tay + Điều khiển Google Meet
   const [activePoll, setActivePoll] = useState<LivePollState | null>(null);
   const [myHandRaised, setMyHandRaised] = useState(false);
-  const [activeDrawer, setActiveDrawer] = useState<MeetSideDrawer>("chat");
+  const [activeDrawer, setActiveDrawer] = useState<MeetSideDrawer>(null);
   const [showReadyCard, setShowReadyCard] = useState(true);
+  const [showRoomConfig, setShowRoomConfig] = useState(false);
+  // Bộ Nền & Hiệu ứng Camera 0đ hạ tầng (Nền ảo · Làm mờ · Bộ lọc · Làm mịn da · Trang điểm)
+  const [videoEffects, setVideoEffects] = useState<VideoEffectsState>(
+    DEFAULT_VIDEO_EFFECTS
+  );
+  const [effectsStatusNote, setEffectsStatusNote] = useState("");
+  const [previewStream, setPreviewStream] = useState<MediaStream | null>(null);
+  const rawCameraStreamRef = useRef<MediaStream | null>(null);
+  const effectsProcessorRef = useRef<VideoEffectsProcessor | null>(null);
   const [floatingReactions, setFloatingReactions] = useState<
     { id: string; emoji: string; sender: string; leftPct: number }[]
   >([]);
@@ -204,12 +222,121 @@ export default function LiveClassPage() {
     return () => clearInterval(t);
   }, [timerSecondsLeft]);
 
-  // Dọn dẹp nhận diện giọng nói khi thoát trang
+  // Dọn dẹp nhận diện giọng nói & bộ xử lý hiệu ứng camera khi thoát trang
   useEffect(() => {
     return () => {
       speechRecRef.current?.stop();
+      effectsProcessorRef.current?.destroy();
+      effectsProcessorRef.current = null;
+      if (rawCameraStreamRef.current) {
+        rawCameraStreamRef.current.getTracks().forEach((t) => t.stop());
+        rawCameraStreamRef.current = null;
+      }
     };
   }, []);
+
+  const replaceOutgoingVideoTrack = useCallback((nextTrack: MediaStreamTrack | null) => {
+    if (!nextTrack) return;
+    activeCallsRef.current.forEach((call) => {
+      const sender = call.peerConnection
+        ?.getSenders()
+        ?.find((s: any) => s.track && s.track.kind === "video");
+      if (sender) {
+        void sender.replaceTrack(nextTrack).catch(() => {});
+      }
+    });
+  }, []);
+
+  // Đồng bộ bộ xử lý Nền & Hiệu ứng Camera (MMP 2.0 Lazy: tắt hiệu ứng -> 0% CPU)
+  useEffect(() => {
+    const raw = rawCameraStreamRef.current;
+    if (!raw || raw.getVideoTracks().length === 0) return;
+
+    const active = isVideoEffectsActive(videoEffects);
+    if (active) {
+      if (!effectsProcessorRef.current) {
+        effectsProcessorRef.current = new VideoEffectsProcessor(
+          raw,
+          videoEffects,
+          (msg) => setEffectsStatusNote(msg)
+        );
+      } else {
+        effectsProcessorRef.current.updateState(videoEffects);
+      }
+      const processed = effectsProcessorRef.current.outputStream;
+      localStreamRef.current = processed;
+      setPreviewStream(processed);
+      if (!screenSharing) {
+        if (localVideoRef.current) {
+          localVideoRef.current.srcObject = processed;
+        }
+        replaceOutgoingVideoTrack(processed.getVideoTracks()[0] ?? null);
+      }
+    } else {
+      if (effectsProcessorRef.current) {
+        effectsProcessorRef.current.destroy();
+        effectsProcessorRef.current = null;
+      }
+      setEffectsStatusNote("");
+      localStreamRef.current = raw;
+      setPreviewStream(raw);
+      if (!screenSharing) {
+        if (localVideoRef.current) {
+          localVideoRef.current.srcObject = raw;
+        }
+        replaceOutgoingVideoTrack(raw.getVideoTracks()[0] ?? null);
+      }
+    }
+  }, [videoEffects, screenSharing, replaceOutgoingVideoTrack]);
+
+  // Giữ khung video bản thân luôn hiển thị mượt khi chuyển đổi bố cục (1 người to <-> nhiều người nhỏ <-> Bảng)
+  useEffect(() => {
+    if (screenSharing) return;
+    const videoEl = localVideoRef.current;
+    if (!videoEl) return;
+    if (previewStream && camEnabled) {
+      if (videoEl.srcObject !== previewStream) {
+        videoEl.srcObject = previewStream;
+      }
+      void videoEl.play().catch(() => {});
+    }
+  }, [previewStream, camEnabled, boardLayout, remoteStreams.length, screenSharing]);
+
+  // Khi người dùng chọn một hiệu ứng trong lúc máy ảnh đang tắt -> tự bật camera xem trước ngay giống Google Meet
+  const handleEnableCameraForEffect = useCallback(async () => {
+    try {
+      if (rawCameraStreamRef.current && rawCameraStreamRef.current.getVideoTracks().length > 0) {
+        rawCameraStreamRef.current.getVideoTracks().forEach((t) => {
+          t.enabled = true;
+        });
+        setCamEnabled(true);
+        return;
+      }
+      const camOnly = await navigator.mediaDevices.getUserMedia({
+        video: true,
+        audio: false,
+      });
+      rawCameraStreamRef.current = camOnly;
+      setCamEnabled(true);
+      setIsVideoCall(true);
+      if (isVideoEffectsActive(videoEffects)) {
+        effectsProcessorRef.current?.destroy();
+        effectsProcessorRef.current = new VideoEffectsProcessor(
+          camOnly,
+          videoEffects,
+          (msg) => setEffectsStatusNote(msg)
+        );
+        const processed = effectsProcessorRef.current.outputStream;
+        localStreamRef.current = processed;
+        setPreviewStream(processed);
+      } else {
+        localStreamRef.current = camOnly;
+        setPreviewStream(camOnly);
+      }
+    } catch {
+      setEffectsStatusNote("Chưa cấp quyền Camera để xem trước hiệu ứng.");
+    }
+  }, [videoEffects]);
 
   const spawnFloatingReaction = useCallback((emoji: string, sender: string) => {
     const id = `rx_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 5)}`;
@@ -473,11 +600,25 @@ export default function LiveClassPage() {
     setStatusText("Đang mở Micro / Camera...");
 
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
+      const rawStream = await navigator.mediaDevices.getUserMedia({
         audio: true,
         video: withVideo,
       });
+      rawCameraStreamRef.current = rawStream;
+
+      let stream = rawStream;
+      if (withVideo && isVideoEffectsActive(videoEffects)) {
+        effectsProcessorRef.current?.destroy();
+        effectsProcessorRef.current = new VideoEffectsProcessor(
+          rawStream,
+          videoEffects,
+          (msg) => setEffectsStatusNote(msg)
+        );
+        stream = effectsProcessorRef.current.outputStream;
+      }
+
       localStreamRef.current = stream;
+      setPreviewStream(stream);
       if (localVideoRef.current) {
         localVideoRef.current.srcObject = stream;
       }
@@ -594,19 +735,30 @@ export default function LiveClassPage() {
   };
 
   const toggleMic = () => {
-    if (!localStreamRef.current) return;
-    localStreamRef.current.getAudioTracks().forEach((t) => {
+    const target = rawCameraStreamRef.current ?? localStreamRef.current;
+    if (!target) return;
+    target.getAudioTracks().forEach((t) => {
       t.enabled = !micEnabled;
     });
     setMicEnabled(!micEnabled);
   };
 
   const toggleCam = () => {
-    if (!localStreamRef.current) return;
-    localStreamRef.current.getVideoTracks().forEach((t) => {
-      t.enabled = !camEnabled;
+    const raw = rawCameraStreamRef.current;
+    if (!raw && !localStreamRef.current) {
+      if (!camEnabled) {
+        void handleEnableCameraForEffect();
+      }
+      return;
+    }
+    const next = !camEnabled;
+    raw?.getVideoTracks().forEach((t) => {
+      t.enabled = next;
     });
-    setCamEnabled(!camEnabled);
+    localStreamRef.current?.getVideoTracks().forEach((t) => {
+      t.enabled = next;
+    });
+    setCamEnabled(next);
   };
 
   const toggleScreenShare = async () => {
@@ -682,6 +834,16 @@ export default function LiveClassPage() {
       peerRef.current = null;
     }
 
+    if (effectsProcessorRef.current) {
+      effectsProcessorRef.current.destroy();
+      effectsProcessorRef.current = null;
+    }
+
+    if (rawCameraStreamRef.current) {
+      rawCameraStreamRef.current.getTracks().forEach((track) => track.stop());
+      rawCameraStreamRef.current = null;
+    }
+
     if (localStreamRef.current) {
       localStreamRef.current.getTracks().forEach((track) => track.stop());
       localStreamRef.current = null;
@@ -691,6 +853,8 @@ export default function LiveClassPage() {
       localVideoRef.current.srcObject = null;
     }
 
+    setPreviewStream(null);
+    setEffectsStatusNote("");
     setRemoteStreams([]);
     setInCall(false);
     setScreenSharing(false);
@@ -1037,19 +1201,74 @@ export default function LiveClassPage() {
     setTimeout(() => setCopiedLink(false), 2500);
   };
 
+  const myInitial = userName.trim().charAt(0).toUpperCase() || "Đ";
+  const hasLiveLocalVideo = camEnabled && Boolean(previewStream);
+
+  const renderRightDrawer = () => {
+    if (!activeDrawer) return null;
+    if (activeDrawer === "effects") {
+      return (
+        <VideoEffectsDrawer
+          effects={videoEffects}
+          onChangeEffects={setVideoEffects}
+          previewStream={previewStream}
+          camEnabled={camEnabled}
+          onEnableCameraForEffect={() => void handleEnableCameraForEffect()}
+          statusNote={effectsStatusNote}
+          onClose={() => setActiveDrawer(null)}
+        />
+      );
+    }
+    return (
+      <LiveClassroomTools
+        activeDrawer={activeDrawer}
+        onClose={() => setActiveDrawer(null)}
+        roomTitle={currentClassTitle}
+        roomCode={normalizeRoomKey(roomCode)}
+        userName={userName}
+        participantCount={
+          mode === "peerjs" ? remoteStreams.length + 1 : attendance.length
+        }
+        chatMessages={chatMessages}
+        onSendChat={handleSendChatMessage}
+        activePoll={activePoll}
+        onStartPoll={handleStartPoll}
+        onVotePoll={handleVotePoll}
+        onClosePoll={handleClosePoll}
+        attendance={attendance}
+        myHandRaised={myHandRaised}
+        onToggleRaiseHand={handleToggleRaiseHand}
+        onAddManualAttendee={handleAddManualAttendee}
+        isRecording={isRecording}
+        recordingText={formatRecTimer(recordingSec)}
+        onToggleRecording={() => void toggleLocalRecording()}
+        captionsOn={captionsOn}
+        onToggleCaptions={handleToggleCaptions}
+        transcript={transcript}
+        onAddManualTranscript={handleAddManualTranscript}
+        timerSecondsLeft={timerSecondsLeft}
+        onStartTimer={handleStartTimer}
+        onStopTimer={handleStopTimer}
+        hostControls={hostControls}
+        onUpdateHostControls={handleUpdateHostControls}
+      />
+    );
+  };
+
   return (
-    <div className="min-h-screen bg-gray-900 flex flex-col font-sans text-white">
-      {/* THANH HEADER ĐỒNG BỘ THƯƠNG HIỆU ĐIỂM 10+ */}
-      <div className="bg-gradient-to-r from-[#004f85] via-[#0072bc] to-[#0284c7] text-white px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm z-10 border-b border-sky-700/50">
-        <div className="flex items-center gap-3">
+    <div className="h-[100dvh] w-screen overflow-hidden bg-[#131314] flex flex-col font-sans text-white">
+      {/* THANH TIÊU ĐỀ SIÊU GỌN TRÀN MÀN HÌNH CHUẨN GOOGLE MEET (ẨN HEADER & FOOTER WEB) */}
+      <div className="relative bg-[#1a1c1f] border-b border-white/10 px-3 md:px-4 py-2 flex items-center justify-between gap-2 shrink-0 z-30">
+        {/* Trái: Nút về trang chủ + Chọn lớp + Cài đặt phòng nhanh */}
+        <div className="flex items-center gap-2 min-w-0">
           <Link
             href="/"
             onClick={() => hangUpAll()}
-            className="text-gray-400 hover:text-white transition"
-            title="Về trang chủ"
+            className="w-8 h-8 rounded-full hover:bg-white/10 text-gray-300 hover:text-white flex items-center justify-center transition shrink-0"
+            title="Quay về trang chủ Điểm 10⁺"
           >
             <svg
-              className="w-6 h-6"
+              className="w-4 h-4"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -1062,25 +1281,93 @@ export default function LiveClassPage() {
               />
             </svg>
           </Link>
-          <div>
-            <h1 className="font-bold text-base md:text-lg leading-tight">
-              {currentClassTitle}
-            </h1>
-            <p className="text-xs text-green-400 flex items-center gap-1.5 mt-0.5">
-              <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-              <span>{statusText}</span>
-              {myPeerId && (
-                <span className="text-yellow-300 font-semibold">
-                  • ID của bạn: {myPeerId}
-                </span>
-              )}
-            </p>
-          </div>
+
+          <select
+            value={roomCode}
+            disabled={inCall}
+            onChange={(e) => {
+              setRoomCode(e.target.value);
+              setIsJoinedJitsi(false);
+            }}
+            className="bg-[#242629] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white max-w-[180px] sm:max-w-[230px] truncate focus:outline-none cursor-pointer disabled:opacity-60"
+            title={currentClassTitle}
+          >
+            {PRESET_CLASSES.map((c) => (
+              <option key={c.code} value={c.code} className="bg-[#202124]">
+                {c.title}
+              </option>
+            ))}
+          </select>
+
+          <button
+            type="button"
+            onClick={() => setShowRoomConfig((v) => !v)}
+            className={
+              "inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-[11px] font-semibold border transition cursor-pointer shrink-0 " +
+              (showRoomConfig
+                ? "bg-[#a8c7fa]/20 border-[#a8c7fa]/50 text-[#a8c7fa]"
+                : "bg-[#242629] hover:bg-[#2f3237] border-white/10 text-gray-300")
+            }
+            title="Đổi mã phòng riêng, tên hiển thị hoặc gọi bằng ID"
+          >
+            <Settings2 className="w-3.5 h-3.5" />
+            <span className="hidden md:inline">Phòng &amp; Tên</span>
+          </button>
+
+          <span className="hidden xl:inline-flex items-center gap-1.5 text-[11px] text-emerald-400 truncate max-w-[220px]">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+            <span className="truncate">{statusText}</span>
+          </span>
         </div>
 
-        {/* Cụm chuyển đổi giữa Gọi Nhanh PeerJS và Phòng Học Jitsi + Nút Tài liệu */}
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center bg-slate-900/40 p-1 rounded-lg border border-white/20">
+        {/* Giữa: 3 chế độ bố cục (Video · Bảng + Video · Chỉ Bảng) + Đổi Web-to-Web / Jitsi */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center bg-[#242629] p-0.5 rounded-lg border border-white/10">
+            <button
+              type="button"
+              onClick={() => setBoardLayout("video")}
+              className={
+                "inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold transition cursor-pointer " +
+                (boardLayout === "video"
+                  ? "bg-[#a8c7fa] text-[#062e6f]"
+                  : "text-gray-300 hover:text-white")
+              }
+              title="Khung gọi Video tràn toàn màn hình chuẩn Google Meet"
+            >
+              <Video className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Video</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setBoardLayout("split")}
+              className={
+                "inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold transition cursor-pointer " +
+                (boardLayout === "split"
+                  ? "bg-amber-400 text-slate-950"
+                  : "text-gray-300 hover:text-white")
+              }
+              title="Vừa giảng trên Bảng Toán D10π vừa gọi Video"
+            >
+              <Columns2 className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Bảng + Video</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setBoardLayout("board")}
+              className={
+                "inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold transition cursor-pointer " +
+                (boardLayout === "board"
+                  ? "bg-amber-400 text-slate-950"
+                  : "text-gray-300 hover:text-white")
+              }
+              title="Mở rộng Bảng giảng Toán D10π toàn màn hình"
+            >
+              <Presentation className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Chỉ Bảng</span>
+            </button>
+          </div>
+
+          <div className="hidden lg:flex items-center bg-[#242629] p-0.5 rounded-lg border border-white/10">
             <button
               type="button"
               onClick={() => {
@@ -1088,14 +1375,15 @@ export default function LiveClassPage() {
                 setMode("peerjs");
               }}
               className={
-                "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition cursor-pointer " +
+                "inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-bold transition cursor-pointer " +
                 (mode === "peerjs"
-                  ? "bg-white text-[#005896] shadow-2xs"
-                  : "text-sky-100 hover:text-white")
+                  ? "bg-white/15 text-white"
+                  : "text-gray-400 hover:text-white")
               }
+              title="Gọi trực tiếp 1-1 & Nhóm nhỏ (tối đa 6 người, có Nền & hiệu ứng)"
             >
-              <Radio className="w-3.5 h-3.5" />
-              <span>Gọi Web-to-Web (1–1 / Nhóm)</span>
+              <Radio className="w-3 h-3" />
+              <span>Nhóm 1–6</span>
             </button>
             <button
               type="button"
@@ -1104,226 +1392,191 @@ export default function LiveClassPage() {
                 setMode("jitsi");
               }}
               className={
-                "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition cursor-pointer " +
+                "inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-bold transition cursor-pointer " +
                 (mode === "jitsi"
-                  ? "bg-white text-emerald-700 shadow-2xs"
-                  : "text-sky-100 hover:text-white")
+                  ? "bg-emerald-600/30 text-emerald-300"
+                  : "text-gray-400 hover:text-white")
               }
+              title="Phòng học Jitsi lớp đông 30–100 học sinh"
             >
-              <Users className="w-3.5 h-3.5" />
-              <span>Phòng Học Jitsi (Lớp Lớn)</span>
+              <Users className="w-3 h-3" />
+              <span>Jitsi lớn</span>
             </button>
-          </div>
-
-          <div className="flex items-center bg-slate-900/40 p-1 rounded-lg border border-white/20">
-            <button
-              type="button"
-              onClick={() => setBoardLayout("split")}
-              className={
-                "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-bold transition cursor-pointer " +
-                (boardLayout === "split"
-                  ? "bg-amber-400 text-slate-950 shadow-2xs"
-                  : "text-sky-100 hover:text-white")
-              }
-              title="Vừa giảng trên Bảng Toán vừa hiện Video/Chat"
-            >
-              <Columns2 className="w-3.5 h-3.5" />
-              <span>Bảng + Video</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setBoardLayout("board")}
-              className={
-                "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-bold transition cursor-pointer " +
-                (boardLayout === "board"
-                  ? "bg-amber-400 text-slate-950 shadow-2xs"
-                  : "text-sky-100 hover:text-white")
-              }
-              title="Mở rộng Bảng giảng Toán toàn màn hình (dạy chiếu F5)"
-            >
-              <Presentation className="w-3.5 h-3.5" />
-              <span>Chỉ Bảng</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setBoardLayout("video")}
-              className={
-                "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-bold transition cursor-pointer " +
-                (boardLayout === "video"
-                  ? "bg-amber-400 text-slate-950 shadow-2xs"
-                  : "text-sky-100 hover:text-white")
-              }
-              title="Chỉ hiện màn hình Video / Jitsi"
-            >
-              <Video className="w-3.5 h-3.5" />
-              <span>Chỉ Video</span>
-            </button>
-          </div>
-
-          <button
-            type="button"
-            onClick={copyInviteLink}
-            className="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 border border-white/25 text-white px-3.5 py-2 rounded-lg font-semibold text-xs transition cursor-pointer"
-          >
-            {copiedLink ? <Check className="w-3.5 h-3.5" /> : <Link2 className="w-3.5 h-3.5" />}
-            <span>{copiedLink ? "Đã chép Link" : "Copy Link Lớp"}</span>
-          </button>
-
-          <Link
-            href="/tri-thuc"
-            className="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 px-3.5 py-2 rounded-lg font-bold text-xs transition"
-          >
-            <BookOpen className="w-3.5 h-3.5" />
-            <span>Tài liệu buổi học</span>
-          </Link>
-        </div>
-      </div>
-
-      {/* THANH CÔNG CỤ CHỌN LỚP & NÚT GỌI THOẠI / GỌI VIDEO / CÚP MÁY */}
-      <div className="bg-gray-800/70 border-b border-gray-700 px-4 md:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs text-slate-300 font-semibold">Chọn lớp:</span>
-          <select
-            value={roomCode}
-            disabled={inCall}
-            onChange={(e) => {
-              setRoomCode(e.target.value);
-              setIsJoinedJitsi(false);
-            }}
-            className="bg-gray-900 border border-gray-600 rounded-lg px-3 py-1.5 text-xs font-bold text-yellow-300 focus:outline-none cursor-pointer disabled:opacity-60"
-          >
-            {PRESET_CLASSES.map((c) => (
-              <option key={c.code} value={c.code}>
-                {c.title}
-              </option>
-            ))}
-          </select>
-
-          <div className="flex items-center bg-gray-900 border border-gray-600 rounded-lg px-2.5 py-1">
-            <span className="text-[11px] text-gray-400 mr-1.5">Mã riêng:</span>
-            <input
-              type="text"
-              value={roomCode}
-              disabled={inCall}
-              onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
-              className="bg-transparent text-xs font-bold text-white w-28 focus:outline-none uppercase disabled:opacity-60"
-              placeholder="Nhập mã..."
-            />
-          </div>
-
-          <div className="flex items-center bg-gray-900 border border-gray-600 rounded-lg px-2.5 py-1">
-            <span className="text-[11px] text-gray-400 mr-1.5">Tên bạn:</span>
-            <input
-              type="text"
-              value={userName}
-              onChange={(e) => setUserName(e.target.value)}
-              className="bg-transparent text-xs font-bold text-emerald-300 w-36 focus:outline-none"
-              placeholder="Nhập họ tên..."
-            />
           </div>
         </div>
 
-        {/* CỤM NÚT GHI HÌNH 60FPS + GỌI THOẠI / GỌI VIDEO / CÚP MÁY */}
-        <div className="flex flex-wrap items-center gap-2">
+        {/* Phải: Ghi hình · Gọi nhanh · Link · Tài liệu · Huy hiệu người (Đ 1) · Nút Nền & hiệu ứng */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          {mode === "peerjs" && !inCall && (
+            <button
+              type="button"
+              onClick={() => void startCall(false)}
+              className="hidden md:inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-2.5 py-1.5 rounded-lg text-[11px] transition cursor-pointer"
+              title="Bắt đầu gọi thoại (chỉ Micro)"
+            >
+              <PhoneCall className="w-3.5 h-3.5" />
+              <span>Gọi thoại</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={() => void toggleLocalRecording()}
             className={
-              "inline-flex items-center gap-1.5 font-bold px-3.5 py-2 rounded-lg text-xs shadow transition cursor-pointer " +
+              "hidden sm:inline-flex items-center gap-1 font-bold px-2.5 py-1.5 rounded-lg text-[11px] transition cursor-pointer border " +
               (isRecording
-                ? "bg-rose-600 hover:bg-rose-700 text-white animate-pulse"
-                : "bg-gray-900 hover:bg-gray-700 border border-rose-500/50 text-rose-300")
+                ? "bg-rose-600 border-rose-500 text-white animate-pulse"
+                : "bg-[#242629] hover:bg-[#2f3237] border-white/10 text-rose-300")
             }
-            title="Ghi hình bài giảng + giọng nói 60fps miễn phí lưu trực tiếp về máy (0đ server)"
+            title="Ghi hình 60fps lưu trực tiếp về máy (0đ server)"
           >
             {isRecording ? (
               <>
-                <Square className="w-3.5 h-3.5 fill-white" />
-                <span>Dừng ghi ({formatRecTimer(recordingSec)})</span>
+                <Square className="w-3 h-3 fill-white" />
+                <span>{formatRecTimer(recordingSec)}</span>
               </>
             ) : (
               <>
-                <Circle className="w-3.5 h-3.5 fill-rose-500 text-rose-500" />
-                <span>Ghi hình 60fps</span>
+                <Circle className="w-3 h-3 fill-rose-500 text-rose-500" />
+                <span className="hidden lg:inline">Ghi 60fps</span>
               </>
             )}
           </button>
 
-          {mode === "peerjs" && (
-            <>
-              {!inCall ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => startCall(false)}
-                    className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-lg text-xs md:text-sm shadow transition cursor-pointer"
-                  >
-                    <PhoneCall className="w-4 h-4" />
-                    <span>Gọi thoại</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => startCall(true)}
-                    className="inline-flex items-center gap-1.5 bg-[#0072bc] hover:bg-[#0284c7] text-white font-bold px-4 py-2 rounded-lg text-xs md:text-sm shadow transition cursor-pointer"
-                  >
-                    <Video className="w-4 h-4" />
-                    <span>Gọi video</span>
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button
-                    type="button"
-                    onClick={toggleMic}
-                    className={
-                      "px-3 py-1.5 rounded-lg text-xs font-bold transition " +
-                      (micEnabled
-                        ? "bg-gray-700 hover:bg-gray-600 text-white"
-                        : "bg-amber-600 text-white")
-                    }
-                  >
-                    {micEnabled ? "🎙️ Tắt Mic" : "🔇 Bật Mic"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={toggleCam}
-                    className={
-                      "px-3 py-1.5 rounded-lg text-xs font-bold transition " +
-                      (camEnabled
-                        ? "bg-gray-700 hover:bg-gray-600 text-white"
-                        : "bg-amber-600 text-white")
-                    }
-                  >
-                    {camEnabled ? "📷 Tắt Cam" : "🚫 Bật Cam"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={toggleScreenShare}
-                    className={
-                      "px-3 py-1.5 rounded-lg text-xs font-bold transition " +
-                      (screenSharing
-                        ? "bg-purple-600 text-white"
-                        : "bg-gray-700 hover:bg-gray-600 text-cyan-300")
-                    }
-                  >
-                    {screenSharing ? "🖥️ Dừng chia sẻ" : "🖥️ Chia sẻ màn hình"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={hangUpAll}
-                    className="bg-red-500 hover:bg-red-600 text-white font-bold px-4 py-1.5 rounded-lg text-xs md:text-sm shadow transition cursor-pointer"
-                  >
-                    ☎️ Cúp máy
-                  </button>
-                </>
-              )}
-            </>
-          )}
+          <button
+            type="button"
+            onClick={copyInviteLink}
+            className="inline-flex items-center gap-1 bg-[#242629] hover:bg-[#2f3237] border border-white/10 text-gray-200 px-2.5 py-1.5 rounded-lg font-semibold text-[11px] transition cursor-pointer"
+            title="Sao chép link mời học sinh vào lớp"
+          >
+            {copiedLink ? (
+              <Check className="w-3.5 h-3.5 text-emerald-400" />
+            ) : (
+              <Link2 className="w-3.5 h-3.5" />
+            )}
+            <span className="hidden xl:inline">
+              {copiedLink ? "Đã chép" : "Link lớp"}
+            </span>
+          </button>
+
+          <Link
+            href="/tri-thuc"
+            className="hidden md:inline-flex items-center gap-1 bg-amber-400 hover:bg-amber-300 text-slate-950 px-2.5 py-1.5 rounded-lg font-bold text-[11px] transition"
+            title="Mở kho học liệu SGK Kết Nối Tri Thức"
+          >
+            <BookOpen className="w-3.5 h-3.5" />
+            <span className="hidden xl:inline">Tài liệu</span>
+          </Link>
+
+          {/* Huy hiệu thành viên (giống góc trên phải Google Meet: Đ 1) */}
+          <button
+            type="button"
+            onClick={() =>
+              setActiveDrawer(activeDrawer === "tools" ? null : "tools")
+            }
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#28292c] hover:bg-[#35373b] border border-white/10 pl-1 pr-2.5 py-0.5 text-xs font-bold text-white transition cursor-pointer"
+            title="Xem danh sách thành viên & Điểm danh"
+          >
+            <span className="w-6 h-6 rounded-full bg-[#00897b] text-white text-[11px] font-black flex items-center justify-center">
+              {myInitial}
+            </span>
+            <span>{remoteStreams.length + 1}</span>
+          </button>
+
+          {/* Nút mở nhanh Nền và hiệu ứng (góc trên phải giống Google Meet) */}
+          <button
+            type="button"
+            onClick={() =>
+              setActiveDrawer(activeDrawer === "effects" ? null : "effects")
+            }
+            className={
+              "w-8 h-8 rounded-full flex items-center justify-center border transition cursor-pointer " +
+              (activeDrawer === "effects" || isVideoEffectsActive(videoEffects)
+                ? "bg-[#a8c7fa] border-[#a8c7fa] text-[#062e6f]"
+                : "bg-[#28292c] hover:bg-[#35373b] border-white/10 text-gray-200")
+            }
+            title="Nền và hiệu ứng (Nền ảo · Làm mờ · Bộ lọc · Làm mịn da · Trang điểm)"
+          >
+            <Wand2 className="w-4 h-4" />
+          </button>
         </div>
+
+        {/* Popover cài đặt Mã phòng, Tên bạn & Gọi ID trực tiếp */}
+        {showRoomConfig && (
+          <div className="absolute top-12 left-3 z-50 w-80 rounded-2xl bg-[#202124] border border-[#3c4043] shadow-2xl p-4 space-y-3 text-xs">
+            <div className="flex items-center justify-between">
+              <span className="font-bold text-white">Cài đặt phòng &amp; Kết nối</span>
+              <button
+                type="button"
+                onClick={() => setShowRoomConfig(false)}
+                className="p-1 rounded-full text-gray-400 hover:text-white hover:bg-white/10 cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            <div className="space-y-1">
+              <label className="text-[11px] text-gray-400 font-semibold">
+                Tên hiển thị của bạn
+              </label>
+              <input
+                type="text"
+                value={userName}
+                onChange={(e) => setUserName(e.target.value)}
+                className="w-full rounded-lg bg-[#17181a] border border-white/15 px-3 py-1.5 text-xs font-bold text-emerald-300 focus:outline-none focus:border-[#a8c7fa]"
+                placeholder="Nhập họ tên..."
+              />
+            </div>
+
+            <div className="space-y-1">
+              <label className="text-[11px] text-gray-400 font-semibold">
+                Mã phòng riêng
+              </label>
+              <input
+                type="text"
+                value={roomCode}
+                disabled={inCall}
+                onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
+                className="w-full rounded-lg bg-[#17181a] border border-white/15 px-3 py-1.5 text-xs font-bold text-white uppercase focus:outline-none focus:border-[#a8c7fa] disabled:opacity-60"
+                placeholder="VD: TOAN12-A1"
+              />
+            </div>
+
+            {myPeerId && (
+              <div className="rounded-lg bg-sky-950/50 border border-sky-500/30 px-2.5 py-1.5 text-[11px] text-sky-200">
+                ID kết nối của bạn: <strong className="text-yellow-300">{myPeerId}</strong>
+              </div>
+            )}
+
+            {mode === "peerjs" && (
+              <div className="space-y-1 pt-1 border-t border-white/10">
+                <label className="text-[11px] text-gray-400 font-semibold">
+                  Gọi trực tiếp bằng ID
+                </label>
+                <div className="flex items-center gap-1.5">
+                  <input
+                    type="text"
+                    value={directTargetId}
+                    onChange={(e) => setDirectTargetId(e.target.value)}
+                    placeholder="Nhập ID người nhận..."
+                    className="flex-1 rounded-lg bg-[#17181a] border border-white/15 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#a8c7fa]"
+                  />
+                  <button
+                    type="button"
+                    onClick={callByDirectId}
+                    className="rounded-lg bg-[#1a73e8] hover:bg-[#1557b0] text-white font-bold px-3 py-1.5 cursor-pointer"
+                  >
+                    Gọi ID
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
-      {/* KHU VỰC HIỂN THỊ CHÍNH (CÓ OVERLAY EMOJI BAY · PHỤ ĐỀ · HẸN GIỜ · GIƠ TAY · THẺ MỜI HỌP) */}
-      <div className="flex-1 flex flex-col relative bg-gray-950">
+      {/* KHU VỰC SÂN KHẤU CHÍNH TRÀN TOÀN MÀN HÌNH (100dvh - Header - BottomBar) */}
+      <div className="flex-1 min-h-0 flex flex-col relative bg-[#131314] overflow-hidden">
         {/* Thanh nổi: Đồng hồ Hẹn giờ + Người đang giơ tay (tự tránh thanh công cụ D10π khi đang mở bảng) */}
         {(timerSecondsLeft > 0 || attendance.some((a) => a.raisedHand)) && (
           <div
@@ -1392,9 +1645,9 @@ export default function LiveClassPage() {
           </div>
         )}
 
-        {/* Thẻ nổi "Cuộc họp đã sẵn sàng" góc dưới trái (giống Google Meet ảnh 1 — đóng gọn bằng nút X) */}
+        {/* Thẻ nổi "Cuộc họp đã sẵn sàng" góc dưới trái (giống Google Meet — đóng gọn bằng nút X) */}
         {showReadyCard && !inCall && !isJoinedJitsi && boardLayout === "video" && (
-          <div className="absolute bottom-4 left-4 z-30 w-72 rounded-2xl bg-white text-slate-900 shadow-2xl border border-slate-200 p-4 space-y-3">
+          <div className="absolute bottom-16 left-6 z-30 w-72 rounded-2xl bg-white text-slate-900 shadow-2xl border border-slate-200 p-4 space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-extrabold text-slate-900">
                 Lớp học đã sẵn sàng
@@ -1435,20 +1688,27 @@ export default function LiveClassPage() {
         )}
 
       {boardLayout === "board" ? (
-        <div className="flex-1 p-3 md:p-4 bg-gray-950 flex flex-col">
-          <MathBoard
-            roomTitle={currentClassTitle}
-            isFullscreen={isBoardFullscreen}
-            isRecording={isRecording}
-            onToggleFullscreen={() => setIsBoardFullscreen((v) => !v)}
-            onDocChange={handleBroadcastBoardDoc}
-            externalDoc={incomingBoardDoc}
-          />
+        <div className="flex-1 min-h-0 p-2.5 md:p-3 bg-[#131314] flex gap-3 overflow-hidden">
+          <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
+            <MathBoard
+              roomTitle={currentClassTitle}
+              isFullscreen={isBoardFullscreen}
+              isRecording={isRecording}
+              onToggleFullscreen={() => setIsBoardFullscreen((v) => !v)}
+              onDocChange={handleBroadcastBoardDoc}
+              externalDoc={incomingBoardDoc}
+            />
+          </div>
+          {activeDrawer && (
+            <div className="w-[340px] shrink-0 h-full overflow-hidden">
+              {renderRightDrawer()}
+            </div>
+          )}
         </div>
       ) : boardLayout === "split" ? (
-        <div className="flex-1 p-3 md:p-4 grid grid-cols-1 xl:grid-cols-12 gap-4 bg-gray-950">
-          {/* BẢNG GIẢNG TOÁN TƯƠNG TÁC CHUẨN Qπote (9/12 CỘT) */}
-          <div className="xl:col-span-9 flex flex-col min-h-[580px]">
+        <div className="flex-1 min-h-0 p-2.5 md:p-3 flex flex-col xl:flex-row gap-3 bg-[#131314] overflow-hidden">
+          {/* BẢNG GIẢNG TOÁN TƯƠNG TÁC CHUẨN Qπote */}
+          <div className="flex-1 min-w-0 min-h-0 flex flex-col overflow-hidden">
             <MathBoard
               roomTitle={currentClassTitle}
               isFullscreen={isBoardFullscreen}
@@ -1459,18 +1719,21 @@ export default function LiveClassPage() {
             />
           </div>
 
-          {/* CỘT PHẢI (3/12 CỘT): VIDEO + NGĂN CÔNG CỤ CHUẨN GOOGLE MEET */}
-          <div className="xl:col-span-3 flex flex-col gap-3 min-h-[540px]">
+          {/* CỘT PHẢI: VIDEO NHỎ + NGĂN CÔNG CỤ / NỀN & HIỆU ỨNG CHUẨN GOOGLE MEET */}
+          <div className="w-full xl:w-[340px] shrink-0 flex flex-col gap-2.5 min-h-0 overflow-hidden">
             {mode === "peerjs" ? (
               <>
-                <div className="space-y-2.5">
-                  <div className="relative bg-black border border-blue-500/60 rounded-xl overflow-hidden aspect-video flex items-center justify-center shadow">
+                <div className="space-y-2 shrink-0">
+                  <div className="relative bg-[#0f4c43] border border-white/15 rounded-xl overflow-hidden aspect-video flex items-center justify-center shadow-lg">
                     <video
                       ref={localVideoRef}
                       autoPlay
                       muted
                       playsInline
-                      className="w-full h-full object-cover"
+                      className={
+                        "w-full h-full object-cover " +
+                        (hasLiveLocalVideo ? "opacity-100" : "opacity-0")
+                      }
                     />
                     <div className="absolute top-2 right-2 z-30">
                       <LiveBroadcastBug
@@ -1479,19 +1742,31 @@ export default function LiveClassPage() {
                         compact
                       />
                     </div>
-                    {!inCall && (
-                      <div className="absolute inset-0 flex flex-col items-center justify-center bg-gray-900/90 p-3 text-center">
-                        <p className="text-xs font-bold text-white">
-                          Camera của bạn ({userName})
-                        </p>
-                        <p className="text-[11px] text-gray-400 mt-1">
-                          Bấm <strong>Vào gọi</strong> ở thanh dưới để kết nối &amp; đồng bộ bảng
+                    {!hasLiveLocalVideo && (
+                      <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#0f5146] to-[#082f2a] p-3 text-center">
+                        <div className="w-12 h-12 rounded-full bg-[#00897b] text-white font-black text-xl flex items-center justify-center shadow mb-1.5">
+                          {myInitial}
+                        </div>
+                        <p className="text-[11px] text-teal-100/85">
+                          Bấm <strong>Vào gọi</strong> ở thanh dưới để bật Camera
                         </p>
                       </div>
                     )}
-                    <div className="absolute bottom-1.5 left-1.5 bg-black/70 px-2 py-0.5 rounded text-[10px] font-bold text-yellow-300">
-                      🟢 {userName} {!micEnabled ? "🔇" : ""}
+                    <div className="absolute bottom-1.5 left-1.5 bg-black/65 px-2 py-0.5 rounded text-[10px] font-bold text-white">
+                      {userName} {!micEnabled ? "🔇" : ""}
                     </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveDrawer(
+                          activeDrawer === "effects" ? null : "effects"
+                        )
+                      }
+                      className="absolute bottom-1.5 right-1.5 w-7 h-7 rounded-full bg-black/60 hover:bg-[#1a73e8] text-white flex items-center justify-center transition cursor-pointer"
+                      title="Nền và hiệu ứng"
+                    >
+                      <Wand2 className="w-3.5 h-3.5" />
+                    </button>
                   </div>
 
                   {remoteStreams.map((remote) => (
@@ -1504,41 +1779,14 @@ export default function LiveClassPage() {
                 </div>
 
                 {activeDrawer && (
-                  <LiveClassroomTools
-                    activeDrawer={activeDrawer}
-                    onClose={() => setActiveDrawer(null)}
-                    roomTitle={currentClassTitle}
-                    roomCode={normalizeRoomKey(roomCode)}
-                    userName={userName}
-                    participantCount={remoteStreams.length + 1}
-                    chatMessages={chatMessages}
-                    onSendChat={handleSendChatMessage}
-                    activePoll={activePoll}
-                    onStartPoll={handleStartPoll}
-                    onVotePoll={handleVotePoll}
-                    onClosePoll={handleClosePoll}
-                    attendance={attendance}
-                    myHandRaised={myHandRaised}
-                    onToggleRaiseHand={handleToggleRaiseHand}
-                    onAddManualAttendee={handleAddManualAttendee}
-                    isRecording={isRecording}
-                    recordingText={formatRecTimer(recordingSec)}
-                    onToggleRecording={() => void toggleLocalRecording()}
-                    captionsOn={captionsOn}
-                    onToggleCaptions={handleToggleCaptions}
-                    transcript={transcript}
-                    onAddManualTranscript={handleAddManualTranscript}
-                    timerSecondsLeft={timerSecondsLeft}
-                    onStartTimer={handleStartTimer}
-                    onStopTimer={handleStopTimer}
-                    hostControls={hostControls}
-                    onUpdateHostControls={handleUpdateHostControls}
-                  />
+                  <div className="flex-1 min-h-0 overflow-hidden">
+                    {renderRightDrawer()}
+                  </div>
                 )}
               </>
             ) : (
-              <div className="flex flex-col gap-3 flex-1">
-                <div className="relative bg-gray-900 border border-gray-700 rounded-xl overflow-hidden flex flex-col min-h-[290px]">
+              <div className="flex flex-col gap-2.5 flex-1 min-h-0 overflow-hidden">
+                <div className="relative bg-gray-900 border border-white/10 rounded-xl overflow-hidden flex flex-col min-h-[240px] shrink-0">
                   <div className="absolute top-2 right-2 z-30">
                     <LiveBroadcastBug
                       isLive={isJoinedJitsi}
@@ -1566,7 +1814,7 @@ export default function LiveClassPage() {
                       </button>
                     </div>
                   ) : (
-                    <div className="flex-1 w-full h-full min-h-[290px]">
+                    <div className="flex-1 w-full h-full min-h-[240px]">
                       <JitsiMeeting
                         domain="meet.jit.si"
                         roomName={currentJitsiRoomName}
@@ -1591,249 +1839,287 @@ export default function LiveClassPage() {
                 </div>
 
                 {activeDrawer && (
-                  <LiveClassroomTools
-                    activeDrawer={activeDrawer}
-                    onClose={() => setActiveDrawer(null)}
-                    roomTitle={currentClassTitle}
-                    roomCode={normalizeRoomKey(roomCode)}
-                    userName={userName}
-                    participantCount={attendance.length}
-                    chatMessages={chatMessages}
-                    onSendChat={handleSendChatMessage}
-                    activePoll={activePoll}
-                    onStartPoll={handleStartPoll}
-                    onVotePoll={handleVotePoll}
-                    onClosePoll={handleClosePoll}
-                    attendance={attendance}
-                    myHandRaised={myHandRaised}
-                    onToggleRaiseHand={handleToggleRaiseHand}
-                    onAddManualAttendee={handleAddManualAttendee}
-                    isRecording={isRecording}
-                    recordingText={formatRecTimer(recordingSec)}
-                    onToggleRecording={() => void toggleLocalRecording()}
-                    captionsOn={captionsOn}
-                    onToggleCaptions={handleToggleCaptions}
-                    transcript={transcript}
-                    onAddManualTranscript={handleAddManualTranscript}
-                    timerSecondsLeft={timerSecondsLeft}
-                    onStartTimer={handleStartTimer}
-                    onStopTimer={handleStopTimer}
-                    hostControls={hostControls}
-                    onUpdateHostControls={handleUpdateHostControls}
-                  />
+                  <div className="flex-1 min-h-0 overflow-hidden">
+                    {renderRightDrawer()}
+                  </div>
                 )}
               </div>
             )}
           </div>
         </div>
       ) : mode === "peerjs" ? (
-        <div className="flex-1 p-4 md:p-6 grid grid-cols-1 lg:grid-cols-4 gap-5 bg-gray-950">
-          {/* LƯỚI VIDEO P2P */}
-          <div className={activeDrawer ? "lg:col-span-3 space-y-4" : "lg:col-span-4 space-y-4"}>
-            <div
-              className={
-                "grid gap-4 " +
-                (remoteStreams.length <= 1
-                  ? "grid-cols-1 md:grid-cols-2"
-                  : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3")
-              }
-            >
-              {/* Camera của bạn */}
-              <div className="relative bg-black border-2 border-blue-500/60 rounded-2xl overflow-hidden aspect-video flex items-center justify-center shadow-lg">
+        /* SÂN KHẤU VIDEO TRÀN TOÀN MÀN HÌNH THÍCH ỨNG CHUẨN GOOGLE MEET:
+           - 1 mình bạn: Khung của bạn chiếm trọn diện tích trung tâm (hệt ảnh 1 Google Meet)
+           - Có 1 người vào: Người kia phóng lớn chiếm sân khấu, khung của bạn tự thu nhỏ thành PiP góc dưới phải
+           - Có 2+ người vào: Lưới tự chia đều cân đối cho tất cả thành viên */
+        <div className="flex-1 min-h-0 p-3 md:p-4 flex gap-3 bg-[#131314] overflow-hidden">
+          <div className="flex-1 min-w-0 h-full relative flex items-center justify-center overflow-hidden">
+            {remoteStreams.length === 0 ? (
+              /* TRẠNG THÁI 1 NGƯỜI: KHUNG CỦA BẠN CHIẾM PHẦN LỚN DIỆN TÍCH MÀN HÌNH */
+              <div className="relative w-full h-full max-w-[1160px] rounded-2xl overflow-hidden bg-gradient-to-br from-[#0f5146] via-[#0c423a] to-[#082c27] border border-white/10 shadow-2xl flex items-center justify-center">
                 <video
                   ref={localVideoRef}
                   autoPlay
                   muted
                   playsInline
-                  className="w-full h-full object-cover"
+                  className={
+                    "w-full h-full object-cover " +
+                    (hasLiveLocalVideo ? "opacity-100" : "opacity-0")
+                  }
                 />
-                <div className="absolute top-3 right-3 z-30">
+
+                {/* Logo truyền hình ĐIỂM 10⁺ / ONLINE góc trên phải */}
+                <div className="absolute top-3.5 right-3.5 z-30">
                   <LiveBroadcastBug isLive={inCall} isRecording={isRecording} />
                 </div>
-                {!inCall && (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0f4c43] p-4 text-center">
-                    <div className="w-20 h-20 rounded-full bg-teal-600 text-white font-black text-3xl flex items-center justify-center shadow-lg mb-3">
-                      {userName.trim().charAt(0).toUpperCase() || "Đ"}
+
+                {/* Giao diện chờ / tắt cam giống ảnh 1 Google Meet (Vòng tròn chữ cái chính giữa) */}
+                {!hasLiveLocalVideo && (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
+                    <div className="w-24 h-24 md:w-28 md:h-28 rounded-full bg-[#00897b] text-white font-bold text-4xl md:text-5xl flex items-center justify-center shadow-2xl ring-4 ring-white/10">
+                      {myInitial}
                     </div>
-                    <h4 className="font-bold text-sm text-white">
-                      {userName}
-                    </h4>
-                    <p className="text-xs text-teal-100/80 mt-1">
-                      Bấm nút xanh <strong>Vào gọi</strong> ở thanh đáy màn hình để bật Mic &amp; Camera
-                    </p>
+                    {!inCall && (
+                      <p className="mt-5 text-xs sm:text-sm text-teal-100/75 max-w-md">
+                        Bấm nút <strong className="text-white">Vào gọi</strong> ở thanh dưới hoặc mở{" "}
+                        <strong className="text-[#a8c7fa]">Nền và hiệu ứng</strong> góc phải để bật camera
+                      </p>
+                    )}
                   </div>
                 )}
-                <div className="absolute bottom-2.5 left-2.5 bg-black/65 px-3 py-1 rounded-lg text-xs font-bold text-white">
-                  {userName} (Bạn) {!micEnabled ? "🔇" : ""}
+
+                {/* Tên người gọi góc dưới trái giống hệt Google Meet */}
+                <div className="absolute bottom-4 left-4 z-20 flex items-center gap-2 rounded-lg bg-black/45 backdrop-blur-xs px-3 py-1.5 text-sm font-semibold text-white">
+                  <span>{userName}</span>
+                  {!micEnabled && <span title="Micro đang tắt">🔇</span>}
+                </div>
+
+                {/* Nút nổi mở nhanh Nền và hiệu ứng góc dưới phải */}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveDrawer(
+                      activeDrawer === "effects" ? null : "effects"
+                    )
+                  }
+                  className={
+                    "absolute bottom-4 right-4 z-20 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold backdrop-blur-md border transition cursor-pointer shadow-lg " +
+                    (activeDrawer === "effects" ||
+                    isVideoEffectsActive(videoEffects)
+                      ? "bg-[#a8c7fa] text-[#062e6f] border-[#a8c7fa]"
+                      : "bg-black/55 hover:bg-black/75 text-white border-white/15")
+                  }
+                  title="Chọn nền ảo, làm mờ, bộ lọc, làm mịn da & trang điểm"
+                >
+                  <Wand2 className="w-3.5 h-3.5" />
+                  <span>Nền và hiệu ứng</span>
+                </button>
+              </div>
+            ) : remoteStreams.length === 1 ? (
+              /* TRẠNG THÁI 2 NGƯỜI (1-1): NGƯỜI KIA PHÓNG LỚN TRÀN SÂN KHẤU, KHUNG CỦA BẠN TỰ THU NHỎ GÓC DƯỚI PHẢI */
+              <div className="relative w-full h-full max-w-[1220px] rounded-2xl overflow-hidden shadow-2xl">
+                {remoteStreams[0] && (
+                  <RemoteVideoTile
+                    item={remoteStreams[0]}
+                    isRecording={isRecording}
+                    className="w-full h-full"
+                  />
+                )}
+
+                {/* Ô camera của bạn tự thu nhỏ gọn gàng khi có người vào phòng */}
+                <div className="absolute bottom-4 right-4 z-30 w-44 sm:w-60 aspect-video rounded-xl overflow-hidden bg-[#0f4c43] border-2 border-white/25 shadow-2xl">
+                  <video
+                    ref={localVideoRef}
+                    autoPlay
+                    muted
+                    playsInline
+                    className={
+                      "w-full h-full object-cover " +
+                      (hasLiveLocalVideo ? "opacity-100" : "opacity-0")
+                    }
+                  />
+                  {!hasLiveLocalVideo && (
+                    <div className="absolute inset-0 flex items-center justify-center bg-[#0f4c43]">
+                      <div className="w-12 h-12 rounded-full bg-[#00897b] text-white font-bold text-xl flex items-center justify-center">
+                        {myInitial}
+                      </div>
+                    </div>
+                  )}
+                  <div className="absolute bottom-1.5 left-2 rounded bg-black/65 px-2 py-0.5 text-[10px] font-bold text-white">
+                    {userName} (Bạn) {!micEnabled ? "🔇" : ""}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveDrawer(
+                        activeDrawer === "effects" ? null : "effects"
+                      )
+                    }
+                    className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/60 hover:bg-[#1a73e8] text-white flex items-center justify-center transition cursor-pointer"
+                    title="Nền và hiệu ứng"
+                  >
+                    <Wand2 className="w-3 h-3" />
+                  </button>
                 </div>
               </div>
+            ) : (
+              /* TRẠNG THÁI NHÓM 3–6 NGƯỜI: LƯỚI TỰ CHIA ĐỀU CÂN ĐỐI */
+              <div
+                className={
+                  "w-full h-full grid gap-3 auto-rows-fr " +
+                  (remoteStreams.length <= 3
+                    ? "grid-cols-1 sm:grid-cols-2"
+                    : "grid-cols-2 lg:grid-cols-3")
+                }
+              >
+                {remoteStreams.map((remote) => (
+                  <RemoteVideoTile
+                    key={remote.peerId}
+                    item={remote}
+                    isRecording={isRecording}
+                    className="w-full h-full"
+                  />
+                ))}
 
-              {remoteStreams.map((remote) => (
-                <RemoteVideoTile
-                  key={remote.peerId}
-                  item={remote}
-                  isRecording={isRecording}
-                />
-              ))}
-
-              {remoteStreams.length === 0 && (
-                <div className="bg-gray-900/70 border-2 border-dashed border-gray-700 rounded-2xl aspect-video flex flex-col items-center justify-center p-6 text-center">
-                  <div className="text-3xl mb-2">📡</div>
-                  <h4 className="font-bold text-sm text-gray-200">
-                    Người bên kia / Học sinh trong phòng
-                  </h4>
-                  <p className="text-xs text-gray-400 mt-1.5 max-w-sm leading-relaxed">
-                    Chỉ cần mở trang này trên máy thứ 2, chọn cùng lớp{" "}
-                    <strong className="text-yellow-300">{roomCode}</strong> rồi bấm{" "}
-                    <strong>Vào gọi</strong> là 2 bên tự động kết nối!
-                  </p>
-
-                  <div className="mt-4 flex items-center gap-2 w-full max-w-xs">
-                    <input
-                      type="text"
-                      value={directTargetId}
-                      onChange={(e) => setDirectTargetId(e.target.value)}
-                      placeholder="Hoặc nhập ID người nhận..."
-                      className="flex-1 bg-gray-950 border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500"
+                {/* Ô của bạn tự thu nhỏ thành 1 ô cân đối trong lưới */}
+                <div className="relative bg-[#0f4c43] border border-white/15 rounded-2xl overflow-hidden flex items-center justify-center shadow-lg">
+                  <video
+                    ref={localVideoRef}
+                    autoPlay
+                    muted
+                    playsInline
+                    className={
+                      "w-full h-full object-cover " +
+                      (hasLiveLocalVideo ? "opacity-100" : "opacity-0")
+                    }
+                  />
+                  <div className="absolute top-2.5 right-2.5 z-30">
+                    <LiveBroadcastBug
+                      isLive={inCall}
+                      isRecording={isRecording}
+                      compact
                     />
-                    <button
-                      type="button"
-                      onClick={callByDirectId}
-                      className="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer"
-                    >
-                      Gọi ID
-                    </button>
+                  </div>
+                  {!hasLiveLocalVideo && (
+                    <div className="absolute inset-0 flex items-center justify-center bg-[#0f4c43]">
+                      <div className="w-16 h-16 rounded-full bg-[#00897b] text-white font-bold text-2xl flex items-center justify-center shadow">
+                        {myInitial}
+                      </div>
+                    </div>
+                  )}
+                  <div className="absolute bottom-2.5 left-2.5 bg-black/60 px-2.5 py-1 rounded-lg text-xs font-bold text-white">
+                    {userName} (Bạn) {!micEnabled ? "🔇" : ""}
                   </div>
                 </div>
-              )}
-            </div>
+              </div>
+            )}
           </div>
 
           {activeDrawer && (
-            <div className="flex flex-col h-[500px] lg:h-auto">
-              <LiveClassroomTools
-                activeDrawer={activeDrawer}
-                onClose={() => setActiveDrawer(null)}
-                roomTitle={currentClassTitle}
-                roomCode={normalizeRoomKey(roomCode)}
-                userName={userName}
-                participantCount={remoteStreams.length + 1}
-                chatMessages={chatMessages}
-                onSendChat={handleSendChatMessage}
-                activePoll={activePoll}
-                onStartPoll={handleStartPoll}
-                onVotePoll={handleVotePoll}
-                onClosePoll={handleClosePoll}
-                attendance={attendance}
-                myHandRaised={myHandRaised}
-                onToggleRaiseHand={handleToggleRaiseHand}
-                onAddManualAttendee={handleAddManualAttendee}
-                isRecording={isRecording}
-                recordingText={formatRecTimer(recordingSec)}
-                onToggleRecording={() => void toggleLocalRecording()}
-                captionsOn={captionsOn}
-                onToggleCaptions={handleToggleCaptions}
-                transcript={transcript}
-                onAddManualTranscript={handleAddManualTranscript}
-                timerSecondsLeft={timerSecondsLeft}
-                onStartTimer={handleStartTimer}
-                onStopTimer={handleStopTimer}
-                hostControls={hostControls}
-                onUpdateHostControls={handleUpdateHostControls}
-              />
+            <div className="w-[340px] shrink-0 h-full overflow-hidden">
+              {renderRightDrawer()}
             </div>
           )}
         </div>
       ) : (
         /* CHẾ ĐỘ 2: PHÒNG HỌC LỚN JITSI + LOGO TRUYỀN HÌNH ĐIỂM 10⁺ / ONLINE */
-        <div className="flex-1 w-full flex items-center justify-center bg-black relative min-h-[72vh]">
-          <div className="absolute top-3 right-3 z-30">
-            <LiveBroadcastBug
-              isLive={isJoinedJitsi}
-              isRecording={isRecording}
-            />
-          </div>
-          {!isJoinedJitsi ? (
-            <div className="text-center p-8 bg-gray-800 rounded-2xl border border-gray-700 shadow-2xl max-w-md w-full m-4">
-              <div className="w-20 h-20 bg-blue-900/50 text-blue-500 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg
-                  className="w-10 h-10"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                >
-                  <path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z" />
-                </svg>
-              </div>
-              <h2 className="text-2xl font-bold text-white mb-2">
-                Chuẩn bị vào lớp
-              </h2>
-              <p className="text-yellow-300 font-semibold text-sm mb-2">
-                {currentClassTitle}
-              </p>
-              <p className="text-gray-400 text-sm mb-6">
-                Bạn sẽ tham gia với tên: <strong className="text-white">{userName}</strong>. Vui lòng kiểm tra camera và micro trước khi vào lớp.
-              </p>
-              <button
-                type="button"
-                onClick={() => setIsJoinedJitsi(true)}
-                className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-xl transition text-lg shadow-lg shadow-blue-900/20 cursor-pointer"
-              >
-                Tham gia ngay
-              </button>
-            </div>
-          ) : (
-            <div className="absolute inset-0 w-full h-full">
-              <JitsiMeeting
-                domain="meet.jit.si"
-                roomName={currentJitsiRoomName}
-                configOverwrite={{
-                  startWithAudioMuted: false,
-                  disableModeratorIndicator: true,
-                  startScreenSharing: false,
-                  enableEmailInStats: false,
-                  prejoinPageEnabled: false,
-                }}
-                interfaceConfigOverwrite={{
-                  DISABLE_JOIN_LEAVE_NOTIFICATIONS: true,
-                  SHOW_CHROME_EXTENSION_BANNER: false,
-                  TOOLBAR_BUTTONS: [
-                    "microphone",
-                    "camera",
-                    "closedcaptions",
-                    "desktop",
-                    "fullscreen",
-                    "fodeviceselection",
-                    "hangup",
-                    "profile",
-                    "chat",
-                    "recording",
-                    "livestreaming",
-                    "etherpad",
-                    "sharedvideo",
-                    "settings",
-                    "raisehand",
-                    "videoquality",
-                    "filmstrip",
-                    "invite",
-                    "feedback",
-                    "stats",
-                    "shortcuts",
-                    "tileview",
-                    "videobackgroundblur",
-                    "download",
-                    "help",
-                    "mute-everyone",
-                  ],
-                }}
-                userInfo={{
-                  displayName: userName,
-                  email: "hocsinh@diem10.edu.vn",
-                }}
-                getIFrameRef={(iframeRef) => {
-                  iframeRef.style.height = "100%";
-                  iframeRef.style.width = "100%";
-                }}
+        <div className="flex-1 min-h-0 w-full flex gap-3 p-3 bg-[#131314] overflow-hidden">
+          <div className="flex-1 min-w-0 h-full rounded-2xl overflow-hidden flex items-center justify-center bg-black relative border border-white/10">
+            <div className="absolute top-3 right-3 z-30">
+              <LiveBroadcastBug
+                isLive={isJoinedJitsi}
+                isRecording={isRecording}
               />
+            </div>
+            {!isJoinedJitsi ? (
+              <div className="text-center p-8 bg-[#202124] rounded-2xl border border-[#3c4043] shadow-2xl max-w-md w-full m-4">
+                <div className="w-20 h-20 bg-blue-900/50 text-blue-400 rounded-full flex items-center justify-center mx-auto mb-5">
+                  <svg
+                    className="w-10 h-10"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z" />
+                  </svg>
+                </div>
+                <h2 className="text-2xl font-bold text-white mb-2">
+                  Chuẩn bị vào lớp đông Jitsi
+                </h2>
+                <p className="text-yellow-300 font-semibold text-sm mb-2">
+                  {currentClassTitle}
+                </p>
+                <p className="text-gray-400 text-sm mb-6">
+                  Bạn sẽ tham gia với tên:{" "}
+                  <strong className="text-white">{userName}</strong>. Vui lòng
+                  kiểm tra camera và micro trước khi vào lớp.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setIsJoinedJitsi(true)}
+                  className="w-full bg-[#1a73e8] hover:bg-[#1557b0] text-white font-bold py-3 rounded-xl transition text-base shadow-lg cursor-pointer"
+                >
+                  Tham gia ngay
+                </button>
+              </div>
+            ) : (
+              <div className="absolute inset-0 w-full h-full">
+                <JitsiMeeting
+                  domain="meet.jit.si"
+                  roomName={currentJitsiRoomName}
+                  configOverwrite={{
+                    startWithAudioMuted: false,
+                    disableModeratorIndicator: true,
+                    startScreenSharing: false,
+                    enableEmailInStats: false,
+                    prejoinPageEnabled: false,
+                  }}
+                  interfaceConfigOverwrite={{
+                    DISABLE_JOIN_LEAVE_NOTIFICATIONS: true,
+                    SHOW_CHROME_EXTENSION_BANNER: false,
+                    TOOLBAR_BUTTONS: [
+                      "microphone",
+                      "camera",
+                      "closedcaptions",
+                      "desktop",
+                      "fullscreen",
+                      "fodeviceselection",
+                      "hangup",
+                      "profile",
+                      "chat",
+                      "recording",
+                      "livestreaming",
+                      "etherpad",
+                      "sharedvideo",
+                      "settings",
+                      "raisehand",
+                      "videoquality",
+                      "filmstrip",
+                      "invite",
+                      "feedback",
+                      "stats",
+                      "shortcuts",
+                      "tileview",
+                      "videobackgroundblur",
+                      "download",
+                      "help",
+                      "mute-everyone",
+                    ],
+                  }}
+                  userInfo={{
+                    displayName: userName,
+                    email: "hocsinh@diem10.edu.vn",
+                  }}
+                  getIFrameRef={(iframeRef) => {
+                    iframeRef.style.height = "100%";
+                    iframeRef.style.width = "100%";
+                  }}
+                />
+              </div>
+            )}
+          </div>
+          {activeDrawer && (
+            <div className="w-[340px] shrink-0 h-full overflow-hidden">
+              {renderRightDrawer()}
             </div>
           )}
         </div>
@@ -1879,9 +2165,11 @@ export default function LiveClassPage() {
 function RemoteVideoTile({
   item,
   isRecording,
+  className = "aspect-video",
 }: {
   item: RemotePeerStream;
   isRecording: boolean;
+  className?: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -1892,17 +2180,22 @@ function RemoteVideoTile({
   }, [item.stream]);
 
   return (
-    <div className="relative bg-black border-2 border-green-500/60 rounded-2xl overflow-hidden aspect-video flex items-center justify-center shadow-lg">
+    <div
+      className={
+        "relative bg-[#17181a] border border-emerald-500/40 rounded-2xl overflow-hidden flex items-center justify-center shadow-xl " +
+        className
+      }
+    >
       <video
         ref={videoRef}
         autoPlay
         playsInline
         className="w-full h-full object-cover"
       />
-      <div className="absolute top-2.5 right-2.5 z-30">
+      <div className="absolute top-3 right-3 z-30">
         <LiveBroadcastBug isLive isRecording={isRecording} compact />
       </div>
-      <div className="absolute bottom-2.5 left-2.5 bg-black/70 px-3 py-1 rounded-lg text-xs font-bold text-green-300">
+      <div className="absolute bottom-3 left-3 bg-black/65 backdrop-blur-xs px-3 py-1 rounded-lg text-xs font-bold text-emerald-300">
         🟢 {item.displayName}
       </div>
     </div>
