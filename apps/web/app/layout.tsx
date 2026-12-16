@@ -6,6 +6,7 @@ import AuthModal from "./AuthModal";
 import Footer from "./Footer";
 import AppChromeGuard from "./AppChromeGuard";
 import HeaderSearch from "./HeaderSearch";
+import "katex/dist/katex.min.css";
 import "./globals.css";
 
 const geistSans = localFont({

@@ -1,0 +1,6 @@
+# (P): y = x^2 và (d): y = x + 6 cắt nhau tại A(-2; 4), B(3; 9)
+truc -4 4 -1 10
+ham y = x^2
+ham y = x + 6 [-4,4]
+A(-2,4) B(3,9)
+chieu A B

@@ -1,0 +1,7 @@
+tieu_dang_id,node_id,ten,ma_ts10,ghi_chu,ai_inferred,trang_thai_kiem_dinh
+K9-HS-02.1,K9-HS-02,Tìm tọa độ giao điểm parabol và đường thẳng bằng phép tính,DS-HS-04,Đường thẳng y = ax + b là kiến thức lớp 8,yes,AI_DE_XUAT
+K9-PT2-01.1,K9-PT2-01,Chứng minh phương trình bậc hai có nghiệm hoặc có hai nghiệm phân biệt,DS-PT2-02,Dùng Δ > 0 hoặc a và c trái dấu,yes,AI_DE_XUAT
+K9-PT2-02.1,K9-PT2-02,Biểu thức không đối xứng của hai nghiệm,DS-PT2-04,Dùng x₁ là nghiệm để hạ bậc rồi mới áp dụng Viète,yes,AI_DE_XUAT
+K9-LBT-01.1,K9-LBT-01,"Tính ngược: biết giá trị biểu thức, tìm biến",DS-MH-03,,yes,AI_DE_XUAT
+K9-LBT-01.2,K9-LBT-01,Thay số vào công thức cho sẵn trong đề,DS-MH-05,"Vận tốc, nồng độ, BMI, đổi đơn vị",yes,AI_DE_XUAT
+K9-LBT-01.3,K9-LBT-01,Lập phương trình bậc nhất một ẩn từ tình huống,DS-PT1-01,Kiến thức lớp 8,yes,AI_DE_XUAT

@@ -1,0 +1,510 @@
+{
+  "$schema": "./cau-hoi.schema.json",
+  "ghi_chu": "16 câu GIẢ do Claude soạn ngày 16/12/2026 để thử tích hợp. Không phải câu của kho, chưa qua GV duyệt, không hiện cho HS.",
+  "cau": [
+    {
+      "id": "mau-tn-01",
+      "loai": "tn",
+      "noi_dung": "Tập nghiệm của phương trình $x^2 - 5x + 6 = 0$ là",
+      "diem": 0.25,
+      "nhan": {
+        "ma_nut": "K9-PT2-01",
+        "dang_ts10": "DS-PT2-01",
+        "muc_do": "NB",
+        "ma_loi": [
+          "CD2-DELTA"
+        ]
+      },
+      "nguon": {
+        "loai": "mau",
+        "ghi_chu": "Câu giả để thử tích hợp, chưa qua GV duyệt"
+      },
+      "trang_thai": "mau",
+      "phuong_an": {
+        "A": "$\\{2; 3\\}$",
+        "B": "$\\{-2; -3\\}$",
+        "C": "$\\{1; 6\\}$",
+        "D": "$\\{-1; -6\\}$"
+      },
+      "dap_an": "A",
+      "loi_giai": "$\\Delta = 25 - 24 = 1$ nên $x_1 = \\dfrac{5 + 1}{2} = 3$, $x_2 = \\dfrac{5 - 1}{2} = 2$."
+    },
+    {
+      "id": "mau-tn-02",
+      "loai": "tn",
+      "noi_dung": "Gọi $x_1, x_2$ là hai nghiệm của phương trình $x^2 - 4x + 1 = 0$. Giá trị của $x_1^2 + x_2^2$ là",
+      "diem": 0.25,
+      "nhan": {
+        "ma_nut": "K9-PT2-02",
+        "dang_ts10": "DS-PT2-03",
+        "muc_do": "TH",
+        "ma_loi": [
+          "CD2-VIETE",
+          "CD2-BIENDOI"
+        ]
+      },
+      "nguon": {
+        "loai": "mau",
+        "ghi_chu": "Câu giả để thử tích hợp, chưa qua GV duyệt"
+      },
+      "trang_thai": "mau",
+      "phuong_an": {
+        "A": "$14$",
+        "B": "$16$",
+        "C": "$18$",
+        "D": "$12$"
+      },
+      "dap_an": "A",
+      "loi_giai": "Theo Viète, $x_1 + x_2 = 4$, $x_1 x_2 = 1$. Do đó $x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2 = 16 - 2 = 14$."
+    },
+    {
+      "id": "mau-tn-03",
+      "loai": "tn",
+      "noi_dung": "Đồ thị hàm số $y = ax^2$ đi qua điểm $M(-2; 8)$. Giá trị của $a$ là",
+      "diem": 0.25,
+      "nhan": {
+        "ma_nut": "K9-HS-02",
+        "dang_ts10": "DS-HS-02",
+        "muc_do": "NB",
+        "ma_loi": [
+          "CD1-THAYTOADO"
+        ]
+      },
+      "nguon": {
+        "loai": "mau",
+        "ghi_chu": "Câu giả để thử tích hợp, chưa qua GV duyệt"
+      },
+      "trang_thai": "mau",
+      "phuong_an": {
+        "A": "$-2$",
+        "B": "$2$",
+        "C": "$4$",
+        "D": "$\\dfrac{1}{2}$"
+      },
+      "dap_an": "B",
+      "loi_giai": "Thay $x = -2$, $y = 8$: $8 = a \\cdot (-2)^2 = 4a$ nên $a = 2$."
+    },
+    {
+      "id": "mau-tn-04",
+      "loai": "tn",
+      "noi_dung": "Kết quả trục căn thức ở mẫu của $\\dfrac{2}{\\sqrt{3} - 1}$ là",
+      "diem": 0.25,
+      "nhan": {
+        "ma_nut": "K9-CAN-04",
+        "dang_ts10": "DS-CT-02",
+        "muc_do": "TH",
+        "ma_loi": [
+          "E9-CAN04-1"
+        ]
+      },
+      "nguon": {
+        "loai": "mau",
+        "ghi_chu": "Câu giả để thử tích hợp, chưa qua GV duyệt"
+      },
+      "trang_thai": "mau",
+      "phuong_an": {
+        "A": "$\\sqrt{3} + 1$",
+        "B": "$\\sqrt{3} - 1$",
+        "C": "$2\\sqrt{3} + 2$",
+        "D": "$\\dfrac{\\sqrt{3} + 1}{2}$"
+      },
+      "dap_an": "A",
+      "loi_giai": "$\\dfrac{2}{\\sqrt{3} - 1} = \\dfrac{2(\\sqrt{3} + 1)}{(\\sqrt{3} - 1)(\\sqrt{3} + 1)} = \\dfrac{2(\\sqrt{3} + 1)}{2} = \\sqrt{3} + 1$."
+    },
+    {
+      "id": "mau-tn-05",
+      "loai": "tn",
+      "noi_dung": "Một hình trụ có bán kính đáy $3$ cm và chiều cao $5$ cm. Thể tích của hình trụ là",
+      "diem": 0.25,
+      "nhan": {
+        "ma_nut": "K9-KHOI-01",
+        "dang_ts10": "HH-KG-01",
+        "muc_do": "NB",
+        "ma_loi": [
+          "CD5-CONGTHUC"
+        ]
+      },
+      "nguon": {
+        "loai": "mau",
+        "ghi_chu": "Câu giả để thử tích hợp, chưa qua GV duyệt"
+      },
+      "trang_thai": "mau",
+      "phuong_an": {
+        "A": "$15\\pi\\ \\text{cm}^3$",
+        "B": "$30\\pi\\ \\text{cm}^3$",
+        "C": "$45\\pi\\ \\text{cm}^3$",
+        "D": "$75\\pi\\ \\text{cm}^3$"
+      },
+      "dap_an": "C",
+      "loi_giai": "$V = \\pi r^2 h = \\pi \\cdot 3^2 \\cdot 5 = 45\\pi\\ (\\text{cm}^3)$."
+    },
+    {
+      "id": "mau-ds-01",
+      "loai": "dung_sai",
+      "noi_dung": "Cho hàm số $y = -\\dfrac{1}{2}x^2$. Xét tính đúng sai của các mệnh đề sau.",
+      "diem": 1,
+      "nhan": {
+        "ma_nut": "K9-HS-02",
+        "dang_ts10": "DS-HS-02",
+        "muc_do": "TH"
+      },
+      "nguon": {
+        "loai": "mau",
+        "ghi_chu": "Câu giả để thử tích hợp, chưa qua GV duyệt"
+      },
+      "trang_thai": "mau",
+      "menh_de": [
+        {
+          "nhan": "a",
+          "noi_dung": "Đồ thị hàm số nằm phía dưới trục hoành, trừ điểm $O$.",
+          "dap_an": "Đ",
+          "loi_giai": "$a = -\\dfrac{1}{2} < 0$."
+        },
+        {
+          "nhan": "b",
+          "noi_dung": "Hàm số đồng biến khi $x > 0$.",
+          "dap_an": "S",
+          "loi_giai": "$a < 0$ nên hàm số nghịch biến khi $x > 0$."
+        },
+        {
+          "nhan": "c",
+          "noi_dung": "Điểm $A(2; -2)$ thuộc đồ thị hàm số.",
+          "dap_an": "Đ",
+          "loi_giai": "$-\\dfrac{1}{2} \\cdot 2^2 = -2$."
+        },
+        {
+          "nhan": "d",
+          "noi_dung": "Giá trị lớn nhất của $y$ là $1$.",
+          "dap_an": "S",
+          "loi_giai": "$y \\le 0$ với mọi $x$, giá trị lớn nhất là $0$ tại $x = 0$."
+        }
+      ],
+      "dap_an": "ĐSĐS"
+    },
+    {
+      "id": "mau-ds-02",
+      "loai": "dung_sai",
+      "noi_dung": "Cho hệ phương trình $\\begin{cases} x + y = 5 \\\\ 2x - y = 1 \\end{cases}$. Xét tính đúng sai của các mệnh đề sau.",
+      "diem": 1,
+      "nhan": {
+        "ma_nut": "K9-HE-02",
+        "dang_ts10": "DS-HPT-01",
+        "muc_do": "TH",
+        "ma_loi": [
+          "E9-HE02-1"
+        ]
+      },
+      "nguon": {
+        "loai": "mau",
+        "ghi_chu": "Câu giả để thử tích hợp, chưa qua GV duyệt"
+      },
+      "trang_thai": "mau",
+      "menh_de": [
+        {
+          "nhan": "a",
+          "noi_dung": "Hệ có nghiệm duy nhất.",
+          "dap_an": "Đ",
+          "loi_giai": "Cộng hai phương trình: $3x = 6$ nên $x = 2$, $y = 3$."
+        },
+        {
+          "nhan": "b",
+          "noi_dung": "Nghiệm của hệ là $(x; y) = (3; 2)$.",
+          "dap_an": "S",
+          "loi_giai": "Nghiệm là $(2; 3)$."
+        },
+        {
+          "nhan": "c",
+          "noi_dung": "$x \\cdot y = 6$.",
+          "dap_an": "Đ",
+          "loi_giai": "$2 \\cdot 3 = 6$."
+        },
+        {
+          "nhan": "d",
+          "noi_dung": "$x - y = 1$.",
+          "dap_an": "S",
+          "loi_giai": "$2 - 3 = -1$."
+        }
+      ],
+      "dap_an": "ĐSĐS"
+    },
+    {
+      "id": "mau-ds-03",
+      "loai": "dung_sai",
+      "noi_dung": "Gieo một con xúc xắc cân đối và đồng chất một lần. Xét tính đúng sai của các mệnh đề sau.",
+      "diem": 1,
+      "nhan": {
+        "ma_nut": "K9-XS-02",
+        "dang_ts10": "TK-XS-02",
+        "muc_do": "TH",
+        "ma_loi": [
+          "CD3-BIENCO"
+        ]
+      },
+      "nguon": {
+        "loai": "mau",
+        "ghi_chu": "Câu giả để thử tích hợp, chưa qua GV duyệt"
+      },
+      "trang_thai": "mau",
+      "menh_de": [
+        {
+          "nhan": "a",
+          "noi_dung": "Không gian mẫu có $6$ kết quả.",
+          "dap_an": "Đ",
+          "loi_giai": "$\\Omega = \\{1; 2; 3; 4; 5; 6\\}$."
+        },
+        {
+          "nhan": "b",
+          "noi_dung": "Xác suất xuất hiện mặt có số chấm chẵn là $\\dfrac{1}{2}$.",
+          "dap_an": "Đ",
+          "loi_giai": "Có $3$ kết quả thuận lợi $\\{2; 4; 6\\}$, xác suất $\\dfrac{3}{6} = \\dfrac{1}{2}$."
+        },
+        {
+          "nhan": "c",
+          "noi_dung": "Xác suất xuất hiện mặt có số chấm là số nguyên tố là $\\dfrac{1}{3}$.",
+          "dap_an": "S",
+          "loi_giai": "Các số nguyên tố là $2, 3, 5$, xác suất $\\dfrac{3}{6} = \\dfrac{1}{2}$."
+        },
+        {
+          "nhan": "d",
+          "noi_dung": "Xác suất xuất hiện mặt có số chấm lớn hơn $4$ là $\\dfrac{1}{3}$.",
+          "dap_an": "Đ",
+          "loi_giai": "Có $2$ kết quả thuận lợi $\\{5; 6\\}$, xác suất $\\dfrac{2}{6} = \\dfrac{1}{3}$."
+        }
+      ],
+      "dap_an": "ĐĐSĐ"
+    },
+    {
+      "id": "mau-ds-04",
+      "loai": "dung_sai",
+      "noi_dung": "Cho tam giác $ABC$ vuông tại $A$ có $AB = 3$ cm, $AC = 4$ cm (hình vẽ). Xét tính đúng sai của các mệnh đề sau.",
+      "diem": 1,
+      "nhan": {
+        "ma_nut": "K9-LG-01",
+        "dang_ts10": "HH-LG-01",
+        "muc_do": "NB",
+        "ma_loi": [
+          "E9-LG01-1"
+        ]
+      },
+      "nguon": {
+        "loai": "mau",
+        "ghi_chu": "Câu giả để thử tích hợp, chưa qua GV duyệt"
+      },
+      "trang_thai": "mau",
+      "menh_de": [
+        {
+          "nhan": "a",
+          "noi_dung": "$\\sin B = \\dfrac{4}{5}$.",
+          "dap_an": "Đ",
+          "loi_giai": "$BC = \\sqrt{3^2 + 4^2} = 5$, $\\sin B = \\dfrac{AC}{BC} = \\dfrac{4}{5}$."
+        },
+        {
+          "nhan": "b",
+          "noi_dung": "$\\cos B = \\dfrac{4}{5}$.",
+          "dap_an": "S",
+          "loi_giai": "$\\cos B = \\dfrac{AB}{BC} = \\dfrac{3}{5}$."
+        },
+        {
+          "nhan": "c",
+          "noi_dung": "$\\tan C = \\dfrac{3}{4}$.",
+          "dap_an": "Đ",
+          "loi_giai": "$\\tan C = \\dfrac{AB}{AC} = \\dfrac{3}{4}$."
+        },
+        {
+          "nhan": "d",
+          "noi_dung": "$\\sin B = \\cos C$.",
+          "dap_an": "Đ",
+          "loi_giai": "$\\widehat{B}$ và $\\widehat{C}$ là hai góc phụ nhau."
+        }
+      ],
+      "dap_an": "ĐSĐĐ",
+      "hinh": [
+        {
+          "vi_tri": "de",
+          "tep": "hinh/ds4-tam-giac-vuong.svg",
+          "mo_ta": "Tam giác ABC vuông tại A",
+          "ma_ve": "# Tam giác ABC vuông tại A, AB = 3, AC = 4\nA(0,0) B(0,3) C(4,0)\ndoan AB AC BC\nvuong BAC\nnhan A duoi\n"
+        }
+      ]
+    },
+    {
+      "id": "mau-tln-01",
+      "loai": "tra_loi_ngan",
+      "noi_dung": "Hai số có tổng bằng $7$ và tích bằng $12$. Số lớn hơn trong hai số đó là bao nhiêu?",
+      "diem": 0.5,
+      "nhan": {
+        "ma_nut": "K9-PT2-03",
+        "dang_ts10": "DS-PT2-05",
+        "muc_do": "TH",
+        "ma_loi": [
+          "E9-PT203-1"
+        ]
+      },
+      "nguon": {
+        "loai": "mau",
+        "ghi_chu": "Câu giả để thử tích hợp, chưa qua GV duyệt"
+      },
+      "trang_thai": "mau",
+      "dap_an": "4",
+      "quy_tac_dien": {
+        "so_chu_so_thap_phan": 0
+      },
+      "loi_giai": "Hai số là nghiệm của $t^2 - 7t + 12 = 0$, được $t = 3$ và $t = 4$. Số lớn hơn là $4$."
+    },
+    {
+      "id": "mau-tln-02",
+      "loai": "tra_loi_ngan",
+      "noi_dung": "Một chiếc áo có giá niêm yết $250\\,000$ đồng, cửa hàng giảm giá $20\\%$. Giá chiếc áo sau khi giảm là bao nhiêu nghìn đồng?",
+      "diem": 0.5,
+      "nhan": {
+        "ma_nut": "K9-LD-01",
+        "dang_ts10": "DS-MH-04",
+        "muc_do": "TH",
+        "ma_loi": [
+          "E9-LD01-1"
+        ]
+      },
+      "nguon": {
+        "loai": "mau",
+        "ghi_chu": "Câu giả để thử tích hợp, chưa qua GV duyệt"
+      },
+      "trang_thai": "mau",
+      "dap_an": "200",
+      "quy_tac_dien": {
+        "so_chu_so_thap_phan": 0,
+        "don_vi": "nghìn đồng"
+      },
+      "loi_giai": "Giá sau giảm: $250\\,000 \\cdot (1 - 20\\%) = 200\\,000$ đồng, tức $200$ nghìn đồng."
+    },
+    {
+      "id": "mau-tln-03",
+      "loai": "tra_loi_ngan",
+      "noi_dung": "Một quả bóng hình cầu có bán kính $3$ cm. Tính diện tích mặt cầu theo đơn vị $\\text{cm}^2$, lấy $\\pi \\approx 3{,}14$ và làm tròn kết quả đến hàng phần mười.",
+      "diem": 0.5,
+      "nhan": {
+        "ma_nut": "K9-KHOI-01",
+        "dang_ts10": "HH-KG-03",
+        "muc_do": "TH",
+        "ma_loi": [
+          "C-LAMTRON",
+          "CD5-CONGTHUC"
+        ]
+      },
+      "nguon": {
+        "loai": "mau",
+        "ghi_chu": "Câu giả để thử tích hợp, chưa qua GV duyệt"
+      },
+      "trang_thai": "mau",
+      "dap_an": "113,0",
+      "quy_tac_dien": {
+        "so_chu_so_thap_phan": 1,
+        "don_vi": "cm²"
+      },
+      "loi_giai": "$S = 4\\pi r^2 = 36\\pi \\approx 36 \\cdot 3{,}14 = 113{,}04 \\approx 113{,}0\\ (\\text{cm}^2)$."
+    },
+    {
+      "id": "mau-tln-04",
+      "loai": "tra_loi_ngan",
+      "noi_dung": "Tìm hoành độ dương của giao điểm giữa parabol $(P)\\colon y = x^2$ và đường thẳng $(d)\\colon y = x + 6$.",
+      "diem": 0.5,
+      "nhan": {
+        "ma_nut": "K9-HS-02",
+        "dang_ts10": "DS-HS-04",
+        "muc_do": "VD",
+        "ma_loi": [
+          "CD1-LOAIDIEM"
+        ]
+      },
+      "nguon": {
+        "loai": "mau",
+        "ghi_chu": "Câu giả để thử tích hợp, chưa qua GV duyệt"
+      },
+      "trang_thai": "mau",
+      "dap_an": "3",
+      "quy_tac_dien": {
+        "so_chu_so_thap_phan": 0
+      },
+      "loi_giai": "Phương trình hoành độ giao điểm $x^2 - x - 6 = 0$ có nghiệm $x = -2$ và $x = 3$. Hoành độ dương là $3$.",
+      "hinh": [
+        {
+          "vi_tri": "loi_giai",
+          "tep": "hinh/tln4-parabol-duong-thang.svg",
+          "mo_ta": "Parabol và đường thẳng cắt nhau tại A, B",
+          "ma_ve": "# (P): y = x^2 và (d): y = x + 6 cắt nhau tại A(-2; 4), B(3; 9)\ntruc -4 4 -1 10\nham y = x^2\nham y = x + 6 [-4,4]\nA(-2,4) B(3,9)\nchieu A B\n"
+        }
+      ]
+    },
+    {
+      "id": "mau-tl-01",
+      "loai": "tu_luan",
+      "noi_dung": "Một mảnh vườn hình chữ nhật có chu vi $34$ m và diện tích $60\\ \\text{m}^2$. Tính chiều dài và chiều rộng của mảnh vườn.",
+      "diem": 1,
+      "nhan": {
+        "ma_nut": "K9-PT2-04",
+        "dang_ts10": "DS-PT2-07",
+        "muc_do": "VD",
+        "ma_loi": [
+          "CD6-LAPPT",
+          "C-DOICHIEU"
+        ]
+      },
+      "nguon": {
+        "loai": "mau",
+        "ghi_chu": "Câu giả để thử tích hợp, chưa qua GV duyệt"
+      },
+      "trang_thai": "mau",
+      "dap_an": "Chiều dài 12 m, chiều rộng 5 m",
+      "loi_giai": "Gọi chiều dài là $x$ (m), $8{,}5 < x < 17$. Chiều rộng là $17 - x$. Ta có $x(17 - x) = 60 \\Leftrightarrow x^2 - 17x + 60 = 0$, được $x = 12$ hoặc $x = 5$. Đối chiếu điều kiện, $x = 12$. Vậy chiều dài $12$ m, chiều rộng $5$ m."
+    },
+    {
+      "id": "mau-tl-02",
+      "loai": "tu_luan",
+      "noi_dung": "Rút gọn biểu thức $A = \\dfrac{\\sqrt{x}}{\\sqrt{x} - 1} - \\dfrac{1}{\\sqrt{x} + 1}$ với $x \\ge 0$, $x \\ne 1$.",
+      "diem": 1,
+      "nhan": {
+        "ma_nut": "K9-CAN-07",
+        "dang_ts10": "DS-CT-01",
+        "muc_do": "VD",
+        "ma_loi": [
+          "E9-CAN07-1"
+        ]
+      },
+      "nguon": {
+        "loai": "mau",
+        "ghi_chu": "Câu giả để thử tích hợp, chưa qua GV duyệt"
+      },
+      "trang_thai": "mau",
+      "dap_an": "$A = \\dfrac{x + 1}{x - 1}$",
+      "loi_giai": "$A = \\dfrac{\\sqrt{x}(\\sqrt{x} + 1) - (\\sqrt{x} - 1)}{(\\sqrt{x} - 1)(\\sqrt{x} + 1)} = \\dfrac{x + \\sqrt{x} - \\sqrt{x} + 1}{x - 1} = \\dfrac{x + 1}{x - 1}$."
+    },
+    {
+      "id": "mau-tl-03",
+      "loai": "tu_luan",
+      "noi_dung": "Cho đường tròn $(O)$ đường kính $AB$, điểm $C$ thuộc đường tròn ($C$ khác $A$, $B$). Kẻ $CH \\perp AB$ tại $H$ (hình vẽ). Chứng minh $\\widehat{ACB} = 90^\\circ$ và $CH^2 = AH \\cdot HB$.",
+      "diem": 1,
+      "nhan": {
+        "ma_nut": "K9-DT-11",
+        "dang_ts10": "HH-LG-03",
+        "muc_do": "VD",
+        "ma_loi": [
+          "CD7-CANCU",
+          "CD7-NGONHAN"
+        ]
+      },
+      "nguon": {
+        "loai": "mau",
+        "ghi_chu": "Câu giả để thử tích hợp, chưa qua GV duyệt"
+      },
+      "trang_thai": "mau",
+      "loi_giai": "$\\widehat{ACB}$ là góc nội tiếp chắn nửa đường tròn nên $\\widehat{ACB} = 90^\\circ$. Tam giác $ACB$ vuông tại $C$ có đường cao $CH$ nên $CH^2 = AH \\cdot HB$ (hệ thức lượng trong tam giác vuông).",
+      "hinh": [
+        {
+          "vi_tri": "de",
+          "tep": "hinh/tl3-duong-tron-duong-kinh.svg",
+          "mo_ta": "Đường tròn đường kính AB, CH vuông góc AB",
+          "ma_ve": "# Đường tròn (O) đường kính AB, C thuộc đường tròn, CH vuông góc AB tại H\nO(0,0) A(-3,0) B(3,0) C(-1.8,2.4) H(-1.8,0)\ntron O A\ndoan AB BC CA\ndut CH\nvuong CHB\nvuong ACB\nnhan O duoi\nnhan H duoi\n"
+        }
+      ]
+    }
+  ]
+}

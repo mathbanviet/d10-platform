@@ -1,0 +1,66 @@
+ma_loi,cap,nhom_cha,ten,nguon,trang_thai_kiem_dinh
+C-DOCDE,1,,Đọc sai đề,MATHBANK,KE_THUA_MATHBANK
+C-KETLUAN,1,,Thiếu kết luận / đơn vị,MATHBANK,KE_THUA_MATHBANK
+C-TINHTOAN,1,,Sai tính toán,MATHBANK,KE_THUA_MATHBANK
+C-TRINHBAY,1,,Thiếu bước / trình bày tắt,MATHBANK,KE_THUA_MATHBANK
+C-LAMTRON,1,,Làm tròn sai / dùng sai giá trị π,MATHBANK,KE_THUA_MATHBANK
+C-DATAN,1,,"Đặt ẩn / đại lượng thiếu đơn vị, điều kiện",MATHBANK,KE_THUA_MATHBANK
+C-DOICHIEU,1,,Không đối chiếu điều kiện khi kết luận,MATHBANK,KE_THUA_MATHBANK
+C-BOTRONG,1,,Bỏ trống ý,MATHBANK,KE_THUA_MATHBANK
+C-DANGDO,1,,Làm dở / hết giờ,MATHBANK,KE_THUA_MATHBANK
+N-KHAINIEM,1,,"Hiểu sai khái niệm, nhầm công thức hoặc quy tắc",AI_DE_XUAT,AI_DE_XUAT
+N-LAPLUAN,1,,"Lập luận thiếu căn cứ, ngộ nhận, dùng kiến thức ngoài phạm vi",AI_DE_XUAT,AI_DE_XUAT
+CD1-BANGGT,2,C-TINHTOAN,Bảng giá trị chưa đối xứng / thiếu điểm,MATHBANK,KE_THUA_MATHBANK
+CD1-LOAIDIEM,2,C-DOICHIEU,Vội loại điểm / thiếu tọa độ còn lại,MATHBANK,KE_THUA_MATHBANK
+CD1-THAYTOADO,2,C-TINHTOAN,Thay tọa độ sai,MATHBANK,KE_THUA_MATHBANK
+CD1-VEHINH,2,C-TRINHBAY,Vẽ parabol sai dạng,MATHBANK,KE_THUA_MATHBANK
+CD1-THIEUNGHIEM,2,C-DOICHIEU,Thiếu nghiệm khi giải x² = k,MATHBANK,KE_THUA_MATHBANK
+CD2-BIENDOI,2,C-TINHTOAN,"Biến đổi biểu thức về S, P chưa đúng",MATHBANK,KE_THUA_MATHBANK
+CD2-DELTA,2,C-TINHTOAN,Tính sai Δ / kết luận sai số nghiệm,MATHBANK,KE_THUA_MATHBANK
+CD2-DIEUKIEN,2,C-DOICHIEU,Không xét Δ / điều kiện có nghiệm,MATHBANK,KE_THUA_MATHBANK
+CD2-HESO,2,N-KHAINIEM,"Xác định sai a, b, c",MATHBANK,KE_THUA_MATHBANK
+CD2-VIETE,2,N-KHAINIEM,Viết sai hệ thức Viète,MATHBANK,KE_THUA_MATHBANK
+CD3-BIENCO,2,C-TINHTOAN,Đếm sai kết quả thuận lợi,MATHBANK,KE_THUA_MATHBANK
+CD3-DOCBIEUDO,2,C-DOCDE,Đọc sai biểu đồ / bảng,MATHBANK,KE_THUA_MATHBANK
+CD3-KHONGGIAN,2,N-KHAINIEM,Liệt kê không gian mẫu sai / thiếu,MATHBANK,KE_THUA_MATHBANK
+CD3-PHEPTHU,2,N-KHAINIEM,"Hiểu sai phép thử, n(Ω)",MATHBANK,KE_THUA_MATHBANK
+CD3-TRUNGBINH,2,C-TINHTOAN,Tính sai số trung bình,MATHBANK,KE_THUA_MATHBANK
+CD3-THUCNGHIEM,2,N-KHAINIEM,Nhầm xác suất thực nghiệm với lí thuyết,MATHBANK,KE_THUA_MATHBANK
+CD4-CONGTHUC,2,N-KHAINIEM,"Sai công thức chu vi, diện tích hình phẳng",MATHBANK,KE_THUA_MATHBANK
+CD5-BANKINH,2,C-DOCDE,Nhầm bán kính / đường kính,MATHBANK,KE_THUA_MATHBANK
+CD5-CATGHEP,2,N-KHAINIEM,"Xử lí sai phần cắt ghép, khoét",MATHBANK,KE_THUA_MATHBANK
+CD5-CONGTHUC,2,N-KHAINIEM,Nhầm công thức trụ – nón – cầu,MATHBANK,KE_THUA_MATHBANK
+CD5-DONVI,2,C-TINHTOAN,"Đổi đơn vị sai (cm³, lít, m³)",MATHBANK,KE_THUA_MATHBANK
+CD5-LAMTRONNGUCANH,2,C-LAMTRON,Làm tròn lên / xuống sai ngữ cảnh,MATHBANK,KE_THUA_MATHBANK
+CD5-PHANTRAM,2,C-TINHTOAN,"Quên tỉ lệ phần trăm, hao hụt",MATHBANK,KE_THUA_MATHBANK
+CD6-LAPPT,2,C-DATAN,Lập phương trình / hệ sai quan hệ,MATHBANK,KE_THUA_MATHBANK
+CD6-DONVITG,2,C-DATAN,Không đổi phút ra giờ,MATHBANK,KE_THUA_MATHBANK
+CD6-BPT,2,C-TINHTOAN,Sai khi giải bất phương trình thực tế,MATHBANK,KE_THUA_MATHBANK
+CD7-HINHVE,2,C-TRINHBAY,Hình vẽ sai / thiếu,MATHBANK,KE_THUA_MATHBANK
+CD7-LAPLUAN,2,N-LAPLUAN,Lập luận vòng / dùng điều phải chứng minh,MATHBANK,KE_THUA_MATHBANK
+CD7-NGOAICT,2,N-LAPLUAN,Dùng kiến thức ngoài chương trình,MATHBANK,KE_THUA_MATHBANK
+CD7-CANCU,2,N-LAPLUAN,Kết luận thiếu căn cứ,MATHBANK,KE_THUA_MATHBANK
+CD7-NGONHAN,2,N-LAPLUAN,Ngộ nhận từ hình vẽ,MATHBANK,KE_THUA_MATHBANK
+CD7-DONGDANG,2,N-KHAINIEM,Viết sai thứ tự đỉnh / lập sai tỉ số đồng dạng,MATHBANK,KE_THUA_MATHBANK
+E9-HE01-1,2,N-KHAINIEM,Kết luận là nghiệm khi mới thỏa một phương trình,AI_DE_XUAT,AI_DE_XUAT
+E9-HE02-1,2,C-TINHTOAN,Nhân một vế mà quên nhân vế kia khi cân hệ số,AI_DE_XUAT,AI_DE_XUAT
+E9-PT101-1,2,N-KHAINIEM,Chia hai vế cho biểu thức chứa ẩn làm mất nghiệm,AI_DE_XUAT,AI_DE_XUAT
+E9-PT102-1,2,C-DOICHIEU,Quên điều kiện xác định,AI_DE_XUAT,AI_DE_XUAT
+E9-PT102-2,2,C-TINHTOAN,Đổi dấu sai khi mẫu đối nhau,AI_DE_XUAT,AI_DE_XUAT
+E9-BDT01-1,2,N-KHAINIEM,Nhân với số âm mà không đổi chiều,AI_DE_XUAT,AI_DE_XUAT
+E9-BPT01-1,2,N-KHAINIEM,Chia cho số âm không đổi chiều,AI_DE_XUAT,AI_DE_XUAT
+E9-CAN01-1,2,N-KHAINIEM,Bỏ trị tuyệt đối khi khai căn bình phương,AI_DE_XUAT,AI_DE_XUAT
+E9-CAN01-2,2,C-DOICHIEU,Quên điều kiện xác định,AI_DE_XUAT,AI_DE_XUAT
+E9-CAN03-1,2,N-KHAINIEM,Đưa thừa số âm vào trong căn mà không giữ dấu,AI_DE_XUAT,AI_DE_XUAT
+E9-CAN04-1,2,C-TINHTOAN,Nhân liên hợp sai dấu,AI_DE_XUAT,AI_DE_XUAT
+E9-CAN07-1,2,C-DOICHIEU,Quên nêu điều kiện của biến,AI_DE_XUAT,AI_DE_XUAT
+E9-CAN05-1,2,N-KHAINIEM,Đặt điều kiện không âm cho căn bậc ba,AI_DE_XUAT,AI_DE_XUAT
+E9-LG01-1,2,N-KHAINIEM,Nhầm cạnh đối với cạnh kề,AI_DE_XUAT,AI_DE_XUAT
+E9-LG01-2,2,C-TINHTOAN,Máy tính đặt sai đơn vị đo góc,AI_DE_XUAT,AI_DE_XUAT
+E9-LG03-1,2,C-DOCDE,Quên cộng chiều cao tầm mắt hoặc giác kế,AI_DE_XUAT,AI_DE_XUAT
+E9-DT02-1,2,N-LAPLUAN,Chỉ chứng minh vuông góc mà không chỉ ra điểm thuộc đường tròn,AI_DE_XUAT,AI_DE_XUAT
+E9-PT203-1,2,C-DOICHIEU,Quên điều kiện S² ≥ 4P,AI_DE_XUAT,AI_DE_XUAT
+E9-TK04-1,2,N-KHAINIEM,Đếm giá trị đầu mút vào sai nhóm,AI_DE_XUAT,AI_DE_XUAT
+E9-DT11-1,2,N-LAPLUAN,Dùng hai cung không cùng chắn,AI_DE_XUAT,AI_DE_XUAT
+E9-LD01-1,2,N-KHAINIEM,Tính phần trăm trên giá đã giảm thay vì giá gốc,AI_DE_XUAT,AI_DE_XUAT
+E9-DT01-1,2,N-LAPLUAN,Dùng tứ giác nội tiếp hoặc góc nội tiếp trong đề cuối học kì 1 (vượt kỳ),AI_DE_XUAT,AI_DE_XUAT

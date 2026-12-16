@@ -5,3 +5,14 @@ html[data-schooli-embed="true"] main {
   padding-top: 0 !important;
   margin-top: 0 !important;
 }
+
+/* Công thức LaTeX sai cú pháp hiện khung đỏ nhạt, không làm vỡ trang */
+.loi-cong-thuc {
+  display: inline-block;
+  padding: 0 4px;
+  border-radius: 4px;
+  background-color: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
+  font-size: 0.9em;
+}

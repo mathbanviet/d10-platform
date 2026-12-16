@@ -1,0 +1,32 @@
+{
+  "ghi_chu": "Kết quả parseExTest mong đợi cho de-mau-ex-test.tex (tests/mau.test.ts kiểm)",
+  "so_cau": 4,
+  "loi": [],
+  "cau": [
+    {
+      "type": "mc",
+      "dung": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "type": "tf",
+      "dung": [
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "type": "short",
+      "answer": "113,0"
+    },
+    {
+      "type": "essay"
+    }
+  ]
+}

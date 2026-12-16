@@ -1,0 +1,9 @@
+# Đường tròn (O) đường kính AB, C thuộc đường tròn, CH vuông góc AB tại H
+O(0,0) A(-3,0) B(3,0) C(-1.8,2.4) H(-1.8,0)
+tron O A
+doan AB BC CA
+dut CH
+vuong CHB
+vuong ACB
+nhan O duoi
+nhan H duoi

@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cau-hoi.schema.json",
+  "title": "CauHoi - một câu hỏi Toán dùng chung cho trang lms.d10hub",
+  "description": "Khớp kiểu CauHoi trong src/tich-hop/cau-hoi.ts. Công thức viết LaTeX giữa $...$. Quy tắc nội dung (4 phương án khác nhau, đáp án Đ/S khớp mệnh đề...) do kiemCau() kiểm, schema chỉ kiểm khung.",
+  "type": "object",
+  "required": [
+    "id",
+    "loai",
+    "noi_dung",
+    "diem",
+    "nhan",
+    "nguon",
+    "trang_thai"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "loai": {
+      "enum": [
+        "tn",
+        "dung_sai",
+        "tra_loi_ngan",
+        "tu_luan"
+      ],
+      "description": "tn = trắc nghiệm 4 lựa chọn; dung_sai = 4 mệnh đề a-d; tra_loi_ngan = điền số; tu_luan = tự luận"
+    },
+    "noi_dung": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Đề bài, LaTeX trong $...$"
+    },
+    "phuong_an": {
+      "type": "object",
+      "required": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "A": {
+          "type": "string"
+        },
+        "B": {
+          "type": "string"
+        },
+        "C": {
+          "type": "string"
+        },
+        "D": {
+          "type": "string"
+        }
+      }
+    },
+    "menh_de": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/MenhDe"
+      }
+    },
+    "dap_an": {
+      "type": "string",
+      "description": "tn: A-D; dung_sai: 4 ký tự Đ/S theo a-d; tra_loi_ngan: số, dấu phẩy thập phân; tu_luan: kết quả cuối (tuỳ chọn)"
+    },
+    "quy_tac_dien": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "so_chu_so_thap_phan": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "don_vi": {
+          "type": "string"
+        }
+      }
+    },
+    "loi_giai": {
+      "type": "string"
+    },
+    "diem": {
+      "type": "number",
+      "minimum": 0
+    },
+    "hinh": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/HinhCau"
+      }
+    },
+    "nhan": {
+      "$ref": "#/$defs/NhanCau"
+    },
+    "nguon": {
+      "type": "object",
+      "required": [
+        "loai"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "loai": {
+          "enum": [
+            "mau",
+            "mathbank",
+            "schooli",
+            "trang"
+          ]
+        },
+        "ma": {
+          "type": "string"
+        },
+        "ghi_chu": {
+          "type": "string"
+        }
+      }
+    },
+    "trang_thai": {
+      "enum": [
+        "mau",
+        "chua_duyet",
+        "da_duyet"
+      ],
+      "description": "Chỉ da_duyet mới được hiện cho học sinh"
+    }
+  },
+  "$defs": {
+    "MenhDe": {
+      "type": "object",
+      "required": [
+        "nhan",
+        "noi_dung",
+        "dap_an"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "nhan": {
+          "enum": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "noi_dung": {
+          "type": "string"
+        },
+        "dap_an": {
+          "enum": [
+            "Đ",
+            "S"
+          ]
+        },
+        "loi_giai": {
+          "type": "string"
+        }
+      }
+    },
+    "HinhCau": {
+      "type": "object",
+      "required": [
+        "vi_tri",
+        "tep"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "vi_tri": {
+          "enum": [
+            "de",
+            "loi_giai"
+          ]
+        },
+        "tep": {
+          "type": "string",
+          "pattern": "\\.svg$"
+        },
+        "ma_ve": {
+          "type": "string",
+          "description": "Mã nguồn ngôn ngữ vẽ của src/hinh/ve-hinh.ts"
+        },
+        "mo_ta": {
+          "type": "string"
+        }
+      }
+    },
+    "NhanCau": {
+      "type": "object",
+      "required": [
+        "ma_nut",
+        "muc_do"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ma_nut": {
+          "type": "string",
+          "description": "node_id trong mau/kho-toan9/KNOWLEDGE-MAP.csv"
+        },
+        "dang_ts10": {
+          "type": "string",
+          "description": "ma trong TS10-HCM-DANG.csv"
+        },
+        "muc_do": {
+          "enum": [
+            "NB",
+            "TH",
+            "VD",
+            "VDC"
+          ]
+        },
+        "ma_loi": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "ma_loi trong ERROR-CODES.csv"
+        }
+      }
+    }
+  }
+}

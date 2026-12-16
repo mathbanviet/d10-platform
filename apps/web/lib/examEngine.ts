@@ -1,16 +1,51 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { getAllTopicNodes } from "./quantumMesh";
+import {
+  banGuiHS,
+  chamBai,
+  TEN_LOAI,
+  type CauHoi,
+  type HinhCau,
+  type LoaiCau,
+  type MenhDe,
+  type NhanCau,
+  type TrangThai,
+} from "./schooli/tich-hop";
 
 // ============================================================================
-// EXAM ROOM ENGINE (AZOTA / ONLUYEN LITE — DETERMINISTIC ACID GRADING)
+// EXAM ROOM ENGINE (AZOTA + EX_TEST LATEX + SCHOOLI 4-TYPE ACID GRADING)
 // ============================================================================
+
+export interface ExamStatement {
+  label: "a" | "b" | "c" | "d";
+  content: string;
+  isCorrect?: boolean;
+  explanation?: string;
+}
 
 export interface ExamQuestion {
   id: string;
+  /** Mặc định "tn" để tương thích ngược toàn bộ bộ đề cũ */
+  type?: LoaiCau;
   prompt: string;
-  options: [string, string, string, string];
-  correctIndex: 0 | 1 | 2 | 3;
+  options?: [string, string, string, string];
+  correctIndex?: 0 | 1 | 2 | 3;
+  /** Chỉ dùng cho câu Đúng/Sai 4 ý a–d */
+  statements?: ExamStatement[];
+  /** Chỉ dùng cho câu Trả lời ngắn (dạng số, chấp nhận phẩy/chấm) */
+  shortAnswer?: string;
+  fillRule?: { decimalPlaces?: number; unit?: string };
+  /** Đáp số tham khảo cho câu Tự luận */
+  essayAnswer?: string;
   explanation?: string;
+  /** Điểm câu (mặc định 1) */
+  points?: number;
+  /** Hình vẽ SVG kèm câu (vi_tri: "de" | "loi_giai") */
+  images?: HinhCau[];
+  /** Nhãn chuyên đề / TS10 / mức độ / mã lỗi */
+  tag?: NhanCau;
+  source?: CauHoi["nguon"];
+  status?: TrangThai;
 }
 
 export interface ExamRoom {
@@ -22,6 +57,10 @@ export interface ExamRoom {
   durationMinutes: number;
   shuffleQuestions: boolean;
   antiCheatTabAlert: boolean;
+  /** Cho học sinh xem đáp án & lời giải sau khi nộp bài (mặc định true) */
+  revealAfterSubmit?: boolean;
+  /** Token mã hóa AES-256-GCM của máy chủ — không giải mã được trên trình duyệt HS */
+  serverToken?: string;
   questions: ExamQuestion[];
   createdAt: string;
 }
@@ -31,14 +70,172 @@ export interface ExamSubmission {
   roomCode: string;
   studentName: string;
   studentClass: string;
-  answers: Record<string, number>;
+  /** TN: "A".."D" (hoặc 0..3 cũ); Đúng/Sai: "ĐSĐS" (trống "-"); TLN/Tự luận: chuỗi */
+  answers: Record<string, string | number>;
   correctCount: number;
   totalQuestions: number;
+  earnedPoints?: number;
+  maxObjectivePoints?: number;
+  pendingTeacherIds?: string[];
+  perQuestionScores?: Record<string, { earned: number; max: number }>;
   score10: number;
   elapsedSeconds: number;
   tabSwitches: number;
   wrongQuestionIds: string[];
   submittedAt: string;
+}
+
+const OPTION_LETTERS = ["A", "B", "C", "D"] as const;
+
+export function getQuestionType(q: ExamQuestion): LoaiCau {
+  return q.type ?? "tn";
+}
+
+export function getQuestionTypeLabel(q: ExamQuestion): string {
+  return TEN_LOAI[getQuestionType(q)];
+}
+
+export function examQuestionToCauHoi(q: ExamQuestion): CauHoi {
+  const loai = getQuestionType(q);
+  const base: CauHoi = {
+    id: q.id,
+    loai,
+    noi_dung: q.prompt,
+    diem: q.points && q.points > 0 ? q.points : 1,
+    nhan: q.tag ?? { ma_nut: "", muc_do: "TH" },
+    nguon: q.source ?? { loai: "trang" },
+    trang_thai: q.status ?? "da_duyet",
+  };
+  if (q.explanation) base.loi_giai = q.explanation;
+  if (q.images && q.images.length > 0) base.hinh = q.images;
+
+  if (loai === "tn") {
+    const opts = q.options ?? ["", "", "", ""];
+    base.phuong_an = {
+      A: opts[0] ?? "",
+      B: opts[1] ?? "",
+      C: opts[2] ?? "",
+      D: opts[3] ?? "",
+    };
+    if (q.correctIndex !== undefined && q.correctIndex >= 0 && q.correctIndex <= 3) {
+      base.dap_an = OPTION_LETTERS[q.correctIndex];
+    }
+  } else if (loai === "dung_sai") {
+    const st = q.statements ?? [];
+    base.menh_de = st.map(
+      (item): MenhDe => ({
+        nhan: item.label,
+        noi_dung: item.content,
+        ...(item.isCorrect !== undefined
+          ? { dap_an: item.isCorrect ? "Đ" : "S" }
+          : {}),
+        ...(item.explanation ? { loi_giai: item.explanation } : {}),
+      })
+    );
+    if (st.length === 4 && st.every((item) => item.isCorrect !== undefined)) {
+      base.dap_an = st.map((item) => (item.isCorrect ? "Đ" : "S")).join("");
+    }
+  } else if (loai === "tra_loi_ngan") {
+    if (q.shortAnswer !== undefined) base.dap_an = q.shortAnswer;
+    if (q.fillRule) {
+      base.quy_tac_dien = {
+        ...(q.fillRule.decimalPlaces !== undefined
+          ? { so_chu_so_thap_phan: q.fillRule.decimalPlaces }
+          : {}),
+        ...(q.fillRule.unit ? { don_vi: q.fillRule.unit } : {}),
+      };
+    }
+  } else if (loai === "tu_luan") {
+    if (q.essayAnswer) base.dap_an = q.essayAnswer;
+  }
+
+  return base;
+}
+
+export function cauHoiToExamQuestion(c: CauHoi): ExamQuestion {
+  const q: ExamQuestion = {
+    id: c.id,
+    type: c.loai,
+    prompt: c.noi_dung,
+    points: c.diem > 0 ? c.diem : 1,
+    tag: c.nhan,
+    source: c.nguon,
+    status: c.trang_thai,
+  };
+  if (c.loi_giai) q.explanation = c.loi_giai;
+  if (c.hinh && c.hinh.length > 0) {
+    q.images = c.hinh.map((h) => ({
+      ...h,
+      tep: h.tep.startsWith("/")
+        ? h.tep
+        : h.tep.startsWith("schooli/")
+          ? `/${h.tep}`
+          : h.tep.startsWith("hinh/")
+            ? `/schooli/${h.tep}`
+            : `/schooli/hinh/${h.tep}`,
+    }));
+  }
+
+  if (c.loai === "tn") {
+    const pa = c.phuong_an ?? { A: "", B: "", C: "", D: "" };
+    q.options = [pa.A, pa.B, pa.C, pa.D];
+    const idx = c.dap_an
+      ? OPTION_LETTERS.indexOf(c.dap_an.toUpperCase() as "A")
+      : -1;
+    if (idx >= 0 && idx <= 3) {
+      q.correctIndex = idx as 0 | 1 | 2 | 3;
+    }
+  } else if (c.loai === "dung_sai") {
+    q.statements = (c.menh_de ?? []).map((m) => ({
+      label: m.nhan,
+      content: m.noi_dung,
+      ...(m.dap_an !== undefined ? { isCorrect: m.dap_an === "Đ" } : {}),
+      ...(m.loi_giai ? { explanation: m.loi_giai } : {}),
+    }));
+  } else if (c.loai === "tra_loi_ngan") {
+    if (c.dap_an !== undefined) q.shortAnswer = c.dap_an;
+    if (c.quy_tac_dien) {
+      q.fillRule = {
+        decimalPlaces: c.quy_tac_dien.so_chu_so_thap_phan,
+        unit: c.quy_tac_dien.don_vi,
+      };
+    }
+  } else if (c.loai === "tu_luan") {
+    if (c.dap_an) q.essayAnswer = c.dap_an;
+  }
+
+  return q;
+}
+
+/**
+ * Bản câu hỏi an toàn gửi xuống trình duyệt HS (gọi trực tiếp banGuiHS của @repo/schooli):
+ * xóa sạch đáp án, lời giải, đáp án từng mệnh đề Đúng/Sai và hình lời giải.
+ */
+export function redactRoomForStudent(room: ExamRoom): ExamRoom {
+  return {
+    ...room,
+    questions: room.questions.map((q) => {
+      const safe = banGuiHS(examQuestionToCauHoi(q));
+      return cauHoiToExamQuestion(safe);
+    }),
+  };
+}
+
+export function normalizeStudentAnswer(
+  q: ExamQuestion,
+  raw: string | number | undefined
+): string {
+  if (raw === undefined || raw === null) return "";
+  const loai = getQuestionType(q);
+  if (loai === "tn") {
+    if (typeof raw === "number" && raw >= 0 && raw <= 3) {
+      return OPTION_LETTERS[raw] ?? "";
+    }
+    const s = String(raw).trim().toUpperCase();
+    if (/^[0-3]$/.test(s)) return OPTION_LETTERS[Number(s)] ?? "";
+    return s;
+  }
+  return String(raw).trim();
 }
 
 export interface QuestionMissStat {
@@ -681,24 +878,36 @@ export function gradeExamSubmission(params: {
   room: ExamRoom;
   studentName: string;
   studentClass: string;
-  answers: Record<string, number>;
+  answers: Record<string, string | number>;
   elapsedSeconds: number;
   tabSwitches: number;
 }): ExamSubmission {
   const { room, studentName, studentClass, answers, elapsedSeconds, tabSwitches } = params;
   const total = room.questions.length;
+
+  const cauHoiList: CauHoi[] = room.questions.map(examQuestionToCauHoi);
+  const normalizedAnswers: Record<string, string> = {};
+  for (const q of room.questions) {
+    normalizedAnswers[q.id] = normalizeStudentAnswer(q, answers[q.id]);
+  }
+
+  // Dùng trực tiếp bộ chấm chuẩn ACID chamBai() từ @repo/schooli/tich-hop
+  const graded = chamBai(cauHoiList, normalizedAnswers);
+  const perQuestionScores: Record<string, { earned: number; max: number }> = {};
   let correctCount = 0;
   const wrongQuestionIds: string[] = [];
 
-  for (const q of room.questions) {
-    if (answers[q.id] === q.correctIndex) {
+  for (const item of graded.tung_cau) {
+    perQuestionScores[item.id] = { earned: item.dat, max: item.toi_da };
+    if (item.toi_da > 0 && item.dat >= item.toi_da - 1e-6) {
       correctCount += 1;
     } else {
-      wrongQuestionIds.push(q.id);
+      wrongQuestionIds.push(item.id);
     }
   }
 
-  const rawScore = total > 0 ? (correctCount / total) * 10 : 0;
+  const rawScore =
+    graded.toi_da > 0 ? (graded.dat / graded.toi_da) * 10 : 0;
   const score10 = Math.round(rawScore * 100) / 100;
 
   return {
@@ -706,9 +915,13 @@ export function gradeExamSubmission(params: {
     roomCode: room.code,
     studentName: studentName.trim() || "Học sinh ẩn danh",
     studentClass: studentClass.trim() || "Chưa ghi lớp",
-    answers,
+    answers: normalizedAnswers,
     correctCount,
     totalQuestions: total,
+    earnedPoints: graded.dat,
+    maxObjectivePoints: graded.toi_da,
+    pendingTeacherIds: graded.cho_gv_cham,
+    perQuestionScores,
     score10,
     elapsedSeconds: Math.max(1, Math.round(elapsedSeconds)),
     tabSwitches: Math.max(0, Math.round(tabSwitches)),
@@ -786,14 +999,30 @@ export function buildExamCsvReport(
   room: ExamRoom,
   submissions: ExamSubmission[]
 ): string {
+  const typeSummary = (() => {
+    const counts: Record<LoaiCau, number> = {
+      tn: 0,
+      dung_sai: 0,
+      tra_loi_ngan: 0,
+      tu_luan: 0,
+    };
+    for (const q of room.questions) counts[getQuestionType(q)] += 1;
+    return (Object.entries(counts) as [LoaiCau, number][])
+      .filter(([, n]) => n > 0)
+      .map(([k, n]) => `${TEN_LOAI[k]}: ${n}`)
+      .join("; ");
+  })();
+
   const headers = [
     "STT",
     "Họ và tên",
     "Lớp",
     "Mã phòng",
-    "Số câu đúng",
+    "Dạng câu trong đề",
+    "Số câu đạt tối đa",
     "Tổng câu",
-    "Điểm (thang 10)",
+    "Câu tự luận chờ chấm",
+    "Điểm khách quan (thang 10)",
     "Thời gian (giây)",
     "Số lần chuyển tab",
     "Thời điểm nộp",
@@ -803,8 +1032,10 @@ export function buildExamCsvReport(
     s.studentName,
     s.studentClass,
     room.code,
+    typeSummary,
     s.correctCount,
     s.totalQuestions,
+    s.pendingTeacherIds?.length ?? 0,
     s.score10.toFixed(2),
     s.elapsedSeconds,
     s.tabSwitches,
@@ -1009,7 +1240,7 @@ export async function loadAllRoomSubmissions(
       roomCode: String(row.room_code),
       studentName: String(row.student_name),
       studentClass: String(row.student_class || ""),
-      answers: (row.answers_json as Record<string, number>) ?? {},
+      answers: (row.answers_json as Record<string, string | number>) ?? {},
       correctCount: Number(row.correct_count || 0),
       totalQuestions: Number(row.total_questions || 0),
       score10: Number(row.score_10 || 0),

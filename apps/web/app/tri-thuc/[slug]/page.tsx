@@ -13,6 +13,9 @@ import {
   Link2,
 } from "lucide-react";
 import { buildDriveViewUrl } from "../../../lib/khtnDriveCatalog";
+import { getMath9EnrichmentForSlug } from "../../../lib/math9CatalogServer";
+import MathContent from "../../../components/MathContent";
+import Math9EnrichmentSection from "./Math9EnrichmentSection";
 import {
   CourseCatalogNode,
   QUANTUM_MESH_NODES,
@@ -58,6 +61,7 @@ export default async function KnowledgeDetailPage({ params }: PageProps) {
   const isTopic = node instanceof SubjectTopicNode;
   const isCourse = node instanceof CourseCatalogNode;
   const related = getRelatedNodes(node, 4);
+  const math9Enrichment = isTopic ? getMath9EnrichmentForSlug(node.id) : null;
 
   const mainJsonLd = JSON.stringify(node.toJsonLd());
   const faqJsonLdObj = isTopic ? node.toFaqJsonLd() : null;
@@ -157,7 +161,7 @@ export default async function KnowledgeDetailPage({ params }: PageProps) {
                     key={`f-${idx}`}
                     className="rounded-lg bg-sky-50/70 border border-sky-100 px-4 py-2.5 text-sm font-semibold text-slate-900"
                   >
-                    {formula}
+                    <MathContent text={formula} />
                   </li>
                 ))}
               </ul>
@@ -171,16 +175,20 @@ export default async function KnowledgeDetailPage({ params }: PageProps) {
                   <span>Ví dụ mẫu &amp; Hướng dẫn giải từng bước</span>
                 </h2>
                 <div className="rounded-lg bg-slate-50 border border-slate-200 p-4 text-sm font-bold text-slate-900">
-                  Đề bài: {node.workedExample.problem}
+                  Đề bài: <MathContent text={node.workedExample.problem} />
                 </div>
                 <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700 leading-relaxed">
                   {node.workedExample.steps.map((step, idx) => (
-                    <li key={`s-${idx}`}>{step}</li>
+                    <li key={`s-${idx}`}>
+                      <MathContent text={step} />
+                    </li>
                   ))}
                 </ol>
                 <div className="rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-2.5 text-sm font-bold text-emerald-900 flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Kết luận: {node.workedExample.finalAnswer}</span>
+                  <span>
+                    Kết luận: <MathContent text={node.workedExample.finalAnswer} />
+                  </span>
                 </div>
               </section>
             )}
@@ -193,10 +201,17 @@ export default async function KnowledgeDetailPage({ params }: PageProps) {
               </h2>
               <ul className="list-disc pl-5 space-y-1.5 text-sm text-amber-950/90">
                 {node.pitfalls.map((pitfall, idx) => (
-                  <li key={`p-${idx}`}>{pitfall}</li>
+                  <li key={`p-${idx}`}>
+                    <MathContent text={pitfall} />
+                  </li>
                 ))}
               </ul>
             </section>
+
+            {/* Phần 5: Bản đồ nút kiến thức Toán 9, Dạng TS10 TP.HCM & Bài mẫu (đang kiểm định) */}
+            {math9Enrichment && (
+              <Math9EnrichmentSection enrichment={math9Enrichment} />
+            )}
           </>
         )}
 

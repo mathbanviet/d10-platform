@@ -1,0 +1,132 @@
+{
+  "ma_goi": "MAU-GOI-01",
+  "ten": "Gói mẫu giả để thử tuGoiMathBank (không phải đề thật)",
+  "tong_diem": 3,
+  "bai": [
+    {
+      "so_bai": 1,
+      "loai": "tn",
+      "diem": 0.5,
+      "y": [
+        {
+          "nhan": "a",
+          "noi_dung": "Căn bậc hai số học của $16$ là",
+          "phuong_an": {
+            "A": "$4$",
+            "B": "$-4$",
+            "C": "$\\pm 4$",
+            "D": "$256$"
+          },
+          "dap_an": "A",
+          "diem": 0.25,
+          "ma_dang_toan9": "K9-CAN-01",
+          "muc_do": "NB",
+          "ghi_chu_nguon": "mẫu giả"
+        },
+        {
+          "nhan": "b",
+          "noi_dung": "Phương trình $x^2 - 9 = 0$ có tập nghiệm là",
+          "phuong_an": {
+            "A": "$\\{3\\}$",
+            "B": "$\\{-3\\}$",
+            "C": "$\\{-3; 3\\}$",
+            "D": "$\\{9\\}$"
+          },
+          "dap_an": "C",
+          "diem": 0.25,
+          "ma_dang_toan9": "K9-PT2-01",
+          "dang_ts10_54": "DS-PT2-01",
+          "muc_do": "NB",
+          "ghi_chu_nguon": "mẫu giả"
+        }
+      ]
+    },
+    {
+      "so_bai": 2,
+      "loai": "dung_sai",
+      "diem": 1,
+      "y": [
+        {
+          "nhan": "a",
+          "noi_dung": "Cho hàm số $y = 2x^2$.",
+          "diem": 1,
+          "ma_dang_toan9": "K9-HS-02",
+          "dang_ts10_54": "DS-HS-02",
+          "muc_do": "TH",
+          "dap_an": "ĐĐSS",
+          "menh_de": [
+            {
+              "nhan": "a",
+              "noi_dung": "Đồ thị đi qua $O(0; 0)$.",
+              "dap_an": "Đ"
+            },
+            {
+              "nhan": "b",
+              "noi_dung": "Điểm $(1; 2)$ thuộc đồ thị.",
+              "dap_an": "Đ"
+            },
+            {
+              "nhan": "c",
+              "noi_dung": "Hàm số nghịch biến khi $x > 0$.",
+              "dap_an": "S"
+            },
+            {
+              "nhan": "d",
+              "noi_dung": "Giá trị nhỏ nhất của $y$ là $2$.",
+              "dap_an": "S"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "so_bai": 3,
+      "loai": "tra_loi_ngan",
+      "diem": 0.5,
+      "y": [
+        {
+          "nhan": "a",
+          "noi_dung": "Tính $\\sqrt{2{,}25}$.",
+          "dap_an": "1,5",
+          "diem": 0.5,
+          "quy_tac_dien": {
+            "so_chu_so_thap_phan": 1
+          },
+          "ma_dang_toan9": "K9-CAN-01",
+          "muc_do": "NB"
+        }
+      ]
+    },
+    {
+      "so_bai": 4,
+      "loai": "tu_luan",
+      "diem": 1,
+      "de_chung": "Cho phương trình $x^2 - 6x + m = 0$ ($m$ là tham số).",
+      "y": [
+        {
+          "nhan": "a",
+          "noi_dung": "Giải phương trình khi $m = 5$.",
+          "dap_an": "$x = 1$ hoặc $x = 5$",
+          "loi_giai": "$x^2 - 6x + 5 = 0$ có $a + b + c = 0$ nên $x = 1$, $x = 5$.",
+          "diem": 0.5,
+          "ma_dang_toan9": "K9-PT2-01",
+          "dang_ts10_54": "DS-PT2-01",
+          "muc_do": "TH"
+        },
+        {
+          "nhan": "b",
+          "noi_dung": "Tìm $m$ để phương trình có hai nghiệm $x_1, x_2$ thỏa $x_1^2 + x_2^2 = 26$.",
+          "dap_an": "$m = 5$",
+          "loi_giai": "Cần $\\Delta' = 9 - m \\ge 0$. Viète: $x_1^2 + x_2^2 = 36 - 2m = 26$ nên $m = 5$ (thỏa).",
+          "diem": 0.5,
+          "ma_dang_toan9": "K9-PT2-02",
+          "dang_ts10_54": "DS-PT2-03",
+          "muc_do": "VD",
+          "ma_loi": [
+            "CD2-DIEUKIEN"
+          ]
+        }
+      ]
+    }
+  ]
+}

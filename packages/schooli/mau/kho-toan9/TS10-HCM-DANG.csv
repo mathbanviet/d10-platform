@@ -1,0 +1,55 @@
+ma,bai,ten_dang,lop,muc,cach_cham,can_hinh,ghi_chu,nguon
+DS-HS-01,B1,"Vẽ đồ thị y = ax² (lập bảng giá trị, ít nhất 5 điểm)",9,NB,AI chấm + GV duyệt,yes,HS vẽ tay rồi chụp; AI kiểm tra bảng giá trị và dáng parabol,TS10-HCM-54 rev4 12/12/2026
+DS-HS-02,B1,Tìm hệ số a khi biết một điểm thuộc đồ thị,9,TH,Đáp số,no,,TS10-HCM-54 rev4 12/12/2026
+DS-HS-03,B1,"Tìm điểm thuộc parabol thỏa điều kiện (tung độ gấp k lần hoành độ, biết tung độ hoặc hoành độ)",9,TH,Lời giải chi tiết,no,Dạng hay ra ở câu b Bài 1,TS10-HCM-54 rev4 12/12/2026
+DS-HS-04,B1,Tìm tọa độ giao điểm parabol và đường thẳng bằng phép tính,8-9,TH,Đáp số,no,Đường thẳng y = ax + b là kiến thức lớp 8,TS10-HCM-54 rev4 12/12/2026
+DS-HS-05,B1,"Bài toán thực tế mô hình y = ax² (vật rơi, cổng/cầu parabol, quãng đường phanh)",9,VD,Lời giải chi tiết,yes,,TS10-HCM-54 rev4 12/12/2026
+DS-PT2-01,B2,"Giải phương trình bậc hai (công thức nghiệm Δ, Δ')",9,NB,Đáp số,no,"Nền tảng, dùng lại ở B6",TS10-HCM-54 rev4 12/12/2026
+DS-PT2-02,B2,"Chứng minh phương trình có nghiệm / có hai nghiệm phân biệt (Δ > 0, a và c trái dấu)",9,TH,Lời giải chi tiết,no,,TS10-HCM-54 rev4 12/12/2026
+DS-PT2-03,B2,"Tính biểu thức đối xứng của hai nghiệm bằng Viète (x₁² + x₂², 1/x₁ + 1/x₂, x₁³ + x₂³)",9,TH,Đáp số,no,Câu chính của Bài 2,TS10-HCM-54 rev4 12/12/2026
+DS-PT2-04,B2,Tính biểu thức không đối xứng (dùng x₁ là nghiệm để hạ bậc),9,VD,Lời giải chi tiết,no,Câu phân hóa,TS10-HCM-54 rev4 12/12/2026
+DS-PT2-05,B2,Tìm hai số biết tổng và tích; lập phương trình biết hai nghiệm,9,TH,Đáp số,no,,TS10-HCM-54 rev4 12/12/2026
+TK-TKE-01,B3,"Đọc, lập bảng tần số và tần số tương đối",9,NB,Đáp số,no,,TS10-HCM-54 rev4 12/12/2026
+TK-TKE-02,B3,"Vẽ, đọc biểu đồ cột, biểu đồ hình quạt tròn tần số tương đối",9,TH,AI chấm + GV duyệt,yes,Vẽ biểu đồ thì chụp bài,TS10-HCM-54 rev4 12/12/2026
+TK-TKE-03,B3,"Bảng tần số ghép nhóm, tần số tương đối ghép nhóm và biểu đồ",9,TH,Lời giải chi tiết,yes,,TS10-HCM-54 rev4 12/12/2026
+TK-TKE-04,B3,"Phân tích, nhận xét số liệu; phát hiện số liệu không hợp lý",8-9,TH,AI chấm + GV duyệt,no,Trả lời bằng lời,TS10-HCM-54 rev4 12/12/2026
+TK-XS-01,B3,"Mô tả không gian mẫu (liệt kê, bảng, sơ đồ cây)",9,NB,Lời giải chi tiết,no,,TS10-HCM-54 rev4 12/12/2026
+TK-XS-02,B3,Tính xác suất của biến cố (kết quả đồng khả năng),9,TH,Đáp số,no,Đáp số dạng phân số tối giản,TS10-HCM-54 rev4 12/12/2026
+TK-XS-03,B3,Xác suất thực nghiệm,8,TH,Đáp số,no,,TS10-HCM-54 rev4 12/12/2026
+TK-XS-04,B3,"Phép thử hai bước (rút 2 lần, gieo 2 xúc xắc, chọn 2 bạn)",9,VD,Lời giải chi tiết,no,Câu phân hóa của Bài 3,TS10-HCM-54 rev4 12/12/2026
+DS-MH-01,B4,"Lập hàm số bậc nhất y = ax + b từ tình huống (cước taxi, tiền điện, nhiệt độ theo độ cao)",8-9,TH,Lời giải chi tiết,no,,TS10-HCM-54 rev4 12/12/2026
+DS-MH-02,B4,"Xác định a, b từ hai cặp giá trị, bảng hoặc đồ thị",8,TH,Đáp số,no,,TS10-HCM-54 rev4 12/12/2026
+DS-MH-03,B4,"Tính giá trị đại lượng, tìm x khi biết y (tính ngược)",8-9,VD,Đáp số,no,,TS10-HCM-54 rev4 12/12/2026
+DS-MH-04,B4,"Phần trăm, giảm giá nhiều lần, lãi suất",8-9,VD,Đáp số,no,"Dễ sai làm tròn, barem cần ghi rõ",TS10-HCM-54 rev4 12/12/2026
+DS-MH-05,B4,"Công thức cho sẵn trong đề (vận tốc, nồng độ, BMI, đổi đơn vị)",8-9,VD,Đáp số,no,,TS10-HCM-54 rev4 12/12/2026
+DS-MH-06,B4,Tìm giá trị nhỏ nhất / lớn nhất thỏa điều kiện (ít nhất bao nhiêu sản phẩm để có lãi),9,VD,Lời giải chi tiết,no,Giao với DS-BPT-02,TS10-HCM-54 rev4 12/12/2026
+HH-KG-01,B5,"Hình trụ: diện tích xung quanh, toàn phần, thể tích",9,TH,Đáp số,yes,,TS10-HCM-54 rev4 12/12/2026
+HH-KG-02,B5,"Hình nón: diện tích xung quanh, thể tích",9,TH,Đáp số,yes,,TS10-HCM-54 rev4 12/12/2026
+HH-KG-03,B5,"Hình cầu: diện tích mặt cầu, thể tích",9,TH,Đáp số,yes,,TS10-HCM-54 rev4 12/12/2026
+HH-KG-04,B5,"Khối ghép (trụ + nón, trụ + bán cầu), phần thể tích còn lại",9,VD,Lời giải chi tiết,yes,,TS10-HCM-54 rev4 12/12/2026
+HH-KG-05,B5,"Bài toán bể nước, nước dâng, lượng sơn, số vật đựng được",9,VD,Lời giải chi tiết,yes,Hay có làm tròn và đổi đơn vị,TS10-HCM-54 rev4 12/12/2026
+HH-KG-06,B5,"Hình chóp tam giác đều, chóp tứ giác đều",8,TH,Đáp số,yes,,TS10-HCM-54 rev4 12/12/2026
+HH-LG-01,B5,"Tỉ số lượng giác góc nhọn trong thực tế (chiều cao cây, tòa nhà, góc nâng)",9,VD,Lời giải chi tiết,yes,,TS10-HCM-54 rev4 12/12/2026
+HH-LG-02,B5,"Định lý Pythagore trong thực tế (thang, khoảng cách, kích thước màn hình)",8,TH,Đáp số,yes,,TS10-HCM-54 rev4 12/12/2026
+HH-DT-01,B5,"Độ dài cung, diện tích hình quạt, hình vành khuyên trong thực tế",9,VD,Đáp số,yes,,TS10-HCM-54 rev4 12/12/2026
+HH-DD-01,B5,"Tam giác đồng dạng, định lý Thales để đo khoảng cách",8,VD,Lời giải chi tiết,yes,,TS10-HCM-54 rev4 12/12/2026
+DS-HPT-01,B6,"Giải hệ hai phương trình bậc nhất hai ẩn (thế, cộng đại số)",9,NB,Đáp số,no,,TS10-HCM-54 rev4 12/12/2026
+DS-HPT-02,B6,"Giải bài toán bằng cách lập hệ (mua bán, năng suất, phần trăm, chuyển động)",9,VD,AI chấm + GV duyệt,no,Chấm theo bước: chọn ẩn – lập hệ – giải – kết luận,TS10-HCM-54 rev4 12/12/2026
+DS-PT2-07,B6,"Giải bài toán bằng cách lập phương trình bậc hai (diện tích, chuyển động, năng suất)",9,VD,AI chấm + GV duyệt,no,"Kiểm tra điều kiện, loại nghiệm",TS10-HCM-54 rev4 12/12/2026
+DS-PT1-01,B6,Lập phương trình bậc nhất một ẩn từ tình huống,8,TH,Lời giải chi tiết,no,,TS10-HCM-54 rev4 12/12/2026
+DS-BPT-01,B6,Giải bất phương trình bậc nhất một ẩn,9,NB,Đáp số,no,,TS10-HCM-54 rev4 12/12/2026
+DS-BPT-02,B6,"Bài toán thực tế lập bất phương trình (tối thiểu, tối đa)",9,VD,AI chấm + GV duyệt,no,,TS10-HCM-54 rev4 12/12/2026
+HH-DT-02,B7,Chứng minh tứ giác nội tiếp,9,TH,AI chấm + GV duyệt,yes,Thường là câu a Bài 7,TS10-HCM-54 rev4 12/12/2026
+HH-DT-03,B7,Chứng minh bốn điểm cùng thuộc một đường tròn (tam giác vuông chung cạnh huyền),9,TH,AI chấm + GV duyệt,yes,,TS10-HCM-54 rev4 12/12/2026
+HH-DT-04,B7,"Góc nội tiếp, góc ở tâm: chứng minh hai góc bằng nhau, tính góc",9,TH,AI chấm + GV duyệt,yes,,TS10-HCM-54 rev4 12/12/2026
+HH-DT-05,B7,"Tiếp tuyến: chứng minh tiếp tuyến, tính chất hai tiếp tuyến cắt nhau",9,TH,AI chấm + GV duyệt,yes,,TS10-HCM-54 rev4 12/12/2026
+HH-DT-06,B7,"Vị trí tương đối đường thẳng – đường tròn, hai đường tròn",9,NB,Lời giải chi tiết,yes,,TS10-HCM-54 rev4 12/12/2026
+HH-DT-07,B7,"Đường tròn ngoại tiếp, nội tiếp tam giác; đa giác đều",9,TH,AI chấm + GV duyệt,yes,,TS10-HCM-54 rev4 12/12/2026
+HH-DD-02,B7,Chứng minh hai tam giác đồng dạng,8,TH,AI chấm + GV duyệt,yes,Nền tảng cho HH-DD-03,TS10-HCM-54 rev4 12/12/2026
+HH-DD-03,B7,"Chứng minh hệ thức tích đoạn thẳng (MA·MB = MC·MD, AH² = HB·HC)",8-9,VD,AI chấm + GV duyệt,yes,Thường là câu b Bài 7,TS10-HCM-54 rev4 12/12/2026
+HH-DT-08,B7,"Chứng minh song song, vuông góc, thẳng hàng, trung điểm",9,VD,AI chấm + GV duyệt,yes,Câu c phân hóa,TS10-HCM-54 rev4 12/12/2026
+HH-DT-09,B7,"Tính độ dài, góc, diện tích trong hình (kết hợp hệ thức lượng)",9,VD,Lời giải chi tiết,yes,,TS10-HCM-54 rev4 12/12/2026
+HH-LG-03,B7,"Hệ thức lượng trong tam giác vuông (tính cạnh, góc)",9,TH,Lời giải chi tiết,yes,,TS10-HCM-54 rev4 12/12/2026
+DS-PT2-06,NEN_TANG,"Phương trình tích, phương trình chứa ẩn ở mẫu",9,TH,Đáp số,no,"Ít ra thành bài riêng, dùng trong B6",TS10-HCM-54 rev4 12/12/2026
+DS-CT-01,NEN_TANG,Rút gọn biểu thức chứa căn bậc hai,9,TH,Đáp số,no,"Cấu trúc 2026–2027 không có bài rút gọn riêng; dùng khi tính toán ở B1, B2, B5",TS10-HCM-54 rev4 12/12/2026
+DS-CT-02,NEN_TANG,"Trục căn thức ở mẫu, so sánh căn",9,TH,Đáp số,no,,TS10-HCM-54 rev4 12/12/2026

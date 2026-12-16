@@ -1,0 +1,38 @@
+{
+  "name": "@repo/schooli",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Gói tích hợp phần Toán của Schooli + kho MathBank vào lms.d10hub. Mã lõi TypeScript thuần, có kiểm thử, dữ liệu mẫu giả.",
+  "exports": {
+    ".": {
+      "types": "./dist/tich-hop/index.d.ts",
+      "default": "./src/tich-hop/index.ts"
+    },
+    "./tich-hop": {
+      "types": "./dist/tich-hop/index.d.ts",
+      "default": "./src/tich-hop/index.ts"
+    },
+    "./mau/*": "./mau/*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "check-types": "tsc --noEmit",
+    "kiem": "npm run typecheck && npm test",
+    "tao-hinh": "TAO_HINH=1 vitest run tests/hinh.test.ts"
+  },
+  "dependencies": {
+    "fflate": "0.8.4",
+    "katex": "0.19.1"
+  },
+  "devDependencies": {
+    "@types/katex": "0.16.8",
+    "@types/node": "24.19.5",
+    "ajv": "8.17.1",
+    "jsdom": "31.2.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

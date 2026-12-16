@@ -1,0 +1,13 @@
+ma_chuyen_de_trang,ten_tren_trang,lop_tren_trang,ma_nut_kho,muc_khop,ghi_chu
+math-09-quadratic-viete,PT bậc hai & Viète,9–12,K9-PT2-01;K9-PT2-02;K9-PT2-03;K9-PT2-04;K9-PT1-01;K9-PT1-02,khop,Phần lớp 9 khớp; phần lớp 10–12 của chuyên đề không có trong kho Toán 9
+math-09-he-phuong-trinh,Hệ PT bậc nhất hai ẩn & lập hệ,9–10,K9-HE-01;K9-HE-02;K9-HE-03;K9-HE-04,khop,
+math-09-duong-tron-he-thuc-luong,"Tỉ số lượng giác, đường tròn, tứ giác nội tiếp & hình khối",9,K9-LG-01;K9-LG-02;K9-LG-03;K9-LG-04;K9-DT-01;K9-DT-02;K9-DT-03;K9-DT-04;K9-DT-05;K9-DT-06;K9-DT-07;K9-DT-08;K9-DT-09;K9-DT-10;K9-DT-11;K9-DGD-01;K9-KHOI-01;K9-KHOI-02;K9-B8-04,khop,Chuyên đề lớn nhất; trang có thể muốn tách thành 3 phần (lượng giác / đường tròn / hình khối)
+math-08-ham-so-bac-nhat-thales,Hàm số bậc nhất & Thalès–đồng dạng,8–9,K9-B8-01;K9-B8-02,mot_phan,Kho chỉ giữ phần lớp 8 dùng làm công cụ cho Toán 9
+math-08-poly-factor,Phân tích đa thức & Hằng đẳng thức,8–10,K9-PT1-01;K9-LBT-01,mot_phan,Kho không có nút riêng cho hằng đẳng thức; chỉ nối được phương trình tích và lập biểu thức
+math-10-12-geometry-oxyz,Oxy/Oxyz & đường tròn–mặt cầu,9–12,K9-DT-01;K9-DT-02;K9-DT-03,mot_phan,Chỉ phần đường tròn lớp 9; Oxy/Oxyz không có trong kho Toán 9
+course-d10-toan-kntt,Lộ trình Toán 6–12 (KNTT),6–12,,khong_noi,Đây là khóa lộ trình chứ không phải chuyên đề
+(chua_co_tren_trang),Hàm số y = ax²,,K9-HS-01;K9-HS-02;K9-HS-03,chua_co,Trang chưa có chuyên đề riêng cho y = ax²; có thể ghép vào math-09-quadratic-viete
+(chua_co_tren_trang),Căn bậc hai & căn bậc ba,,K9-CAN-01;K9-CAN-02;K9-CAN-03;K9-CAN-04;K9-CAN-05;K9-CAN-06;K9-CAN-07;K9-CAN-08;K9-CAN-09;K9-CAN-10,chua_co,Dạng rút gọn biểu thức chứa căn hay ra trong đề HK và TS10
+(chua_co_tren_trang),Bất đẳng thức & bất phương trình,,K9-BDT-01;K9-BPT-01;K9-BPT-02,chua_co,
+(chua_co_tren_trang),Thống kê & xác suất,,K9-TK-01;K9-TK-02;K9-TK-03;K9-TK-04;K9-XS-01;K9-XS-02;K9-B8-03;K9-LD-02,chua_co,
+(chua_co_tren_trang),Toán thực tế (phần trăm),,K9-LD-01,chua_co,
