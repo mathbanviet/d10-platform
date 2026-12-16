@@ -9,21 +9,29 @@ import {
   Check,
   Circle,
   Columns2,
+  Copy,
+  Hand,
   Link2,
   PhoneCall,
   Presentation,
   Radio,
   Square,
+  Timer,
+  UserPlus,
   Users,
   Video,
+  X,
 } from "lucide-react";
 import type { MathBoardDoc } from "./mathBoardEngine";
 import LiveBroadcastBug from "./LiveBroadcastBug";
+import MeetBottomBar, { type MeetSideDrawer } from "./MeetBottomBar";
 import LiveClassroomTools, {
   type AttendanceRecord,
+  type HostControlState,
   type LiveChatItem,
   type LivePollOption,
   type LivePollState,
+  type TranscriptLine,
 } from "./LiveClassroomTools";
 
 const MathBoard = dynamic(() => import("./MathBoard"), {
@@ -123,9 +131,28 @@ export default function LiveClassPage() {
   const recordingStreamsRef = useRef<MediaStream[]>([]);
   const recordingAudioCtxRef = useRef<AudioContext | null>(null);
 
-  // 2. Poll câu hỏi nhanh 1 chạm + Điểm danh & Giơ tay
+  // 2. Poll câu hỏi nhanh 1 chạm + Điểm danh & Giơ tay + Điều khiển Google Meet
   const [activePoll, setActivePoll] = useState<LivePollState | null>(null);
   const [myHandRaised, setMyHandRaised] = useState(false);
+  const [activeDrawer, setActiveDrawer] = useState<MeetSideDrawer>("chat");
+  const [showReadyCard, setShowReadyCard] = useState(true);
+  const [floatingReactions, setFloatingReactions] = useState<
+    { id: string; emoji: string; sender: string; leftPct: number }[]
+  >([]);
+  // 3. Phụ đề trực tiếp tiếng Việt (SpeechRecognition vi-VN) + Biên bản lời giảng
+  const [captionsOn, setCaptionsOn] = useState(false);
+  const [liveCaptionText, setLiveCaptionText] = useState("");
+  const [transcript, setTranscript] = useState<TranscriptLine[]>([]);
+  const speechRecRef = useRef<{ stop: () => void } | null>(null);
+  // 4. Hẹn giờ đếm ngược cho lớp + Bộ điều khiển người tổ chức (Host Controls)
+  const [timerSecondsLeft, setTimerSecondsLeft] = useState(0);
+  const [hostControls, setHostControls] = useState<HostControlState>({
+    hostManagement: true,
+    allowScreenShare: true,
+    allowReactions: true,
+    allowMic: true,
+    allowChat: true,
+  });
   const [attendance, setAttendance] = useState<AttendanceRecord[]>(() => [
     {
       id: "self",
@@ -166,6 +193,35 @@ export default function LiveClassPage() {
     const t = setInterval(() => setRecordingSec((s) => s + 1), 1000);
     return () => clearInterval(t);
   }, [isRecording]);
+
+  // Đồng hồ hẹn giờ đếm ngược cho cả lớp (Google Meet Timer)
+  useEffect(() => {
+    if (timerSecondsLeft <= 0) return;
+    const t = setInterval(
+      () => setTimerSecondsLeft((prev) => (prev <= 1 ? 0 : prev - 1)),
+      1000
+    );
+    return () => clearInterval(t);
+  }, [timerSecondsLeft]);
+
+  // Dọn dẹp nhận diện giọng nói khi thoát trang
+  useEffect(() => {
+    return () => {
+      speechRecRef.current?.stop();
+    };
+  }, []);
+
+  const spawnFloatingReaction = useCallback((emoji: string, sender: string) => {
+    const id = `rx_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 5)}`;
+    const leftPct = 14 + Math.round(Math.random() * 72);
+    setFloatingReactions((prev) => [
+      ...prev.slice(-10),
+      { id, emoji, sender, leftPct },
+    ]);
+    setTimeout(() => {
+      setFloatingReactions((prev) => prev.filter((r) => r.id !== id));
+    }, 2800);
+  }, []);
 
   // 1. Tự động đồng bộ Họ tên học sinh từ AuthModal (localStorage) và đọc mã phòng từ link ?room=...
   useEffect(() => {
@@ -353,6 +409,20 @@ export default function LiveClassPage() {
               : a
           )
         );
+      } else if (data && data.type === "reaction" && data.emoji) {
+        spawnFloatingReaction(
+          String(data.emoji),
+          String(data.sender || "Học sinh")
+        );
+      } else if (data && data.type === "timer_start" && typeof data.seconds === "number") {
+        setTimerSecondsLeft(Math.max(0, Math.round(data.seconds)));
+      } else if (data && data.type === "timer_stop") {
+        setTimerSecondsLeft(0);
+      } else if (data && data.type === "host_controls" && data.controls) {
+        setHostControls((prev) => ({
+          ...prev,
+          ...(data.controls as Partial<HostControlState>),
+        }));
       }
     });
     conn.on("close", () => {
@@ -723,6 +793,130 @@ export default function LiveClassPage() {
         pollAnswered: 0,
       },
     ]);
+  };
+
+  // ==================== CÁC HÀNH ĐỘNG CHUẨN GOOGLE MEET ====================
+  const handleSendReaction = (emoji: string) => {
+    if (!hostControls.allowReactions) return;
+    spawnFloatingReaction(emoji, userName);
+    broadcastPeerPayload({ type: "reaction", emoji, sender: userName });
+  };
+
+  const handleToggleCaptions = () => {
+    if (captionsOn) {
+      speechRecRef.current?.stop();
+      speechRecRef.current = null;
+      setCaptionsOn(false);
+      setLiveCaptionText("");
+      return;
+    }
+    type SpeechRecCtor = new () => {
+      lang: string;
+      continuous: boolean;
+      interimResults: boolean;
+      onresult: (ev: {
+        resultIndex: number;
+        results: ArrayLike<{
+          isFinal: boolean;
+          0: { transcript: string };
+        }>;
+      }) => void;
+      onerror: () => void;
+      onend: () => void;
+      start: () => void;
+      stop: () => void;
+    };
+    const win = window as unknown as {
+      SpeechRecognition?: SpeechRecCtor;
+      webkitSpeechRecognition?: SpeechRecCtor;
+    };
+    const Ctor = win.SpeechRecognition ?? win.webkitSpeechRecognition;
+    if (!Ctor) {
+      setLiveCaptionText(
+        "Trình duyệt chưa hỗ trợ phụ đề tự động (khuyên dùng Chrome/Edge)."
+      );
+      setCaptionsOn(true);
+      return;
+    }
+    try {
+      const rec = new Ctor();
+      rec.lang = "vi-VN";
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.onresult = (ev) => {
+        let interim = "";
+        const finals: TranscriptLine[] = [];
+        const timeNow = new Date().toLocaleTimeString("vi-VN", {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          const r = ev.results[i];
+          if (!r) continue;
+          const text = r[0]?.transcript?.trim() ?? "";
+          if (r.isFinal && text) {
+            finals.push({ time: timeNow, text });
+            setLiveCaptionText(text);
+          } else if (text) {
+            interim += `${text} `;
+          }
+        }
+        if (interim.trim()) setLiveCaptionText(interim.trim());
+        if (finals.length > 0) {
+          setTranscript((prev) => [...prev, ...finals]);
+        }
+      };
+      rec.onerror = () => setCaptionsOn(false);
+      rec.onend = () => setCaptionsOn(false);
+      rec.start();
+      speechRecRef.current = rec;
+      setCaptionsOn(true);
+      setLiveCaptionText("Đang lắng nghe giọng nói (Tiếng Việt)...");
+    } catch {
+      setCaptionsOn(false);
+    }
+  };
+
+  const handleAddManualTranscript = (text: string) => {
+    const timeNow = new Date().toLocaleTimeString("vi-VN", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    setTranscript((prev) => [...prev, { time: timeNow, text }]);
+  };
+
+  const handleStartTimer = (minutes: number) => {
+    const secs = Math.max(1, minutes) * 60;
+    setTimerSecondsLeft(secs);
+    broadcastPeerPayload({ type: "timer_start", seconds: secs });
+  };
+
+  const handleStopTimer = () => {
+    setTimerSecondsLeft(0);
+    broadcastPeerPayload({ type: "timer_stop" });
+  };
+
+  const handleUpdateHostControls = (patch: Partial<HostControlState>) => {
+    setHostControls((prev) => {
+      const next = { ...prev, ...patch };
+      broadcastPeerPayload({ type: "host_controls", controls: next });
+      return next;
+    });
+  };
+
+  const handleOpenPiP = async () => {
+    try {
+      const videoEl = localVideoRef.current;
+      if (videoEl && document.pictureInPictureEnabled && videoEl.readyState >= 2) {
+        if (document.pictureInPictureElement) {
+          await document.exitPictureInPicture();
+        } else {
+          await videoEl.requestPictureInPicture();
+        }
+      }
+    } catch {
+      // trình duyệt chặn hoặc chưa mở camera
+    }
   };
 
   // ==================== GHI HÌNH CỤC BỘ 60FPS MIỄN PHÍ VỀ MÁY (0Đ SERVER) ====================
@@ -1128,7 +1322,111 @@ export default function LiveClassPage() {
         </div>
       </div>
 
-      {/* KHU VỰC HIỂN THỊ CHÍNH: HỖ TRỢ 3 BỐ CỤC (BẢNG + VIDEO | CHỈ BẢNG F5 | CHỈ VIDEO) */}
+      {/* KHU VỰC HIỂN THỊ CHÍNH (CÓ OVERLAY EMOJI BAY · PHỤ ĐỀ · HẸN GIỜ · GIƠ TAY · THẺ MỜI HỌP) */}
+      <div className="flex-1 flex flex-col relative bg-gray-950">
+        {/* Thanh nổi góc trên: Đồng hồ Hẹn giờ + Người đang giơ tay (giống Google Meet ảnh 5) */}
+        {(timerSecondsLeft > 0 || attendance.some((a) => a.raisedHand)) && (
+          <div className="pointer-events-none absolute top-3 left-4 z-30 flex flex-wrap items-center gap-2">
+            {timerSecondsLeft > 0 && (
+              <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-slate-900/90 border border-violet-400/60 px-3.5 py-1.5 text-xs font-extrabold text-white shadow-xl">
+                <Timer className="w-4 h-4 text-violet-400 animate-pulse" />
+                <span className="font-mono text-sm">
+                  {formatRecTimer(timerSecondsLeft)}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleStopTimer}
+                  className="text-gray-400 hover:text-rose-400 cursor-pointer"
+                  title="Tắt hẹn giờ"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
+            {attendance
+              .filter((a) => a.raisedHand)
+              .map((a) => (
+                <div
+                  key={`hand-${a.id}`}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600/95 border border-emerald-300/60 px-3 py-1.5 text-xs font-bold text-white shadow-lg"
+                >
+                  <Hand className="w-3.5 h-3.5 text-amber-200" />
+                  <span>{a.name}</span>
+                </div>
+              ))}
+          </div>
+        )}
+
+        {/* Emoji cảm xúc bay lên màn hình (giống Google Meet ảnh 3) */}
+        {floatingReactions.length > 0 && (
+          <div className="pointer-events-none fixed inset-x-0 bottom-20 z-40 h-56 overflow-hidden">
+            {floatingReactions.map((rx) => (
+              <div
+                key={rx.id}
+                style={{ left: `${rx.leftPct}%` }}
+                className="absolute bottom-2 flex flex-col items-center animate-bounce"
+              >
+                <span className="text-3xl drop-shadow-lg">{rx.emoji}</span>
+                <span className="rounded-full bg-black/70 text-white text-[10px] font-bold px-2 py-0.5 mt-0.5">
+                  {rx.sender}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Dòng Phụ đề trực tiếp tiếng Việt (giống Google Meet ảnh 4) */}
+        {captionsOn && liveCaptionText && (
+          <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 z-30 max-w-2xl px-4">
+            <div className="rounded-xl bg-black/80 backdrop-blur-md border border-white/15 px-4 py-2 text-xs sm:text-sm text-white text-center shadow-2xl">
+              <span className="text-sky-300 font-bold mr-2">{userName}:</span>
+              <span>{liveCaptionText}</span>
+            </div>
+          </div>
+        )}
+
+        {/* Thẻ nổi "Cuộc họp đã sẵn sàng" góc dưới trái (giống Google Meet ảnh 1 — đóng gọn bằng nút X) */}
+        {showReadyCard && !inCall && !isJoinedJitsi && boardLayout === "video" && (
+          <div className="absolute bottom-4 left-4 z-30 w-72 rounded-2xl bg-white text-slate-900 shadow-2xl border border-slate-200 p-4 space-y-3">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-extrabold text-slate-900">
+                Lớp học đã sẵn sàng
+              </h3>
+              <button
+                type="button"
+                onClick={() => setShowReadyCard(false)}
+                className="p-1 rounded-full hover:bg-slate-100 text-slate-500 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={copyInviteLink}
+              className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#1a73e8] hover:bg-[#1557b0] text-white font-bold text-xs py-2.5 px-4 transition cursor-pointer"
+            >
+              <UserPlus className="w-4 h-4" />
+              <span>{copiedLink ? "Đã sao chép link mời!" : "Thêm học sinh khác"}</span>
+            </button>
+            <p className="text-[11px] text-slate-600 leading-relaxed">
+              Hoặc chia sẻ đường liên kết lớp học này cho học sinh muốn tham gia:
+            </p>
+            <div className="flex items-center justify-between gap-2 rounded-lg bg-slate-100 border border-slate-200 px-2.5 py-2 text-[11px] font-mono text-slate-800">
+              <span className="truncate">
+                lms.d10hub.io.vn/live-class?room={normalizeRoomKey(roomCode)}
+              </span>
+              <button
+                type="button"
+                onClick={copyInviteLink}
+                className="text-slate-600 hover:text-[#1a73e8] shrink-0 cursor-pointer"
+                title="Sao chép liên kết"
+              >
+                <Copy className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        )}
+
       {boardLayout === "board" ? (
         <div className="flex-1 p-3 md:p-4 bg-gray-950 flex flex-col">
           <MathBoard
@@ -1143,7 +1441,7 @@ export default function LiveClassPage() {
       ) : boardLayout === "split" ? (
         <div className="flex-1 p-3 md:p-4 grid grid-cols-1 xl:grid-cols-12 gap-4 bg-gray-950">
           {/* BẢNG GIẢNG TOÁN TƯƠNG TÁC CHUẨN Qπote (9/12 CỘT) */}
-          <div className="xl:col-span-9 flex flex-col min-h-[600px]">
+          <div className="xl:col-span-9 flex flex-col min-h-[580px]">
             <MathBoard
               roomTitle={currentClassTitle}
               isFullscreen={isBoardFullscreen}
@@ -1154,7 +1452,7 @@ export default function LiveClassPage() {
             />
           </div>
 
-          {/* CỘT PHẢI (3/12 CỘT): VIDEO + BỘ CÔNG CỤ LỚP HỌC (CHAT · POLL · ĐIỂM DANH · AI TÓM TẮT) */}
+          {/* CỘT PHẢI (3/12 CỘT): VIDEO + NGĂN CÔNG CỤ CHUẨN GOOGLE MEET */}
           <div className="xl:col-span-3 flex flex-col gap-3 min-h-[540px]">
             {mode === "peerjs" ? (
               <>
@@ -1167,7 +1465,6 @@ export default function LiveClassPage() {
                       playsInline
                       className="w-full h-full object-cover"
                     />
-                    {/* Logo truyền hình ĐIỂM 10⁺ ONLINE góc trên bên phải xuyên suốt video */}
                     <div className="absolute top-2 right-2 z-30">
                       <LiveBroadcastBug
                         isLive={inCall}
@@ -1181,7 +1478,7 @@ export default function LiveClassPage() {
                           Camera của bạn ({userName})
                         </p>
                         <p className="text-[11px] text-gray-400 mt-1">
-                          Bấm <strong>Gọi video</strong> ở trên để kết nối &amp; đồng bộ bảng trực tiếp
+                          Bấm <strong>Vào gọi</strong> ở thanh dưới để kết nối &amp; đồng bộ bảng
                         </p>
                       </div>
                     )}
@@ -1199,27 +1496,42 @@ export default function LiveClassPage() {
                   ))}
                 </div>
 
-                <LiveClassroomTools
-                  roomTitle={currentClassTitle}
-                  roomCode={normalizeRoomKey(roomCode)}
-                  userName={userName}
-                  participantCount={remoteStreams.length + 1}
-                  chatMessages={chatMessages}
-                  onSendChat={handleSendChatMessage}
-                  activePoll={activePoll}
-                  onStartPoll={handleStartPoll}
-                  onVotePoll={handleVotePoll}
-                  onClosePoll={handleClosePoll}
-                  attendance={attendance}
-                  myHandRaised={myHandRaised}
-                  onToggleRaiseHand={handleToggleRaiseHand}
-                  onAddManualAttendee={handleAddManualAttendee}
-                />
+                {activeDrawer && (
+                  <LiveClassroomTools
+                    activeDrawer={activeDrawer}
+                    onClose={() => setActiveDrawer(null)}
+                    roomTitle={currentClassTitle}
+                    roomCode={normalizeRoomKey(roomCode)}
+                    userName={userName}
+                    participantCount={remoteStreams.length + 1}
+                    chatMessages={chatMessages}
+                    onSendChat={handleSendChatMessage}
+                    activePoll={activePoll}
+                    onStartPoll={handleStartPoll}
+                    onVotePoll={handleVotePoll}
+                    onClosePoll={handleClosePoll}
+                    attendance={attendance}
+                    myHandRaised={myHandRaised}
+                    onToggleRaiseHand={handleToggleRaiseHand}
+                    onAddManualAttendee={handleAddManualAttendee}
+                    isRecording={isRecording}
+                    recordingText={formatRecTimer(recordingSec)}
+                    onToggleRecording={() => void toggleLocalRecording()}
+                    captionsOn={captionsOn}
+                    onToggleCaptions={handleToggleCaptions}
+                    transcript={transcript}
+                    onAddManualTranscript={handleAddManualTranscript}
+                    timerSecondsLeft={timerSecondsLeft}
+                    onStartTimer={handleStartTimer}
+                    onStopTimer={handleStopTimer}
+                    hostControls={hostControls}
+                    onUpdateHostControls={handleUpdateHostControls}
+                  />
+                )}
               </>
             ) : (
-              /* Jitsi thu gọn bên cột phải song song với Bảng giảng + Logo ĐIỂM 10⁺ ONLINE */
               <div className="flex flex-col gap-3 flex-1">
-                <div className="relative bg-gray-900 border border-gray-700 rounded-xl overflow-hidden flex flex-col min-h-[300px]">
+                <div className="relative bg-gray-900 border border-gray-700 rounded-xl overflow-hidden flex flex-col min-h-[290px]">
                   <div className="absolute top-2 right-2 z-30">
                     <LiveBroadcastBug
                       isLive={isJoinedJitsi}
@@ -1247,7 +1559,7 @@ export default function LiveClassPage() {
                       </button>
                     </div>
                   ) : (
-                    <div className="flex-1 w-full h-full min-h-[300px]">
+                    <div className="flex-1 w-full h-full min-h-[290px]">
                       <JitsiMeeting
                         domain="meet.jit.si"
                         roomName={currentJitsiRoomName}
@@ -1271,30 +1583,46 @@ export default function LiveClassPage() {
                   )}
                 </div>
 
-                <LiveClassroomTools
-                  roomTitle={currentClassTitle}
-                  roomCode={normalizeRoomKey(roomCode)}
-                  userName={userName}
-                  participantCount={attendance.length}
-                  chatMessages={chatMessages}
-                  onSendChat={handleSendChatMessage}
-                  activePoll={activePoll}
-                  onStartPoll={handleStartPoll}
-                  onVotePoll={handleVotePoll}
-                  onClosePoll={handleClosePoll}
-                  attendance={attendance}
-                  myHandRaised={myHandRaised}
-                  onToggleRaiseHand={handleToggleRaiseHand}
-                  onAddManualAttendee={handleAddManualAttendee}
-                />
+                {activeDrawer && (
+                  <LiveClassroomTools
+                    activeDrawer={activeDrawer}
+                    onClose={() => setActiveDrawer(null)}
+                    roomTitle={currentClassTitle}
+                    roomCode={normalizeRoomKey(roomCode)}
+                    userName={userName}
+                    participantCount={attendance.length}
+                    chatMessages={chatMessages}
+                    onSendChat={handleSendChatMessage}
+                    activePoll={activePoll}
+                    onStartPoll={handleStartPoll}
+                    onVotePoll={handleVotePoll}
+                    onClosePoll={handleClosePoll}
+                    attendance={attendance}
+                    myHandRaised={myHandRaised}
+                    onToggleRaiseHand={handleToggleRaiseHand}
+                    onAddManualAttendee={handleAddManualAttendee}
+                    isRecording={isRecording}
+                    recordingText={formatRecTimer(recordingSec)}
+                    onToggleRecording={() => void toggleLocalRecording()}
+                    captionsOn={captionsOn}
+                    onToggleCaptions={handleToggleCaptions}
+                    transcript={transcript}
+                    onAddManualTranscript={handleAddManualTranscript}
+                    timerSecondsLeft={timerSecondsLeft}
+                    onStartTimer={handleStartTimer}
+                    onStopTimer={handleStopTimer}
+                    hostControls={hostControls}
+                    onUpdateHostControls={handleUpdateHostControls}
+                  />
+                )}
               </div>
             )}
           </div>
         </div>
       ) : mode === "peerjs" ? (
         <div className="flex-1 p-4 md:p-6 grid grid-cols-1 lg:grid-cols-4 gap-5 bg-gray-950">
-          {/* LƯỚI VIDEO P2P (3 CỘT) */}
-          <div className="lg:col-span-3 space-y-4">
+          {/* LƯỚI VIDEO P2P */}
+          <div className={activeDrawer ? "lg:col-span-3 space-y-4" : "lg:col-span-4 space-y-4"}>
             <div
               className={
                 "grid gap-4 " +
@@ -1312,27 +1640,27 @@ export default function LiveClassPage() {
                   playsInline
                   className="w-full h-full object-cover"
                 />
-                {/* Logo truyền hình ĐIỂM 10⁺ ONLINE góc trên bên phải */}
                 <div className="absolute top-3 right-3 z-30">
                   <LiveBroadcastBug isLive={inCall} isRecording={isRecording} />
                 </div>
                 {!inCall && (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-gray-900/90 p-4 text-center">
-                    <div className="text-4xl mb-2">🎥</div>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0f4c43] p-4 text-center">
+                    <div className="w-20 h-20 rounded-full bg-teal-600 text-white font-black text-3xl flex items-center justify-center shadow-lg mb-3">
+                      {userName.trim().charAt(0).toUpperCase() || "Đ"}
+                    </div>
                     <h4 className="font-bold text-sm text-white">
-                      Camera của bạn ({userName})
+                      {userName}
                     </h4>
-                    <p className="text-xs text-gray-400 mt-1">
-                      Bấm <strong>Gọi thoại</strong> hoặc <strong>Gọi video</strong> ở thanh trên để kết nối ngay
+                    <p className="text-xs text-teal-100/80 mt-1">
+                      Bấm nút xanh <strong>Vào gọi</strong> ở thanh đáy màn hình để bật Mic &amp; Camera
                     </p>
                   </div>
                 )}
-                <div className="absolute bottom-2.5 left-2.5 bg-black/70 px-3 py-1 rounded-lg text-xs font-bold text-yellow-300">
-                  🟢 {userName} (Bạn) {!micEnabled ? "🔇" : ""}
+                <div className="absolute bottom-2.5 left-2.5 bg-black/65 px-3 py-1 rounded-lg text-xs font-bold text-white">
+                  {userName} (Bạn) {!micEnabled ? "🔇" : ""}
                 </div>
               </div>
 
-              {/* Camera của người bên kia / các thành viên trong nhóm */}
               {remoteStreams.map((remote) => (
                 <RemoteVideoTile
                   key={remote.peerId}
@@ -1341,7 +1669,6 @@ export default function LiveClassPage() {
                 />
               ))}
 
-              {/* Khung chờ người bên kia khi chưa có ai vào */}
               {remoteStreams.length === 0 && (
                 <div className="bg-gray-900/70 border-2 border-dashed border-gray-700 rounded-2xl aspect-video flex flex-col items-center justify-center p-6 text-center">
                   <div className="text-3xl mb-2">📡</div>
@@ -1351,7 +1678,7 @@ export default function LiveClassPage() {
                   <p className="text-xs text-gray-400 mt-1.5 max-w-sm leading-relaxed">
                     Chỉ cần mở trang này trên máy thứ 2, chọn cùng lớp{" "}
                     <strong className="text-yellow-300">{roomCode}</strong> rồi bấm{" "}
-                    <strong>Gọi thoại / Gọi video</strong> là 2 bên tự động kết nối!
+                    <strong>Vào gọi</strong> là 2 bên tự động kết nối!
                   </p>
 
                   <div className="mt-4 flex items-center gap-2 w-full max-w-xs">
@@ -1365,7 +1692,7 @@ export default function LiveClassPage() {
                     <button
                       type="button"
                       onClick={callByDirectId}
-                      className="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition"
+                      className="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer"
                     >
                       Gọi ID
                     </button>
@@ -1375,29 +1702,44 @@ export default function LiveClassPage() {
             </div>
           </div>
 
-          {/* CỘT PHẢI: CHAT · POLL · ĐIỂM DANH · AI TÓM TẮT */}
-          <div className="flex flex-col h-[500px] lg:h-auto">
-            <LiveClassroomTools
-              roomTitle={currentClassTitle}
-              roomCode={normalizeRoomKey(roomCode)}
-              userName={userName}
-              participantCount={remoteStreams.length + 1}
-              chatMessages={chatMessages}
-              onSendChat={handleSendChatMessage}
-              activePoll={activePoll}
-              onStartPoll={handleStartPoll}
-              onVotePoll={handleVotePoll}
-              onClosePoll={handleClosePoll}
-              attendance={attendance}
-              myHandRaised={myHandRaised}
-              onToggleRaiseHand={handleToggleRaiseHand}
-              onAddManualAttendee={handleAddManualAttendee}
-            />
-          </div>
+          {activeDrawer && (
+            <div className="flex flex-col h-[500px] lg:h-auto">
+              <LiveClassroomTools
+                activeDrawer={activeDrawer}
+                onClose={() => setActiveDrawer(null)}
+                roomTitle={currentClassTitle}
+                roomCode={normalizeRoomKey(roomCode)}
+                userName={userName}
+                participantCount={remoteStreams.length + 1}
+                chatMessages={chatMessages}
+                onSendChat={handleSendChatMessage}
+                activePoll={activePoll}
+                onStartPoll={handleStartPoll}
+                onVotePoll={handleVotePoll}
+                onClosePoll={handleClosePoll}
+                attendance={attendance}
+                myHandRaised={myHandRaised}
+                onToggleRaiseHand={handleToggleRaiseHand}
+                onAddManualAttendee={handleAddManualAttendee}
+                isRecording={isRecording}
+                recordingText={formatRecTimer(recordingSec)}
+                onToggleRecording={() => void toggleLocalRecording()}
+                captionsOn={captionsOn}
+                onToggleCaptions={handleToggleCaptions}
+                transcript={transcript}
+                onAddManualTranscript={handleAddManualTranscript}
+                timerSecondsLeft={timerSecondsLeft}
+                onStartTimer={handleStartTimer}
+                onStopTimer={handleStopTimer}
+                hostControls={hostControls}
+                onUpdateHostControls={handleUpdateHostControls}
+              />
+            </div>
+          )}
         </div>
       ) : (
-        /* CHẾ ĐỘ 2: PHÒNG HỌC LỚN DÙNG @jitsi/react-sdk + LOGO TRUYỀN HÌNH ĐIỂM 10⁺ ONLINE */
-        <div className="flex-1 w-full flex items-center justify-center bg-black relative min-h-[75vh]">
+        /* CHẾ ĐỘ 2: PHÒNG HỌC LỚN JITSI + LOGO TRUYỀN HÌNH ĐIỂM 10⁺ / ONLINE */
+        <div className="flex-1 w-full flex items-center justify-center bg-black relative min-h-[72vh]">
           <div className="absolute top-3 right-3 z-30">
             <LiveBroadcastBug
               isLive={isJoinedJitsi}
@@ -1489,6 +1831,40 @@ export default function LiveClassPage() {
           )}
         </div>
       )}
+      </div>
+
+      {/* THANH ĐIỀU KHIỂN ĐÁY CHUẨN GOOGLE MEET */}
+      <MeetBottomBar
+        roomCode={normalizeRoomKey(roomCode)}
+        mode={mode}
+        inCall={inCall}
+        micEnabled={micEnabled}
+        camEnabled={camEnabled}
+        screenSharing={screenSharing}
+        captionsOn={captionsOn}
+        handRaised={myHandRaised}
+        isRecording={isRecording}
+        recordingText={formatRecTimer(recordingSec)}
+        boardLayout={boardLayout}
+        activeDrawer={activeDrawer}
+        allowReactions={hostControls.allowReactions}
+        allowScreenShare={hostControls.allowScreenShare}
+        allowMic={hostControls.allowMic}
+        onStartCall={() => void startCall(true)}
+        onHangUp={hangUpAll}
+        onToggleMic={toggleMic}
+        onToggleCam={toggleCam}
+        onToggleScreenShare={() => void toggleScreenShare()}
+        onSendReaction={handleSendReaction}
+        onToggleCaptions={handleToggleCaptions}
+        onToggleHand={handleToggleRaiseHand}
+        onToggleRecording={() => void toggleLocalRecording()}
+        onChangeLayout={setBoardLayout}
+        onToggleFullscreen={() => setIsBoardFullscreen((v) => !v)}
+        onOpenPiP={() => void handleOpenPiP()}
+        onStartQuickTimer={handleStartTimer}
+        onSelectDrawer={setActiveDrawer}
+      />
     </div>
   );
 }
