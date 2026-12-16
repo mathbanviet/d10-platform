@@ -15,6 +15,7 @@ import { CHEMISTRY_THPT_DRIVE_CATALOG } from "./chemistryThptDriveCatalog";
 import { BIOLOGY_THPT_DRIVE_CATALOG } from "./biologyThptDriveCatalog";
 import { LITERATURE_THCS_DRIVE_CATALOG } from "./literatureThcsDriveCatalog";
 import { LITERATURE_THPT_DRIVE_CATALOG } from "./literatureThptDriveCatalog";
+import { ENGLISH_THCS_DRIVE_CATALOG } from "./englishThcsDriveCatalog";
 
 // ============================================================================
 // MMP 2.0 KNOWLEDGE MESH & GENERATIVE UI TYPES (DATA-FIRST + OOP)
@@ -2659,6 +2660,253 @@ export const QUANTUM_MESH_NODES: readonly BaseQuantumNode[] = [
     },
   }),
 
+  // ==================== BỔ SUNG CHUYÊN ĐỀ TIẾNG ANH THCS 6–9 TỪ KHO TIENG_ANH (GLOBAL SUCCESS) ====================
+  new SubjectTopicNode({
+    id: "eng-06-global-success-tenses-phonics-vocab",
+    subject: "Tiếng Anh",
+    grades: ["6"],
+    title: "Tiếng Anh 6 Global Success: Hiện tại đơn – Hiện tại tiếp diễn, So sánh hơn/nhất & Câu điều kiện loại 1",
+    summary:
+      "Hệ thống kiến thức nền tảng Tiếng Anh 6 chuẩn SGK Global Success (12 Units — Tập 1 & Tập 2): Thì Hiện tại đơn & Hiện tại tiếp diễn, Sở hữu cách ('s), Giới từ chỉ nơi chốn, Danh từ đếm được/không đếm được, Động từ khuyết thiếu (should/might), So sánh hơn – nhất của tính từ và Câu điều kiện loại 1.",
+    keywords: [
+      "tieng anh 6",
+      "english 6",
+      "global success 6",
+      "present simple",
+      "present continuous",
+      "hien tai don",
+      "hien tai tiep dien",
+      "so sanh hon",
+      "so sanh nhat",
+      "conditional type 1",
+      "cau dieu kien loai 1",
+      "countable uncountable",
+    ],
+    formulaHints: [
+      "Hiện tại đơn (Present Simple): S + V(s/es) (he/she/it thêm -s/-es); phủ định don't/doesn't + V-inf. Dấu hiệu: always, usually, often, sometimes, every day",
+      "Hiện tại tiếp diễn (Present Continuous): S + am/is/are + V-ing. Dấu hiệu: now, at the moment, Look!, Listen!",
+      "Câu điều kiện loại 1 (Unit 11 — Our Greener World): If + S + V(hiện tại đơn), S + will/won't + V-inf",
+      "So sánh nhất tính từ ngắn: the + adj-est (the tallest); tính từ dài: the most + adj (the most modern)",
+    ],
+    pitfalls: [
+      "Quên thêm -s/-es cho động từ với chủ ngữ ngôi thứ 3 số ít (He/She/It/Lan) ở thì Hiện tại đơn",
+      "Dùng sai 'will' ngay trong mệnh đề If của Câu điều kiện loại 1 (sai: 'If it will rain' → đúng: 'If it rains')",
+    ],
+    workedExample: {
+      problem:
+        "Chia đúng động từ trong ngoặc: If we (plant) _____ more trees, the air (be) _____ fresher.",
+      steps: [
+        "Nhận diện cấu trúc Câu điều kiện loại 1 diễn tả kết quả có thật trong tương lai (mệnh đề If + Hiện tại đơn, mệnh đề chính + will + V-inf).",
+        "Chủ ngữ 'we' ở Hiện tại đơn giữ nguyên động từ 'plant'; mệnh đề chính dùng 'will be'.",
+      ],
+      finalAnswer: "plant — will be",
+    },
+    faqs: [
+      {
+        q: "Khi nào dùng 'a/an', 'some', 'any' trong Tiếng Anh 6?",
+        a: "'a/an' đi với danh từ đếm được số ít; 'some' dùng trong câu khẳng định và lời mời (Would you like some tea?); 'any' dùng trong câu phủ định và câu hỏi.",
+      },
+    ],
+    driveResources: ENGLISH_THCS_DRIVE_CATALOG["6"].resources,
+    quiz: {
+      question:
+        "Chọn đáp án đúng hoàn thành câu: 'Listen! Someone _____ at the door.'",
+      options: ["is knocking", "knocks", "knocked", "will knock"],
+      correctIndex: 0,
+      explanation:
+        "Dấu hiệu 'Listen!' báo hành động đang xảy ra ngay tại thời điểm nói ⇒ dùng thì Hiện tại tiếp diễn (is knocking).",
+      followUpPrompt:
+        "Tạo giúp mình 10 câu bài tập phân biệt Hiện tại đơn và Hiện tại tiếp diễn kèm giải thích (Tiếng Anh 6 Global Success).",
+    },
+  }),
+
+  new SubjectTopicNode({
+    id: "eng-07-global-success-past-simple-connectors-comparison",
+    subject: "Tiếng Anh",
+    grades: ["7"],
+    title: "Tiếng Anh 7 Global Success: Quá khứ đơn (-ed), So sánh ngang bằng, Liên từ & Đại từ sở hữu",
+    summary:
+      "Trọng tâm Tiếng Anh 7 chuẩn SGK & SBT Global Success (12 Units): Động từ chỉ sở thích, Thì Quá khứ đơn & quy tắc phát âm đuôi -ed (/ɪd/, /t/, /d/), So sánh với like / different from / (not) as...as, Lượng từ (some/a lot of/lots of), Liên từ nhượng bộ (although/though/however), Câu hỏi Yes/No & Đại từ sở hữu (mine/yours/ours).",
+    keywords: [
+      "tieng anh 7",
+      "english 7",
+      "global success 7",
+      "past simple",
+      "qua khu don",
+      "phat am ed",
+      "as as",
+      "different from",
+      "although however",
+      "possessive pronouns",
+      "dai tu so huu",
+      "should shouldnt",
+    ],
+    formulaHints: [
+      "Phát âm đuôi -ed chuẩn: /ɪd/ sau âm /t, d/ (wanted, needed); /t/ sau âm vô thanh /p, k, f, s, ʃ, tʃ/ (watched, washed, stopped); /d/ sau các âm hữu thanh còn lại (played, lived)",
+      "So sánh lớp 7 (Unit 4): S1 + be + (not) as + adj + as + S2; S1 + be + different from + S2",
+      "Although / Though + Mệnh đề (S + V) ↔ However, + Mệnh đề (đứng đầu câu hoặc sau dấu chấm phẩy, luôn có dấu phẩy theo sau)",
+      "Đại từ sở hữu thay thế cho (Tính từ sở hữu + Danh từ): my bike → mine, her book → hers, our school → ours",
+    ],
+    pitfalls: [
+      "Dùng cùng lúc cả 'Although' và 'but' trong một câu tiếng Anh (sai: 'Although it rained, but we went out' → bỏ 'but')",
+      "Nhầm cách phát âm đuôi -ed theo chữ cái thay vì âm cuối (VD: 'laughed' kết thúc bằng âm /f/ nên đọc /t/, không phải /d/)",
+    ],
+    workedExample: {
+      problem:
+        "Viết lại câu không đổi nghĩa dùng 'Although': The film had a silly plot, but many people enjoyed it.",
+      steps: [
+        "Đặt 'Although' lên đầu mệnh đề chỉ sự nhượng bộ ('The film had a silly plot').",
+        "Bỏ từ nối 'but' ở giữa, giữ nguyên dấu phẩy ngăn cách hai mệnh đề.",
+      ],
+      finalAnswer: "Although the film had a silly plot, many people enjoyed it.",
+    },
+    faqs: [
+      {
+        q: "Mẹo nhớ nhanh 3 nhóm phát âm đuôi -ed để không bao giờ mất điểm câu trắc nghiệm?",
+        a: "Nhớ mẹo 2 câu: (1) /ɪd/: 'Tiền Đô' (/t/, /d/); (2) /t/: 'Khi Sang Sông Phải Chờ Thu Phí' (/k, s, ʃ, p, tʃ, θ, f/); còn lại tất cả đọc là /d/.",
+      },
+    ],
+    driveResources: ENGLISH_THCS_DRIVE_CATALOG["7"].resources,
+    quiz: {
+      question:
+        "Từ nào sau đây có phần gạch chân '-ed' phát âm KHÁC với các từ còn lại?",
+      options: ["decided", "watched", "washed", "stopped"],
+      correctIndex: 0,
+      explanation:
+        "'decided' kết thúc bằng âm /d/ nên đọc /ɪd/; ba từ còn lại ('watched', 'washed', 'stopped') đều kết thúc bằng âm vô thanh nên đọc /t/.",
+      followUpPrompt:
+        "Cho mình 10 câu luyện phát âm đuôi -ed và bài tập viết lại câu với Although / However (Tiếng Anh 7 Global Success).",
+    },
+  }),
+
+  new SubjectTopicNode({
+    id: "eng-08-global-success-gerunds-passive-reported-complex",
+    subject: "Tiếng Anh",
+    grades: ["8"],
+    title: "Tiếng Anh 8 Global Success: V-ing/to-V, So sánh trạng từ, Quá khứ tiếp diễn & Câu tường thuật",
+    summary:
+      "Hệ thống ngữ pháp trọng tâm Tiếng Anh 8 Global Success (12 Units): Động từ chỉ sự yêu thích (love/fancy/detest + V-ing), So sánh hơn của trạng từ, Câu ghép & Câu phức với mệnh đề trạng ngữ chỉ thời gian, Thì Quá khứ tiếp diễn (when/while), Câu điều kiện loại 1 với unless và Câu tường thuật (Reported Speech — câu trần thuật & câu hỏi).",
+    keywords: [
+      "tieng anh 8",
+      "english 8",
+      "global success 8",
+      "verbs of liking",
+      "gerund",
+      "comparative adverbs",
+      "past continuous",
+      "qua khu tiep dien",
+      "when while",
+      "reported speech",
+      "cau tuong thuat",
+      "unless",
+    ],
+    formulaHints: [
+      "Quá khứ tiếp diễn + Quá khứ đơn: Hành động đang diễn ra (was/were + V-ing) thì hành động khác xen vào (V-ed/V2) — VD: While I was studying, the power went out",
+      "So sánh hơn của trạng từ: adv ngắn + -er (faster, harder); more + adv dài đuôi -ly (more carefully, more fluently); bất quy tắc: well → better, badly → worse",
+      "Câu tường thuật (Unit 11–12): Lùi 1 thì (Hiện tại đơn → Quá khứ đơn, will → would, can → could) + đổi đại từ + đổi trạng ngữ thời gian/nơi chốn (now → then, today → that day, here → there)",
+      "Unless = If ... not (Unless you hurry, you will miss the bus = If you don't hurry, ...)",
+    ],
+    pitfalls: [
+      "Quên đảo lại trật tự chủ ngữ trước động từ khi chuyển câu hỏi sang Câu tường thuật (sai: 'She asked where did I live' → đúng: 'She asked where I lived')",
+      "Sau 'fancy / detest / enjoy / mind' lại chia 'to-V' thay vì bắt buộc dùng 'V-ing'",
+    ],
+    workedExample: {
+      problem:
+        "Chuyển sang câu tường thuật (Reported Speech): Nam asked Mai: 'Will you join the science club tomorrow?'",
+      steps: [
+        "Đây là câu hỏi Yes/No → dùng từ nối 'if' hoặc 'whether'.",
+        "Đổi trật tự về câu khẳng định (S + V), đổi 'you' → 'she', lùi thì 'will' → 'would', đổi 'tomorrow' → 'the next day / the following day'.",
+      ],
+      finalAnswer:
+        "Nam asked Mai if she would join the science club the next day.",
+    },
+    faqs: [
+      {
+        q: "Khi nào dùng 'when' và khi nào dùng 'while' với thì Quá khứ tiếp diễn?",
+        a: "Sau 'while' hầu như luôn là hành động kéo dài ở Quá khứ tiếp diễn (was/were + V-ing). Sau 'when' thường là hành động ngắn xen vào ở Quá khứ đơn (V2/V-ed), hoặc cả hai hành động ngắn nối tiếp nhau.",
+      },
+    ],
+    driveResources: ENGLISH_THCS_DRIVE_CATALOG["8"].resources,
+    quiz: {
+      question:
+        "Chọn đáp án đúng hoàn thành câu: 'My sister detests _____ up early on Sundays.'",
+      options: ["getting", "to get", "get", "got"],
+      correctIndex: 0,
+      explanation:
+        "Động từ 'detest' (ghét cay ghét đắng) luôn đi với danh động từ V-ing ⇒ 'getting'.",
+      followUpPrompt:
+        "Luyện giúp mình 10 câu chuyển đổi Câu tường thuật (cả câu kể và câu hỏi) chuẩn Tiếng Anh 8 Global Success.",
+    },
+  }),
+
+  new SubjectTopicNode({
+    id: "eng-09-global-success-on-thi-vao-10-grammar-writing",
+    subject: "Tiếng Anh",
+    grades: ["9"],
+    title: "Tiếng Anh 9 Global Success — Ôn thi vào 10: Phrasal Verbs, Wish, Mệnh đề quan hệ & Viết lại câu 9+",
+    summary:
+      "Cẩm nang thực chiến thi vào lớp 10 chuẩn Tiếng Anh 9 Global Success (12 Units): Từ để hỏi + to-V, Cụm động từ (Phrasal Verbs), So sánh kép (The more..., the more...), Câu ước Wish ở hiện tại, Hiện tại hoàn thành, Câu tường thuật nâng cao, Mệnh đề quan hệ xác định & không xác định, Mệnh đề chỉ kết quả/nhượng bộ (so...that / such...that / although / despite) và Đọc hiểu thi vào 10.",
+    keywords: [
+      "tieng anh 9",
+      "english 9",
+      "global success 9",
+      "on thi vao 10 tieng anh",
+      "phrasal verbs",
+      "cum dong tu",
+      "double comparison",
+      "so sanh kep",
+      "wish",
+      "cau uoc",
+      "relative clauses",
+      "menh de quan he",
+      "present perfect",
+      "viet lai cau thi vao 10",
+    ],
+    formulaHints: [
+      "So sánh kép (Unit 2): The + so sánh hơn + S1 + V1, the + so sánh hơn + S2 + V2 (The bigger the city is, the higher the living cost gets)",
+      "Câu ước ở hiện tại (Unit 4): S + wish(es) + S + V(quá khứ đơn) / were (dùng 'were' cho mọi ngôi trong văn viết chuẩn thi vào 10)",
+      "Mệnh đề quan hệ (Unit 9–10): who (người), which (vật), whose + N (sở hữu); KHÔNG dùng 'that' sau dấu phẩy (mệnh đề quan hệ không xác định) hoặc sau giới từ",
+      "Chuyển đổi kinh điển thi vào 10: Although/Though + S + V ↔ Despite / In spite of + V-ing / N-phrase; so + adj/adv + that ↔ such + (a/an) + adj + N + that",
+    ],
+    pitfalls: [
+      "Dùng đại từ quan hệ 'that' ngay sau dấu phẩy trong mệnh đề quan hệ không xác định (sai: 'Ha Noi, that is...' → đúng: 'Ha Noi, which is...')",
+      "Quên đổi 'Although + S + V' thành cụm danh từ/V-ing khi viết lại bằng 'Despite / In spite of'",
+      "Chia sai thì Hiện tại hoàn thành với 'since' (+ mốc thời gian) và 'for' (+ khoảng thời gian)",
+    ],
+    workedExample: {
+      problem:
+        "Viết lại câu chuẩn đề thi vào 10 không đổi nghĩa: Although the traffic was heavy, they arrived at the airport on time. → Despite _____.",
+      steps: [
+        "Cấu trúc 'Despite + Cụm danh từ (adj + N)' không có động từ chia thì.",
+        "Biến mệnh đề 'the traffic was heavy' thành cụm danh từ 'the heavy traffic'.",
+      ],
+      finalAnswer:
+        "Despite the heavy traffic, they arrived at the airport on time.",
+    },
+    faqs: [
+      {
+        q: "Cấu trúc câu nào xuất hiện với tần suất cao nhất trong đề thi Tiếng Anh vào lớp 10 các tỉnh/thành?",
+        a: "Top 6 dạng chắc chắn gặp: (1) Phát âm -ed / -s / nguyên âm & Trọng âm 2–3 âm tiết, (2) Phrasal verbs thông dụng (pass down, get on with, cut down on, turn off...), (3) Câu ước Wish & Câu điều kiện, (4) Mệnh đề quan hệ, (5) Câu tường thuật & So sánh kép, (6) Chuyển đổi Although ↔ Despite và Quá khứ đơn ↔ Hiện tại hoàn thành.",
+      },
+    ],
+    driveResources: ENGLISH_THCS_DRIVE_CATALOG["9"].resources,
+    quiz: {
+      question:
+        "Chọn đáp án đúng: 'The _____ you practice speaking English, the _____ confident you become.'",
+      options: [
+        "more — more",
+        "most — most",
+        "more — most",
+        "much — more",
+      ],
+      correctIndex: 0,
+      explanation:
+        "Cấu trúc So sánh kép (Double Comparison): The + so sánh hơn..., the + so sánh hơn... ⇒ 'The more..., the more...'.",
+      followUpPrompt:
+        "Tạo giúp mình 1 đề luyện thi Tiếng Anh vào lớp 10 (15 câu trọng tâm: Phrasal verbs, Wish, Mệnh đề quan hệ, So sánh kép, Viết lại câu) kèm đáp án và giải thích chi tiết.",
+    },
+  }),
+
   new CourseCatalogNode({
     id: "course-d10-toan-kntt",
     subject: "Toán học",
@@ -3095,11 +3343,12 @@ export function getMcpToolManifest() {
       {
         name: "search_d10_knowledge_mesh",
         description:
-          "Tra cứu nút tri thức chuẩn SGK KNTT (Toán, Lý, Hóa, Tin) và thông tin khóa học chính thức của Điểm 10+.",
+          "Tra cứu nút tri thức chuẩn SGK KNTT (Toán, KHTN, Vật lí, Hóa học, Sinh học, Tin học, Ngữ văn, Tiếng Anh) và thông tin khóa học chính thức của Điểm 10+.",
         endpoint: "/api/knowledge",
         method: "GET",
         parameters: {
-          subject: "Tên môn học (Toán học, Vật lí, Hóa học, Tin học)",
+          subject:
+            "Tên môn học (Toán học, Khoa học tự nhiên, Vật lí, Hóa học, Sinh học, Tin học, Ngữ văn, Tiếng Anh)",
           grade: "Khối lớp từ 6 đến 12",
           kind: "topic | course",
           q: "Từ khóa tìm kiếm",

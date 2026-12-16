@@ -14,7 +14,7 @@ import KnowledgeHubClient, {
 export const metadata: Metadata = {
   title: "Kho Tri Thức SGK Kết Nối Tri Thức (Lớp 6–12) | Điểm 10⁺ Online",
   description:
-    "Tra cứu nhanh công thức Toán, Lý, Hóa, Tin chuẩn SGK Kết Nối Tri Thức lớp 6–12 kèm ví dụ mẫu có lời giải, thử máy tính CAS huy-990 PRO và trắc nghiệm tự chấm.",
+    "Tra cứu nhanh kiến thức chuẩn SGK Kết Nối Tri Thức (Toán, KHTN, Lý, Hóa, Sinh, Tin, Ngữ văn, Tiếng Anh Global Success) lớp 6–12 kèm sách PDF gốc, ví dụ mẫu có lời giải, máy tính CAS huy-990 PRO và trắc nghiệm tự chấm.",
   alternates: {
     canonical: `${SITE_BASE_URL}/tri-thuc`,
   },
