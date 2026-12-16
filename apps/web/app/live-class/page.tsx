@@ -1,17 +1,31 @@
 "use client";
 
 import { JitsiMeeting } from "@jitsi/react-sdk";
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import {
   BookOpen,
   Check,
+  Columns2,
   Link2,
+  Maximize2,
   PhoneCall,
+  Presentation,
   Radio,
   Users,
   Video,
 } from "lucide-react";
+import type { MathBoardDoc } from "./mathBoardEngine";
+
+const MathBoard = dynamic(() => import("./MathBoard"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex-1 min-h-[540px] rounded-2xl bg-slate-800/70 border border-slate-700 flex items-center justify-center text-xs text-slate-300">
+      Đang khởi động Bảng giảng Toán 60FPS...
+    </div>
+  ),
+});
 
 interface ChatItem {
   sender: string;
@@ -67,6 +81,14 @@ export default function LiveClassPage() {
   // - "jitsi": Phòng học lớn dùng @jitsi/react-sdk có sẵn của dự án (30 - 100 học sinh)
   // - "peerjs": Gọi trực tiếp Web-qua-Web 1-1 & Nhóm nhỏ (2 - 6 người) bằng PeerJS
   const [mode, setMode] = useState<"peerjs" | "jitsi">("peerjs");
+  const [boardLayout, setBoardLayout] = useState<"split" | "board" | "video">(
+    "split"
+  );
+  const [isBoardFullscreen, setIsBoardFullscreen] = useState(false);
+  const [incomingBoardDoc, setIncomingBoardDoc] = useState<MathBoardDoc | null>(
+    null
+  );
+  const latestBoardDocRef = useRef<MathBoardDoc | null>(null);
   const [isJoinedJitsi, setIsJoinedJitsi] = useState(false);
 
   const [roomCode, setRoomCode] = useState("TOAN12-THAY-HUY");
@@ -144,6 +166,13 @@ export default function LiveClassPage() {
     };
   }, []);
 
+  // Giữ luồng camera cục bộ khi đổi bố cục (Bảng + Video <-> Chỉ Video)
+  useEffect(() => {
+    if (localVideoRef.current && localStreamRef.current) {
+      localVideoRef.current.srcObject = localStreamRef.current;
+    }
+  }, [boardLayout, inCall, mode]);
+
   const normalizeRoomKey = (raw: string) =>
     raw
       .trim()
@@ -182,6 +211,14 @@ export default function LiveClassPage() {
   const setupDataConnection = (conn: any) => {
     conn.on("open", () => {
       dataConnsRef.current.set(conn.peer, conn);
+      // Gửi ngay bản chụp bảng giảng hiện tại cho học sinh vừa vào lớp
+      if (latestBoardDocRef.current) {
+        try {
+          conn.send({ type: "board_sync", doc: latestBoardDocRef.current });
+        } catch {
+          // ignore
+        }
+      }
     });
     conn.on("data", (data: any) => {
       if (data && data.type === "chat") {
@@ -196,12 +233,28 @@ export default function LiveClassPage() {
             }),
           },
         ]);
+      } else if (data && data.type === "board_sync" && data.doc) {
+        latestBoardDocRef.current = data.doc as MathBoardDoc;
+        setIncomingBoardDoc(data.doc as MathBoardDoc);
       }
     });
     conn.on("close", () => {
       dataConnsRef.current.delete(conn.peer);
     });
   };
+
+  const handleBroadcastBoardDoc = useCallback((nextDoc: MathBoardDoc) => {
+    latestBoardDocRef.current = nextDoc;
+    dataConnsRef.current.forEach((conn) => {
+      if (conn.open) {
+        try {
+          conn.send({ type: "board_sync", doc: nextDoc });
+        } catch {
+          // ignore
+        }
+      }
+    });
+  }, []);
 
   const bindMediaCall = (call: any, defaultName: string) => {
     activeCallsRef.current.set(call.peer, call);
@@ -574,6 +627,51 @@ export default function LiveClassPage() {
             </button>
           </div>
 
+          <div className="flex items-center bg-slate-900/40 p-1 rounded-lg border border-white/20">
+            <button
+              type="button"
+              onClick={() => setBoardLayout("split")}
+              className={
+                "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-bold transition cursor-pointer " +
+                (boardLayout === "split"
+                  ? "bg-amber-400 text-slate-950 shadow-2xs"
+                  : "text-sky-100 hover:text-white")
+              }
+              title="Vừa giảng trên Bảng Toán vừa hiện Video/Chat"
+            >
+              <Columns2 className="w-3.5 h-3.5" />
+              <span>Bảng + Video</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setBoardLayout("board")}
+              className={
+                "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-bold transition cursor-pointer " +
+                (boardLayout === "board"
+                  ? "bg-amber-400 text-slate-950 shadow-2xs"
+                  : "text-sky-100 hover:text-white")
+              }
+              title="Mở rộng Bảng giảng Toán toàn màn hình (dạy chiếu F5)"
+            >
+              <Presentation className="w-3.5 h-3.5" />
+              <span>Chỉ Bảng</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setBoardLayout("video")}
+              className={
+                "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-bold transition cursor-pointer " +
+                (boardLayout === "video"
+                  ? "bg-amber-400 text-slate-950 shadow-2xs"
+                  : "text-sky-100 hover:text-white")
+              }
+              title="Chỉ hiện màn hình Video / Jitsi"
+            >
+              <Video className="w-3.5 h-3.5" />
+              <span>Chỉ Video</span>
+            </button>
+          </div>
+
           <button
             type="button"
             onClick={copyInviteLink}
@@ -710,8 +808,167 @@ export default function LiveClassPage() {
         )}
       </div>
 
-      {/* KHU VỰC HIỂN THỊ CHÍNH */}
-      {mode === "peerjs" ? (
+      {/* KHU VỰC HIỂN THỊ CHÍNH: HỖ TRỢ 3 BỐ CỤC (BẢNG + VIDEO | CHỈ BẢNG F5 | CHỈ VIDEO) */}
+      {boardLayout === "board" ? (
+        <div className="flex-1 p-3 md:p-4 bg-gray-950 flex flex-col">
+          <MathBoard
+            roomTitle={currentClassTitle}
+            isFullscreen={isBoardFullscreen}
+            onToggleFullscreen={() => setIsBoardFullscreen((v) => !v)}
+            onDocChange={handleBroadcastBoardDoc}
+            externalDoc={incomingBoardDoc}
+          />
+        </div>
+      ) : boardLayout === "split" ? (
+        <div className="flex-1 p-3 md:p-4 grid grid-cols-1 xl:grid-cols-12 gap-4 bg-gray-950">
+          {/* BẢNG GIẢNG TOÁN TƯƠNG TÁC CHUẨN Qπote (9/12 CỘT) */}
+          <div className="xl:col-span-9 flex flex-col min-h-[600px]">
+            <MathBoard
+              roomTitle={currentClassTitle}
+              isFullscreen={isBoardFullscreen}
+              onToggleFullscreen={() => setIsBoardFullscreen((v) => !v)}
+              onDocChange={handleBroadcastBoardDoc}
+              externalDoc={incomingBoardDoc}
+            />
+          </div>
+
+          {/* CỘT PHẢI (3/12 CỘT): VIDEO + CHAT (PEERJS HOẶC JITSI THU GỌN) */}
+          <div className="xl:col-span-3 flex flex-col gap-3 min-h-[520px]">
+            {mode === "peerjs" ? (
+              <>
+                {/* Khung Camera nhỏ gọn (tối đa 2 ô xếp dọc) */}
+                <div className="space-y-2.5">
+                  <div className="relative bg-black border border-blue-500/60 rounded-xl overflow-hidden aspect-video flex items-center justify-center shadow">
+                    <video
+                      ref={localVideoRef}
+                      autoPlay
+                      muted
+                      playsInline
+                      className="w-full h-full object-cover"
+                    />
+                    {!inCall && (
+                      <div className="absolute inset-0 flex flex-col items-center justify-center bg-gray-900/90 p-3 text-center">
+                        <p className="text-xs font-bold text-white">
+                          Camera của bạn ({userName})
+                        </p>
+                        <p className="text-[11px] text-gray-400 mt-1">
+                          Bấm <strong>Gọi video</strong> ở trên để kết nối &amp; đồng bộ bảng trực tiếp
+                        </p>
+                      </div>
+                    )}
+                    <div className="absolute bottom-1.5 left-1.5 bg-black/70 px-2 py-0.5 rounded text-[10px] font-bold text-yellow-300">
+                      🟢 {userName} {!micEnabled ? "🔇" : ""}
+                    </div>
+                  </div>
+
+                  {remoteStreams.map((remote) => (
+                    <RemoteVideoTile key={remote.peerId} item={remote} />
+                  ))}
+                </div>
+
+                {/* Khung Chat trực tiếp */}
+                <div className="bg-gray-800 border border-gray-700 rounded-xl flex flex-col flex-1 min-h-[260px]">
+                  <div className="p-2.5 border-b border-gray-700 font-bold text-xs text-blue-300 flex items-center justify-between">
+                    <span>💬 Chat lớp ({remoteStreams.length + 1} người)</span>
+                    <button
+                      type="button"
+                      onClick={() => setIsBoardFullscreen(true)}
+                      className="inline-flex items-center gap-1 text-[10px] text-amber-300 hover:underline cursor-pointer"
+                    >
+                      <Maximize2 className="w-3 h-3" />
+                      <span>Chiếu F5</span>
+                    </button>
+                  </div>
+
+                  <div className="flex-1 p-2.5 overflow-y-auto space-y-2 text-xs max-h-[260px]">
+                    {chatMessages.map((m, i) => (
+                      <div
+                        key={i}
+                        className="bg-gray-900/90 border border-gray-700/70 rounded-lg p-2"
+                      >
+                        <div className="flex justify-between text-[10px] text-yellow-300 font-bold mb-0.5">
+                          <span>{m.sender}</span>
+                          <span className="text-gray-500 font-normal">
+                            {m.time}
+                          </span>
+                        </div>
+                        <div className="text-gray-200 leading-relaxed break-words">
+                          {m.text}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <form
+                    onSubmit={handleSendChat}
+                    className="p-2 border-t border-gray-700 flex gap-1.5"
+                  >
+                    <input
+                      type="text"
+                      value={chatInput}
+                      onChange={(e) => setChatInput(e.target.value)}
+                      placeholder="Trao đổi bài..."
+                      className="flex-1 bg-gray-900 border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500"
+                    />
+                    <button
+                      type="submit"
+                      className="bg-blue-600 hover:bg-blue-500 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition cursor-pointer"
+                    >
+                      Gửi
+                    </button>
+                  </form>
+                </div>
+              </>
+            ) : (
+              /* Jitsi thu gọn bên cột phải song song với Bảng giảng */
+              <div className="flex-1 bg-gray-900 border border-gray-700 rounded-xl overflow-hidden flex flex-col min-h-[540px]">
+                {!isJoinedJitsi ? (
+                  <div className="flex-1 flex flex-col items-center justify-center p-5 text-center space-y-3">
+                    <div className="w-14 h-14 bg-emerald-900/40 text-emerald-400 rounded-full flex items-center justify-center">
+                      <Users className="w-7 h-7" />
+                    </div>
+                    <h3 className="font-bold text-sm text-white">
+                      Phòng Jitsi lớp đông
+                    </h3>
+                    <p className="text-xs text-gray-400">
+                      Bật Jitsi ở cột bên phải để vừa nói chuyện với cả lớp vừa viết bảng Toán bên trái.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setIsJoinedJitsi(true)}
+                      className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs transition cursor-pointer"
+                    >
+                      Tham gia Jitsi ngay
+                    </button>
+                  </div>
+                ) : (
+                  <div className="flex-1 w-full h-full min-h-[540px]">
+                    <JitsiMeeting
+                      domain="meet.jit.si"
+                      roomName={currentJitsiRoomName}
+                      configOverwrite={{
+                        startWithAudioMuted: false,
+                        disableModeratorIndicator: true,
+                        startScreenSharing: false,
+                        enableEmailInStats: false,
+                        prejoinPageEnabled: false,
+                      }}
+                      userInfo={{
+                        displayName: userName,
+                        email: "hocsinh@diem10.edu.vn",
+                      }}
+                      getIFrameRef={(iframeRef) => {
+                        iframeRef.style.height = "100%";
+                        iframeRef.style.width = "100%";
+                      }}
+                    />
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      ) : mode === "peerjs" ? (
         <div className="flex-1 p-4 md:p-6 grid grid-cols-1 lg:grid-cols-4 gap-5 bg-gray-950">
           {/* LƯỚI VIDEO P2P (3 CỘT) */}
           <div className="lg:col-span-3 space-y-4">
