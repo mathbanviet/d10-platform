@@ -73,7 +73,7 @@ export interface BackgroundPreset {
   id: string;
   label: string;
   category: "new" | "pro" | "nature";
-  svgDataUri: string;
+  imageUrl: string;
 }
 
 export interface MakeupPresetMeta {
@@ -87,259 +87,84 @@ export interface MakeupPresetMeta {
   warmthFilter: string;
 }
 
-function encodeSvg(svg: string): string {
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-}
-
-/** 15 phông nền nghệ thuật SVG sắc nét theo 3 chủ đề Google Meet (tải tức thì 0ms, 0 lỗi mạng) */
+/** 12 ảnh nền chụp thực tế HD 16:9 theo 3 chủ đề (Lớp học · Văn phòng · Thiên nhiên), lưu cục bộ không lỗi CORS */
 export const BACKGROUND_PRESETS: BackgroundPreset[] = [
-  // ==================== NHÓM MỚI / GIÁO DỤC ====================
+  // ==================== NHÓM LỚP HỌC & THƯ VIỆN ====================
   {
-    id: "edu-d10-studio",
-    label: "Lớp học Điểm 10⁺",
+    id: "edu-classroom",
+    label: "Lớp học hiện đại",
     category: "new",
-    svgDataUri: encodeSvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
-      <defs>
-        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f2942"/><stop offset="55%" stop-color="#0a4a7a"/><stop offset="100%" stop-color="#0d1b2a"/></linearGradient>
-        <radialGradient id="glow" cx="72%" cy="28%" r="48%"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
-      </defs>
-      <rect width="960" height="540" fill="url(#bg)"/>
-      <rect width="960" height="540" fill="url(#glow)"/>
-      <rect x="64" y="54" width="540" height="310" rx="18" fill="#0b3b2e" stroke="#d97706" stroke-width="10"/>
-      <text x="102" y="130" fill="rgba(255,255,255,0.42)" font-family="Georgia,serif" font-style="italic" font-size="30">y = ax² + bx + c   |   ∫ f(x)dx</text>
-      <text x="102" y="190" fill="rgba(250,204,21,0.45)" font-family="system-ui,sans-serif" font-weight="800" font-size="24">ĐIỂM 10⁺ ONLINE STUDIO</text>
-      <circle cx="485" cy="240" r="68" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2.5"/>
-      <ellipse cx="485" cy="240" rx="68" ry="22" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-dasharray="6 5"/>
-      <rect x="650" y="70" width="250" height="360" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.16)"/>
-      <rect x="676" y="128" width="198" height="10" rx="5" fill="#92400e"/>
-      <rect x="676" y="218" width="198" height="10" rx="5" fill="#92400e"/>
-      <rect x="676" y="308" width="198" height="10" rx="5" fill="#92400e"/>
-      <rect x="690" y="88" width="24" height="40" rx="3" fill="#38bdf8"/><rect x="720" y="96" width="20" height="32" rx="3" fill="#f59e0b"/><rect x="746" y="84" width="26" height="44" rx="3" fill="#ef4444"/><rect x="782" y="92" width="22" height="36" rx="3" fill="#10b981"/>
-      <rect x="0" y="438" width="960" height="102" fill="#1e293b"/>
-    </svg>`),
+    imageUrl: "/live-backgrounds/edu-classroom.jpg",
   },
   {
-    id: "edu-cozy-xmas",
+    id: "edu-library",
+    label: "Thư viện đại học",
+    category: "new",
+    imageUrl: "/live-backgrounds/edu-library.jpg",
+  },
+  {
+    id: "edu-study-bookshelf",
     label: "Phòng đọc ấm áp",
     category: "new",
-    svgDataUri: encodeSvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
-      <defs>
-        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b1d16"/><stop offset="100%" stop-color="#1c0d0a"/></linearGradient>
-        <radialGradient id="lamp" cx="25%" cy="35%" r="55%"><stop offset="0%" stop-color="#fbbf24" stop-opacity="0.5"/><stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
-      </defs>
-      <rect width="960" height="540" fill="url(#wall)"/>
-      <rect width="960" height="540" fill="url(#lamp)"/>
-      <rect x="70" y="60" width="280" height="360" rx="14" fill="#2b140f" stroke="#78350f" stroke-width="5"/>
-      <circle cx="145" cy="145" r="9" fill="#fde047" opacity="0.85"/><circle cx="205" cy="180" r="7" fill="#fb923c" opacity="0.8"/><circle cx="260" cy="135" r="8" fill="#fef08a" opacity="0.9"/>
-      <rect x="640" y="90" width="250" height="320" rx="16" fill="#1f2937" stroke="#b45309" stroke-width="6"/>
-      <circle cx="715" cy="180" r="36" fill="#fcd34d" opacity="0.22"/>
-      <circle cx="810" cy="240" r="24" fill="#f97316" opacity="0.25"/>
-      <rect x="0" y="440" width="960" height="100" fill="#29120c"/>
-    </svg>`),
+    imageUrl: "/live-backgrounds/edu-study-bookshelf.jpg",
   },
   {
-    id: "edu-space-orbit",
-    label: "Trạm vũ trụ",
+    id: "edu-campus",
+    label: "Khuôn viên trường học",
     category: "new",
-    svgDataUri: encodeSvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
-      <defs>
-        <linearGradient id="sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#020617"/><stop offset="65%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
-        <radialGradient id="earth" cx="50%" cy="115%" r="75%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="45%" stop-color="#1d4ed8"/><stop offset="72%" stop-color="#0284c7" stop-opacity="0.4"/><stop offset="100%" stop-color="#020617" stop-opacity="0"/></radialGradient>
-      </defs>
-      <rect width="960" height="540" fill="url(#sp)"/>
-      <circle cx="130" cy="80" r="2" fill="#fff"/><circle cx="280" cy="54" r="1.5" fill="#bae6fd"/><circle cx="670" cy="70" r="2.2" fill="#fff"/><circle cx="840" cy="110" r="1.8" fill="#fde68a"/><circle cx="480" cy="40" r="1.5" fill="#fff"/>
-      <ellipse cx="480" cy="545" rx="560" ry="230" fill="url(#earth)"/>
-      <path d="M 0 0 L 960 0 L 960 540 L 0 540 Z M 85 52 Q 480 18 875 52 L 875 435 Q 480 468 85 435 Z" fill="#1e293b" fill-rule="evenodd" opacity="0.9"/>
-    </svg>`),
-  },
-  {
-    id: "edu-golden-street",
-    label: "Phố cổ nắng chiều",
-    category: "new",
-    svgDataUri: encodeSvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
-      <defs>
-        <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef3c7"/><stop offset="50%" stop-color="#fdba74"/><stop offset="100%" stop-color="#9a3412"/></linearGradient>
-      </defs>
-      <rect width="960" height="540" fill="url(#sun)"/>
-      <polygon points="0,40 310,130 310,540 0,540" fill="#b45309"/>
-      <polygon points="960,40 650,130 650,540 960,540" fill="#92400e"/>
-      <rect x="60" y="180" width="90" height="140" rx="45" fill="#fef3c7" opacity="0.72"/>
-      <rect x="810" y="180" width="90" height="140" rx="45" fill="#fef3c7" opacity="0.65"/>
-      <polygon points="310,410 650,410 960,540 0,540" fill="#78350f"/>
-      <circle cx="480" cy="180" r="85" fill="#fef9c3" opacity="0.55"/>
-    </svg>`),
-  },
-  {
-    id: "edu-piano-lounge",
-    label: "Phòng nhạc ấm cúng",
-    category: "new",
-    svgDataUri: encodeSvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
-      <defs>
-        <linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="60%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
-      </defs>
-      <rect width="960" height="540" fill="url(#pl)"/>
-      <rect x="90" y="70" width="220" height="280" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="4" opacity="0.8"/>
-      <circle cx="200" cy="180" r="65" fill="#fbbf24" opacity="0.22"/>
-      <rect x="610" y="250" width="280" height="180" rx="12" fill="#090d16"/>
-      <rect x="632" y="330" width="236" height="28" rx="4" fill="#f8fafc"/>
-      <rect x="0" y="430" width="960" height="110" fill="#1c1917"/>
-    </svg>`),
+    imageUrl: "/live-backgrounds/edu-campus.jpg",
   },
 
-  // ==================== NHÓM CHUYÊN NGHIỆP ====================
+  // ==================== NHÓM VĂN PHÒNG CHUYÊN NGHIỆP ====================
   {
-    id: "pro-minimal-white",
+    id: "pro-modern-office",
+    label: "Văn phòng hiện đại",
+    category: "pro",
+    imageUrl: "/live-backgrounds/pro-modern-office.jpg",
+  },
+  {
+    id: "pro-minimal-room",
     label: "Studio tối giản",
     category: "pro",
-    svgDataUri: encodeSvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
-      <defs>
-        <linearGradient id="mw" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="55%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#cbd5e1"/></linearGradient>
-      </defs>
-      <rect width="960" height="540" fill="url(#mw)"/>
-      <polygon points="0,0 320,0 240,540 0,540" fill="#ffffff" opacity="0.55"/>
-      <rect x="670" y="74" width="210" height="270" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
-      <circle cx="775" cy="185" r="56" fill="#0ea5e9" opacity="0.18"/>
-      <circle cx="745" cy="225" r="34" fill="#6366f1" opacity="0.16"/>
-      <rect x="0" y="430" width="960" height="110" fill="#d6d3d1"/>
-    </svg>`),
+    imageUrl: "/live-backgrounds/pro-minimal-room.jpg",
   },
   {
-    id: "pro-library",
-    label: "Thư viện tri thức",
+    id: "pro-bookshelf-studio",
+    label: "Phòng làm việc kệ sách",
     category: "pro",
-    svgDataUri: encodeSvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
-      <rect width="960" height="540" fill="#292524"/>
-      <rect x="40" y="30" width="880" height="450" rx="12" fill="#44403c" stroke="#78350f" stroke-width="10"/>
-      <rect x="40" y="135" width="880" height="14" fill="#78350f"/><rect x="40" y="250" width="880" height="14" fill="#78350f"/><rect x="40" y="365" width="880" height="14" fill="#78350f"/>
-      <g opacity="0.9">
-        <rect x="75" y="65" width="28" height="70" rx="3" fill="#0284c7"/><rect x="108" y="75" width="24" height="60" rx="3" fill="#d97706"/><rect x="138" y="60" width="32" height="75" rx="3" fill="#dc2626"/><rect x="176" y="72" width="26" height="63" rx="3" fill="#059669"/><rect x="208" y="66" width="28" height="69" rx="3" fill="#4f46e5"/>
-        <rect x="710" y="68" width="28" height="67" rx="3" fill="#f59e0b"/><rect x="744" y="60" width="32" height="75" rx="3" fill="#0ea5e9"/><rect x="782" y="74" width="24" height="61" rx="3" fill="#10b981"/><rect x="812" y="64" width="34" height="71" rx="3" fill="#e11d48"/>
-        <rect x="85" y="175" width="30" height="75" rx="3" fill="#7c3aed"/><rect x="122" y="185" width="26" height="65" rx="3" fill="#0891b2"/><rect x="730" y="180" width="30" height="70" rx="3" fill="#2563eb"/><rect x="768" y="172" width="28" height="78" rx="3" fill="#ea580c"/>
-      </g>
-    </svg>`),
+    imageUrl: "/live-backgrounds/pro-bookshelf-studio.jpg",
   },
   {
-    id: "pro-wood-office",
-    label: "Văn phòng gỗ sáng",
+    id: "pro-sunlit-lounge",
+    label: "Không gian nắng chiều",
     category: "pro",
-    svgDataUri: encodeSvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
-      <defs>
-        <linearGradient id="wd" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f5e6d3"/><stop offset="50%" stop-color="#e7d2b8"/><stop offset="100%" stop-color="#d6ba96"/></linearGradient>
-      </defs>
-      <rect width="960" height="540" fill="url(#wd)"/>
-      <g stroke="#c4a47c" stroke-width="2" opacity="0.45">
-        <line x1="80" y1="0" x2="80" y2="540"/><line x1="160" y1="0" x2="160" y2="540"/><line x1="240" y1="0" x2="240" y2="540"/><line x1="720" y1="0" x2="720" y2="540"/><line x1="800" y1="0" x2="800" y2="540"/><line x1="880" y1="0" x2="880" y2="540"/>
-      </g>
-      <circle cx="810" cy="290" r="68" fill="#fef3c7" opacity="0.65"/>
-      <ellipse cx="145" cy="370" rx="70" ry="110" fill="#15803d" opacity="0.72"/>
-      <rect x="0" y="440" width="960" height="100" fill="#bfa17a"/>
-    </svg>`),
-  },
-  {
-    id: "pro-skyline-glass",
-    label: "Phòng họp tầng cao",
-    category: "pro",
-    svgDataUri: encodeSvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="60%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient>
-      </defs>
-      <rect width="960" height="540" fill="url(#sky)"/>
-      <rect x="70" y="210" width="95" height="230" fill="#64748b" opacity="0.65"/>
-      <rect x="180" y="150" width="110" height="290" fill="#475569" opacity="0.68"/>
-      <rect x="690" y="170" width="105" height="270" fill="#475569" opacity="0.68"/>
-      <rect x="810" y="220" width="95" height="220" fill="#64748b" opacity="0.65"/>
-      <line x1="320" y1="0" x2="320" y2="440" stroke="#e2e8f0" stroke-width="10"/>
-      <line x1="640" y1="0" x2="640" y2="440" stroke="#e2e8f0" stroke-width="10"/>
-      <rect x="0" y="438" width="960" height="102" fill="#334155"/>
-    </svg>`),
-  },
-  {
-    id: "pro-emerald-mint",
-    label: "Phòng học xanh dịu",
-    category: "pro",
-    svgDataUri: encodeSvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
-      <defs>
-        <linearGradient id="em" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d1fae5"/><stop offset="60%" stop-color="#a7f3d0"/><stop offset="100%" stop-color="#6ee7b7"/></linearGradient>
-      </defs>
-      <rect width="960" height="540" fill="url(#em)"/>
-      <rect x="65" y="65" width="230" height="165" rx="16" fill="#ffffff" opacity="0.72"/>
-      <rect x="675" y="80" width="215" height="260" rx="18" fill="#ffffff" opacity="0.62"/>
-      <circle cx="180" cy="360" r="85" fill="#059669" opacity="0.22"/>
-      <rect x="0" y="445" width="960" height="95" fill="#ecfdf5"/>
-    </svg>`),
+    imageUrl: "/live-backgrounds/pro-sunlit-lounge.jpg",
   },
 
-  // ==================== NHÓM THIÊN NHIÊN ====================
+  // ==================== NHÓM THIÊN NHIÊN THỰC TẾ ====================
   {
-    id: "nat-ocean-sunrise",
+    id: "nat-ocean-coast",
     label: "Bình minh biển xanh",
     category: "nature",
-    svgDataUri: encodeSvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
-      <defs>
-        <linearGradient id="os" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0369a1"/><stop offset="48%" stop-color="#38bdf8"/><stop offset="62%" stop-color="#fde68a"/><stop offset="64%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/></linearGradient>
-      </defs>
-      <rect width="960" height="540" fill="url(#os)"/>
-      <circle cx="720" cy="290" r="64" fill="#fef08a" opacity="0.88"/>
-      <ellipse cx="720" cy="380" rx="140" ry="14" fill="#fef08a" opacity="0.35"/>
-      <path d="M 0 360 Q 240 335 480 360 T 960 355 L 960 540 L 0 540 Z" fill="#075985" opacity="0.42"/>
-    </svg>`),
+    imageUrl: "/live-backgrounds/nat-ocean-coast.jpg",
   },
   {
-    id: "nat-dalat-pine",
-    label: "Rừng thông Đà Lạt",
+    id: "nat-pine-mountain",
+    label: "Đồi thông Đà Lạt",
     category: "nature",
-    svgDataUri: encodeSvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
-      <defs>
-        <linearGradient id="dp" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f766e"/><stop offset="52%" stop-color="#5eead4"/><stop offset="100%" stop-color="#134e4a"/></linearGradient>
-      </defs>
-      <rect width="960" height="540" fill="url(#dp)"/>
-      <path d="M 0 330 Q 260 220 520 310 T 960 270 L 960 540 L 0 540 Z" fill="#115e59" opacity="0.72"/>
-      <path d="M 0 390 Q 320 310 660 390 T 960 360 L 960 540 L 0 540 Z" fill="#042f2e" opacity="0.88"/>
-      <circle cx="240" cy="140" r="52" fill="#f0fdfa" opacity="0.55"/>
-    </svg>`),
+    imageUrl: "/live-backgrounds/nat-pine-mountain.jpg",
   },
   {
     id: "nat-autumn-lake",
     label: "Hồ thu sương sớm",
     category: "nature",
-    svgDataUri: encodeSvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
-      <defs>
-        <linearGradient id="al" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef3c7"/><stop offset="52%" stop-color="#fed7aa"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient>
-      </defs>
-      <rect width="960" height="540" fill="url(#al)"/>
-      <path d="M 0 300 Q 240 240 480 295 T 960 280 L 960 360 L 0 360 Z" fill="#c2410c" opacity="0.55"/>
-      <rect x="0" y="340" width="960" height="200" fill="#64748b" opacity="0.45"/>
-      <ellipse cx="480" cy="340" rx="460" ry="28" fill="#ffffff" opacity="0.38"/>
-    </svg>`),
+    imageUrl: "/live-backgrounds/nat-autumn-lake.jpg",
   },
   {
-    id: "nat-sunset-hills",
-    label: "Hoàng hôn núi đồi",
+    id: "nat-zen-garden",
+    label: "Vườn nhiệt đới xanh",
     category: "nature",
-    svgDataUri: encodeSvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
-      <defs>
-        <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#312e81"/><stop offset="45%" stop-color="#db2777"/><stop offset="75%" stop-color="#fb923c"/><stop offset="100%" stop-color="#451a03"/></linearGradient>
-      </defs>
-      <rect width="960" height="540" fill="url(#sh)"/>
-      <circle cx="480" cy="285" r="78" fill="#fde047" opacity="0.82"/>
-      <path d="M 0 370 Q 220 270 460 360 T 960 320 L 960 540 L 0 540 Z" fill="#4c1d95" opacity="0.65"/>
-      <path d="M 0 430 Q 340 340 680 430 T 960 400 L 960 540 L 0 540 Z" fill="#1e1b4b" opacity="0.88"/>
-    </svg>`),
-  },
-  {
-    id: "nat-sakura-garden",
-    label: "Vườn hoa anh đào",
-    category: "nature",
-    svgDataUri: encodeSvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
-      <defs>
-        <linearGradient id="sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fdf2f8"/><stop offset="55%" stop-color="#fbcfe8"/><stop offset="100%" stop-color="#f9a8d4"/></linearGradient>
-      </defs>
-      <rect width="960" height="540" fill="url(#sk)"/>
-      <circle cx="140" cy="110" r="110" fill="#f472b6" opacity="0.35"/>
-      <circle cx="820" cy="120" r="130" fill="#ec4899" opacity="0.28"/>
-      <circle cx="240" cy="210" r="14" fill="#ffffff" opacity="0.7"/><circle cx="710" cy="190" r="12" fill="#ffffff" opacity="0.7"/><circle cx="640" cy="280" r="10" fill="#f472b6" opacity="0.5"/>
-      <rect x="0" y="430" width="960" height="110" fill="#86efac" opacity="0.45"/>
-    </svg>`),
+    imageUrl: "/live-backgrounds/nat-zen-garden.jpg",
   },
 ];
 
@@ -658,7 +483,7 @@ export class VideoEffectsProcessor {
       const found = BACKGROUND_PRESETS.find(
         (b) => b.id === this.state.backgroundPresetId
       );
-      targetSrc = found?.svgDataUri ?? "";
+      targetSrc = found?.imageUrl ?? "";
     } else if (
       this.state.backgroundMode === "custom" &&
       this.state.customBackgroundUrl
@@ -876,7 +701,16 @@ export class VideoEffectsProcessor {
       } else if (this.state.backgroundMode === "blur-strong") {
         this.drawSourceFitted(ctx, w, h, zoom, "blur(16px) brightness(0.92)");
       } else if (this.bgImage) {
-        ctx.drawImage(this.bgImage, 0, 0, w, h);
+        // Phủ ảnh nền chuẩn object-cover + xóa phông quang học cực nhẹ 1.2px để chủ thể nổi bật tự nhiên
+        const bw = this.bgImage.naturalWidth || w;
+        const bh = this.bgImage.naturalHeight || h;
+        const bScale = Math.max(w / bw, h / bh);
+        const bdw = bw * bScale;
+        const bdh = bh * bScale;
+        ctx.save();
+        ctx.filter = "blur(1.2px)";
+        ctx.drawImage(this.bgImage, (w - bdw) / 2, (h - bdh) / 2, bdw, bdh);
+        ctx.restore();
       } else {
         const grd = ctx.createLinearGradient(0, 0, w, h);
         grd.addColorStop(0, "#0f2942");

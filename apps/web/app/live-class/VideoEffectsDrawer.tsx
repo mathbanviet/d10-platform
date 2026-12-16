@@ -370,9 +370,9 @@ export default function VideoEffectsDrawer({
               </div>
             </div>
 
-            {/* Nhóm Mới / Lớp học */}
+            {/* Nhóm Lớp học & Thư viện */}
             <div className="rounded-xl bg-[#28292c] p-3 space-y-2">
-              <p className="text-[11px] font-bold text-[#e8eaed]">Mới &amp; Lớp học</p>
+              <p className="text-[11px] font-bold text-[#e8eaed]">Lớp học &amp; Thư viện</p>
               <div className="grid grid-cols-4 gap-2">
                 {newBgs.map((bg) => {
                   const active =
@@ -398,7 +398,7 @@ export default function VideoEffectsDrawer({
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={bg.svgDataUri}
+                        src={bg.imageUrl}
                         alt={bg.label}
                         className="w-full h-full object-cover"
                       />
@@ -436,7 +436,7 @@ export default function VideoEffectsDrawer({
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={bg.svgDataUri}
+                        src={bg.imageUrl}
                         alt={bg.label}
                         className="w-full h-full object-cover"
                       />
@@ -474,7 +474,7 @@ export default function VideoEffectsDrawer({
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={bg.svgDataUri}
+                        src={bg.imageUrl}
                         alt={bg.label}
                         className="w-full h-full object-cover"
                       />
