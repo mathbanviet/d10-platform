@@ -492,49 +492,81 @@ export function isVideoEffectsActive(state: VideoEffectsState): boolean {
   );
 }
 
-// Khai báo kiểu nhẹ cho MediaPipe SelfieSegmentation nạp lười từ CDN
-interface SelfieSegResults {
-  segmentationMask: CanvasImageSource;
-  image: CanvasImageSource;
+// ============================================================================
+// GOOGLE MEDIAPIPE TASKS VISION (IMAGE SEGMENTER — LAZY + SHARED CACHE MMP 2.0)
+// Dùng @mediapipe/tasks-vision@1.4.0 + model selfie_segmenter_landscape.tflite
+// để tách người và nền theo xác suất từng pixel (0..1), tự giữ đúng tỉ lệ webcam.
+// ============================================================================
+
+import type {
+  ImageSegmenter as MediaPipeImageSegmenter,
+  ImageSegmenterResult,
+} from "@mediapipe/tasks-vision";
+
+const MEDIAPIPE_WASM_ROOT =
+  "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/wasm";
+
+const SELFIE_MODEL_URLS = [
+  "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter_landscape/float16/latest/selfie_segmenter_landscape.tflite",
+  "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite",
+] as const;
+
+let sharedSegmenterPromise: Promise<MediaPipeImageSegmenter | null> | null =
+  null;
+
+async function getSharedImageSegmenter(
+  onStatus?: (msg: string) => void
+): Promise<MediaPipeImageSegmenter | null> {
+  if (typeof window === "undefined") return null;
+  if (sharedSegmenterPromise) return sharedSegmenterPromise;
+
+  sharedSegmenterPromise = (async () => {
+    try {
+      onStatus?.("Đang tải AI tách nền (~250KB)...");
+      const visionMod = await import("@mediapipe/tasks-vision");
+      const fileset = await visionMod.FilesetResolver.forVisionTasks(
+        MEDIAPIPE_WASM_ROOT
+      );
+
+      for (const modelAssetPath of SELFIE_MODEL_URLS) {
+        for (const delegate of ["GPU", "CPU"] as const) {
+          try {
+            const seg = await visionMod.ImageSegmenter.createFromOptions(
+              fileset,
+              {
+                baseOptions: { modelAssetPath, delegate },
+                runningMode: "VIDEO",
+                outputCategoryMask: false,
+                outputConfidenceMasks: true,
+              }
+            );
+            return seg;
+          } catch {
+            // Tự động thử delegate/model dự phòng (Self-Healing)
+          }
+        }
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  })();
+
+  const result = await sharedSegmenterPromise;
+  if (!result) {
+    // Cho phép thử lại lần sau nếu lần này mất mạng tạm thời
+    sharedSegmenterPromise = null;
+  }
+  return result;
 }
-interface SelfieSegmentationInstance {
-  setOptions: (opts: { modelSelection: number; selfieMode?: boolean }) => void;
-  onResults: (cb: (res: SelfieSegResults) => void) => void;
-  send: (input: { image: HTMLVideoElement }) => Promise<void>;
-  close?: () => Promise<void>;
-}
-type SelfieSegCtor = new (config: {
-  locateFile: (file: string) => string;
-}) => SelfieSegmentationInstance;
 
-let segScriptPromise: Promise<SelfieSegCtor | null> | null = null;
-
-function loadSelfieSegmentationLazy(): Promise<SelfieSegCtor | null> {
-  if (typeof window === "undefined") return Promise.resolve(null);
-  const win = window as unknown as { SelfieSegmentation?: SelfieSegCtor };
-  if (win.SelfieSegmentation) return Promise.resolve(win.SelfieSegmentation);
-  if (segScriptPromise) return segScriptPromise;
-
-  segScriptPromise = new Promise((resolve) => {
-    const script = document.createElement("script");
-    script.src =
-      "https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js";
-    script.async = true;
-    script.crossOrigin = "anonymous";
-    script.onload = () => {
-      const loaded = (window as unknown as { SelfieSegmentation?: SelfieSegCtor })
-        .SelfieSegmentation;
-      resolve(loaded ?? null);
-    };
-    script.onerror = () => resolve(null);
-    document.head.appendChild(script);
-  });
-
-  return segScriptPromise;
+function smoothstep(edge0: number, edge1: number, x: number): number {
+  const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+  return t * t * (3 - 2 * t);
 }
 
 /**
- * Bộ xử lý luồng Video thời gian thực bằng Canvas + AI tách nền Lazy (0đ hạ tầng).
+ * Bộ xử lý luồng Video thời gian thực bằng Canvas + AI tách nền MediaPipe Tasks Vision.
  * Đầu ra là MediaStream sẵn sàng phát trực tiếp lên thẻ <video> lẫn đẩy qua WebRTC PeerJS!
  */
 export class VideoEffectsProcessor {
@@ -545,16 +577,19 @@ export class VideoEffectsProcessor {
   private personCtx: CanvasRenderingContext2D;
   private maskCanvas: HTMLCanvasElement;
   private maskCtx: CanvasRenderingContext2D;
+  private maskImageData: ImageData | null = null;
+  private prevAlpha: Float32Array | null = null;
   private state: VideoEffectsState;
   private bgImage: HTMLImageElement | null = null;
   private bgSrcLoaded = "";
   private rafId: number | null = null;
   private lastTick = 0;
+  private lastSegTimestamp = 0;
   private destroyed = false;
-  private segmenter: SelfieSegmentationInstance | null = null;
+  private segmenter: MediaPipeImageSegmenter | null = null;
   private segInitializing = false;
-  private segBusy = false;
   private hasValidMask = false;
+  private invertSingleMask: boolean | null = null;
   private onStatus?: (msg: string) => void;
 
   public outputStream: MediaStream;
@@ -586,8 +621,8 @@ export class VideoEffectsProcessor {
     this.personCtx = this.personCanvas.getContext("2d")!;
 
     this.maskCanvas = document.createElement("canvas");
-    this.maskCanvas.width = W;
-    this.maskCanvas.height = H;
+    this.maskCanvas.width = 256;
+    this.maskCanvas.height = 144;
     this.maskCtx = this.maskCanvas.getContext("2d")!;
 
     const canvasStream = this.outCanvas.captureStream(24);
@@ -608,6 +643,8 @@ export class VideoEffectsProcessor {
     this.syncBackgroundAsset();
     if (this.needsSegmentation()) {
       void this.ensureSegmenter();
+    } else {
+      this.onStatus?.("");
     }
   }
 
@@ -649,32 +686,119 @@ export class VideoEffectsProcessor {
   private async ensureSegmenter() {
     if (this.segmenter || this.segInitializing || this.destroyed) return;
     this.segInitializing = true;
-    this.onStatus?.("Đang kích hoạt AI tách nền trực tiếp trên máy...");
     try {
-      const Ctor = await loadSelfieSegmentationLazy();
-      if (!Ctor || this.destroyed) {
-        this.onStatus?.("Đang dùng chế độ phông nền mềm (offline)");
+      const seg = await getSharedImageSegmenter(this.onStatus);
+      if (this.destroyed) return;
+      if (!seg) {
+        this.onStatus?.("Không tải được AI tách nền (kiểm tra kết nối mạng)");
         return;
       }
-      const inst = new Ctor({
-        locateFile: (file: string) =>
-          `https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${file}`,
-      });
-      inst.setOptions({ modelSelection: 1 });
-      inst.onResults((res) => {
-        if (this.destroyed) return;
-        const w = this.maskCanvas.width;
-        const h = this.maskCanvas.height;
-        this.maskCtx.clearRect(0, 0, w, h);
-        this.maskCtx.drawImage(res.segmentationMask, 0, 0, w, h);
-        this.hasValidMask = true;
-      });
-      this.segmenter = inst;
-      this.onStatus?.("AI tách nền đang hoạt động (0đ hạ tầng)");
-    } catch {
-      this.onStatus?.("Đang dùng chế độ phông nền mềm");
+      this.segmenter = seg;
+      this.onStatus?.("AI tách nền HD đang hoạt động");
     } finally {
       this.segInitializing = false;
+    }
+  }
+
+  /** Cập nhật mặt nạ tách nền từng pixel (0..1) với làm mượt biên & khử rung thời gian */
+  private updateMaskFromResult(result: ImageSegmenterResult) {
+    const masks = result.confidenceMasks;
+    if (!masks || masks.length === 0) return;
+
+    const labels = this.segmenter?.getLabels?.() ?? [];
+    let personMask = masks[0];
+    let invert = false;
+
+    if (masks.length >= 2) {
+      // Với model 2+ lớp: lớp 0 là background, lớp 1 là person (hoặc lấy 1 - background)
+      const bgIdx = labels.findIndex((l) =>
+        l.toLowerCase().includes("background")
+      );
+      if (bgIdx >= 0 && masks[bgIdx]) {
+        personMask = masks[bgIdx];
+        invert = true;
+      } else {
+        personMask = masks[1] ?? masks[0];
+        invert = false;
+      }
+    } else if (masks.length === 1 && personMask) {
+      const firstLabel = (labels[0] ?? "").toLowerCase();
+      if (firstLabel.includes("background")) {
+        invert = true;
+      } else if (this.invertSingleMask !== null) {
+        invert = this.invertSingleMask;
+      } else {
+        // Tự kiểm chứng trên frame đầu: vùng giữa (người) phải có xác suất lớn hơn 2 góc trên (nền)
+        const probe = personMask.getAsFloat32Array();
+        const mw = personMask.width;
+        const mh = personMask.height;
+        let centerSum = 0;
+        let centerCnt = 0;
+        let cornerSum = 0;
+        let cornerCnt = 0;
+        for (let y = 0; y < mh; y += 4) {
+          for (let x = 0; x < mw; x += 4) {
+            const v = probe[y * mw + x] ?? 0;
+            if (x > mw * 0.35 && x < mw * 0.65 && y > mh * 0.4 && y < mh * 0.85) {
+              centerSum += v;
+              centerCnt++;
+            } else if (y < mh * 0.22 && (x < mw * 0.16 || x > mw * 0.84)) {
+              cornerSum += v;
+              cornerCnt++;
+            }
+          }
+        }
+        const cAvg = centerCnt ? centerSum / centerCnt : 0.5;
+        const kAvg = cornerCnt ? cornerSum / cornerCnt : 0.5;
+        this.invertSingleMask = cAvg < kAvg - 0.18;
+        invert = this.invertSingleMask;
+      }
+    }
+
+    if (!personMask) return;
+
+    const mw = personMask.width;
+    const mh = personMask.height;
+    const rawFloats = personMask.getAsFloat32Array();
+    const total = mw * mh;
+
+    if (
+      this.maskCanvas.width !== mw ||
+      this.maskCanvas.height !== mh ||
+      !this.maskImageData ||
+      !this.prevAlpha ||
+      this.prevAlpha.length !== total
+    ) {
+      this.maskCanvas.width = mw;
+      this.maskCanvas.height = mh;
+      this.maskImageData = this.maskCtx.createImageData(mw, mh);
+      this.prevAlpha = new Float32Array(total);
+    }
+
+    const data = this.maskImageData.data;
+    const prev = this.prevAlpha;
+
+    for (let i = 0; i < total; i++) {
+      const rawVal = rawFloats[i] ?? 0;
+      const personProb = invert ? 1 - rawVal : rawVal;
+      // Smoothstep mềm biên tóc & bờ vai, giữ gọn chủ thể không lẹm nền
+      const targetAlpha = smoothstep(0.32, 0.72, personProb);
+      const smoothed = this.hasValidMask
+        ? (prev[i] ?? targetAlpha) * 0.28 + targetAlpha * 0.72
+        : targetAlpha;
+      prev[i] = smoothed;
+
+      const idx = i * 4;
+      data[idx] = 255;
+      data[idx + 1] = 255;
+      data[idx + 2] = 255;
+      data[idx + 3] = Math.round(smoothed * 255);
+    }
+
+    this.maskCtx.putImageData(this.maskImageData, 0, 0);
+    if (!this.hasValidMask) {
+      this.hasValidMask = true;
+      this.onStatus?.("AI tách nền HD đang hoạt động");
     }
   }
 
@@ -701,13 +825,8 @@ export class VideoEffectsProcessor {
     return parts.length > 0 ? parts.join(" ") : "none";
   }
 
-  private drawSourceFitted(
-    ctx: CanvasRenderingContext2D,
-    w: number,
-    h: number,
-    zoom: number,
-    extraFilter = ""
-  ) {
+  /** Tính hình chữ nhật phủ (object-cover) dùng chung cho CẢ video gốc lẫn mặt nạ AI để khớp 100% từng pixel */
+  private computeFitRect(w: number, h: number, zoom: number) {
     const vw = this.sourceVideo.videoWidth || w;
     const vh = this.sourceVideo.videoHeight || h;
     const baseScale = Math.max(w / vw, h / vh) * zoom;
@@ -715,7 +834,17 @@ export class VideoEffectsProcessor {
     const dh = vh * baseScale;
     const dx = (w - dw) / 2;
     const dy = (h - dh) / 2;
+    return { dx, dy, dw, dh };
+  }
 
+  private drawSourceFitted(
+    ctx: CanvasRenderingContext2D,
+    w: number,
+    h: number,
+    zoom: number,
+    extraFilter = ""
+  ) {
+    const { dx, dy, dw, dh } = this.computeFitRect(w, h, zoom);
     ctx.save();
     if (extraFilter) ctx.filter = extraFilter;
     ctx.drawImage(this.sourceVideo, dx, dy, dw, dh);
@@ -735,12 +864,13 @@ export class VideoEffectsProcessor {
 
     const zoom = this.state.autoFrame ? 1.16 : 1.0;
     const toneFilter = this.buildCssFilterString();
+    const fit = this.computeFitRect(w, h, zoom);
 
-    // 1. Vẽ lớp NỀN (nếu có chọn làm mờ hoặc phông nền ảo)
-    if (this.state.backgroundMode === "none") {
+    // 1. Vẽ lớp NỀN + CHỦ THỂ (chỉ tách nền khi mặt nạ AI thật đã sẵn sàng — không cắt mờ mặt bằng hình bầu dục)
+    if (this.state.backgroundMode === "none" || !this.hasValidMask) {
       this.drawSourceFitted(ctx, w, h, zoom, toneFilter);
     } else {
-      // Vẽ background phía sau trước
+      // Vẽ lớp hậu cảnh phía sau trước
       if (this.state.backgroundMode === "blur-light") {
         this.drawSourceFitted(ctx, w, h, zoom, "blur(7px) brightness(0.96)");
       } else if (this.state.backgroundMode === "blur-strong") {
@@ -755,37 +885,14 @@ export class VideoEffectsProcessor {
         ctx.fillRect(0, 0, w, h);
       }
 
-      // Cắt chủ thể (người gọi) bằng mặt nạ AI MediaPipe (hoặc mặt nạ bầu dục mềm khi đang nạp)
+      // Cắt chủ thể bằng đúng hình chữ nhật fit (khớp tỉ lệ 4:3 hoặc 16:9 chính xác tuyệt đối!)
       const pCtx = this.personCtx;
       pCtx.clearRect(0, 0, w, h);
       pCtx.save();
       pCtx.globalCompositeOperation = "source-over";
-      if (this.hasValidMask) {
-        pCtx.filter = "blur(1.5px)";
-        if (zoom > 1) {
-          const dw = w * zoom;
-          const dh = h * zoom;
-          pCtx.drawImage(this.maskCanvas, (w - dw) / 2, (h - dh) / 2, dw, dh);
-        } else {
-          pCtx.drawImage(this.maskCanvas, 0, 0, w, h);
-        }
-        pCtx.filter = "none";
-      } else {
-        // Mặt nạ chân dung mềm dự phòng trong 1 giây đầu khi AI đang nạp
-        const rg = pCtx.createRadialGradient(
-          w * 0.5,
-          h * 0.52,
-          h * 0.18,
-          w * 0.5,
-          h * 0.54,
-          h * 0.52
-        );
-        rg.addColorStop(0, "rgba(255,255,255,1)");
-        rg.addColorStop(0.72, "rgba(255,255,255,0.92)");
-        rg.addColorStop(1, "rgba(255,255,255,0)");
-        pCtx.fillStyle = rg;
-        pCtx.fillRect(0, 0, w, h);
-      }
+      pCtx.filter = "blur(1.2px)";
+      pCtx.drawImage(this.maskCanvas, fit.dx, fit.dy, fit.dw, fit.dh);
+      pCtx.filter = "none";
       pCtx.globalCompositeOperation = "source-in";
       this.drawSourceFitted(pCtx, w, h, zoom, toneFilter);
       pCtx.restore();
@@ -795,7 +902,10 @@ export class VideoEffectsProcessor {
 
     // 2. Cải thiện chân dung / Làm mịn da (Dual-pass Soft Glow chuyên nghiệp)
     if (this.state.portraitRetouch) {
-      const alpha = Math.max(0.08, Math.min(0.42, (this.state.retouchLevel / 100) * 0.36));
+      const alpha = Math.max(
+        0.08,
+        Math.min(0.42, (this.state.retouchLevel / 100) * 0.36)
+      );
       ctx.save();
       ctx.globalAlpha = alpha;
       ctx.globalCompositeOperation = "soft-light";
@@ -876,7 +986,6 @@ export class VideoEffectsProcessor {
 
     ctx.save();
     if (acc === "vtv-frame") {
-      // Thanh chạy chữ bản tin lớp học chuyên nghiệp
       ctx.fillStyle = "rgba(15, 23, 42, 0.82)";
       ctx.fillRect(16, h - 52, w - 32, 34);
       ctx.fillStyle = "#e11d48";
@@ -923,16 +1032,18 @@ export class VideoEffectsProcessor {
       if (
         this.needsSegmentation() &&
         this.segmenter &&
-        !this.segBusy &&
-        this.sourceVideo.readyState >= 2
+        this.sourceVideo.readyState >= 2 &&
+        this.sourceVideo.videoWidth > 0
       ) {
-        this.segBusy = true;
-        void this.segmenter
-          .send({ image: this.sourceVideo })
-          .catch(() => {})
-          .finally(() => {
-            this.segBusy = false;
+        const ts = Math.max(this.lastSegTimestamp + 1, Math.round(now));
+        this.lastSegTimestamp = ts;
+        try {
+          this.segmenter.segmentForVideo(this.sourceVideo, ts, (res) => {
+            this.updateMaskFromResult(res);
           });
+        } catch {
+          // Bỏ qua frame lỗi đơn lẻ, giữ nguyên mặt nạ gần nhất
+        }
       }
 
       this.renderFrame();
@@ -947,9 +1058,7 @@ export class VideoEffectsProcessor {
       this.rafId = null;
     }
     this.outputStream.getVideoTracks().forEach((t) => t.stop());
-    if (this.segmenter?.close) {
-      void this.segmenter.close().catch(() => {});
-    }
+    // Không close shared segmenter để tái sử dụng tức thì 0ms khi bật lại hiệu ứng!
     this.segmenter = null;
   }
 }
