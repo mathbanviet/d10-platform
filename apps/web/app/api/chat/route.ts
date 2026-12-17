@@ -482,13 +482,23 @@ export async function POST(req: Request) {
       attachments?: IncomingAttachment[];
       toolMode?: IncomingToolMode;
       thinkingMode?: boolean;
+      thinkingLevel?: "minimal" | "low" | "medium" | "high";
       personalMemory?: IncomingPersonalMemory;
       history?: IncomingHistoryItem[];
     };
     const { message, grade, subject, model } = body;
     const toolMode: IncomingToolMode =
       body.toolMode && body.toolMode !== "none" ? body.toolMode : "none";
-    const thinkingMode = Boolean(body.thinkingMode);
+    const thinkingLevel =
+      body.thinkingLevel === "minimal" ||
+      body.thinkingLevel === "low" ||
+      body.thinkingLevel === "medium" ||
+      body.thinkingLevel === "high"
+        ? body.thinkingLevel
+        : body.thinkingMode
+          ? "high"
+          : "medium";
+    const thinkingMode = Boolean(body.thinkingMode) || thinkingLevel === "high";
     const rawHistory = Array.isArray(body.history)
       ? body.history.slice(-6).filter((h) => h && typeof h.text === "string" && h.text.trim())
       : [];
@@ -521,8 +531,27 @@ export async function POST(req: Request) {
 
     const activeSubject = detectSubjectNode(cleanMsg, subject, grade);
     const activeGrade = String(grade || "Lớp 9").trim();
-    const requestedModel =
-      thinkingMode || toolMode === "deep_research"
+    const isAutoModel = !model || model === "auto";
+    const autoPickedModel = (() => {
+      if (toolMode === "deep_research") return "gemini-4-carbon";
+      if (thinkingLevel === "high") return "gemini-4-carbon";
+      if (
+        activeGrade === "Giáo sư" ||
+        /(chứng minh|vận dụng cao|olympic|lập trình|thuật toán|kiến trúc|tối ưu|phân tích chuyên sâu|so sánh chi tiết)/i.test(
+          cleanMsg
+        ) ||
+        cleanMsg.length > 260
+      ) {
+        return "gemini-4-neon";
+      }
+      if (thinkingLevel === "minimal" && !hasAttachments && cleanMsg.length < 90) {
+        return "gemini-3.5-flash-lite";
+      }
+      return "gemini-4-hydrogen";
+    })();
+    const requestedModel = isAutoModel
+      ? autoPickedModel
+      : toolMode === "deep_research"
         ? "gemini-4-carbon"
         : normalizeRequestedModel(model);
     const forceWebSearch =
@@ -750,6 +779,7 @@ export async function POST(req: Request) {
             forceWebSearch || (isRealtimeQuery && !realtimeDataBlock)
               ? [true, false]
               : [false];
+          const supportsThinkingConfig = /^gemini-4-/i.test(modelName);
 
           for (const useGoogleSearchTool of attemptConfigs) {
             try {
@@ -758,6 +788,9 @@ export async function POST(req: Request) {
                 input: geminiInput,
                 system_instruction: dynamicQuantumPrompt,
                 store: false,
+                ...(supportsThinkingConfig
+                  ? { generation_config: { thinking_level: thinkingLevel } }
+                  : {}),
                 ...(useGoogleSearchTool
                   ? { tools: [{ type: "google_search" as const }] }
                   : {}),
@@ -770,6 +803,7 @@ export async function POST(req: Request) {
                   reply: replyText,
                   usedModel:
                     modelName +
+                    (thinkingLevel === "high" ? " • Tư duy cao" : "") +
                     (geminiBinaryParts.length > 0 ? " • Vision/File" : "") +
                     (realtimeDataBlock || useGoogleSearchTool
                       ? " 🌐 Live Web"

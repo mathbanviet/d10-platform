@@ -21,6 +21,11 @@ import {
 import GenerativeCards from "./GenerativeCards";
 import IChatSidebar from "./IChatSidebar";
 import IChatToolMenu from "./IChatToolMenu";
+import IChatModelPicker, {
+  MODEL_OPTIONS,
+  type IChatModelId,
+  type IChatThinkingLevel,
+} from "./IChatModelPicker";
 import IChatCanvasPane from "./IChatCanvasPane";
 import { MusicPlayerCard, VideoStoryboardCard } from "./IChatMediaPlayers";
 import {
@@ -627,7 +632,8 @@ export default function IChatPage() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [activeTool, setActiveTool] = useState<IChatToolMode>("none");
-  const [thinkingMode, setThinkingMode] = useState(false);
+  const [thinkingLevel, setThinkingLevel] = useState<IChatThinkingLevel>("medium");
+  const thinkingMode = thinkingLevel === "high";
   const [toolMenuOpen, setToolMenuOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [canvasDoc, setCanvasDoc] = useState<CanvasDocument | null>(null);
@@ -642,7 +648,7 @@ export default function IChatPage() {
   const [attachments, setAttachments] = useState<IChatAttachment[]>([]);
   const [attachNotice, setAttachNotice] = useState<string>("");
   const [isDraggingOver, setIsDraggingOver] = useState(false);
-  const [selectedModel, setSelectedModel] = useState("gemini-4-hydrogen");
+  const [selectedModel, setSelectedModel] = useState<IChatModelId>("auto");
   const [selectedSubject, setSelectedSubject] = useState("auto");
   const [selectedGrade, setSelectedGrade] = useState("Lớp 9");
   const [, setKatexTick] = useState(0);
@@ -2346,9 +2352,10 @@ export default function IChatPage() {
           message: userMsg,
           grade: selectedGrade,
           subject: selectedSubject,
-          model: thinkingMode ? "gemini-4-carbon" : selectedModel,
+          model: selectedModel,
           toolMode: apiToolMode,
           thinkingMode,
+          thinkingLevel,
           personalMemory: memory,
           history: recentHistory,
           attachments:
@@ -2590,7 +2597,7 @@ export default function IChatPage() {
               </div>
             </div>
 
-            {/* BỘ ĐIỀU KHIỂN KHỐI LỚP & MODEL */}
+            {/* BỘ ĐIỀU KHIỂN KHỐI LỚP & NHÃN MÔ HÌNH ĐANG DÙNG */}
             <div className="flex flex-wrap items-center gap-2">
               <div className="flex items-center bg-white/15 hover:bg-white/25 border border-white/25 rounded-lg px-2.5 py-1.5 transition">
                 <span className="text-[11px] text-sky-100 mr-1.5 font-medium">Khối:</span>
@@ -2608,21 +2615,13 @@ export default function IChatPage() {
                 </select>
               </div>
 
-              <select
-                value={thinkingMode ? "gemini-4-carbon" : selectedModel}
-                onChange={(e) => {
-                  const val = e.target.value;
-                  setSelectedModel(val);
-                  setThinkingMode(val === "gemini-4-carbon");
-                }}
-                title="Chọn cấp độ tư duy Gemini"
-                className="bg-[#004a7c] hover:bg-[#003b63] text-white text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-white/25 focus:outline-none cursor-pointer"
-              >
-                <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Siêu tốc)</option>
-                <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (Toàn diện)</option>
-                <option value="gemini-4-neon">Gemini 4 Neon (Thông minh nhanh)</option>
-                <option value="gemini-4-carbon">Gemini 4 Carbon (Suy luận sâu)</option>
-              </select>
+              <span className="hidden sm:inline-flex items-center gap-1.5 bg-[#004a7c]/90 text-sky-100 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border border-white/20">
+                <span>
+                  {MODEL_OPTIONS.find((m) => m.id === selectedModel)?.shortName ||
+                    "Tự động"}
+                  {thinkingLevel === "high" ? " • Tư duy cao" : ""}
+                </span>
+              </span>
             </div>
           </div>
 
@@ -2932,7 +2931,9 @@ export default function IChatPage() {
                 onOpenNotebooks={() => setActiveModal("notebooks")}
                 onOpenCodeImport={() => setActiveModal("code")}
                 onSelectTool={(tool) => setActiveTool(tool)}
-                onToggleThinking={() => setThinkingMode((v) => !v)}
+                onToggleThinking={() =>
+                  setThinkingLevel((lvl) => (lvl === "high" ? "medium" : "high"))
+                }
                 onToggleMemory={() => {
                   setMemory((prev) => {
                     const next = { ...prev, enabled: !prev.enabled };
@@ -2967,11 +2968,11 @@ export default function IChatPage() {
                   {thinkingMode && (
                     <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 text-amber-800 px-2.5 py-0.5 text-[11px] font-bold">
                       <Brain className="w-3.5 h-3.5" />
-                      <span>Suy luận sâu (Think)</span>
+                      <span>Tư duy cao (Think)</span>
                       <button
                         type="button"
-                        onClick={() => setThinkingMode(false)}
-                        title="Tắt Suy luận sâu"
+                        onClick={() => setThinkingLevel("medium")}
+                        title="Đưa cấp độ tư duy về Trung bình"
                         className="hover:opacity-70 cursor-pointer"
                       >
                         <X className="w-3 h-3" />
@@ -3019,21 +3020,14 @@ export default function IChatPage() {
                   className="flex-1 min-w-0 max-h-32 bg-transparent px-2 py-1.5 text-sm md:text-[15px] text-slate-800 focus:outline-none resize-none leading-relaxed"
                 />
 
-                {/* Nút Think giống ChatGPT */}
-                <button
-                  type="button"
-                  onClick={() => setThinkingMode((v) => !v)}
-                  title="Bật/tắt Suy luận sâu (Gemini 4 Carbon)"
-                  className={
-                    "hidden sm:inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-bold border transition shrink-0 cursor-pointer " +
-                    (thinkingMode
-                      ? "bg-amber-50 border-amber-400 text-amber-800"
-                      : "bg-white border-slate-200 text-slate-600 hover:border-amber-400 hover:text-amber-700")
-                  }
-                >
-                  <Brain className="w-3.5 h-3.5" />
-                  <span>Think</span>
-                </button>
+                {/* Nút thả chọn mô hình & Cấp độ tư duy kiểu Google Gemini + Grok */}
+                <IChatModelPicker
+                  model={selectedModel}
+                  thinkingLevel={thinkingLevel}
+                  onChangeModel={setSelectedModel}
+                  onChangeThinkingLevel={setThinkingLevel}
+                  disabled={loading}
+                />
 
                 {/* Nút Micro nhận diện giọng nói tiếng Việt */}
                 <button
