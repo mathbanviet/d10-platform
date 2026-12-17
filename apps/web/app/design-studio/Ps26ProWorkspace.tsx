@@ -44,6 +44,7 @@ import {
   ZoomOut,
 } from "lucide-react";
 import type { DesignAiAction } from "../api/design-ai/route";
+import type { DecomposedTextBlock } from "../api/design-ai/vision/route";
 import DesignAiCopilotPanel from "./DesignAiCopilotPanel";
 import Ps26Modals, { type Ps26ModalKind } from "./Ps26Modals";
 import Ps26RightSidebar from "./Ps26RightSidebar";
@@ -52,17 +53,21 @@ import {
   applyPixelFilterToLayer,
   applySelectionMaskGuard,
   buildCompositeCanvas,
+  buildGenerativeFillPayload,
+  buildOutpaintExpandedDoc,
   captureHistoryItem,
   cloneCanvas,
   cloneStampDab,
   combineSelectionMasks,
   compositePs26Doc,
   computeRgbHistogram,
+  contentAwareEraseSelection,
   copySelectionToNewLayer,
   createBlankCanvas,
   createColorRangeSelection,
   createLassoSelection,
   createMagicWandSelection,
+  createMaskedGenFillLayer,
   createNewPs26Doc,
   createPs26Id,
   createRectSelection,
@@ -74,6 +79,7 @@ import {
   exportPs26Doc,
   floodFillOnLayer,
   importFileToPs26Doc,
+  inpaintRectOnCanvas,
   invertPs26Selection,
   localBlurDab,
   modifySelectionMask,
@@ -183,11 +189,13 @@ export default function Ps26ProWorkspace({
   const [showGuides, setShowGuides] = useState(true);
   const [quickMaskMode, setQuickMaskMode] = useState(false);
 
-  // Giai đoạn 1 AI-Native: AI Copilot + So sánh Trước/Sau (Split View)
+  // Giai đoạn 1 & 2 AI-Native: AI Copilot + Split View + Contextual Generative Fill
   const [showAiCopilot, setShowAiCopilot] = useState(false);
   const [splitCompare, setSplitCompare] = useState(false);
   const [splitPercent, setSplitPercent] = useState(50);
   const [beforeCompareUrl, setBeforeCompareUrl] = useState<string | null>(null);
+  const [genFillPrompt, setGenFillPrompt] = useState("");
+  const [genFillBusy, setGenFillBusy] = useState(false);
 
   // Tùy chọn công cụ Options Bar chuẩn CS6
   const [fgColor, setFgColor] = useState("#085dc6");
@@ -804,6 +812,328 @@ export default function Ps26ProWorkspace({
       img.src = res.dataUrl;
     } else {
       setStatusMsg(res.message);
+    }
+  };
+
+  const readSavedByok = (): { byokProvider: "auto" | "gemini" | "openai"; byokKey: string } => {
+    try {
+      const raw = window.localStorage.getItem("d10_design_ai_byok_v1");
+      if (raw) {
+        const p = JSON.parse(raw) as { provider?: string; apiKey?: string };
+        if (p.provider === "gemini" || p.provider === "openai") {
+          return { byokProvider: p.provider, byokKey: p.apiKey || "" };
+        }
+      }
+    } catch {
+      // ignore
+    }
+    return { byokProvider: "auto", byokKey: "" };
+  };
+
+  /** Content-Aware Erase 0đ cục bộ trên vùng chọn Marching Ants (tạo Layer mới không phá hủy ảnh gốc!) */
+  const handleContentAwareErase = () => {
+    if (!activeDoc || !activeDoc.selection || !activeLayer) return;
+    const baseCopy = cloneCanvas(activeLayer.canvas);
+    const tempLayer: Ps26Layer = {
+      ...activeLayer,
+      id: createPs26Id("inpaint"),
+      name: `Xóa vật thể (0đ)`,
+      canvas: baseCopy,
+      maskCanvas: undefined,
+      maskEnabled: false,
+    };
+    const ok = contentAwareEraseSelection(
+      tempLayer,
+      activeDoc.selection,
+      activeDoc.width,
+      activeDoc.height
+    );
+    if (!ok) {
+      setStatusMsg("Không có điểm ảnh nào nằm trong vùng chọn.");
+      return;
+    }
+    updateActiveDoc((d) =>
+      pushHistory(
+        {
+          ...d,
+          layers: [...d.layers, tempLayer],
+          activeLayerId: tempLayer.id,
+          selection: null,
+        },
+        "Xóa vật thể Content-Aware (0đ)"
+      )
+    );
+    setRenderTick((t) => t + 1);
+    setStatusMsg("✨ Content-Aware 0đ đã xóa vật thể và lấp nền liền mạch trên Layer mới!");
+  };
+
+  /** AI Generative Fill (Gemini Nano Banana + BYOK -> Layer mới có Layer Mask mềm, tự fallback 0đ khi xóa vật thể) */
+  const handleGenerativeFill = async () => {
+    if (!activeDoc || !activeDoc.selection || genFillBusy) return;
+    const prompt = genFillPrompt.trim();
+    setGenFillBusy(true);
+    setBusyMsg(
+      prompt
+        ? `✨ AI Generative Fill đang tạo "${prompt}" trong vùng chọn...`
+        : "✨ AI Generative Fill đang xóa vật thể & lấp đầy hậu cảnh..."
+    );
+
+    try {
+      const payload = buildGenerativeFillPayload(activeDoc, activeDoc.selection);
+      const byok = readSavedByok();
+      const res = await fetch("/api/design-ai/vision", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          task: "generative-fill",
+          imageBase64: payload.base64,
+          mimeType: payload.mimeType,
+          selectionDesc: payload.selectionDesc,
+          prompt,
+          ...byok,
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        imageDataUrl?: string;
+        usedModel?: string;
+        fallbackLocal?: boolean;
+        error?: string;
+      };
+
+      if (data.ok && data.imageDataUrl) {
+        const genLayer = await createMaskedGenFillLayer(
+          activeDoc,
+          data.imageDataUrl,
+          activeDoc.selection,
+          prompt || "Xóa vật thể"
+        );
+        updateActiveDoc((d) =>
+          pushHistory(
+            {
+              ...d,
+              layers: [...d.layers, genLayer],
+              activeLayerId: genLayer.id,
+              selection: null,
+            },
+            `AI Generative Fill (${data.usedModel ?? "AI"})`
+          )
+        );
+        setGenFillPrompt("");
+        setRenderTick((t) => t + 1);
+        setStatusMsg(
+          `✨ AI Generative Fill (${data.usedModel}) hoàn tất — tạo Layer mới kèm Layer Mask mềm!`
+        );
+      } else if (data.fallbackLocal && (!prompt || /(xóa|xoa|remove|erase)/i.test(prompt))) {
+        handleContentAwareErase();
+        setStatusMsg(
+          "⚡ AI đám mây tạm bận — đã tự động chuyển sang xóa vật thể Content-Aware 0đ cục bộ!"
+        );
+      } else {
+        setStatusMsg(
+          data.error || "Chưa tạo được ảnh AI — hãy thử lại hoặc dùng nút Xóa vật thể 0đ."
+        );
+      }
+    } catch {
+      setStatusMsg("Lỗi kết nối tới /api/design-ai/vision.");
+    } finally {
+      setGenFillBusy(false);
+      setBusyMsg(null);
+    }
+  };
+
+  /** AI Outpaint: Mở rộng khung ảnh 4 hướng (+16% mỗi cạnh) */
+  const handleAiOutpaint = async () => {
+    if (!activeDoc || genFillBusy) return;
+    setGenFillBusy(true);
+    setBusyMsg("✨ AI Outpaint đang mở rộng khung ảnh 4 hướng...");
+
+    const { expandedDoc, previewBase64 } = buildOutpaintExpandedDoc(activeDoc, 0.16);
+    try {
+      const byok = readSavedByok();
+      const res = await fetch("/api/design-ai/vision", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          task: "outpaint",
+          imageBase64: previewBase64,
+          mimeType: "image/jpeg",
+          prompt: "Mở rộng bối cảnh xung quanh thật tự nhiên, khớp ánh sáng và phối cảnh ảnh gốc",
+          ...byok,
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        imageDataUrl?: string;
+        usedModel?: string;
+      };
+
+      if (data.ok && data.imageDataUrl && expandedDoc.layers[0]) {
+        const img = new Image();
+        await new Promise<void>((resolve, reject) => {
+          img.onload = () => resolve();
+          img.onerror = () => reject(new Error("img"));
+          img.src = data.imageDataUrl!;
+        });
+        const bgCtx = expandedDoc.layers[0].canvas.getContext("2d");
+        bgCtx?.drawImage(img, 0, 0, expandedDoc.width, expandedDoc.height);
+        expandedDoc.layers[0].name = `AI Outpaint (${data.usedModel ?? "AI"})`;
+        updateActiveDoc(() => pushHistory(expandedDoc, "AI Outpaint 4 hướng"));
+        setRenderTick((t) => t + 1);
+        setTimeout(() => fitZoom(expandedDoc.width, expandedDoc.height), 40);
+        setStatusMsg(`✨ AI Outpaint (${data.usedModel}) đã mở rộng ảnh lên ${expandedDoc.width}×${expandedDoc.height} px!`);
+      } else {
+        // Fallback cục bộ 0đ giữ nguyên khung mở rộng mềm mượt
+        updateActiveDoc(() => pushHistory(expandedDoc, "Outpaint mở rộng khung (0đ)"));
+        setRenderTick((t) => t + 1);
+        setTimeout(() => fitZoom(expandedDoc.width, expandedDoc.height), 40);
+        setStatusMsg(`Đã mở rộng khung ảnh lên ${expandedDoc.width}×${expandedDoc.height} px (chế độ nền mềm 0đ)!`);
+      }
+    } catch {
+      updateActiveDoc(() => pushHistory(expandedDoc, "Outpaint mở rộng khung (0đ)"));
+      setRenderTick((t) => t + 1);
+    } finally {
+      setGenFillBusy(false);
+      setBusyMsg(null);
+    }
+  };
+
+  /** Bung ảnh phẳng thành đa lớp (Decompose-to-Layers): Nền xóa chữ + Chủ thể tách riêng + Các lớp Chữ */
+  const handleDecomposeToLayers = async () => {
+    if (!activeDoc || genFillBusy) return;
+    setGenFillBusy(true);
+    setBusyMsg("✨ Đang phân tích OCR & bung ảnh phẳng thành nhiều lớp (Nền + Chủ thể + Chữ)...");
+
+    try {
+      const comp = buildCompositeCanvas(activeDoc, false);
+      const scale = Math.min(1, 1024 / Math.max(activeDoc.width, activeDoc.height, 1));
+      const small = createBlankCanvas(
+        Math.round(activeDoc.width * scale),
+        Math.round(activeDoc.height * scale),
+        "#ffffff"
+      );
+      small.getContext("2d")?.drawImage(comp, 0, 0, small.width, small.height);
+      const base64 = small.toDataURL("image/jpeg", 0.88).split(",")[1] ?? "";
+      const byok = readSavedByok();
+
+      const res = await fetch("/api/design-ai/vision", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          task: "decompose-ocr",
+          imageBase64: base64,
+          mimeType: "image/jpeg",
+          ...byok,
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        textBlocks?: DecomposedTextBlock[];
+        hasSubject?: boolean;
+        usedModel?: string;
+      };
+
+      const blocks = data.textBlocks ?? [];
+      const cleanBg = cloneCanvas(comp);
+      for (const b of blocks) {
+        inpaintRectOnCanvas(
+          cleanBg,
+          b.xPct * activeDoc.width,
+          b.yPct * activeDoc.height,
+          b.wPct * activeDoc.width,
+          b.hPct * activeDoc.height
+        );
+      }
+
+      const newLayers: Ps26Layer[] = [
+        {
+          id: createPs26Id("dec_bg"),
+          name: "1. Hậu cảnh (Đã xóa chữ)",
+          visible: true,
+          locked: false,
+          opacity: 1,
+          blendMode: "source-over",
+          x: 0,
+          y: 0,
+          canvas: cleanBg,
+        },
+      ];
+
+      // Bước 2: Tách Chủ thể cục bộ 0đ bằng MediaPipe nếu có chủ thể
+      if (data.hasSubject !== false) {
+        const seg = await removeBackgroundOneClick(comp.toDataURL("image/png"));
+        if (seg.ok && seg.dataUrl) {
+          const sImg = new Image();
+          await new Promise<void>((resolve) => {
+            sImg.onload = () => resolve();
+            sImg.onerror = () => resolve();
+            sImg.src = seg.dataUrl!;
+          });
+          if (sImg.naturalWidth > 0) {
+            const subjC = createBlankCanvas(activeDoc.width, activeDoc.height);
+            subjC.getContext("2d")?.drawImage(sImg, 0, 0, activeDoc.width, activeDoc.height);
+            newLayers.push({
+              id: createPs26Id("dec_subj"),
+              name: "2. Chủ thể (Đã tách nền)",
+              visible: true,
+              locked: false,
+              opacity: 1,
+              blendMode: "source-over",
+              x: 0,
+              y: 0,
+              canvas: subjC,
+            });
+          }
+        }
+      }
+
+      // Bước 3: Dựng lại từng khối chữ OCR thành Layer riêng
+      blocks.forEach((b, idx) => {
+        const tc = createBlankCanvas(activeDoc.width, activeDoc.height);
+        const fs = Math.max(16, Math.round(b.fontSizeRatio * activeDoc.height));
+        drawWarpedTextOnCanvas(
+          tc,
+          b.text,
+          Math.round(b.xPct * activeDoc.width),
+          Math.round(b.yPct * activeDoc.height),
+          fs,
+          b.color,
+          "none",
+          false
+        );
+        newLayers.push({
+          id: createPs26Id("dec_txt"),
+          name: `T${idx + 1}: ${b.text.slice(0, 20)}`,
+          visible: true,
+          locked: false,
+          opacity: 1,
+          blendMode: "source-over",
+          x: 0,
+          y: 0,
+          canvas: tc,
+        });
+      });
+
+      updateActiveDoc((d) =>
+        pushHistory(
+          {
+            ...d,
+            layers: newLayers,
+            activeLayerId: newLayers[newLayers.length - 1]!.id,
+            editingMask: false,
+          },
+          `Bung ảnh thành ${newLayers.length} lớp`
+        )
+      );
+      setRenderTick((t) => t + 1);
+      setStatusMsg(
+        `✨ Decompose-to-Layers hoàn tất: đã bung thành ${newLayers.length} lớp (${blocks.length} lớp chữ OCR + Chủ thể + Hậu cảnh)!`
+      );
+    } catch {
+      setStatusMsg("Không thể bung lớp ảnh này — vui lòng thử lại.");
+    } finally {
+      setGenFillBusy(false);
+      setBusyMsg(null);
     }
   };
 
@@ -1951,6 +2281,8 @@ export default function Ps26ProWorkspace({
                       <PsMenuBtn label="Delete Layer" onClick={() => { setOpenMenu(null); handleDeleteLayer(); }} />
                       <div className="my-1 border-t border-[#3b3b42]" />
                       <PsMenuBtn label="✨ Smart Harmonize (Khớp sáng & Bóng 3D)" onClick={() => { setOpenMenu(null); handleSmartHarmonize(0.75); }} />
+                      <PsMenuBtn label="✨ AI Outpaint (Mở rộng khung 4 hướng)" onClick={() => { setOpenMenu(null); void handleAiOutpaint(); }} />
+                      <PsMenuBtn label="✨ Bung ảnh thành đa lớp (Decompose)" onClick={() => { setOpenMenu(null); void handleDecomposeToLayers(); }} />
                       <PsMenuBtn label="✨ AI Tách nền 1 chạm (PNG)" onClick={() => { setOpenMenu(null); void handleAiRemoveBg(); }} />
                       <div className="my-1 border-t border-[#3b3b42]" />
                       <PsMenuBtn label="Layer Mask → Reveal All (Trắng)" onClick={() => { setOpenMenu(null); handleToggleLayerMask("reveal"); }} />
@@ -2874,6 +3206,59 @@ export default function Ps26ProWorkspace({
                   </div>
                 </div>
               </div>
+
+              {/* ==================== CONTEXTUAL TASK BAR (CHUẨN PHOTOSHOP 2026 — HIỆN KHI CÓ VÙNG CHỌN) ==================== */}
+              {activeDoc.selection && (
+                <div className="px-3 py-1.5 bg-[#1e222b] border-t border-teal-400/40 flex flex-wrap items-center justify-center gap-2 shrink-0 z-30 text-[11px]">
+                  <span className="inline-flex items-center gap-1 font-extrabold text-teal-300">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Vùng chọn ({activeDoc.selection.bounds.w}×{activeDoc.selection.bounds.h}):</span>
+                  </span>
+                  <input
+                    type="text"
+                    value={genFillPrompt}
+                    onChange={(e) => setGenFillPrompt(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") void handleGenerativeFill();
+                    }}
+                    placeholder="Gõ lệnh Generative Fill (VD: xóa người thừa, thêm mây hoàng hôn...)"
+                    className="w-64 sm:w-80 rounded-lg bg-[#13161d] border border-white/15 px-2.5 py-1 text-xs text-white placeholder:text-gray-500 focus:outline-none focus:border-teal-400"
+                  />
+                  <button
+                    type="button"
+                    disabled={genFillBusy}
+                    onClick={() => void handleGenerativeFill()}
+                    className="inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-violet-500 to-teal-400 hover:brightness-110 disabled:opacity-50 px-3 py-1 font-extrabold text-slate-950 shadow cursor-pointer"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>{genFillBusy ? "Đang tạo..." : "Generative Fill (AI)"}</span>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={genFillBusy}
+                    onClick={handleContentAwareErase}
+                    className="inline-flex items-center gap-1 rounded-lg bg-teal-600/30 hover:bg-teal-600/50 border border-teal-400/40 px-2.5 py-1 font-bold text-teal-200 cursor-pointer"
+                    title="Xóa vật thể thừa & lấp hậu cảnh tức thì không cần API (0đ)"
+                  >
+                    <Wand2 className="w-3 h-3" />
+                    <span>Xóa vật thể 0đ</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleDuplicateLayer}
+                    className="rounded-lg bg-[#2f333e] hover:bg-[#3e4352] px-2.5 py-1 font-semibold text-gray-200 cursor-pointer"
+                  >
+                    Tách lớp
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => updateActiveDoc((d) => ({ ...d, lastSelection: d.selection ?? d.lastSelection, selection: null }))}
+                    className="text-gray-400 hover:text-white px-1.5 cursor-pointer"
+                  >
+                    Bỏ chọn
+                  </button>
+                </div>
+              )}
 
               <div className="h-6 bg-[#252527] border-t border-[#3a3a3f] px-3 flex items-center justify-between text-[10px] text-gray-400 shrink-0">
                 <span className="truncate">{busyMsg ?? statusMsg}</span>

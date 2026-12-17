@@ -49,12 +49,13 @@ import {
   Blend,
 } from "lucide-react";
 import type { DesignAiAction } from "../api/design-ai/route";
+import type { DecomposedTextBlock } from "../api/design-ai/vision/route";
 import DesignAiCopilotPanel from "./DesignAiCopilotPanel";
 import StudioRightPanels, {
   type BottomPanelTab,
   type TopPanelTab,
 } from "./StudioRightPanels";
-import { PS26_STYLE_PRESETS } from "./ps26Engine";
+import { inpaintRectOnCanvas, PS26_STYLE_PRESETS } from "./ps26Engine";
 
 const Ps26ProWorkspace = dynamic(() => import("./Ps26ProWorkspace"), {
   ssr: false,
@@ -204,6 +205,7 @@ export default function HuyPhotosopApp() {
   const [showGrid, setShowGrid] = useState(false);
   const [showTemplatesModal, setShowTemplatesModal] = useState(false);
   const [showDesignCopilot, setShowDesignCopilot] = useState(false);
+  const [decomposing, setDecomposing] = useState(false);
   const [removingBg, setRemovingBg] = useState(false);
   const [photopeaReady, setPhotopeaReady] = useState(false);
   const [statusMsg, setStatusMsg] = useState(
@@ -930,6 +932,200 @@ export default function HuyPhotosopApp() {
     setPenPoints([]);
     setShowNewDocModal(false);
     setStatusMsg(`Đã tạo dự án Design 26 Pro "${created.title}" (${w}×${h} px)!`);
+  };
+
+  /** Bung ảnh phẳng thành đa lớp JSON thật (Decompose-to-Layers: Nền xóa chữ + Chủ thể + Text Layer gõ sửa trực tiếp!) */
+  const handleDecomposeDesignImage = async () => {
+    if (decomposing) return;
+    setDecomposing(true);
+    setStatusMsg("✨ AI Vision đang quét chữ & bung thiết kế thành nhiều lớp JSON sửa được chữ...");
+    try {
+      const targetImg =
+        (selectedLayer?.kind === "image" ? selectedLayer : null) ??
+        doc.layers.find((l): l is ImageLayer => l.kind === "image") ??
+        null;
+
+      const workCanvas = document.createElement("canvas");
+      workCanvas.width = doc.width;
+      workCanvas.height = doc.height;
+      const wCtx = workCanvas.getContext("2d");
+      if (!wCtx) return;
+
+      if (targetImg) {
+        const imgEl = new Image();
+        imgEl.crossOrigin = "anonymous";
+        await new Promise<void>((resolve) => {
+          imgEl.onload = () => resolve();
+          imgEl.onerror = () => resolve();
+          imgEl.src = targetImg.src;
+        });
+        wCtx.drawImage(imgEl, 0, 0, doc.width, doc.height);
+      } else {
+        await renderDocToCanvas(wCtx, doc, { drawCheckerIfTransparent: false });
+      }
+
+      const scale = Math.min(1, 1024 / Math.max(doc.width, doc.height, 1));
+      const small = document.createElement("canvas");
+      small.width = Math.max(64, Math.round(doc.width * scale));
+      small.height = Math.max(64, Math.round(doc.height * scale));
+      small.getContext("2d")?.drawImage(workCanvas, 0, 0, small.width, small.height);
+      const base64 = small.toDataURL("image/jpeg", 0.88).split(",")[1] ?? "";
+
+      let byokProvider: "auto" | "gemini" | "openai" = "auto";
+      let byokKey = "";
+      try {
+        const raw = window.localStorage.getItem("d10_design_ai_byok_v1");
+        if (raw) {
+          const p = JSON.parse(raw) as { provider?: string; apiKey?: string };
+          if (p.provider === "gemini" || p.provider === "openai") {
+            byokProvider = p.provider;
+            byokKey = p.apiKey || "";
+          }
+        }
+      } catch {
+        // ignore
+      }
+
+      const res = await fetch("/api/design-ai/vision", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          task: "decompose-ocr",
+          imageBase64: base64,
+          mimeType: "image/jpeg",
+          byokProvider,
+          byokKey,
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        dominantBgColor?: string;
+        hasSubject?: boolean;
+        textBlocks?: DecomposedTextBlock[];
+      };
+
+      const blocks = data.textBlocks ?? [];
+      const bgCanvas = document.createElement("canvas");
+      bgCanvas.width = doc.width;
+      bgCanvas.height = doc.height;
+      bgCanvas.getContext("2d")?.drawImage(workCanvas, 0, 0);
+      for (const b of blocks) {
+        inpaintRectOnCanvas(
+          bgCanvas,
+          b.xPct * doc.width,
+          b.yPct * doc.height,
+          b.wPct * doc.width,
+          b.hPct * doc.height
+        );
+      }
+
+      const newLayers: StudioLayer[] = [
+        {
+          id: createLayerId("decbg"),
+          kind: "image",
+          name: "1. Hậu cảnh (Đã xóa chữ)",
+          visible: true,
+          locked: false,
+          x: 0,
+          y: 0,
+          w: doc.width,
+          h: doc.height,
+          rotation: 0,
+          opacity: 1,
+          blendMode: "source-over",
+          src: bgCanvas.toDataURL("image/png"),
+          brightness: 100,
+          contrast: 100,
+          saturation: 100,
+          hue: 0,
+          blur: 0,
+          lut: "none",
+          borderRadius: 0,
+          flipX: false,
+          flipY: false,
+        },
+      ];
+
+      if (data.hasSubject !== false) {
+        const seg = await removeBackgroundOneClick(workCanvas.toDataURL("image/png"));
+        if (seg.ok && seg.dataUrl) {
+          newLayers.push({
+            id: createLayerId("decsub"),
+            kind: "image",
+            name: "2. Chủ thể tách riêng",
+            visible: true,
+            locked: false,
+            x: 0,
+            y: 0,
+            w: doc.width,
+            h: doc.height,
+            rotation: 0,
+            opacity: 1,
+            blendMode: "source-over",
+            src: seg.dataUrl,
+            brightness: 100,
+            contrast: 100,
+            saturation: 100,
+            hue: 0,
+            blur: 0,
+            lut: "none",
+            borderRadius: 0,
+            flipX: false,
+            flipY: false,
+          });
+        }
+      }
+
+      blocks.forEach((b, idx) => {
+        const fs = Math.max(16, Math.round(b.fontSizeRatio * doc.height));
+        const txtLayer: TextLayer = {
+          id: createLayerId("dectxt"),
+          kind: "text",
+          name: `Chữ ${idx + 1}: ${b.text.slice(0, 18)}`,
+          visible: true,
+          locked: false,
+          x: Math.round(b.xPct * doc.width),
+          y: Math.round(b.yPct * doc.height),
+          w: Math.max(140, Math.round(b.wPct * doc.width)),
+          h: Math.max(48, Math.round(b.hPct * doc.height)),
+          rotation: 0,
+          opacity: 1,
+          blendMode: "source-over",
+          text: b.text,
+          fontSize: fs,
+          fontFamily: FONT_FAMILIES[0],
+          bold: b.bold !== false,
+          italic: false,
+          color: b.color || "#ffffff",
+          align: b.align ?? "left",
+          strokeColor: "transparent",
+          strokeWidth: 0,
+          shadowColor: "rgba(0,0,0,0.4)",
+          shadowBlur: 6,
+          bgColor: b.bgColor || "transparent",
+          padding: 8,
+          borderRadius: 10,
+        };
+        newLayers.push(txtLayer);
+      });
+
+      commitDoc(
+        (prev) => ({
+          ...prev,
+          background: data.dominantBgColor || prev.background,
+          layers: newLayers,
+        }),
+        `Bung ảnh thành ${newLayers.length} lớp JSON`
+      );
+      setSelectedId(newLayers[newLayers.length - 1]?.id ?? null);
+      setStatusMsg(
+        `✨ Đã bung ảnh thành ${newLayers.length} lớp (${blocks.length} Text Layer sửa chữ trực tiếp + Chủ thể + Nền sạch)!`
+      );
+    } catch {
+      setStatusMsg("Không thể bung lớp ảnh này — vui lòng thử lại.");
+    } finally {
+      setDecomposing(false);
+    }
   };
 
   const handleSaveDesignBranch = () => {
@@ -1975,6 +2171,13 @@ export default function HuyPhotosopApp() {
                             }}
                           />
                           <MenuBtn
+                            label="✨ Bung ảnh phẳng thành đa lớp (OCR Text Layer)"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              void handleDecomposeDesignImage();
+                            }}
+                          />
+                          <MenuBtn
                             label="Cân sáng & Sắc nét Studio"
                             onClick={() => {
                               setOpenMenu(null);
@@ -2312,6 +2515,16 @@ export default function HuyPhotosopApp() {
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>AI Copilot</span>
+              </button>
+              <button
+                type="button"
+                disabled={decomposing}
+                onClick={() => void handleDecomposeDesignImage()}
+                className="hidden xl:inline-flex items-center gap-1 rounded bg-[#38383c] hover:bg-violet-600/40 border border-violet-400/35 disabled:opacity-50 px-2 py-1 text-[11px] font-bold text-violet-200 cursor-pointer"
+                title="Bung ảnh phẳng thành Nền sạch + Chủ thể + Text Layer gõ sửa chữ ngay lập tức"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-violet-300" />
+                <span>{decomposing ? "Đang bung..." : "Bung lớp AI"}</span>
               </button>
               <button
                 type="button"
@@ -3094,6 +3307,16 @@ export default function HuyPhotosopApp() {
                   </div>
                 );
               })}
+              <button
+                type="button"
+                disabled={decomposing}
+                onClick={() => void handleDecomposeDesignImage()}
+                className="hidden xl:inline-flex items-center gap-1 rounded bg-[#38383c] hover:bg-violet-600/40 border border-violet-400/35 disabled:opacity-50 px-2 py-1 text-[11px] font-bold text-violet-200 cursor-pointer"
+                title="Bung ảnh phẳng thành Nền sạch + Chủ thể + Text Layer gõ sửa chữ ngay lập tức"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-violet-300" />
+                <span>{decomposing ? "Đang bung..." : "Bung lớp AI"}</span>
+              </button>
               <button
                 type="button"
                 onClick={() => setShowTemplatesModal(true)}

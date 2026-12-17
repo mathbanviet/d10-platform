@@ -2523,3 +2523,331 @@ export function smartLayerHarmonize(
     summary: `Smart Harmonize: Đã khớp tông sáng môi trường (${Math.round(avgBgLum)}/255) & tạo lớp Bóng 3D hướng ${shadowDirX > 0 ? "phải" : "trái"}!`,
   };
 }
+
+// ============================================================================
+// 8. GIAI ĐOẠN 2: CONTENT-AWARE ERASE (0Đ) · INPAINT HỘP CHỮ · OUTPAINT ·
+//    GHÉP GENERATIVE FILL THÀNH LAYER MỚI CÓ LAYER MASK (NON-DESTRUCTIVE)
+// ============================================================================
+
+/**
+ * Xóa vật thể thông minh 0đ (Content-Aware Fill) trực tiếp trong vùng chọn Marching Ants
+ * Dùng kỹ thuật Multi-pass Boundary Diffusion từ viền ngoài vùng chọn hội tụ vào tâm
+ */
+export function contentAwareEraseSelection(
+  layer: Ps26Layer,
+  selection: Ps26Selection,
+  docW: number,
+  docH: number
+): boolean {
+  const ctx = layer.canvas.getContext("2d");
+  if (!ctx) return false;
+  const w = layer.canvas.width;
+  const h = layer.canvas.height;
+  const imgData = ctx.getImageData(0, 0, w, h);
+  const d = imgData.data;
+
+  // Bản đồ đánh dấu các pixel cần lấp đầy (1 = chưa lấp, 0 = đã có dữ liệu thật)
+  const hole = new Uint8Array(w * h);
+  let holeCount = 0;
+
+  for (let y = 0; y < h; y++) {
+    const dy = y + layer.y;
+    if (dy < 0 || dy >= docH) continue;
+    for (let x = 0; x < w; x++) {
+      const dx = x + layer.x;
+      if (dx < 0 || dx >= docW) continue;
+      if ((selection.mask[dy * docW + dx] ?? 0) > 127) {
+        hole[y * w + x] = 1;
+        holeCount++;
+      }
+    }
+  }
+  if (holeCount === 0) return false;
+
+  // Bước 1: Quét lặp từ ngoài biên vào trong (Onion-peel Inpainting)
+  const maxPasses = Math.min(180, Math.ceil(Math.max(selection.bounds.w, selection.bounds.h) * 0.75) + 4);
+  for (let pass = 0; pass < maxPasses && holeCount > 0; pass++) {
+    const filledNow: number[] = [];
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const pos = y * w + x;
+        if (hole[pos] !== 1) continue;
+
+        let sr = 0;
+        let sg = 0;
+        let sb = 0;
+        let sa = 0;
+        let wSum = 0;
+
+        for (let oy = -2; oy <= 2; oy++) {
+          const ny = y + oy;
+          if (ny < 0 || ny >= h) continue;
+          for (let ox = -2; ox <= 2; ox++) {
+            const nx = x + ox;
+            if (nx < 0 || nx >= w) continue;
+            const nPos = ny * w + nx;
+            if (hole[nPos] === 1) continue;
+            const wt = 1 / (Math.abs(ox) + Math.abs(oy));
+            const nIdx = nPos * 4;
+            sr += (d[nIdx] ?? 0) * wt;
+            sg += (d[nIdx + 1] ?? 0) * wt;
+            sb += (d[nIdx + 2] ?? 0) * wt;
+            sa += (d[nIdx + 3] ?? 255) * wt;
+            wSum += wt;
+          }
+        }
+
+        if (wSum > 0) {
+          const idx = pos * 4;
+          // Thêm nhiễu hạt cực nhẹ (±3) giúp kết cấu da/tường/trời tự nhiên không bị bệt nhựa
+          const grain = (Math.random() - 0.5) * 5;
+          d[idx] = Math.max(0, Math.min(255, Math.round(sr / wSum + grain)));
+          d[idx + 1] = Math.max(0, Math.min(255, Math.round(sg / wSum + grain)));
+          d[idx + 2] = Math.max(0, Math.min(255, Math.round(sb / wSum + grain)));
+          d[idx + 3] = Math.max(0, Math.min(255, Math.round(sa / wSum)));
+          filledNow.push(pos);
+        }
+      }
+    }
+    if (filledNow.length === 0) break;
+    for (const p of filledNow) {
+      hole[p] = 0;
+      holeCount--;
+    }
+  }
+
+  // Bước 2: Làm mịn nhẹ bên trong vùng vừa lấp để khử vết nối
+  const b = selection.bounds;
+  const x0 = Math.max(1, b.x - layer.x);
+  const y0 = Math.max(1, b.y - layer.y);
+  const x1 = Math.min(w - 2, b.x - layer.x + b.w);
+  const y1 = Math.min(h - 2, b.y - layer.y + b.h);
+  const copy = new Uint8ClampedArray(d);
+
+  for (let y = y0; y <= y1; y++) {
+    const dy = y + layer.y;
+    if (dy < 0 || dy >= docH) continue;
+    for (let x = x0; x <= x1; x++) {
+      const dx = x + layer.x;
+      if (dx < 0 || dx >= docW || (selection.mask[dy * docW + dx] ?? 0) <= 127) continue;
+      const idx = (y * w + x) * 4;
+      for (let c = 0; c < 3; c++) {
+        const avg =
+          ((copy[idx + c] ?? 0) * 2 +
+            (copy[((y - 1) * w + x) * 4 + c] ?? 0) +
+            (copy[((y + 1) * w + x) * 4 + c] ?? 0) +
+            (copy[(y * w + x - 1) * 4 + c] ?? 0) +
+            (copy[(y * w + x + 1) * 4 + c] ?? 0)) /
+          6;
+        d[idx + c] = Math.round(avg);
+      }
+    }
+  }
+
+  ctx.putImageData(imgData, 0, 0);
+  return true;
+}
+
+/** Xóa sạch một vùng chữ hình chữ nhật trên nền ảnh bằng nội suy màu viền xung quanh (dùng cho Decompose-to-Layers) */
+export function inpaintRectOnCanvas(
+  canvas: HTMLCanvasElement,
+  rx: number,
+  ry: number,
+  rw: number,
+  rh: number
+): void {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const w = canvas.width;
+  const h = canvas.height;
+  const x0 = Math.max(1, Math.floor(rx - 4));
+  const y0 = Math.max(1, Math.floor(ry - 4));
+  const x1 = Math.min(w - 2, Math.ceil(rx + rw + 4));
+  const y1 = Math.min(h - 2, Math.ceil(ry + rh + 4));
+  if (x1 <= x0 || y1 <= y0) return;
+
+  const imgData = ctx.getImageData(0, 0, w, h);
+  const d = imgData.data;
+
+  // Nội suy 2 chiều từ viền trên/dưới/trái/phải của hộp chữ
+  for (let y = y0; y <= y1; y++) {
+    const ty = (y - y0) / Math.max(1, y1 - y0);
+    for (let x = x0; x <= x1; x++) {
+      const tx = (x - x0) / Math.max(1, x1 - x0);
+      const topIdx = ((y0 - 1) * w + x) * 4;
+      const botIdx = ((y1 + 1) * w + x) * 4;
+      const lftIdx = (y * w + (x0 - 1)) * 4;
+      const rgtIdx = (y * w + (x1 + 1)) * 4;
+      const dstIdx = (y * w + x) * 4;
+      for (let c = 0; c < 3; c++) {
+        const vVert = (d[topIdx + c] ?? 0) * (1 - ty) + (d[botIdx + c] ?? 0) * ty;
+        const vHorz = (d[lftIdx + c] ?? 0) * (1 - tx) + (d[rgtIdx + c] ?? 0) * tx;
+        d[dstIdx + c] = Math.round(vVert * 0.62 + vHorz * 0.38);
+      }
+      d[dstIdx + 3] = 255;
+    }
+  }
+  ctx.putImageData(imgData, 0, 0);
+}
+
+/** Chuẩn bị ảnh gọn nhẹ (<= 1024px) kèm vùng chọn đỏ bán trong suốt để gửi lên AI Generative Fill */
+export function buildGenerativeFillPayload(
+  doc: Ps26Doc,
+  selection: Ps26Selection | null
+): { base64: string; mimeType: string; selectionDesc: string } {
+  const comp = buildCompositeCanvas(doc, false);
+  const maxDim = 1024;
+  const scale = Math.min(1, maxDim / Math.max(doc.width, doc.height, 1));
+  const sw = Math.max(64, Math.round(doc.width * scale));
+  const sh = Math.max(64, Math.round(doc.height * scale));
+  const out = createBlankCanvas(sw, sh, "#ffffff");
+  const ctx = out.getContext("2d");
+
+  let desc = "toàn ảnh";
+  if (ctx) {
+    ctx.drawImage(comp, 0, 0, sw, sh);
+    if (selection) {
+      // Vẽ lớp phủ đỏ bán trong suốt đúng vùng chọn để AI nhận diện chính xác tuyệt đối
+      const maskC = createBlankCanvas(doc.width, doc.height);
+      const mCtx = maskC.getContext("2d");
+      if (mCtx) {
+        const mImg = mCtx.createImageData(doc.width, doc.height);
+        for (let i = 0; i < doc.width * doc.height; i++) {
+          if ((selection.mask[i] ?? 0) > 127) {
+            const idx = i * 4;
+            mImg.data[idx] = 255;
+            mImg.data[idx + 1] = 30;
+            mImg.data[idx + 2] = 60;
+            mImg.data[idx + 3] = 145;
+          }
+        }
+        mCtx.putImageData(mImg, 0, 0);
+        ctx.drawImage(maskC, 0, 0, sw, sh);
+      }
+      const b = selection.bounds;
+      desc = `từ (${Math.round((b.x / doc.width) * 100)}%, ${Math.round((b.y / doc.height) * 100)}%) rộng ${Math.round((b.w / doc.width) * 100)}% cao ${Math.round((b.h / doc.height) * 100)}%`;
+    }
+  }
+
+  const dataUrl = out.toDataURL("image/jpeg", 0.88);
+  return {
+    base64: dataUrl.split(",")[1] ?? "",
+    mimeType: "image/jpeg",
+    selectionDesc: desc,
+  };
+}
+
+/** Tạo Layer mới kèm Layer Mask mềm từ ảnh Generative Fill trả về (Non-Destructive) */
+export async function createMaskedGenFillLayer(
+  doc: Ps26Doc,
+  generatedDataUrl: string,
+  selection: Ps26Selection | null,
+  label: string
+): Promise<Ps26Layer> {
+  const img = await loadImg(generatedDataUrl);
+  const c = createBlankCanvas(doc.width, doc.height);
+  c.getContext("2d")?.drawImage(img, 0, 0, doc.width, doc.height);
+
+  let maskCanvas: HTMLCanvasElement | undefined;
+  if (selection) {
+    maskCanvas = createBlankCanvas(doc.width, doc.height, "#000000");
+    const mCtx = maskCanvas.getContext("2d");
+    if (mCtx) {
+      const mImg = mCtx.createImageData(doc.width, doc.height);
+      for (let i = 0; i < doc.width * doc.height; i++) {
+        const v = (selection.mask[i] ?? 0) > 127 ? 255 : 0;
+        const idx = i * 4;
+        mImg.data[idx] = v;
+        mImg.data[idx + 1] = v;
+        mImg.data[idx + 2] = v;
+        mImg.data[idx + 3] = 255;
+      }
+      mCtx.putImageData(mImg, 0, 0);
+      // Làm mềm biên mặt nạ (Feather 2px) giúp ảnh ghép khớp hoàn hảo
+      const soft = cloneCanvas(maskCanvas);
+      mCtx.clearRect(0, 0, doc.width, doc.height);
+      mCtx.filter = "blur(2.5px)";
+      mCtx.drawImage(soft, 0, 0);
+      mCtx.filter = "none";
+    }
+  }
+
+  return {
+    id: createPs26Id("genfill"),
+    name: `AI Fill: ${label.slice(0, 20)}`,
+    visible: true,
+    locked: false,
+    opacity: 1,
+    blendMode: "source-over",
+    x: 0,
+    y: 0,
+    canvas: c,
+    maskCanvas,
+    maskEnabled: Boolean(maskCanvas),
+  };
+}
+
+/** Mở rộng khung ảnh 4 hướng (Outpaint) — bản mở rộng cục bộ 0đ dự phòng mượt mà */
+export function buildOutpaintExpandedDoc(
+  doc: Ps26Doc,
+  padRatio = 0.16
+): { expandedDoc: Ps26Doc; previewBase64: string } {
+  const padX = Math.max(40, Math.round(doc.width * padRatio));
+  const padY = Math.max(40, Math.round(doc.height * padRatio));
+  const nw = doc.width + padX * 2;
+  const nh = doc.height + padY * 2;
+
+  const comp = buildCompositeCanvas(doc, false);
+
+  // Lớp nền mở rộng cục bộ (kéo dãn mượt cạnh viền + blur làm nền dự phòng tức thì)
+  const bgExt = createBlankCanvas(nw, nh, "#ffffff");
+  const bCtx = bgExt.getContext("2d");
+  if (bCtx) {
+    bCtx.filter = "blur(18px)";
+    bCtx.drawImage(comp, 0, 0, nw, nh);
+    bCtx.filter = "none";
+    bCtx.drawImage(comp, padX, padY);
+  }
+
+  // Ảnh có viền trắng sạch để gửi AI Outpaint vẽ tiếp bối cảnh thực
+  const forAi = createBlankCanvas(nw, nh, "#ffffff");
+  forAi.getContext("2d")?.drawImage(comp, padX, padY);
+  const scale = Math.min(1, 1024 / Math.max(nw, nh, 1));
+  const aiSmall = createBlankCanvas(Math.round(nw * scale), Math.round(nh * scale), "#ffffff");
+  aiSmall.getContext("2d")?.drawImage(forAi, 0, 0, aiSmall.width, aiSmall.height);
+
+  const shiftedLayers: Ps26Layer[] = doc.layers.map((l) => {
+    const c = createBlankCanvas(nw, nh);
+    c.getContext("2d")?.drawImage(l.canvas, l.x + padX, l.y + padY);
+    let m: HTMLCanvasElement | undefined;
+    if (l.maskCanvas) {
+      m = createBlankCanvas(nw, nh, "#ffffff");
+      m.getContext("2d")?.drawImage(l.maskCanvas, l.x + padX, l.y + padY);
+    }
+    return { ...l, x: 0, y: 0, canvas: c, maskCanvas: m };
+  });
+
+  const extBgLayer: Ps26Layer = {
+    id: createPs26Id("outpaint_bg"),
+    name: "Outpaint Background",
+    visible: true,
+    locked: false,
+    opacity: 1,
+    blendMode: "source-over",
+    x: 0,
+    y: 0,
+    canvas: bgExt,
+  };
+
+  return {
+    expandedDoc: {
+      ...doc,
+      width: nw,
+      height: nh,
+      layers: [extBgLayer, ...shiftedLayers],
+      activeLayerId: extBgLayer.id,
+      selection: null,
+    },
+    previewBase64: aiSmall.toDataURL("image/jpeg", 0.88).split(",")[1] ?? "",
+  };
+}
