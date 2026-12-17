@@ -102,6 +102,7 @@ const PHOTOPEA_EMBED_URL =
       environment: {
         lang: "vi",
         theme: 2,
+        intro: false,
       },
     })
   );
@@ -116,7 +117,9 @@ function rgbToHex(r: number, g: number, b: number): string {
 }
 
 export default function HuyPhotosopApp() {
-  const [studioMode, setStudioMode] = useState<StudioMode>("internal");
+  const [studioMode, setStudioMode] = useState<StudioMode>("photopea");
+  const [showPhotoproWelcome, setShowPhotoproWelcome] = useState(true);
+  const [isDraggingFile, setIsDraggingFile] = useState(false);
   const [tabs, setTabs] = useState<OpenDocumentTab[]>(() => [
     {
       id: "tab_1",
@@ -156,12 +159,13 @@ export default function HuyPhotosopApp() {
   const [removingBg, setRemovingBg] = useState(false);
   const [photopeaReady, setPhotopeaReady] = useState(false);
   const [statusMsg, setStatusMsg] = useState(
-    "huy-Photosop (Ps CS6 + Photopea + Ai CC 2018) sẵn sàng • Bấm V chọn, P vẽ Vector, B cọ, C cắt khung"
+    "huy-Photosop • Photosop Pro & Design Pro sẵn sàng"
   );
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const imgInputRef = useRef<HTMLInputElement | null>(null);
+  const proFileInputRef = useRef<HTMLInputElement | null>(null);
   const projectInputRef = useRef<HTMLInputElement | null>(null);
   const photopeaIframeRef = useRef<HTMLIFrameElement | null>(null);
 
@@ -898,8 +902,33 @@ export default function HuyPhotosopApp() {
       if (!blob || !iframe.contentWindow) return;
       const buf = await blob.arrayBuffer();
       iframe.contentWindow.postMessage(buf, "*");
-      setStatusMsg("Đã gửi thiết kế sang chế độ Pro .PSD / .AI (Photopea)!");
+      setShowPhotoproWelcome(false);
+      setStatusMsg("Đã gửi thiết kế từ Design Pro sang Photosop Pro!");
     }, "image/png");
+  };
+
+  const handleOpenFileInPhotopro = async (file: File) => {
+    const iframe = photopeaIframeRef.current;
+    if (!iframe?.contentWindow) return;
+    try {
+      const buf = await file.arrayBuffer();
+      iframe.contentWindow.postMessage(buf, "*");
+      setShowPhotoproWelcome(false);
+      setStatusMsg(`Đã mở "${file.name}" trong Photopro!`);
+    } catch {
+      setStatusMsg("Không đọc được tệp này — vui lòng thử lại.");
+    }
+  };
+
+  const handleCreateNewDocInPhotopro = () => {
+    const iframe = photopeaIframeRef.current;
+    if (iframe?.contentWindow) {
+      iframe.contentWindow.postMessage(
+        'app.documents.add(1280, 720, 72, "Photopro-D10", NewDocumentMode.RGB, DocumentFill.WHITE);',
+        "*"
+      );
+    }
+    setShowPhotoproWelcome(false);
   };
 
   // ==================== TƯƠNG TÁC TRÊN ARTBOARD ====================
@@ -1207,8 +1236,8 @@ export default function HuyPhotosopApp() {
           </Link>
 
           <div className="flex items-center gap-1.5 mr-2 shrink-0">
-            <span className="w-6 h-6 rounded bg-[#001e36] border border-[#31a8ff] text-[#31a8ff] font-black text-[11px] flex items-center justify-center">
-              Ps
+            <span className="w-6 h-6 rounded bg-gradient-to-br from-[#0f766e] via-[#0d9488] to-[#0284c7] border border-teal-300/60 text-white font-black text-xs flex items-center justify-center shadow">
+              S
             </span>
             <span className="font-extrabold text-xs tracking-tight text-white">
               huy-Photosop
@@ -1630,7 +1659,7 @@ export default function HuyPhotosopApp() {
                             }}
                           />
                           <MenuBtn
-                            label="Chuyển sang Pro .PSD / .AI (Photopea)"
+                            label="Chuyển sang Photosop Pro (.PSD / .AI)"
                             onClick={() => {
                               setOpenMenu(null);
                               setStudioMode("photopea");
@@ -1646,33 +1675,34 @@ export default function HuyPhotosopApp() {
           )}
         </div>
 
-        {/* Phải Menu Bar: Công tắc 2 chế độ + Xuất nhanh */}
+        {/* Phải Menu Bar: Công tắc 2 chế độ (Photosop Pro đứng trước & mặc định · Design Pro đứng sau) */}
         <div className="flex items-center gap-1.5 shrink-0">
           <div className="flex items-center bg-[#1b1b1d] p-0.5 rounded-md border border-[#3c3c3c]">
-            <button
-              type="button"
-              onClick={() => setStudioMode("internal")}
-              className={
-                "px-2.5 py-0.5 rounded text-[11px] font-bold transition cursor-pointer " +
-                (studioMode === "internal"
-                  ? "bg-[#31a8ff] text-[#001e36]"
-                  : "text-gray-300 hover:text-white")
-              }
-            >
-              Ps + Ai (Nội bộ)
-            </button>
             <button
               type="button"
               onClick={() => setStudioMode("photopea")}
               className={
                 "px-2.5 py-0.5 rounded text-[11px] font-bold transition cursor-pointer " +
                 (studioMode === "photopea"
-                  ? "bg-amber-400 text-slate-950"
+                  ? "bg-amber-400 text-slate-950 shadow-xs"
                   : "text-gray-300 hover:text-white")
               }
-              title="Mở & chỉnh trực tiếp tệp .PSD (Photoshop), .AI (Illustrator), .PDF"
+              title="Photosop Pro — Mở & chỉnh trực tiếp tệp .PSD, .AI, .PDF, .RAW"
             >
-              Pro .PSD / .AI (Photopea)
+              Photosop Pro
+            </button>
+            <button
+              type="button"
+              onClick={() => setStudioMode("internal")}
+              className={
+                "px-2.5 py-0.5 rounded text-[11px] font-bold transition cursor-pointer " +
+                (studioMode === "internal"
+                  ? "bg-[#31a8ff] text-[#001e36] shadow-xs"
+                  : "text-gray-300 hover:text-white")
+              }
+              title="Design Pro — Studio thiết kế nhanh nội bộ 0 quảng cáo (AI tách nền, Bìa sách A4, Biểu đồ Vector)"
+            >
+              Design Pro
             </button>
           </div>
 
@@ -1697,15 +1727,28 @@ export default function HuyPhotosopApp() {
               </button>
             </>
           ) : (
-            <button
-              type="button"
-              disabled={!photopeaReady}
-              onClick={() => void handleSendCurrentDesignToPhotopea()}
-              className="inline-flex items-center gap-1 rounded bg-[#0072bc] hover:bg-[#0284c7] disabled:opacity-50 px-2.5 py-1 text-[11px] font-bold text-white cursor-pointer"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Đẩy bản thiết kế sang Pro</span>
-            </button>
+            <div className="flex items-center gap-1.5">
+              {!showPhotoproWelcome && (
+                <button
+                  type="button"
+                  onClick={() => setShowPhotoproWelcome(true)}
+                  className="inline-flex items-center gap-1 rounded bg-[#38383c] hover:bg-[#46464b] px-2 py-1 text-[11px] font-bold text-gray-200 cursor-pointer"
+                  title="Hiện lại màn hình chào Photopro"
+                >
+                  <span>Trang chủ Photopro</span>
+                </button>
+              )}
+              <button
+                type="button"
+                disabled={!photopeaReady}
+                onClick={() => void handleSendCurrentDesignToPhotopea()}
+                className="inline-flex items-center gap-1 rounded bg-[#0072bc] hover:bg-[#0284c7] disabled:opacity-50 px-2.5 py-1 text-[11px] font-bold text-white cursor-pointer"
+                title="Đưa bản thiết kế từ Design Pro sang mở trong Photosop Pro"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Đẩy mẫu Design Pro sang</span>
+              </button>
+            </div>
           )}
         </div>
       </header>
@@ -1993,14 +2036,156 @@ export default function HuyPhotosopApp() {
 
       {/* ==================== THÂN CHÍNH ==================== */}
       {studioMode === "photopea" ? (
-        <div className="flex-1 min-h-0 relative bg-[#1e1e1e]">
+        <div className="flex-1 min-h-0 relative bg-[#2b2e38]">
           <iframe
             ref={photopeaIframeRef}
             src={PHOTOPEA_EMBED_URL}
-            title="huy-Photosop Pro PSD/AI"
+            title="Photopro — huy-Photosop Pro"
             className="w-full h-full border-0"
             allow="clipboard-read; clipboard-write"
           />
+
+          <input
+            ref={proFileInputRef}
+            type="file"
+            accept=".psd,.ai,.xd,.fig,.sketch,.pdf,.png,.jpg,.jpeg,.webp,.svg,.gif"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) void handleOpenFileInPhotopro(f);
+              e.target.value = "";
+            }}
+            className="hidden"
+          />
+
+          {/* Màn hình chào chính chủ Photopro với Logo chữ S ở giữa (sử dụng tham số intro:false chính thức) */}
+          {showPhotoproWelcome && (
+            <div
+              onDragOver={(e) => {
+                e.preventDefault();
+                setIsDraggingFile(true);
+              }}
+              onDragLeave={() => setIsDraggingFile(false)}
+              onDrop={(e) => {
+                e.preventDefault();
+                setIsDraggingFile(false);
+                const f = e.dataTransfer.files?.[0];
+                if (f) void handleOpenFileInPhotopro(f);
+              }}
+              className="absolute inset-0 z-20 bg-[#2b2e38] flex flex-col items-center justify-between py-10 px-6 text-white overflow-y-auto"
+            >
+              <div className="w-full max-w-2xl flex-1 flex flex-col items-center justify-center gap-7">
+                {/* Logo chữ S ở giữa + Chữ Photopro */}
+                <div className="flex items-center justify-center gap-5">
+                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-[#14b8a6] via-[#0d9488] to-[#0284c7] shadow-2xl border border-teal-200/30 flex items-center justify-center">
+                    <span className="font-black text-5xl sm:text-6xl tracking-tight text-white drop-shadow-md">
+                      S
+                    </span>
+                  </div>
+                  <div className="text-left">
+                    <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-none">
+                      Photopro
+                    </h1>
+                    <p className="text-xs sm:text-sm text-teal-200/80 font-medium mt-1.5">
+                      huy-Photosop • Đồ họa Ảnh &amp; Vector chuẩn .PSD / .AI / .PDF
+                    </p>
+                  </div>
+                </div>
+
+                {/* 3 nút thao tác chính giống bố cục chuẩn */}
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={handleCreateNewDocInPhotopro}
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#383c4a] hover:bg-[#464b5c] border border-white/15 px-5 py-2.5 text-sm font-semibold text-white shadow transition cursor-pointer"
+                  >
+                    <Plus className="w-4 h-4 text-teal-300" />
+                    <span>Dự án mới</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => proFileInputRef.current?.click()}
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#383c4a] hover:bg-[#464b5c] border border-white/15 px-5 py-2.5 text-sm font-semibold text-white shadow transition cursor-pointer"
+                  >
+                    <ImagePlus className="w-4 h-4 text-sky-300" />
+                    <span>Mở Tệp từ Máy tính</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setStudioMode("internal");
+                      setShowTemplatesModal(true);
+                    }}
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#383c4a] hover:bg-[#464b5c] border border-white/15 px-5 py-2.5 text-sm font-semibold text-white shadow transition cursor-pointer"
+                  >
+                    <LayoutTemplate className="w-4 h-4 text-amber-300" />
+                    <span>Mẫu (Design Pro)</span>
+                  </button>
+                </div>
+
+                {/* Khu vực kéo thả bất kỳ file nào vào Photopro */}
+                <div
+                  onClick={() => proFileInputRef.current?.click()}
+                  className={
+                    "w-full max-w-xl h-44 rounded-xl border-2 border-dashed flex flex-col items-center justify-center gap-2 transition cursor-pointer " +
+                    (isDraggingFile
+                      ? "border-teal-400 bg-teal-500/15 text-teal-100"
+                      : "border-white/15 bg-black/15 hover:border-teal-400/60 hover:bg-black/25 text-gray-400")
+                  }
+                >
+                  <span className="text-sm font-semibold">
+                    {isDraggingFile
+                      ? "Thả tệp ra để mở ngay trong Photopro..."
+                      : "Thả bất kỳ file ở đây (.PSD, .AI, .PDF, .PNG, .JPG...)"}
+                  </span>
+                  <span className="text-[11px] text-gray-500">
+                    {photopeaReady
+                      ? "Động cơ Photopro đã sẵn sàng • Bấm hoặc kéo thả tệp"
+                      : "Đang khởi động động cơ Photopro..."}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setShowPhotoproWelcome(false)}
+                  className="text-xs font-semibold text-teal-300 hover:text-teal-200 underline underline-offset-4 cursor-pointer"
+                >
+                  Vào thẳng không gian làm việc Photopro →
+                </button>
+              </div>
+
+              {/* Dải biểu tượng định dạng tệp hỗ trợ ở chân màn hình */}
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
+                {[
+                  { ext: ".PSD", badge: "PSD", bg: "bg-[#001e36] text-[#31a8ff] border-[#31a8ff]/50" },
+                  { ext: ".AI", badge: "Ai", bg: "bg-[#330000] text-[#ff9a00] border-[#ff9a00]/50" },
+                  { ext: ".XD", badge: "Xd", bg: "bg-[#470137] text-[#ff61f6] border-[#ff61f6]/50" },
+                  { ext: ".FIG", badge: "FIG", bg: "bg-[#1e1e1e] text-emerald-300 border-emerald-400/40" },
+                  { ext: ".sketch", badge: "◆", bg: "bg-amber-500/20 text-amber-300 border-amber-400/40" },
+                  { ext: ".PDF", badge: "PDF", bg: "bg-rose-950 text-rose-300 border-rose-500/50" },
+                  { ext: ".RAW", badge: "RAW", bg: "bg-slate-800 text-gray-200 border-gray-500/50" },
+                  { ext: ".ANY", badge: "IMG", bg: "bg-sky-950 text-sky-300 border-sky-400/50" },
+                ].map((f) => (
+                  <button
+                    key={f.ext}
+                    type="button"
+                    onClick={() => proFileInputRef.current?.click()}
+                    className="flex flex-col items-center gap-1 group cursor-pointer"
+                  >
+                    <span
+                      className={`w-10 h-10 rounded-lg border font-black text-xs flex items-center justify-center shadow group-hover:scale-105 transition ${f.bg}`}
+                    >
+                      {f.badge}
+                    </span>
+                    <span className="text-[11px] font-semibold text-gray-300">
+                      {f.ext}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       ) : (
         <div className="flex-1 min-h-0 flex overflow-hidden">

@@ -133,18 +133,18 @@ const D10_APPS: AppItem[] = [
   },
   {
     id: "huy-photosop",
-    title: "huy-Photosop — Thiết Kế Ảnh & Vector Pro",
+    title: "huy-Photosop — Photopro & Design Pro",
     subtitle:
-      "Trình thiết kế đồ họa Ảnh & Vector chuẩn Photoshop + Illustrator ngay trên web: quản lý Layers, 3DLUTs, AI tách nền 1 chạm, mẫu bìa sách A4, xuất PNG/SVG/PDF & Tab Pro mở trực tiếp .PSD/.AI.",
+      "Bộ đôi Photosop Pro (mở trực tiếp .PSD, .AI, .PDF chuẩn Photoshop/Illustrator) và Design Pro (Studio nội bộ 0 quảng cáo, AI tách nền 1 chạm, mẫu bìa sách A4, biểu đồ Vector).",
     category: "studio",
     badge: "NEW",
     badgeVariant: "new",
-    series: "Ps + Ai Web",
+    series: "Photopro",
     coverLabel: "HUY-PHOTOSOP",
     href: "/design-studio",
     icon: <Palette className="w-10 h-10 text-white/30" />,
-    gradient: "from-[#001e36] via-[#004f85] to-[#31a8ff]",
-    features: ["Layers · LUT · AI Tách nền", "Xuất PNG / SVG / PDF", "Mở Pro .PSD / .AI"],
+    gradient: "from-[#0f766e] via-[#0d9488] to-[#0284c7]",
+    features: ["Photosop Pro (.PSD/.AI)", "Design Pro (0 quảng cáo)", "AI Tách nền · Xuất PDF"],
   },
   {
     id: "camera-studio",
