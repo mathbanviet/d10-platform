@@ -1311,13 +1311,17 @@ export default function HuyPhotosopApp() {
       } else if (act.type === "generate_image" && act.imagePrompt) {
         setStatusMsg("✨ AI Nano Banana đang vẽ hình ảnh theo mô tả của bạn...");
         try {
-          let byokProvider: "auto" | "gemini" | "openai" = "auto";
+          let byokProvider: "auto" | "gemini" | "openai" | "huggingface" = "auto";
           let byokKey = "";
           try {
             const raw = window.localStorage.getItem("d10_design_ai_byok_v1");
             if (raw) {
               const p = JSON.parse(raw) as { provider?: string; apiKey?: string };
-              if (p.provider === "gemini" || p.provider === "openai") {
+              if (
+                p.provider === "gemini" ||
+                p.provider === "openai" ||
+                p.provider === "huggingface"
+              ) {
                 byokProvider = p.provider;
                 byokKey = (p.apiKey || "").trim();
               }

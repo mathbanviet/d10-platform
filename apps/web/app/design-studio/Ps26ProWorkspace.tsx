@@ -962,12 +962,19 @@ export default function Ps26ProWorkspace({
     }
   };
 
-  const readSavedByok = (): { byokProvider: "auto" | "gemini" | "openai"; byokKey: string } => {
+  const readSavedByok = (): {
+    byokProvider: "auto" | "gemini" | "openai" | "huggingface";
+    byokKey: string;
+  } => {
     try {
       const raw = window.localStorage.getItem("d10_design_ai_byok_v1");
       if (raw) {
         const p = JSON.parse(raw) as { provider?: string; apiKey?: string };
-        if (p.provider === "gemini" || p.provider === "openai") {
+        if (
+          p.provider === "gemini" ||
+          p.provider === "openai" ||
+          p.provider === "huggingface"
+        ) {
           return { byokProvider: p.provider, byokKey: p.apiKey || "" };
         }
       }

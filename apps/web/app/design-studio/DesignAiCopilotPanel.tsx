@@ -21,7 +21,7 @@ export interface DesignAiMessage {
 }
 
 interface ByokConfig {
-  provider: "auto" | "gemini" | "openai";
+  provider: "auto" | "gemini" | "openai" | "huggingface";
   apiKey: string;
 }
 
@@ -83,7 +83,9 @@ export default function DesignAiCopilotPanel({
         const parsed = JSON.parse(raw) as Partial<ByokConfig>;
         setByok({
           provider:
-            parsed.provider === "gemini" || parsed.provider === "openai"
+            parsed.provider === "gemini" ||
+            parsed.provider === "openai" ||
+            parsed.provider === "huggingface"
               ? parsed.provider
               : "auto",
           apiKey: typeof parsed.apiKey === "string" ? parsed.apiKey : "",
@@ -124,8 +126,14 @@ export default function DesignAiCopilotPanel({
           prompt,
           mode,
           docSummary,
-          byokProvider: byok.provider,
-          byokKey: byok.provider === "auto" ? "" : byok.apiKey,
+          byokProvider:
+            byok.provider === "gemini" || byok.provider === "openai"
+              ? byok.provider
+              : "auto",
+          byokKey:
+            byok.provider === "gemini" || byok.provider === "openai"
+              ? byok.apiKey
+              : "",
         }),
       });
       const data = (await res.json()) as {
@@ -227,11 +235,12 @@ export default function DesignAiCopilotPanel({
               BYOK — Tự gắn API Key cá nhân (Không lưu server)
             </span>
           </div>
-          <div className="grid grid-cols-3 gap-1">
+          <div className="grid grid-cols-2 gap-1">
             {(
               [
                 { id: "auto", lbl: "Mặc định D10" },
-                { id: "gemini", lbl: "Gemini Key" },
+                { id: "huggingface", lbl: "HF Free (Ảnh 0đ)" },
+                { id: "gemini", lbl: "Gemini Paid Key" },
                 { id: "openai", lbl: "OpenAI Key" },
               ] as const
             ).map((p) => (
@@ -256,15 +265,19 @@ export default function DesignAiCopilotPanel({
               value={byok.apiKey}
               onChange={(e) => saveByok({ ...byok, apiKey: e.target.value })}
               placeholder={
-                byok.provider === "gemini"
-                  ? "Dán Gemini API Key (AIza...)"
-                  : "Dán OpenAI API Key (sk-...)"
+                byok.provider === "huggingface"
+                  ? "Dán Hugging Face Token miễn phí (hf_...)"
+                  : byok.provider === "gemini"
+                    ? "Dán Gemini Paid API Key (AIza...)"
+                    : "Dán OpenAI API Key (sk-...)"
               }
               className="w-full rounded bg-[#232630] border border-white/15 px-2.5 py-1.5 text-[11px] font-mono text-white focus:outline-none focus:border-teal-400"
             />
           )}
-          <p className="text-[9px] text-gray-400">
-            Key chỉ lưu trong <code>localStorage</code> trình duyệt của bạn, dùng không giới hạn mà không tốn phí thuê bao hàng tháng.
+          <p className="text-[9px] text-gray-400 leading-relaxed">
+            {byok.provider === "huggingface"
+              ? "Tạo token miễn phí (Read) tại huggingface.co/settings/tokens rồi dán vào đây để tạo ảnh FLUX siêu nét 0đ!"
+              : "Key chỉ lưu trong localStorage trình duyệt của bạn, không lưu trên server."}
           </p>
         </div>
       )}

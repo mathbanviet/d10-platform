@@ -23,7 +23,7 @@ interface VisionRequestBody {
   prompt?: string;
   aspectRatio?: string;
   selectionDesc?: string;
-  byokProvider?: "auto" | "gemini" | "openai";
+  byokProvider?: "auto" | "gemini" | "openai" | "huggingface";
   byokKey?: string;
 }
 
@@ -177,7 +177,63 @@ export async function POST(req: Request) {
         );
       }
 
-      // 0a. Nhánh BYOK OpenAI (gpt-image-1 / dall-e-3) nếu người dùng chọn OpenAI Key
+      // 0a. Nhánh BYOK Hugging Face hoặc HF_TOKEN hệ thống (FLUX.1-schnell miễn phí, siêu nhanh 3–5 giây)
+      const hfToken =
+        byokProvider === "huggingface" && byokKey.length > 10
+          ? byokKey
+          : cleanKey(process.env.HF_TOKEN);
+      const tryHuggingFace = async (): Promise<{
+        imageDataUrl: string;
+        usedModel: string;
+      } | null> => {
+        if (!hfToken || hfToken.length < 10) return null;
+        const isUserHf = byokProvider === "huggingface" && byokKey.length > 10;
+        const hfModels = [
+          "black-forest-labs/FLUX.1-schnell",
+          "stabilityai/stable-diffusion-xl-base-1.0",
+        ] as const;
+        for (const hfModel of hfModels) {
+          try {
+            const res = await fetch(
+              `https://router.huggingface.co/hf-inference/models/${hfModel}`,
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${hfToken}`,
+                },
+                body: JSON.stringify({ inputs: prompt }),
+              }
+            );
+            if (res.ok) {
+              const contentType = res.headers.get("content-type") || "image/jpeg";
+              if (contentType.startsWith("image/")) {
+                const buf = Buffer.from(await res.arrayBuffer());
+                if (buf.byteLength > 2000) {
+                  return {
+                    imageDataUrl: `data:${contentType.split(";")[0]};base64,${buf.toString("base64")}`,
+                    usedModel: isUserHf
+                      ? `BYOK HF (${hfModel.split("/")[1]})`
+                      : `HF ${hfModel.split("/")[1]}`,
+                  };
+                }
+              }
+            }
+          } catch {
+            // thử model kế tiếp
+          }
+        }
+        return null;
+      };
+
+      if (byokProvider === "huggingface" && byokKey.length > 10) {
+        const hfRes = await tryHuggingFace();
+        if (hfRes) {
+          return NextResponse.json({ ok: true, ...hfRes });
+        }
+      }
+
+      // 0b. Nhánh BYOK OpenAI (gpt-image-1 / dall-e-3) nếu người dùng chọn OpenAI Key
       if (byokProvider === "openai" && byokKey.length > 10) {
         for (const openAiModel of ["gpt-image-1", "dall-e-3"] as const) {
           try {
@@ -213,12 +269,17 @@ export async function POST(req: Request) {
         }
       }
 
-      // 0b. Nhánh Gemini Nano Banana (BYOK Gemini Key -> xoay vòng GEMINI_API_KEY..5)
+      // 0c. Nhánh Gemini Nano Banana (BẮT BUỘC apiVersion: "v1beta" cho response_modalities: ["image"])
       let lastErrDetail = "";
+      let isFreeTierLimitZero = false;
       const fullPrompt = `${prompt}. High quality, crisp details, balanced natural lighting, no unwanted text watermark.`;
       for (const apiKey of geminiKeys) {
         const isUserKey = Boolean(byokKey && apiKey === byokKey);
-        const ai = new GoogleGenAI({ apiKey, httpOptions: { timeout: 42_000 } });
+        const ai = new GoogleGenAI({
+          apiKey,
+          apiVersion: "v1beta",
+          httpOptions: { timeout: 42_000 },
+        });
         for (const modelName of IMAGE_EDIT_MODELS) {
           try {
             const interaction = await ai.interactions.create({
@@ -236,18 +297,28 @@ export async function POST(req: Request) {
               });
             }
           } catch (err) {
-            lastErrDetail =
-              err instanceof Error ? err.message.slice(0, 140) : "Lỗi kết nối model ảnh";
+            const msg = err instanceof Error ? err.message : "Lỗi kết nối model ảnh";
+            if (/limit:\s*0|free tier/i.test(msg)) isFreeTierLimitZero = true;
+            lastErrDetail = msg.slice(0, 140);
           }
+        }
+      }
+
+      // 0d. Fallback sang HF_TOKEN hệ thống nếu Gemini Free Tier bị limit: 0
+      if (byokProvider !== "huggingface") {
+        const hfRes = await tryHuggingFace();
+        if (hfRes) {
+          return NextResponse.json({ ok: true, ...hfRes });
         }
       }
 
       return NextResponse.json({
         ok: false,
-        error:
-          geminiKeys.length === 0
-            ? "Chưa có Gemini/OpenAI API Key để tạo ảnh — hãy bấm nút BYOK và dán API Key của bạn!"
-            : `Không tạo được ảnh từ API Key hiện tại (${lastErrDetail || "hết hạn mức tạo ảnh của Google AI"}). Hãy dán Gemini Key (đã bật tạo ảnh) hoặc OpenAI Key vào nút BYOK!`,
+        error: isFreeTierLimitZero
+          ? "⚠️ Khóa Gemini miễn phí (Free Tier) bị Google giới hạn tạo ảnh (limit: 0). Hãy bấm nút BYOK góc trên → chọn tab 'HF Free (Ảnh)' dán token miễn phí từ huggingface.co/settings/tokens (tạo ảnh FLUX 0đ), hoặc dán Gemini Paid Key / OpenAI Key!"
+          : geminiKeys.length === 0
+            ? "⚠️ Chưa có API Key tạo ảnh — hãy bấm nút BYOK và dán khóa Hugging Face miễn phí (hf_...), Gemini Paid Key hoặc OpenAI Key!"
+            : `⚠️ Không tạo được ảnh từ API Key hiện tại (${lastErrDetail || "hết hạn mức tạo ảnh"}). Hãy bấm nút BYOK để dán khóa Hugging Face miễn phí (hf_...), Gemini Paid Key hoặc OpenAI Key!`,
       });
     }
 
@@ -335,7 +406,11 @@ Lưu ý: xPct, yPct, wPct, hPct là tọa độ chuẩn hóa trong khoảng 0..1
         : `Chỉnh sửa ảnh chuyên nghiệp (Photoshop Generative Fill / Inpainting). Trong ảnh có vùng được đánh dấu khung/màu đỏ bán trong suốt${body.selectionDesc ? ` (${body.selectionDesc})` : ""}. HÃY CHỈ THAY ĐỔI ĐÚNG BÊN TRONG VÙNG ĐƯỢC ĐÁNH DẤU đó theo yêu cầu: "${prompt || "Xóa sạch vật thể trong vùng chọn và lấp đầy bằng hậu cảnh xung quanh thật tự nhiên"}". Giữ nguyên 100% mọi chi tiết, ánh sáng, màu sắc ngoài vùng chọn và xóa bỏ mọi nét viền đánh dấu đỏ.`;
 
     for (const apiKey of geminiKeys) {
-      const ai = new GoogleGenAI({ apiKey, httpOptions: { timeout: 38_000 } });
+      const ai = new GoogleGenAI({
+        apiKey,
+        apiVersion: "v1beta",
+        httpOptions: { timeout: 38_000 },
+      });
       for (const modelName of IMAGE_EDIT_MODELS) {
         try {
           const interaction = await ai.interactions.create({
