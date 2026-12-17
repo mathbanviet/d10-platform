@@ -49,6 +49,7 @@ import {
 import type { DesignAiAction } from "../api/design-ai/route";
 import type { DecomposedTextBlock } from "../api/design-ai/vision/route";
 import DesignAiCopilotPanel from "./DesignAiCopilotPanel";
+import FreeMediaHubModal from "../components/FreeMediaHubModal";
 import Ps26Modals, { type Ps26ModalKind } from "./Ps26Modals";
 import Ps26RightSidebar from "./Ps26RightSidebar";
 import VietFontPicker from "./VietFontPicker";
@@ -186,6 +187,7 @@ export default function Ps26ProWorkspace({
 
   const [tool, setTool] = useState<Ps26Tool>("brush");
   const [openMenu, setOpenMenu] = useState<Ps26MenuKey>(null);
+  const [freeHubOpen, setFreeHubOpen] = useState(false);
   const [activeModal, setActiveModal] = useState<Ps26ModalKind>(null);
 
   // Tùy chọn giao diện CS6 (Window & Workspace)
@@ -506,6 +508,18 @@ export default function Ps26ProWorkspace({
       );
     } else if (lastSummary) {
       setStatusMsg(lastSummary);
+    }
+  };
+
+  // Ảnh tạo từ Kho tạo ảnh & video AI miễn phí -> chèn thành Layer mới (hoặc mở tài liệu mới nếu chưa có)
+  const handleInsertAiImage = async (dataUrl: string, aiPrompt: string) => {
+    try {
+      const blob = await (await fetch(dataUrl)).blob();
+      const ext = blob.type.includes("png") ? "png" : "webp";
+      const name = (aiPrompt || "Anh AI").replace(/[\\/:*?"<>|]/g, "").slice(0, 24) || "Anh AI";
+      await handlePlaceImagesAsLayers([new File([blob], `${name}.${ext}`, { type: blob.type })]);
+    } catch {
+      setStatusMsg("Không chèn được ảnh AI vào Layer — bạn thử lại nhé.");
     }
   };
 
@@ -2573,6 +2587,7 @@ export default function Ps26ProWorkspace({
                   {/* ---- 4. LAYER ---- */}
                   {m.key === "layer" && (
                     <>
+                      <PsMenuBtn label="✨ Kho tạo ảnh & video AI miễn phí" onClick={() => { setOpenMenu(null); setFreeHubOpen(true); }} />
                       <PsMenuBtn label="New Layer (Lớp trong suốt)" onClick={() => { setOpenMenu(null); handleAddNewLayer(); }} />
                       <PsMenuBtn label="New Fill Layer (Màu FG)" onClick={() => { setOpenMenu(null); handleAddNewLayer(fgColor, `Color Fill (${fgColor})`); }} />
                       <PsMenuBtn label="Duplicate Layer" shortcut="Ctrl+J" onClick={() => { setOpenMenu(null); handleDuplicateLayer(); }} />
@@ -3803,6 +3818,13 @@ export default function Ps26ProWorkspace({
           }}
         />
       )}
+
+      <FreeMediaHubModal
+        open={freeHubOpen}
+        onClose={() => setFreeHubOpen(false)}
+        imageActionLabel="Chèn thành Layer mới"
+        onImageReady={(url, p) => void handleInsertAiImage(url, p)}
+      />
 
       {/* ==================== AI COPILOT PANEL (CHUNG + BYOK) ==================== */}
       <DesignAiCopilotPanel

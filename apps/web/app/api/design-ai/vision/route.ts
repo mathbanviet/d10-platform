@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { GoogleGenAI } from "@google/genai";
+import { IMAGE_STYLE_PRESETS } from "../../../../lib/freeMediaHub";
 
 export const maxDuration = 60;
 
@@ -25,6 +26,8 @@ interface VisionRequestBody {
   selectionDesc?: string;
   byokProvider?: "auto" | "gemini" | "openai" | "huggingface";
   byokKey?: string;
+  imageEngine?: string;
+  stylePreset?: string;
 }
 
 const IMAGE_EDIT_MODELS = [
@@ -203,6 +206,13 @@ export async function POST(req: Request) {
         }
       }
 
+      const styleSuffix = IMAGE_STYLE_PRESETS.find(
+        (s) => s.id === body.stylePreset
+      )?.promptSuffix;
+      if (styleSuffix && body.stylePreset !== "natural") {
+        renderPrompt = `${renderPrompt}, ${styleSuffix}`;
+      }
+
       // 0a. Nhánh Hugging Face FLUX.1-schnell ZeroGPU (Miễn phí 0đ, siêu nhanh ~4 giây!)
       const hfToken =
         byokProvider === "huggingface" && byokKey.length > 10
@@ -226,16 +236,75 @@ export async function POST(req: Request) {
         const [imgW, imgH] = resolveSize(body.aspectRatio);
 
         // Danh sách các Space FLUX.1-schnell ZeroGPU công khai dự phòng (đều chuẩn /gradio_api/call/infer)
-        const zeroGpuSpaces = [
+        const ratioKey = body.aspectRatio || "1:1";
+        const zImageRes: Record<string, string> = {
+          "16:9": "1280x720 ( 16:9 )",
+          "9:16": "720x1280 ( 9:16 )",
+          "3:4": "864x1152 ( 3:4 )",
+          "4:3": "1152x864 ( 4:3 )",
+          "1:1": "1024x1024 ( 1:1 )",
+        };
+        const qwenRatio = ["1:1", "16:9", "9:16", "4:3", "3:4"].includes(ratioKey)
+          ? ratioKey
+          : "1:1";
+        type SpaceDef = {
+          id: string;
+          base: string;
+          endpoint: string;
+          label: string;
+          data: unknown[];
+        };
+        const allSpaces: SpaceDef[] = [
           {
+            id: "flux-schnell",
             base: "https://black-forest-labs-flux-1-schnell.hf.space",
+            endpoint: "infer",
             label: "FLUX.1-schnell (ZeroGPU 0đ)",
+            data: [renderPrompt, 0, true, imgW, imgH, 4],
           },
           {
-            base: "https://evalstate-flux1-schnell.hf.space",
-            label: "FLUX.1-schnell Backup (ZeroGPU 0đ)",
+            id: "z-image-turbo",
+            base: "https://tongyi-mai-z-image-turbo.hf.space",
+            endpoint: "generate",
+            label: "Z-Image-Turbo (0đ)",
+            data: [renderPrompt, zImageRes[ratioKey] || zImageRes["1:1"], 42, 8, 3.0, true, null],
           },
-        ] as const;
+          {
+            id: "qwen-image",
+            base: "https://qwen-qwen-image.hf.space",
+            endpoint: "infer",
+            label: "Qwen-Image (0đ)",
+            data: [renderPrompt, 0, true, qwenRatio, 4.0, 30, false],
+          },
+          {
+            id: "flux-merged",
+            base: "https://multimodalart-flux-1-merged.hf.space",
+            endpoint: "infer",
+            label: "FLUX.1-merged (0đ)",
+            data: [renderPrompt, 0, true, imgW, imgH, 3.5, 8],
+          },
+          {
+            id: "flux-schnell-backup",
+            base: "https://evalstate-flux1-schnell.hf.space",
+            endpoint: "infer",
+            label: "FLUX.1-schnell Backup (0đ)",
+            data: [renderPrompt, 0, true, imgW, imgH, 4],
+          },
+          {
+            id: "flux-dev",
+            base: "https://black-forest-labs-flux-1-dev.hf.space",
+            endpoint: "infer",
+            label: "FLUX.1-dev (0đ)",
+            data: [renderPrompt, 0, true, imgW, imgH, 3.5, 20],
+          },
+        ];
+        const preferred = body.imageEngine && body.imageEngine !== "auto"
+          ? allSpaces.filter((s) => s.id === body.imageEngine)
+          : [];
+        const zeroGpuSpaces: SpaceDef[] = [
+          ...preferred,
+          ...allSpaces.filter((s) => !preferred.includes(s)),
+        ];
 
         // Thử chế độ công khai trước (tránh lỗi fine-grained token chạm quota Space), nếu fail mới thử kèm token
         const authModes: (string | null)[] = isUserHf
@@ -253,12 +322,10 @@ export async function POST(req: Request) {
                 ? { Authorization: `Bearer ${authTok}` }
                 : {};
 
-              const callRes = await fetch(`${space.base}/gradio_api/call/infer`, {
+              const callRes = await fetch(`${space.base}/gradio_api/call/${space.endpoint}`, {
                 method: "POST",
                 headers: reqHeaders,
-                body: JSON.stringify({
-                  data: [renderPrompt, 0, true, imgW, imgH, 4],
-                }),
+                body: JSON.stringify({ data: space.data }),
                 signal: AbortSignal.timeout(12_000),
               });
               if (!callRes.ok) {
@@ -269,7 +336,7 @@ export async function POST(req: Request) {
               if (!event_id) continue;
 
               const sseRes = await fetch(
-                `${space.base}/gradio_api/call/infer/${event_id}`,
+                `${space.base}/gradio_api/call/${space.endpoint}/${event_id}`,
                 {
                   headers: getHeaders,
                   signal: AbortSignal.timeout(26_000),
@@ -291,11 +358,14 @@ export async function POST(req: Request) {
                 ?.replace(/^data:\s*/, "")
                 .trim();
               if (lastData && lastData.startsWith("[")) {
-                const arr = JSON.parse(lastData) as { url?: string; path?: string }[];
-                const first = arr[0];
+                type FileLike = { url?: string; path?: string; image?: FileLike };
+                const arr = JSON.parse(lastData) as unknown[];
+                let first = arr[0] as FileLike | FileLike[] | undefined;
+                if (Array.isArray(first)) first = first[0];
+                const fileObj: FileLike | undefined = first?.image || first;
                 const fileUrl =
-                  first?.url ||
-                  (first?.path ? `${space.base}/gradio_api/file=${first.path}` : "");
+                  fileObj?.url ||
+                  (fileObj?.path ? `${space.base}/gradio_api/file=${fileObj.path}` : "");
                 if (fileUrl) {
                   const imgRes = await fetch(fileUrl, {
                     headers: getHeaders,
@@ -307,7 +377,7 @@ export async function POST(req: Request) {
                     if (buf.byteLength > 2000) {
                       return {
                         imageDataUrl: `data:${ct};base64,${buf.toString("base64")}`,
-                        usedModel: isUserHf ? "BYOK HF (FLUX.1-schnell)" : space.label,
+                        usedModel: space.label,
                       };
                     }
                   }

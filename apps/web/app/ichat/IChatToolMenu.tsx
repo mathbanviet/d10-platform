@@ -32,6 +32,7 @@ interface IChatToolMenuProps {
   onOpenSketch: () => void;
   onOpenNotebooks: () => void;
   onOpenCodeImport: () => void;
+  onOpenFreeHub: () => void;
   onSelectTool: (tool: IChatToolMode) => void;
   onToggleThinking: () => void;
   onToggleMemory: () => void;
@@ -48,6 +49,7 @@ export default function IChatToolMenu({
   onOpenSketch,
   onOpenNotebooks,
   onOpenCodeImport,
+  onOpenFreeHub,
   onSelectTool,
   onToggleThinking,
   onToggleMemory,
@@ -230,6 +232,16 @@ export default function IChatToolMenu({
         </button>
 
         <div className="my-1.5 border-t border-slate-100" />
+
+        <button
+          type="button"
+          onMouseEnter={() => setSubMenu("none")}
+          onClick={() => runAction(onOpenFreeHub)}
+          className="w-full px-3.5 py-2 flex items-center gap-2.5 font-medium hover:bg-slate-100 transition cursor-pointer"
+        >
+          <Sparkles className="w-4 h-4 text-amber-500" />
+          <span>Kho ảnh &amp; video AI miễn phí</span>
+        </button>
 
         {/* Nhóm 3: Các công cụ khác */}
         <button

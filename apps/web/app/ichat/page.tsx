@@ -27,6 +27,7 @@ import IChatModelPicker, {
   type IChatThinkingLevel,
 } from "./IChatModelPicker";
 import IChatCanvasPane from "./IChatCanvasPane";
+import FreeMediaHubModal from "../components/FreeMediaHubModal";
 import { MusicPlayerCard, VideoStoryboardCard } from "./IChatMediaPlayers";
 import {
   CodeImportModal,
@@ -641,7 +642,7 @@ export default function IChatPage() {
   const [library, setLibrary] = useState<LibraryItem[]>([]);
   const [memory, setMemory] = useState<PersonalMemory>(DEFAULT_MEMORY);
   const [activeModal, setActiveModal] = useState<
-    "none" | "sketch" | "code" | "drive" | "notebooks" | "memory" | "library"
+    "none" | "sketch" | "code" | "drive" | "notebooks" | "memory" | "library" | "freehub"
   >("none");
   const [isListening, setIsListening] = useState(false);
   const [loadingLabel, setLoadingLabel] = useState("");
@@ -2930,6 +2931,7 @@ export default function IChatPage() {
                 onOpenSketch={() => setActiveModal("sketch")}
                 onOpenNotebooks={() => setActiveModal("notebooks")}
                 onOpenCodeImport={() => setActiveModal("code")}
+                onOpenFreeHub={() => setActiveModal("freehub")}
                 onSelectTool={(tool) => setActiveTool(tool)}
                 onToggleThinking={() =>
                   setThinkingLevel((lvl) => (lvl === "high" ? "medium" : "high"))
@@ -3100,6 +3102,30 @@ export default function IChatPage() {
       </div>
 
       {/* BỘ HỘP THOẠI TIỆN ÍCH (NẠP KHI MỞ) */}
+      <FreeMediaHubModal
+        open={activeModal === "freehub"}
+        onClose={() => setActiveModal("none")}
+        imageActionLabel="Đưa ảnh vào khung chat"
+        onImageReady={(url, p, model) => {
+          addLibraryItem({
+            id: `img-${Date.now()}`,
+            kind: "image",
+            title: p.slice(0, 60) || "Ảnh AI",
+            createdAt: Date.now(),
+            previewUrl: url,
+          });
+          setMessages((prev) => [
+            ...prev,
+            {
+              sender: "ai",
+              text: `Đã tạo ảnh theo yêu cầu: **${p}**`,
+              nodeInfo: `Tạo ảnh AI • ${model}`,
+              imageUrl: url,
+              imagePrompt: p,
+            },
+          ]);
+        }}
+      />
       <SketchModal
         open={activeModal === "sketch"}
         onClose={() => setActiveModal("none")}
