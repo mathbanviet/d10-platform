@@ -461,55 +461,111 @@ export default function Ps26ProWorkspace({
     setStatusMsg(`Đã tạo tài liệu "${created.title}" (${safeW}×${safeH} px)!`);
   };
 
-  const handleOpenFile = async (file: File) => {
-    setBusyMsg(`Đang giải mã "${file.name}" trực tiếp trên máy bạn...`);
-    try {
-      const { doc: opened, summary } = await importFileToPs26Doc(file);
-      setDocs((prev) => [...prev, opened]);
-      setActiveDocId(opened.id);
-      setShowWelcome(false);
-      setRecentNames((prev) => [file.name, ...prev.filter((n) => n !== file.name)].slice(0, 6));
-      setTimeout(() => fitZoom(opened.width, opened.height), 40);
-      setStatusMsg(summary);
-    } catch (err) {
-      setStatusMsg(
-        err instanceof Error
-          ? err.message
-          : 'Không đọc được tệp này — hãy thử tab "Photosop Pro" dự phòng.'
+  const handleOpenFiles = async (files: FileList | File[]) => {
+    const list = Array.from(files);
+    if (list.length === 0) return;
+    const openedDocs: Ps26Doc[] = [];
+    const openedNames: string[] = [];
+    let lastSummary = "";
+
+    for (let i = 0; i < list.length; i++) {
+      const file = list[i]!;
+      setBusyMsg(
+        list.length > 1
+          ? `Đang mở tệp ${i + 1}/${list.length}: "${file.name}"...`
+          : `Đang giải mã "${file.name}" trực tiếp trên máy bạn...`
       );
-    } finally {
-      setBusyMsg(null);
+      try {
+        const { doc: opened, summary } = await importFileToPs26Doc(file);
+        openedDocs.push(opened);
+        openedNames.push(file.name);
+        lastSummary = summary;
+      } catch (err) {
+        lastSummary =
+          err instanceof Error
+            ? err.message
+            : `Không đọc được "${file.name}" — hãy thử tab "Photosop Pro" dự phòng.`;
+      }
+    }
+
+    setBusyMsg(null);
+    if (openedDocs.length > 0) {
+      const lastDoc = openedDocs[openedDocs.length - 1]!;
+      setDocs((prev) => [...prev, ...openedDocs]);
+      setActiveDocId(lastDoc.id);
+      setShowWelcome(false);
+      setRecentNames((prev) => {
+        const merged = [...openedNames.reverse(), ...prev];
+        return Array.from(new Set(merged)).slice(0, 8);
+      });
+      setTimeout(() => fitZoom(lastDoc.width, lastDoc.height), 40);
+      setStatusMsg(
+        openedDocs.length > 1
+          ? `✨ Đã mở cùng lúc ${openedDocs.length}/${list.length} tệp thành ${openedDocs.length} Tab độc lập!`
+          : lastSummary
+      );
+    } else if (lastSummary) {
+      setStatusMsg(lastSummary);
     }
   };
 
-  const handlePlaceImageAsLayer = async (file: File) => {
+  const handlePlaceImagesAsLayers = async (files: FileList | File[]) => {
+    const list = Array.from(files);
+    if (list.length === 0) return;
     if (!activeDoc) {
-      await handleOpenFile(file);
+      await handleOpenFiles(list);
       return;
     }
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result !== "string") return;
-      const img = new Image();
-      img.onload = () => {
+
+    setBusyMsg(
+      list.length > 1
+        ? `Đang chèn ${list.length} ảnh thành các Layer riêng biệt...`
+        : `Đang chèn ảnh "${list[0]!.name}"...`
+    );
+
+    const createdLayers: Ps26Layer[] = [];
+    for (let idx = 0; idx < list.length; idx++) {
+      const file = list[idx]!;
+      try {
+        const dataUrl = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () =>
+            typeof reader.result === "string"
+              ? resolve(reader.result)
+              : reject(new Error("Invalid"));
+          reader.onerror = () => reject(new Error("Read error"));
+          reader.readAsDataURL(file);
+        });
+        const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+          const el = new Image();
+          el.onload = () => resolve(el);
+          el.onerror = () => reject(new Error("Image error"));
+          el.src = dataUrl;
+        });
+
+        const fitRatio = list.length > 1 ? 0.65 : 0.85;
         const scale = Math.min(
           1,
-          (activeDoc.width * 0.85) / Math.max(1, img.naturalWidth),
-          (activeDoc.height * 0.85) / Math.max(1, img.naturalHeight)
+          (activeDoc.width * fitRatio) / Math.max(1, img.naturalWidth),
+          (activeDoc.height * fitRatio) / Math.max(1, img.naturalHeight)
         );
         const w = Math.round(img.naturalWidth * scale);
         const h = Math.round(img.naturalHeight * scale);
-        const c = createBlankCanvas(activeDoc.width, activeDoc.height);
-        c.getContext("2d")?.drawImage(
-          img,
-          Math.round((activeDoc.width - w) / 2),
-          Math.round((activeDoc.height - h) / 2),
-          w,
-          h
+        const offset = (idx % 6) * 28;
+        const dx = Math.max(
+          0,
+          Math.min(activeDoc.width - w, Math.round((activeDoc.width - w) / 2) + offset - 28)
         );
-        const newLayer: Ps26Layer = {
+        const dy = Math.max(
+          0,
+          Math.min(activeDoc.height - h, Math.round((activeDoc.height - h) / 2) + offset - 28)
+        );
+
+        const c = createBlankCanvas(activeDoc.width, activeDoc.height);
+        c.getContext("2d")?.drawImage(img, dx, dy, w, h);
+        createdLayers.push({
           id: createPs26Id("img"),
-          name: file.name.replace(/\.[^.]+$/, "").slice(0, 28) || "Ảnh chèn",
+          name: file.name.replace(/\.[^.]+$/, "").slice(0, 28) || `Ảnh ${idx + 1}`,
           visible: true,
           locked: false,
           opacity: 1,
@@ -517,18 +573,35 @@ export default function Ps26ProWorkspace({
           x: 0,
           y: 0,
           canvas: c,
-        };
-        updateActiveDoc((d) =>
-          pushHistory(
-            { ...d, layers: [...d.layers, newLayer], activeLayerId: newLayer.id, editingMask: false },
-            `Place: ${newLayer.name}`
-          )
-        );
-        setRenderTick((t) => t + 1);
-      };
-      img.src = reader.result;
-    };
-    reader.readAsDataURL(file);
+        });
+      } catch {
+        // bỏ qua tệp lỗi và tiếp tục các ảnh khác
+      }
+    }
+
+    setBusyMsg(null);
+    if (createdLayers.length > 0) {
+      const topLayer = createdLayers[createdLayers.length - 1]!;
+      updateActiveDoc((d) =>
+        pushHistory(
+          {
+            ...d,
+            layers: [...d.layers, ...createdLayers],
+            activeLayerId: topLayer.id,
+            editingMask: false,
+          },
+          createdLayers.length > 1
+            ? `Place ${createdLayers.length} ảnh`
+            : `Place: ${topLayer.name}`
+        )
+      );
+      setRenderTick((t) => t + 1);
+      setStatusMsg(
+        createdLayers.length > 1
+          ? `✨ Đã chèn cùng lúc ${createdLayers.length} ảnh làm ${createdLayers.length} Layer riêng biệt!`
+          : `Đã chèn ảnh "${topLayer.name}" vào Layer mới!`
+      );
+    }
   };
 
   const handleExport = async (
@@ -2134,10 +2207,12 @@ export default function Ps26ProWorkspace({
       <input
         ref={openFileInputRef}
         type="file"
+        multiple
         accept=".psd,.ai,.pdf,.svg,.png,.jpg,.jpeg,.webp,.gif,.bmp"
         onChange={(e) => {
-          const f = e.target.files?.[0];
-          if (f) void handleOpenFile(f);
+          if (e.target.files && e.target.files.length > 0) {
+            void handleOpenFiles(e.target.files);
+          }
           e.target.value = "";
         }}
         className="hidden"
@@ -2145,10 +2220,12 @@ export default function Ps26ProWorkspace({
       <input
         ref={placeImageInputRef}
         type="file"
+        multiple
         accept="image/*,.svg"
         onChange={(e) => {
-          const f = e.target.files?.[0];
-          if (f) void handlePlaceImageAsLayer(f);
+          if (e.target.files && e.target.files.length > 0) {
+            void handlePlaceImagesAsLayers(e.target.files);
+          }
           e.target.value = "";
         }}
         className="hidden"
@@ -2672,8 +2749,9 @@ export default function Ps26ProWorkspace({
           onDrop={(e) => {
             e.preventDefault();
             setIsDraggingFile(false);
-            const f = e.dataTransfer.files?.[0];
-            if (f) void handleOpenFile(f);
+            if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+              void handleOpenFiles(e.dataTransfer.files);
+            }
           }}
           className="flex-1 min-h-0 flex bg-[#2a2d37] overflow-hidden"
         >
@@ -3018,8 +3096,9 @@ export default function Ps26ProWorkspace({
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => {
               e.preventDefault();
-              const f = e.dataTransfer.files?.[0];
-              if (f) void handleOpenFile(f);
+              if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                void handleOpenFiles(e.dataTransfer.files);
+              }
             }}
             className="flex-1 min-h-0 flex overflow-hidden"
           >

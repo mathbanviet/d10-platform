@@ -696,30 +696,47 @@ export default function HuyPhotosopApp() {
     setStatusMsg(`Đã chèn Vector "${name}" vào bản thiết kế!`);
   };
 
-  const handleUploadImage = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result !== "string") return;
-      const dataUrl = reader.result;
-      const tmp = new Image();
-      tmp.onload = () => {
+  const handleUploadImage = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? []);
+    e.target.value = "";
+    if (files.length === 0) return;
+
+    const newLayers: ImageLayer[] = [];
+    for (let idx = 0; idx < files.length; idx++) {
+      const file = files[idx]!;
+      try {
+        const dataUrl = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () =>
+            typeof reader.result === "string"
+              ? resolve(reader.result)
+              : reject(new Error("Invalid"));
+          reader.onerror = () => reject(new Error("Read error"));
+          reader.readAsDataURL(file);
+        });
+        const tmp = await new Promise<HTMLImageElement>((resolve, reject) => {
+          const el = new Image();
+          el.onload = () => resolve(el);
+          el.onerror = () => reject(new Error("Image error"));
+          el.src = dataUrl;
+        });
+
         const ratio = Math.min(
-          (doc.width * 0.65) / Math.max(1, tmp.naturalWidth),
-          (doc.height * 0.65) / Math.max(1, tmp.naturalHeight),
+          (doc.width * (files.length > 1 ? 0.5 : 0.65)) / Math.max(1, tmp.naturalWidth),
+          (doc.height * (files.length > 1 ? 0.5 : 0.65)) / Math.max(1, tmp.naturalHeight),
           1
         );
         const w = Math.round(tmp.naturalWidth * ratio);
         const h = Math.round(tmp.naturalHeight * ratio);
-        const layer: ImageLayer = {
+        const offset = (idx % 6) * 28;
+        newLayers.push({
           id: createLayerId("img"),
           kind: "image",
-          name: file.name.replace(/\.[^.]+$/, "").slice(0, 26) || "Ảnh tải lên",
+          name: file.name.replace(/\.[^.]+$/, "").slice(0, 26) || `Ảnh ${idx + 1}`,
           visible: true,
           locked: false,
-          x: Math.round((doc.width - w) / 2),
-          y: Math.round((doc.height - h) / 2),
+          x: Math.max(0, Math.round((doc.width - w) / 2) + offset - 28),
+          y: Math.max(0, Math.round((doc.height - h) / 2) + offset - 28),
           w,
           h,
           rotation: 0,
@@ -735,20 +752,27 @@ export default function HuyPhotosopApp() {
           borderRadius: 0,
           flipX: false,
           flipY: false,
-        };
-        commitDoc(
-          (prev) => ({ ...prev, layers: [...prev.layers, layer] }),
-          `Nhập ảnh ${layer.name}`
-        );
-        setSelectedId(layer.id);
-        setActiveTool("select");
-        setTopPanelTab("properties");
-        setStatusMsg(`Đã nhập ảnh "${file.name}" — có thể bấm ✨ AI Tách nền 1 chạm!`);
-      };
-      tmp.src = dataUrl;
-    };
-    reader.readAsDataURL(file);
-    e.target.value = "";
+        });
+      } catch {
+        // bỏ qua ảnh lỗi
+      }
+    }
+
+    if (newLayers.length > 0) {
+      const top = newLayers[newLayers.length - 1]!;
+      commitDoc(
+        (prev) => ({ ...prev, layers: [...prev.layers, ...newLayers] }),
+        newLayers.length > 1 ? `Nhập ${newLayers.length} ảnh` : `Nhập ảnh ${top.name}`
+      );
+      setSelectedId(top.id);
+      setActiveTool("select");
+      setTopPanelTab("properties");
+      setStatusMsg(
+        newLayers.length > 1
+          ? `✨ Đã chèn cùng lúc ${newLayers.length} ảnh làm ${newLayers.length} Layer riêng biệt!`
+          : `Đã nhập ảnh "${top.name}" — có thể bấm ✨ AI Tách nền 1 chạm!`
+      );
+    }
   };
 
   const handleOpenProjectJson = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -874,34 +898,55 @@ export default function HuyPhotosopApp() {
     setStatusMsg("Đã nhân bản đối tượng theo lưới 2×2 chuẩn Illustrator!");
   };
 
-  const handleImportDesignFile = async (file: File) => {
-    if (importingFile) return;
+  const handleImportDesignFiles = async (files: FileList | File[]) => {
+    const list = Array.from(files);
+    if (list.length === 0 || importingFile) return;
     setImportingFile(true);
-    setStatusMsg(`Đang giải mã tệp "${file.name}" trực tiếp trên trình duyệt...`);
+    const createdTabs: OpenDocumentTab[] = [];
+    let lastMsg = "";
+
     try {
-      const { doc: importedDoc, summary } = await importAnyDesignFile(file);
-      const id = `tab_${Date.now().toString(36)}`;
-      setTabs((prev) => [
-        ...prev,
-        {
-          id,
-          doc: importedDoc,
-          history: [{ label: `Mở ${file.name}`, doc: importedDoc }],
-          future: [],
-          selectedId: importedDoc.layers[importedDoc.layers.length - 1]?.id ?? null,
-        },
-      ]);
-      setActiveTabId(id);
-      setSelectionRect(null);
-      setPenPoints([]);
-      setStudioMode("design");
-      setStatusMsg(summary);
-    } catch (err) {
-      const msg =
-        err instanceof Error
-          ? err.message
-          : "Không mở được tệp này — vui lòng thử lại hoặc dùng tab Photosop Pro dự phòng.";
-      setStatusMsg(msg);
+      for (let i = 0; i < list.length; i++) {
+        const file = list[i]!;
+        setStatusMsg(
+          list.length > 1
+            ? `Đang mở tệp ${i + 1}/${list.length}: "${file.name}"...`
+            : `Đang giải mã tệp "${file.name}" trực tiếp trên trình duyệt...`
+        );
+        try {
+          const { doc: importedDoc, summary } = await importAnyDesignFile(file);
+          const id = `tab_${Date.now().toString(36)}_${i}`;
+          createdTabs.push({
+            id,
+            doc: importedDoc,
+            history: [{ label: `Mở ${file.name}`, doc: importedDoc }],
+            future: [],
+            selectedId: importedDoc.layers[importedDoc.layers.length - 1]?.id ?? null,
+          });
+          lastMsg = summary;
+        } catch (err) {
+          lastMsg =
+            err instanceof Error
+              ? err.message
+              : `Không mở được "${file.name}" — thử tab Photosop Pro dự phòng.`;
+        }
+      }
+
+      if (createdTabs.length > 0) {
+        const lastTab = createdTabs[createdTabs.length - 1]!;
+        setTabs((prev) => [...prev, ...createdTabs]);
+        setActiveTabId(lastTab.id);
+        setSelectionRect(null);
+        setPenPoints([]);
+        setStudioMode("design");
+        setStatusMsg(
+          createdTabs.length > 1
+            ? `✨ Đã mở cùng lúc ${createdTabs.length}/${list.length} tệp thành ${createdTabs.length} Tab!`
+            : lastMsg
+        );
+      } else if (lastMsg) {
+        setStatusMsg(lastMsg);
+      }
     } finally {
       setImportingFile(false);
     }
@@ -2659,10 +2704,12 @@ export default function HuyPhotosopApp() {
       <input
         ref={designFileInputRef}
         type="file"
+        multiple
         accept=".psd,.ai,.pdf,.svg,.json,.huyps.json,.png,.jpg,.jpeg,.webp,.gif,.bmp"
         onChange={(e) => {
-          const f = e.target.files?.[0];
-          if (f) void handleImportDesignFile(f);
+          if (e.target.files && e.target.files.length > 0) {
+            void handleImportDesignFiles(e.target.files);
+          }
           e.target.value = "";
         }}
         className="hidden"
@@ -3101,8 +3148,9 @@ export default function HuyPhotosopApp() {
           }}
           onDrop={(e) => {
             e.preventDefault();
-            const f = e.dataTransfer.files?.[0];
-            if (f) void handleImportDesignFile(f);
+            if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+              void handleImportDesignFiles(e.dataTransfer.files);
+            }
           }}
           className="flex-1 min-h-0 flex overflow-hidden"
         >
@@ -3284,8 +3332,9 @@ export default function HuyPhotosopApp() {
             <input
               ref={imgInputRef}
               type="file"
+              multiple
               accept="image/*"
-              onChange={handleUploadImage}
+              onChange={(e) => void handleUploadImage(e)}
               className="hidden"
             />
             <input
