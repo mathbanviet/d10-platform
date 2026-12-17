@@ -287,7 +287,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({
       ok: false,
-      error: `Máy chủ Video AI 0đ đang bận (${errors.join(" • ") || "hết thời gian chờ"}). Hệ thống có thể tự chuyển sang chế độ Storyboard 3 cảnh (.WebM) hoặc bạn thử lại sau vài giây nhé!`,
+      error: `Máy chủ video AI miễn phí đang quá tải hoặc đã hết lượt GPU trong ngày (${errors.join(" • ") || "hết thời gian chờ"}). Bạn thử lại sau ít phút, hoặc dùng nút "Tạo video" trong menu + của iChat (storyboard 3 cảnh, xuất .WebM), hoặc mở tab "Studio miễn phí" để dùng Kling, Hailuo, Veo.`,
       refinedPrompt: englishPrompt,
     });
   } catch (err) {
