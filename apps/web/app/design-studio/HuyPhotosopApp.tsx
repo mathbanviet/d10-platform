@@ -3,70 +3,97 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  AlignCenter,
-  AlignLeft,
-  AlignRight,
-  ArrowDown,
+  AlignHorizontalJustifyCenter,
+  AlignHorizontalJustifyEnd,
+  AlignHorizontalJustifyStart,
+  AlignVerticalJustifyCenter,
+  AlignVerticalJustifyEnd,
+  AlignVerticalJustifyStart,
   ArrowLeft,
   ArrowRight,
-  ArrowUp,
+  BarChart3,
+  BoxSelect,
+  Check,
   Circle,
-  Copy,
+  Crop,
   Download,
-  Eye,
-  EyeOff,
-  FlipHorizontal2,
-  FlipVertical2,
-  FolderOpen,
+  Eraser,
   Grid,
+  Hand,
   ImagePlus,
-  Layers,
   LayoutTemplate,
-  Lock,
   Minus,
   MousePointer2,
   Paintbrush,
+  PenTool,
+  Pipette,
+  Plus,
   Redo2,
   RotateCw,
-  Save,
+  Ruler,
+  Shapes,
   Sparkles,
   Square,
   Star,
-  Trash2,
   Triangle,
   Type,
   Undo2,
-  Unlock,
-  Wand2,
   X,
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
+import StudioRightPanels, {
+  type BottomPanelTab,
+  type TopPanelTab,
+} from "./StudioRightPanels";
 import {
-  ARTBOARD_PRESETS,
-  BLEND_MODE_OPTIONS,
-  COLOR_SWATCHES,
   createLayerId,
   createTemplateDoc,
   exportStudioFile,
   FONT_FAMILIES,
-  GRADIENT_PRESETS,
-  LUT_PRESETS,
   removeBackgroundOneClick,
   renderDocToCanvas,
-  TEXT_GRAPHIC_STYLES,
-  type BlendMode,
   type ImageLayer,
   type PathLayer,
   type ShapeKind,
   type ShapeLayer,
   type StudioDoc,
+  type StudioHistoryEntry,
   type StudioLayer,
   type TextLayer,
 } from "./studioEngine";
 
 type StudioMode = "internal" | "photopea";
-type ActiveTool = "select" | "brush";
+type ActiveTool =
+  | "select"
+  | "marquee"
+  | "crop"
+  | "eyedropper"
+  | "brush"
+  | "eraser"
+  | "pen"
+  | "hand"
+  | "zoom";
+
+type OpenMenuKey =
+  | "file"
+  | "edit"
+  | "image"
+  | "layer"
+  | "select"
+  | "filter"
+  | "vector"
+  | "view"
+  | "window"
+  | null;
+
+interface OpenDocumentTab {
+  id: string;
+  doc: StudioDoc;
+  history: StudioHistoryEntry[];
+  future: StudioDoc[];
+  selectedId: string | null;
+}
 
 const PHOTOPEA_EMBED_URL =
   "https://www.photopea.com#" +
@@ -79,26 +106,58 @@ const PHOTOPEA_EMBED_URL =
     })
   );
 
+function rgbToHex(r: number, g: number, b: number): string {
+  return (
+    "#" +
+    [r, g, b]
+      .map((v) => Math.max(0, Math.min(255, v)).toString(16).padStart(2, "0"))
+      .join("")
+  );
+}
+
 export default function HuyPhotosopApp() {
   const [studioMode, setStudioMode] = useState<StudioMode>("internal");
-  const [doc, setDoc] = useState<StudioDoc>(() =>
-    createTemplateDoc("course-cover")
-  );
-  const [historyPast, setHistoryPast] = useState<StudioDoc[]>([]);
-  const [historyFuture, setHistoryFuture] = useState<StudioDoc[]>([]);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [tabs, setTabs] = useState<OpenDocumentTab[]>(() => [
+    {
+      id: "tab_1",
+      doc: createTemplateDoc("course-cover"),
+      history: [{ label: "Mở mẫu Ảnh Bìa Khóa Học", doc: createTemplateDoc("course-cover") }],
+      future: [],
+      selectedId: null,
+    },
+  ]);
+  const [activeTabId, setActiveTabId] = useState("tab_1");
+
   const [activeTool, setActiveTool] = useState<ActiveTool>("select");
-  const [brushColor, setBrushColor] = useState("#facc15");
-  const [brushSize, setBrushSize] = useState(8);
-  const [zoom, setZoom] = useState(0.65);
+  const [openMenu, setOpenMenu] = useState<OpenMenuKey>(null);
+  const [topPanelTab, setTopPanelTab] = useState<TopPanelTab>("properties");
+  const [bottomPanelTab, setBottomPanelTab] =
+    useState<BottomPanelTab>("layers");
+
+  // Màu Foreground & Background kinh điển của Photoshop CS6 (phím X đảo màu, D mặc định)
+  const [fgColor, setFgColor] = useState("#31a8ff");
+  const [bgColor, setBgColor] = useState("#ffffff");
+  const [brushSize, setBrushSize] = useState(10);
+  const [penFillEnabled, setPenFillEnabled] = useState(true);
+  const [penPoints, setPenPoints] = useState<{ x: number; y: number }[]>([]);
+
+  // Vùng chọn Marquee / Crop trên Artboard
+  const [selectionRect, setSelectionRect] = useState<{
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+  } | null>(null);
+
+  const [zoom, setZoom] = useState(0.62);
+  const [showRulers, setShowRulers] = useState(true);
   const [showGrid, setShowGrid] = useState(false);
   const [showTemplatesModal, setShowTemplatesModal] = useState(false);
-  const [showExportMenu, setShowExportMenu] = useState(false);
-  const [statusMsg, setStatusMsg] = useState(
-    "huy-Photosop sẵn sàng • Chọn lớp để chỉnh hoặc kéo trực tiếp trên trang"
-  );
   const [removingBg, setRemovingBg] = useState(false);
   const [photopeaReady, setPhotopeaReady] = useState(false);
+  const [statusMsg, setStatusMsg] = useState(
+    "huy-Photosop (Ps CS6 + Photopea + Ai CC 2018) sẵn sàng • Bấm V chọn, P vẽ Vector, B cọ, C cắt khung"
+  );
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const viewportRef = useRef<HTMLDivElement | null>(null);
@@ -107,10 +166,12 @@ export default function HuyPhotosopApp() {
   const photopeaIframeRef = useRef<HTMLIFrameElement | null>(null);
 
   const dragRef = useRef<{
-    mode: "move" | "resize-se" | "rotate" | "brush";
+    mode: "move" | "resize-se" | "rotate" | "brush" | "marquee";
     layerId?: string;
     startClientX: number;
     startClientY: number;
+    startDocX: number;
+    startDocY: number;
     origX: number;
     origY: number;
     origW: number;
@@ -119,21 +180,55 @@ export default function HuyPhotosopApp() {
     brushPoints?: { x: number; y: number }[];
   } | null>(null);
 
-  const flashStatus = useCallback((msg: string) => {
-    setStatusMsg(msg);
-  }, []);
+  const activeTab = tabs.find((t) => t.id === activeTabId) ?? tabs[0]!;
+  const doc = activeTab.doc;
+  const selectedId = activeTab.selectedId;
+  const selectedLayer = doc.layers.find((l) => l.id === selectedId) ?? null;
 
-  const commitDoc = useCallback((updater: (prev: StudioDoc) => StudioDoc) => {
-    setDoc((prev) => {
-      const next = updater(prev);
-      setHistoryPast((p) => [...p.slice(-24), prev]);
-      setHistoryFuture([]);
-      return next;
-    });
-  }, []);
+  const setSelectedId = useCallback(
+    (id: string | null) => {
+      setTabs((prev) =>
+        prev.map((t) => (t.id === activeTab.id ? { ...t, selectedId: id } : t))
+      );
+    },
+    [activeTab.id]
+  );
+
+  const updateCurrentDocSilent = useCallback(
+    (updater: (prev: StudioDoc) => StudioDoc) => {
+      setTabs((prev) =>
+        prev.map((t) =>
+          t.id === activeTab.id ? { ...t, doc: updater(t.doc) } : t
+        )
+      );
+    },
+    [activeTab.id]
+  );
+
+  const commitDoc = useCallback(
+    (updater: (prev: StudioDoc) => StudioDoc, label = "Chỉnh sửa") => {
+      setTabs((prev) =>
+        prev.map((t) => {
+          if (t.id !== activeTab.id) return t;
+          const nextDoc = updater(t.doc);
+          return {
+            ...t,
+            doc: nextDoc,
+            history: [...t.history.slice(-29), { label, doc: nextDoc }],
+            future: [],
+          };
+        })
+      );
+    },
+    [activeTab.id]
+  );
 
   const updateSelectedLayer = useCallback(
-    (patch: Partial<StudioLayer>, recordHistory = true) => {
+    (
+      patch: Partial<StudioLayer>,
+      recordHistory = true,
+      historyLabel = "Sửa thuộc tính lớp"
+    ) => {
       if (!selectedId) return;
       const apply = (prev: StudioDoc): StudioDoc => ({
         ...prev,
@@ -141,166 +236,295 @@ export default function HuyPhotosopApp() {
           l.id === selectedId ? ({ ...l, ...patch } as StudioLayer) : l
         ),
       });
-      if (recordHistory) {
-        commitDoc(apply);
-      } else {
-        setDoc(apply);
-      }
+      if (recordHistory) commitDoc(apply, historyLabel);
+      else updateCurrentDocSilent(apply);
     },
-    [selectedId, commitDoc]
+    [selectedId, commitDoc, updateCurrentDocSilent]
   );
 
   const handleUndo = useCallback(() => {
-    setHistoryPast((past) => {
-      if (past.length === 0) return past;
-      const previous = past[past.length - 1];
-      if (!previous) return past;
-      setDoc((curr) => {
-        setHistoryFuture((fut) => [curr, ...fut.slice(0, 24)]);
-        return previous;
-      });
-      return past.slice(0, -1);
-    });
-  }, []);
+    setTabs((prev) =>
+      prev.map((t) => {
+        if (t.id !== activeTab.id || t.history.length <= 1) return t;
+        const nextHistory = t.history.slice(0, -1);
+        const restored = nextHistory[nextHistory.length - 1];
+        if (!restored) return t;
+        return {
+          ...t,
+          doc: restored.doc,
+          history: nextHistory,
+          future: [t.doc, ...t.future.slice(0, 24)],
+        };
+      })
+    );
+  }, [activeTab.id]);
 
   const handleRedo = useCallback(() => {
-    setHistoryFuture((fut) => {
-      if (fut.length === 0) return fut;
-      const next = fut[0];
-      if (!next) return fut;
-      setDoc((curr) => {
-        setHistoryPast((past) => [...past.slice(-24), curr]);
-        return next;
-      });
-      return fut.slice(1);
-    });
-  }, []);
+    setTabs((prev) =>
+      prev.map((t) => {
+        if (t.id !== activeTab.id || t.future.length === 0) return t;
+        const nextDoc = t.future[0];
+        if (!nextDoc) return t;
+        return {
+          ...t,
+          doc: nextDoc,
+          history: [
+            ...t.history.slice(-29),
+            { label: "Làm lại (Redo)", doc: nextDoc },
+          ],
+          future: t.future.slice(1),
+        };
+      })
+    );
+  }, [activeTab.id]);
 
-  const selectedLayer =
-    doc.layers.find((l) => l.id === selectedId) ?? null;
+  const handleRestoreHistoryIndex = (idx: number) => {
+    setTabs((prev) =>
+      prev.map((t) => {
+        if (t.id !== activeTab.id) return t;
+        const entry = t.history[idx];
+        if (!entry) return t;
+        return {
+          ...t,
+          doc: entry.doc,
+          history: t.history.slice(0, idx + 1),
+          future: [],
+        };
+      })
+    );
+    setStatusMsg(`Đã quay lại bước lịch sử #${idx + 1}`);
+  };
 
-  // Tự vừa khung nhìn lần đầu mở hoặc khi đổi khổ Artboard
+  const openNewTabFromTemplate = (
+    tpl: "course-cover" | "book-a4" | "poster-square" | "blank"
+  ) => {
+    const newDoc = createTemplateDoc(tpl);
+    const id = `tab_${Date.now().toString(36)}`;
+    setTabs((prev) => [
+      ...prev,
+      {
+        id,
+        doc: newDoc,
+        history: [{ label: `Mở ${newDoc.title}`, doc: newDoc }],
+        future: [],
+        selectedId: null,
+      },
+    ]);
+    setActiveTabId(id);
+    setSelectionRect(null);
+    setPenPoints([]);
+    setShowTemplatesModal(false);
+    setStatusMsg(`Đã mở tab mới: ${newDoc.title}`);
+  };
+
+  const closeTab = (id: string) => {
+    if (tabs.length <= 1) return;
+    const remaining = tabs.filter((t) => t.id !== id);
+    setTabs(remaining);
+    if (activeTabId === id && remaining[0]) {
+      setActiveTabId(remaining[0].id);
+    }
+  };
+
   const fitZoomToViewport = useCallback(
     (w = doc.width, h = doc.height) => {
       const vp = viewportRef.current;
       if (!vp) return;
-      const availW = Math.max(320, vp.clientWidth - 72);
-      const availH = Math.max(240, vp.clientHeight - 72);
+      const availW = Math.max(300, vp.clientWidth - 96);
+      const availH = Math.max(220, vp.clientHeight - 96);
       const fit = Math.min(availW / w, availH / h, 1);
-      setZoom(Math.max(0.25, Math.round(fit * 100) / 100));
+      setZoom(Math.max(0.2, Math.round(fit * 100) / 100));
     },
     [doc.width, doc.height]
   );
 
   useEffect(() => {
     fitZoomToViewport(doc.width, doc.height);
-  }, [doc.width, doc.height, fitZoomToViewport]);
+  }, [activeTabId, doc.width, doc.height, fitZoomToViewport]);
 
-  // Render Artboard lên Canvas mỗi khi doc thay đổi
+  // Render Canvas 60fps
   useEffect(() => {
     if (studioMode !== "internal") return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    let cancelled = false;
-    void renderDocToCanvas(ctx, doc, { drawCheckerIfTransparent: true }).then(
-      () => {
-        if (cancelled) return;
-      }
-    );
-    return () => {
-      cancelled = true;
-    };
+    void renderDocToCanvas(ctx, doc, { drawCheckerIfTransparent: true });
   }, [doc, studioMode]);
 
-  // Lắng nghe Photopea postMessage khi mở tab Pro .PSD/.AI
   useEffect(() => {
     const onMsg = (e: MessageEvent) => {
-      if (e.data === "done") {
-        setPhotopeaReady(true);
-      }
+      if (e.data === "done") setPhotopeaReady(true);
     };
     window.addEventListener("message", onMsg);
     return () => window.removeEventListener("message", onMsg);
   }, []);
 
-  // Phím tắt chuẩn Photoshop (Ctrl+Z, Ctrl+Y, Ctrl+D, Delete, V, B, T)
+  // Đóng menu thả xuống khi bấm ra ngoài
+  useEffect(() => {
+    if (!openMenu) return;
+    const onClick = () => setOpenMenu(null);
+    window.addEventListener("click", onClick);
+    return () => window.removeEventListener("click", onClick);
+  }, [openMenu]);
+
+  // Hoàn tất đường Pen Tool Bezier (Illustrator)
+  const finalizePenPath = useCallback(
+    (closed: boolean) => {
+      if (penPoints.length < 2) {
+        setPenPoints([]);
+        return;
+      }
+      let minX = Infinity;
+      let minY = Infinity;
+      let maxX = -Infinity;
+      let maxY = -Infinity;
+      for (const p of penPoints) {
+        if (p.x < minX) minX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y > maxY) maxY = p.y;
+      }
+      const layer: PathLayer = {
+        id: createLayerId("pen"),
+        kind: "path",
+        name: closed ? "Hình Vector Pen (Ai)" : "Đường Vector Pen (Ai)",
+        visible: true,
+        locked: false,
+        x: Math.round(minX),
+        y: Math.round(minY),
+        w: Math.max(16, Math.round(maxX - minX)),
+        h: Math.max(16, Math.round(maxY - minY)),
+        rotation: 0,
+        opacity: 1,
+        blendMode: "source-over",
+        points: [...penPoints],
+        strokeColor: fgColor,
+        strokeWidth: Math.max(2, Math.round(brushSize / 2)),
+        closed,
+        fill: closed && penFillEnabled ? bgColor : "transparent",
+        dashed: false,
+      };
+      commitDoc(
+        (prev) => ({ ...prev, layers: [...prev.layers, layer] }),
+        `Vẽ Vector Pen (${penPoints.length} điểm)`
+      );
+      setSelectedId(layer.id);
+      setPenPoints([]);
+      setActiveTool("select");
+      setStatusMsg(`Đã tạo đối tượng Vector Pen (${penPoints.length} điểm neo)!`);
+    },
+    [penPoints, fgColor, bgColor, brushSize, penFillEnabled, commitDoc, setSelectedId]
+  );
+
+  // Phím tắt chuẩn Photoshop + Illustrator
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (studioMode !== "internal") return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+      const k = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && k === "z") {
         e.preventDefault();
         if (e.shiftKey) handleRedo();
         else handleUndo();
-      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") {
+      } else if ((e.ctrlKey || e.metaKey) && k === "y") {
         e.preventDefault();
         handleRedo();
-      } else if (
-        (e.ctrlKey || e.metaKey) &&
-        e.key.toLowerCase() === "d" &&
-        selectedLayer
-      ) {
+      } else if ((e.ctrlKey || e.metaKey) && k === "d" && selectedLayer) {
         e.preventDefault();
         const cloned: StudioLayer = {
           ...selectedLayer,
           id: createLayerId("copy"),
-          name: `${selectedLayer.name} (bản sao)`,
+          name: `${selectedLayer.name} (sao)`,
           x: selectedLayer.x + 24,
           y: selectedLayer.y + 24,
         };
-        commitDoc((prev) => ({
-          ...prev,
-          layers: [...prev.layers, cloned],
-        }));
+        commitDoc(
+          (prev) => ({ ...prev, layers: [...prev.layers, cloned] }),
+          `Nhân bản ${selectedLayer.name}`
+        );
         setSelectedId(cloned.id);
+      } else if ((e.ctrlKey || e.metaKey) && k === "0") {
+        e.preventDefault();
+        fitZoomToViewport();
+      } else if (e.key === "Enter" && activeTool === "pen" && penPoints.length >= 2) {
+        e.preventDefault();
+        finalizePenPath(false);
+      } else if (e.key === "Escape") {
+        setPenPoints([]);
+        setSelectionRect(null);
+        setOpenMenu(null);
       } else if (
         (e.key === "Delete" || e.key === "Backspace") &&
         selectedLayer &&
         !selectedLayer.locked
       ) {
         e.preventDefault();
-        commitDoc((prev) => ({
-          ...prev,
-          layers: prev.layers.filter((l) => l.id !== selectedLayer.id),
-        }));
+        commitDoc(
+          (prev) => ({
+            ...prev,
+            layers: prev.layers.filter((l) => l.id !== selectedLayer.id),
+          }),
+          `Xóa ${selectedLayer.name}`
+        );
         setSelectedId(null);
-      } else if (e.key.toLowerCase() === "v") {
-        setActiveTool("select");
-      } else if (e.key.toLowerCase() === "b") {
-        setActiveTool("brush");
+      } else if (!e.ctrlKey && !e.metaKey) {
+        if (k === "v") setActiveTool("select");
+        else if (k === "m") setActiveTool("marquee");
+        else if (k === "c") setActiveTool("crop");
+        else if (k === "i") setActiveTool("eyedropper");
+        else if (k === "b") setActiveTool("brush");
+        else if (k === "e") setActiveTool("eraser");
+        else if (k === "p") setActiveTool("pen");
+        else if (k === "h") setActiveTool("hand");
+        else if (k === "z") setActiveTool("zoom");
+        else if (k === "x") {
+          setFgColor(bgColor);
+          setBgColor(fgColor);
+        } else if (k === "d") {
+          setFgColor("#000000");
+          setBgColor("#ffffff");
+        }
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [studioMode, selectedLayer, commitDoc, handleUndo, handleRedo]);
+  }, [
+    studioMode,
+    selectedLayer,
+    activeTool,
+    penPoints,
+    fgColor,
+    bgColor,
+    commitDoc,
+    handleUndo,
+    handleRedo,
+    fitZoomToViewport,
+    finalizePenPath,
+    setSelectedId,
+  ]);
 
-  // ==================== THÊM CÁC LOẠI LAYER ====================
+  // ==================== CÁC HÀM THÊM LAYER & HÀNH ĐỘNG ====================
   const addShapeLayer = (shape: ShapeKind) => {
     const isLine = shape === "line";
     const isBadge = shape === "badge";
     const w = isLine ? 320 : isBadge ? 260 : 200;
     const h = isLine ? 24 : isBadge ? 72 : 200;
+    const labelMap: Record<ShapeKind, string> = {
+      rect: "Hình chữ nhật",
+      circle: "Hình tròn / Elip",
+      triangle: "Tam giác",
+      star: "Ngôi sao Vector",
+      arrow: "Mũi tên Vector",
+      line: "Đường thẳng",
+      badge: "Nhãn bo tròn",
+    };
     const layer: ShapeLayer = {
       id: createLayerId("shp"),
       kind: "shape",
-      name:
-        shape === "rect"
-          ? "Hình chữ nhật"
-          : shape === "circle"
-            ? "Hình tròn"
-            : shape === "triangle"
-              ? "Tam giác"
-              : shape === "star"
-                ? "Ngôi sao"
-                : shape === "arrow"
-                  ? "Mũi tên"
-                  : shape === "line"
-                    ? "Đường kẻ"
-                    : "Nhãn bo tròn",
+      name: labelMap[shape],
       visible: true,
       locked: false,
       x: Math.round((doc.width - w) / 2),
@@ -311,19 +535,20 @@ export default function HuyPhotosopApp() {
       opacity: 1,
       blendMode: "source-over",
       shape,
-      fill: shape === "star" ? "#facc15" : "#0072bc",
-      gradientTo: shape === "star" ? "#f97316" : "#38bdf8",
-      gradientAngle: 135,
-      strokeColor: isLine ? "#facc15" : "#ffffff",
+      fill: shape === "star" ? "#facc15" : fgColor,
+      strokeColor: isLine ? fgColor : bgColor,
       strokeWidth: isLine ? 6 : 2,
       dashed: false,
-      borderRadius: shape === "rect" ? 16 : 0,
+      borderRadius: shape === "rect" ? 14 : 0,
       shadowBlur: 10,
     };
-    commitDoc((prev) => ({ ...prev, layers: [...prev.layers, layer] }));
+    commitDoc(
+      (prev) => ({ ...prev, layers: [...prev.layers, layer] }),
+      `Thêm ${layer.name}`
+    );
     setSelectedId(layer.id);
     setActiveTool("select");
-    flashStatus(`Đã thêm lớp Vector: ${layer.name}`);
+    setTopPanelTab("properties");
   };
 
   const addTextLayer = () => {
@@ -343,11 +568,11 @@ export default function HuyPhotosopApp() {
       opacity: 1,
       blendMode: "source-over",
       text: "Tiêu đề Điểm 10⁺",
-      fontSize: 52,
+      fontSize: 54,
       fontFamily: FONT_FAMILIES[0],
       bold: true,
       italic: false,
-      color: "#ffffff",
+      color: bgColor === "#000000" ? "#ffffff" : bgColor,
       align: "center",
       strokeColor: "#0f172a",
       strokeWidth: 2,
@@ -357,10 +582,47 @@ export default function HuyPhotosopApp() {
       padding: 10,
       borderRadius: 12,
     };
-    commitDoc((prev) => ({ ...prev, layers: [...prev.layers, layer] }));
+    commitDoc(
+      (prev) => ({ ...prev, layers: [...prev.layers, layer] }),
+      "Thêm lớp Chữ"
+    );
     setSelectedId(layer.id);
     setActiveTool("select");
-    flashStatus("Đã thêm lớp Chữ — sửa nội dung ở cột bên phải");
+    setTopPanelTab("properties");
+  };
+
+  const insertSvgAsset = (name: string, src: string, w: number, h: number) => {
+    const layer: ImageLayer = {
+      id: createLayerId("sym"),
+      kind: "image",
+      name,
+      visible: true,
+      locked: false,
+      x: Math.round((doc.width - w) / 2),
+      y: Math.round((doc.height - h) / 2),
+      w,
+      h,
+      rotation: 0,
+      opacity: 1,
+      blendMode: "source-over",
+      src,
+      brightness: 100,
+      contrast: 100,
+      saturation: 100,
+      hue: 0,
+      blur: 0,
+      lut: "none",
+      borderRadius: 0,
+      flipX: false,
+      flipY: false,
+    };
+    commitDoc(
+      (prev) => ({ ...prev, layers: [...prev.layers, layer] }),
+      `Chèn ${name}`
+    );
+    setSelectedId(layer.id);
+    setActiveTool("select");
+    setStatusMsg(`Đã chèn Vector "${name}" vào bản thiết kế!`);
   };
 
   const handleUploadImage = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -372,11 +634,9 @@ export default function HuyPhotosopApp() {
       const dataUrl = reader.result;
       const tmp = new Image();
       tmp.onload = () => {
-        const maxW = doc.width * 0.65;
-        const maxH = doc.height * 0.65;
         const ratio = Math.min(
-          maxW / Math.max(1, tmp.naturalWidth),
-          maxH / Math.max(1, tmp.naturalHeight),
+          (doc.width * 0.65) / Math.max(1, tmp.naturalWidth),
+          (doc.height * 0.65) / Math.max(1, tmp.naturalHeight),
           1
         );
         const w = Math.round(tmp.naturalWidth * ratio);
@@ -405,10 +665,14 @@ export default function HuyPhotosopApp() {
           flipX: false,
           flipY: false,
         };
-        commitDoc((prev) => ({ ...prev, layers: [...prev.layers, layer] }));
+        commitDoc(
+          (prev) => ({ ...prev, layers: [...prev.layers, layer] }),
+          `Nhập ảnh ${layer.name}`
+        );
         setSelectedId(layer.id);
         setActiveTool("select");
-        flashStatus(`Đã nhập ảnh "${file.name}" — có thể bấm AI Tách nền 1 chạm!`);
+        setTopPanelTab("properties");
+        setStatusMsg(`Đã nhập ảnh "${file.name}" — có thể bấm ✨ AI Tách nền 1 chạm!`);
       };
       tmp.src = dataUrl;
     };
@@ -426,11 +690,21 @@ export default function HuyPhotosopApp() {
         if (!parsed?.width || !parsed?.height || !Array.isArray(parsed.layers)) {
           throw new Error("Invalid");
         }
-        commitDoc(() => parsed);
-        setSelectedId(null);
-        flashStatus(`Đã mở dự án "${parsed.title}" (${parsed.layers.length} lớp)`);
+        const id = `tab_${Date.now().toString(36)}`;
+        setTabs((prev) => [
+          ...prev,
+          {
+            id,
+            doc: parsed,
+            history: [{ label: `Mở ${parsed.title}`, doc: parsed }],
+            future: [],
+            selectedId: null,
+          },
+        ]);
+        setActiveTabId(id);
+        setStatusMsg(`Đã mở dự án "${parsed.title}" (${parsed.layers.length} lớp)`);
       } catch {
-        flashStatus("Tệp dự án .huyps.json không hợp lệ.");
+        setStatusMsg("Tệp dự án .huyps.json không hợp lệ.");
       }
     };
     reader.readAsText(file);
@@ -440,14 +714,174 @@ export default function HuyPhotosopApp() {
   const handleAiRemoveBg = async () => {
     if (!selectedLayer || selectedLayer.kind !== "image" || removingBg) return;
     setRemovingBg(true);
-    flashStatus("Đang chạy AI tách nền HD trực tiếp trên trình duyệt...");
+    setStatusMsg("Đang chạy AI tách nền HD trực tiếp trên trình duyệt...");
     const res = await removeBackgroundOneClick(selectedLayer.src);
     setRemovingBg(false);
     if (res.ok && res.dataUrl) {
-      updateSelectedLayer({ src: res.dataUrl } as Partial<ImageLayer>, true);
-      flashStatus("✨ " + res.message);
+      updateSelectedLayer(
+        { src: res.dataUrl } as Partial<ImageLayer>,
+        true,
+        "AI Tách nền PNG"
+      );
+      setStatusMsg("✨ " + res.message);
     } else {
-      flashStatus(res.message);
+      setStatusMsg(res.message);
+    }
+  };
+
+  const handleApplyCropSelection = () => {
+    if (!selectionRect || selectionRect.w < 30 || selectionRect.h < 30) return;
+    const { x, y, w, h } = selectionRect;
+    commitDoc(
+      (prev) => ({
+        ...prev,
+        width: Math.round(w),
+        height: Math.round(h),
+        layers: prev.layers.map((l) => {
+          if (l.kind === "path") {
+            return {
+              ...l,
+              x: l.x - x,
+              y: l.y - y,
+              points: l.points.map((p) => ({ x: p.x - x, y: p.y - y })),
+            };
+          }
+          return { ...l, x: l.x - x, y: l.y - y };
+        }),
+      }),
+      `Cắt trang Crop (${Math.round(w)}×${Math.round(h)})`
+    );
+    setSelectionRect(null);
+    setActiveTool("select");
+    setStatusMsg(`Đã cắt khung thiết kế về ${Math.round(w)} × ${Math.round(h)} px!`);
+  };
+
+  const handleAlignSelected = (
+    dir: "left" | "hcenter" | "right" | "top" | "vcenter" | "bottom"
+  ) => {
+    if (!selectedLayer) return;
+    const patch: Partial<StudioLayer> = {};
+    if (dir === "left") patch.x = 24;
+    if (dir === "hcenter") patch.x = Math.round((doc.width - selectedLayer.w) / 2);
+    if (dir === "right") patch.x = Math.round(doc.width - selectedLayer.w - 24);
+    if (dir === "top") patch.y = 24;
+    if (dir === "vcenter") patch.y = Math.round((doc.height - selectedLayer.h) / 2);
+    if (dir === "bottom") patch.y = Math.round(doc.height - selectedLayer.h - 24);
+    updateSelectedLayer(patch, true, "Căn gióng đối tượng (Ai)");
+  };
+
+  const handleRunAction = (
+    actionId:
+      | "auto-studio"
+      | "bw-art"
+      | "watermark-d10"
+      | "frame-border"
+      | "reset-image"
+  ) => {
+    if (actionId === "auto-studio") {
+      if (selectedLayer?.kind === "image") {
+        updateSelectedLayer(
+          {
+            brightness: 110,
+            contrast: 112,
+            saturation: 114,
+            lut: "studio-bright",
+          } as Partial<ImageLayer>,
+          true,
+          "Action: Cân sáng Studio"
+        );
+        setStatusMsg("Đã chạy Action: Cân sáng & Sắc nét Studio!");
+      } else {
+        setStatusMsg("Hãy chọn 1 lớp Ảnh để chạy Action Cân sáng Studio.");
+      }
+    } else if (actionId === "bw-art") {
+      if (selectedLayer?.kind === "image") {
+        updateSelectedLayer(
+          { lut: "bw-contrast", vignette: 35 } as Partial<ImageLayer>,
+          true,
+          "Action: Đen trắng nghệ thuật"
+        );
+      } else {
+        setStatusMsg("Hãy chọn 1 lớp Ảnh để chuyển Đen Trắng Nghệ Thuật.");
+      }
+    } else if (actionId === "reset-image") {
+      if (selectedLayer?.kind === "image") {
+        updateSelectedLayer(
+          {
+            brightness: 100,
+            contrast: 100,
+            saturation: 100,
+            hue: 0,
+            blur: 0,
+            vignette: 0,
+            invert: false,
+            lut: "none",
+          } as Partial<ImageLayer>,
+          true,
+          "Action: Khôi phục ảnh gốc"
+        );
+      }
+    } else if (actionId === "frame-border") {
+      const borderLayer: ShapeLayer = {
+        id: createLayerId("frm"),
+        kind: "shape",
+        name: "Khung viền bìa (Action)",
+        visible: true,
+        locked: false,
+        x: 28,
+        y: 28,
+        w: doc.width - 56,
+        h: doc.height - 56,
+        rotation: 0,
+        opacity: 0.9,
+        blendMode: "source-over",
+        shape: "rect",
+        fill: "transparent",
+        strokeColor: "#facc15",
+        strokeWidth: 5,
+        dashed: false,
+        borderRadius: 18,
+        shadowBlur: 0,
+      };
+      commitDoc(
+        (prev) => ({ ...prev, layers: [...prev.layers, borderLayer] }),
+        "Action: Đóng khung viền bìa"
+      );
+      setSelectedId(borderLayer.id);
+    } else if (actionId === "watermark-d10") {
+      const wm: TextLayer = {
+        id: createLayerId("wm"),
+        kind: "text",
+        name: "Dấu bản quyền Điểm 10⁺",
+        visible: true,
+        locked: false,
+        x: doc.width - 290,
+        y: 26,
+        w: 260,
+        h: 48,
+        rotation: 0,
+        opacity: 0.95,
+        blendMode: "source-over",
+        text: "ĐIỂM 10⁺ ONLINE",
+        fontSize: 20,
+        fontFamily: FONT_FAMILIES[0],
+        bold: true,
+        italic: false,
+        color: "#ffffff",
+        align: "center",
+        strokeColor: "transparent",
+        strokeWidth: 0,
+        shadowColor: "rgba(0,0,0,0.45)",
+        shadowBlur: 8,
+        bgColor: "#dc2626",
+        padding: 10,
+        borderRadius: 10,
+      };
+      commitDoc(
+        (prev) => ({ ...prev, layers: [...prev.layers, wm] }),
+        "Action: Đóng dấu Điểm 10⁺"
+      );
+      setSelectedId(wm.id);
     }
   };
 
@@ -464,29 +898,83 @@ export default function HuyPhotosopApp() {
       if (!blob || !iframe.contentWindow) return;
       const buf = await blob.arrayBuffer();
       iframe.contentWindow.postMessage(buf, "*");
-      flashStatus("Đã gửi bản thiết kế hiện tại sang chế độ Pro .PSD (Photopea)!");
+      setStatusMsg("Đã gửi thiết kế sang chế độ Pro .PSD / .AI (Photopea)!");
     }, "image/png");
   };
 
-  // ==================== TƯƠNG TÁC CHUỘT TRÊN ARTBOARD ====================
+  // ==================== TƯƠNG TÁC TRÊN ARTBOARD ====================
   const clientToDocPoint = (clientX: number, clientY: number) => {
     const canvas = canvasRef.current;
     if (!canvas) return { x: 0, y: 0 };
     const rect = canvas.getBoundingClientRect();
     return {
-      x: (clientX - rect.left) / zoom,
-      y: (clientY - rect.top) / zoom,
+      x: Math.round((clientX - rect.left) / zoom),
+      y: Math.round((clientY - rect.top) / zoom),
     };
   };
 
   const handleArtboardPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (activeTool === "brush") {
+    const pt = clientToDocPoint(e.clientX, e.clientY);
+
+    if (activeTool === "zoom") {
       e.preventDefault();
-      const pt = clientToDocPoint(e.clientX, e.clientY);
+      setZoom((z) =>
+        e.altKey
+          ? Math.max(0.2, +(z - 0.15).toFixed(2))
+          : Math.min(2.5, +(z + 0.15).toFixed(2))
+      );
+      return;
+    }
+
+    if (activeTool === "eyedropper") {
+      e.preventDefault();
+      const canvas = canvasRef.current;
+      const ctx = canvas?.getContext("2d");
+      if (ctx) {
+        const px = Math.max(0, Math.min(doc.width - 1, pt.x));
+        const py = Math.max(0, Math.min(doc.height - 1, pt.y));
+        const d = ctx.getImageData(px, py, 1, 1).data;
+        const hex = rgbToHex(d[0] ?? 0, d[1] ?? 0, d[2] ?? 0);
+        setFgColor(hex);
+        setStatusMsg(`Đã hút màu ${hex.toUpperCase()} tại (${px}, ${py}) vào ô Foreground!`);
+      }
+      return;
+    }
+
+    if (activeTool === "pen") {
+      e.preventDefault();
+      setPenPoints((prev) => [...prev, pt]);
+      setStatusMsg(
+        `Pen Tool (Ai): Đã đặt ${penPoints.length + 1} điểm neo — bấm Đóng hình hoặc Enter để hoàn tất`
+      );
+      return;
+    }
+
+    if (activeTool === "marquee" || activeTool === "crop") {
+      e.preventDefault();
+      setSelectionRect({ x: pt.x, y: pt.y, w: 0, h: 0 });
+      dragRef.current = {
+        mode: "marquee",
+        startClientX: e.clientX,
+        startClientY: e.clientY,
+        startDocX: pt.x,
+        startDocY: pt.y,
+        origX: pt.x,
+        origY: pt.y,
+        origW: 0,
+        origH: 0,
+        origRot: 0,
+      };
+      return;
+    }
+
+    if (activeTool === "brush" || activeTool === "eraser") {
+      e.preventDefault();
+      const isEraser = activeTool === "eraser";
       const newPath: PathLayer = {
-        id: createLayerId("br"),
+        id: createLayerId(isEraser ? "ers" : "br"),
         kind: "path",
-        name: "Nét cọ vẽ",
+        name: isEraser ? "Nét tẩy" : "Nét cọ vẽ",
         visible: true,
         locked: false,
         x: pt.x,
@@ -497,16 +985,22 @@ export default function HuyPhotosopApp() {
         opacity: 1,
         blendMode: "source-over",
         points: [pt],
-        strokeColor: brushColor,
+        strokeColor: isEraser ? "#000000" : fgColor,
         strokeWidth: brushSize,
+        isEraser,
       };
-      commitDoc((prev) => ({ ...prev, layers: [...prev.layers, newPath] }));
+      commitDoc(
+        (prev) => ({ ...prev, layers: [...prev.layers, newPath] }),
+        isEraser ? "Tẩy nét" : "Vẽ cọ tự do"
+      );
       setSelectedId(newPath.id);
       dragRef.current = {
         mode: "brush",
         layerId: newPath.id,
         startClientX: e.clientX,
         startClientY: e.clientY,
+        startDocX: pt.x,
+        startDocY: pt.y,
         origX: pt.x,
         origY: pt.y,
         origW: 1,
@@ -517,7 +1011,6 @@ export default function HuyPhotosopApp() {
       return;
     }
 
-    // Bấm vào nền trống -> bỏ chọn
     if (e.target === e.currentTarget) {
       setSelectedId(null);
     }
@@ -534,14 +1027,13 @@ export default function HuyPhotosopApp() {
     setSelectedId(layer.id);
     if (layer.locked) return;
 
-    setHistoryPast((p) => [...p.slice(-24), doc]);
-    setHistoryFuture([]);
-
     dragRef.current = {
       mode,
       layerId: layer.id,
       startClientX: e.clientX,
       startClientY: e.clientY,
+      startDocX: 0,
+      startDocY: 0,
       origX: layer.x,
       origY: layer.y,
       origW: layer.w,
@@ -554,6 +1046,16 @@ export default function HuyPhotosopApp() {
     const onMove = (e: PointerEvent) => {
       const drag = dragRef.current;
       if (!drag) return;
+
+      if (drag.mode === "marquee") {
+        const pt = clientToDocPoint(e.clientX, e.clientY);
+        const x = Math.max(0, Math.min(drag.startDocX, pt.x));
+        const y = Math.max(0, Math.min(drag.startDocY, pt.y));
+        const w = Math.min(doc.width - x, Math.abs(pt.x - drag.startDocX));
+        const h = Math.min(doc.height - y, Math.abs(pt.y - drag.startDocY));
+        setSelectionRect({ x, y, w, h });
+        return;
+      }
 
       if (drag.mode === "brush" && drag.layerId && drag.brushPoints) {
         const pt = clientToDocPoint(e.clientX, e.clientY);
@@ -569,7 +1071,7 @@ export default function HuyPhotosopApp() {
           if (p.x > maxX) maxX = p.x;
           if (p.y > maxY) maxY = p.y;
         }
-        setDoc((prev) => ({
+        updateCurrentDocSilent((prev) => ({
           ...prev,
           layers: prev.layers.map((l) =>
             l.id === drag.layerId && l.kind === "path"
@@ -593,39 +1095,67 @@ export default function HuyPhotosopApp() {
       if (drag.mode === "move" && drag.layerId) {
         let nextX = Math.round(drag.origX + dx);
         let nextY = Math.round(drag.origY + dy);
-        // Bắt dính nhẹ vào tâm ngang/dọc trang (Smart Snap)
-        const centerX = (doc.width - drag.origW) / 2;
-        const centerY = (doc.height - drag.origH) / 2;
-        if (Math.abs(nextX - centerX) < 10) nextX = Math.round(centerX);
-        if (Math.abs(nextY - centerY) < 10) nextY = Math.round(centerY);
+        const cx = (doc.width - drag.origW) / 2;
+        const cy = (doc.height - drag.origH) / 2;
+        if (Math.abs(nextX - cx) < 10) nextX = Math.round(cx);
+        if (Math.abs(nextY - cy) < 10) nextY = Math.round(cy);
 
-        setDoc((prev) => ({
+        updateCurrentDocSilent((prev) => ({
           ...prev,
           layers: prev.layers.map((l) =>
             l.id === drag.layerId ? { ...l, x: nextX, y: nextY } : l
           ),
         }));
       } else if (drag.mode === "resize-se" && drag.layerId) {
-        const nextW = Math.max(24, Math.round(drag.origW + dx));
-        const nextH = Math.max(24, Math.round(drag.origH + dy));
-        setDoc((prev) => ({
+        updateCurrentDocSilent((prev) => ({
           ...prev,
           layers: prev.layers.map((l) =>
-            l.id === drag.layerId ? { ...l, w: nextW, h: nextH } : l
+            l.id === drag.layerId
+              ? {
+                  ...l,
+                  w: Math.max(20, Math.round(drag.origW + dx)),
+                  h: Math.max(20, Math.round(drag.origH + dy)),
+                }
+              : l
           ),
         }));
       } else if (drag.mode === "rotate" && drag.layerId) {
-        const nextRot = Math.round(drag.origRot + dx * 0.7) % 360;
-        setDoc((prev) => ({
+        updateCurrentDocSilent((prev) => ({
           ...prev,
           layers: prev.layers.map((l) =>
-            l.id === drag.layerId ? { ...l, rotation: nextRot } : l
+            l.id === drag.layerId
+              ? { ...l, rotation: Math.round(drag.origRot + dx * 0.7) % 360 }
+              : l
           ),
         }));
       }
     };
 
     const onUp = () => {
+      if (
+        dragRef.current &&
+        (dragRef.current.mode === "move" ||
+          dragRef.current.mode === "resize-se" ||
+          dragRef.current.mode === "rotate")
+      ) {
+        const lbl =
+          dragRef.current.mode === "move"
+            ? "Di chuyển lớp"
+            : dragRef.current.mode === "resize-se"
+              ? "Đổi kích thước lớp"
+              : "Xoay lớp";
+        setTabs((prev) =>
+          prev.map((t) =>
+            t.id === activeTab.id
+              ? {
+                  ...t,
+                  history: [...t.history.slice(-29), { label: lbl, doc: t.doc }],
+                  future: [],
+                }
+              : t
+          )
+        );
+      }
       dragRef.current = null;
     };
 
@@ -650,235 +1180,818 @@ export default function HuyPhotosopApp() {
       copy[idx] = swap;
       copy[target] = item;
       return { ...prev, layers: copy };
-    });
+    }, dir === "up" ? "Đưa lớp lên trên" : "Đưa lớp xuống dưới");
   };
+
+  // Vạch thước đo Rulers (Photoshop / Photopea)
+  const rulerTicksX = Array.from(
+    { length: Math.ceil(doc.width / 100) + 1 },
+    (_, i) => i * 100
+  );
+  const rulerTicksY = Array.from(
+    { length: Math.ceil(doc.height / 100) + 1 },
+    (_, i) => i * 100
+  );
 
   return (
     <div className="h-[100dvh] w-screen overflow-hidden bg-[#1e1e1e] text-[#e5e7eb] flex flex-col select-none font-sans">
-      {/* ==================== THANH MENU TRÊN CHUẨN ADOBE PHOTOSHOP ==================== */}
-      <header className="h-12 bg-[#252526] border-b border-[#3c3c3c] px-3 flex items-center justify-between gap-2 shrink-0 z-30">
-        {/* Trái: Về trang chủ + Biểu tượng Ps + huy-Photosop + Chuyển 2 chế độ */}
-        <div className="flex items-center gap-2 min-w-0">
+      {/* ==================== HÀNG 1: MENU BAR CHUẨN ADOBE PHOTOSHOP CS6 + PHOTOPEA + AI ==================== */}
+      <header className="h-9 bg-[#2b2b2e] border-b border-[#18181a] px-2.5 flex items-center justify-between gap-2 shrink-0 z-40 text-xs">
+        <div className="flex items-center gap-1 min-w-0">
           <Link
             href="/apps-new"
-            className="w-8 h-8 rounded-lg hover:bg-white/10 text-gray-300 hover:text-white flex items-center justify-center transition shrink-0"
+            className="w-7 h-7 rounded hover:bg-white/10 text-gray-300 hover:text-white flex items-center justify-center shrink-0"
             title="Quay lại Kho Ứng Dụng Điểm 10⁺"
           >
             <ArrowLeft className="w-4 h-4" />
           </Link>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="w-7 h-7 rounded-md bg-[#001e36] border border-[#31a8ff] text-[#31a8ff] font-black text-xs flex items-center justify-center shadow">
+          <div className="flex items-center gap-1.5 mr-2 shrink-0">
+            <span className="w-6 h-6 rounded bg-[#001e36] border border-[#31a8ff] text-[#31a8ff] font-black text-[11px] flex items-center justify-center">
               Ps
             </span>
-            <span className="font-extrabold text-sm tracking-tight text-white">
+            <span className="font-extrabold text-xs tracking-tight text-white">
               huy-Photosop
             </span>
           </div>
 
-          {/* Bộ chuyển 2 chế độ Lai (Studio nội bộ 0 quảng cáo <-> Pro .PSD/.AI) */}
-          <div className="flex items-center bg-[#1a1a1c] p-0.5 rounded-lg border border-[#3c3c3c] ml-1">
+          {/* 9 MENU THẢ XUỐNG CHUẨN PHOTOSHOP CS6 + ILLUSTRATOR */}
+          {studioMode === "internal" && (
+            <nav className="hidden md:flex items-center gap-0.5 relative">
+              {(
+                [
+                  { key: "file", label: "File" },
+                  { key: "edit", label: "Edit" },
+                  { key: "image", label: "Image" },
+                  { key: "layer", label: "Layer" },
+                  { key: "select", label: "Select" },
+                  { key: "filter", label: "Filter" },
+                  { key: "vector", label: "Vector (Ai)" },
+                  { key: "view", label: "View" },
+                  { key: "window", label: "Window" },
+                ] as const
+              ).map((m) => (
+                <div
+                  key={m.key}
+                  className="relative"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOpenMenu(openMenu === m.key ? null : m.key)
+                    }
+                    className={
+                      "px-2 py-1 rounded text-[11px] font-medium transition cursor-pointer " +
+                      (openMenu === m.key
+                        ? "bg-[#31a8ff] text-[#001e36] font-bold"
+                        : m.key === "vector"
+                          ? "text-amber-300 hover:bg-white/10"
+                          : "text-gray-200 hover:bg-white/10")
+                    }
+                  >
+                    {m.label}
+                  </button>
+
+                  {openMenu === m.key && (
+                    <div className="absolute left-0 top-8 w-56 rounded-lg bg-[#252526] border border-[#454545] shadow-2xl py-1 text-[11px] text-gray-200 z-50">
+                      {m.key === "file" && (
+                        <>
+                          <MenuBtn
+                            label="Tài liệu mới (Trống)"
+                            shortcut="Ctrl+N"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              openNewTabFromTemplate("blank");
+                            }}
+                          />
+                          <MenuBtn
+                            label="Kho mẫu Bìa sách / Poster..."
+                            onClick={() => {
+                              setOpenMenu(null);
+                              setShowTemplatesModal(true);
+                            }}
+                          />
+                          <MenuBtn
+                            label="Mở ảnh từ máy tính..."
+                            onClick={() => {
+                              setOpenMenu(null);
+                              imgInputRef.current?.click();
+                            }}
+                          />
+                          <MenuBtn
+                            label="Mở dự án .huyps.json..."
+                            onClick={() => {
+                              setOpenMenu(null);
+                              projectInputRef.current?.click();
+                            }}
+                          />
+                          <div className="my-1 border-t border-[#3c3c3c]" />
+                          <MenuBtn
+                            label="Save for Web — PNG trong suốt"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              void exportStudioFile(doc, "png");
+                            }}
+                          />
+                          <MenuBtn
+                            label="Save for Web — JPG tối ưu"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              void exportStudioFile(doc, "jpg");
+                            }}
+                          />
+                          <MenuBtn
+                            label="Xuất Vector SVG (Illustrator)"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              void exportStudioFile(doc, "svg");
+                            }}
+                          />
+                          <MenuBtn
+                            label="Xuất PDF In ấn (A4/HD)"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              void exportStudioFile(doc, "pdf");
+                            }}
+                          />
+                          <MenuBtn
+                            label="Lưu dự án .huyps.json"
+                            shortcut="Ctrl+S"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              void exportStudioFile(doc, "json");
+                            }}
+                          />
+                        </>
+                      )}
+
+                      {m.key === "edit" && (
+                        <>
+                          <MenuBtn
+                            label="Hoàn tác (Undo)"
+                            shortcut="Ctrl+Z"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              handleUndo();
+                            }}
+                          />
+                          <MenuBtn
+                            label="Làm lại (Redo)"
+                            shortcut="Ctrl+Y"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              handleRedo();
+                            }}
+                          />
+                          <MenuBtn
+                            label="Nhân bản lớp đang chọn"
+                            shortcut="Ctrl+D"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              if (!selectedLayer) return;
+                              const cloned: StudioLayer = {
+                                ...selectedLayer,
+                                id: createLayerId("copy"),
+                                name: `${selectedLayer.name} (sao)`,
+                                x: selectedLayer.x + 24,
+                                y: selectedLayer.y + 24,
+                              };
+                              commitDoc(
+                                (p) => ({ ...p, layers: [...p.layers, cloned] }),
+                                `Nhân bản ${selectedLayer.name}`
+                              );
+                              setSelectedId(cloned.id);
+                            }}
+                          />
+                          <MenuBtn
+                            label="Xoay lớp +90°"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              if (selectedLayer) {
+                                updateSelectedLayer(
+                                  { rotation: (selectedLayer.rotation + 90) % 360 },
+                                  true,
+                                  "Xoay lớp 90°"
+                                );
+                              }
+                            }}
+                          />
+                        </>
+                      )}
+
+                      {m.key === "image" && (
+                        <>
+                          <MenuBtn
+                            label="✨ AI Tách nền 1 chạm (PNG)"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              void handleAiRemoveBg();
+                            }}
+                          />
+                          <MenuBtn
+                            label="Cân sáng & Sắc nét Studio"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              handleRunAction("auto-studio");
+                            }}
+                          />
+                          <MenuBtn
+                            label="Đen trắng Tương phản (B&W)"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              handleRunAction("bw-art");
+                            }}
+                          />
+                          <MenuBtn
+                            label="Xoay chiều ngang/dọc Artboard"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              commitDoc(
+                                (p) => ({ ...p, width: p.height, height: p.width }),
+                                "Đảo chiều ngang/dọc trang"
+                              );
+                            }}
+                          />
+                        </>
+                      )}
+
+                      {m.key === "layer" && (
+                        <>
+                          <MenuBtn
+                            label="Thêm lớp Chữ nghệ thuật"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              addTextLayer();
+                            }}
+                          />
+                          <MenuBtn
+                            label="Thêm lớp Hình chữ nhật"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              addShapeLayer("rect");
+                            }}
+                          />
+                          <MenuBtn
+                            label="Đóng khung viền bìa tự động"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              handleRunAction("frame-border");
+                            }}
+                          />
+                          <MenuBtn
+                            label="Đóng dấu ĐIỂM 10⁺ ONLINE"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              handleRunAction("watermark-d10");
+                            }}
+                          />
+                        </>
+                      )}
+
+                      {m.key === "select" && (
+                        <>
+                          <MenuBtn
+                            label="Vẽ vùng chọn Marquee"
+                            shortcut="M"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              setActiveTool("marquee");
+                            }}
+                          />
+                          <MenuBtn
+                            label="Cắt khung Crop"
+                            shortcut="C"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              setActiveTool("crop");
+                            }}
+                          />
+                          <MenuBtn
+                            label="Bỏ vùng chọn"
+                            shortcut="Esc"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              setSelectionRect(null);
+                              setSelectedId(null);
+                            }}
+                          />
+                        </>
+                      )}
+
+                      {m.key === "filter" && (
+                        <>
+                          <MenuBtn
+                            label="Gaussian Blur nhẹ (3px)"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              if (selectedLayer?.kind === "image") {
+                                updateSelectedLayer(
+                                  { blur: 3 } as Partial<ImageLayer>,
+                                  true,
+                                  "Filter: Gaussian Blur"
+                                );
+                              }
+                            }}
+                          />
+                          <MenuBtn
+                            label="LUT Điện ảnh (Cinema Teal)"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              if (selectedLayer?.kind === "image") {
+                                updateSelectedLayer(
+                                  { lut: "cinema-teal" } as Partial<ImageLayer>,
+                                  true,
+                                  "Filter: Cinema Teal"
+                                );
+                              }
+                            }}
+                          />
+                          <MenuBtn
+                            label="LUT Duotone Điểm 10⁺"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              if (selectedLayer?.kind === "image") {
+                                updateSelectedLayer(
+                                  { lut: "duotone-d10" } as Partial<ImageLayer>,
+                                  true,
+                                  "Filter: Duotone 10+"
+                                );
+                              }
+                            }}
+                          />
+                          <MenuBtn
+                            label="HDR Toning Sắc nét"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              if (selectedLayer?.kind === "image") {
+                                updateSelectedLayer(
+                                  { lut: "hdr-pop" } as Partial<ImageLayer>,
+                                  true,
+                                  "Filter: HDR Toning"
+                                );
+                              }
+                            }}
+                          />
+                          <MenuBtn
+                            label="Khôi phục ảnh gốc"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              handleRunAction("reset-image");
+                            }}
+                          />
+                        </>
+                      )}
+
+                      {m.key === "vector" && (
+                        <>
+                          <MenuBtn
+                            label="Bút vẽ Vector Bezier (Pen Tool)"
+                            shortcut="P"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              setActiveTool("pen");
+                            }}
+                          />
+                          <MenuBtn
+                            label="Mở Kho Biểu tượng (Symbols)"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              setTopPanelTab("ai-vector");
+                            }}
+                          />
+                          <MenuBtn
+                            label="Tạo Biểu đồ Vector (Charts)"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              setTopPanelTab("ai-vector");
+                            }}
+                          />
+                          <MenuBtn
+                            label="Xuất tệp SVG Vector chuẩn Ai"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              void exportStudioFile(doc, "svg");
+                            }}
+                          />
+                        </>
+                      )}
+
+                      {m.key === "view" && (
+                        <>
+                          <MenuBtn
+                            label="Vừa khít khung nhìn"
+                            shortcut="Ctrl+0"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              fitZoomToViewport();
+                            }}
+                          />
+                          <MenuBtn
+                            label={showRulers ? "✓ Ẩn thước đo (Rulers)" : "Hiện thước đo (Rulers)"}
+                            onClick={() => {
+                              setOpenMenu(null);
+                              setShowRulers((v) => !v);
+                            }}
+                          />
+                          <MenuBtn
+                            label={showGrid ? "✓ Ẩn lưới căn lề (Grid)" : "Hiện lưới căn lề (Grid)"}
+                            onClick={() => {
+                              setOpenMenu(null);
+                              setShowGrid((v) => !v);
+                            }}
+                          />
+                        </>
+                      )}
+
+                      {m.key === "window" && (
+                        <>
+                          <MenuBtn
+                            label="Workspace: Essentials (Ps + Ai)"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              setTopPanelTab("properties");
+                              setBottomPanelTab("layers");
+                            }}
+                          />
+                          <MenuBtn
+                            label="Workspace: Vector & Print (Ai)"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              setTopPanelTab("ai-vector");
+                              setBottomPanelTab("layers");
+                            }}
+                          />
+                          <MenuBtn
+                            label="Workspace: Lịch sử thao tác (History)"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              setBottomPanelTab("history");
+                            }}
+                          />
+                          <MenuBtn
+                            label="Chuyển sang Pro .PSD / .AI (Photopea)"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              setStudioMode("photopea");
+                            }}
+                          />
+                        </>
+                      )}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </nav>
+          )}
+        </div>
+
+        {/* Phải Menu Bar: Công tắc 2 chế độ + Xuất nhanh */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center bg-[#1b1b1d] p-0.5 rounded-md border border-[#3c3c3c]">
             <button
               type="button"
               onClick={() => setStudioMode("internal")}
               className={
-                "px-2.5 py-1 rounded-md text-[11px] font-bold transition cursor-pointer " +
+                "px-2.5 py-0.5 rounded text-[11px] font-bold transition cursor-pointer " +
                 (studioMode === "internal"
                   ? "bg-[#31a8ff] text-[#001e36]"
                   : "text-gray-300 hover:text-white")
               }
             >
-              Studio Nội bộ
+              Ps + Ai (Nội bộ)
             </button>
             <button
               type="button"
               onClick={() => setStudioMode("photopea")}
               className={
-                "px-2.5 py-1 rounded-md text-[11px] font-bold transition cursor-pointer " +
+                "px-2.5 py-0.5 rounded text-[11px] font-bold transition cursor-pointer " +
                 (studioMode === "photopea"
                   ? "bg-amber-400 text-slate-950"
                   : "text-gray-300 hover:text-white")
               }
-              title="Mở & chỉnh sửa chuyên sâu tệp .PSD, .AI, .PDF chuẩn Photoshop"
+              title="Mở & chỉnh trực tiếp tệp .PSD (Photoshop), .AI (Illustrator), .PDF"
             >
-              Pro .PSD / .AI
+              Pro .PSD / .AI (Photopea)
             </button>
           </div>
-        </div>
 
-        {/* Giữa: Tên tệp + Undo/Redo + Zoom + Lưới */}
-        {studioMode === "internal" ? (
-          <div className="hidden lg:flex items-center gap-1.5">
-            <input
-              type="text"
-              value={doc.title}
-              onChange={(e) =>
-                setDoc((prev) => ({ ...prev, title: e.target.value }))
-              }
-              className="bg-[#1e1e1e] border border-[#3c3c3c] rounded-md px-2.5 py-1 text-xs font-semibold text-white w-52 focus:outline-none focus:border-[#31a8ff]"
-              title="Đổi tên tệp thiết kế"
-            />
-            <button
-              type="button"
-              onClick={handleUndo}
-              disabled={historyPast.length === 0}
-              className="p-1.5 rounded-md hover:bg-white/10 disabled:opacity-35 cursor-pointer"
-              title="Hoàn tác (Ctrl+Z)"
-            >
-              <Undo2 className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={handleRedo}
-              disabled={historyFuture.length === 0}
-              className="p-1.5 rounded-md hover:bg-white/10 disabled:opacity-35 cursor-pointer"
-              title="Làm lại (Ctrl+Y)"
-            >
-              <Redo2 className="w-4 h-4" />
-            </button>
-            <span className="h-4 w-px bg-[#3c3c3c] mx-0.5" />
-            <button
-              type="button"
-              onClick={() => setZoom((z) => Math.max(0.2, +(z - 0.1).toFixed(2)))}
-              className="p-1.5 rounded-md hover:bg-white/10 cursor-pointer"
-              title="Thu nhỏ"
-            >
-              <ZoomOut className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => fitZoomToViewport()}
-              className="px-2 py-1 rounded-md bg-[#1e1e1e] border border-[#3c3c3c] text-[11px] font-bold hover:border-[#31a8ff] cursor-pointer"
-              title="Bấm để vừa khít khung nhìn"
-            >
-              {Math.round(zoom * 100)}%
-            </button>
-            <button
-              type="button"
-              onClick={() => setZoom((z) => Math.min(2, +(z + 0.1).toFixed(2)))}
-              className="p-1.5 rounded-md hover:bg-white/10 cursor-pointer"
-              title="Phóng to"
-            >
-              <ZoomIn className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowGrid((v) => !v)}
-              className={
-                "p-1.5 rounded-md transition cursor-pointer " +
-                (showGrid
-                  ? "bg-[#31a8ff]/25 text-[#31a8ff]"
-                  : "hover:bg-white/10 text-gray-300")
-              }
-              title="Bật/tắt lưới căn lề"
-            >
-              <Grid className="w-4 h-4" />
-            </button>
-          </div>
-        ) : (
-          <div className="hidden md:flex items-center gap-2 text-xs text-amber-300 font-semibold">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>
-              Chế độ Pro đọc/ghi trực tiếp .PSD (Photoshop) · .AI (Illustrator) · .PDF
-            </span>
-          </div>
-        )}
-
-        {/* Phải: Mẫu có sẵn · Mở dự án · Xuất tệp */}
-        <div className="flex items-center gap-1.5 shrink-0 relative">
           {studioMode === "internal" ? (
             <>
               <button
                 type="button"
                 onClick={() => setShowTemplatesModal(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#2d2d30] hover:bg-[#3e3e42] border border-[#454545] px-2.5 py-1.5 text-xs font-bold text-white cursor-pointer"
+                className="inline-flex items-center gap-1 rounded bg-[#38383c] hover:bg-[#46464b] px-2 py-1 text-[11px] font-bold text-white cursor-pointer"
               >
                 <LayoutTemplate className="w-3.5 h-3.5 text-[#31a8ff]" />
-                <span className="hidden sm:inline">Mẫu sẵn</span>
+                <span className="hidden sm:inline">Mẫu</span>
               </button>
-
               <button
                 type="button"
-                onClick={() => projectInputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#2d2d30] hover:bg-[#3e3e42] border border-[#454545] px-2.5 py-1.5 text-xs font-bold text-gray-200 cursor-pointer"
-                title="Mở tệp dự án .huyps.json"
-              >
-                <FolderOpen className="w-3.5 h-3.5" />
-                <span className="hidden md:inline">Mở</span>
-              </button>
-              <input
-                ref={projectInputRef}
-                type="file"
-                accept=".json,.huyps.json"
-                onChange={handleOpenProjectJson}
-                className="hidden"
-              />
-
-              <button
-                type="button"
-                onClick={() => setShowExportMenu((v) => !v)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0072bc] hover:bg-[#0284c7] px-3 py-1.5 text-xs font-extrabold text-white shadow cursor-pointer"
+                onClick={() => void exportStudioFile(doc, "png")}
+                className="inline-flex items-center gap-1 rounded bg-[#0072bc] hover:bg-[#0284c7] px-2.5 py-1 text-[11px] font-extrabold text-white cursor-pointer"
+                title="Xuất nhanh PNG độ nét cao (hoặc mở menu File để xuất JPG / SVG / PDF)"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Xuất tệp</span>
+                <span>Xuất PNG</span>
               </button>
-
-              {showExportMenu && (
-                <div className="absolute right-0 top-11 w-56 rounded-xl bg-[#252526] border border-[#454545] shadow-2xl py-1.5 text-xs z-50">
-                  {[
-                    {
-                      fmt: "png" as const,
-                      label: "Xuất ảnh PNG (Nền trong suốt)",
-                    },
-                    { fmt: "jpg" as const, label: "Xuất ảnh JPG (Nhẹ cho Web)" },
-                    {
-                      fmt: "svg" as const,
-                      label: "Xuất Vector SVG (Chuẩn Illustrator)",
-                    },
-                    { fmt: "pdf" as const, label: "Xuất PDF In ấn (Độ nét cao)" },
-                    {
-                      fmt: "json" as const,
-                      label: "Lưu dự án .huyps.json (Giữ Layers)",
-                    },
-                  ].map((item) => (
-                    <button
-                      key={item.fmt}
-                      type="button"
-                      onClick={() => {
-                        setShowExportMenu(false);
-                        void exportStudioFile(doc, item.fmt).then(() =>
-                          flashStatus(`Đã xuất thành công định dạng .${item.fmt.toUpperCase()}!`)
-                        );
-                      }}
-                      className="w-full text-left px-3.5 py-2 hover:bg-[#31a8ff]/20 hover:text-white flex items-center gap-2 cursor-pointer"
-                    >
-                      {item.fmt === "json" ? (
-                        <Save className="w-3.5 h-3.5 text-amber-400" />
-                      ) : (
-                        <Download className="w-3.5 h-3.5 text-[#31a8ff]" />
-                      )}
-                      <span>{item.label}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
             </>
           ) : (
             <button
               type="button"
               disabled={!photopeaReady}
               onClick={() => void handleSendCurrentDesignToPhotopea()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0072bc] hover:bg-[#0284c7] disabled:opacity-50 px-3 py-1.5 text-xs font-bold text-white cursor-pointer"
-              title="Đưa ảnh thiết kế từ Studio Nội bộ sang chỉnh tiếp trong Pro .PSD"
+              className="inline-flex items-center gap-1 rounded bg-[#0072bc] hover:bg-[#0284c7] disabled:opacity-50 px-2.5 py-1 text-[11px] font-bold text-white cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Đẩy thiết kế hiện tại sang Pro</span>
+              <span>Đẩy bản thiết kế sang Pro</span>
             </button>
           )}
         </div>
       </header>
 
-      {/* ==================== THÂN ỨNG DỤNG ==================== */}
+      {/* ==================== HÀNG 2: OPTIONS BAR NGỮ CẢNH (PHOTOSHOP CS6 + PHOTOPEA) ==================== */}
+      {studioMode === "internal" && (
+        <div className="h-9 bg-[#232326] border-b border-[#3c3c3c] px-3 flex items-center justify-between gap-3 text-[11px] shrink-0 overflow-x-auto">
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="font-extrabold text-[#31a8ff] uppercase tracking-wide">
+              {activeTool === "select"
+                ? "Move (V)"
+                : activeTool === "marquee"
+                  ? "Vùng chọn (M)"
+                  : activeTool === "crop"
+                    ? "Cắt Crop (C)"
+                    : activeTool === "eyedropper"
+                      ? "Hút màu (I)"
+                      : activeTool === "brush"
+                        ? "Cọ vẽ (B)"
+                        : activeTool === "eraser"
+                          ? "Tẩy nét (E)"
+                          : activeTool === "pen"
+                            ? "Pen Vector Ai (P)"
+                            : activeTool === "hand"
+                              ? "Bàn tay (H)"
+                              : "Thu phóng (Z)"}
+            </span>
+            <span className="h-4 w-px bg-[#3c3c3c]" />
+
+            {/* Ngữ cảnh Move (V): 6 nút Align chuẩn Illustrator */}
+            {activeTool === "select" && (
+              <div className="flex items-center gap-1">
+                <span className="text-gray-400 mr-1">Căn gióng (Ai):</span>
+                {(
+                  [
+                    { id: "left", ic: <AlignHorizontalJustifyStart className="w-3.5 h-3.5" />, t: "Trái" },
+                    { id: "hcenter", ic: <AlignHorizontalJustifyCenter className="w-3.5 h-3.5" />, t: "Giữa ngang" },
+                    { id: "right", ic: <AlignHorizontalJustifyEnd className="w-3.5 h-3.5" />, t: "Phải" },
+                    { id: "top", ic: <AlignVerticalJustifyStart className="w-3.5 h-3.5" />, t: "Trên" },
+                    { id: "vcenter", ic: <AlignVerticalJustifyCenter className="w-3.5 h-3.5" />, t: "Giữa dọc" },
+                    { id: "bottom", ic: <AlignVerticalJustifyEnd className="w-3.5 h-3.5" />, t: "Dưới" },
+                  ] as const
+                ).map((a) => (
+                  <button
+                    key={a.id}
+                    type="button"
+                    disabled={!selectedLayer}
+                    onClick={() => handleAlignSelected(a.id)}
+                    title={a.t}
+                    className="p-1 rounded hover:bg-white/10 disabled:opacity-30 cursor-pointer"
+                  >
+                    {a.ic}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Ngữ cảnh Brush / Eraser */}
+            {(activeTool === "brush" || activeTool === "eraser") && (
+              <div className="flex items-center gap-3">
+                <label className="inline-flex items-center gap-1.5">
+                  <span className="text-gray-300">Cỡ nét ({brushSize}px):</span>
+                  <input
+                    type="range"
+                    min={2}
+                    max={64}
+                    value={brushSize}
+                    onChange={(e) => setBrushSize(Number(e.target.value))}
+                    className="w-24 accent-[#31a8ff]"
+                  />
+                </label>
+                {activeTool === "brush" && (
+                  <label className="inline-flex items-center gap-1.5">
+                    <span>Màu cọ:</span>
+                    <input
+                      type="color"
+                      value={fgColor}
+                      onChange={(e) => setFgColor(e.target.value)}
+                      className="w-5 h-5 rounded bg-transparent border-0 cursor-pointer"
+                    />
+                  </label>
+                )}
+              </div>
+            )}
+
+            {/* Ngữ cảnh Pen Tool Bezier (Illustrator) */}
+            {activeTool === "pen" && (
+              <div className="flex items-center gap-2">
+                <span className="text-amber-300">
+                  Điểm neo: <strong>{penPoints.length}</strong> (Click đặt điểm trên trang)
+                </span>
+                <label className="inline-flex items-center gap-1 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={penFillEnabled}
+                    onChange={(e) => setPenFillEnabled(e.target.checked)}
+                    className="accent-[#31a8ff]"
+                  />
+                  <span>Tô nền khi khép kín</span>
+                </label>
+                <button
+                  type="button"
+                  disabled={penPoints.length < 3}
+                  onClick={() => finalizePenPath(true)}
+                  className="inline-flex items-center gap-1 rounded bg-[#31a8ff] text-[#001e36] font-bold px-2 py-0.5 disabled:opacity-40 cursor-pointer"
+                >
+                  <Check className="w-3 h-3" />
+                  <span>Đóng kín hình</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={penPoints.length < 2}
+                  onClick={() => finalizePenPath(false)}
+                  className="rounded bg-[#38383c] hover:bg-[#4a4a50] text-white font-semibold px-2 py-0.5 disabled:opacity-40 cursor-pointer"
+                >
+                  Hoàn tất nét (Enter)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPenPoints([])}
+                  className="rounded bg-rose-600/30 text-rose-200 px-2 py-0.5 cursor-pointer"
+                >
+                  Hủy
+                </button>
+              </div>
+            )}
+
+            {/* Ngữ cảnh Marquee / Crop */}
+            {(activeTool === "marquee" || activeTool === "crop") && (
+              <div className="flex items-center gap-2">
+                <span className="text-gray-300">
+                  {selectionRect && selectionRect.w > 10
+                    ? `Vùng chọn: ${Math.round(selectionRect.w)} × ${Math.round(selectionRect.h)} px`
+                    : "Kéo chuột trên trang để tạo vùng chọn / khung cắt"}
+                </span>
+                {selectionRect && selectionRect.w >= 30 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={handleApplyCropSelection}
+                      className="inline-flex items-center gap-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-2.5 py-0.5 cursor-pointer"
+                    >
+                      <Check className="w-3 h-3" />
+                      <span>Cắt Artboard (Apply Crop)</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const rectLayer: ShapeLayer = {
+                          id: createLayerId("sel"),
+                          kind: "shape",
+                          name: "Khung từ vùng chọn",
+                          visible: true,
+                          locked: false,
+                          x: selectionRect.x,
+                          y: selectionRect.y,
+                          w: selectionRect.w,
+                          h: selectionRect.h,
+                          rotation: 0,
+                          opacity: 0.9,
+                          blendMode: "source-over",
+                          shape: "rect",
+                          fill: fgColor,
+                          strokeColor: bgColor,
+                          strokeWidth: 2,
+                          dashed: false,
+                          borderRadius: 12,
+                          shadowBlur: 8,
+                        };
+                        commitDoc(
+                          (p) => ({ ...p, layers: [...p.layers, rectLayer] }),
+                          "Tạo hình từ vùng chọn"
+                        );
+                        setSelectedId(rectLayer.id);
+                        setSelectionRect(null);
+                        setActiveTool("select");
+                      }}
+                      className="rounded bg-[#31a8ff] text-[#001e36] font-bold px-2 py-0.5 cursor-pointer"
+                    >
+                      Tô thành hình
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSelectionRect(null)}
+                      className="text-gray-400 hover:text-white cursor-pointer"
+                    >
+                      Bỏ chọn
+                    </button>
+                  </>
+                )}
+              </div>
+            )}
+
+            {/* Ngữ cảnh Eyedropper */}
+            {activeTool === "eyedropper" && (
+              <div className="flex items-center gap-2">
+                <span
+                  className="w-4 h-4 rounded border border-white/40 inline-block"
+                  style={{ background: fgColor }}
+                />
+                <span className="font-mono text-[#31a8ff]">
+                  {fgColor.toUpperCase()}
+                </span>
+                <span className="text-gray-400">
+                  — Bấm vào bất kỳ điểm nào trên ảnh để lấy mã màu thật
+                </span>
+              </div>
+            )}
+          </div>
+
+          {/* Phải Options Bar: Undo / Redo / Zoom / Rulers / Grid */}
+          <div className="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={handleUndo}
+              disabled={activeTab.history.length <= 1}
+              className="p-1 rounded hover:bg-white/10 disabled:opacity-30 cursor-pointer"
+              title="Hoàn tác (Ctrl+Z)"
+            >
+              <Undo2 className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={handleRedo}
+              disabled={activeTab.future.length === 0}
+              className="p-1 rounded hover:bg-white/10 disabled:opacity-30 cursor-pointer"
+              title="Làm lại (Ctrl+Y)"
+            >
+              <Redo2 className="w-3.5 h-3.5" />
+            </button>
+            <span className="h-4 w-px bg-[#3c3c3c] mx-0.5" />
+            <button
+              type="button"
+              onClick={() => setZoom((z) => Math.max(0.2, +(z - 0.1).toFixed(2)))}
+              className="p-1 rounded hover:bg-white/10 cursor-pointer"
+              title="Thu nhỏ"
+            >
+              <ZoomOut className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => fitZoomToViewport()}
+              className="px-1.5 py-0.5 rounded bg-[#1b1b1d] border border-[#3c3c3c] font-mono text-[10px] hover:border-[#31a8ff] cursor-pointer"
+              title="Vừa khung nhìn (Ctrl+0)"
+            >
+              {Math.round(zoom * 100)}%
+            </button>
+            <button
+              type="button"
+              onClick={() => setZoom((z) => Math.min(2.5, +(z + 0.1).toFixed(2)))}
+              className="p-1 rounded hover:bg-white/10 cursor-pointer"
+              title="Phóng to"
+            >
+              <ZoomIn className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowRulers((v) => !v)}
+              className={
+                "p-1 rounded cursor-pointer " +
+                (showRulers
+                  ? "bg-[#31a8ff]/20 text-[#31a8ff]"
+                  : "hover:bg-white/10 text-gray-400")
+              }
+              title="Thước đo px (Rulers)"
+            >
+              <Ruler className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowGrid((v) => !v)}
+              className={
+                "p-1 rounded cursor-pointer " +
+                (showGrid
+                  ? "bg-[#31a8ff]/20 text-[#31a8ff]"
+                  : "hover:bg-white/10 text-gray-400")
+              }
+              title="Lưới căn lề (Grid)"
+            >
+              <Grid className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* ==================== THÂN CHÍNH ==================== */}
       {studioMode === "photopea" ? (
         <div className="flex-1 min-h-0 relative bg-[#1e1e1e]">
           <iframe
@@ -891,46 +2004,153 @@ export default function HuyPhotosopApp() {
         </div>
       ) : (
         <div className="flex-1 min-h-0 flex overflow-hidden">
-          {/* ==================== 1. THANH CÔNG CỤ TRÁI (TOOLBOX) ==================== */}
-          <aside className="w-14 bg-[#252526] border-r border-[#3c3c3c] py-2.5 flex flex-col items-center gap-1.5 shrink-0 overflow-y-auto">
-            <button
-              type="button"
-              onClick={() => setActiveTool("select")}
-              title="Chọn & Di chuyển (V)"
-              className={
-                "w-10 h-10 rounded-lg flex items-center justify-center transition cursor-pointer " +
-                (activeTool === "select"
-                  ? "bg-[#31a8ff] text-[#001e36] shadow"
-                  : "text-gray-300 hover:bg-white/10")
-              }
-            >
-              <MousePointer2 className="w-4 h-4" />
-            </button>
+          {/* ==================== 1. TOOLBOX 2 CỘT CHUẨN PHOTOSHOP CS6 + AI (68PX) ==================== */}
+          <aside className="w-[68px] bg-[#252526] border-r border-[#3c3c3c] p-1.5 flex flex-col justify-between shrink-0 overflow-y-auto">
+            <div className="grid grid-cols-2 gap-1">
+              <ToolBtn
+                active={activeTool === "select"}
+                title="Move Tool — Chọn & Di chuyển (V)"
+                onClick={() => setActiveTool("select")}
+              >
+                <MousePointer2 className="w-3.5 h-3.5" />
+              </ToolBtn>
+              <ToolBtn
+                active={activeTool === "marquee"}
+                title="Rectangular Marquee — Tạo vùng chọn (M)"
+                onClick={() => setActiveTool("marquee")}
+              >
+                <BoxSelect className="w-3.5 h-3.5" />
+              </ToolBtn>
+              <ToolBtn
+                active={activeTool === "crop"}
+                title="Crop Tool — Cắt khung Artboard (C)"
+                onClick={() => setActiveTool("crop")}
+              >
+                <Crop className="w-3.5 h-3.5" />
+              </ToolBtn>
+              <ToolBtn
+                active={activeTool === "eyedropper"}
+                title="Eyedropper — Hút màu thật trên Canvas (I)"
+                onClick={() => setActiveTool("eyedropper")}
+              >
+                <Pipette className="w-3.5 h-3.5" />
+              </ToolBtn>
+              <ToolBtn
+                active={activeTool === "brush"}
+                title="Brush Tool — Cọ vẽ tự do (B)"
+                onClick={() => setActiveTool("brush")}
+              >
+                <Paintbrush className="w-3.5 h-3.5" />
+              </ToolBtn>
+              <ToolBtn
+                active={activeTool === "eraser"}
+                title="Eraser Tool — Tẩy nét (E)"
+                onClick={() => setActiveTool("eraser")}
+              >
+                <Eraser className="w-3.5 h-3.5" />
+              </ToolBtn>
+              <ToolBtn
+                active={activeTool === "pen"}
+                accent="amber"
+                title="Pen Tool (Illustrator) — Vẽ đường cong & đa giác Vector (P)"
+                onClick={() => setActiveTool("pen")}
+              >
+                <PenTool className="w-3.5 h-3.5" />
+              </ToolBtn>
+              <ToolBtn
+                active={false}
+                title="Type Tool — Thêm Chữ nghệ thuật (T)"
+                onClick={addTextLayer}
+              >
+                <Type className="w-3.5 h-3.5 text-amber-300" />
+              </ToolBtn>
 
-            <button
-              type="button"
-              onClick={() => setActiveTool("brush")}
-              title="Cọ vẽ tự do (B)"
-              className={
-                "w-10 h-10 rounded-lg flex items-center justify-center transition cursor-pointer " +
-                (activeTool === "brush"
-                  ? "bg-[#31a8ff] text-[#001e36] shadow"
-                  : "text-gray-300 hover:bg-white/10")
-              }
-            >
-              <Paintbrush className="w-4 h-4" />
-            </button>
+              {/* Nhóm hình Vector chuẩn Illustrator */}
+              <div className="col-span-2 h-px bg-[#3c3c3c] my-0.5" />
 
-            <div className="w-7 h-px bg-[#3c3c3c] my-1" />
+              <ToolBtn
+                active={false}
+                title="Rectangle — Hình chữ nhật Vector"
+                onClick={() => addShapeLayer("rect")}
+              >
+                <Square className="w-3.5 h-3.5" />
+              </ToolBtn>
+              <ToolBtn
+                active={false}
+                title="Ellipse — Hình tròn Vector"
+                onClick={() => addShapeLayer("circle")}
+              >
+                <Circle className="w-3.5 h-3.5" />
+              </ToolBtn>
+              <ToolBtn
+                active={false}
+                title="Polygon — Tam giác Vector"
+                onClick={() => addShapeLayer("triangle")}
+              >
+                <Triangle className="w-3.5 h-3.5" />
+              </ToolBtn>
+              <ToolBtn
+                active={false}
+                title="Star — Ngôi sao Vector"
+                onClick={() => addShapeLayer("star")}
+              >
+                <Star className="w-3.5 h-3.5" />
+              </ToolBtn>
+              <ToolBtn
+                active={false}
+                title="Arrow — Mũi tên chỉ dẫn Vector"
+                onClick={() => addShapeLayer("arrow")}
+              >
+                <ArrowRight className="w-3.5 h-3.5" />
+              </ToolBtn>
+              <ToolBtn
+                active={false}
+                title="Line Segment — Đường thẳng Vector"
+                onClick={() => addShapeLayer("line")}
+              >
+                <Minus className="w-3.5 h-3.5" />
+              </ToolBtn>
 
-            <button
-              type="button"
-              onClick={() => imgInputRef.current?.click()}
-              title="Chèn ảnh từ máy tính (hỗ trợ AI tách nền)"
-              className="w-10 h-10 rounded-lg flex items-center justify-center text-emerald-300 hover:bg-emerald-500/20 transition cursor-pointer"
-            >
-              <ImagePlus className="w-4 h-4" />
-            </button>
+              {/* Nhóm Mở rộng Illustrator & Ảnh */}
+              <div className="col-span-2 h-px bg-[#3c3c3c] my-0.5" />
+
+              <ToolBtn
+                active={false}
+                title="Chèn ảnh từ máy tính (hỗ trợ AI tách nền)"
+                onClick={() => imgInputRef.current?.click()}
+              >
+                <ImagePlus className="w-3.5 h-3.5 text-emerald-300" />
+              </ToolBtn>
+              <ToolBtn
+                active={topPanelTab === "ai-vector"}
+                title="Illustrator Symbols & Charts"
+                onClick={() => setTopPanelTab("ai-vector")}
+              >
+                <Shapes className="w-3.5 h-3.5 text-amber-300" />
+              </ToolBtn>
+              <ToolBtn
+                active={false}
+                title="Illustrator Charts — Chèn Biểu đồ Vector"
+                onClick={() => setTopPanelTab("ai-vector")}
+              >
+                <BarChart3 className="w-3.5 h-3.5 text-sky-300" />
+              </ToolBtn>
+              <ToolBtn
+                active={activeTool === "zoom"}
+                title="Zoom Tool — Phóng to / Alt+Click thu nhỏ (Z)"
+                onClick={() => setActiveTool("zoom")}
+              >
+                <ZoomIn className="w-3.5 h-3.5" />
+              </ToolBtn>
+              <ToolBtn
+                active={activeTool === "hand"}
+                title="Hand Tool — Quan sát bản thiết kế (H)"
+                onClick={() => setActiveTool("hand")}
+              >
+                <Hand className="w-3.5 h-3.5" />
+              </ToolBtn>
+            </div>
+
             <input
               ref={imgInputRef}
               type="file"
@@ -938,943 +2158,345 @@ export default function HuyPhotosopApp() {
               onChange={handleUploadImage}
               className="hidden"
             />
+            <input
+              ref={projectInputRef}
+              type="file"
+              accept=".json,.huyps.json"
+              onChange={handleOpenProjectJson}
+              className="hidden"
+            />
 
-            <button
-              type="button"
-              onClick={addTextLayer}
-              title="Thêm Chữ nghệ thuật (T)"
-              className="w-10 h-10 rounded-lg flex items-center justify-center text-amber-300 hover:bg-amber-500/20 transition cursor-pointer"
-            >
-              <Type className="w-4 h-4" />
-            </button>
-
-            <div className="w-7 h-px bg-[#3c3c3c] my-1" />
-
-            <button
-              type="button"
-              onClick={() => addShapeLayer("rect")}
-              title="Hình chữ nhật Vector"
-              className="w-10 h-10 rounded-lg flex items-center justify-center text-gray-300 hover:bg-white/10 cursor-pointer"
-            >
-              <Square className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => addShapeLayer("circle")}
-              title="Hình tròn / Elip Vector"
-              className="w-10 h-10 rounded-lg flex items-center justify-center text-gray-300 hover:bg-white/10 cursor-pointer"
-            >
-              <Circle className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => addShapeLayer("triangle")}
-              title="Hình tam giác Vector"
-              className="w-10 h-10 rounded-lg flex items-center justify-center text-gray-300 hover:bg-white/10 cursor-pointer"
-            >
-              <Triangle className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => addShapeLayer("star")}
-              title="Ngôi sao Vector"
-              className="w-10 h-10 rounded-lg flex items-center justify-center text-gray-300 hover:bg-white/10 cursor-pointer"
-            >
-              <Star className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => addShapeLayer("arrow")}
-              title="Mũi tên chỉ dẫn Vector"
-              className="w-10 h-10 rounded-lg flex items-center justify-center text-gray-300 hover:bg-white/10 cursor-pointer"
-            >
-              <ArrowRight className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => addShapeLayer("line")}
-              title="Đường kẻ Vector"
-              className="w-10 h-10 rounded-lg flex items-center justify-center text-gray-300 hover:bg-white/10 cursor-pointer"
-            >
-              <Minus className="w-4 h-4" />
-            </button>
-          </aside>
-
-          {/* ==================== 2. KHU VỰC ARTBOARD TRUNG TÂM ==================== */}
-          <main className="flex-1 min-w-0 flex flex-col bg-[#1a1a1c] overflow-hidden">
-            {/* Thanh tùy chọn nhanh công cụ Brush khi đang chọn cọ vẽ */}
-            {activeTool === "brush" && (
-              <div className="h-10 bg-[#2d2d30] border-b border-[#3c3c3c] px-4 flex items-center gap-4 text-xs shrink-0">
-                <span className="font-bold text-[#31a8ff]">Cọ vẽ tự do:</span>
-                <label className="inline-flex items-center gap-1.5">
-                  <span>Màu:</span>
-                  <input
-                    type="color"
-                    value={brushColor}
-                    onChange={(e) => setBrushColor(e.target.value)}
-                    className="w-6 h-6 rounded cursor-pointer bg-transparent border-0"
-                  />
-                </label>
-                <label className="inline-flex items-center gap-2">
-                  <span>Cỡ nét ({brushSize}px):</span>
-                  <input
-                    type="range"
-                    min={2}
-                    max={48}
-                    value={brushSize}
-                    onChange={(e) => setBrushSize(Number(e.target.value))}
-                    className="w-28 accent-[#31a8ff]"
-                  />
-                </label>
+            {/* Ô màu Foreground / Background chồng chéo chuẩn Photoshop CS6 */}
+            <div className="pt-2 border-t border-[#3c3c3c] flex flex-col items-center gap-1.5">
+              <div className="relative w-10 h-10">
+                <input
+                  type="color"
+                  value={bgColor}
+                  onChange={(e) => setBgColor(e.target.value)}
+                  title="Màu Background (nhấn X để đảo)"
+                  className="absolute bottom-0 right-0 w-6 h-6 rounded-xs border border-white/60 cursor-pointer p-0 bg-transparent"
+                />
+                <input
+                  type="color"
+                  value={fgColor}
+                  onChange={(e) => setFgColor(e.target.value)}
+                  title="Màu Foreground (nhấn D để đặt lại Đen/Trắng)"
+                  className="absolute top-0 left-0 w-6 h-6 rounded-xs border-2 border-white cursor-pointer p-0 bg-transparent shadow-md z-10"
+                />
                 <button
                   type="button"
-                  onClick={() => setActiveTool("select")}
-                  className="ml-auto rounded bg-[#31a8ff] text-[#001e36] font-bold px-2.5 py-1 cursor-pointer"
+                  onClick={() => {
+                    setFgColor(bgColor);
+                    setBgColor(fgColor);
+                  }}
+                  title="Đảo màu Foreground / Background (X)"
+                  className="absolute top-0 right-0 text-[10px] text-gray-300 hover:text-white leading-none cursor-pointer"
                 >
-                  Xong (V)
+                  ⇄
                 </button>
               </div>
-            )}
+              <span className="text-[9px] font-mono text-gray-400">FG/BG</span>
+            </div>
+          </aside>
 
-            {/* Bàn làm việc có cuộn + Artboard giữa màn hình */}
-            <div
-              ref={viewportRef}
-              onPointerDown={handleArtboardPointerDown}
-              className="flex-1 overflow-auto flex items-center justify-center p-8"
-            >
-              <div
-                style={{
-                  width: Math.round(doc.width * zoom),
-                  height: Math.round(doc.height * zoom),
-                }}
-                className={
-                  "relative shrink-0 shadow-[0_20px_60px_rgba(0,0,0,0.65)] ring-1 ring-white/15 " +
-                  (activeTool === "brush" ? "cursor-crosshair" : "cursor-default")
-                }
-              >
-                <canvas
-                  ref={canvasRef}
-                  width={doc.width}
-                  height={doc.height}
-                  style={{
-                    width: Math.round(doc.width * zoom),
-                    height: Math.round(doc.height * zoom),
-                  }}
-                  className="block pointer-events-none"
-                />
-
-                {/* Lưới căn lề Photoshop */}
-                {showGrid && (
+          {/* ==================== 2. KHU VỰC DOCUMENT TABS + RULERS + ARTBOARD ==================== */}
+          <main className="flex-1 min-w-0 flex flex-col bg-[#1a1a1c] overflow-hidden">
+            {/* Thanh Document Tabs (mở nhiều bản thiết kế giống Photoshop CS6 & Photopea) */}
+            <div className="h-7 bg-[#1f1f22] border-b border-[#3c3c3c] flex items-center px-1 gap-1 shrink-0 overflow-x-auto">
+              {tabs.map((t) => {
+                const isActive = t.id === activeTab.id;
+                return (
                   <div
-                    className="pointer-events-none absolute inset-0 opacity-35"
-                    style={{
-                      backgroundImage:
-                        "linear-gradient(to right, rgba(56,189,248,0.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.45) 1px, transparent 1px)",
-                      backgroundSize: `${Math.max(16, Math.round(64 * zoom))}px ${Math.max(16, Math.round(64 * zoom))}px`,
+                    key={t.id}
+                    onClick={() => {
+                      setActiveTabId(t.id);
+                      setSelectionRect(null);
+                      setPenPoints([]);
                     }}
-                  />
+                    className={
+                      "h-6 px-2.5 rounded-t flex items-center gap-2 text-[11px] border-t border-x transition cursor-pointer shrink-0 max-w-[220px] " +
+                      (isActive
+                        ? "bg-[#2b2b2e] border-[#31a8ff]/70 text-white font-bold"
+                        : "bg-[#1a1a1c] border-transparent text-gray-400 hover:text-gray-200")
+                    }
+                  >
+                    <span className="truncate">
+                      {t.doc.title} @ {Math.round(zoom * 100)}%
+                    </span>
+                    {tabs.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          closeTab(t.id);
+                        }}
+                        className="hover:text-rose-400 cursor-pointer"
+                      >
+                        <X className="w-3 h-3" />
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+              <button
+                type="button"
+                onClick={() => setShowTemplatesModal(true)}
+                className="w-6 h-6 rounded hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center cursor-pointer shrink-0"
+                title="Mở thêm Tab thiết kế mới"
+              >
+                <Plus className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            {/* Vùng Artboard + Rulers */}
+            <div className="flex-1 min-h-0 relative flex flex-col overflow-hidden">
+              {showRulers && (
+                <div className="h-5 bg-[#232326] border-b border-[#3c3c3c] pl-5 flex items-end overflow-hidden text-[9px] font-mono text-gray-400 shrink-0">
+                  <div className="flex items-end">
+                    {rulerTicksX.map((tk) => (
+                      <div
+                        key={tk}
+                        style={{ width: Math.max(24, Math.round(100 * zoom)) }}
+                        className="border-l border-gray-500/70 pl-0.5 leading-none pb-0.5 shrink-0"
+                      >
+                        {tk}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="flex-1 min-h-0 flex overflow-hidden">
+                {showRulers && (
+                  <div className="w-5 bg-[#232326] border-r border-[#3c3c3c] overflow-hidden text-[8px] font-mono text-gray-400 shrink-0">
+                    {rulerTicksY.map((tk) => (
+                      <div
+                        key={tk}
+                        style={{ height: Math.max(24, Math.round(100 * zoom)) }}
+                        className="border-t border-gray-500/70 pt-0.5 text-center leading-none"
+                      >
+                        {tk}
+                      </div>
+                    ))}
+                  </div>
                 )}
 
-                {/* Lớp tương tác kéo / chọn / resize / xoay cho từng Layer */}
-                {activeTool === "select" &&
-                  doc.layers.map((layer) => {
-                    if (!layer.visible) return null;
-                    const isSel = layer.id === selectedId;
-                    return (
-                      <div
-                        key={layer.id}
-                        onPointerDown={(e) => startLayerDrag(e, layer, "move")}
-                        style={{
-                          left: layer.x * zoom,
-                          top: layer.y * zoom,
-                          width: Math.max(14, layer.w * zoom),
-                          height: Math.max(14, layer.h * zoom),
-                          transform: layer.rotation
-                            ? `rotate(${layer.rotation}deg)`
-                            : undefined,
-                        }}
-                        className={
-                          "absolute " +
-                          (layer.locked ? "cursor-not-allowed " : "cursor-move ") +
-                          (isSel
-                            ? "ring-2 ring-[#31a8ff] bg-[#31a8ff]/5"
-                            : "hover:ring-1 hover:ring-white/45")
-                        }
-                      >
-                        {isSel && !layer.locked && (
-                          <>
-                            {/* Nút xoay góc ở đỉnh trên */}
-                            <button
-                              type="button"
-                              onPointerDown={(e) =>
-                                startLayerDrag(e, layer, "rotate")
-                              }
-                              className="absolute -top-7 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-[#31a8ff] text-[#001e36] flex items-center justify-center shadow cursor-grab"
-                              title="Kéo ngang để xoay góc"
-                            >
-                              <RotateCw className="w-3 h-3" />
-                            </button>
+                <div
+                  ref={viewportRef}
+                  onPointerDown={handleArtboardPointerDown}
+                  className="flex-1 overflow-auto flex items-center justify-center p-8"
+                >
+                  <div
+                    style={{
+                      width: Math.round(doc.width * zoom),
+                      height: Math.round(doc.height * zoom),
+                    }}
+                    className={
+                      "relative shrink-0 shadow-[0_22px_65px_rgba(0,0,0,0.75)] ring-1 ring-white/20 " +
+                      (activeTool === "brush" ||
+                      activeTool === "eraser" ||
+                      activeTool === "pen" ||
+                      activeTool === "marquee" ||
+                      activeTool === "crop"
+                        ? "cursor-crosshair"
+                        : activeTool === "eyedropper"
+                          ? "cursor-copy"
+                          : activeTool === "zoom"
+                            ? "cursor-zoom-in"
+                            : activeTool === "hand"
+                              ? "cursor-grab"
+                              : "cursor-default")
+                    }
+                  >
+                    <canvas
+                      ref={canvasRef}
+                      width={doc.width}
+                      height={doc.height}
+                      style={{
+                        width: Math.round(doc.width * zoom),
+                        height: Math.round(doc.height * zoom),
+                      }}
+                      className="block pointer-events-none"
+                    />
 
-                            {/* Nút kéo đổi kích thước góc dưới phải */}
-                            <div
-                              onPointerDown={(e) =>
-                                startLayerDrag(e, layer, "resize-se")
-                              }
-                              className="absolute -bottom-1.5 -right-1.5 w-3.5 h-3.5 rounded-xs bg-white border-2 border-[#31a8ff] cursor-nwse-resize shadow"
-                              title="Kéo để đổi kích thước"
-                            />
-                          </>
-                        )}
-                      </div>
-                    );
-                  })}
+                    {/* Lưới căn lề */}
+                    {showGrid && (
+                      <div
+                        className="pointer-events-none absolute inset-0 opacity-35"
+                        style={{
+                          backgroundImage:
+                            "linear-gradient(to right, rgba(56,189,248,0.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.45) 1px, transparent 1px)",
+                          backgroundSize: `${Math.max(16, Math.round(64 * zoom))}px ${Math.max(16, Math.round(64 * zoom))}px`,
+                        }}
+                      />
+                    )}
+
+                    {/* Vùng chọn Marquee / Crop */}
+                    {selectionRect && selectionRect.w > 2 && selectionRect.h > 2 && (
+                      <div
+                        style={{
+                          left: selectionRect.x * zoom,
+                          top: selectionRect.y * zoom,
+                          width: selectionRect.w * zoom,
+                          height: selectionRect.h * zoom,
+                        }}
+                        className="pointer-events-none absolute border-2 border-dashed border-white bg-[#31a8ff]/15 shadow-[0_0_0_9999px_rgba(0,0,0,0.35)] z-30"
+                      />
+                    )}
+
+                    {/* Các điểm neo Pen Tool Vector đang vẽ (Illustrator) */}
+                    {penPoints.length > 0 && (
+                      <svg
+                        viewBox={`0 0 ${doc.width} ${doc.height}`}
+                        className="pointer-events-none absolute inset-0 w-full h-full z-30"
+                      >
+                        <polyline
+                          points={penPoints.map((p) => `${p.x},${p.y}`).join(" ")}
+                          fill="none"
+                          stroke="#31a8ff"
+                          strokeWidth={3 / zoom}
+                        />
+                        {penPoints.map((p, idx) => (
+                          <rect
+                            key={idx}
+                            x={p.x - 5 / zoom}
+                            y={p.y - 5 / zoom}
+                            width={10 / zoom}
+                            height={10 / zoom}
+                            fill="#ffffff"
+                            stroke="#31a8ff"
+                            strokeWidth={2 / zoom}
+                          />
+                        ))}
+                      </svg>
+                    )}
+
+                    {/* Lớp tương tác kéo/resize/xoay cho các Layer */}
+                    {activeTool === "select" &&
+                      doc.layers.map((layer) => {
+                        if (!layer.visible) return null;
+                        const isSel = layer.id === selectedId;
+                        return (
+                          <div
+                            key={layer.id}
+                            onPointerDown={(e) => startLayerDrag(e, layer, "move")}
+                            style={{
+                              left: layer.x * zoom,
+                              top: layer.y * zoom,
+                              width: Math.max(14, layer.w * zoom),
+                              height: Math.max(14, layer.h * zoom),
+                              transform: layer.rotation
+                                ? `rotate(${layer.rotation}deg)`
+                                : undefined,
+                            }}
+                            className={
+                              "absolute " +
+                              (layer.locked ? "cursor-not-allowed " : "cursor-move ") +
+                              (isSel
+                                ? "ring-2 ring-[#31a8ff] bg-[#31a8ff]/5"
+                                : "hover:ring-1 hover:ring-white/45")
+                            }
+                          >
+                            {isSel && !layer.locked && (
+                              <>
+                                <button
+                                  type="button"
+                                  onPointerDown={(e) =>
+                                    startLayerDrag(e, layer, "rotate")
+                                  }
+                                  className="absolute -top-7 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-[#31a8ff] text-[#001e36] flex items-center justify-center shadow cursor-grab"
+                                  title="Kéo ngang để xoay góc"
+                                >
+                                  <RotateCw className="w-3 h-3" />
+                                </button>
+                                <div
+                                  onPointerDown={(e) =>
+                                    startLayerDrag(e, layer, "resize-se")
+                                  }
+                                  className="absolute -bottom-1.5 -right-1.5 w-3.5 h-3.5 rounded-xs bg-white border-2 border-[#31a8ff] cursor-nwse-resize shadow"
+                                  title="Kéo để đổi kích thước"
+                                />
+                              </>
+                            )}
+                          </div>
+                        );
+                      })}
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Thanh trạng thái đáy */}
-            <div className="h-7 bg-[#252526] border-t border-[#3c3c3c] px-3 flex items-center justify-between text-[11px] text-gray-400 shrink-0">
+            {/* Thanh trạng thái đáy chuẩn Photoshop CS6 */}
+            <div className="h-6 bg-[#252526] border-t border-[#3c3c3c] px-3 flex items-center justify-between text-[10px] text-gray-400 shrink-0">
               <span className="truncate">{statusMsg}</span>
               <span className="shrink-0 font-mono text-gray-300">
-                {doc.width} × {doc.height} px • {doc.layers.length} lớp
+                {Math.round(zoom * 100)}% • Doc: {doc.width} × {doc.height} px • RGB/8 •{" "}
+                {doc.layers.length} lớp
               </span>
             </div>
           </main>
 
-          {/* ==================== 3. CỘT PHẢI: THUỘC TÍNH + LAYERS CHUẨN PHOTOSHOP ==================== */}
-          <aside className="w-72 md:w-80 bg-[#252526] border-l border-[#3c3c3c] flex flex-col shrink-0 overflow-hidden">
-            {/* Nửa trên: Bảng Thuộc tính (Properties / Presets) */}
-            <div className="flex-1 min-h-0 overflow-y-auto p-3 space-y-3 border-b border-[#3c3c3c]">
-              {!selectedLayer ? (
-                /* Cài đặt Khổ trang Artboard & Nền khi không chọn lớp nào */
-                <div className="space-y-3">
-                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#31a8ff]">
-                    Trang thiết kế (Artboard)
-                  </p>
-
-                  <div className="grid grid-cols-1 gap-1.5">
-                    {ARTBOARD_PRESETS.map((ap) => (
-                      <button
-                        key={ap.id}
-                        type="button"
-                        onClick={() =>
-                          commitDoc((prev) => ({
-                            ...prev,
-                            width: ap.width,
-                            height: ap.height,
-                          }))
-                        }
-                        className={
-                          "flex items-center justify-between rounded-lg px-2.5 py-1.5 text-xs border transition cursor-pointer " +
-                          (doc.width === ap.width && doc.height === ap.height
-                            ? "bg-[#31a8ff]/20 border-[#31a8ff] text-white font-bold"
-                            : "bg-[#1e1e1e] border-[#3c3c3c] text-gray-300 hover:border-gray-500")
-                        }
-                      >
-                        <span>{ap.label}</span>
-                        <span className="font-mono text-[10px] text-gray-400">
-                          {ap.width}×{ap.height}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="space-y-1.5 pt-1">
-                    <p className="text-[11px] font-bold text-gray-300">
-                      Nền trang (Swatches)
-                    </p>
-                    <div className="grid grid-cols-6 gap-1.5">
-                      {COLOR_SWATCHES.map((c) => (
-                        <button
-                          key={c}
-                          type="button"
-                          onClick={() =>
-                            commitDoc((prev) => ({
-                              ...prev,
-                              background: c,
-                              backgroundGradientTo: undefined,
-                            }))
-                          }
-                          title={c === "transparent" ? "Nền trong suốt PNG" : c}
-                          className={
-                            "h-7 rounded-md border cursor-pointer " +
-                            (doc.background === c && !doc.backgroundGradientTo
-                              ? "border-[#31a8ff] ring-2 ring-[#31a8ff]"
-                              : "border-white/20")
-                          }
-                          style={{
-                            background:
-                              c === "transparent"
-                                ? "repeating-conic-gradient(#cbd5e1 0% 25%, #f8fafc 0% 50%) 50% / 10px 10px"
-                                : c,
-                          }}
-                        />
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="space-y-1.5 pt-1">
-                    <p className="text-[11px] font-bold text-gray-300">
-                      Nền chuyển sắc (Gradients)
-                    </p>
-                    <div className="grid grid-cols-4 gap-1.5">
-                      {GRADIENT_PRESETS.map((g) => (
-                        <button
-                          key={g.id}
-                          type="button"
-                          onClick={() =>
-                            commitDoc((prev) => ({
-                              ...prev,
-                              background: g.from,
-                              backgroundGradientTo: g.to,
-                            }))
-                          }
-                          title={g.label}
-                          className="h-8 rounded-md border border-white/20 hover:border-[#31a8ff] cursor-pointer"
-                          style={{
-                            background: `linear-gradient(135deg, ${g.from}, ${g.to})`,
-                          }}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                /* Thuộc tính lớp đang chọn */
-                <div className="space-y-3 text-xs">
-                  <div className="flex items-center justify-between gap-2">
-                    <input
-                      type="text"
-                      value={selectedLayer.name}
-                      onChange={(e) =>
-                        updateSelectedLayer({ name: e.target.value }, false)
-                      }
-                      className="flex-1 bg-[#1e1e1e] border border-[#3c3c3c] rounded px-2 py-1 text-xs font-bold text-white focus:outline-none focus:border-[#31a8ff]"
-                    />
-                    <button
-                      type="button"
-                      onClick={() =>
-                        updateSelectedLayer({
-                          x: Math.round((doc.width - selectedLayer.w) / 2),
-                          y: Math.round((doc.height - selectedLayer.h) / 2),
-                        })
-                      }
-                      className="rounded bg-[#2d2d30] hover:bg-[#3e3e42] border border-[#454545] px-2 py-1 text-[10px] font-bold cursor-pointer"
-                      title="Căn vào chính giữa trang"
-                    >
-                      Giữa
-                    </button>
-                  </div>
-
-                  {/* Độ mờ & Chế độ hòa trộn (Opacity & Blend Mode) */}
-                  <div className="space-y-2 rounded-lg bg-[#1e1e1e] p-2.5 border border-[#333]">
-                    <label className="flex items-center justify-between gap-2">
-                      <span className="text-gray-300">
-                        Độ mờ ({Math.round(selectedLayer.opacity * 100)}%)
-                      </span>
-                      <input
-                        type="range"
-                        min={5}
-                        max={100}
-                        value={Math.round(selectedLayer.opacity * 100)}
-                        onChange={(e) =>
-                          updateSelectedLayer(
-                            { opacity: Number(e.target.value) / 100 },
-                            false
-                          )
-                        }
-                        className="w-32 accent-[#31a8ff]"
-                      />
-                    </label>
-                    <label className="flex items-center justify-between gap-2">
-                      <span className="text-gray-300">Hòa trộn:</span>
-                      <select
-                        value={selectedLayer.blendMode}
-                        onChange={(e) =>
-                          updateSelectedLayer({
-                            blendMode: e.target.value as BlendMode,
-                          })
-                        }
-                        className="bg-[#252526] border border-[#3c3c3c] rounded px-2 py-1 text-[11px] text-white"
-                      >
-                        {BLEND_MODE_OPTIONS.map((bm) => (
-                          <option key={bm.id} value={bm.id}>
-                            {bm.label}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                  </div>
-
-                  {/* ---- THUỘC TÍNH RIÊNG CHO LAYER ẢNH ---- */}
-                  {selectedLayer.kind === "image" && (
-                    <div className="space-y-3">
-                      <button
-                        type="button"
-                        disabled={removingBg}
-                        onClick={() => void handleAiRemoveBg()}
-                        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0072bc] to-violet-600 hover:brightness-110 disabled:opacity-60 text-white font-extrabold py-2.5 text-xs shadow-lg cursor-pointer"
-                      >
-                        <Wand2 className="w-4 h-4" />
-                        <span>
-                          {removingBg
-                            ? "Đang tách nền AI..."
-                            : "✨ AI Tách nền 1 chạm (PNG trong suốt)"}
-                        </span>
-                      </button>
-
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            updateSelectedLayer({
-                              flipX: !selectedLayer.flipX,
-                            } as Partial<ImageLayer>)
-                          }
-                          className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg bg-[#2d2d30] hover:bg-[#3e3e42] py-1.5 text-[11px] font-bold cursor-pointer"
-                        >
-                          <FlipHorizontal2 className="w-3.5 h-3.5" />
-                          <span>Lật ngang</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            updateSelectedLayer({
-                              flipY: !selectedLayer.flipY,
-                            } as Partial<ImageLayer>)
-                          }
-                          className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg bg-[#2d2d30] hover:bg-[#3e3e42] py-1.5 text-[11px] font-bold cursor-pointer"
-                        >
-                          <FlipVertical2 className="w-3.5 h-3.5" />
-                          <span>Lật dọc</span>
-                        </button>
-                      </div>
-
-                      {/* 3DLUTs màu chuẩn Photoshop */}
-                      <div className="space-y-1.5">
-                        <p className="text-[11px] font-bold text-gray-300">
-                          Bộ lọc màu (3DLUTs)
-                        </p>
-                        <div className="grid grid-cols-4 gap-1.5">
-                          {LUT_PRESETS.map((lut) => (
-                            <button
-                              key={lut.id}
-                              type="button"
-                              onClick={() =>
-                                updateSelectedLayer({
-                                  lut: lut.id,
-                                } as Partial<ImageLayer>)
-                              }
-                              className={
-                                "rounded-lg p-1 flex flex-col items-center gap-1 border text-[9px] font-semibold cursor-pointer " +
-                                (selectedLayer.lut === lut.id
-                                  ? "border-[#31a8ff] bg-[#31a8ff]/15 text-white"
-                                  : "border-[#3c3c3c] bg-[#1e1e1e] text-gray-300")
-                              }
-                            >
-                              <span
-                                className="w-full h-5 rounded"
-                                style={{ background: lut.swatch }}
-                              />
-                              <span className="truncate w-full text-center">
-                                {lut.label}
-                              </span>
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Thanh chỉnh màu ảnh chi tiết */}
-                      <div className="space-y-2 rounded-lg bg-[#1e1e1e] p-2.5 border border-[#333]">
-                        {[
-                          {
-                            key: "brightness" as const,
-                            label: "Độ sáng",
-                            min: 40,
-                            max: 180,
-                            unit: "%",
-                          },
-                          {
-                            key: "contrast" as const,
-                            label: "Tương phản",
-                            min: 40,
-                            max: 180,
-                            unit: "%",
-                          },
-                          {
-                            key: "saturation" as const,
-                            label: "Bão hòa",
-                            min: 0,
-                            max: 200,
-                            unit: "%",
-                          },
-                          {
-                            key: "blur" as const,
-                            label: "Làm mờ",
-                            min: 0,
-                            max: 15,
-                            unit: "px",
-                          },
-                          {
-                            key: "borderRadius" as const,
-                            label: "Bo góc",
-                            min: 0,
-                            max: 200,
-                            unit: "px",
-                          },
-                        ].map((ctrl) => (
-                          <label
-                            key={ctrl.key}
-                            className="flex items-center justify-between gap-2 text-[11px]"
-                          >
-                            <span className="text-gray-300">
-                              {ctrl.label} ({selectedLayer[ctrl.key]}
-                              {ctrl.unit})
-                            </span>
-                            <input
-                              type="range"
-                              min={ctrl.min}
-                              max={ctrl.max}
-                              value={selectedLayer[ctrl.key]}
-                              onChange={(e) =>
-                                updateSelectedLayer(
-                                  {
-                                    [ctrl.key]: Number(e.target.value),
-                                  } as Partial<ImageLayer>,
-                                  false
-                                )
-                              }
-                              className="w-28 accent-[#31a8ff]"
-                            />
-                          </label>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* ---- THUỘC TÍNH RIÊNG CHO LAYER CHỮ ---- */}
-                  {selectedLayer.kind === "text" && (
-                    <div className="space-y-2.5">
-                      <textarea
-                        rows={3}
-                        value={selectedLayer.text}
-                        onChange={(e) =>
-                          updateSelectedLayer(
-                            { text: e.target.value } as Partial<TextLayer>,
-                            false
-                          )
-                        }
-                        className="w-full rounded-lg bg-[#1e1e1e] border border-[#3c3c3c] p-2 text-xs text-white focus:outline-none focus:border-[#31a8ff]"
-                      />
-
-                      {/* Graphic Styles 1 chạm */}
-                      <div className="space-y-1">
-                        <p className="text-[11px] font-bold text-gray-300">
-                          Kiểu chữ nhanh (Graphic Styles)
-                        </p>
-                        <div className="grid grid-cols-3 gap-1.5">
-                          {TEXT_GRAPHIC_STYLES.map((st) => (
-                            <button
-                              key={st.id}
-                              type="button"
-                              onClick={() =>
-                                updateSelectedLayer(
-                                  st.patch as Partial<TextLayer>
-                                )
-                              }
-                              className="rounded-lg py-1.5 px-2 text-[10px] font-extrabold border border-white/15 hover:border-[#31a8ff] cursor-pointer"
-                              style={{
-                                background: st.previewBg,
-                                color: st.previewText,
-                              }}
-                            >
-                              {st.label}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-2">
-                        <label className="space-y-1">
-                          <span className="text-[10px] text-gray-400">
-                            Cỡ chữ ({selectedLayer.fontSize}px)
-                          </span>
-                          <input
-                            type="range"
-                            min={14}
-                            max={140}
-                            value={selectedLayer.fontSize}
-                            onChange={(e) =>
-                              updateSelectedLayer(
-                                {
-                                  fontSize: Number(e.target.value),
-                                } as Partial<TextLayer>,
-                                false
-                              )
-                            }
-                            className="w-full accent-[#31a8ff]"
-                          />
-                        </label>
-                        <div className="flex items-end gap-1">
-                          {(["left", "center", "right"] as const).map((al) => (
-                            <button
-                              key={al}
-                              type="button"
-                              onClick={() =>
-                                updateSelectedLayer({
-                                  align: al,
-                                } as Partial<TextLayer>)
-                              }
-                              className={
-                                "flex-1 py-1.5 rounded border flex items-center justify-center cursor-pointer " +
-                                (selectedLayer.align === al
-                                  ? "bg-[#31a8ff] text-[#001e36] border-[#31a8ff]"
-                                  : "bg-[#1e1e1e] border-[#3c3c3c]")
-                              }
-                            >
-                              {al === "left" ? (
-                                <AlignLeft className="w-3.5 h-3.5" />
-                              ) : al === "center" ? (
-                                <AlignCenter className="w-3.5 h-3.5" />
-                              ) : (
-                                <AlignRight className="w-3.5 h-3.5" />
-                              )}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        <label className="flex-1 inline-flex items-center justify-between rounded bg-[#1e1e1e] border border-[#3c3c3c] px-2 py-1">
-                          <span className="text-[11px]">Màu chữ</span>
-                          <input
-                            type="color"
-                            value={selectedLayer.color}
-                            onChange={(e) =>
-                              updateSelectedLayer(
-                                { color: e.target.value } as Partial<TextLayer>,
-                                false
-                              )
-                            }
-                            className="w-6 h-5 bg-transparent border-0 cursor-pointer"
-                          />
-                        </label>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            updateSelectedLayer({
-                              bold: !selectedLayer.bold,
-                            } as Partial<TextLayer>)
-                          }
-                          className={
-                            "px-2.5 py-1 rounded border font-black cursor-pointer " +
-                            (selectedLayer.bold
-                              ? "bg-[#31a8ff] text-[#001e36] border-[#31a8ff]"
-                              : "bg-[#1e1e1e] border-[#3c3c3c]")
-                          }
-                        >
-                          B
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            updateSelectedLayer({
-                              italic: !selectedLayer.italic,
-                            } as Partial<TextLayer>)
-                          }
-                          className={
-                            "px-2.5 py-1 rounded border italic font-serif font-bold cursor-pointer " +
-                            (selectedLayer.italic
-                              ? "bg-[#31a8ff] text-[#001e36] border-[#31a8ff]"
-                              : "bg-[#1e1e1e] border-[#3c3c3c]")
-                          }
-                        >
-                          I
-                        </button>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* ---- THUỘC TÍNH RIÊNG CHO LAYER HÌNH VECTOR ---- */}
-                  {selectedLayer.kind === "shape" && (
-                    <div className="space-y-2.5">
-                      <div className="space-y-1">
-                        <p className="text-[11px] font-bold text-gray-300">
-                          Màu tô (Swatches)
-                        </p>
-                        <div className="grid grid-cols-6 gap-1">
-                          {COLOR_SWATCHES.map((c) => (
-                            <button
-                              key={c}
-                              type="button"
-                              onClick={() =>
-                                updateSelectedLayer({
-                                  fill: c,
-                                  gradientTo: undefined,
-                                } as Partial<ShapeLayer>)
-                              }
-                              className="h-6 rounded border border-white/20 cursor-pointer"
-                              style={{
-                                background:
-                                  c === "transparent"
-                                    ? "repeating-conic-gradient(#cbd5e1 0% 25%, #f8fafc 0% 50%) 50% / 8px 8px"
-                                    : c,
-                              }}
-                            />
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="space-y-1">
-                        <p className="text-[11px] font-bold text-gray-300">
-                          Chuyển sắc (Gradients)
-                        </p>
-                        <div className="grid grid-cols-4 gap-1">
-                          {GRADIENT_PRESETS.map((g) => (
-                            <button
-                              key={g.id}
-                              type="button"
-                              onClick={() =>
-                                updateSelectedLayer({
-                                  fill: g.from,
-                                  gradientTo: g.to,
-                                } as Partial<ShapeLayer>)
-                              }
-                              className="h-6 rounded border border-white/20 cursor-pointer"
-                              style={{
-                                background: `linear-gradient(135deg, ${g.from}, ${g.to})`,
-                              }}
-                            />
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="space-y-1.5 rounded-lg bg-[#1e1e1e] p-2.5 border border-[#333]">
-                        <label className="flex items-center justify-between gap-2 text-[11px]">
-                          <span>Màu viền</span>
-                          <input
-                            type="color"
-                            value={
-                              selectedLayer.strokeColor === "transparent"
-                                ? "#ffffff"
-                                : selectedLayer.strokeColor
-                            }
-                            onChange={(e) =>
-                              updateSelectedLayer(
-                                {
-                                  strokeColor: e.target.value,
-                                } as Partial<ShapeLayer>,
-                                false
-                              )
-                            }
-                            className="w-6 h-5 bg-transparent border-0 cursor-pointer"
-                          />
-                        </label>
-                        <label className="flex items-center justify-between gap-2 text-[11px]">
-                          <span>Độ dày viền ({selectedLayer.strokeWidth}px)</span>
-                          <input
-                            type="range"
-                            min={0}
-                            max={20}
-                            value={selectedLayer.strokeWidth}
-                            onChange={(e) =>
-                              updateSelectedLayer(
-                                {
-                                  strokeWidth: Number(e.target.value),
-                                } as Partial<ShapeLayer>,
-                                false
-                              )
-                            }
-                            className="w-28 accent-[#31a8ff]"
-                          />
-                        </label>
-                        <label className="flex items-center justify-between gap-2 text-[11px]">
-                          <span>Bo góc ({selectedLayer.borderRadius}px)</span>
-                          <input
-                            type="range"
-                            min={0}
-                            max={120}
-                            value={selectedLayer.borderRadius}
-                            onChange={(e) =>
-                              updateSelectedLayer(
-                                {
-                                  borderRadius: Number(e.target.value),
-                                } as Partial<ShapeLayer>,
-                                false
-                              )
-                            }
-                            className="w-28 accent-[#31a8ff]"
-                          />
-                        </label>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-
-            {/* Nửa dưới: Bảng Lớp (Layers) chuẩn Photoshop */}
-            <div className="h-60 flex flex-col bg-[#202022] shrink-0">
-              <div className="px-3 py-2 border-b border-[#3c3c3c] flex items-center justify-between">
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-gray-200">
-                  <Layers className="w-3.5 h-3.5 text-[#31a8ff]" />
-                  <span>Lớp ({doc.layers.length})</span>
-                </div>
-                {selectedLayer && (
-                  <div className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      onClick={() => moveLayerOrder(selectedLayer.id, "up")}
-                      className="p-1 rounded hover:bg-white/10 text-gray-300 cursor-pointer"
-                      title="Đưa lớp lên trên"
-                    >
-                      <ArrowUp className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => moveLayerOrder(selectedLayer.id, "down")}
-                      className="p-1 rounded hover:bg-white/10 text-gray-300 cursor-pointer"
-                      title="Đưa lớp xuống dưới"
-                    >
-                      <ArrowDown className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const cloned: StudioLayer = {
-                          ...selectedLayer,
-                          id: createLayerId("copy"),
-                          name: `${selectedLayer.name} (sao)`,
-                          x: selectedLayer.x + 20,
-                          y: selectedLayer.y + 20,
-                        };
-                        commitDoc((prev) => ({
-                          ...prev,
-                          layers: [...prev.layers, cloned],
-                        }));
-                        setSelectedId(cloned.id);
-                      }}
-                      className="p-1 rounded hover:bg-white/10 text-gray-300 cursor-pointer"
-                      title="Nhân bản lớp (Ctrl+D)"
-                    >
-                      <Copy className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      disabled={selectedLayer.locked}
-                      onClick={() => {
-                        commitDoc((prev) => ({
-                          ...prev,
-                          layers: prev.layers.filter(
-                            (l) => l.id !== selectedLayer.id
-                          ),
-                        }));
-                        setSelectedId(null);
-                      }}
-                      className="p-1 rounded hover:bg-rose-500/20 text-rose-400 disabled:opacity-30 cursor-pointer"
-                      title="Xóa lớp (Delete)"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                )}
-              </div>
-
-              <div className="flex-1 overflow-y-auto p-1.5 space-y-1">
-                {doc.layers.length === 0 ? (
-                  <p className="text-[11px] text-gray-500 text-center py-6 px-3">
-                    Chưa có lớp nào. Hãy thêm Ảnh, Chữ hoặc Hình Vector từ thanh
-                    công cụ bên trái!
-                  </p>
-                ) : (
-                  [...doc.layers].reverse().map((layer) => {
-                    const active = layer.id === selectedId;
-                    return (
-                      <div
-                        key={layer.id}
-                        onClick={() => setSelectedId(layer.id)}
-                        className={
-                          "flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs border transition cursor-pointer " +
-                          (active
-                            ? "bg-[#31a8ff]/20 border-[#31a8ff] text-white font-bold"
-                            : "bg-[#252526] border-transparent text-gray-300 hover:bg-[#2d2d30]")
-                        }
-                      >
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            commitDoc((prev) => ({
-                              ...prev,
-                              layers: prev.layers.map((l) =>
-                                l.id === layer.id
-                                  ? { ...l, visible: !l.visible }
-                                  : l
-                              ),
-                            }));
-                          }}
-                          className="p-0.5 text-gray-400 hover:text-white cursor-pointer"
-                          title={layer.visible ? "Ẩn lớp" : "Hiện lớp"}
-                        >
-                          {layer.visible ? (
-                            <Eye className="w-3.5 h-3.5" />
-                          ) : (
-                            <EyeOff className="w-3.5 h-3.5 text-gray-600" />
-                          )}
-                        </button>
-
-                        <span className="text-[10px] font-mono uppercase px-1 rounded bg-white/10 text-[#31a8ff] shrink-0">
-                          {layer.kind === "image"
-                            ? "IMG"
-                            : layer.kind === "text"
-                              ? "TXT"
-                              : layer.kind === "path"
-                                ? "BR"
-                                : "VEC"}
-                        </span>
-
-                        <span className="flex-1 truncate">{layer.name}</span>
-
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            commitDoc((prev) => ({
-                              ...prev,
-                              layers: prev.layers.map((l) =>
-                                l.id === layer.id
-                                  ? { ...l, locked: !l.locked }
-                                  : l
-                              ),
-                            }));
-                          }}
-                          className="p-0.5 text-gray-400 hover:text-amber-300 cursor-pointer"
-                          title={layer.locked ? "Mở khóa lớp" : "Khóa lớp"}
-                        >
-                          {layer.locked ? (
-                            <Lock className="w-3 h-3 text-amber-400" />
-                          ) : (
-                            <Unlock className="w-3 h-3 opacity-45" />
-                          )}
-                        </button>
-                      </div>
-                    );
-                  })
-                )}
-              </div>
-            </div>
-          </aside>
+          {/* ==================== 3. CỘT PHẢI: PROPERTIES · COLOR · AI VECTOR · LAYERS · HISTORY ==================== */}
+          <StudioRightPanels
+            doc={doc}
+            selectedLayer={selectedLayer}
+            selectedId={selectedId}
+            topTab={topPanelTab}
+            bottomTab={bottomPanelTab}
+            onChangeTopTab={setTopPanelTab}
+            onChangeBottomTab={setBottomPanelTab}
+            foregroundColor={fgColor}
+            onChangeForegroundColor={setFgColor}
+            removingBg={removingBg}
+            historyEntries={activeTab.history}
+            onRestoreHistoryIndex={handleRestoreHistoryIndex}
+            onSelectLayer={setSelectedId}
+            onUpdateSelectedLayer={updateSelectedLayer}
+            onCommitDoc={commitDoc}
+            onMoveLayerOrder={moveLayerOrder}
+            onDuplicateSelected={() => {
+              if (!selectedLayer) return;
+              const cloned: StudioLayer = {
+                ...selectedLayer,
+                id: createLayerId("copy"),
+                name: `${selectedLayer.name} (sao)`,
+                x: selectedLayer.x + 22,
+                y: selectedLayer.y + 22,
+              };
+              commitDoc(
+                (prev) => ({ ...prev, layers: [...prev.layers, cloned] }),
+                `Nhân bản ${selectedLayer.name}`
+              );
+              setSelectedId(cloned.id);
+            }}
+            onDeleteSelected={() => {
+              if (!selectedLayer || selectedLayer.locked) return;
+              commitDoc(
+                (prev) => ({
+                  ...prev,
+                  layers: prev.layers.filter((l) => l.id !== selectedLayer.id),
+                }),
+                `Xóa ${selectedLayer.name}`
+              );
+              setSelectedId(null);
+            }}
+            onAiRemoveBg={() => void handleAiRemoveBg()}
+            onInsertSvgAsset={insertSvgAsset}
+            onRunAction={handleRunAction}
+            onAlignSelected={handleAlignSelected}
+          />
         </div>
       )}
 
-      {/* ==================== HỘP THOẠI CHỌN MẪU 1 CHẠM ==================== */}
+      {/* ==================== HỘP THOẠI MỞ MẪU MỚI (DOCUMENT TAB) ==================== */}
       {showTemplatesModal && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="w-full max-w-2xl rounded-2xl bg-[#252526] border border-[#454545] shadow-2xl overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-[#3c3c3c] flex items-center justify-between">
+            <div className="px-5 py-3 border-b border-[#3c3c3c] flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <LayoutTemplate className="w-4 h-4 text-[#31a8ff]" />
                 <h2 className="font-extrabold text-sm text-white">
-                  Chọn mẫu thiết kế nhanh — huy-Photosop
+                  Mở mẫu thiết kế mới (Tạo Tab riêng trong huy-Photosop)
                 </h2>
               </div>
               <button
@@ -1889,38 +2511,33 @@ export default function HuyPhotosopApp() {
               {[
                 {
                   id: "book-a4" as const,
-                  title: "Bìa Sách Toán 9 Ôn Thi Vào 10",
-                  desc: "Khổ A4 đứng (794×1123) chuẩn in ấn PDF, sẵn khung tiêu đề & QR",
+                  title: "Bìa Sách Toán 9 Ôn Thi Vào 10 (A4)",
+                  desc: "794×1123 px • Chuẩn in ấn PDF & Vector SVG",
                   grad: "from-[#003d6b] to-[#0284c7]",
                 },
                 {
                   id: "course-cover" as const,
-                  title: "Ảnh Bìa Khóa Học Điểm 10⁺",
-                  desc: "Khổ HD 16:9 (1280×720) cho YouTube, LMS & Slide bài giảng",
+                  title: "Ảnh Bìa Khóa Học Điểm 10⁺ (16:9)",
+                  desc: "1280×720 px • Thumbnail YouTube, LMS & Slide",
                   grad: "from-[#003a66] to-[#0ea5e9]",
                 },
                 {
                   id: "poster-square" as const,
-                  title: "Poster Tuyển Sinh / Khai Giảng",
-                  desc: "Khổ vuông 1:1 (1080×1080) đăng Facebook, Zalo cực nét",
+                  title: "Poster Tuyển Sinh / Khai Giảng (1:1)",
+                  desc: "1080×1080 px • Đăng Facebook, Zalo siêu nét",
                   grad: "from-[#0f172a] to-[#1d4ed8]",
                 },
                 {
                   id: "blank" as const,
                   title: "Trang Trống Mới",
-                  desc: "Tự do thiết kế từ đầu hoặc tải ảnh lên tách nền AI",
+                  desc: "Tự do vẽ Pen Vector, ghép ảnh & AI tách nền",
                   grad: "from-slate-700 to-slate-800",
                 },
               ].map((tpl) => (
                 <button
                   key={tpl.id}
                   type="button"
-                  onClick={() => {
-                    commitDoc(() => createTemplateDoc(tpl.id));
-                    setSelectedId(null);
-                    setShowTemplatesModal(false);
-                    flashStatus(`Đã mở mẫu "${tpl.title}"!`);
-                  }}
+                  onClick={() => openNewTabFromTemplate(tpl.id)}
                   className="text-left rounded-xl overflow-hidden border border-[#3c3c3c] hover:border-[#31a8ff] bg-[#1e1e1e] transition cursor-pointer group"
                 >
                   <div
@@ -1940,5 +2557,60 @@ export default function HuyPhotosopApp() {
         </div>
       )}
     </div>
+  );
+}
+
+function ToolBtn({
+  active,
+  title,
+  accent = "blue",
+  onClick,
+  children,
+}: {
+  active: boolean;
+  title: string;
+  accent?: "blue" | "amber";
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      title={title}
+      onClick={onClick}
+      className={
+        "w-7 h-7 rounded flex items-center justify-center transition cursor-pointer " +
+        (active
+          ? accent === "amber"
+            ? "bg-amber-400 text-slate-950 shadow"
+            : "bg-[#31a8ff] text-[#001e36] shadow"
+          : "text-gray-300 hover:bg-white/10 hover:text-white")
+      }
+    >
+      {children}
+    </button>
+  );
+}
+
+function MenuBtn({
+  label,
+  shortcut,
+  onClick,
+}: {
+  label: string;
+  shortcut?: string;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="w-full px-3 py-1.5 hover:bg-[#31a8ff]/25 hover:text-white flex items-center justify-between gap-2 text-left cursor-pointer"
+    >
+      <span>{label}</span>
+      {shortcut && (
+        <span className="text-[10px] font-mono text-gray-400">{shortcut}</span>
+      )}
+    </button>
   );
 }

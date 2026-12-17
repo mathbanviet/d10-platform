@@ -58,6 +58,8 @@ export interface ImageLayer extends BaseLayer {
   saturation: number; // 100 = gốc
   hue: number; // 0 = gốc
   blur: number; // 0..20
+  invert?: boolean;
+  vignette?: number; // 0..100
   lut: LutPresetId;
   borderRadius: number;
   flipX: boolean;
@@ -100,6 +102,15 @@ export interface PathLayer extends BaseLayer {
   points: { x: number; y: number }[];
   strokeColor: string;
   strokeWidth: number;
+  closed?: boolean;
+  fill?: string;
+  dashed?: boolean;
+  isEraser?: boolean;
+}
+
+export interface StudioHistoryEntry {
+  label: string;
+  doc: StudioDoc;
 }
 
 export type StudioLayer = ImageLayer | TextLayer | ShapeLayer | PathLayer;
@@ -336,6 +347,229 @@ export const FONT_FAMILIES = [
   "'Courier New', monospace",
   "Impact, 'Arial Black', sans-serif",
 ] as const;
+
+function toSvgDataUri(svg: string): string {
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
+
+/** Kho Biểu tượng Vector sắc nét (chuẩn Presets/Symbols của Illustrator CC 2018) */
+export const ILLUSTRATOR_SYMBOLS: {
+  id: string;
+  label: string;
+  w: number;
+  h: number;
+  src: string;
+}[] = [
+  {
+    id: "sym-d10-badge",
+    label: "Huy hiệu Điểm 10⁺",
+    w: 220,
+    h: 220,
+    src: toSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
+      <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#005896"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs>
+      <circle cx="110" cy="110" r="98" fill="url(#g1)" stroke="#fde047" stroke-width="8"/>
+      <circle cx="110" cy="110" r="82" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="110" y="116" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="64" fill="#ffffff">10⁺</text>
+      <text x="110" y="152" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="16" fill="#fde047" letter-spacing="2">ĐIỂM 10 ONLINE</text>
+    </svg>`),
+  },
+  {
+    id: "sym-gold-medal",
+    label: "Huy chương Vàng",
+    w: 200,
+    h: 220,
+    src: toSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220">
+      <polygon points="55,130 35,212 78,190 98,215 100,130" fill="#dc2626"/>
+      <polygon points="145,130 165,212 122,190 102,215 100,130" fill="#b91c1c"/>
+      <circle cx="100" cy="86" r="68" fill="#f59e0b" stroke="#fef08a" stroke-width="7"/>
+      <circle cx="100" cy="86" r="52" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+      <polygon points="100,44 112,72 142,74 119,93 126,122 100,106 74,122 81,93 58,74 88,72" fill="#fffbeb"/>
+    </svg>`),
+  },
+  {
+    id: "sym-starburst",
+    label: "Tem Hot / Khuyến mãi",
+    w: 220,
+    h: 220,
+    src: toSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
+      <polygon points="110,8 134,42 174,26 176,68 214,82 194,118 212,154 172,166 168,206 130,190 110,214 90,190 52,206 48,166 8,154 26,118 6,82 44,68 46,26 86,42" fill="#e11d48" stroke="#fde047" stroke-width="5"/>
+      <text x="110" y="106" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="34" fill="#ffffff">MỚI</text>
+      <text x="110" y="138" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="22" fill="#fde047">2026</text>
+    </svg>`),
+  },
+  {
+    id: "sym-ribbon",
+    label: "Ruy-băng Tiêu đề",
+    w: 440,
+    h: 110,
+    src: toSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 110">
+      <polygon points="10,36 74,36 74,98 10,98 34,67" fill="#b45309"/>
+      <polygon points="430,36 366,36 366,98 430,98 406,67" fill="#b45309"/>
+      <rect x="52" y="14" width="336" height="68" rx="12" fill="#f59e0b" stroke="#fef08a" stroke-width="4"/>
+      <text x="220" y="57" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="26" fill="#0f172a">CHUYÊN ĐỀ TRỌNG TÂM</text>
+    </svg>`),
+  },
+  {
+    id: "sym-check-seal",
+    label: "Dấu Xác nhận Chuẩn",
+    w: 180,
+    h: 180,
+    src: toSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+      <circle cx="90" cy="90" r="80" fill="#10b981" stroke="#d1fae5" stroke-width="8"/>
+      <polyline points="50,92 78,120 132,62" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`),
+  },
+  {
+    id: "sym-curved-arrow",
+    label: "Mũi tên cong Vector",
+    w: 240,
+    h: 140,
+    src: toSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140">
+      <path d="M 20 110 Q 95 16 205 58" fill="none" stroke="#facc15" stroke-width="12" stroke-linecap="round"/>
+      <polyline points="172,30 212,60 166,78" fill="none" stroke="#facc15" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`),
+  },
+  {
+    id: "sym-wave-accent",
+    label: "Sóng trang trí nền",
+    w: 600,
+    h: 150,
+    src: toSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 150">
+      <path d="M 0 90 Q 150 10 300 80 T 600 60 L 600 150 L 0 150 Z" fill="rgba(56,189,248,0.45)"/>
+      <path d="M 0 110 Q 180 40 340 105 T 600 85 L 600 150 L 0 150 Z" fill="rgba(250,204,21,0.55)"/>
+    </svg>`),
+  },
+  {
+    id: "sym-oxy-mini",
+    label: "Đồ thị Toán học Oxy",
+    w: 280,
+    h: 220,
+    src: toSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220">
+      <rect width="280" height="220" rx="14" fill="rgba(15,23,42,0.86)" stroke="#38bdf8" stroke-width="3"/>
+      <line x1="26" y1="175" x2="256" y2="175" stroke="#94a3b8" stroke-width="2"/>
+      <line x1="140" y1="200" x2="140" y2="20" stroke="#94a3b8" stroke-width="2"/>
+      <path d="M 55 42 Q 140 245 225 42" fill="none" stroke="#facc15" stroke-width="4.5" stroke-linecap="round"/>
+      <text x="242" y="166" fill="#e2e8f0" font-family="Georgia,serif" font-style="italic" font-size="16">x</text>
+      <text x="148" y="34" fill="#e2e8f0" font-family="Georgia,serif" font-style="italic" font-size="16">y</text>
+    </svg>`),
+  },
+];
+
+/** Sinh biểu đồ Vector (Cột hoặc Tròn) chuẩn Illustrator Charts từ chuỗi dữ liệu "Toán:9, Lý:8.5, Hóa:8, Anh:9.5" */
+export function buildIllustratorChartSvg(
+  rawSpec: string,
+  chartType: "bar" | "pie",
+  title = "Biểu đồ thống kê"
+): string {
+  const entries = rawSpec
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((pair, idx) => {
+      const [lbl, valStr] = pair.split(":");
+      const val = Number((valStr ?? "").trim());
+      return {
+        label: (lbl ?? `Mục ${idx + 1}`).trim().slice(0, 12),
+        value: Number.isFinite(val) && val > 0 ? val : 1,
+      };
+    });
+
+  const safeEntries =
+    entries.length > 0
+      ? entries.slice(0, 8)
+      : [
+          { label: "Toán", value: 9.2 },
+          { label: "Lý", value: 8.5 },
+          { label: "Hóa", value: 8.0 },
+          { label: "Anh", value: 9.5 },
+        ];
+
+  const palette = [
+    "#38bdf8",
+    "#facc15",
+    "#34d399",
+    "#fb7185",
+    "#a78bfa",
+    "#fb923c",
+    "#2dd4bf",
+    "#60a5fa",
+  ];
+  const W = 480;
+  const H = 320;
+
+  if (chartType === "bar") {
+    const maxV = Math.max(...safeEntries.map((e) => e.value), 1);
+    const padL = 46;
+    const padR = 24;
+    const padT = 56;
+    const padB = 46;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const gap = 14;
+    const barW = Math.max(
+      18,
+      (plotW - gap * (safeEntries.length + 1)) / safeEntries.length
+    );
+
+    const bars = safeEntries
+      .map((item, i) => {
+        const bh = (item.value / maxV) * plotH;
+        const bx = padL + gap + i * (barW + gap);
+        const by = padT + (plotH - bh);
+        const color = palette[i % palette.length] ?? "#38bdf8";
+        return `
+          <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="6" fill="${color}"/>
+          <text x="${(bx + barW / 2).toFixed(1)}" y="${(by - 7).toFixed(1)}" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="13" fill="#ffffff">${item.value}</text>
+          <text x="${(bx + barW / 2).toFixed(1)}" y="${(H - 18).toFixed(1)}" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="12" fill="#cbd5e1">${escapeXml(item.label)}</text>
+        `;
+      })
+      .join("");
+
+    return toSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">
+      <rect width="${W}" height="${H}" rx="18" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+      <text x="${W / 2}" y="32" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="17" fill="#f8fafc">${escapeXml(title)}</text>
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#64748b" stroke-width="2"/>
+      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#64748b" stroke-width="2"/>
+      ${bars}
+    </svg>`);
+  }
+
+  // Biểu đồ tròn (Pie Chart)
+  const total = safeEntries.reduce((s, e) => s + e.value, 0) || 1;
+  const cx = 160;
+  const cy = 176;
+  const r = 104;
+  let accAngle = -Math.PI / 2;
+  const slices: string[] = [];
+  const legends: string[] = [];
+
+  safeEntries.forEach((item, i) => {
+    const angle = (item.value / total) * Math.PI * 2;
+    const x1 = cx + Math.cos(accAngle) * r;
+    const y1 = cy + Math.sin(accAngle) * r;
+    const x2 = cx + Math.cos(accAngle + angle) * r;
+    const y2 = cy + Math.sin(accAngle + angle) * r;
+    const largeArc = angle > Math.PI ? 1 : 0;
+    const color = palette[i % palette.length] ?? "#38bdf8";
+    slices.push(
+      `<path d="M ${cx} ${cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${color}" stroke="#0f172a" stroke-width="2"/>`
+    );
+    const pct = Math.round((item.value / total) * 100);
+    const ly = 86 + i * 28;
+    legends.push(`
+      <rect x="296" y="${ly - 11}" width="14" height="14" rx="3" fill="${color}"/>
+      <text x="318" y="${ly}" font-family="system-ui,sans-serif" font-weight="700" font-size="13" fill="#e2e8f0">${escapeXml(item.label)}: ${pct}%</text>
+    `);
+    accAngle += angle;
+  });
+
+  return toSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">
+    <rect width="${W}" height="${H}" rx="18" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+    <text x="${W / 2}" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="17" fill="#f8fafc">${escapeXml(title)}</text>
+    ${slices.join("")}
+    ${legends.join("")}
+  </svg>`);
+}
 
 // ============================================================================
 // 2. KHO MẪU THIẾT KẾ 1 CHẠM (BÌA SÁCH TOÁN A4 · BANNER KHÓA HỌC · POSTER)
@@ -937,6 +1171,7 @@ function buildImageCssFilter(layer: ImageLayer): string {
   if (layer.saturation !== 100) parts.push(`saturate(${layer.saturation}%)`);
   if (layer.hue !== 0) parts.push(`hue-rotate(${layer.hue}deg)`);
   if (layer.blur > 0) parts.push(`blur(${layer.blur}px)`);
+  if (layer.invert) parts.push("invert(1)");
   const lut = LUT_PRESETS.find((l) => l.id === layer.lut);
   if (lut && lut.cssFilter) parts.push(lut.cssFilter);
   return parts.length > 0 ? parts.join(" ") : "none";
@@ -1040,6 +1275,24 @@ export async function renderDocToCanvas(
         ctx.scale(layer.flipX ? -1 : 1, layer.flipY ? -1 : 1);
         ctx.filter = buildImageCssFilter(layer);
         ctx.drawImage(img, -layer.w / 2, -layer.h / 2, layer.w, layer.h);
+        if (layer.vignette && layer.vignette > 0) {
+          ctx.filter = "none";
+          const vg = ctx.createRadialGradient(
+            0,
+            0,
+            Math.min(layer.w, layer.h) * 0.25,
+            0,
+            0,
+            Math.max(layer.w, layer.h) * 0.72
+          );
+          vg.addColorStop(0, "rgba(0,0,0,0)");
+          vg.addColorStop(
+            1,
+            `rgba(0,0,0,${Math.min(0.85, layer.vignette / 100).toFixed(2)})`
+          );
+          ctx.fillStyle = vg;
+          ctx.fillRect(-layer.w / 2, -layer.h / 2, layer.w, layer.h);
+        }
         ctx.restore();
       } catch {
         ctx.fillStyle = "#334155";
@@ -1170,8 +1423,12 @@ export async function renderDocToCanvas(
     } else if (layer.kind === "path") {
       if (layer.points.length >= 2) {
         ctx.save();
+        if (layer.isEraser) {
+          ctx.globalCompositeOperation = "destination-out";
+        }
         ctx.strokeStyle = layer.strokeColor;
         ctx.lineWidth = layer.strokeWidth;
+        if (layer.dashed) ctx.setLineDash([12, 8]);
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
         ctx.beginPath();
@@ -1183,7 +1440,16 @@ export async function renderDocToCanvas(
             if (!p) continue;
             ctx.lineTo(p.x - cx, p.y - cy);
           }
-          ctx.stroke();
+          if (layer.closed) {
+            ctx.closePath();
+            if (layer.fill && layer.fill !== "transparent") {
+              ctx.fillStyle = layer.fill;
+              ctx.fill();
+            }
+          }
+          if (layer.strokeWidth > 0 && layer.strokeColor !== "transparent") {
+            ctx.stroke();
+          }
         }
         ctx.restore();
       }
