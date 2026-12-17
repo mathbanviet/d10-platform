@@ -149,9 +149,13 @@ export default function Ps26ProWorkspace({
   onSwitchToDesign26,
   onSwitchToBackupPro,
 }: Ps26ProWorkspaceProps) {
-  const [docs, setDocs] = useState<Ps26Doc[]>([]);
-  const [activeDocId, setActiveDocId] = useState<string | null>(null);
-  const [showWelcome, setShowWelcome] = useState(true);
+  const [docs, setDocs] = useState<Ps26Doc[]>(() => [
+    createNewPs26Doc("Ảnh mới-1", 1280, 720, "#ffffff"),
+  ]);
+  const [activeDocId, setActiveDocId] = useState<string | null>(
+    () => docs[0]?.id ?? null
+  );
+  const [showWelcome, setShowWelcome] = useState(false);
   const [recentNames, setRecentNames] = useState<string[]>([]);
 
   const [tool, setTool] = useState<Ps26Tool>("brush");
@@ -314,6 +318,15 @@ export default function Ps26ProWorkspace({
     const comp = buildCompositeCanvas(activeDoc, false);
     setHistogram(computeRgbHistogram(comp));
   }, [activeDoc, showWelcome, renderTick, redrawMainCanvas]);
+
+  // Căn vừa khung nhìn ngay khi vào thẳng không gian làm việc Photosop 26 pro
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      if (activeDoc) fitZoom(activeDoc.width, activeDoc.height);
+    }, 60);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Animation kiến bò Marching Ants + lớp phủ đỏ 50% Quick Mask (Q)
   useEffect(() => {
