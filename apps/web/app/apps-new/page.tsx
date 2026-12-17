@@ -133,9 +133,9 @@ const D10_APPS: AppItem[] = [
   },
   {
     id: "huy-photosop",
-    title: "Photosop 26 pro — huy-Photosop (0% Quảng cáo)",
+    title: "Photosop 26 pro & Design 26 Pro (0% Quảng cáo)",
     subtitle:
-      "Photopro 100% tự viết không quảng cáo: tự đọc & xuất .PSD nhiều Layer, mở .AI / .PDF / .SVG, Magic Wand, Layer Styles fx, Pen Vector Illustrator & AI tách nền 1 chạm (kèm chế độ Photosop Pro & Design Pro dự phòng).",
+      "Photosop 26 pro tự viết theo Photoshop CS6 & Photopea (Raster Bitmap Layers, Layer Mask, Marching Ants, Clone Stamp, Spot Heal, Dodge/Burn, Histogram RGB, đọc/ghi .PSD) + Design 26 Pro (Bố cục Vector, Bìa sách, Biểu đồ).",
     category: "studio",
     badge: "HOT",
     badgeVariant: "hot",
@@ -144,7 +144,7 @@ const D10_APPS: AppItem[] = [
     href: "/design-studio",
     icon: <Palette className="w-10 h-10 text-white/30" />,
     gradient: "from-[#0f766e] via-[#0d9488] to-[#0284c7]",
-    features: ["Đọc/Ghi .PSD thật", "Mở .AI · .PDF · .SVG", "0% Quảng cáo · AI Tách nền"],
+    features: ["Photosop 26 pro (PS CS6)", "Design 26 Pro (Vector)", "Đọc/Ghi .PSD · 0 Quảng cáo"],
   },
   {
     id: "camera-studio",

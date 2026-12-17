@@ -245,7 +245,7 @@ export const OS_APPS: OSAppItem[] = [
     id: "huy-photosop",
     name: "Photosop 26 pro",
     shortName: "Photosop 26",
-    subtitle: "100% tự viết • 0 quảng cáo • Đọc/Ghi .PSD, .AI, .PDF, .SVG",
+    subtitle: "Photosop 26 pro (PS CS6 Raster) & Design 26 Pro (Vector)",
     icon: "S",
     gradient: "linear-gradient(135deg, #14b8a6 0%, #0d9488 55%, #0284c7 100%)",
     type: "route",

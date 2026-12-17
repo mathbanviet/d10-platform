@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import {
   AlignHorizontalJustifyCenter,
   AlignHorizontalJustifyEnd,
@@ -50,6 +51,15 @@ import StudioRightPanels, {
   type BottomPanelTab,
   type TopPanelTab,
 } from "./StudioRightPanels";
+
+const Ps26ProWorkspace = dynamic(() => import("./Ps26ProWorkspace"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex-1 flex items-center justify-center bg-[#23262f] text-teal-200 text-xs font-semibold">
+      Đang khởi động động cơ Raster Photosop 26 pro...
+    </div>
+  ),
+});
 import { importAnyDesignFile } from "./fileCodecs";
 import {
   applySharpenToImage,
@@ -131,13 +141,11 @@ function rgbToHex(r: number, g: number, b: number): string {
 
 export default function HuyPhotosopApp() {
   const [studioMode, setStudioMode] = useState<StudioMode>("ps26");
-  const [showPs26Welcome, setShowPs26Welcome] = useState(true);
   const [showNewDocModal, setShowNewDocModal] = useState(false);
-  const [newDocTitle, setNewDocTitle] = useState("Dự án Photopro 26");
+  const [newDocTitle, setNewDocTitle] = useState("Dự án Design 26 Pro");
   const [newDocW, setNewDocW] = useState(1280);
   const [newDocH, setNewDocH] = useState(720);
   const [newDocBg, setNewDocBg] = useState<string>("#ffffff");
-  const [isDraggingFile, setIsDraggingFile] = useState(false);
   const [importingFile, setImportingFile] = useState(false);
   const [exportingPsd, setExportingPsd] = useState(false);
   const [sharpening, setSharpening] = useState(false);
@@ -192,7 +200,7 @@ export default function HuyPhotosopApp() {
   const [removingBg, setRemovingBg] = useState(false);
   const [photopeaReady, setPhotopeaReady] = useState(false);
   const [statusMsg, setStatusMsg] = useState(
-    "Photosop 26 pro (100% tự viết • 0% quảng cáo) — Đọc/ghi .PSD, .AI, .PDF, .SVG sẵn sàng"
+    "Design 26 Pro (100% tự viết • 0% quảng cáo) — Bố cục Vector, Bìa sách, Đọc/Ghi .PSD sẵn sàng"
   );
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -218,7 +226,7 @@ export default function HuyPhotosopApp() {
     brushPoints?: { x: number; y: number }[];
   } | null>(null);
 
-  const isNativeEngine = studioMode === "ps26" || studioMode === "design";
+  const isDesign26 = studioMode === "design";
 
   const activeTab = tabs.find((t) => t.id === activeTabId) ?? tabs[0]!;
   const doc = activeTab.doc;
@@ -382,16 +390,15 @@ export default function HuyPhotosopApp() {
     fitZoomToViewport(doc.width, doc.height);
   }, [activeTabId, doc.width, doc.height, fitZoomToViewport]);
 
-  // Render Canvas 60fps
+  // Render Canvas 60fps cho Design 26 Pro
   useEffect(() => {
-    if (!isNativeEngine) return;
-    if (studioMode === "ps26" && showPs26Welcome) return;
+    if (!isDesign26) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     void renderDocToCanvas(ctx, doc, { drawCheckerIfTransparent: true });
-  }, [doc, isNativeEngine, studioMode, showPs26Welcome]);
+  }, [doc, isDesign26]);
 
   useEffect(() => {
     const onMsg = (e: MessageEvent) => {
@@ -458,10 +465,10 @@ export default function HuyPhotosopApp() {
     [penPoints, fgColor, bgColor, brushSize, penFillEnabled, commitDoc, setSelectedId]
   );
 
-  // Phím tắt chuẩn Photoshop + Illustrator
+  // Phím tắt chuẩn Photoshop + Illustrator cho Design 26 Pro
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (!isNativeEngine || (studioMode === "ps26" && showPs26Welcome)) return;
+      if (!isDesign26) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
@@ -540,9 +547,7 @@ export default function HuyPhotosopApp() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [
-    isNativeEngine,
-    studioMode,
-    showPs26Welcome,
+    isDesign26,
     selectedLayer,
     activeTool,
     penPoints,
@@ -863,8 +868,7 @@ export default function HuyPhotosopApp() {
       setActiveTabId(id);
       setSelectionRect(null);
       setPenPoints([]);
-      setShowPs26Welcome(false);
-      if (studioMode === "photopea") setStudioMode("ps26");
+      setStudioMode("design");
       setStatusMsg(summary);
     } catch (err) {
       const msg =
@@ -918,8 +922,7 @@ export default function HuyPhotosopApp() {
     setSelectionRect(null);
     setPenPoints([]);
     setShowNewDocModal(false);
-    setShowPs26Welcome(false);
-    setStatusMsg(`Đã tạo dự án mới "${created.title}" (${w}×${h} px)!`);
+    setStatusMsg(`Đã tạo dự án Design 26 Pro "${created.title}" (${w}×${h} px)!`);
   };
 
   const handleApplyCropSelection = () => {
@@ -1607,8 +1610,8 @@ export default function HuyPhotosopApp() {
             </span>
           </div>
 
-          {/* 9 MENU THẢ XUỐNG CHUẨN PHOTOSHOP CS6 + ILLUSTRATOR (100% TỰ VIẾT) */}
-          {isNativeEngine && !(studioMode === "ps26" && showPs26Welcome) && (
+          {/* 9 MENU THẢ XUỐNG CHO DESIGN 26 PRO (VECTOR / BỐ CỤC / BÌA SÁCH) */}
+          {isDesign26 && (
             <nav className="hidden md:flex items-center gap-0.5 relative">
               {(
                 [
@@ -2075,7 +2078,7 @@ export default function HuyPhotosopApp() {
           )}
         </div>
 
-        {/* Phải Menu Bar: 3 chế độ (Photosop 26 pro mặc định 100% tự viết · Photosop Pro & Design Pro kế bên) */}
+        {/* Phải Menu Bar: 3 chế độ (Photosop 26 pro mặc định chuẩn PS CS6/Photopea · Photosop Pro dự phòng · Design 26 Pro bố cục) */}
         <div className="flex items-center gap-1.5 shrink-0">
           <div className="flex items-center bg-[#1b1b1d] p-0.5 rounded-md border border-[#3c3c3c] gap-0.5">
             <button
@@ -2087,7 +2090,7 @@ export default function HuyPhotosopApp() {
                   ? "bg-gradient-to-r from-teal-400 to-sky-400 text-slate-950 shadow-xs"
                   : "text-teal-200/80 hover:text-white")
               }
-              title="Photosop 26 pro — 100% tự viết, 0% quảng cáo, tự đọc/ghi .PSD nhiều layer & mở .AI/.PDF/.SVG"
+              title="Photosop 26 pro — Biên tập ảnh Raster chuẩn Photoshop CS6 & Photopea 100% tự viết, 0% quảng cáo"
             >
               Photosop 26 pro
             </button>
@@ -2106,34 +2109,30 @@ export default function HuyPhotosopApp() {
             </button>
             <button
               type="button"
-              onClick={() => {
-                setStudioMode("design");
-                setShowPs26Welcome(false);
-              }}
+              onClick={() => setStudioMode("design")}
               className={
                 "px-2 py-0.5 rounded text-[11px] font-bold transition cursor-pointer " +
                 (studioMode === "design"
                   ? "bg-[#31a8ff] text-[#001e36] shadow-xs"
                   : "text-gray-300 hover:text-white")
               }
-              title="Design Pro — Studio thiết kế nhanh mẫu bìa sách / slide / biểu đồ"
+              title="Design 26 Pro — Studio thiết kế Bố cục, Vector, Bìa sách A4, Biểu đồ, AI tách nền (0 quảng cáo)"
             >
-              Design Pro
+              Design 26 Pro
             </button>
           </div>
 
-          {isNativeEngine ? (
+          {isDesign26 ? (
             <>
-              {studioMode === "ps26" && !showPs26Welcome && (
-                <button
-                  type="button"
-                  onClick={() => setShowPs26Welcome(true)}
-                  className="hidden sm:inline-flex items-center gap-1 rounded bg-[#38383c] hover:bg-[#46464b] px-2 py-1 text-[11px] font-bold text-teal-200 cursor-pointer"
-                  title="Mở lại Màn hình chào Photopro"
-                >
-                  <span>Trang chủ</span>
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={() => setShowTemplatesModal(true)}
+                className="hidden sm:inline-flex items-center gap-1 rounded bg-[#38383c] hover:bg-[#46464b] px-2 py-1 text-[11px] font-bold text-white cursor-pointer"
+                title="Mở kho mẫu Design 26 Pro"
+              >
+                <LayoutTemplate className="w-3.5 h-3.5 text-[#31a8ff]" />
+                <span>Mẫu</span>
+              </button>
               <button
                 type="button"
                 onClick={() => designFileInputRef.current?.click()}
@@ -2148,7 +2147,7 @@ export default function HuyPhotosopApp() {
                 disabled={exportingPsd}
                 onClick={() => void handleExportPsd()}
                 className="inline-flex items-center gap-1 rounded bg-teal-600 hover:bg-teal-500 disabled:opacity-60 px-2.5 py-1 text-[11px] font-extrabold text-white cursor-pointer"
-                title="Xuất tệp .PSD giữ nguyên tất cả Layer độc lập (mở trực tiếp trong Photoshop)"
+                title="Xuất tệp .PSD giữ nguyên tất cả Layer độc lập"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>{exportingPsd ? "Đang lưu..." : "Xuất .PSD"}</span>
@@ -2157,13 +2156,13 @@ export default function HuyPhotosopApp() {
                 type="button"
                 onClick={() => void exportStudioFile(doc, "png")}
                 className="inline-flex items-center gap-1 rounded bg-[#0072bc] hover:bg-[#0284c7] px-2.5 py-1 text-[11px] font-extrabold text-white cursor-pointer"
-                title="Xuất nhanh PNG độ nét cao (hoặc mở File để xuất JPG / SVG / PDF)"
+                title="Xuất nhanh PNG độ nét cao"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Xuất PNG</span>
               </button>
             </>
-          ) : (
+          ) : studioMode === "photopea" ? (
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
@@ -2179,17 +2178,21 @@ export default function HuyPhotosopApp() {
                 disabled={!photopeaReady}
                 onClick={() => void handleSendCurrentDesignToPhotopea()}
                 className="inline-flex items-center gap-1 rounded bg-[#0072bc] hover:bg-[#0284c7] disabled:opacity-50 px-2.5 py-1 text-[11px] font-bold text-white cursor-pointer"
-                title="Gửi bản thiết kế hiện tại từ Photosop 26 pro sang chế độ dự phòng"
+                title="Gửi bản thiết kế từ Design 26 Pro sang chế độ dự phòng"
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Đẩy thiết kế sang</span>
+                <span className="hidden sm:inline">Đẩy Design 26 sang</span>
               </button>
             </div>
+          ) : (
+            <span className="hidden md:inline-flex items-center gap-1 rounded-full bg-teal-500/15 border border-teal-400/35 px-2.5 py-0.5 text-[10px] font-bold text-teal-300">
+              100% Tự viết • 0% Quảng cáo
+            </span>
           )}
         </div>
       </header>
 
-      {/* Input mở mọi định dạng tệp cho Photosop 26 pro & Design Pro (.PSD, .AI, .PDF, .SVG, ảnh, .json) */}
+      {/* Input mở mọi định dạng tệp cho Design 26 Pro (.PSD, .AI, .PDF, .SVG, ảnh, .json) */}
       <input
         ref={designFileInputRef}
         type="file"
@@ -2202,8 +2205,8 @@ export default function HuyPhotosopApp() {
         className="hidden"
       />
 
-      {/* ==================== HÀNG 2: OPTIONS BAR NGỮ CẢNH (PHOTOSHOP CS6 + ILLUSTRATOR) ==================== */}
-      {isNativeEngine && !(studioMode === "ps26" && showPs26Welcome) && (
+      {/* ==================== HÀNG 2: OPTIONS BAR NGỮ CẢNH CHO DESIGN 26 PRO ==================== */}
+      {isDesign26 && (
         <div className="h-9 bg-[#232326] border-b border-[#3c3c3c] px-3 flex items-center justify-between gap-3 text-[11px] shrink-0 overflow-x-auto">
           <div className="flex items-center gap-2 shrink-0">
             <span className="font-extrabold text-teal-300 uppercase tracking-wide">
@@ -2602,7 +2605,12 @@ export default function HuyPhotosopApp() {
       )}
 
       {/* ==================== THÂN CHÍNH ==================== */}
-      {studioMode === "photopea" ? (
+      {studioMode === "ps26" ? (
+        <Ps26ProWorkspace
+          onSwitchToDesign26={() => setStudioMode("design")}
+          onSwitchToBackupPro={() => setStudioMode("photopea")}
+        />
+      ) : studioMode === "photopea" ? (
         <div className="flex-1 min-h-0 relative bg-[#2b2e38]">
           <iframe
             ref={photopeaIframeRef}
@@ -2622,145 +2630,6 @@ export default function HuyPhotosopApp() {
             }}
             className="hidden"
           />
-        </div>
-      ) : studioMode === "ps26" && showPs26Welcome ? (
-        /* ==================== MÀN HÌNH CHÀO PHOTOSOP 26 PRO (100% TỰ VIẾT • 0% QUẢNG CÁO) ==================== */
-        <div
-          onDragOver={(e) => {
-            e.preventDefault();
-            setIsDraggingFile(true);
-          }}
-          onDragLeave={() => setIsDraggingFile(false)}
-          onDrop={(e) => {
-            e.preventDefault();
-            setIsDraggingFile(false);
-            const f = e.dataTransfer.files?.[0];
-            if (f) void handleImportDesignFile(f);
-          }}
-          className="flex-1 min-h-0 bg-[#23262f] flex flex-col items-center justify-between py-10 px-6 text-white overflow-y-auto"
-        >
-          <div className="w-full max-w-2xl flex-1 flex flex-col items-center justify-center gap-7">
-            {/* Logo chữ S ở giữa + Photopro / Photosop 26 pro */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
-              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-[#14b8a6] via-[#0d9488] to-[#0284c7] shadow-2xl border border-teal-200/35 flex items-center justify-center shrink-0">
-                <span className="font-black text-5xl sm:text-6xl tracking-tight text-white drop-shadow-md">
-                  S
-                </span>
-              </div>
-              <div className="text-center sm:text-left">
-                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-                  <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-none">
-                    Photopro
-                  </h1>
-                  <span className="rounded-full bg-teal-500/20 border border-teal-400/40 px-2.5 py-0.5 text-[11px] font-extrabold text-teal-300">
-                    Photosop 26 pro
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm text-teal-100/80 font-medium mt-2">
-                  100% Tự viết nội bộ • Sạch 100% quảng cáo • Tự đọc/ghi .PSD nhiều lớp + mở .AI / .PDF / .SVG
-                </p>
-              </div>
-            </div>
-
-            {/* 3 nút thao tác chính */}
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => setShowNewDocModal(true)}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#323643] hover:bg-[#3f4454] border border-white/15 px-5 py-2.5 text-sm font-semibold text-white shadow transition cursor-pointer"
-              >
-                <Plus className="w-4 h-4 text-teal-300" />
-                <span>Dự án mới</span>
-              </button>
-
-              <button
-                type="button"
-                disabled={importingFile}
-                onClick={() => designFileInputRef.current?.click()}
-                className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-teal-600 to-sky-600 hover:brightness-110 disabled:opacity-60 border border-teal-300/30 px-5 py-2.5 text-sm font-bold text-white shadow transition cursor-pointer"
-              >
-                <FolderOpen className="w-4 h-4" />
-                <span>
-                  {importingFile
-                    ? "Đang giải mã tệp..."
-                    : "Mở Tệp từ Máy tính"}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setShowPs26Welcome(false);
-                  setShowTemplatesModal(true);
-                }}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#323643] hover:bg-[#3f4454] border border-white/15 px-5 py-2.5 text-sm font-semibold text-white shadow transition cursor-pointer"
-              >
-                <LayoutTemplate className="w-4 h-4 text-amber-300" />
-                <span>Mẫu thiết kế</span>
-              </button>
-            </div>
-
-            {/* Khung kéo thả bất kỳ tệp thiết kế nào trực tiếp vào Photosop 26 pro */}
-            <div
-              onClick={() => designFileInputRef.current?.click()}
-              className={
-                "w-full max-w-xl h-44 rounded-xl border-2 border-dashed flex flex-col items-center justify-center gap-2 px-4 text-center transition cursor-pointer " +
-                (isDraggingFile
-                  ? "border-teal-400 bg-teal-500/15 text-teal-100"
-                  : "border-white/15 bg-black/20 hover:border-teal-400/60 hover:bg-black/30 text-gray-300")
-              }
-            >
-              <span className="text-sm font-bold">
-                {importingFile
-                  ? "Đang giải mã Layer .PSD / .AI / .PDF ngay trên trình duyệt..."
-                  : isDraggingFile
-                    ? "Thả tệp ra để mở thẳng trong Photosop 26 pro..."
-                    : "Thả tệp .PSD, .AI, .PDF, .SVG, .PNG, .JPG vào đây"}
-              </span>
-              <span className="text-[11px] text-gray-400">
-                Xử lý 100% trên máy của bạn • Bảo mật tuyệt đối • Không tải lên máy chủ lạ • Không quảng cáo
-              </span>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setShowPs26Welcome(false)}
-              className="text-xs font-bold text-teal-300 hover:text-teal-200 underline underline-offset-4 cursor-pointer"
-            >
-              Vào thẳng không gian làm việc Photosop 26 pro ({doc.layers.length} lớp) →
-            </button>
-          </div>
-
-          {/* Dải định dạng hỗ trợ tự chủ 100% */}
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
-            {[
-              { ext: ".PSD", badge: "PSD", bg: "bg-[#001e36] text-[#31a8ff] border-[#31a8ff]/50", note: "Đọc & Ghi nhiều Layer" },
-              { ext: ".AI", badge: "Ai", bg: "bg-[#330000] text-[#ff9a00] border-[#ff9a00]/50", note: "Đọc Adobe Illustrator" },
-              { ext: ".PDF", badge: "PDF", bg: "bg-rose-950 text-rose-300 border-rose-500/50", note: "Đọc & Xuất PDF" },
-              { ext: ".SVG", badge: "SVG", bg: "bg-amber-950 text-amber-300 border-amber-400/50", note: "Đọc & Xuất Vector" },
-              { ext: ".PNG", badge: "PNG", bg: "bg-teal-950 text-teal-300 border-teal-400/50", note: "Trong suốt & AI tách nền" },
-              { ext: ".JPG", badge: "JPG", bg: "bg-sky-950 text-sky-300 border-sky-400/50", note: "Ảnh nén tối ưu" },
-              { ext: ".WebP", badge: "WebP", bg: "bg-indigo-950 text-indigo-300 border-indigo-400/50", note: "Ảnh Web hiện đại" },
-              { ext: ".JSON", badge: "D10", bg: "bg-slate-800 text-gray-200 border-gray-500/50", note: "Dự án huy-Photosop" },
-            ].map((f) => (
-              <button
-                key={f.ext}
-                type="button"
-                title={f.note}
-                onClick={() => designFileInputRef.current?.click()}
-                className="flex flex-col items-center gap-1 group cursor-pointer"
-              >
-                <span
-                  className={`w-10 h-10 rounded-lg border font-black text-xs flex items-center justify-center shadow group-hover:scale-105 transition ${f.bg}`}
-                >
-                  {f.badge}
-                </span>
-                <span className="text-[11px] font-semibold text-gray-300">
-                  {f.ext}
-                </span>
-              </button>
-            ))}
-          </div>
         </div>
       ) : (
         <div
@@ -3337,7 +3206,7 @@ export default function HuyPhotosopApp() {
                   S
                 </span>
                 <h2 className="font-extrabold text-sm text-white">
-                  Dự án mới — Photosop 26 pro
+                  Dự án mới — Design 26 Pro
                 </h2>
               </div>
               <button
