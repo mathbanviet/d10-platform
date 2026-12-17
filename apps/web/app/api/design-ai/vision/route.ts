@@ -17,10 +17,11 @@ export interface DecomposedTextBlock {
 }
 
 interface VisionRequestBody {
-  task?: "generative-fill" | "outpaint" | "decompose-ocr";
+  task?: "generative-fill" | "outpaint" | "decompose-ocr" | "text-to-image";
   imageBase64?: string; // không kèm prefix data:...;base64,
   mimeType?: string;
   prompt?: string;
+  aspectRatio?: string;
   selectionDesc?: string;
   byokProvider?: "auto" | "gemini" | "openai";
   byokKey?: string;
@@ -29,7 +30,7 @@ interface VisionRequestBody {
 const IMAGE_EDIT_MODELS = [
   "gemini-nano-banana-2.1",
   "gemini-3.1-flash-image",
-  "gemini-3-pro-image-preview",
+  "gemini-2.5-flash-image",
 ] as const;
 
 const VISION_OCR_MODELS = [
@@ -162,9 +163,96 @@ export async function POST(req: Request) {
   try {
     const body = (await req.json()) as VisionRequestBody;
     const task = body.task;
+    const prompt = (body.prompt ?? "").trim();
+    const byokProvider = body.byokProvider ?? "auto";
+    const byokKey = cleanKey(body.byokKey);
+    const geminiKeys = collectGeminiKeys(byokProvider, byokKey);
+
+    // ==================== 0. TEXT-TO-IMAGE (TẠO ẢNH TỪ VĂN BẢN) ====================
+    if (task === "text-to-image") {
+      if (!prompt) {
+        return NextResponse.json(
+          { ok: false, error: "Vui lòng nhập mô tả hình ảnh cần tạo." },
+          { status: 400 }
+        );
+      }
+
+      // 0a. Nhánh BYOK OpenAI (gpt-image-1 / dall-e-3) nếu người dùng chọn OpenAI Key
+      if (byokProvider === "openai" && byokKey.length > 10) {
+        for (const openAiModel of ["gpt-image-1", "dall-e-3"] as const) {
+          try {
+            const res = await fetch("https://api.openai.com/v1/images/generations", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${byokKey}`,
+              },
+              body: JSON.stringify({
+                model: openAiModel,
+                prompt,
+                size: "1024x1024",
+                ...(openAiModel === "dall-e-3" ? { response_format: "b64_json" } : {}),
+              }),
+            });
+            if (res.ok) {
+              const data = (await res.json()) as {
+                data?: { b64_json?: string; url?: string }[];
+              };
+              const b64 = data.data?.[0]?.b64_json;
+              if (b64 && b64.length > 100) {
+                return NextResponse.json({
+                  ok: true,
+                  imageDataUrl: `data:image/png;base64,${b64}`,
+                  usedModel: `BYOK OpenAI (${openAiModel})`,
+                });
+              }
+            }
+          } catch {
+            // thử model tiếp theo
+          }
+        }
+      }
+
+      // 0b. Nhánh Gemini Nano Banana (BYOK Gemini Key -> xoay vòng GEMINI_API_KEY..5)
+      let lastErrDetail = "";
+      const fullPrompt = `${prompt}. High quality, crisp details, balanced natural lighting, no unwanted text watermark.`;
+      for (const apiKey of geminiKeys) {
+        const isUserKey = Boolean(byokKey && apiKey === byokKey);
+        const ai = new GoogleGenAI({ apiKey, httpOptions: { timeout: 42_000 } });
+        for (const modelName of IMAGE_EDIT_MODELS) {
+          try {
+            const interaction = await ai.interactions.create({
+              model: modelName,
+              response_modalities: ["image"],
+              store: false,
+              input: fullPrompt,
+            });
+            const img = extractImageFromInteraction(interaction);
+            if (img) {
+              return NextResponse.json({
+                ok: true,
+                imageDataUrl: `data:${img.mimeType};base64,${img.data}`,
+                usedModel: isUserKey ? `BYOK Gemini (${modelName})` : modelName,
+              });
+            }
+          } catch (err) {
+            lastErrDetail =
+              err instanceof Error ? err.message.slice(0, 140) : "Lỗi kết nối model ảnh";
+          }
+        }
+      }
+
+      return NextResponse.json({
+        ok: false,
+        error:
+          geminiKeys.length === 0
+            ? "Chưa có Gemini/OpenAI API Key để tạo ảnh — hãy bấm nút BYOK và dán API Key của bạn!"
+            : `Không tạo được ảnh từ API Key hiện tại (${lastErrDetail || "hết hạn mức tạo ảnh của Google AI"}). Hãy dán Gemini Key (đã bật tạo ảnh) hoặc OpenAI Key vào nút BYOK!`,
+      });
+    }
+
     const imageBase64 = (body.imageBase64 ?? "").trim();
     const mimeType = body.mimeType || "image/jpeg";
-    const prompt = (body.prompt ?? "").trim();
 
     if (!task || imageBase64.length < 100) {
       return NextResponse.json(
@@ -173,7 +261,6 @@ export async function POST(req: Request) {
       );
     }
 
-    const geminiKeys = collectGeminiKeys(body.byokProvider, body.byokKey);
     if (geminiKeys.length === 0) {
       return NextResponse.json({
         ok: false,

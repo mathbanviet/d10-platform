@@ -12,7 +12,8 @@ export interface DesignAiAction {
     | "smart_harmonize"
     | "remove_bg"
     | "add_shape"
-    | "lut_preset";
+    | "lut_preset"
+    | "generate_image";
   // adjust_color
   brightness?: number;
   contrast?: number;
@@ -48,6 +49,10 @@ export interface DesignAiAction {
   fill?: string;
   // lut_preset
   lut?: string;
+  // generate_image (Text-to-Image)
+  imagePrompt?: string;
+  layerName?: string;
+  aspectRatio?: string;
 }
 
 interface DesignAiRequestBody {
@@ -89,9 +94,11 @@ Các loại action hợp lệ:
 8. {"type":"remove_bg"}
 9. {"type":"add_shape","shape":"rect|circle|star|arrow|badge","fill":"#facc15","xRatio":0.1..0.8,"yRatio":0.1..0.8,"wRatio":0.15..0.5,"hRatio":0.1..0.4}
 10. {"type":"lut_preset","lut":"studio-bright|cinema-teal|vintage-warm|bw-contrast|golden-hour|duotone-d10|hdr-pop|none"}
+11. {"type":"generate_image","imagePrompt":"Detailed English prompt describing subject, lighting, photography style, high quality","layerName":"Tên lớp ngắn gọn tiếng Việt","aspectRatio":"16:9|1:1|3:4|4:3|9:16"}
 
 Quy tắc:
-- Nếu người dùng nhắc "điện ảnh / cinema", kết hợp adjust_color (contrast +18, saturation -8, blueShift +12, brightness -12) + apply_filter vignette (hoặc lut_preset cinema-teal).
+- QUAN TRỌNG NHẤT: Nếu người dùng yêu cầu TẠO ẢNH, VẼ ẢNH, TẠO HÌNH, SINH ẢNH mới (ví dụ "tạo ảnh 1 cô gái hàn", "vẽ phong cảnh Đà Lạt", "tạo hình con mèo", "ảnh sản phẩm..."), BẮT BUỘC dùng action "generate_image" với "imagePrompt" mô tả thật đẹp, chi tiết bằng tiếng Anh (nhiếp ảnh chân thực hoặc minh họa đúng yêu cầu). TUYỆT ĐỐI KHÔNG dùng add_text để viết chữ thay cho ảnh!
+- Nếu người dùng nhắc "điện ảnh / cinema" trên ảnh sẵn có, kết hợp adjust_color (contrast +18, saturation -8, blueShift +12, brightness -12) + apply_filter vignette (hoặc lut_preset cinema-teal).
 - Nếu nhắc "khớp ánh sáng / bóng đổ / hòa nền / harmonize", dùng smart_harmonize.
 - Nếu nhắc "tách nền / xóa phông", dùng remove_bg.
 - Nếu nhắc "thêm chữ / tiêu đề / viết chữ" ở góc trên trái -> xRatio: 0.06, yRatio: 0.08; giữa -> xRatio: 0.25, yRatio: 0.42; dưới -> xRatio: 0.15, yRatio: 0.78.`;
@@ -139,6 +146,27 @@ function localIntentFallback(prompt: string): {
   const p = prompt.toLowerCase();
   const actions: DesignAiAction[] = [];
   const notes: string[] = [];
+
+  // Ưu tiên nhận diện ý định TẠO ẢNH MỚI (Text-to-Image)
+  if (
+    /(tạo\s*(hình\s*)?ảnh|tạo\s*hình|vẽ\s*(cho|giúp|1|một|hình|ảnh|bức)|sinh\s*ảnh|generate\s*image)/i.test(
+      p
+    ) &&
+    !p.includes("chữ") &&
+    !p.includes("hiệu ứng")
+  ) {
+    return {
+      explanation: `Đang khởi tạo hình ảnh AI từ mô tả: "${prompt}" và chèn thành Layer ảnh mới.`,
+      actions: [
+        {
+          type: "generate_image",
+          imagePrompt: `High-quality detailed photograph or illustration: ${prompt}. Natural studio lighting, crisp focus, rich realistic textures, no text watermark.`,
+          layerName: prompt.slice(0, 26),
+          aspectRatio: "16:9",
+        },
+      ],
+    };
+  }
 
   if (/(tách nền|xóa phông|xoa phong|tach nen|remove bg)/.test(p)) {
     actions.push({ type: "remove_bg" });

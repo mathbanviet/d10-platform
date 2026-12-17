@@ -1450,6 +1450,78 @@ export default function Ps26ProWorkspace({
       } else if (act.type === "remove_bg") {
         await handleAiRemoveBg();
         logs.push("AI Tách nền PNG");
+      } else if (act.type === "generate_image" && act.imagePrompt) {
+        setBusyMsg("✨ AI Nano Banana đang vẽ hình ảnh theo mô tả của bạn...");
+        try {
+          const byok = readSavedByok();
+          const res = await fetch("/api/design-ai/vision", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              task: "text-to-image",
+              prompt: act.imagePrompt,
+              aspectRatio: act.aspectRatio || "16:9",
+              ...byok,
+            }),
+          });
+          const data = (await res.json()) as {
+            ok?: boolean;
+            imageDataUrl?: string;
+            usedModel?: string;
+            error?: string;
+          };
+          if (data.ok && data.imageDataUrl) {
+            const img = new Image();
+            await new Promise<void>((resolve) => {
+              img.onload = () => resolve();
+              img.onerror = () => resolve();
+              img.src = data.imageDataUrl!;
+            });
+            if (img.naturalWidth > 0) {
+              const c = createBlankCanvas(activeDoc.width, activeDoc.height);
+              const ctx = c.getContext("2d");
+              if (ctx) {
+                const scale = Math.min(
+                  activeDoc.width / img.naturalWidth,
+                  activeDoc.height / img.naturalHeight
+                );
+                const dw = Math.round(img.naturalWidth * scale);
+                const dh = Math.round(img.naturalHeight * scale);
+                const dx = Math.round((activeDoc.width - dw) / 2);
+                const dy = Math.round((activeDoc.height - dh) / 2);
+                ctx.drawImage(img, dx, dy, dw, dh);
+              }
+              const genLayer: Ps26Layer = {
+                id: createPs26Id("aigen"),
+                name: `AI Ảnh: ${(act.layerName || "Ảnh AI").slice(0, 22)}`,
+                visible: true,
+                locked: false,
+                opacity: 1,
+                blendMode: "source-over",
+                x: 0,
+                y: 0,
+                canvas: c,
+              };
+              updateActiveDoc((d) => ({
+                ...d,
+                layers: [...d.layers, genLayer],
+                activeLayerId: genLayer.id,
+                editingMask: false,
+              }));
+              logs.push(
+                `Đã tạo ảnh AI (${data.usedModel || "Nano Banana"}) và đặt thành Layer mới!`
+              );
+            } else {
+              logs.push("Không đọc được dữ liệu ảnh AI trả về.");
+            }
+          } else {
+            logs.push(data.error || "Không tạo được ảnh AI — vui lòng kiểm tra API Key BYOK.");
+          }
+        } catch {
+          logs.push("Lỗi kết nối khi gọi AI tạo ảnh.");
+        } finally {
+          setBusyMsg(null);
+        }
       } else if (act.type === "add_shape") {
         const c = createBlankCanvas(activeDoc.width, activeDoc.height);
         const ctx = c.getContext("2d");

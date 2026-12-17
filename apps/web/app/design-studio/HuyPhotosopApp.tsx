@@ -1308,6 +1308,90 @@ export default function HuyPhotosopApp() {
             logs.push(`Áp hiệu ứng ${found.label}`);
           }
         }
+      } else if (act.type === "generate_image" && act.imagePrompt) {
+        setStatusMsg("✨ AI Nano Banana đang vẽ hình ảnh theo mô tả của bạn...");
+        try {
+          let byokProvider: "auto" | "gemini" | "openai" = "auto";
+          let byokKey = "";
+          try {
+            const raw = window.localStorage.getItem("d10_design_ai_byok_v1");
+            if (raw) {
+              const p = JSON.parse(raw) as { provider?: string; apiKey?: string };
+              if (p.provider === "gemini" || p.provider === "openai") {
+                byokProvider = p.provider;
+                byokKey = (p.apiKey || "").trim();
+              }
+            }
+          } catch {
+            // ignore
+          }
+          const res = await fetch("/api/design-ai/vision", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              task: "text-to-image",
+              prompt: act.imagePrompt,
+              aspectRatio: act.aspectRatio || "16:9",
+              byokProvider,
+              byokKey,
+            }),
+          });
+          const data = (await res.json()) as {
+            ok?: boolean;
+            imageDataUrl?: string;
+            usedModel?: string;
+            error?: string;
+          };
+          if (data.ok && data.imageDataUrl) {
+            const tmp = new Image();
+            await new Promise<void>((resolve) => {
+              tmp.onload = () => resolve();
+              tmp.onerror = () => resolve();
+              tmp.src = data.imageDataUrl!;
+            });
+            const iw = tmp.naturalWidth || 1024;
+            const ih = tmp.naturalHeight || 1024;
+            const scale = Math.min(
+              (workingDoc.width * 0.78) / iw,
+              (workingDoc.height * 0.78) / ih,
+              1
+            );
+            const w = Math.round(iw * scale);
+            const h = Math.round(ih * scale);
+            const imgLayer: ImageLayer = {
+              id: createLayerId("aigen"),
+              kind: "image",
+              name: `AI Ảnh: ${(act.layerName || "Ảnh AI").slice(0, 22)}`,
+              visible: true,
+              locked: false,
+              x: Math.round((workingDoc.width - w) / 2),
+              y: Math.round((workingDoc.height - h) / 2),
+              w,
+              h,
+              rotation: 0,
+              opacity: 1,
+              blendMode: "source-over",
+              src: data.imageDataUrl,
+              brightness: 100,
+              contrast: 100,
+              saturation: 100,
+              hue: 0,
+              blur: 0,
+              lut: "none",
+              borderRadius: 16,
+              flipX: false,
+              flipY: false,
+            };
+            workingDoc = { ...workingDoc, layers: [...workingDoc.layers, imgLayer] };
+            logs.push(
+              `Đã tạo ảnh AI (${data.usedModel || "Nano Banana"}) và thêm làm Image Layer!`
+            );
+          } else {
+            logs.push(data.error || "Không tạo được ảnh AI — vui lòng kiểm tra API Key BYOK.");
+          }
+        } catch {
+          logs.push("Lỗi kết nối khi gọi AI tạo ảnh.");
+        }
       } else if (act.type === "add_shape") {
         const shp: ShapeLayer = {
           id: createLayerId("aishp"),

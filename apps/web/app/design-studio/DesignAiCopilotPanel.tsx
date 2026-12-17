@@ -37,20 +37,20 @@ interface DesignAiCopilotPanelProps {
 }
 
 const QUICK_PROMPTS_PS26 = [
+  "Tạo ảnh chân dung 1 cô gái Hàn Quốc ánh sáng studio dịu nhẹ",
   "Tone điện ảnh tối hơn 15% + Vignette + sắc nét HD",
   "Khớp ánh sáng nền & tạo bóng đổ 3D thực (Harmonize)",
   "Tách nền chủ thể trong suốt PNG",
   'Thêm chữ uốn vòng cung màu vàng "ĐIỂM 10⁺ PRO" ở trên',
   "Chuyển ảnh thành tranh sơn dầu nghệ thuật",
-  "Tạo hiệu ứng 3D kính đỏ xanh + tăng tương phản",
 ];
 
 const QUICK_PROMPTS_DESIGN26 = [
+  "Tạo ảnh 1 cô gái Hàn Quốc phong cách hiện đại làm ảnh minh họa",
   "Đổi nền sang xanh Điểm 10⁺ và chữ tiêu đề màu vàng kim",
   "Tone điện ảnh tối hơn 15%, đẩy chữ lên góc trên trái và thêm bóng đổ mềm",
   "Tách nền ảnh đang chọn và thêm phát sáng Neon Xanh",
   'Thêm tiêu đề mới "ÔN THI VÀO 10 ĐẠT 9+" nổi bật ở trên cùng',
-  "Đổi nền sang Hoàng hôn rực rỡ và thêm ngôi sao vàng",
 ];
 
 export default function DesignAiCopilotPanel({
@@ -188,9 +188,9 @@ export default function DesignAiCopilotPanel({
               AI Copilot ({mode === "ps26" ? "Photosop 26" : "Design 26 JSON"})
             </div>
             <div className="text-[9px] text-teal-300/90">
-              {byok.provider === "auto"
-                ? "Multi-Model Router • Hệ thống D10"
-                : `BYOK: ${byok.provider.toUpperCase()} cá nhân`}
+              {byok.provider !== "auto" && byok.apiKey.trim().length > 10
+                ? `BYOK: ${byok.provider.toUpperCase()} cá nhân`
+                : "Multi-Model Router • Hệ thống D10"}
             </div>
           </div>
         </div>
