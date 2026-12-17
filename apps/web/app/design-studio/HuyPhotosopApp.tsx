@@ -20,6 +20,7 @@ import {
   Download,
   Eraser,
   FolderOpen,
+  GitBranch,
   Grid,
   Hand,
   ImagePlus,
@@ -47,10 +48,13 @@ import {
   ZoomOut,
   Blend,
 } from "lucide-react";
+import type { DesignAiAction } from "../api/design-ai/route";
+import DesignAiCopilotPanel from "./DesignAiCopilotPanel";
 import StudioRightPanels, {
   type BottomPanelTab,
   type TopPanelTab,
 } from "./StudioRightPanels";
+import { PS26_STYLE_PRESETS } from "./ps26Engine";
 
 const Ps26ProWorkspace = dynamic(() => import("./Ps26ProWorkspace"), {
   ssr: false,
@@ -74,6 +78,7 @@ import {
   removeBackgroundOneClick,
   renderDocToCanvas,
   type ImageLayer,
+  type LutPresetId,
   type PathLayer,
   type ShapeKind,
   type ShapeLayer,
@@ -116,6 +121,7 @@ interface OpenDocumentTab {
   history: StudioHistoryEntry[];
   future: StudioDoc[];
   selectedId: string | null;
+  branches?: { id: string; name: string; doc: StudioDoc }[];
 }
 
 const PHOTOPEA_EMBED_URL =
@@ -197,6 +203,7 @@ export default function HuyPhotosopApp() {
   const [showRulers, setShowRulers] = useState(true);
   const [showGrid, setShowGrid] = useState(false);
   const [showTemplatesModal, setShowTemplatesModal] = useState(false);
+  const [showDesignCopilot, setShowDesignCopilot] = useState(false);
   const [removingBg, setRemovingBg] = useState(false);
   const [photopeaReady, setPhotopeaReady] = useState(false);
   const [statusMsg, setStatusMsg] = useState(
@@ -923,6 +930,174 @@ export default function HuyPhotosopApp() {
     setPenPoints([]);
     setShowNewDocModal(false);
     setStatusMsg(`Đã tạo dự án Design 26 Pro "${created.title}" (${w}×${h} px)!`);
+  };
+
+  const handleSaveDesignBranch = () => {
+    const count = (activeTab.branches?.length ?? 0) + 1;
+    const letter = String.fromCharCode(64 + Math.min(26, count));
+    const snapshot = JSON.parse(JSON.stringify(doc)) as StudioDoc;
+    setTabs((prev) =>
+      prev.map((t) =>
+        t.id === activeTab.id
+          ? {
+              ...t,
+              branches: [
+                ...(t.branches ?? []).slice(-4),
+                { id: `dbr_${Date.now().toString(36)}`, name: `Bản ${letter}`, doc: snapshot },
+              ],
+            }
+          : t
+      )
+    );
+    setStatusMsg(`Đã lưu Bản ${letter} (JSON nhẹ) — bấm chuyển qua lại A/B tức thì!`);
+  };
+
+  const handleExecuteDesign26AiActions = async (
+    actions: DesignAiAction[]
+  ): Promise<string[]> => {
+    const logs: string[] = [];
+    let workingDoc: StudioDoc = JSON.parse(JSON.stringify(doc)) as StudioDoc;
+
+    for (const act of actions) {
+      if (act.type === "set_background" && act.fromColor) {
+        workingDoc = {
+          ...workingDoc,
+          background: act.fromColor,
+          backgroundGradientTo: act.toColor,
+        };
+        logs.push(`Đổi nền ${act.fromColor}${act.toColor ? ` → ${act.toColor}` : ""}`);
+      } else if (act.type === "adjust_color" || act.type === "lut_preset") {
+        let touched = 0;
+        workingDoc = {
+          ...workingDoc,
+          layers: workingDoc.layers.map((l) => {
+            if (l.kind !== "image") return l;
+            touched++;
+            return {
+              ...l,
+              brightness: Math.max(30, Math.min(190, l.brightness + (act.brightness ?? 0))),
+              contrast: Math.max(30, Math.min(190, l.contrast + (act.contrast ?? 0))),
+              saturation: Math.max(0, Math.min(200, l.saturation + (act.saturation ?? 0))),
+              hue: l.hue + (act.hue ?? 0),
+              lut: act.lut ? (act.lut as LutPresetId) : l.lut,
+            };
+          }),
+        };
+        if (touched > 0) logs.push(act.lut ? `Áp LUT ${act.lut} lên ảnh` : "Chỉnh thông số màu JSON");
+      } else if (act.type === "update_text") {
+        const firstTextIdx = workingDoc.layers.findIndex((l) => l.kind === "text");
+        if (firstTextIdx >= 0) {
+          workingDoc = {
+            ...workingDoc,
+            layers: workingDoc.layers.map((l, idx) => {
+              if (idx !== firstTextIdx || l.kind !== "text") return l;
+              return {
+                ...l,
+                text: act.text ?? l.text,
+                color: act.color ?? l.color,
+                fontSize: act.fontSize ?? l.fontSize,
+                x: typeof act.xRatio === "number" ? Math.round(act.xRatio * workingDoc.width) : l.x,
+                y: typeof act.yRatio === "number" ? Math.round(act.yRatio * workingDoc.height) : l.y,
+                align: act.align ?? l.align,
+                bold: act.bold ?? l.bold,
+              };
+            }),
+          };
+          logs.push("Cập nhật Text Layer trong JSON (không phá hủy)");
+        }
+      } else if (act.type === "add_text" && act.text) {
+        const newTxt: TextLayer = {
+          id: createLayerId("aitxt"),
+          kind: "text",
+          name: `AI: ${act.text.slice(0, 20)}`,
+          visible: true,
+          locked: false,
+          x: Math.round((act.xRatio ?? 0.08) * workingDoc.width),
+          y: Math.round((act.yRatio ?? 0.08) * workingDoc.height),
+          w: Math.round(workingDoc.width * 0.65),
+          h: 110,
+          rotation: 0,
+          opacity: 1,
+          blendMode: "source-over",
+          text: act.text,
+          fontSize: act.fontSize ?? 52,
+          fontFamily: FONT_FAMILIES[0],
+          bold: act.bold ?? true,
+          italic: false,
+          color: act.color || "#fde047",
+          align: act.align ?? "left",
+          strokeColor: "#0f172a",
+          strokeWidth: 2,
+          shadowColor: "rgba(0,0,0,0.65)",
+          shadowBlur: 14,
+          bgColor: act.bgColor || "transparent",
+          padding: 10,
+          borderRadius: 12,
+        };
+        workingDoc = { ...workingDoc, layers: [...workingDoc.layers, newTxt] };
+        logs.push(`Thêm Text Layer "${act.text}"`);
+      } else if (act.type === "layer_style" && act.preset) {
+        const found = PS26_STYLE_PRESETS.find((p) => p.id === act.preset);
+        if (found) {
+          const targetId = selectedId ?? workingDoc.layers[workingDoc.layers.length - 1]?.id;
+          if (targetId) {
+            workingDoc = {
+              ...workingDoc,
+              layers: workingDoc.layers.map((l) =>
+                l.id === targetId ? { ...l, fx: found.fx } : l
+              ),
+            };
+            logs.push(`Áp hiệu ứng ${found.label}`);
+          }
+        }
+      } else if (act.type === "add_shape") {
+        const shp: ShapeLayer = {
+          id: createLayerId("aishp"),
+          kind: "shape",
+          name: `AI Shape (${act.shape ?? "star"})`,
+          visible: true,
+          locked: false,
+          x: Math.round((act.xRatio ?? 0.72) * workingDoc.width),
+          y: Math.round((act.yRatio ?? 0.1) * workingDoc.height),
+          w: Math.round((act.wRatio ?? 0.16) * workingDoc.width),
+          h: Math.round((act.hRatio ?? 0.22) * workingDoc.height),
+          rotation: 0,
+          opacity: 1,
+          blendMode: "source-over",
+          shape: act.shape ?? "star",
+          fill: act.fill || "#facc15",
+          strokeColor: "#ffffff",
+          strokeWidth: 2,
+          dashed: false,
+          borderRadius: 14,
+          shadowBlur: 12,
+        };
+        workingDoc = { ...workingDoc, layers: [...workingDoc.layers, shp] };
+        logs.push(`Thêm khối Vector ${shp.shape}`);
+      } else if (act.type === "remove_bg") {
+        const targetImg =
+          (selectedLayer?.kind === "image" ? selectedLayer : null) ??
+          workingDoc.layers.find((l): l is ImageLayer => l.kind === "image") ??
+          null;
+        if (targetImg) {
+          const res = await removeBackgroundOneClick(targetImg.src);
+          if (res.ok && res.dataUrl) {
+            workingDoc = {
+              ...workingDoc,
+              layers: workingDoc.layers.map((l) =>
+                l.id === targetImg.id && l.kind === "image"
+                  ? { ...l, src: res.dataUrl! }
+                  : l
+              ),
+            };
+            logs.push("AI Tách nền PNG 1 chạm");
+          }
+        }
+      }
+    }
+
+    commitDoc(() => workingDoc, `AI Copilot JSON (${actions.length} lệnh)`);
+    return logs;
   };
 
   const handleApplyCropSelection = () => {
@@ -2126,6 +2301,20 @@ export default function HuyPhotosopApp() {
             <>
               <button
                 type="button"
+                onClick={() => setShowDesignCopilot((v) => !v)}
+                className={
+                  "inline-flex items-center gap-1 rounded px-2.5 py-1 text-[11px] font-extrabold transition cursor-pointer " +
+                  (showDesignCopilot
+                    ? "bg-gradient-to-r from-violet-400 to-teal-400 text-slate-950"
+                    : "bg-gradient-to-r from-violet-600/85 to-teal-600/85 hover:brightness-110 text-white")
+                }
+                title="AI Copilot sửa trực tiếp cây JSON của Design 26 Pro (hỗ trợ BYOK)"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>AI Copilot</span>
+              </button>
+              <button
+                type="button"
                 onClick={() => setShowTemplatesModal(true)}
                 className="hidden sm:inline-flex items-center gap-1 rounded bg-[#38383c] hover:bg-[#46464b] px-2 py-1 text-[11px] font-bold text-white cursor-pointer"
                 title="Mở kho mẫu Design 26 Pro"
@@ -2913,6 +3102,34 @@ export default function HuyPhotosopApp() {
               >
                 <Plus className="w-3.5 h-3.5" />
               </button>
+
+              {/* Rẽ nhánh thiết kế A/B thuần JSON (Git-like Versioning) */}
+              <div className="ml-auto flex items-center gap-1 shrink-0 pl-2">
+                {(activeTab.branches ?? []).map((br) => (
+                  <button
+                    key={br.id}
+                    type="button"
+                    onClick={() => {
+                      const restored = JSON.parse(JSON.stringify(br.doc)) as StudioDoc;
+                      commitDoc(() => restored, `Chuyển sang ${br.name}`);
+                      setStatusMsg(`Đã chuyển sang "${br.name}"!`);
+                    }}
+                    className="inline-flex items-center gap-1 rounded bg-violet-500/20 hover:bg-violet-500/35 border border-violet-400/40 px-1.5 py-0.5 text-[10px] font-bold text-violet-200 cursor-pointer"
+                  >
+                    <GitBranch className="w-2.5 h-2.5" />
+                    <span>{br.name}</span>
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={handleSaveDesignBranch}
+                  className="inline-flex items-center gap-1 rounded bg-[#2d2d34] hover:bg-[#31a8ff]/25 border border-white/10 hover:border-[#31a8ff]/50 px-2 py-0.5 text-[10px] font-bold text-[#31a8ff] cursor-pointer"
+                  title="Lưu thiết kế hiện tại thành Bản A/B mới để so sánh tức thì"
+                >
+                  <GitBranch className="w-2.5 h-2.5" />
+                  <span>+ Lưu Bản A/B</span>
+                </button>
+              </div>
             </div>
 
             {/* Vùng Artboard + Rulers */}
@@ -3194,6 +3411,18 @@ export default function HuyPhotosopApp() {
             onAlignSelected={handleAlignSelected}
           />
         </div>
+      )}
+
+      {/* ==================== AI COPILOT CHO DESIGN 26 PRO (AGENTIC JSON EDITING) ==================== */}
+      {isDesign26 && (
+        <DesignAiCopilotPanel
+          open={showDesignCopilot}
+          mode="design26"
+          docSummary={`Tài liệu Design 26 Pro: ${doc.title} (${doc.width}×${doc.height} px, nền ${doc.background}). Các lớp: ${doc.layers.map((l) => `${l.kind}:${l.name}`).join(", ")}. Lớp đang chọn: ${selectedLayer?.name ?? "không"}.`}
+          onClose={() => setShowDesignCopilot(false)}
+          onExecuteActions={handleExecuteDesign26AiActions}
+          onUndoLast={handleUndo}
+        />
       )}
 
       {/* ==================== HỘP THOẠI TẠO DỰ ÁN MỚI (NEW DOCUMENT — PHOTOSHOP) ==================== */}

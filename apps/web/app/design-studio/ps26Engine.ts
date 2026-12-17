@@ -57,6 +57,13 @@ export interface Ps26Guide {
   position: number;
 }
 
+export interface Ps26Branch {
+  id: string;
+  name: string;
+  createdAt: string;
+  snapshot: Ps26HistoryItem;
+}
+
 export interface Ps26Selection {
   mask: Uint8Array; // Kích thước width * height, 0 = ngoài vùng chọn, 255 = trong vùng chọn
   bounds: { x: number; y: number; w: number; h: number };
@@ -99,6 +106,7 @@ export interface Ps26Doc {
   paths?: Ps26PathItem[];
   channels?: Ps26ChannelFlags;
   guides?: Ps26Guide[];
+  branches?: Ps26Branch[];
   history: Ps26HistoryItem[];
   historyIndex: number;
 }
@@ -2351,3 +2359,167 @@ export const PS26_STYLE_PRESETS: {
     fx: { outerGlowEnabled: true, outerGlowColor: "#8b5cf6", outerGlowBlur: 26 },
   },
 ];
+
+// ============================================================================
+// 7. SMART LAYER HARMONIZE — KHỚP ÁNH SÁNG NỀN + TẠO BÓNG ĐỔ 3D THỰC (0Đ)
+// Phân tích hướng sáng & tông màu môi trường từ các lớp nền phía dưới,
+// tự động áp Color/Light Match lên chủ thể & sinh lớp Cast Shadow độc lập!
+// ============================================================================
+
+export function smartLayerHarmonize(
+  doc: Ps26Doc,
+  targetLayer: Ps26Layer,
+  intensity = 0.72
+): { shadowLayer: Ps26Layer; summary: string } | null {
+  const idx = doc.layers.findIndex((l) => l.id === targetLayer.id);
+  if (idx < 0) return null;
+
+  const { width: w, height: h } = doc;
+  // 1. Render các lớp nền phía dưới chủ thể để đo ánh sáng môi trường & hướng sáng
+  const bgCanvas = createBlankCanvas(w, h, "#e2e8f0");
+  const bgCtx = bgCanvas.getContext("2d");
+  if (!bgCtx) return null;
+
+  if (idx > 0) {
+    bgCtx.clearRect(0, 0, w, h);
+    for (let i = 0; i < idx; i++) {
+      const l = doc.layers[i];
+      if (!l || !l.visible) continue;
+      bgCtx.save();
+      bgCtx.globalAlpha = l.opacity;
+      bgCtx.globalCompositeOperation = l.blendMode;
+      bgCtx.drawImage(renderLayerWithMask(l), l.x, l.y);
+      bgCtx.restore();
+    }
+  }
+
+  const bgData = bgCtx.getImageData(0, 0, w, h).data;
+  let sumR = 0;
+  let sumG = 0;
+  let sumB = 0;
+  let bgCnt = 0;
+  let leftLum = 0;
+  let rightLum = 0;
+  const step = Math.max(2, Math.floor(Math.max(w, h) / 140));
+
+  for (let y = 0; y < h; y += step) {
+    for (let x = 0; x < w; x += step) {
+      const pIdx = (y * w + x) * 4;
+      if ((bgData[pIdx + 3] ?? 0) < 20) continue;
+      const r = bgData[pIdx] ?? 128;
+      const g = bgData[pIdx + 1] ?? 128;
+      const b = bgData[pIdx + 2] ?? 128;
+      sumR += r;
+      sumG += g;
+      sumB += b;
+      bgCnt++;
+      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      if (x < w / 2) leftLum += lum;
+      else rightLum += lum;
+    }
+  }
+
+  const avgBgR = bgCnt > 0 ? sumR / bgCnt : 160;
+  const avgBgG = bgCnt > 0 ? sumG / bgCnt : 175;
+  const avgBgB = bgCnt > 0 ? sumB / bgCnt : 195;
+  const avgBgLum = 0.299 * avgBgR + 0.587 * avgBgG + 0.114 * avgBgB;
+
+  // Hướng bóng đổ ngược phía nguồn sáng mạnh hơn
+  const shadowDirX = leftLum >= rightLum ? 1 : -1;
+
+  // 2. Đo bounding box & ánh sáng trung bình hiện tại của lớp chủ thể
+  const subjCtx = targetLayer.canvas.getContext("2d");
+  if (!subjCtx) return null;
+  const sw = targetLayer.canvas.width;
+  const sh = targetLayer.canvas.height;
+  const subjImg = subjCtx.getImageData(0, 0, sw, sh);
+  const sd = subjImg.data;
+
+  let minX = sw;
+  let minY = sh;
+  let maxX = -1;
+  let maxY = -1;
+  let sLumSum = 0;
+  let sCnt = 0;
+
+  for (let y = 0; y < sh; y++) {
+    for (let x = 0; x < sw; x++) {
+      const pIdx = (y * sw + x) * 4;
+      if ((sd[pIdx + 3] ?? 0) > 25) {
+        if (x < minX) minX = x;
+        if (y < minY) minY = y;
+        if (x > maxX) maxX = x;
+        if (y > maxY) maxY = y;
+        if ((x & 3) === 0 && (y & 3) === 0) {
+          sLumSum +=
+            0.299 * (sd[pIdx] ?? 0) +
+            0.587 * (sd[pIdx + 1] ?? 0) +
+            0.114 * (sd[pIdx + 2] ?? 0);
+          sCnt++;
+        }
+      }
+    }
+  }
+  if (maxX <= minX || maxY <= minY) return null;
+
+  const avgSubjLum = sCnt > 0 ? sLumSum / sCnt : 128;
+  const k = Math.max(0.15, Math.min(1, intensity));
+  const lumDelta = (avgBgLum - avgSubjLum) * 0.28 * k;
+  const tintBlend = 0.18 * k;
+
+  // Áp Color/Light Match mềm lên lớp chủ thể (giữ nguyên độ chi tiết & lỗ chân lông)
+  for (let i = 0; i < sw * sh; i++) {
+    const pIdx = i * 4;
+    if ((sd[pIdx + 3] ?? 0) < 12) continue;
+    const r = (sd[pIdx] ?? 0) + lumDelta;
+    const g = (sd[pIdx + 1] ?? 0) + lumDelta;
+    const b = (sd[pIdx + 2] ?? 0) + lumDelta;
+    sd[pIdx] = Math.max(0, Math.min(255, Math.round(r * (1 - tintBlend) + avgBgR * tintBlend)));
+    sd[pIdx + 1] = Math.max(0, Math.min(255, Math.round(g * (1 - tintBlend) + avgBgG * tintBlend)));
+    sd[pIdx + 2] = Math.max(0, Math.min(255, Math.round(b * (1 - tintBlend) + avgBgB * tintBlend)));
+  }
+  subjCtx.putImageData(subjImg, 0, 0);
+
+  // 3. Tạo Layer Bóng đổ 3D Cast Shadow độc lập dưới chân chủ thể (chỉnh mờ/di chuyển thoải mái)
+  const shadowCanvas = createBlankCanvas(w, h);
+  const shCtx = shadowCanvas.getContext("2d");
+  if (shCtx) {
+    const bw = maxX - minX;
+    const bh = maxY - minY;
+    const footCx = targetLayer.x + minX + bw / 2 + shadowDirX * Math.min(34, bw * 0.12);
+    const footCy = targetLayer.y + maxY - Math.min(10, bh * 0.03);
+    const rx = Math.max(24, bw * 0.44);
+    const ry = Math.max(10, bh * 0.085);
+
+    shCtx.save();
+    shCtx.filter = `blur(${Math.max(8, Math.round(rx * 0.14))}px)`;
+    const g = shCtx.createRadialGradient(footCx, footCy, 2, footCx, footCy, rx);
+    g.addColorStop(0, "rgba(2, 6, 23, 0.72)");
+    g.addColorStop(0.65, "rgba(2, 6, 23, 0.34)");
+    g.addColorStop(1, "rgba(2, 6, 23, 0)");
+    shCtx.translate(footCx, footCy);
+    shCtx.scale(1, ry / rx);
+    shCtx.fillStyle = g;
+    shCtx.beginPath();
+    shCtx.arc(0, 0, rx, 0, Math.PI * 2);
+    shCtx.fill();
+    shCtx.restore();
+  }
+
+  const shadowLayer: Ps26Layer = {
+    id: createPs26Id("shadow3d"),
+    name: `Bóng 3D (${targetLayer.name})`,
+    visible: true,
+    locked: false,
+    opacity: 0.65,
+    blendMode: "multiply",
+    x: 0,
+    y: 0,
+    canvas: shadowCanvas,
+  };
+
+  return {
+    shadowLayer,
+    summary: `Smart Harmonize: Đã khớp tông sáng môi trường (${Math.round(avgBgLum)}/255) & tạo lớp Bóng 3D hướng ${shadowDirX > 0 ? "phải" : "trái"}!`,
+  };
+}

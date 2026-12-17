@@ -14,6 +14,7 @@ import {
   Droplet,
   Eraser,
   FolderOpen,
+  GitBranch,
   Grid,
   Hand,
   Home,
@@ -30,6 +31,8 @@ import {
   Redo2,
   Ruler,
   SlidersHorizontal,
+  Sparkles,
+  SplitSquareHorizontal,
   Square,
   Stamp,
   Sun,
@@ -40,6 +43,8 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
+import type { DesignAiAction } from "../api/design-ai/route";
+import DesignAiCopilotPanel from "./DesignAiCopilotPanel";
 import Ps26Modals, { type Ps26ModalKind } from "./Ps26Modals";
 import Ps26RightSidebar from "./Ps26RightSidebar";
 import {
@@ -74,17 +79,20 @@ import {
   modifySelectionMask,
   paintBrushDab,
   paintLineStroke,
+  PS26_STYLE_PRESETS,
   removeBackgroundOneClick,
   renderPathOnLayer,
   resizeDocCanvas,
   resizeDocImage,
   restoreHistoryItem,
   rotateOrFlipDoc,
+  smartLayerHarmonize,
   spotHealDab,
   strokeSelectionOnLayer,
   transformLayerPixels,
   trimDocTransparent,
   type ColorAdjustParams,
+  type Ps26Branch,
   type Ps26ChannelFlags,
   type Ps26Doc,
   type Ps26FilterId,
@@ -174,6 +182,12 @@ export default function Ps26ProWorkspace({
   const [showGrid, setShowGrid] = useState(false);
   const [showGuides, setShowGuides] = useState(true);
   const [quickMaskMode, setQuickMaskMode] = useState(false);
+
+  // Giai đoạn 1 AI-Native: AI Copilot + So sánh Trước/Sau (Split View)
+  const [showAiCopilot, setShowAiCopilot] = useState(false);
+  const [splitCompare, setSplitCompare] = useState(false);
+  const [splitPercent, setSplitPercent] = useState(50);
+  const [beforeCompareUrl, setBeforeCompareUrl] = useState<string | null>(null);
 
   // Tùy chọn công cụ Options Bar chuẩn CS6
   const [fgColor, setFgColor] = useState("#085dc6");
@@ -318,6 +332,25 @@ export default function Ps26ProWorkspace({
     const comp = buildCompositeCanvas(activeDoc, false);
     setHistogram(computeRgbHistogram(comp));
   }, [activeDoc, showWelcome, renderTick, redrawMainCanvas]);
+
+  // Tạo ảnh Before (bước History #0 gốc) khi người dùng bật So sánh Trước/Sau
+  useEffect(() => {
+    if (!splitCompare || !activeDoc) {
+      setBeforeCompareUrl(null);
+      return;
+    }
+    const baseSnap = activeDoc.history[0];
+    if (!baseSnap) return;
+    let cancelled = false;
+    void restoreHistoryItem(activeDoc, baseSnap, 0).then((baseDoc) => {
+      if (cancelled) return;
+      const baseComp = buildCompositeCanvas(baseDoc, true);
+      setBeforeCompareUrl(baseComp.toDataURL("image/png"));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [splitCompare, activeDoc]);
 
   // Căn vừa khung nhìn ngay khi vào thẳng không gian làm việc Photosop 26 pro
   useEffect(() => {
@@ -772,6 +805,207 @@ export default function Ps26ProWorkspace({
     } else {
       setStatusMsg(res.message);
     }
+  };
+
+  const handleSmartHarmonize = (intensity = 0.72) => {
+    if (!activeDoc || !activeLayer || activeLayer.locked) {
+      setStatusMsg("Hãy chọn 1 lớp chủ thể (không bị khóa) để chạy Smart Harmonize.");
+      return null;
+    }
+    const res = smartLayerHarmonize(activeDoc, activeLayer, intensity);
+    if (!res) {
+      setStatusMsg("Lớp đang chọn đang trống — hãy chèn ảnh chủ thể trước.");
+      return null;
+    }
+    updateActiveDoc((d) => {
+      const idx = d.layers.findIndex((l) => l.id === activeLayer.id);
+      const nextLayers = [...d.layers];
+      nextLayers.splice(Math.max(0, idx), 0, res.shadowLayer);
+      return pushHistory({ ...d, layers: nextLayers }, "Smart Harmonize + Bóng 3D");
+    });
+    setRenderTick((t) => t + 1);
+    setStatusMsg("✨ " + res.summary);
+    return res.summary;
+  };
+
+  const handleSaveBranch = () => {
+    if (!activeDoc) return;
+    const count = (activeDoc.branches?.length ?? 0) + 1;
+    const letter = String.fromCharCode(64 + Math.min(26, count));
+    const branch: Ps26Branch = {
+      id: createPs26Id("br"),
+      name: `Nhánh ${letter}`,
+      createdAt: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }),
+      snapshot: captureHistoryItem(activeDoc, `Nhánh ${letter}`),
+    };
+    updateActiveDoc((d) => ({
+      ...d,
+      branches: [...(d.branches ?? []).slice(-4), branch],
+    }));
+    setStatusMsg(`Đã lưu phiên bản "${branch.name}" (${branch.createdAt}) — bấm vào để chuyển đổi A/B tức thì!`);
+  };
+
+  const handleSwitchBranch = async (branch: Ps26Branch) => {
+    if (!activeDoc) return;
+    const restored = await restoreHistoryItem(activeDoc, branch.snapshot, activeDoc.historyIndex);
+    setDocs((prev) =>
+      prev.map((d) =>
+        d.id === activeDoc.id
+          ? pushHistory({ ...restored, branches: d.branches }, `Chuyển sang ${branch.name}`)
+          : d
+      )
+    );
+    setRenderTick((t) => t + 1);
+    setStatusMsg(`Đã chuyển sang "${branch.name}" (so sánh A/B)!`);
+  };
+
+  const handleExecuteAiActions = async (actions: DesignAiAction[]): Promise<string[]> => {
+    if (!activeDoc) return ["Chưa có tài liệu nào đang mở."];
+    const logs: string[] = [];
+
+    for (const act of actions) {
+      if (act.type === "adjust_color" && activeLayer && !activeLayer.locked) {
+        const srcCopy = cloneCanvas(activeLayer.canvas);
+        const params: ColorAdjustParams = {
+          brightness: act.brightness ?? 0,
+          contrast: act.contrast ?? 0,
+          saturation: act.saturation ?? 0,
+          hue: act.hue ?? 0,
+          gamma: act.gamma ?? 1,
+          redShift: act.redShift ?? 0,
+          greenShift: act.greenShift ?? 0,
+          blueShift: act.blueShift ?? 0,
+        };
+        applyColorAdjustmentsToCanvas(srcCopy, activeLayer.canvas, params);
+        logs.push("Chỉnh màu/sáng theo thông số AI");
+      } else if (act.type === "apply_filter" && act.filterId && activeLayer && !activeLayer.locked) {
+        applyPixelFilterToLayer(
+          activeLayer,
+          act.filterId as Ps26FilterId,
+          activeDoc.selection,
+          activeDoc.width,
+          activeDoc.height
+        );
+        logs.push(`Áp dụng bộ lọc ${act.filterId}`);
+      } else if (act.type === "lut_preset" && act.lut && activeLayer && !activeLayer.locked) {
+        const lutMap: Record<string, Partial<ColorAdjustParams>> = {
+          "cinema-teal": { brightness: -8, contrast: 18, saturation: -8, blueShift: 14, redShift: -4 },
+          "golden-hour": { brightness: 6, contrast: 10, saturation: 18, redShift: 18, blueShift: -14 },
+          "vintage-warm": { brightness: 4, contrast: 8, saturation: -14, redShift: 14, greenShift: 4, blueShift: -12 },
+          "studio-bright": { brightness: 12, contrast: 10, saturation: 12 },
+          "hdr-pop": { brightness: 4, contrast: 24, saturation: 26 },
+          "bw-contrast": { saturation: -100, contrast: 22 },
+          "duotone-d10": { saturation: -60, blueShift: 28, redShift: -12, contrast: 16 },
+        };
+        const p = lutMap[act.lut];
+        if (p) {
+          const srcCopy = cloneCanvas(activeLayer.canvas);
+          applyColorAdjustmentsToCanvas(srcCopy, activeLayer.canvas, { ...DEFAULT_ADJUST_PARAMS, ...p });
+          logs.push(`Áp LUT màu ${act.lut}`);
+        }
+      } else if (act.type === "add_text" && act.text) {
+        const c = createBlankCanvas(activeDoc.width, activeDoc.height);
+        const tx = Math.round((act.xRatio ?? 0.12) * activeDoc.width);
+        const ty = Math.round((act.yRatio ?? 0.14) * activeDoc.height);
+        drawWarpedTextOnCanvas(
+          c,
+          act.text,
+          tx,
+          ty,
+          act.fontSize ?? 52,
+          act.color || "#ffffff",
+          act.warp ?? "none",
+          false
+        );
+        const txtLayer: Ps26Layer = {
+          id: createPs26Id("aitxt"),
+          name: `AI Text: ${act.text.slice(0, 18)}`,
+          visible: true,
+          locked: false,
+          opacity: 1,
+          blendMode: "source-over",
+          x: 0,
+          y: 0,
+          canvas: c,
+          fx: { dropShadowEnabled: true, dropShadowColor: "#000000", dropShadowBlur: 14, dropShadowX: 4, dropShadowY: 6 },
+        };
+        updateActiveDoc((d) => ({ ...d, layers: [...d.layers, txtLayer], activeLayerId: txtLayer.id }));
+        logs.push(`Thêm lớp chữ "${act.text}"`);
+      } else if (act.type === "set_background" && act.fromColor) {
+        const bgC = createBlankCanvas(activeDoc.width, activeDoc.height);
+        const ctx = bgC.getContext("2d");
+        if (ctx) {
+          if (act.toColor) {
+            const g = ctx.createLinearGradient(0, 0, activeDoc.width, activeDoc.height);
+            g.addColorStop(0, act.fromColor);
+            g.addColorStop(1, act.toColor);
+            ctx.fillStyle = g;
+          } else {
+            ctx.fillStyle = act.fromColor;
+          }
+          ctx.fillRect(0, 0, activeDoc.width, activeDoc.height);
+        }
+        const bgLayer: Ps26Layer = {
+          id: createPs26Id("aibg"),
+          name: "AI Background",
+          visible: true,
+          locked: false,
+          opacity: 1,
+          blendMode: "source-over",
+          x: 0,
+          y: 0,
+          canvas: bgC,
+        };
+        updateActiveDoc((d) => ({ ...d, layers: [bgLayer, ...d.layers] }));
+        logs.push(`Đổi nền ${act.fromColor}${act.toColor ? ` → ${act.toColor}` : ""}`);
+      } else if (act.type === "layer_style" && act.preset && activeLayer) {
+        const found = PS26_STYLE_PRESETS.find((s) => s.id === act.preset);
+        if (found) {
+          updateActiveDoc((d) => ({
+            ...d,
+            layers: d.layers.map((l) => (l.id === activeLayer.id ? { ...l, fx: found.fx } : l)),
+          }));
+          logs.push(`Áp Layer Style: ${found.label}`);
+        }
+      } else if (act.type === "smart_harmonize") {
+        const msg = handleSmartHarmonize(act.intensity ?? 0.72);
+        if (msg) logs.push("Smart Harmonize (Khớp sáng + Bóng 3D)");
+      } else if (act.type === "remove_bg") {
+        await handleAiRemoveBg();
+        logs.push("AI Tách nền PNG");
+      } else if (act.type === "add_shape") {
+        const c = createBlankCanvas(activeDoc.width, activeDoc.height);
+        const ctx = c.getContext("2d");
+        if (ctx) {
+          const sx = Math.round((act.xRatio ?? 0.35) * activeDoc.width);
+          const sy = Math.round((act.yRatio ?? 0.35) * activeDoc.height);
+          const sw = Math.round((act.wRatio ?? 0.25) * activeDoc.width);
+          const sh = Math.round((act.hRatio ?? 0.25) * activeDoc.height);
+          ctx.fillStyle = act.fill || "#facc15";
+          ctx.beginPath();
+          if (act.shape === "circle") ctx.ellipse(sx + sw / 2, sy + sh / 2, sw / 2, sh / 2, 0, 0, Math.PI * 2);
+          else ctx.roundRect(sx, sy, sw, sh, 16);
+          ctx.fill();
+        }
+        const shpLayer: Ps26Layer = {
+          id: createPs26Id("aishp"),
+          name: `AI Shape (${act.shape ?? "rect"})`,
+          visible: true,
+          locked: false,
+          opacity: 1,
+          blendMode: "source-over",
+          x: 0,
+          y: 0,
+          canvas: c,
+        };
+        updateActiveDoc((d) => ({ ...d, layers: [...d.layers, shpLayer], activeLayerId: shpLayer.id }));
+        logs.push(`Thêm hình ${act.shape ?? "rect"}`);
+      }
+    }
+
+    updateActiveDoc((d) => pushHistory({ ...d }, `AI Copilot (${actions.length} lệnh)`));
+    setRenderTick((t) => t + 1);
+    return logs;
   };
 
   const handleOpenAdjustModal = () => {
@@ -1716,6 +1950,9 @@ export default function Ps26ProWorkspace({
                       <PsMenuBtn label="Duplicate Layer" shortcut="Ctrl+J" onClick={() => { setOpenMenu(null); handleDuplicateLayer(); }} />
                       <PsMenuBtn label="Delete Layer" onClick={() => { setOpenMenu(null); handleDeleteLayer(); }} />
                       <div className="my-1 border-t border-[#3b3b42]" />
+                      <PsMenuBtn label="✨ Smart Harmonize (Khớp sáng & Bóng 3D)" onClick={() => { setOpenMenu(null); handleSmartHarmonize(0.75); }} />
+                      <PsMenuBtn label="✨ AI Tách nền 1 chạm (PNG)" onClick={() => { setOpenMenu(null); void handleAiRemoveBg(); }} />
+                      <div className="my-1 border-t border-[#3b3b42]" />
                       <PsMenuBtn label="Layer Mask → Reveal All (Trắng)" onClick={() => { setOpenMenu(null); handleToggleLayerMask("reveal"); }} />
                       <PsMenuBtn label="Layer Mask → Hide All (Đen)" onClick={() => { setOpenMenu(null); handleToggleLayerMask("hide"); }} />
                       <PsMenuBtn label="Layer Mask → Delete Mask" onClick={() => { setOpenMenu(null); handleToggleLayerMask("delete"); }} />
@@ -1933,8 +2170,22 @@ export default function Ps26ProWorkspace({
           ))}
         </div>
 
-        {/* Góc phải Menu Bar: Trang chủ · Lưu .PSD · Xuất PNG · Workspace Selector (Essentials chuẩn Ảnh 1 CS6) */}
+        {/* Góc phải Menu Bar: AI Copilot · Trang chủ · Lưu .PSD · Save for Web · Workspace */}
         <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => setShowAiCopilot((v) => !v)}
+            className={
+              "inline-flex items-center gap-1 rounded px-2.5 py-0.5 text-[10px] font-extrabold transition cursor-pointer " +
+              (showAiCopilot
+                ? "bg-gradient-to-r from-violet-500 to-teal-400 text-slate-950 shadow"
+                : "bg-gradient-to-r from-violet-600/80 to-teal-600/80 hover:brightness-110 text-white border border-teal-300/30")
+            }
+            title="Mở AI Copilot điều khiển ảnh bằng tiếng Việt (hỗ trợ BYOK)"
+          >
+            <Sparkles className="w-3 h-3" />
+            <span>AI Copilot</span>
+          </button>
           <button
             type="button"
             onClick={() => setShowWelcome((v) => !v)}
@@ -2272,6 +2523,21 @@ export default function Ps26ProWorkspace({
                 <button type="button" onClick={() => setZoom((z) => Math.min(4, +(z + 0.1).toFixed(2)))} className="p-1 rounded hover:bg-white/10 cursor-pointer"><ZoomIn className="w-3.5 h-3.5" /></button>
                 <button type="button" onClick={() => setShowRulers((v) => !v)} className={"p-1 rounded cursor-pointer " + (showRulers ? "bg-teal-500/20 text-teal-300" : "hover:bg-white/10 text-gray-400")} title="Rulers (Ctrl+R)"><Ruler className="w-3.5 h-3.5" /></button>
                 <button type="button" onClick={() => setShowGrid((v) => !v)} className={"p-1 rounded cursor-pointer " + (showGrid ? "bg-teal-500/20 text-teal-300" : "hover:bg-white/10 text-gray-400")} title="Grid"><Grid className="w-3.5 h-3.5" /></button>
+                <span className="h-4 w-px bg-[#3c3c40] mx-0.5" />
+                <button
+                  type="button"
+                  onClick={() => setSplitCompare((v) => !v)}
+                  className={
+                    "inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer " +
+                    (splitCompare
+                      ? "bg-amber-400 text-slate-950"
+                      : "bg-[#323238] hover:bg-[#3f3f48] text-gray-200")
+                  }
+                  title="Bật thanh kéo So sánh Trước / Sau (Before/After Split View)"
+                >
+                  <SplitSquareHorizontal className="w-3 h-3" />
+                  <span className="hidden xl:inline">Trước/Sau</span>
+                </button>
               </div>
             </div>
           )}
@@ -2391,6 +2657,31 @@ export default function Ps26ProWorkspace({
                 <button type="button" onClick={() => setActiveModal("new")} className="w-6 h-6 rounded hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center cursor-pointer" title="New Document (Ctrl+N)">
                   <Plus className="w-3.5 h-3.5" />
                 </button>
+
+                {/* Rẽ nhánh thiết kế Git-like Versioning (Nhánh A / B / C) */}
+                <div className="ml-auto flex items-center gap-1 shrink-0 pl-2">
+                  {(activeDoc.branches ?? []).map((br) => (
+                    <button
+                      key={br.id}
+                      type="button"
+                      onClick={() => void handleSwitchBranch(br)}
+                      className="inline-flex items-center gap-1 rounded bg-violet-500/20 hover:bg-violet-500/35 border border-violet-400/40 px-1.5 py-0.5 text-[10px] font-bold text-violet-200 cursor-pointer"
+                      title={`Chuyển sang ${br.name} (lưu lúc ${br.createdAt})`}
+                    >
+                      <GitBranch className="w-2.5 h-2.5" />
+                      <span>{br.name}</span>
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={handleSaveBranch}
+                    className="inline-flex items-center gap-1 rounded bg-[#2d2d34] hover:bg-teal-500/25 border border-white/10 hover:border-teal-400/40 px-2 py-0.5 text-[10px] font-bold text-teal-300 cursor-pointer"
+                    title="Lưu trạng thái hiện tại thành Nhánh A/B mới để so sánh phương án"
+                  >
+                    <GitBranch className="w-2.5 h-2.5" />
+                    <span>+ Lưu Nhánh</span>
+                  </button>
+                </div>
               </div>
 
               <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
@@ -2440,6 +2731,43 @@ export default function Ps26ProWorkspace({
                         style={{ width: Math.round(activeDoc.width * zoom), height: Math.round(activeDoc.height * zoom) }}
                         className="pointer-events-none absolute inset-0 z-20"
                       />
+
+                      {/* Lớp so sánh Trước / Sau (Before/After Split View) */}
+                      {splitCompare && beforeCompareUrl && (
+                        <>
+                          <div
+                            className="pointer-events-none absolute inset-0 z-25 overflow-hidden"
+                            style={{ clipPath: `inset(0 ${100 - splitPercent}% 0 0)` }}
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={beforeCompareUrl}
+                              alt="Ảnh gốc Trước"
+                              className="w-full h-full object-fill block"
+                            />
+                            <span className="absolute top-2 left-2 rounded bg-black/75 px-2 py-0.5 text-[10px] font-bold text-amber-300">
+                              TRƯỚC (Gốc)
+                            </span>
+                          </div>
+                          <span className="pointer-events-none absolute top-2 right-2 z-25 rounded bg-teal-600/90 px-2 py-0.5 text-[10px] font-bold text-white">
+                            SAU (Hiện tại)
+                          </span>
+                          <div
+                            style={{ left: `${splitPercent}%` }}
+                            className="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.9)] z-30"
+                          />
+                          <input
+                            type="range"
+                            min={0}
+                            max={100}
+                            value={splitPercent}
+                            onPointerDown={(e) => e.stopPropagation()}
+                            onChange={(e) => setSplitPercent(Number(e.target.value))}
+                            className="absolute bottom-2 left-1/2 -translate-x-1/2 w-48 z-40 accent-amber-400 cursor-ew-resize"
+                            title="Kéo để so sánh Trước / Sau"
+                          />
+                        </>
+                      )}
 
                       {showGrid && (
                         <div
@@ -2667,6 +2995,20 @@ export default function Ps26ProWorkspace({
           </div>
         </div>
       )}
+
+      {/* ==================== AI COPILOT PANEL (CHUNG + BYOK) ==================== */}
+      <DesignAiCopilotPanel
+        open={showAiCopilot}
+        mode="ps26"
+        docSummary={
+          activeDoc
+            ? `Ảnh ${activeDoc.width}×${activeDoc.height} px, ${activeDoc.layers.length} lớp: ${activeDoc.layers.map((l) => l.name).join(", ")}. Lớp đang chọn: ${activeLayer?.name ?? "không"}.`
+            : "Chưa mở ảnh"
+        }
+        onClose={() => setShowAiCopilot(false)}
+        onExecuteActions={handleExecuteAiActions}
+        onUndoLast={handleUndo}
+      />
 
       {/* ==================== BỘ HỘP THOẠI CHUẨN CS6 (NEW / IMAGE SIZE / CANVAS SIZE / FILL / STROKE / SAVE WEB / WARP TEXT / GUIDE / INFO / HELP) ==================== */}
       <Ps26Modals
