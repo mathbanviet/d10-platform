@@ -222,114 +222,141 @@ export async function POST(req: Request) {
         imageDataUrl: string;
         usedModel: string;
       } | null> => {
-        if (!hfToken || hfToken.length < 10) return null;
         const isUserHf = byokProvider === "huggingface" && byokKey.length > 10;
         const [imgW, imgH] = resolveSize(body.aspectRatio);
-        const headers: Record<string, string> = {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${hfToken}`,
-        };
 
-        // Tuyến chính: Hugging Face ZeroGPU Space chính chủ black-forest-labs/FLUX.1-schnell (0đ, 3–5 giây)
-        try {
-          const spaceBase = "https://black-forest-labs-flux-1-schnell.hf.space";
-          const callRes = await fetch(`${spaceBase}/gradio_api/call/infer`, {
-            method: "POST",
-            headers,
-            body: JSON.stringify({
-              data: [renderPrompt, 0, true, imgW, imgH, 4],
-            }),
-            signal: AbortSignal.timeout(16_000),
-          });
-          if (callRes.ok) {
-            const { event_id } = (await callRes.json()) as { event_id?: string };
-            if (event_id) {
+        // Danh sách các Space FLUX.1-schnell ZeroGPU công khai dự phòng (đều chuẩn /gradio_api/call/infer)
+        const zeroGpuSpaces = [
+          {
+            base: "https://black-forest-labs-flux-1-schnell.hf.space",
+            label: "FLUX.1-schnell (ZeroGPU 0đ)",
+          },
+          {
+            base: "https://evalstate-flux1-schnell.hf.space",
+            label: "FLUX.1-schnell Backup (ZeroGPU 0đ)",
+          },
+        ] as const;
+
+        // Thử chế độ công khai trước (tránh lỗi fine-grained token chạm quota Space), nếu fail mới thử kèm token
+        const authModes: (string | null)[] = isUserHf
+          ? [hfToken || null, null]
+          : [null, hfToken.length > 10 ? hfToken : null];
+
+        for (const space of zeroGpuSpaces) {
+          for (const authTok of authModes) {
+            try {
+              const reqHeaders: Record<string, string> = {
+                "Content-Type": "application/json",
+                ...(authTok ? { Authorization: `Bearer ${authTok}` } : {}),
+              };
+              const getHeaders: Record<string, string> = authTok
+                ? { Authorization: `Bearer ${authTok}` }
+                : {};
+
+              const callRes = await fetch(`${space.base}/gradio_api/call/infer`, {
+                method: "POST",
+                headers: reqHeaders,
+                body: JSON.stringify({
+                  data: [renderPrompt, 0, true, imgW, imgH, 4],
+                }),
+                signal: AbortSignal.timeout(12_000),
+              });
+              if (!callRes.ok) {
+                hfLastError = `Space HTTP ${callRes.status}`;
+                continue;
+              }
+              const { event_id } = (await callRes.json()) as { event_id?: string };
+              if (!event_id) continue;
+
               const sseRes = await fetch(
-                `${spaceBase}/gradio_api/call/infer/${event_id}`,
+                `${space.base}/gradio_api/call/infer/${event_id}`,
                 {
-                  headers: { Authorization: `Bearer ${hfToken}` },
-                  signal: AbortSignal.timeout(34_000),
+                  headers: getHeaders,
+                  signal: AbortSignal.timeout(26_000),
                 }
               );
-              if (sseRes.ok) {
-                const sseTxt = await sseRes.text();
-                const dataLines = sseTxt
-                  .split(/\r?\n/)
-                  .filter((ln) => ln.startsWith("data:"));
-                const lastData = dataLines[dataLines.length - 1]
-                  ?.replace(/^data:\s*/, "")
-                  .trim();
-                if (lastData && lastData.startsWith("[")) {
-                  const arr = JSON.parse(lastData) as { url?: string; path?: string }[];
-                  const first = arr[0];
-                  const fileUrl =
-                    first?.url ||
-                    (first?.path ? `${spaceBase}/gradio_api/file=${first.path}` : "");
-                  if (fileUrl) {
-                    const imgRes = await fetch(fileUrl, {
-                      headers: { Authorization: `Bearer ${hfToken}` },
-                      signal: AbortSignal.timeout(15_000),
-                    });
-                    if (imgRes.ok) {
-                      const ct = (imgRes.headers.get("content-type") || "image/webp").split(";")[0];
-                      const buf = Buffer.from(await imgRes.arrayBuffer());
-                      if (buf.byteLength > 2000) {
-                        return {
-                          imageDataUrl: `data:${ct};base64,${buf.toString("base64")}`,
-                          usedModel: isUserHf
-                            ? "BYOK HF (FLUX.1-schnell)"
-                            : "FLUX.1-schnell (ZeroGPU 0đ)",
-                        };
-                      }
+              if (!sseRes.ok) {
+                hfLastError = `Space SSE HTTP ${sseRes.status}`;
+                continue;
+              }
+              const sseTxt = await sseRes.text();
+              if (/event:\s*error/i.test(sseTxt)) {
+                hfLastError = "ZeroGPU Space tạm bận hoặc chạm giới hạn phiên";
+                continue;
+              }
+              const dataLines = sseTxt
+                .split(/\r?\n/)
+                .filter((ln) => ln.startsWith("data:"));
+              const lastData = dataLines[dataLines.length - 1]
+                ?.replace(/^data:\s*/, "")
+                .trim();
+              if (lastData && lastData.startsWith("[")) {
+                const arr = JSON.parse(lastData) as { url?: string; path?: string }[];
+                const first = arr[0];
+                const fileUrl =
+                  first?.url ||
+                  (first?.path ? `${space.base}/gradio_api/file=${first.path}` : "");
+                if (fileUrl) {
+                  const imgRes = await fetch(fileUrl, {
+                    headers: getHeaders,
+                    signal: AbortSignal.timeout(12_000),
+                  });
+                  if (imgRes.ok) {
+                    const ct = (imgRes.headers.get("content-type") || "image/webp").split(";")[0];
+                    const buf = Buffer.from(await imgRes.arrayBuffer());
+                    if (buf.byteLength > 2000) {
+                      return {
+                        imageDataUrl: `data:${ct};base64,${buf.toString("base64")}`,
+                        usedModel: isUserHf ? "BYOK HF (FLUX.1-schnell)" : space.label,
+                      };
                     }
                   }
-                } else if (sseTxt.includes("error")) {
-                  hfLastError = sseTxt.slice(0, 140);
                 }
-              } else {
-                hfLastError = `Space SSE HTTP ${sseRes.status}`;
               }
+            } catch (err) {
+              hfLastError =
+                err instanceof Error ? err.message.slice(0, 120) : "Timeout FLUX ZeroGPU";
             }
-          } else {
-            hfLastError = `Space HTTP ${callRes.status}: ${(await callRes.text()).slice(0, 120)}`;
           }
-        } catch (err) {
-          hfLastError =
-            err instanceof Error ? err.message.slice(0, 120) : "Timeout FLUX ZeroGPU";
         }
 
-        // Dự phòng nếu người dùng có HF PRO / pre-paid credits (fal-ai router)
-        try {
-          const res = await fetch(
-            "https://router.huggingface.co/fal-ai/fal-ai/flux/schnell",
-            {
-              method: "POST",
-              headers,
-              body: JSON.stringify({ prompt: renderPrompt }),
-              signal: AbortSignal.timeout(20_000),
-            }
-          );
-          if (res.ok) {
-            const j = (await res.json()) as {
-              images?: { url?: string }[];
-            };
-            const url = j.images?.[0]?.url;
-            if (url) {
-              const imgRes = await fetch(url, { signal: AbortSignal.timeout(15_000) });
-              if (imgRes.ok) {
-                const ct = (imgRes.headers.get("content-type") || "image/jpeg").split(";")[0];
-                const buf = Buffer.from(await imgRes.arrayBuffer());
-                if (buf.byteLength > 2000) {
-                  return {
-                    imageDataUrl: `data:${ct};base64,${buf.toString("base64")}`,
-                    usedModel: isUserHf ? "BYOK HF fal-ai (FLUX)" : "HF fal-ai (FLUX)",
-                  };
+        // Dự phòng nếu có HF PRO / pre-paid credits (fal-ai router)
+        if (hfToken.length > 10) {
+          try {
+            const res = await fetch(
+              "https://router.huggingface.co/fal-ai/fal-ai/flux/schnell",
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${hfToken}`,
+                },
+                body: JSON.stringify({ prompt: renderPrompt }),
+                signal: AbortSignal.timeout(15_000),
+              }
+            );
+            if (res.ok) {
+              const j = (await res.json()) as {
+                images?: { url?: string }[];
+              };
+              const url = j.images?.[0]?.url;
+              if (url) {
+                const imgRes = await fetch(url, { signal: AbortSignal.timeout(12_000) });
+                if (imgRes.ok) {
+                  const ct = (imgRes.headers.get("content-type") || "image/jpeg").split(";")[0];
+                  const buf = Buffer.from(await imgRes.arrayBuffer());
+                  if (buf.byteLength > 2000) {
+                    return {
+                      imageDataUrl: `data:${ct};base64,${buf.toString("base64")}`,
+                      usedModel: isUserHf ? "BYOK HF fal-ai (FLUX)" : "HF fal-ai (FLUX)",
+                    };
+                  }
                 }
               }
             }
+          } catch {
+            // bỏ qua
           }
-        } catch {
-          // bỏ qua
         }
         return null;
       };
@@ -348,12 +375,12 @@ export async function POST(req: Request) {
         }
         return NextResponse.json({
           ok: false,
-          error: `⚠️ Token Hugging Face chưa tạo được ảnh (${hfLastError || "hãy kiểm tra token đã bật quyền 'Make calls to Inference Providers' tại huggingface.co/settings/tokens"}).`,
+          error: `⚠️ Máy chủ tạo ảnh đang tạm bận (${hfLastError || "vui lòng thử lại sau vài giây"}).`,
         });
       }
 
-      // Nếu server đã có HF_TOKEN sẵn, ưu tiên dùng trước khi Gemini Free Tier bị limit: 0
-      if (byokProvider === "auto" && hfToken.length > 10) {
+      // Chế độ tự động: luôn ưu tiên cụm đa Space FLUX.1-schnell ZeroGPU 0đ (không phụ thuộc Gemini Free Tier limit: 0)
+      if (byokProvider === "auto") {
         const hfRes = await tryHuggingFace();
         if (hfRes) {
           return NextResponse.json({ ok: true, ...hfRes });
@@ -456,8 +483,8 @@ export async function POST(req: Request) {
         }
       }
 
-      // Self-Healing: Nếu Gemini BYOK bị Free Tier limit: 0 mà hệ thống có HF_TOKEN thì tự cứu sang FLUX 0đ luôn
-      if (hfToken.length > 10) {
+      // Self-Healing: Nếu Gemini BYOK bị Free Tier limit: 0 thì tự cứu sang cụm FLUX ZeroGPU 0đ luôn
+      if (byokProvider !== "auto") {
         const hfFallback = await tryHuggingFace();
         if (hfFallback) {
           return NextResponse.json({ ok: true, ...hfFallback });
@@ -466,11 +493,11 @@ export async function POST(req: Request) {
 
       return NextResponse.json({
         ok: false,
-        error: isFreeTierLimitZero
-          ? "⚠️ 3 khóa Gemini miễn phí trên hệ thống bị Google chặn tạo ảnh (Free Tier limit: 0). Để tạo ảnh thật 0đ ngay: bấm nút BYOK ở trên → chọn 'HF Free (Ảnh 0đ)' và dán token miễn phí (hf_...) lấy tại huggingface.co/settings/tokens (hoặc dán Gemini Paid Key / OpenAI Key)!"
-          : geminiKeys.length === 0
-            ? "⚠️ Chưa có API Key tạo ảnh — hãy bấm nút BYOK và dán khóa Hugging Face miễn phí (hf_...), Gemini Paid Key hoặc OpenAI Key!"
-            : `⚠️ Không tạo được ảnh từ API Key hiện tại (${lastErrDetail || "hết hạn mức tạo ảnh"}). Hãy bấm nút BYOK để dán khóa Hugging Face miễn phí (hf_...), Gemini Paid Key hoặc OpenAI Key!`,
+        error: hfLastError
+          ? `⚠️ Máy chủ tạo ảnh AI đang tạm bận (${hfLastError}). Bạn hãy bấm Gửi lại sau vài giây nhé!`
+          : isFreeTierLimitZero
+            ? "⚠️ Khóa Gemini miễn phí đang bị Google giới hạn tạo ảnh và máy chủ FLUX 0đ tạm quá tải. Vui lòng thử lại sau vài giây!"
+            : `⚠️ Hiện chưa tạo được ảnh (${lastErrDetail || "máy chủ đang bận"}). Vui lòng thử lại sau vài giây nhé!`,
       });
     }
 
