@@ -132,6 +132,21 @@ const D10_APPS: AppItem[] = [
     features: ["Chuẩn SGK 6–12", "Xác thực Toán CAS", "Đồ thị & Hình học"],
   },
   {
+    id: "huy-photosop",
+    title: "huy-Photosop — Thiết Kế Ảnh & Vector Pro",
+    subtitle:
+      "Trình thiết kế đồ họa Ảnh & Vector chuẩn Photoshop + Illustrator ngay trên web: quản lý Layers, 3DLUTs, AI tách nền 1 chạm, mẫu bìa sách A4, xuất PNG/SVG/PDF & Tab Pro mở trực tiếp .PSD/.AI.",
+    category: "studio",
+    badge: "NEW",
+    badgeVariant: "new",
+    series: "Ps + Ai Web",
+    coverLabel: "HUY-PHOTOSOP",
+    href: "/design-studio",
+    icon: <Palette className="w-10 h-10 text-white/30" />,
+    gradient: "from-[#001e36] via-[#004f85] to-[#31a8ff]",
+    features: ["Layers · LUT · AI Tách nền", "Xuất PNG / SVG / PDF", "Mở Pro .PSD / .AI"],
+  },
+  {
     id: "camera-studio",
     title: "Wuta & B612 Camera Studio",
     subtitle:

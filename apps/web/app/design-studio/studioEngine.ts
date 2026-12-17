@@ -1,0 +1,1548 @@
+"use client";
+
+import { PDFDocument } from "pdf-lib";
+
+// ============================================================================
+// HUY-PHOTOSOP ENGINE (DATA-FIRST MMP 2.0 — 0Đ HẠ TẦNG)
+// Học trọn tinh hoa cấu trúc Presets từ Photoshop & Illustrator:
+// Layers · Blend Modes · 3DLUTs · Swatches · Gradients · Graphic Styles ·
+// Vector Shapes · Brush Paths · AI Tách nền 1 chạm · Export PNG/JPG/SVG/PDF
+// ============================================================================
+
+export type BlendMode =
+  | "source-over"
+  | "multiply"
+  | "screen"
+  | "overlay"
+  | "darken"
+  | "lighten";
+
+export type LutPresetId =
+  | "none"
+  | "studio-bright"
+  | "cinema-teal"
+  | "vintage-warm"
+  | "bw-contrast"
+  | "golden-hour"
+  | "duotone-d10"
+  | "hdr-pop";
+
+export type ShapeKind =
+  | "rect"
+  | "circle"
+  | "triangle"
+  | "star"
+  | "arrow"
+  | "line"
+  | "badge";
+
+export interface BaseLayer {
+  id: string;
+  name: string;
+  visible: boolean;
+  locked: boolean;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  rotation: number; // độ
+  opacity: number; // 0..1
+  blendMode: BlendMode;
+}
+
+export interface ImageLayer extends BaseLayer {
+  kind: "image";
+  src: string;
+  brightness: number; // 100 = gốc
+  contrast: number; // 100 = gốc
+  saturation: number; // 100 = gốc
+  hue: number; // 0 = gốc
+  blur: number; // 0..20
+  lut: LutPresetId;
+  borderRadius: number;
+  flipX: boolean;
+  flipY: boolean;
+}
+
+export interface TextLayer extends BaseLayer {
+  kind: "text";
+  text: string;
+  fontSize: number;
+  fontFamily: string;
+  bold: boolean;
+  italic: boolean;
+  color: string;
+  align: "left" | "center" | "right";
+  strokeColor: string;
+  strokeWidth: number;
+  shadowColor: string;
+  shadowBlur: number;
+  bgColor: string;
+  padding: number;
+  borderRadius: number;
+}
+
+export interface ShapeLayer extends BaseLayer {
+  kind: "shape";
+  shape: ShapeKind;
+  fill: string;
+  gradientTo?: string;
+  gradientAngle?: number;
+  strokeColor: string;
+  strokeWidth: number;
+  dashed: boolean;
+  borderRadius: number;
+  shadowBlur: number;
+}
+
+export interface PathLayer extends BaseLayer {
+  kind: "path";
+  points: { x: number; y: number }[];
+  strokeColor: string;
+  strokeWidth: number;
+}
+
+export type StudioLayer = ImageLayer | TextLayer | ShapeLayer | PathLayer;
+
+export interface StudioDoc {
+  title: string;
+  width: number;
+  height: number;
+  background: string; // "#ffffff" | "transparent" | "#0f172a" | ...
+  backgroundGradientTo?: string;
+  layers: StudioLayer[];
+}
+
+export function createLayerId(prefix = "lyr"): string {
+  return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+}
+
+// ============================================================================
+// 1. KHO PRESETS CHUẨN PHOTOSHOP & ILLUSTRATOR (DATA-FIRST)
+// ============================================================================
+
+export const ARTBOARD_PRESETS = [
+  { id: "slide-hd", label: "Ảnh bìa / Slide 16:9", width: 1280, height: 720 },
+  { id: "book-a4", label: "Bìa sách A4 đứng", width: 794, height: 1123 },
+  { id: "square", label: "Bài đăng vuông 1:1", width: 1080, height: 1080 },
+  { id: "poster", label: "Poster dọc 9:16", width: 720, height: 1280 },
+  { id: "fb-cover", label: "Banner Facebook", width: 1200, height: 630 },
+] as const;
+
+export const COLOR_SWATCHES = [
+  "#0f172a",
+  "#ffffff",
+  "#0072bc",
+  "#0284c7",
+  "#38bdf8",
+  "#1d4ed8",
+  "#dc2626",
+  "#f97316",
+  "#f59e0b",
+  "#facc15",
+  "#16a34a",
+  "#10b981",
+  "#0d9488",
+  "#7c3aed",
+  "#db2777",
+  "#e2e8f0",
+  "#64748b",
+  "transparent",
+] as const;
+
+export const GRADIENT_PRESETS = [
+  { id: "d10-blue", label: "Xanh Điểm 10⁺", from: "#004f85", to: "#0ea5e9" },
+  { id: "gold-royal", label: "Vàng Kim", from: "#f59e0b", to: "#fef08a" },
+  { id: "sunset", label: "Hoàng hôn", from: "#dc2626", to: "#f97316" },
+  { id: "emerald", label: "Ngọc lục bảo", from: "#047857", to: "#34d399" },
+  { id: "violet", label: "Tím vũ trụ", from: "#4c1d95", to: "#a855f7" },
+  { id: "dark-pro", label: "Đen Studio", from: "#0f172a", to: "#334155" },
+  { id: "rose-pink", label: "Hồng rực rỡ", from: "#be185d", to: "#fb7185" },
+  { id: "sky-light", label: "Trời sáng", from: "#e0f2fe", to: "#bae6fd" },
+] as const;
+
+export const LUT_PRESETS: {
+  id: LutPresetId;
+  label: string;
+  cssFilter: string;
+  swatch: string;
+}[] = [
+  {
+    id: "none",
+    label: "Gốc",
+    cssFilter: "",
+    swatch: "linear-gradient(135deg,#64748b,#334155)",
+  },
+  {
+    id: "studio-bright",
+    label: "Studio Sáng",
+    cssFilter: "brightness(1.1) contrast(1.06) saturate(1.1)",
+    swatch: "linear-gradient(135deg,#f0f9ff,#38bdf8)",
+  },
+  {
+    id: "cinema-teal",
+    label: "Điện ảnh",
+    cssFilter: "contrast(1.18) saturate(0.92) hue-rotate(-8deg)",
+    swatch: "linear-gradient(135deg,#0284c7,#0f172a)",
+  },
+  {
+    id: "vintage-warm",
+    label: "Phim Vintage",
+    cssFilter: "sepia(0.35) contrast(1.08) brightness(1.03)",
+    swatch: "linear-gradient(135deg,#d6b98c,#78350f)",
+  },
+  {
+    id: "bw-contrast",
+    label: "Đen trắng",
+    cssFilter: "grayscale(1) contrast(1.22)",
+    swatch: "linear-gradient(135deg,#f8fafc,#111827)",
+  },
+  {
+    id: "golden-hour",
+    label: "Nắng vàng",
+    cssFilter: "sepia(0.22) saturate(1.32) brightness(1.07)",
+    swatch: "linear-gradient(135deg,#fde047,#ea580c)",
+  },
+  {
+    id: "duotone-d10",
+    label: "Duotone 10⁺",
+    cssFilter: "grayscale(0.6) sepia(0.5) hue-rotate(175deg) saturate(1.8)",
+    swatch: "linear-gradient(135deg,#38bdf8,#1e3a8a)",
+  },
+  {
+    id: "hdr-pop",
+    label: "HDR Sắc nét",
+    cssFilter: "contrast(1.24) saturate(1.28) brightness(1.04)",
+    swatch: "linear-gradient(135deg,#f43f5e,#f59e0b)",
+  },
+];
+
+export const TEXT_GRAPHIC_STYLES: {
+  id: string;
+  label: string;
+  patch: Partial<TextLayer>;
+  previewBg: string;
+  previewText: string;
+}[] = [
+  {
+    id: "gold-title",
+    label: "Vàng Kim",
+    patch: {
+      color: "#fde047",
+      strokeColor: "#78350f",
+      strokeWidth: 3,
+      shadowColor: "rgba(0,0,0,0.65)",
+      shadowBlur: 12,
+      bgColor: "transparent",
+      bold: true,
+    },
+    previewBg: "#1e293b",
+    previewText: "#fde047",
+  },
+  {
+    id: "d10-badge",
+    label: "Nhãn 10⁺",
+    patch: {
+      color: "#ffffff",
+      strokeColor: "transparent",
+      strokeWidth: 0,
+      shadowColor: "rgba(0,0,0,0.25)",
+      shadowBlur: 8,
+      bgColor: "#0072bc",
+      padding: 16,
+      borderRadius: 14,
+      bold: true,
+    },
+    previewBg: "#0072bc",
+    previewText: "#ffffff",
+  },
+  {
+    id: "red-alert",
+    label: "Nổi Bật Đỏ",
+    patch: {
+      color: "#ffffff",
+      strokeColor: "transparent",
+      strokeWidth: 0,
+      shadowColor: "rgba(185,28,28,0.45)",
+      shadowBlur: 10,
+      bgColor: "#dc2626",
+      padding: 14,
+      borderRadius: 12,
+      bold: true,
+    },
+    previewBg: "#dc2626",
+    previewText: "#ffffff",
+  },
+  {
+    id: "neon-sky",
+    label: "Neon Xanh",
+    patch: {
+      color: "#e0f2fe",
+      strokeColor: "#0284c7",
+      strokeWidth: 2,
+      shadowColor: "#38bdf8",
+      shadowBlur: 18,
+      bgColor: "transparent",
+      bold: true,
+    },
+    previewBg: "#0f172a",
+    previewText: "#7dd3fc",
+  },
+  {
+    id: "book-bold",
+    label: "Bìa Sách",
+    patch: {
+      color: "#0f172a",
+      strokeColor: "#ffffff",
+      strokeWidth: 4,
+      shadowColor: "rgba(15,23,42,0.3)",
+      shadowBlur: 8,
+      bgColor: "transparent",
+      bold: true,
+    },
+    previewBg: "#e2e8f0",
+    previewText: "#0f172a",
+  },
+  {
+    id: "clean-white",
+    label: "Tối Giản",
+    patch: {
+      color: "#ffffff",
+      strokeColor: "transparent",
+      strokeWidth: 0,
+      shadowColor: "rgba(0,0,0,0.45)",
+      shadowBlur: 6,
+      bgColor: "transparent",
+      bold: false,
+    },
+    previewBg: "#334155",
+    previewText: "#ffffff",
+  },
+];
+
+export const BLEND_MODE_OPTIONS: { id: BlendMode; label: string }[] = [
+  { id: "source-over", label: "Bình thường (Normal)" },
+  { id: "multiply", label: "Nhân tối (Multiply)" },
+  { id: "screen", label: "Làm sáng (Screen)" },
+  { id: "overlay", label: "Phủ tương phản (Overlay)" },
+  { id: "darken", label: "Giữ tối (Darken)" },
+  { id: "lighten", label: "Giữ sáng (Lighten)" },
+];
+
+export const FONT_FAMILIES = [
+  "system-ui, -apple-system, 'Segoe UI', sans-serif",
+  "Georgia, 'Times New Roman', serif",
+  "'Trebuchet MS', sans-serif",
+  "'Courier New', monospace",
+  "Impact, 'Arial Black', sans-serif",
+] as const;
+
+// ============================================================================
+// 2. KHO MẪU THIẾT KẾ 1 CHẠM (BÌA SÁCH TOÁN A4 · BANNER KHÓA HỌC · POSTER)
+// ============================================================================
+
+export function createTemplateDoc(
+  templateId: "course-cover" | "book-a4" | "poster-square" | "blank"
+): StudioDoc {
+  if (templateId === "blank") {
+    return {
+      title: "Thiết kế mới — huy-Photosop",
+      width: 1280,
+      height: 720,
+      background: "#ffffff",
+      layers: [],
+    };
+  }
+
+  if (templateId === "book-a4") {
+    return {
+      title: "Bìa Sách Toán 9 Ôn Thi Vào 10 (A4)",
+      width: 794,
+      height: 1123,
+      background: "#003d6b",
+      backgroundGradientTo: "#0284c7",
+      layers: [
+        {
+          id: createLayerId("shp"),
+          kind: "shape",
+          name: "Khối trang trí sáng",
+          visible: true,
+          locked: false,
+          x: -90,
+          y: -120,
+          w: 560,
+          h: 560,
+          rotation: 0,
+          opacity: 0.16,
+          blendMode: "screen",
+          shape: "circle",
+          fill: "#38bdf8",
+          strokeColor: "transparent",
+          strokeWidth: 0,
+          dashed: false,
+          borderRadius: 0,
+          shadowBlur: 0,
+        },
+        {
+          id: createLayerId("shp"),
+          kind: "shape",
+          name: "Dải chân bìa vàng",
+          visible: true,
+          locked: false,
+          x: 0,
+          y: 965,
+          w: 794,
+          h: 158,
+          rotation: 0,
+          opacity: 1,
+          blendMode: "source-over",
+          shape: "rect",
+          fill: "#0f172a",
+          strokeColor: "#facc15",
+          strokeWidth: 4,
+          dashed: false,
+          borderRadius: 0,
+          shadowBlur: 0,
+        },
+        {
+          id: createLayerId("txt"),
+          kind: "text",
+          name: "Nhãn thương hiệu",
+          visible: true,
+          locked: false,
+          x: 64,
+          y: 66,
+          w: 360,
+          h: 54,
+          rotation: 0,
+          opacity: 1,
+          blendMode: "source-over",
+          text: "HỆ SINH THÁI ĐIỂM 10⁺ ONLINE",
+          fontSize: 22,
+          fontFamily: FONT_FAMILIES[0],
+          bold: true,
+          italic: false,
+          color: "#0f172a",
+          align: "center",
+          strokeColor: "transparent",
+          strokeWidth: 0,
+          shadowColor: "rgba(0,0,0,0.25)",
+          shadowBlur: 8,
+          bgColor: "#facc15",
+          padding: 12,
+          borderRadius: 999,
+        },
+        {
+          id: createLayerId("txt"),
+          kind: "text",
+          name: "Tiêu đề chính bìa sách",
+          visible: true,
+          locked: false,
+          x: 64,
+          y: 220,
+          w: 666,
+          h: 240,
+          rotation: 0,
+          opacity: 1,
+          blendMode: "source-over",
+          text: "CHINH PHỤC\nTOÁN 9 VÀO 10",
+          fontSize: 74,
+          fontFamily: FONT_FAMILIES[0],
+          bold: true,
+          italic: false,
+          color: "#ffffff",
+          align: "left",
+          strokeColor: "#003d6b",
+          strokeWidth: 2,
+          shadowColor: "rgba(0,0,0,0.45)",
+          shadowBlur: 18,
+          bgColor: "transparent",
+          padding: 0,
+          borderRadius: 0,
+        },
+        {
+          id: createLayerId("txt"),
+          kind: "text",
+          name: "Phụ đề SGK",
+          visible: true,
+          locked: false,
+          x: 64,
+          y: 470,
+          w: 640,
+          h: 110,
+          rotation: 0,
+          opacity: 0.96,
+          blendMode: "source-over",
+          text: "Bám sát chương trình GDPT mới • Kết Nối Tri Thức\nHệ thống chuyên đề trọng tâm & 40 đề luyện chuẩn cấu trúc",
+          fontSize: 24,
+          fontFamily: FONT_FAMILIES[0],
+          bold: false,
+          italic: false,
+          color: "#e0f2fe",
+          align: "left",
+          strokeColor: "transparent",
+          strokeWidth: 0,
+          shadowColor: "rgba(0,0,0,0.3)",
+          shadowBlur: 6,
+          bgColor: "transparent",
+          padding: 0,
+          borderRadius: 0,
+        },
+        {
+          id: createLayerId("shp"),
+          kind: "shape",
+          name: "Khung nổi bật điểm số",
+          visible: true,
+          locked: false,
+          x: 64,
+          y: 640,
+          w: 666,
+          h: 220,
+          rotation: 0,
+          opacity: 0.94,
+          blendMode: "source-over",
+          shape: "rect",
+          fill: "#ffffff",
+          gradientTo: "#e0f2fe",
+          gradientAngle: 135,
+          strokeColor: "#38bdf8",
+          strokeWidth: 3,
+          dashed: false,
+          borderRadius: 24,
+          shadowBlur: 20,
+        },
+        {
+          id: createLayerId("txt"),
+          kind: "text",
+          name: "Nội dung trong khung",
+          visible: true,
+          locked: false,
+          x: 96,
+          y: 682,
+          w: 600,
+          h: 140,
+          rotation: 0,
+          opacity: 1,
+          blendMode: "source-over",
+          text: "✓ Phương pháp giải nhanh Đại số & Hình học 9\n✓ Phân tích lỗi sai hay mất điểm thi vào 10\n✓ Quét mã QR chấm điểm & luyện thêm trên lms.d10hub.io.vn",
+          fontSize: 22,
+          fontFamily: FONT_FAMILIES[0],
+          bold: true,
+          italic: false,
+          color: "#0f172a",
+          align: "left",
+          strokeColor: "transparent",
+          strokeWidth: 0,
+          shadowColor: "transparent",
+          shadowBlur: 0,
+          bgColor: "transparent",
+          padding: 0,
+          borderRadius: 0,
+        },
+        {
+          id: createLayerId("txt"),
+          kind: "text",
+          name: "Thông tin tác giả chân bìa",
+          visible: true,
+          locked: false,
+          x: 64,
+          y: 1012,
+          w: 666,
+          h: 72,
+          rotation: 0,
+          opacity: 1,
+          blendMode: "source-over",
+          text: "BIÊN SOẠN: TỔ TOÁN ĐIỂM 10⁺  •  TÁI BẢN NĂM 2026",
+          fontSize: 22,
+          fontFamily: FONT_FAMILIES[0],
+          bold: true,
+          italic: false,
+          color: "#fde047",
+          align: "center",
+          strokeColor: "transparent",
+          strokeWidth: 0,
+          shadowColor: "transparent",
+          shadowBlur: 0,
+          bgColor: "transparent",
+          padding: 0,
+          borderRadius: 0,
+        },
+      ],
+    };
+  }
+
+  if (templateId === "poster-square") {
+    return {
+      title: "Poster Tuyển Sinh Điểm 10⁺ (1:1)",
+      width: 1080,
+      height: 1080,
+      background: "#0f172a",
+      backgroundGradientTo: "#1d4ed8",
+      layers: [
+        {
+          id: createLayerId("shp"),
+          kind: "shape",
+          name: "Hào quang trung tâm",
+          visible: true,
+          locked: false,
+          x: 240,
+          y: 180,
+          w: 600,
+          h: 600,
+          rotation: 0,
+          opacity: 0.22,
+          blendMode: "screen",
+          shape: "circle",
+          fill: "#38bdf8",
+          strokeColor: "transparent",
+          strokeWidth: 0,
+          dashed: false,
+          borderRadius: 0,
+          shadowBlur: 0,
+        },
+        {
+          id: createLayerId("txt"),
+          kind: "text",
+          name: "Nhãn khai giảng",
+          visible: true,
+          locked: false,
+          x: 280,
+          y: 110,
+          w: 520,
+          h: 64,
+          rotation: 0,
+          opacity: 1,
+          blendMode: "source-over",
+          text: "KHAI GIẢNG LỚP LIVE 2026",
+          fontSize: 28,
+          fontFamily: FONT_FAMILIES[0],
+          bold: true,
+          italic: false,
+          color: "#ffffff",
+          align: "center",
+          strokeColor: "transparent",
+          strokeWidth: 0,
+          shadowColor: "rgba(220,38,38,0.5)",
+          shadowBlur: 12,
+          bgColor: "#dc2626",
+          padding: 14,
+          borderRadius: 999,
+        },
+        {
+          id: createLayerId("txt"),
+          kind: "text",
+          name: "Tiêu đề chính",
+          visible: true,
+          locked: false,
+          x: 90,
+          y: 260,
+          w: 900,
+          h: 260,
+          rotation: 0,
+          opacity: 1,
+          blendMode: "source-over",
+          text: "BỨT PHÁ ĐIỂM 9–10\nTOÁN • LÝ • HÓA • ANH",
+          fontSize: 72,
+          fontFamily: FONT_FAMILIES[0],
+          bold: true,
+          italic: false,
+          color: "#fde047",
+          align: "center",
+          strokeColor: "#78350f",
+          strokeWidth: 3,
+          shadowColor: "rgba(0,0,0,0.6)",
+          shadowBlur: 16,
+          bgColor: "transparent",
+          padding: 0,
+          borderRadius: 0,
+        },
+        {
+          id: createLayerId("txt"),
+          kind: "text",
+          name: "Mô tả ngắn",
+          visible: true,
+          locked: false,
+          x: 140,
+          y: 590,
+          w: 800,
+          h: 160,
+          rotation: 0,
+          opacity: 1,
+          blendMode: "source-over",
+          text: "Học trực tiếp cùng Giáo viên chuyên môn\nTặng kèm Máy tính huy-990 PRO & Gia sư AI 24/7",
+          fontSize: 32,
+          fontFamily: FONT_FAMILIES[0],
+          bold: true,
+          italic: false,
+          color: "#ffffff",
+          align: "center",
+          strokeColor: "transparent",
+          strokeWidth: 0,
+          shadowColor: "rgba(0,0,0,0.4)",
+          shadowBlur: 8,
+          bgColor: "transparent",
+          padding: 0,
+          borderRadius: 0,
+        },
+        {
+          id: createLayerId("txt"),
+          kind: "text",
+          name: "Liên hệ đăng ký",
+          visible: true,
+          locked: false,
+          x: 240,
+          y: 860,
+          w: 600,
+          h: 72,
+          rotation: 0,
+          opacity: 1,
+          blendMode: "source-over",
+          text: "lms.d10hub.io.vn  •  Đăng ký học thử miễn phí",
+          fontSize: 24,
+          fontFamily: FONT_FAMILIES[0],
+          bold: true,
+          italic: false,
+          color: "#0f172a",
+          align: "center",
+          strokeColor: "transparent",
+          strokeWidth: 0,
+          shadowColor: "transparent",
+          shadowBlur: 0,
+          bgColor: "#facc15",
+          padding: 16,
+          borderRadius: 16,
+        },
+      ],
+    };
+  }
+
+  // Mặc định: Ảnh bìa khóa học Điểm 10+ 16:9
+  return {
+    title: "Ảnh Bìa Khóa Học — huy-Photosop",
+    width: 1280,
+    height: 720,
+    background: "#003a66",
+    backgroundGradientTo: "#0284c7",
+    layers: [
+      {
+        id: createLayerId("shp"),
+        kind: "shape",
+        name: "Vòng tròn ánh sáng nền",
+        visible: true,
+        locked: false,
+        x: 780,
+        y: -110,
+        w: 580,
+        h: 580,
+        rotation: 0,
+        opacity: 0.22,
+        blendMode: "screen",
+        shape: "circle",
+        fill: "#7dd3fc",
+        strokeColor: "transparent",
+        strokeWidth: 0,
+        dashed: false,
+        borderRadius: 0,
+        shadowBlur: 0,
+      },
+      {
+        id: createLayerId("shp"),
+        kind: "shape",
+        name: "Thẻ điểm nhấn bên phải",
+        visible: true,
+        locked: false,
+        x: 820,
+        y: 120,
+        w: 380,
+        h: 480,
+        rotation: 0,
+        opacity: 0.96,
+        blendMode: "source-over",
+        shape: "rect",
+        fill: "#ffffff",
+        gradientTo: "#e0f2fe",
+        gradientAngle: 160,
+        strokeColor: "#38bdf8",
+        strokeWidth: 4,
+        dashed: false,
+        borderRadius: 28,
+        shadowBlur: 28,
+      },
+      {
+        id: createLayerId("shp"),
+        kind: "shape",
+        name: "Ngôi sao vàng",
+        visible: true,
+        locked: false,
+        x: 945,
+        y: 175,
+        w: 130,
+        h: 130,
+        rotation: 0,
+        opacity: 1,
+        blendMode: "source-over",
+        shape: "star",
+        fill: "#f59e0b",
+        gradientTo: "#fde047",
+        gradientAngle: 135,
+        strokeColor: "#b45309",
+        strokeWidth: 3,
+        dashed: false,
+        borderRadius: 0,
+        shadowBlur: 16,
+      },
+      {
+        id: createLayerId("txt"),
+        kind: "text",
+        name: "Nhãn trên cùng",
+        visible: true,
+        locked: false,
+        x: 76,
+        y: 86,
+        w: 360,
+        h: 48,
+        rotation: 0,
+        opacity: 1,
+        blendMode: "source-over",
+        text: "ĐIỂM 10⁺ ONLINE • CHUẨN SGK KNTT",
+        fontSize: 18,
+        fontFamily: FONT_FAMILIES[0],
+        bold: true,
+        italic: false,
+        color: "#0f172a",
+        align: "center",
+        strokeColor: "transparent",
+        strokeWidth: 0,
+        shadowColor: "rgba(0,0,0,0.2)",
+        shadowBlur: 8,
+        bgColor: "#facc15",
+        padding: 10,
+        borderRadius: 999,
+      },
+      {
+        id: createLayerId("txt"),
+        kind: "text",
+        name: "Tiêu đề khóa học",
+        visible: true,
+        locked: false,
+        x: 76,
+        y: 185,
+        w: 700,
+        h: 220,
+        rotation: 0,
+        opacity: 1,
+        blendMode: "source-over",
+        text: "LUYỆN THI TOÁN 12\nCHINH PHỤC 9+ THPT",
+        fontSize: 64,
+        fontFamily: FONT_FAMILIES[0],
+        bold: true,
+        italic: false,
+        color: "#ffffff",
+        align: "left",
+        strokeColor: "#002e52",
+        strokeWidth: 2,
+        shadowColor: "rgba(0,0,0,0.45)",
+        shadowBlur: 16,
+        bgColor: "transparent",
+        padding: 0,
+        borderRadius: 0,
+      },
+      {
+        id: createLayerId("txt"),
+        kind: "text",
+        name: "Mô tả phụ",
+        visible: true,
+        locked: false,
+        x: 76,
+        y: 430,
+        w: 680,
+        h: 96,
+        rotation: 0,
+        opacity: 0.95,
+        blendMode: "source-over",
+        text: "Tích hợp Bảng 3D xoay 360° • Máy tính huy-990 PRO • Chữa đề chi tiết",
+        fontSize: 24,
+        fontFamily: FONT_FAMILIES[0],
+        bold: false,
+        italic: false,
+        color: "#bae6fd",
+        align: "left",
+        strokeColor: "transparent",
+        strokeWidth: 0,
+        shadowColor: "transparent",
+        shadowBlur: 0,
+        bgColor: "transparent",
+        padding: 0,
+        borderRadius: 0,
+      },
+      {
+        id: createLayerId("txt"),
+        kind: "text",
+        name: "Điểm số nổi bật trong thẻ",
+        visible: true,
+        locked: false,
+        x: 855,
+        y: 345,
+        w: 310,
+        h: 180,
+        rotation: 0,
+        opacity: 1,
+        blendMode: "source-over",
+        text: "ĐIỂM 10⁺\nHUY-PHOTOSOP",
+        fontSize: 36,
+        fontFamily: FONT_FAMILIES[0],
+        bold: true,
+        italic: false,
+        color: "#004f85",
+        align: "center",
+        strokeColor: "transparent",
+        strokeWidth: 0,
+        shadowColor: "transparent",
+        shadowBlur: 0,
+        bgColor: "transparent",
+        padding: 0,
+        borderRadius: 0,
+      },
+    ],
+  };
+}
+
+// ============================================================================
+// 3. RENDER CANVAS CHẤT LƯỢNG CAO & BỘ XUẤT PNG / JPG / SVG / PDF
+// ============================================================================
+
+const imageCache = new Map<string, HTMLImageElement>();
+
+export function loadStudioImage(src: string): Promise<HTMLImageElement> {
+  const cached = imageCache.get(src);
+  if (cached && cached.complete && cached.naturalWidth > 0) {
+    return Promise.resolve(cached);
+  }
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      imageCache.set(src, img);
+      resolve(img);
+    };
+    img.onerror = (err) => reject(err);
+    img.src = src;
+  });
+}
+
+function buildImageCssFilter(layer: ImageLayer): string {
+  const parts: string[] = [];
+  if (layer.brightness !== 100) parts.push(`brightness(${layer.brightness}%)`);
+  if (layer.contrast !== 100) parts.push(`contrast(${layer.contrast}%)`);
+  if (layer.saturation !== 100) parts.push(`saturate(${layer.saturation}%)`);
+  if (layer.hue !== 0) parts.push(`hue-rotate(${layer.hue}deg)`);
+  if (layer.blur > 0) parts.push(`blur(${layer.blur}px)`);
+  const lut = LUT_PRESETS.find((l) => l.id === layer.lut);
+  if (lut && lut.cssFilter) parts.push(lut.cssFilter);
+  return parts.length > 0 ? parts.join(" ") : "none";
+}
+
+function drawRoundedRectPath(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number
+) {
+  const radius = Math.max(0, Math.min(r, Math.min(w, h) / 2));
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, radius);
+}
+
+function drawStarPath(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  outerR: number,
+  innerR: number,
+  spikes = 5
+) {
+  let rot = (Math.PI / 2) * 3;
+  const step = Math.PI / spikes;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - outerR);
+  for (let i = 0; i < spikes; i++) {
+    ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+    rot += step;
+    ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+    rot += step;
+  }
+  ctx.closePath();
+}
+
+export async function renderDocToCanvas(
+  ctx: CanvasRenderingContext2D,
+  doc: StudioDoc,
+  options: { drawCheckerIfTransparent?: boolean } = {}
+): Promise<void> {
+  const { width, height } = doc;
+  ctx.clearRect(0, 0, width, height);
+
+  // 1. Nền Artboard
+  if (doc.background === "transparent") {
+    if (options.drawCheckerIfTransparent) {
+      const cell = 18;
+      for (let y = 0; y < height; y += cell) {
+        for (let x = 0; x < width; x += cell) {
+          ctx.fillStyle =
+            ((x / cell + y / cell) & 1) === 0 ? "#cbd5e1" : "#f8fafc";
+          ctx.fillRect(x, y, cell, cell);
+        }
+      }
+    }
+  } else if (doc.backgroundGradientTo) {
+    const grd = ctx.createLinearGradient(0, 0, width, height);
+    grd.addColorStop(0, doc.background);
+    grd.addColorStop(1, doc.backgroundGradientTo);
+    ctx.fillStyle = grd;
+    ctx.fillRect(0, 0, width, height);
+  } else {
+    ctx.fillStyle = doc.background;
+    ctx.fillRect(0, 0, width, height);
+  }
+
+  // 2. Vẽ từng Layer theo thứ tự dưới → trên
+  for (const layer of doc.layers) {
+    if (!layer.visible) continue;
+
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, Math.min(1, layer.opacity));
+    ctx.globalCompositeOperation = layer.blendMode;
+
+    const cx = layer.x + layer.w / 2;
+    const cy = layer.y + layer.h / 2;
+    ctx.translate(cx, cy);
+    if (layer.rotation) {
+      ctx.rotate((layer.rotation * Math.PI) / 180);
+    }
+
+    if (layer.kind === "image") {
+      try {
+        const img = await loadStudioImage(layer.src);
+        ctx.save();
+        if (layer.borderRadius > 0) {
+          drawRoundedRectPath(
+            ctx,
+            -layer.w / 2,
+            -layer.h / 2,
+            layer.w,
+            layer.h,
+            layer.borderRadius
+          );
+          ctx.clip();
+        }
+        ctx.scale(layer.flipX ? -1 : 1, layer.flipY ? -1 : 1);
+        ctx.filter = buildImageCssFilter(layer);
+        ctx.drawImage(img, -layer.w / 2, -layer.h / 2, layer.w, layer.h);
+        ctx.restore();
+      } catch {
+        ctx.fillStyle = "#334155";
+        ctx.fillRect(-layer.w / 2, -layer.h / 2, layer.w, layer.h);
+      }
+    } else if (layer.kind === "shape") {
+      ctx.save();
+      if (layer.shadowBlur > 0) {
+        ctx.shadowColor = "rgba(15, 23, 42, 0.32)";
+        ctx.shadowBlur = layer.shadowBlur;
+        ctx.shadowOffsetY = 6;
+      }
+
+      let fillStyle: string | CanvasGradient = layer.fill;
+      if (layer.gradientTo && layer.fill !== "transparent") {
+        const ang = ((layer.gradientAngle ?? 135) * Math.PI) / 180;
+        const dx = Math.cos(ang) * (layer.w / 2);
+        const dy = Math.sin(ang) * (layer.h / 2);
+        const g = ctx.createLinearGradient(-dx, -dy, dx, dy);
+        g.addColorStop(0, layer.fill);
+        g.addColorStop(1, layer.gradientTo);
+        fillStyle = g;
+      }
+
+      const hw = layer.w / 2;
+      const hh = layer.h / 2;
+
+      if (layer.shape === "rect" || layer.shape === "badge") {
+        drawRoundedRectPath(
+          ctx,
+          -hw,
+          -hh,
+          layer.w,
+          layer.h,
+          layer.shape === "badge" ? 999 : layer.borderRadius
+        );
+      } else if (layer.shape === "circle") {
+        ctx.beginPath();
+        ctx.ellipse(0, 0, hw, hh, 0, 0, Math.PI * 2);
+      } else if (layer.shape === "triangle") {
+        ctx.beginPath();
+        ctx.moveTo(0, -hh);
+        ctx.lineTo(hw, hh);
+        ctx.lineTo(-hw, hh);
+        ctx.closePath();
+      } else if (layer.shape === "star") {
+        const r = Math.min(hw, hh);
+        drawStarPath(ctx, 0, 0, r, r * 0.45, 5);
+      } else if (layer.shape === "arrow") {
+        ctx.beginPath();
+        ctx.moveTo(-hw, -hh * 0.35);
+        ctx.lineTo(hw * 0.25, -hh * 0.35);
+        ctx.lineTo(hw * 0.25, -hh);
+        ctx.lineTo(hw, 0);
+        ctx.lineTo(hw * 0.25, hh);
+        ctx.lineTo(hw * 0.25, hh * 0.35);
+        ctx.lineTo(-hw, hh * 0.35);
+        ctx.closePath();
+      } else if (layer.shape === "line") {
+        ctx.beginPath();
+        ctx.moveTo(-hw, 0);
+        ctx.lineTo(hw, 0);
+      }
+
+      if (layer.shape !== "line" && layer.fill !== "transparent") {
+        ctx.fillStyle = fillStyle;
+        ctx.fill();
+      }
+      if (layer.strokeWidth > 0 && layer.strokeColor !== "transparent") {
+        ctx.strokeStyle = layer.strokeColor;
+        ctx.lineWidth = layer.strokeWidth;
+        if (layer.dashed) ctx.setLineDash([12, 8]);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.stroke();
+      }
+      ctx.restore();
+    } else if (layer.kind === "text") {
+      ctx.save();
+      const hw = layer.w / 2;
+      const hh = layer.h / 2;
+
+      if (layer.bgColor && layer.bgColor !== "transparent") {
+        ctx.save();
+        if (layer.shadowBlur > 0) {
+          ctx.shadowColor = layer.shadowColor;
+          ctx.shadowBlur = layer.shadowBlur;
+        }
+        drawRoundedRectPath(ctx, -hw, -hh, layer.w, layer.h, layer.borderRadius);
+        ctx.fillStyle = layer.bgColor;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.font = `${layer.italic ? "italic " : ""}${layer.bold ? "800 " : "500 "}${layer.fontSize}px ${layer.fontFamily}`;
+      ctx.textAlign = layer.align;
+      ctx.textBaseline = "top";
+
+      const lines = layer.text.split("\n");
+      const lineHeight = layer.fontSize * 1.28;
+      const totalH = lines.length * lineHeight;
+      const startY = -totalH / 2;
+      const textX =
+        layer.align === "left"
+          ? -hw + layer.padding
+          : layer.align === "right"
+            ? hw - layer.padding
+            : 0;
+
+      if (layer.shadowBlur > 0 && layer.shadowColor !== "transparent") {
+        ctx.shadowColor = layer.shadowColor;
+        ctx.shadowBlur = layer.shadowBlur;
+        ctx.shadowOffsetY = 3;
+      }
+
+      lines.forEach((line, idx) => {
+        const ly = startY + idx * lineHeight;
+        if (layer.strokeWidth > 0 && layer.strokeColor !== "transparent") {
+          ctx.strokeStyle = layer.strokeColor;
+          ctx.lineWidth = layer.strokeWidth * 2;
+          ctx.lineJoin = "round";
+          ctx.strokeText(line, textX, ly);
+        }
+        ctx.fillStyle = layer.color;
+        ctx.fillText(line, textX, ly);
+      });
+      ctx.restore();
+    } else if (layer.kind === "path") {
+      if (layer.points.length >= 2) {
+        ctx.save();
+        ctx.strokeStyle = layer.strokeColor;
+        ctx.lineWidth = layer.strokeWidth;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        const first = layer.points[0];
+        if (first) {
+          ctx.moveTo(first.x - cx, first.y - cy);
+          for (let i = 1; i < layer.points.length; i++) {
+            const p = layer.points[i];
+            if (!p) continue;
+            ctx.lineTo(p.x - cx, p.y - cy);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+
+    ctx.restore();
+  }
+}
+
+function escapeXml(raw: string): string {
+  return raw
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/** Xuất tệp SVG Vector chuẩn Illustrator (giữ nguyên vector sắc nét cho hình khối, nét vẽ, chữ & ảnh nhúng) */
+export function buildStudioSvgString(doc: StudioDoc): string {
+  const parts: string[] = [];
+  const defs: string[] = [];
+
+  if (doc.background !== "transparent") {
+    if (doc.backgroundGradientTo) {
+      defs.push(
+        `<linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${doc.background}"/><stop offset="100%" stop-color="${doc.backgroundGradientTo}"/></linearGradient>`
+      );
+      parts.push(
+        `<rect width="${doc.width}" height="${doc.height}" fill="url(#bgGrad)"/>`
+      );
+    } else {
+      parts.push(
+        `<rect width="${doc.width}" height="${doc.height}" fill="${doc.background}"/>`
+      );
+    }
+  }
+
+  doc.layers.forEach((layer, idx) => {
+    if (!layer.visible) return;
+    const cx = layer.x + layer.w / 2;
+    const cy = layer.y + layer.h / 2;
+    const transform = layer.rotation
+      ? ` transform="rotate(${layer.rotation} ${cx.toFixed(1)} ${cy.toFixed(1)})"`
+      : "";
+    const opacityAttr = ` opacity="${layer.opacity.toFixed(2)}"`;
+
+    if (layer.kind === "image") {
+      parts.push(
+        `<image href="${escapeXml(layer.src)}" x="${layer.x.toFixed(1)}" y="${layer.y.toFixed(1)}" width="${layer.w.toFixed(1)}" height="${layer.h.toFixed(1)}" preserveAspectRatio="none"${opacityAttr}${transform}/>`
+      );
+    } else if (layer.kind === "shape") {
+      let fillAttr = layer.fill === "transparent" ? "none" : layer.fill;
+      if (layer.gradientTo && layer.fill !== "transparent") {
+        const gid = `g_${idx}`;
+        defs.push(
+          `<linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${layer.fill}"/><stop offset="100%" stop-color="${layer.gradientTo}"/></linearGradient>`
+        );
+        fillAttr = `url(#${gid})`;
+      }
+      const strokeAttr =
+        layer.strokeWidth > 0 && layer.strokeColor !== "transparent"
+          ? ` stroke="${layer.strokeColor}" stroke-width="${layer.strokeWidth}"${layer.dashed ? ' stroke-dasharray="12 8"' : ""}`
+          : "";
+
+      if (layer.shape === "rect" || layer.shape === "badge") {
+        const rx = layer.shape === "badge" ? Math.min(layer.w, layer.h) / 2 : layer.borderRadius;
+        parts.push(
+          `<rect x="${layer.x.toFixed(1)}" y="${layer.y.toFixed(1)}" width="${layer.w.toFixed(1)}" height="${layer.h.toFixed(1)}" rx="${rx}" fill="${fillAttr}"${strokeAttr}${opacityAttr}${transform}/>`
+        );
+      } else if (layer.shape === "circle") {
+        parts.push(
+          `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${(layer.w / 2).toFixed(1)}" ry="${(layer.h / 2).toFixed(1)}" fill="${fillAttr}"${strokeAttr}${opacityAttr}${transform}/>`
+        );
+      } else if (layer.shape === "triangle") {
+        parts.push(
+          `<polygon points="${cx.toFixed(1)},${layer.y.toFixed(1)} ${(layer.x + layer.w).toFixed(1)},${(layer.y + layer.h).toFixed(1)} ${layer.x.toFixed(1)},${(layer.y + layer.h).toFixed(1)}" fill="${fillAttr}"${strokeAttr}${opacityAttr}${transform}/>`
+        );
+      } else if (layer.shape === "line") {
+        parts.push(
+          `<line x1="${layer.x.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${(layer.x + layer.w).toFixed(1)}" y2="${cy.toFixed(1)}" stroke="${layer.strokeColor || layer.fill}" stroke-width="${Math.max(2, layer.strokeWidth)}"${opacityAttr}${transform}/>`
+        );
+      } else {
+        // star / arrow fallback path
+        const r = Math.min(layer.w, layer.h) / 2;
+        const pts: string[] = [];
+        for (let i = 0; i < 10; i++) {
+          const rad = i % 2 === 0 ? r : r * 0.45;
+          const a = -Math.PI / 2 + (i * Math.PI) / 5;
+          pts.push(`${(cx + Math.cos(a) * rad).toFixed(1)},${(cy + Math.sin(a) * rad).toFixed(1)}`);
+        }
+        parts.push(
+          `<polygon points="${pts.join(" ")}" fill="${fillAttr}"${strokeAttr}${opacityAttr}${transform}/>`
+        );
+      }
+    } else if (layer.kind === "text") {
+      const anchor =
+        layer.align === "left"
+          ? "start"
+          : layer.align === "right"
+            ? "end"
+            : "middle";
+      const tx =
+        layer.align === "left"
+          ? layer.x + layer.padding
+          : layer.align === "right"
+            ? layer.x + layer.w - layer.padding
+            : cx;
+      const lines = layer.text.split("\n");
+      const lh = layer.fontSize * 1.28;
+      const startY = cy - (lines.length * lh) / 2 + layer.fontSize * 0.85;
+      if (layer.bgColor && layer.bgColor !== "transparent") {
+        parts.push(
+          `<rect x="${layer.x.toFixed(1)}" y="${layer.y.toFixed(1)}" width="${layer.w.toFixed(1)}" height="${layer.h.toFixed(1)}" rx="${layer.borderRadius}" fill="${layer.bgColor}"${opacityAttr}${transform}/>`
+        );
+      }
+      const tspans = lines
+        .map(
+          (ln, i) =>
+            `<tspan x="${tx.toFixed(1)}" y="${(startY + i * lh).toFixed(1)}">${escapeXml(ln)}</tspan>`
+        )
+        .join("");
+      parts.push(
+        `<text text-anchor="${anchor}" font-family="${escapeXml(layer.fontFamily)}" font-size="${layer.fontSize}" font-weight="${layer.bold ? 800 : 500}" font-style="${layer.italic ? "italic" : "normal"}" fill="${layer.color}"${opacityAttr}${transform}>${tspans}</text>`
+      );
+    } else if (layer.kind === "path" && layer.points.length >= 2) {
+      const d = layer.points
+        .map(
+          (p, i) =>
+            `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`
+        )
+        .join(" ");
+      parts.push(
+        `<path d="${d}" fill="none" stroke="${layer.strokeColor}" stroke-width="${layer.strokeWidth}" stroke-linecap="round" stroke-linejoin="round"${opacityAttr}/>`
+      );
+    }
+  });
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${doc.width} ${doc.height}" width="${doc.width}" height="${doc.height}">
+  ${defs.length ? `<defs>${defs.join("")}</defs>` : ""}
+  ${parts.join("\n  ")}
+</svg>`;
+}
+
+export async function exportStudioFile(
+  doc: StudioDoc,
+  format: "png" | "jpg" | "svg" | "pdf" | "json"
+): Promise<void> {
+  const safeSlug =
+    doc.title
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "") || "huy-photosop";
+
+  const triggerDownload = (blob: Blob, filename: string) => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  if (format === "json") {
+    const blob = new Blob([JSON.stringify(doc, null, 2)], {
+      type: "application/json",
+    });
+    triggerDownload(blob, `${safeSlug}.huyps.json`);
+    return;
+  }
+
+  if (format === "svg") {
+    const svgStr = buildStudioSvgString(doc);
+    triggerDownload(
+      new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" }),
+      `${safeSlug}.svg`
+    );
+    return;
+  }
+
+  const canvas = document.createElement("canvas");
+  canvas.width = doc.width;
+  canvas.height = doc.height;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  if (format === "jpg" && doc.background === "transparent") {
+    await renderDocToCanvas(ctx, { ...doc, background: "#ffffff" });
+  } else {
+    await renderDocToCanvas(ctx, doc);
+  }
+
+  if (format === "png") {
+    canvas.toBlob((blob) => {
+      if (blob) triggerDownload(blob, `${safeSlug}.png`);
+    }, "image/png");
+    return;
+  }
+
+  if (format === "jpg") {
+    canvas.toBlob(
+      (blob) => {
+        if (blob) triggerDownload(blob, `${safeSlug}.jpg`);
+      },
+      "image/jpeg",
+      0.92
+    );
+    return;
+  }
+
+  if (format === "pdf") {
+    const pngDataUrl = canvas.toDataURL("image/png");
+    const pngBytes = await fetch(pngDataUrl).then((r) => r.arrayBuffer());
+    const pdf = await PDFDocument.create();
+    const img = await pdf.embedPng(pngBytes);
+    const page = pdf.addPage([doc.width * 0.75, doc.height * 0.75]);
+    page.drawImage(img, {
+      x: 0,
+      y: 0,
+      width: doc.width * 0.75,
+      height: doc.height * 0.75,
+    });
+    const pdfBytes = await pdf.save();
+    triggerDownload(
+      new Blob([new Uint8Array(pdfBytes)], { type: "application/pdf" }),
+      `${safeSlug}.pdf`
+    );
+  }
+}
+
+// ============================================================================
+// 4. AI TÁCH NỀN 1 CHẠM CHO LAYER ẢNH (TÁI SỬ DỤNG MEDIAPIPE TASKS VISION)
+// ============================================================================
+
+const MEDIAPIPE_WASM_ROOT =
+  "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/wasm";
+
+const IMAGE_SEG_MODEL =
+  "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite";
+
+export async function removeBackgroundOneClick(
+  src: string
+): Promise<{ ok: boolean; dataUrl?: string; message: string }> {
+  try {
+    const img = await loadStudioImage(src);
+    const visionMod = await import("@mediapipe/tasks-vision");
+    const fileset = await visionMod.FilesetResolver.forVisionTasks(
+      MEDIAPIPE_WASM_ROOT
+    );
+
+    let segmenter = null;
+    for (const delegate of ["GPU", "CPU"] as const) {
+      try {
+        segmenter = await visionMod.ImageSegmenter.createFromOptions(fileset, {
+          baseOptions: { modelAssetPath: IMAGE_SEG_MODEL, delegate },
+          runningMode: "IMAGE",
+          outputCategoryMask: false,
+          outputConfidenceMasks: true,
+        });
+        break;
+      } catch {
+        // fallback CPU
+      }
+    }
+    if (!segmenter) {
+      return {
+        ok: false,
+        message: "Không khởi tạo được AI tách nền trên trình duyệt này.",
+      };
+    }
+
+    const result = segmenter.segment(img);
+    const masks = result.confidenceMasks;
+    if (!masks || masks.length === 0) {
+      segmenter.close();
+      return { ok: false, message: "Không nhận diện được chủ thể trong ảnh." };
+    }
+
+    const labels = segmenter.getLabels?.() ?? [];
+    let mask = masks[0];
+    let invert = false;
+    if (masks.length >= 2) {
+      const bgIdx = labels.findIndex((l) =>
+        l.toLowerCase().includes("background")
+      );
+      if (bgIdx >= 0 && masks[bgIdx]) {
+        mask = masks[bgIdx];
+        invert = true;
+      } else {
+        mask = masks[1] ?? masks[0];
+      }
+    } else if (mask) {
+      const lbl0 = (labels[0] ?? "").toLowerCase();
+      if (lbl0.includes("background")) {
+        invert = true;
+      } else {
+        const probe = mask.getAsFloat32Array();
+        const mw = mask.width;
+        const mh = mask.height;
+        const center = probe[Math.floor(mh / 2) * mw + Math.floor(mw / 2)] ?? 0.5;
+        const corner = probe[2 * mw + 2] ?? 0.5;
+        if (center < corner - 0.15) invert = true;
+      }
+    }
+
+    if (!mask) {
+      segmenter.close();
+      return { ok: false, message: "Không đọc được mặt nạ AI." };
+    }
+
+    const mw = mask.width;
+    const mh = mask.height;
+    const floats = mask.getAsFloat32Array();
+
+    const maskCanvas = document.createElement("canvas");
+    maskCanvas.width = mw;
+    maskCanvas.height = mh;
+    const mCtx = maskCanvas.getContext("2d")!;
+    const imgData = mCtx.createImageData(mw, mh);
+    for (let i = 0; i < mw * mh; i++) {
+      const raw = floats[i] ?? 0;
+      const prob = invert ? 1 - raw : raw;
+      const t = Math.max(0, Math.min(1, (prob - 0.3) / 0.42));
+      const smooth = t * t * (3 - 2 * t);
+      const idx = i * 4;
+      imgData.data[idx] = 255;
+      imgData.data[idx + 1] = 255;
+      imgData.data[idx + 2] = 255;
+      imgData.data[idx + 3] = Math.round(smooth * 255);
+    }
+    mCtx.putImageData(imgData, 0, 0);
+
+    const outW = img.naturalWidth || img.width;
+    const outH = img.naturalHeight || img.height;
+    const outCanvas = document.createElement("canvas");
+    outCanvas.width = outW;
+    outCanvas.height = outH;
+    const oCtx = outCanvas.getContext("2d")!;
+    oCtx.save();
+    oCtx.filter = "blur(1.2px)";
+    oCtx.drawImage(maskCanvas, 0, 0, outW, outH);
+    oCtx.filter = "none";
+    oCtx.globalCompositeOperation = "source-in";
+    oCtx.drawImage(img, 0, 0, outW, outH);
+    oCtx.restore();
+
+    result.close();
+    segmenter.close();
+
+    return {
+      ok: true,
+      dataUrl: outCanvas.toDataURL("image/png"),
+      message: "Đã tách nền trong suốt thành công!",
+    };
+  } catch {
+    return {
+      ok: false,
+      message: "Lỗi khi chạy AI tách nền — vui lòng thử lại với ảnh chân dung rõ nét.",
+    };
+  }
+}
