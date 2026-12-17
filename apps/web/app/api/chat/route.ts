@@ -5,6 +5,16 @@ import {
   type GenerativeBlock,
 } from "../../../lib/quantumMesh";
 
+export const maxDuration = 60;
+
+interface IncomingAttachment {
+  kind?: "image" | "pdf" | "text";
+  name?: string;
+  mimeType?: string;
+  base64?: string;
+  textContent?: string;
+}
+
 const DEFAULT_GEMINI_MODEL = "gemini-4-hydrogen";
 const FALLBACK_GEMINI_MODELS = [
   "gemini-4-hydrogen",
@@ -394,21 +404,35 @@ function cleanKey(k: string | undefined): string {
 
 export async function POST(req: Request) {
   try {
-    const { message, grade, subject, model } = await req.json();
-    const cleanMsg = String(message || "").trim();
-    if (!cleanMsg) {
-      return NextResponse.json({ reply: "Vui lòng nhập câu hỏi!" });
+    const body = (await req.json()) as {
+      message?: string;
+      grade?: string;
+      subject?: string;
+      model?: string;
+      attachments?: IncomingAttachment[];
+    };
+    const { message, grade, subject, model } = body;
+    const rawAttachments = Array.isArray(body.attachments)
+      ? body.attachments.slice(0, 4)
+      : [];
+    const hasAttachments = rawAttachments.length > 0;
+    const rawMsg = String(message || "").trim();
+    if (!rawMsg && !hasAttachments) {
+      return NextResponse.json({ reply: "Vui lòng nhập câu hỏi hoặc đính kèm ảnh/tài liệu!" });
     }
+    const cleanMsg =
+      rawMsg ||
+      "Hãy đọc kỹ nội dung trong ảnh/tài liệu đính kèm. Nếu là bài tập hoặc đề thi, hãy tóm tắt đề và giải chi tiết từng bước thật dễ hiểu; nếu là tài liệu/hình ảnh, hãy phân tích và tóm tắt các ý trọng tâm.";
 
     const activeSubject = detectSubjectNode(cleanMsg, subject, grade);
     const activeGrade = String(grade || "Lớp 9").trim();
     const requestedModel = normalizeRequestedModel(model);
-    const isRealtimeQuery = needsRealtimeWebData(cleanMsg);
+    const isRealtimeQuery = !hasAttachments && needsRealtimeWebData(cleanMsg);
 
-    // 1. KIỂM TRA BỘ NHỚ ĐỆM LƯỢNG TỬ (Không dùng cache cũ nếu là câu hỏi giá cổ phiếu/thời gian thực)
+    // 1. KIỂM TRA BỘ NHỚ ĐỆM LƯỢNG TỬ (Không dùng cache nếu có tệp đính kèm hoặc câu hỏi thời gian thực)
     const cacheKey =
       activeSubject + "|" + activeGrade + "|" + requestedModel + "|" + cleanMsg.toLowerCase();
-    if (!isRealtimeQuery) {
+    if (!isRealtimeQuery && !hasAttachments) {
       const cachedHit = QUANTUM_CACHE.get(cacheKey);
       if (cachedHit) {
         return NextResponse.json({
@@ -427,7 +451,46 @@ export async function POST(req: Request) {
     const mesh = resolveQuantumMesh(cleanMsg, meshSubjectLabel, activeGrade);
 
     // 2. TRA CỨU DỮ LIỆU THỜI GIAN THỰC (Chứng khoán / Tin tức mới nhất) NẾU CẦN
-    const realtimeDataBlock = await buildRealtimeContext(cleanMsg);
+    const realtimeDataBlock = hasAttachments ? "" : await buildRealtimeContext(cleanMsg);
+
+    // 2.5. XỬ LÝ TỆP ĐÍNH KÈM ĐA PHƯƠNG THỨC (Ảnh / PDF / Word / Excel / Văn bản)
+    const textAttachmentBlocks: string[] = [];
+    const geminiBinaryParts: (
+      | { type: "image"; data: string; mime_type: string }
+      | { type: "document"; data: string; mime_type: string }
+    )[] = [];
+    const openAiImageUrls: string[] = [];
+
+    for (const att of rawAttachments) {
+      const safeName = String(att.name || "tep-dinh-kem").slice(0, 80);
+      if (att.kind === "image" && typeof att.base64 === "string" && att.base64.length > 80) {
+        const mime = att.mimeType || "image/jpeg";
+        geminiBinaryParts.push({
+          type: "image",
+          data: att.base64,
+          mime_type: mime,
+        });
+        openAiImageUrls.push(`data:${mime};base64,${att.base64}`);
+      } else if (att.kind === "pdf" && typeof att.base64 === "string" && att.base64.length > 80) {
+        geminiBinaryParts.push({
+          type: "document",
+          data: att.base64,
+          mime_type: "application/pdf",
+        });
+      } else if (
+        att.kind === "text" &&
+        typeof att.textContent === "string" &&
+        att.textContent.trim().length > 0
+      ) {
+        textAttachmentBlocks.push(
+          `--- NỘI DUNG TỆP "${safeName}" ---\n${att.textContent.slice(0, 24_000)}\n--- HẾT TỆP "${safeName}" ---`
+        );
+      }
+    }
+
+    const attachmentGuide = hasAttachments
+      ? "\n\n[CHẾ ĐỘ ĐỌC ẢNH & TÀI LIỆU ĐA PHƯƠNG THỨC]: Người dùng đã đính kèm ảnh hoặc tài liệu thật. Hãy đọc chính xác từng chữ, chữ viết tay, công thức toán/lý/hóa, số liệu trong bảng hoặc hình vẽ. Nếu là bài tập, giải chi tiết từng bước và kiểm tra lại kết quả cẩn thận."
+      : "";
 
     // 3. THU GỌN HÀM SÓNG: Chỉ ghép đúng Nút Môn học + Nút Khối lớp + Micro-Prompt nút khớp
     const subjectPrompt = SUBJECT_QUANTUM_NODES[activeSubject] || SUBJECT_QUANTUM_NODES.toan;
@@ -439,6 +502,7 @@ export async function POST(req: Request) {
       subjectPrompt,
       gradePrompt,
       mesh.microPromptAddon,
+      attachmentGuide,
     ]
       .filter((part) => Boolean(part && part.trim()))
       .join("\n\n");
@@ -450,7 +514,18 @@ export async function POST(req: Request) {
       activeSubject.toUpperCase() +
       "]\nCâu hỏi: " +
       cleanMsg +
+      (textAttachmentBlocks.length > 0
+        ? "\n\n" + textAttachmentBlocks.join("\n\n")
+        : "") +
       realtimeDataBlock;
+
+    const geminiInput =
+      geminiBinaryParts.length > 0
+        ? [
+            ...geminiBinaryParts,
+            { type: "text" as const, text: userContext },
+          ]
+        : userContext;
 
     const rawGeminiKeys = [
       process.env.GEMINI_API_KEY,
@@ -494,7 +569,7 @@ export async function POST(req: Request) {
     }
 
     const saveToCache = (replyText: string) => {
-      if (isRealtimeQuery) return;
+      if (isRealtimeQuery || hasAttachments) return;
       if (QUANTUM_CACHE.size >= MAX_CACHE_SIZE) {
         const firstKey = QUANTUM_CACHE.keys().next().value;
         if (firstKey) QUANTUM_CACHE.delete(firstKey);
@@ -535,7 +610,7 @@ export async function POST(req: Request) {
             try {
               const interaction = await ai.interactions.create({
                 model: modelName,
-                input: userContext,
+                input: geminiInput,
                 system_instruction: dynamicQuantumPrompt,
                 store: false,
                 ...(useGoogleSearchTool
@@ -550,6 +625,7 @@ export async function POST(req: Request) {
                   reply: replyText,
                   usedModel:
                     modelName +
+                    (geminiBinaryParts.length > 0 ? " • Vision/File" : "") +
                     (realtimeDataBlock || useGoogleSearchTool
                       ? " 🌐 Live Web"
                       : ""),
@@ -640,7 +716,18 @@ export async function POST(req: Request) {
               model: "gpt-4o-mini",
               messages: [
                 { role: "system", content: dynamicQuantumPrompt },
-                { role: "user", content: userContext },
+                openAiImageUrls.length > 0
+                  ? {
+                      role: "user",
+                      content: [
+                        ...openAiImageUrls.map((url) => ({
+                          type: "image_url",
+                          image_url: { url },
+                        })),
+                        { type: "text", text: userContext },
+                      ],
+                    }
+                  : { role: "user", content: userContext },
               ],
             }),
           }

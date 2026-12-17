@@ -1,7 +1,15 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { FileText, Image as ImageIcon, Paperclip, X } from "lucide-react";
 import GenerativeCards from "./GenerativeCards";
+import {
+  formatFileSize,
+  ICHAT_ACCEPT_TYPES,
+  MAX_ATTACHMENTS_PER_MSG,
+  prepareAttachmentFromFile,
+  type IChatAttachment,
+} from "./ichatAttachment";
 import type { GenerativeBlock } from "../../lib/quantumMesh";
 
 const ICHAT_JSON_LD = JSON.stringify({
@@ -105,6 +113,13 @@ interface MessageMeta {
   generativeBlocks?: GenerativeBlock[];
   imageUrl?: string;
   imagePrompt?: string;
+  attachments?: {
+    id: string;
+    kind: "image" | "pdf" | "text";
+    name: string;
+    sizeBytes: number;
+    previewUrl?: string;
+  }[];
 }
 
 function isImageGenerationIntent(raw: string): boolean {
@@ -365,11 +380,15 @@ export default function IChatPage() {
   const [loading, setLoading] = useState(false);
   const [imageMode, setImageMode] = useState(false);
   const [loadingLabel, setLoadingLabel] = useState("");
+  const [attachments, setAttachments] = useState<IChatAttachment[]>([]);
+  const [attachNotice, setAttachNotice] = useState<string>("");
+  const [isDraggingOver, setIsDraggingOver] = useState(false);
   const [selectedModel, setSelectedModel] = useState("gemini-4-hydrogen");
   const [selectedSubject, setSelectedSubject] = useState("auto");
   const [selectedGrade, setSelectedGrade] = useState("Lớp 9");
   const [, setKatexTick] = useState(0);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const localQuantumCacheRef = useRef<
     Map<
       string,
@@ -1587,11 +1606,69 @@ export default function IChatPage() {
     });
   };
 
+  const handleAddFiles = async (fileList: FileList | File[]) => {
+    const incoming = Array.from(fileList);
+    if (incoming.length === 0) return;
+    setAttachNotice("");
+
+    const remainingSlots = Math.max(0, MAX_ATTACHMENTS_PER_MSG - attachments.length);
+    if (remainingSlots === 0) {
+      setAttachNotice(`Tối đa ${MAX_ATTACHMENTS_PER_MSG} ảnh/tệp mỗi lượt gửi.`);
+      return;
+    }
+
+    const toProcess = incoming.slice(0, remainingSlots);
+    const added: IChatAttachment[] = [];
+    const errors: string[] = [];
+
+    for (const file of toProcess) {
+      const res = await prepareAttachmentFromFile(file);
+      if (res.ok) {
+        added.push(res.item);
+      } else {
+        errors.push(res.error);
+      }
+    }
+
+    if (added.length > 0) {
+      setAttachments((prev) => [...prev, ...added].slice(0, MAX_ATTACHMENTS_PER_MSG));
+      // Khi đính kèm ảnh/tài liệu để hỏi đáp, tự tắt chế độ tạo ảnh mới để ưu tiên phân tích tệp
+      setImageMode(false);
+    }
+    if (errors.length > 0) {
+      setAttachNotice(errors[0]!);
+    } else if (incoming.length > remainingSlots) {
+      setAttachNotice(`Đã chọn ${remainingSlots} tệp đầu tiên (tối đa ${MAX_ATTACHMENTS_PER_MSG} tệp/lượt).`);
+    }
+  };
+
+  const handlePaste = (e: React.ClipboardEvent) => {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    const pastedFiles: File[] = [];
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      if (item && item.kind === "file") {
+        const f = item.getAsFile();
+        if (f) pastedFiles.push(f);
+      }
+    }
+    if (pastedFiles.length > 0) {
+      e.preventDefault();
+      void handleAddFiles(pastedFiles);
+    }
+  };
+
   const handleSend = async (customText?: string) => {
     const userMsg = (customText ?? input).trim();
-    if (!userMsg || loading) return;
+    const pendingFiles = customText ? [] : attachments;
+    if ((!userMsg && pendingFiles.length === 0) || loading) return;
 
-    if (!customText) setInput("");
+    if (!customText) {
+      setInput("");
+      setAttachments([]);
+      setAttachNotice("");
+    }
     const activeSubjLabel =
       SUBJECT_NODES.find((s) => s.id === selectedSubject)?.label || "🌐 Tự động";
 
@@ -1599,12 +1676,29 @@ export default function IChatPage() {
       ...prev,
       {
         sender: "user",
-        text: userMsg,
-        nodeInfo: activeSubjLabel + " • " + selectedGrade,
+        text:
+          userMsg ||
+          `Hãy đọc và phân tích ${pendingFiles.length} tệp đính kèm này giúp mình nhé!`,
+        nodeInfo:
+          activeSubjLabel +
+          " • " +
+          selectedGrade +
+          (pendingFiles.length > 0 ? ` • 📎 ${pendingFiles.length} tệp` : ""),
+        attachments:
+          pendingFiles.length > 0
+            ? pendingFiles.map((a) => ({
+                id: a.id,
+                kind: a.kind,
+                name: a.name,
+                sizeBytes: a.sizeBytes,
+                previewUrl: a.previewUrl,
+              }))
+            : undefined,
       },
     ]);
 
-    const wantsImage = imageMode || isImageGenerationIntent(userMsg);
+    const wantsImage =
+      pendingFiles.length === 0 && (imageMode || isImageGenerationIntent(userMsg));
 
     if (wantsImage) {
       setLoading(true);
@@ -1672,10 +1766,13 @@ export default function IChatPage() {
       return;
     }
 
-    // Kiểm tra Bộ nhớ đệm Lượng tử ngay trên trình duyệt (0ms)
+    // Kiểm tra Bộ nhớ đệm Lượng tử ngay trên trình duyệt (0ms — bỏ qua khi có tệp đính kèm)
     const clientCacheKey =
       selectedSubject + "|" + selectedGrade + "|" + selectedModel + "|" + userMsg.toLowerCase();
-    const cachedHit = localQuantumCacheRef.current.get(clientCacheKey);
+    const cachedHit =
+      pendingFiles.length === 0
+        ? localQuantumCacheRef.current.get(clientCacheKey)
+        : undefined;
     if (cachedHit) {
       setMessages((prev) => [
         ...prev,
@@ -1691,7 +1788,11 @@ export default function IChatPage() {
     }
 
     setLoading(true);
-    setLoadingLabel("");
+    setLoadingLabel(
+      pendingFiles.length > 0
+        ? `Đang đọc & phân tích ${pendingFiles.length} ảnh/tệp đính kèm bằng Gemini Multimodal...`
+        : ""
+    );
     const startTime = performance.now();
 
     try {
@@ -1703,6 +1804,16 @@ export default function IChatPage() {
           grade: selectedGrade,
           subject: selectedSubject,
           model: selectedModel,
+          attachments:
+            pendingFiles.length > 0
+              ? pendingFiles.map((a) => ({
+                  kind: a.kind,
+                  name: a.name,
+                  mimeType: a.mimeType,
+                  base64: a.base64,
+                  textContent: a.textContent,
+                }))
+              : undefined,
         }),
       });
       const data = await res.json();
@@ -1717,11 +1828,13 @@ export default function IChatPage() {
         const nodeBadge =
           (activeSubjLabel + " • " + selectedGrade) +
           (data.usedModel ? " • " + data.usedModel : "");
-        localQuantumCacheRef.current.set(clientCacheKey, {
-          reply: data.reply,
-          nodeInfo: nodeBadge,
-          generativeBlocks: blocks,
-        });
+        if (pendingFiles.length === 0) {
+          localQuantumCacheRef.current.set(clientCacheKey, {
+            reply: data.reply,
+            nodeInfo: nodeBadge,
+            generativeBlocks: blocks,
+          });
+        }
         setMessages((prev) => [
           ...prev,
           {
@@ -1761,7 +1874,37 @@ export default function IChatPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: ICHAT_JSON_LD }}
       />
-      <div className="w-full max-w-5xl bg-white rounded-xl shadow-md border border-slate-200 flex flex-col h-[84vh]">
+      <div
+        onDragOver={(e) => {
+          e.preventDefault();
+          if (!isDraggingOver) setIsDraggingOver(true);
+        }}
+        onDragLeave={(e) => {
+          if (e.currentTarget === e.target) setIsDraggingOver(false);
+        }}
+        onDrop={(e) => {
+          e.preventDefault();
+          setIsDraggingOver(false);
+          if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+            void handleAddFiles(e.dataTransfer.files);
+          }
+        }}
+        className={
+          "w-full max-w-5xl bg-white rounded-xl shadow-md border flex flex-col h-[84vh] relative transition " +
+          (isDraggingOver ? "border-[#0072bc] ring-4 ring-sky-200" : "border-slate-200")
+        }
+      >
+        {isDraggingOver && (
+          <div className="pointer-events-none absolute inset-0 z-40 rounded-xl bg-sky-50/90 border-2 border-dashed border-[#0072bc] flex flex-col items-center justify-center gap-2 text-[#005896]">
+            <Paperclip className="w-10 h-10" />
+            <p className="font-extrabold text-base">
+              Thả ảnh, PDF, Word (.docx), Excel (.xlsx) hoặc file vào đây
+            </p>
+            <p className="text-xs text-slate-600">
+              iChat sẽ tự đọc chữ viết tay, công thức Toán/Lý/Hóa và phân tích ngay lập tức
+            </p>
+          </div>
+        )}
         {/* HEADER ĐỒNG BỘ THƯƠNG HIỆU ĐIỂM 10+ */}
         <div className="bg-gradient-to-r from-[#005896] via-[#0072bc] to-[#0284c7] p-3.5 md:p-4 text-white rounded-t-xl flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -1889,6 +2032,34 @@ export default function IChatPage() {
                     : "bg-white text-gray-800 border border-gray-100 rounded-bl-none space-y-2")
                 }
               >
+                {msg.sender === "user" && msg.attachments && msg.attachments.length > 0 && (
+                  <div className="mb-2 flex flex-wrap gap-2">
+                    {msg.attachments.map((att) =>
+                      att.kind === "image" && att.previewUrl ? (
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img
+                          key={att.id}
+                          src={att.previewUrl}
+                          alt={att.name}
+                          className="max-h-44 max-w-[220px] rounded-lg border border-white/30 object-cover bg-white/10"
+                        />
+                      ) : (
+                        <div
+                          key={att.id}
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-white/15 border border-white/25 px-2.5 py-1.5 text-xs text-white"
+                        >
+                          <FileText className="w-3.5 h-3.5 shrink-0" />
+                          <span className="max-w-[180px] truncate font-semibold">
+                            {att.name}
+                          </span>
+                          <span className="text-[10px] text-sky-100">
+                            ({formatFileSize(att.sizeBytes)})
+                          </span>
+                        </div>
+                      )
+                    )}
+                  </div>
+                )}
                 {msg.sender === "user" ? msg.text : formatAIMessage(msg.text)}
                 {msg.sender === "ai" && msg.imageUrl && (
                   <div className="mt-2 space-y-2">
@@ -1962,47 +2133,130 @@ export default function IChatPage() {
           <div ref={messagesEndRef} />
         </div>
 
-        {/* BẢNG NHẬP TIN NHẮN */}
-        <div className="p-3.5 md:p-4 bg-white border-t border-gray-100 rounded-b-2xl">
+        {/* BẢNG NHẬP TIN NHẮN (HỖ TRỢ UPLOAD ẢNH/TỆP · DÁN CTRL+V · KÉO-THẢ · TẠO ẢNH AI) */}
+        <div className="p-3.5 md:p-4 bg-white border-t border-gray-100 rounded-b-2xl space-y-2">
+          <input
+            ref={fileInputRef}
+            type="file"
+            multiple
+            accept={ICHAT_ACCEPT_TYPES}
+            onChange={(e) => {
+              if (e.target.files && e.target.files.length > 0) {
+                void handleAddFiles(e.target.files);
+              }
+              e.target.value = "";
+            }}
+            className="hidden"
+          />
+
+          {/* Thanh xem trước ảnh / tệp chờ gửi */}
+          {(attachments.length > 0 || attachNotice) && (
+            <div className="flex flex-wrap items-center gap-2 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
+              {attachments.map((att) => (
+                <div
+                  key={att.id}
+                  className="relative group flex items-center gap-2 rounded-lg bg-white border border-slate-200 px-2 py-1.5 shadow-2xs pr-7"
+                >
+                  {att.kind === "image" && att.previewUrl ? (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={att.previewUrl}
+                      alt={att.name}
+                      className="w-11 h-11 rounded object-cover border border-slate-200 shrink-0"
+                    />
+                  ) : (
+                    <span className="w-9 h-9 rounded bg-sky-50 border border-sky-200 text-[#0072bc] flex items-center justify-center shrink-0">
+                      {att.kind === "pdf" ? (
+                        <span className="text-[10px] font-black">PDF</span>
+                      ) : (
+                        <FileText className="w-4 h-4" />
+                      )}
+                    </span>
+                  )}
+                  <div className="min-w-0 max-w-[150px]">
+                    <p className="text-xs font-semibold text-slate-800 truncate">
+                      {att.name}
+                    </p>
+                    <p className="text-[10px] text-slate-500">
+                      {att.kind === "image"
+                        ? "Ảnh • Vision AI"
+                        : att.kind === "pdf"
+                          ? "PDF • Đọc trực tiếp"
+                          : "Văn bản"}{" "}
+                      • {formatFileSize(att.sizeBytes)}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setAttachments((prev) => prev.filter((x) => x.id !== att.id))
+                    }
+                    title="Gỡ tệp này"
+                    className="absolute top-1 right-1 w-5 h-5 rounded-full bg-slate-100 hover:bg-rose-500 text-slate-500 hover:text-white flex items-center justify-center transition cursor-pointer"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </div>
+              ))}
+              {attachNotice && (
+                <span className="text-xs text-amber-700 font-medium">
+                  {attachNotice}
+                </span>
+              )}
+            </div>
+          )}
+
           <form
             onSubmit={(e) => {
               e.preventDefault();
               handleSend();
             }}
-            className="flex gap-2"
+            className="flex items-center gap-2"
           >
+            <button
+              type="button"
+              disabled={loading}
+              onClick={() => fileInputRef.current?.click()}
+              title="Tải ảnh bài tập, PDF, Word (.docx), Excel (.xlsx), TXT, LaTeX, mã nguồn (chọn nhiều tệp bằng Shift/Ctrl)"
+              className="inline-flex items-center gap-1.5 px-3 py-3 rounded-xl text-xs font-bold border border-slate-300 bg-slate-50 text-slate-700 hover:border-[#0072bc] hover:text-[#0072bc] disabled:opacity-50 transition shrink-0 cursor-pointer"
+            >
+              <Paperclip className="w-4 h-4" />
+              <span className="hidden sm:inline">Đính kèm</span>
+            </button>
             <button
               type="button"
               onClick={() => setImageMode((v) => !v)}
               title="Bật chế độ Tạo ảnh AI (FLUX.1-schnell ZeroGPU 0đ)"
               className={
-                "px-3 py-3 rounded-xl text-xs font-bold border transition shrink-0 cursor-pointer " +
+                "inline-flex items-center gap-1.5 px-3 py-3 rounded-xl text-xs font-bold border transition shrink-0 cursor-pointer " +
                 (imageMode
                   ? "bg-teal-600 border-teal-600 text-white shadow-sm"
                   : "bg-slate-50 border-slate-300 text-slate-700 hover:border-teal-500 hover:text-teal-700")
               }
             >
-              {imageMode ? "Đang bật: Tạo ảnh AI" : "Tạo ảnh AI"}
+              <ImageIcon className="w-4 h-4" />
+              <span className="hidden md:inline">
+                {imageMode ? "Đang bật: Tạo ảnh AI" : "Tạo ảnh AI"}
+              </span>
             </button>
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
+              onPaste={handlePaste}
               placeholder={
-                imageMode
-                  ? "Mô tả bức ảnh bạn muốn AI vẽ (VD: Cô gái Hàn 18 tuổi ánh sáng studio, Phong cảnh Đà Lạt hoàng hôn)..."
-                  : "Nhập câu hỏi " +
-                    (currentSubjObj?.label.replace(/^[^\s]+\s/, "") || "bất kỳ") +
-                    " (" +
-                    selectedGrade +
-                    " - SGK Kết nối tri thức) hoặc gõ 'tạo ảnh...' tại đây..."
+                attachments.length > 0
+                  ? "Nhập yêu cầu phân tích / giải bài tập từ ảnh & tệp đính kèm (hoặc bấm Gửi ngay)..."
+                  : imageMode
+                    ? "Mô tả bức ảnh bạn muốn AI vẽ (VD: Cô gái Hàn 18 tuổi ánh sáng studio, Phong cảnh Đà Lạt hoàng hôn)..."
+                    : "Nhập câu hỏi, dán ảnh chụp (Ctrl+V), kéo thả file hoặc gõ 'tạo ảnh...' tại đây..."
               }
-              className="flex-1 border border-gray-300 rounded-xl px-4 py-3 text-sm md:text-base focus:outline-none focus:border-blue-600 transition"
+              className="flex-1 min-w-0 border border-gray-300 rounded-xl px-4 py-3 text-sm md:text-base focus:outline-none focus:border-blue-600 transition"
             />
             <button
               type="submit"
-              disabled={loading || !input.trim()}
-              className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold px-6 py-3 rounded-xl transition shadow-md flex items-center justify-center gap-2 shrink-0"
+              disabled={loading || (!input.trim() && attachments.length === 0)}
+              className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold px-5 md:px-6 py-3 rounded-xl transition shadow-md flex items-center justify-center gap-2 shrink-0 cursor-pointer"
             >
               <span>Gửi</span>
               <svg
@@ -2020,6 +2274,12 @@ export default function IChatPage() {
               </svg>
             </button>
           </form>
+          <p className="text-[11px] text-slate-400 px-1 flex flex-wrap items-center justify-between gap-1">
+            <span>
+              Hỗ trợ: <strong>Ảnh chụp bài tập</strong> (dán <code>Ctrl+V</code> hoặc tải lên) • <strong>PDF</strong> • <strong>Word (.docx)</strong> • <strong>Excel (.xlsx)</strong> • <strong>CSV / TXT / LaTeX / Code</strong>
+            </span>
+            <span className="text-slate-400">Tối đa 4 tệp/lượt</span>
+          </p>
         </div>
       </div>
     </div>
