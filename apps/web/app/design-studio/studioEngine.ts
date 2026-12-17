@@ -6,6 +6,7 @@ import {
   type CutoutMode,
   type UniversalCutoutOptions,
 } from "./universalCutoutEngine";
+import { ensureVietFontLoaded } from "./vietFonts";
 
 // ============================================================================
 // HUY-PHOTOSOP ENGINE (DATA-FIRST MMP 2.0 — 0Đ HẠ TẦNG)
@@ -1473,6 +1474,8 @@ export async function renderLayerToContext(
     }
     ctx.restore();
   } else if (layer.kind === "text") {
+    // Đảm bảo font Việt hóa / Thư pháp đã tải xong trước khi vẽ Canvas (kể cả khi xuất PNG/Batch ZIP)
+    await ensureVietFontLoaded(layer.fontFamily, layer.bold ? 700 : 400);
     ctx.save();
     const hw = layer.w / 2;
     const hh = layer.h / 2;
@@ -1489,7 +1492,7 @@ export async function renderLayerToContext(
       ctx.restore();
     }
 
-    ctx.font = `${layer.italic ? "italic " : ""}${layer.bold ? "800 " : "500 "}${layer.fontSize}px ${layer.fontFamily}`;
+    ctx.font = `${layer.italic ? "italic " : ""}${layer.bold ? "700 " : "400 "}${layer.fontSize}px ${layer.fontFamily}`;
     ctx.textAlign = layer.align;
     ctx.textBaseline = "top";
 

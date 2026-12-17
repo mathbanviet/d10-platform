@@ -51,7 +51,9 @@ import type { DecomposedTextBlock } from "../api/design-ai/vision/route";
 import DesignAiCopilotPanel from "./DesignAiCopilotPanel";
 import Ps26Modals, { type Ps26ModalKind } from "./Ps26Modals";
 import Ps26RightSidebar from "./Ps26RightSidebar";
+import VietFontPicker from "./VietFontPicker";
 import type { CutoutMode } from "./universalCutoutEngine";
+import { ensureVietFontLoaded } from "./vietFonts";
 import type { WebGl2GpuInfo } from "./webglFilterEngine";
 
 const LiquifyGpuModal = dynamic(() => import("./LiquifyGpuModal"), {
@@ -220,7 +222,12 @@ export default function Ps26ProWorkspace({
   const [selCombineMode, setSelCombineMode] = useState<SelectionCombineMode>("new");
   const [gradientRadial, setGradientRadial] = useState(false);
   const [shapeKind, setShapeKind] = useState<"rect" | "ellipse">("rect");
-  const [textFontSize, setTextFontSize] = useState(48);
+  const [textFontFamily, setTextFontFamily] = useState("'Water Brush', cursive");
+  const [textFontSize, setTextFontSize] = useState(64);
+  const [textBold, setTextBold] = useState(false);
+  const [textItalic, setTextItalic] = useState(false);
+  const [textStrokeEnabled, setTextStrokeEnabled] = useState(false);
+  const [textShadowEnabled, setTextShadowEnabled] = useState(true);
   const [textVertical, setTextVertical] = useState(false);
 
   // Pen Tool Path đang vẽ + Clone Stamp nguồn + Last Filter + Clipboard nội bộ
@@ -1531,13 +1538,14 @@ export default function Ps26ProWorkspace({
     setRenderTick((t) => t + 1);
   };
 
-  const handleCommitInlineText = () => {
+  const handleCommitInlineText = async () => {
     if (!activeDoc || !textInputPos) return;
     const text = textInputPos.value.trim();
     if (!text) {
       setTextInputPos(null);
       return;
     }
+    await ensureVietFontLoaded(textFontFamily, textBold ? 700 : 400);
     const c = createBlankCanvas(activeDoc.width, activeDoc.height);
     drawWarpedTextOnCanvas(
       c,
@@ -1547,7 +1555,16 @@ export default function Ps26ProWorkspace({
       textFontSize,
       fgColor,
       "none",
-      textVertical
+      textVertical,
+      textFontFamily,
+      {
+        bold: textBold,
+        italic: textItalic,
+        strokeColor: textStrokeEnabled ? bgColor : undefined,
+        strokeWidth: textStrokeEnabled ? Math.max(2, Math.round(textFontSize * 0.045)) : 0,
+        shadowBlur: textShadowEnabled ? 10 : 0,
+        shadowColor: "rgba(0,0,0,0.45)",
+      }
     );
     const layer: Ps26Layer = {
       id: createPs26Id("txt"),
@@ -2782,7 +2799,7 @@ export default function Ps26ProWorkspace({
         /* ==================== KHÔNG GIAN LÀM VIỆC CHUẨN 12 ẢNH PHOTOSHOP CS6 ==================== */
         <>
           {showOptionsBar && (
-            <div className="h-9 bg-[#252529] border-b border-[#3a3a3f] px-3 flex items-center justify-between gap-3 text-[11px] shrink-0 overflow-x-auto">
+            <div className="h-9 bg-[#252529] border-b border-[#3a3a3f] px-3 flex items-center justify-between gap-3 text-[11px] shrink-0 overflow-visible relative z-20">
               <div className="flex items-center gap-2.5 shrink-0">
                 <span className="font-extrabold text-teal-300 uppercase tracking-wide">
                   {tool.toUpperCase()}
@@ -2905,11 +2922,53 @@ export default function Ps26ProWorkspace({
                 )}
 
                 {tool === "text" && (
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <VietFontPicker
+                      compact
+                      value={textFontFamily}
+                      onChange={(css, entry) => {
+                        setTextFontFamily(css);
+                        setTextBold((entry.defaultWeight ?? 400) >= 600);
+                        setStatusMsg(`Đã chọn phông chữ: ${entry.name}`);
+                      }}
+                      onNotify={(m) => setStatusMsg(m)}
+                    />
                     <label className="inline-flex items-center gap-1">
                       <span>Cỡ ({textFontSize}px):</span>
-                      <input type="range" min={14} max={160} value={textFontSize} onChange={(e) => setTextFontSize(Number(e.target.value))} className="w-20 accent-teal-400" />
+                      <input type="range" min={14} max={220} value={textFontSize} onChange={(e) => setTextFontSize(Number(e.target.value))} className="w-16 accent-teal-400" />
                     </label>
+                    <button
+                      type="button"
+                      onClick={() => setTextBold((v) => !v)}
+                      title="Chữ đậm (Bold)"
+                      className={"w-6 h-5 rounded text-[10px] font-black cursor-pointer " + (textBold ? "bg-teal-400 text-slate-950" : "bg-[#323238] text-gray-300")}
+                    >
+                      B
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setTextItalic((v) => !v)}
+                      title="Chữ nghiêng (Italic)"
+                      className={"w-6 h-5 rounded text-[10px] italic font-serif font-bold cursor-pointer " + (textItalic ? "bg-teal-400 text-slate-950" : "bg-[#323238] text-gray-300")}
+                    >
+                      I
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setTextStrokeEnabled((v) => !v)}
+                      title="Bật viền chữ theo màu BG (nổi chữ trên ảnh)"
+                      className={"px-1.5 h-5 rounded text-[10px] font-bold cursor-pointer " + (textStrokeEnabled ? "bg-teal-400 text-slate-950" : "bg-[#323238] text-gray-300")}
+                    >
+                      Viền
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setTextShadowEnabled((v) => !v)}
+                      title="Bật bóng đổ chữ"
+                      className={"px-1.5 h-5 rounded text-[10px] font-bold cursor-pointer " + (textShadowEnabled ? "bg-teal-400 text-slate-950" : "bg-[#323238] text-gray-300")}
+                    >
+                      Bóng
+                    </button>
                     <button type="button" onClick={() => setTextVertical((v) => !v)} className={"px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer " + (textVertical ? "bg-teal-400 text-slate-950" : "bg-[#323238]")}>
                       {textVertical ? "Chữ dọc" : "Chữ ngang"}
                     </button>
@@ -3267,19 +3326,38 @@ export default function Ps26ProWorkspace({
                         <div
                           onPointerDown={(e) => e.stopPropagation()}
                           style={{ left: Math.max(8, textInputPos.x * zoom), top: Math.max(8, textInputPos.y * zoom) }}
-                          className="absolute z-40 bg-[#1e1e22]/95 border border-teal-400 rounded-lg p-2 shadow-2xl flex flex-col gap-1.5 min-w-[200px]"
+                          className="absolute z-40 bg-[#1e1e22]/95 border border-teal-400 rounded-lg p-2.5 shadow-2xl flex flex-col gap-1.5 min-w-[260px]"
                         >
                           <textarea
                             autoFocus
                             rows={2}
                             value={textInputPos.value}
                             onChange={(e) => setTextInputPos({ ...textInputPos, value: e.target.value })}
-                            placeholder="Nhập chữ muốn đặt lên ảnh..."
-                            className="bg-black/40 border border-white/15 rounded px-2 py-1 text-xs text-white focus:outline-none"
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" && !e.shiftKey) {
+                                e.preventDefault();
+                                void handleCommitInlineText();
+                              }
+                            }}
+                            style={{
+                              fontFamily: textFontFamily,
+                              fontWeight: textBold ? 700 : 400,
+                              fontStyle: textItalic ? "italic" : "normal",
+                              color: fgColor,
+                              fontSize: `${Math.max(18, Math.min(34, Math.round(textFontSize * 0.45)))}px`,
+                              lineHeight: 1.25,
+                            }}
+                            placeholder="Nhập chữ Tiếng Việt / Thư pháp..."
+                            className="bg-black/45 border border-white/15 rounded px-2.5 py-1.5 focus:outline-none focus:border-teal-400"
                           />
-                          <div className="flex justify-end gap-1.5">
-                            <button type="button" onClick={() => setTextInputPos(null)} className="px-2 py-0.5 rounded bg-[#35353a] text-[10px] text-gray-300 cursor-pointer">Hủy</button>
-                            <button type="button" onClick={handleCommitInlineText} className="px-2.5 py-0.5 rounded bg-teal-500 text-slate-950 font-bold text-[10px] cursor-pointer">Đặt chữ</button>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[9px] text-gray-400">
+                              Enter để đặt • Shift+Enter xuống dòng
+                            </span>
+                            <div className="flex gap-1.5">
+                              <button type="button" onClick={() => setTextInputPos(null)} className="px-2 py-0.5 rounded bg-[#35353a] text-[10px] text-gray-300 cursor-pointer">Hủy</button>
+                              <button type="button" onClick={() => void handleCommitInlineText()} className="px-2.5 py-0.5 rounded bg-teal-500 text-slate-950 font-bold text-[10px] cursor-pointer">Đặt chữ</button>
+                            </div>
                           </div>
                         </div>
                       )}
@@ -3563,23 +3641,36 @@ export default function Ps26ProWorkspace({
           setRenderTick((t) => t + 1);
         }}
         onSaveForWeb={(fmt, q) => void handleExport(fmt, q)}
-        onApplyWarpText={(text, fontSize, color, warp, vertical) => {
+        onApplyWarpText={(text, fontSize, color, warp, vertical, fontFamily, bold) => {
           if (!activeDoc || !text.trim()) return;
-          const c = createBlankCanvas(activeDoc.width, activeDoc.height);
-          drawWarpedTextOnCanvas(c, text, Math.round(activeDoc.width * 0.14), Math.round(activeDoc.height * 0.5), fontSize, color, warp, vertical);
-          const l: Ps26Layer = {
-            id: createPs26Id("warp"),
-            name: `Warp: ${text.slice(0, 18)}`,
-            visible: true,
-            locked: false,
-            opacity: 1,
-            blendMode: "source-over",
-            x: 0,
-            y: 0,
-            canvas: c,
-          };
-          updateActiveDoc((d) => pushHistory({ ...d, layers: [...d.layers, l], activeLayerId: l.id, editingMask: false }, `Warp Text (${warp})`));
-          setRenderTick((t) => t + 1);
+          void ensureVietFontLoaded(fontFamily, bold ? 700 : 400).then(() => {
+            const c = createBlankCanvas(activeDoc.width, activeDoc.height);
+            drawWarpedTextOnCanvas(
+              c,
+              text,
+              Math.round(activeDoc.width * 0.14),
+              Math.round(activeDoc.height * 0.5),
+              fontSize,
+              color,
+              warp,
+              vertical,
+              fontFamily,
+              { bold, shadowBlur: 10, shadowColor: "rgba(0,0,0,0.45)" }
+            );
+            const l: Ps26Layer = {
+              id: createPs26Id("warp"),
+              name: `Warp: ${text.slice(0, 18)}`,
+              visible: true,
+              locked: false,
+              opacity: 1,
+              blendMode: "source-over",
+              x: 0,
+              y: 0,
+              canvas: c,
+            };
+            updateActiveDoc((d) => pushHistory({ ...d, layers: [...d.layers, l], activeLayerId: l.id, editingMask: false }, `Warp Text (${warp})`));
+            setRenderTick((t) => t + 1);
+          });
         }}
         onAddGuide={(orientation, position) => {
           if (!activeDoc) return;

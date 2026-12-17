@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Download, Info, Keyboard, SlidersHorizontal, X } from "lucide-react";
 import { ARTBOARD_PRESETS } from "./studioEngine";
 import type { Ps26Doc } from "./ps26Engine";
+import VietFontPicker from "./VietFontPicker";
 
 export type Ps26ModalKind =
   | null
@@ -36,7 +37,9 @@ interface Ps26ModalsProps {
     fontSize: number,
     color: string,
     warp: "none" | "arc" | "wave" | "flag",
-    vertical: boolean
+    vertical: boolean,
+    fontFamily: string,
+    bold: boolean
   ) => void;
   onAddGuide: (orientation: "h" | "v", position: number) => void;
 }
@@ -77,11 +80,13 @@ export default function Ps26Modals({
   const [webFmt, setWebFmt] = useState<"png" | "jpg" | "webp">("jpg");
   const [webQuality, setWebQuality] = useState(88);
 
-  const [warpText, setWarpText] = useState("PHOTOSOP 26 PRO");
+  const [warpText, setWarpText] = useState("Thư Pháp Việt • Điểm 10⁺");
   const [warpSize, setWarpSize] = useState(64);
   const [warpColor, setWarpColor] = useState("#38bdf8");
   const [warpStyle, setWarpStyle] = useState<"none" | "arc" | "wave" | "flag">("arc");
   const [warpVertical, setWarpVertical] = useState(false);
+  const [warpFont, setWarpFont] = useState("'Water Brush', cursive");
+  const [warpBold, setWarpBold] = useState(false);
 
   const [guideDir, setGuideDir] = useState<"h" | "v">("v");
   const [guidePos, setGuidePos] = useState(200);
@@ -98,7 +103,7 @@ export default function Ps26Modals({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg rounded-xl bg-[#2a2a2e] border border-[#4a4a50] shadow-2xl overflow-hidden text-xs text-gray-200"
+        className="w-full max-w-lg rounded-xl bg-[#2a2a2e] border border-[#4a4a50] shadow-2xl overflow-visible text-xs text-gray-200"
       >
         {/* ==================== 1. NEW DOCUMENT ==================== */}
         {modal === "new" && (
@@ -473,8 +478,26 @@ export default function Ps26Modals({
                 type="text"
                 value={warpText}
                 onChange={(e) => setWarpText(e.target.value)}
-                className="w-full rounded bg-[#1d1d20] border border-[#424248] px-3 py-2 text-white font-bold"
+                style={{
+                  fontFamily: warpFont,
+                  fontWeight: warpBold ? 700 : 400,
+                  color: warpColor,
+                  fontSize: "24px",
+                }}
+                className="w-full rounded bg-[#1d1d20] border border-[#424248] px-3 py-2"
               />
+              <div className="space-y-1">
+                <span className="text-[10px] font-bold text-teal-300 block">
+                  Phông chữ Tiếng Việt / Thư pháp Việt hóa:
+                </span>
+                <VietFontPicker
+                  value={warpFont}
+                  onChange={(css, entry) => {
+                    setWarpFont(css);
+                    setWarpBold((entry.defaultWeight ?? 400) >= 600);
+                  }}
+                />
+              </div>
               <div className="grid grid-cols-4 gap-1.5">
                 {(
                   [
@@ -534,7 +557,15 @@ export default function Ps26Modals({
                 onCancel={onClose}
                 okLabel="Tạo lớp Chữ uốn"
                 onOk={() => {
-                  onApplyWarpText(warpText, warpSize, warpColor, warpStyle, warpVertical);
+                  onApplyWarpText(
+                    warpText,
+                    warpSize,
+                    warpColor,
+                    warpStyle,
+                    warpVertical,
+                    warpFont,
+                    warpBold
+                  );
                   onClose();
                 }}
               />

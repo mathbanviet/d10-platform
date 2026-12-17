@@ -2219,7 +2219,16 @@ export function transformLayerPixels(
   ctx.restore();
 }
 
-/** Type -> Warp Text: vẽ chữ uốn cong Arc / Wave / Bulge hoặc chữ dọc Vertical */
+export interface DrawTextStyleOptions {
+  bold?: boolean;
+  italic?: boolean;
+  strokeColor?: string;
+  strokeWidth?: number;
+  shadowBlur?: number;
+  shadowColor?: string;
+}
+
+/** Type -> Warp Text: vẽ chữ uốn cong Arc / Wave / Flag hoặc chữ dọc Vertical (hỗ trợ đầy đủ font Việt hóa & Thư pháp) */
 export function drawWarpedTextOnCanvas(
   canvas: HTMLCanvasElement,
   text: string,
@@ -2229,19 +2238,42 @@ export function drawWarpedTextOnCanvas(
   color: string,
   warp: "none" | "arc" | "wave" | "flag" = "none",
   vertical = false,
-  fontFamily = "system-ui, -apple-system, 'Segoe UI', sans-serif"
+  fontFamily = "'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif",
+  options: DrawTextStyleOptions = {}
 ): void {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   ctx.save();
-  ctx.font = `800 ${fontSize}px ${fontFamily}`;
+  const weight = options.bold === false ? "400" : "700";
+  const italic = options.italic ? "italic " : "";
+  ctx.font = `${italic}${weight} ${fontSize}px ${fontFamily}`;
   ctx.fillStyle = color;
   ctx.textBaseline = "middle";
+
+  if ((options.shadowBlur ?? 0) > 0) {
+    ctx.shadowColor = options.shadowColor || "rgba(0,0,0,0.45)";
+    ctx.shadowBlur = options.shadowBlur ?? 10;
+    ctx.shadowOffsetX = 2;
+    ctx.shadowOffsetY = 4;
+  }
+
+  const drawGlyph = (str: string, gx: number, gy: number) => {
+    if ((options.strokeWidth ?? 0) > 0 && options.strokeColor) {
+      ctx.save();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = options.strokeColor;
+      ctx.lineWidth = (options.strokeWidth ?? 2) * 2;
+      ctx.lineJoin = "round";
+      ctx.strokeText(str, gx, gy);
+      ctx.restore();
+    }
+    ctx.fillText(str, gx, gy);
+  };
 
   if (vertical) {
     const chars = Array.from(text.replace(/\n/g, " "));
     chars.forEach((ch, idx) => {
-      ctx.fillText(ch, x, y + idx * fontSize * 1.08);
+      drawGlyph(ch, x, y + idx * fontSize * 1.12);
     });
     ctx.restore();
     return;
@@ -2250,7 +2282,7 @@ export function drawWarpedTextOnCanvas(
   if (warp === "none") {
     ctx.textBaseline = "top";
     text.split("\n").forEach((ln, idx) => {
-      ctx.fillText(ln, x, y + idx * fontSize * 1.25);
+      drawGlyph(ln, x, y + idx * fontSize * 1.28);
     });
     ctx.restore();
     return;
@@ -2278,7 +2310,7 @@ export function drawWarpedTextOnCanvas(
     ctx.save();
     ctx.translate(curX + cw / 2, y + dy);
     ctx.rotate(rot);
-    ctx.fillText(ch, -cw / 2, 0);
+    drawGlyph(ch, -cw / 2, 0);
     ctx.restore();
     curX += cw;
   });

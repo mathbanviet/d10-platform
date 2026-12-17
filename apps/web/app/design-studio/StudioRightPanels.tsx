@@ -36,7 +36,6 @@ import {
   BLEND_MODE_OPTIONS,
   buildIllustratorChartSvg,
   COLOR_SWATCHES,
-  FONT_FAMILIES,
   GRADIENT_PRESETS,
   ILLUSTRATOR_SYMBOLS,
   LUT_PRESETS,
@@ -51,6 +50,7 @@ import {
   type StudioLayer,
   type TextLayer,
 } from "./studioEngine";
+import VietFontPicker from "./VietFontPicker";
 
 export type TopPanelTab = "properties" | "color" | "ai-vector";
 export type BottomPanelTab = "layers" | "history";
@@ -554,23 +554,20 @@ export default function StudioRightPanels({
                     className="w-full rounded bg-[#1e1e1e] border border-[#3c3c3c] p-2 text-xs text-white focus:outline-none focus:border-[#31a8ff]"
                   />
 
-                  <select
+                  <VietFontPicker
+                    align="right"
                     value={selectedLayer.fontFamily}
-                    onChange={(e) =>
+                    onChange={(cssFamily, entry) =>
                       onUpdateSelectedLayer(
-                        { fontFamily: e.target.value } as Partial<TextLayer>,
+                        {
+                          fontFamily: cssFamily,
+                          bold: (entry.defaultWeight ?? 400) >= 600,
+                        } as Partial<TextLayer>,
                         true,
-                        "Đổi phông chữ"
+                        `Đổi phông chữ: ${entry.name}`
                       )
                     }
-                    className="w-full bg-[#1e1e1e] border border-[#3c3c3c] rounded px-2 py-1 text-[11px] text-white"
-                  >
-                    <option value={FONT_FAMILIES[0]}>Hiện đại (Sans-Serif)</option>
-                    <option value={FONT_FAMILIES[1]}>Sách báo (Georgia Serif)</option>
-                    <option value={FONT_FAMILIES[2]}>Mềm mại (Trebuchet)</option>
-                    <option value={FONT_FAMILIES[3]}>Kỹ thuật (Monospace)</option>
-                    <option value={FONT_FAMILIES[4]}>Poster Đậm (Impact)</option>
-                  </select>
+                  />
 
                   <div className="grid grid-cols-3 gap-1">
                     {TEXT_GRAPHIC_STYLES.map((st) => (
