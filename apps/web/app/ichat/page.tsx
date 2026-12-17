@@ -1,8 +1,36 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { FileText, Image as ImageIcon, Paperclip, X } from "lucide-react";
+import {
+  Brain,
+  FileCode2,
+  FileText,
+  Globe,
+  GraduationCap,
+  Image as ImageIcon,
+  Mic,
+  MicOff,
+  Music,
+  PanelLeftOpen,
+  Paperclip,
+  Plus,
+  Sparkles,
+  Video,
+  X,
+} from "lucide-react";
 import GenerativeCards from "./GenerativeCards";
+import IChatSidebar from "./IChatSidebar";
+import IChatToolMenu from "./IChatToolMenu";
+import IChatCanvasPane from "./IChatCanvasPane";
+import { MusicPlayerCard, VideoStoryboardCard } from "./IChatMediaPlayers";
+import {
+  CodeImportModal,
+  DriveKnowledgeModal,
+  LibraryModal,
+  NotebooksModal,
+  PersonalMemoryModal,
+  SketchModal,
+} from "./IChatModals";
 import {
   formatFileSize,
   ICHAT_ACCEPT_TYPES,
@@ -10,6 +38,29 @@ import {
   prepareAttachmentFromFile,
   type IChatAttachment,
 } from "./ichatAttachment";
+import {
+  createSessionId,
+  DEFAULT_MEMORY,
+  DEFAULT_NOTEBOOKS,
+  loadLibrary,
+  loadNotebooks,
+  loadPersonalMemory,
+  loadSessions,
+  saveLibrary,
+  saveNotebooks,
+  savePersonalMemory,
+  saveSessions,
+  WELCOME_MESSAGE,
+  type CanvasDocument,
+  type ChatMessageMeta,
+  type ChatSession,
+  type IChatToolMode,
+  type LibraryItem,
+  type MusicSpec,
+  type NotebookItem,
+  type PersonalMemory,
+  type VideoStoryboard,
+} from "./ichatWorkspaceTypes";
 import type { GenerativeBlock } from "../../lib/quantumMesh";
 
 const ICHAT_JSON_LD = JSON.stringify({
@@ -105,21 +156,222 @@ declare global {
   }
 }
 
-interface MessageMeta {
-  sender: "user" | "ai";
-  text: string;
-  nodeInfo?: string;
-  latencyMs?: number;
-  generativeBlocks?: GenerativeBlock[];
-  imageUrl?: string;
-  imagePrompt?: string;
-  attachments?: {
-    id: string;
-    kind: "image" | "pdf" | "text";
-    name: string;
-    sizeBytes: number;
-    previewUrl?: string;
-  }[];
+type MessageMeta = ChatMessageMeta;
+
+const TOOL_CHIP_META: Record<
+  Exclude<IChatToolMode, "none">,
+  { label: string; className: string; placeholder: string }
+> = {
+  web_search: {
+    label: "Tìm kiếm Google",
+    className: "bg-sky-50 border-sky-300 text-[#0072bc]",
+    placeholder: "Hỏi bất kỳ thông tin mới nhất nào trên Internet (Google Search)...",
+  },
+  image: {
+    label: "Tạo hình ảnh AI",
+    className: "bg-teal-50 border-teal-300 text-teal-700",
+    placeholder: "Mô tả bức ảnh bạn muốn AI vẽ (VD: Cô gái Hàn 18 tuổi ánh sáng studio, Phong cảnh Đà Lạt hoàng hôn)...",
+  },
+  video: {
+    label: "Tạo video AI",
+    className: "bg-violet-50 border-violet-300 text-violet-700",
+    placeholder: "Mô tả chủ đề video 3 cảnh (VD: Hành trình khám phá Hệ Mặt Trời, Giới thiệu lớp học Điểm 10+)...",
+  },
+  music: {
+    label: "Tạo nhạc AI",
+    className: "bg-rose-50 border-rose-300 text-rose-700",
+    placeholder: "Mô tả bản nhạc muốn sáng tác (VD: Nhạc piano êm dịu tập trung học bài, Nhạc lofi mưa chiều)...",
+  },
+  canvas: {
+    label: "Canvas",
+    className: "bg-blue-50 border-blue-300 text-blue-700",
+    placeholder: "Nhập nội dung muốn soạn thảo trên Canvas (VD: Viết trang web HTML đồng hồ Pomodoro, Soạn giáo án Toán 9)...",
+  },
+  deep_research: {
+    label: "Deep Research",
+    className: "bg-indigo-50 border-indigo-300 text-indigo-700",
+    placeholder: "Nhập chủ đề cần nghiên cứu chuyên sâu đa chiều kèm bảng so sánh & trích dẫn...",
+  },
+  guided_learning: {
+    label: "Học có hướng dẫn",
+    className: "bg-emerald-50 border-emerald-300 text-emerald-700",
+    placeholder: "Nhập bài toán/khái niệm để Gia sư AI dẫn dắt từng bước giúp bạn tự hiểu sâu...",
+  },
+};
+
+function extractMusicSpec(reply: string, prompt: string): { cleanText: string; spec: MusicSpec } {
+  const match = reply.match(/```(?:music|json)\s*([\s\S]*?)```/i);
+  if (match && match[1]) {
+    try {
+      const parsed = JSON.parse(match[1].trim()) as Partial<MusicSpec>;
+      if (Array.isArray(parsed.notes) && parsed.notes.length >= 4) {
+        const cleanText = reply.replace(match[0], "").trim();
+        return {
+          cleanText: cleanText || `Đã sáng tác xong giai điệu **${parsed.title || prompt}** — bấm **Nghe bản nhạc** hoặc **Tải nhạc .WAV** bên dưới!`,
+          spec: {
+            title: String(parsed.title || prompt).slice(0, 64),
+            style:
+              parsed.style === "lofi" ||
+              parsed.style === "chiptune" ||
+              parsed.style === "ambient" ||
+              parsed.style === "acoustic"
+                ? parsed.style
+                : "piano",
+            bpm: Number(parsed.bpm) || 92,
+            mood: String(parsed.mood || "Du dương, truyền cảm hứng").slice(0, 60),
+            notes: parsed.notes.slice(0, 48).map((n) => ({
+              note: String(n.note || "C4"),
+              beats: Number(n.beats) || 1,
+              chord: Array.isArray(n.chord) ? n.chord.map(String) : undefined,
+            })),
+          },
+        };
+      }
+    } catch {
+      // Fallback sang giai điệu mẫu hài hòa
+    }
+  }
+  return {
+    cleanText: reply,
+    spec: {
+      title: prompt.slice(0, 48) || "Giai điệu Điểm 10⁺",
+      style: /lofi|mưa|chill/i.test(prompt)
+        ? "lofi"
+        : /game|8-bit|vui/i.test(prompt)
+          ? "chiptune"
+          : "piano",
+      bpm: 92,
+      mood: "Êm dịu, tập trung",
+      notes: [
+        { note: "C4", beats: 1, chord: ["C3", "E3", "G3"] },
+        { note: "E4", beats: 1 },
+        { note: "G4", beats: 1 },
+        { note: "C5", beats: 1 },
+        { note: "B4", beats: 1, chord: ["G2", "B2", "D3"] },
+        { note: "G4", beats: 1 },
+        { note: "D4", beats: 2 },
+        { note: "A4", beats: 1, chord: ["A2", "C3", "E3"] },
+        { note: "G4", beats: 1 },
+        { note: "E4", beats: 1 },
+        { note: "C4", beats: 1 },
+        { note: "F4", beats: 1, chord: ["F2", "A2", "C3"] },
+        { note: "A4", beats: 1 },
+        { note: "G4", beats: 2 },
+        { note: "E4", beats: 1, chord: ["C3", "E3", "G3"] },
+        { note: "C4", beats: 2 },
+      ],
+    },
+  };
+}
+
+function extractVideoStoryboard(reply: string, prompt: string): {
+  cleanText: string;
+  storyboard: VideoStoryboard;
+} {
+  const match = reply.match(/```(?:video|json)\s*([\s\S]*?)```/i);
+  if (match && match[1]) {
+    try {
+      const parsed = JSON.parse(match[1].trim()) as {
+        title?: string;
+        aspectRatio?: "16:9" | "9:16" | "1:1";
+        scenes?: {
+          caption?: string;
+          voiceover?: string;
+          imagePrompt?: string;
+          durationSec?: number;
+        }[];
+      };
+      if (Array.isArray(parsed.scenes) && parsed.scenes.length > 0) {
+        const cleanText = reply.replace(match[0], "").trim();
+        return {
+          cleanText:
+            cleanText ||
+            `Đã dựng kịch bản & khung hình video **${parsed.title || prompt}** — bạn có thể xem trước hoặc xuất tệp **.WebM** bên dưới!`,
+          storyboard: {
+            title: String(parsed.title || prompt).slice(0, 64),
+            aspectRatio:
+              parsed.aspectRatio === "9:16" || parsed.aspectRatio === "1:1"
+                ? parsed.aspectRatio
+                : "16:9",
+            scenes: parsed.scenes.slice(0, 4).map((sc, idx) => ({
+              id: `scene-${Date.now()}-${idx}`,
+              caption: String(sc.caption || `Cảnh ${idx + 1}`).slice(0, 120),
+              voiceover: String(sc.voiceover || sc.caption || "").slice(0, 220),
+              imagePrompt: String(
+                sc.imagePrompt || `Cinematic educational scene ${idx + 1} about ${prompt}, photorealistic, high detail, no text`
+              ),
+              durationSec: Math.max(2, Math.min(6, Number(sc.durationSec) || 3.2)),
+            })),
+          },
+        };
+      }
+    } catch {
+      // Fallback sang 3 cảnh chuẩn
+    }
+  }
+  return {
+    cleanText: reply,
+    storyboard: {
+      title: prompt.slice(0, 56) || "Video AI Điểm 10⁺",
+      aspectRatio: "16:9",
+      scenes: [
+        {
+          id: `scene-${Date.now()}-0`,
+          caption: `Mở đầu: ${prompt.slice(0, 60)}`,
+          voiceover: `Khám phá chủ đề ${prompt} một cách trực quan và sinh động.`,
+          imagePrompt: `Cinematic wide establishing shot representing ${prompt}, golden hour natural lighting, ultra detailed, no text`,
+          durationSec: 3.2,
+        },
+        {
+          id: `scene-${Date.now()}-1`,
+          caption: "Điểm nhấn & Khám phá trọng tâm",
+          voiceover: "Những chi tiết cốt lõi và góc nhìn cận cảnh ấn tượng.",
+          imagePrompt: `Close-up cinematic photography showcasing key details of ${prompt}, vivid colors, crisp focus, no text`,
+          durationSec: 3.2,
+        },
+        {
+          id: `scene-${Date.now()}-2`,
+          caption: "Tổng kết & Cảm hứng sáng tạo",
+          voiceover: "Cùng ứng dụng và lan tỏa giá trị từ bài học hôm nay.",
+          imagePrompt: `Inspiring panoramic finale view related to ${prompt}, warm cinematic lighting, 8k photography, no text`,
+          durationSec: 3.2,
+        },
+      ],
+    },
+  };
+}
+
+function buildCanvasDocFromReply(reply: string, prompt: string): CanvasDocument {
+  const htmlMatch = reply.match(/```html\s*([\s\S]*?)```/i);
+  if (htmlMatch && htmlMatch[1]) {
+    return {
+      id: `canvas-${Date.now()}`,
+      title: prompt.slice(0, 48) || "Trang web HTML Canvas",
+      kind: "html",
+      language: "html",
+      content: htmlMatch[1].trim(),
+      updatedAt: Date.now(),
+    };
+  }
+  const codeMatch = reply.match(/```([a-zA-Z0-9+#-]+)\s*([\s\S]*?)```/);
+  if (codeMatch && codeMatch[2] && codeMatch[2].trim().length > 160) {
+    const lang = (codeMatch[1] || "txt").toLowerCase();
+    return {
+      id: `canvas-${Date.now()}`,
+      title: prompt.slice(0, 48) || `Mã nguồn (${lang})`,
+      kind: lang === "latex" || lang === "tex" ? "latex" : "code",
+      language: lang,
+      content: codeMatch[2].trim(),
+      updatedAt: Date.now(),
+    };
+  }
+  return {
+    id: `canvas-${Date.now()}`,
+    title: prompt.slice(0, 48) || "Tài liệu Canvas",
+    kind: "markdown",
+    content: reply,
+    updatedAt: Date.now(),
+  };
 }
 
 function isImageGenerationIntent(raw: string): boolean {
@@ -369,16 +621,23 @@ const QUANTUM_PROMPTS_MATRIX: Record<string, Record<string, string[]>> = {
 };
 
 export default function IChatPage() {
-  const [messages, setMessages] = useState<MessageMeta[]>([
-    {
-      sender: "ai",
-      text: "Xin chào! Em là Trợ lý AI Lưới Lượng Tử của Điểm 10⁺ (chuẩn SGK Kết nối tri thức với cuộc sống từ Lớp 6 đến Lớp 12). Hãy chọn **Môn học** và **Khối lớp** trên thanh điều khiển để khóa tọa độ kiến thức và tăng tốc độ phản hồi gấp 3 lần!",
-      nodeInfo: "Hệ thống Lưới Lượng Tử Đa Vũ Trụ • Sẵn sàng",
-    },
-  ]);
+  const [sessions, setSessions] = useState<ChatSession[]>([]);
+  const [activeSessionId, setActiveSessionId] = useState<string>("init-session");
+  const [messages, setMessages] = useState<MessageMeta[]>([WELCOME_MESSAGE]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [imageMode, setImageMode] = useState(false);
+  const [activeTool, setActiveTool] = useState<IChatToolMode>("none");
+  const [thinkingMode, setThinkingMode] = useState(false);
+  const [toolMenuOpen, setToolMenuOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [canvasDoc, setCanvasDoc] = useState<CanvasDocument | null>(null);
+  const [notebooks, setNotebooks] = useState<NotebookItem[]>(DEFAULT_NOTEBOOKS);
+  const [library, setLibrary] = useState<LibraryItem[]>([]);
+  const [memory, setMemory] = useState<PersonalMemory>(DEFAULT_MEMORY);
+  const [activeModal, setActiveModal] = useState<
+    "none" | "sketch" | "code" | "drive" | "notebooks" | "memory" | "library"
+  >("none");
+  const [isListening, setIsListening] = useState(false);
   const [loadingLabel, setLoadingLabel] = useState("");
   const [attachments, setAttachments] = useState<IChatAttachment[]>([]);
   const [attachNotice, setAttachNotice] = useState<string>("");
@@ -389,6 +648,8 @@ export default function IChatPage() {
   const [, setKatexTick] = useState(0);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const speechRecRef = useRef<{ stop: () => void } | null>(null);
+  const hydratedRef = useRef(false);
   const localQuantumCacheRef = useRef<
     Map<
       string,
@@ -396,8 +657,38 @@ export default function IChatPage() {
     >
   >(new Map());
 
-  // Tự động đồng bộ Khối lớp nếu học sinh đã đăng nhập trên thanh menu và nhận câu hỏi mẫu qua ?q=
+  // Nạp dữ liệu workspace (Lịch sử chat, Sổ ghi chú, Thư viện, Trí thông minh cá nhân) + đồng bộ khối lớp & ?q=
   useEffect(() => {
+    if (typeof window !== "undefined" && window.innerWidth >= 1024) {
+      setSidebarOpen(true);
+    }
+    const savedSessions = loadSessions();
+    if (savedSessions.length > 0 && savedSessions[0]) {
+      setSessions(savedSessions);
+      setActiveSessionId(savedSessions[0].id);
+      setMessages(
+        savedSessions[0].messages.length > 0
+          ? savedSessions[0].messages
+          : [WELCOME_MESSAGE]
+      );
+    } else {
+      const freshId = createSessionId();
+      const firstSess: ChatSession = {
+        id: freshId,
+        title: "Cuộc trò chuyện mới",
+        subject: "auto",
+        grade: "Lớp 9",
+        updatedAt: Date.now(),
+        messages: [WELCOME_MESSAGE],
+      };
+      setSessions([firstSess]);
+      setActiveSessionId(freshId);
+    }
+    setNotebooks(loadNotebooks());
+    setLibrary(loadLibrary());
+    setMemory(loadPersonalMemory());
+    hydratedRef.current = true;
+
     try {
       const savedProfile = localStorage.getItem("d10_user_profile");
       if (savedProfile) {
@@ -421,6 +712,223 @@ export default function IChatPage() {
       // Bỏ qua nếu URL không hợp lệ
     }
   }, []);
+
+  // Tự động đồng bộ lịch sử cuộc trò chuyện hiện tại vào danh sách sessions
+  useEffect(() => {
+    if (!hydratedRef.current || !activeSessionId) return;
+    setSessions((prev) => {
+      const firstUser = messages.find((m) => m.sender === "user");
+      const autoTitle = firstUser
+        ? firstUser.text.replace(/\s+/g, " ").trim().slice(0, 42)
+        : "Cuộc trò chuyện mới";
+      const exists = prev.some((s) => s.id === activeSessionId);
+      const next = exists
+        ? prev.map((s) =>
+            s.id === activeSessionId
+              ? {
+                  ...s,
+                  title:
+                    s.title === "Cuộc trò chuyện mới" && autoTitle
+                      ? autoTitle
+                      : s.title,
+                  subject: selectedSubject,
+                  grade: selectedGrade,
+                  updatedAt: Date.now(),
+                  messages,
+                }
+              : s
+          )
+        : [
+            {
+              id: activeSessionId,
+              title: autoTitle,
+              subject: selectedSubject,
+              grade: selectedGrade,
+              updatedAt: Date.now(),
+              messages,
+            },
+            ...prev,
+          ];
+      saveSessions(next);
+      return next;
+    });
+  }, [messages, activeSessionId, selectedSubject, selectedGrade]);
+
+  // Phím tắt Ctrl+U mở nhanh hộp chọn tệp/ảnh giống ChatGPT
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "u") {
+        e.preventDefault();
+        fileInputRef.current?.click();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const addLibraryItem = (item: LibraryItem) => {
+    setLibrary((prev) => {
+      const next = [item, ...prev.filter((x) => x.id !== item.id)].slice(0, 24);
+      saveLibrary(next);
+      return next;
+    });
+  };
+
+  const handleNewChat = () => {
+    const freshId = createSessionId();
+    const freshSess: ChatSession = {
+      id: freshId,
+      title: "Cuộc trò chuyện mới",
+      subject: selectedSubject,
+      grade: selectedGrade,
+      updatedAt: Date.now(),
+      messages: [WELCOME_MESSAGE],
+    };
+    setSessions((prev) => {
+      const next = [freshSess, ...prev];
+      saveSessions(next);
+      return next;
+    });
+    setActiveSessionId(freshId);
+    setMessages([WELCOME_MESSAGE]);
+    setAttachments([]);
+    setAttachNotice("");
+    setCanvasDoc(null);
+  };
+
+  const handleSelectSession = (id: string) => {
+    const target = sessions.find((s) => s.id === id);
+    if (!target) return;
+    setActiveSessionId(target.id);
+    setMessages(target.messages.length > 0 ? target.messages : [WELCOME_MESSAGE]);
+    setSelectedSubject(target.subject || "auto");
+    setSelectedGrade(target.grade || "Lớp 9");
+    setAttachments([]);
+    setAttachNotice("");
+    if (typeof window !== "undefined" && window.innerWidth < 1024) {
+      setSidebarOpen(false);
+    }
+  };
+
+  const handleDeleteSession = (id: string) => {
+    setSessions((prev) => {
+      const remaining = prev.filter((s) => s.id !== id);
+      if (id === activeSessionId) {
+        if (remaining[0]) {
+          setActiveSessionId(remaining[0].id);
+          setMessages(
+            remaining[0].messages.length > 0
+              ? remaining[0].messages
+              : [WELCOME_MESSAGE]
+          );
+        } else {
+          const freshId = createSessionId();
+          const freshSess: ChatSession = {
+            id: freshId,
+            title: "Cuộc trò chuyện mới",
+            subject: selectedSubject,
+            grade: selectedGrade,
+            updatedAt: Date.now(),
+            messages: [WELCOME_MESSAGE],
+          };
+          setActiveSessionId(freshId);
+          setMessages([WELCOME_MESSAGE]);
+          saveSessions([freshSess]);
+          return [freshSess];
+        }
+      }
+      saveSessions(remaining);
+      return remaining;
+    });
+  };
+
+  const handleTogglePinSession = (id: string) => {
+    setSessions((prev) => {
+      const next = prev.map((s) =>
+        s.id === id ? { ...s, pinned: !s.pinned } : s
+      );
+      saveSessions(next);
+      return next;
+    });
+  };
+
+  const handleAttachPreparedItem = (item: IChatAttachment) => {
+    setAttachNotice("");
+    setAttachments((prev) => {
+      if (prev.length >= MAX_ATTACHMENTS_PER_MSG) {
+        setAttachNotice(`Tối đa ${MAX_ATTACHMENTS_PER_MSG} tệp/ảnh mỗi lượt gửi.`);
+        return prev;
+      }
+      return [...prev, item];
+    });
+    if (activeTool === "image") setActiveTool("none");
+    if (item.kind === "image" && item.previewUrl && item.id.startsWith("sketch-")) {
+      addLibraryItem({
+        id: item.id,
+        kind: "sketch",
+        title: `Phác thảo: ${item.name}`,
+        createdAt: Date.now(),
+        previewUrl: item.previewUrl,
+      });
+    }
+  };
+
+  const handleAttachNotebook = (nb: NotebookItem) => {
+    const content = `Sổ ghi chú: ${nb.title} (${nb.subject})\n\n${nb.content}`;
+    handleAttachPreparedItem({
+      id: `nb-att-${Date.now()}`,
+      kind: "text",
+      name: `Sổ: ${nb.title.slice(0, 32)}.txt`,
+      mimeType: "text/plain",
+      sizeBytes: new Blob([content]).size,
+      textContent: content,
+    });
+  };
+
+  const handleToggleVoice = () => {
+    if (isListening) {
+      speechRecRef.current?.stop();
+      setIsListening(false);
+      return;
+    }
+    type BrowserSpeechRec = {
+      lang: string;
+      interimResults: boolean;
+      continuous: boolean;
+      onresult: ((ev: { results: ArrayLike<{ 0?: { transcript?: string } }> }) => void) | null;
+      onerror: (() => void) | null;
+      onend: (() => void) | null;
+      start: () => void;
+      stop: () => void;
+    };
+    const w = window as unknown as {
+      SpeechRecognition?: new () => BrowserSpeechRec;
+      webkitSpeechRecognition?: new () => BrowserSpeechRec;
+    };
+    const SpeechCtor = w.SpeechRecognition || w.webkitSpeechRecognition;
+    if (!SpeechCtor) {
+      setAttachNotice("Trình duyệt hiện tại chưa hỗ trợ nhập giọng nói (hãy dùng Chrome hoặc Edge).");
+      return;
+    }
+    const rec = new SpeechCtor();
+    rec.lang = "vi-VN";
+    rec.interimResults = false;
+    rec.continuous = false;
+    rec.onresult = (ev) => {
+      let transcript = "";
+      for (let i = 0; i < ev.results.length; i++) {
+        transcript += ev.results[i]?.[0]?.transcript || "";
+      }
+      if (transcript.trim()) {
+        setInput((prev) => (prev ? `${prev} ${transcript.trim()}` : transcript.trim()));
+      }
+    };
+    rec.onerror = () => setIsListening(false);
+    rec.onend = () => setIsListening(false);
+    speechRecRef.current = rec;
+    setIsListening(true);
+    rec.start();
+  };
 
   // Lấy danh sách gợi ý nhanh động theo đúng tọa độ [Môn học x Khối lớp]
   const getActiveQuickPrompts = (): string[] => {
@@ -1633,7 +2141,7 @@ export default function IChatPage() {
     if (added.length > 0) {
       setAttachments((prev) => [...prev, ...added].slice(0, MAX_ATTACHMENTS_PER_MSG));
       // Khi đính kèm ảnh/tài liệu để hỏi đáp, tự tắt chế độ tạo ảnh mới để ưu tiên phân tích tệp
-      setImageMode(false);
+      setActiveTool((cur) => (cur === "image" ? "none" : cur));
     }
     if (errors.length > 0) {
       setAttachNotice(errors[0]!);
@@ -1670,7 +2178,12 @@ export default function IChatPage() {
       setAttachNotice("");
     }
     const activeSubjLabel =
-      SUBJECT_NODES.find((s) => s.id === selectedSubject)?.label || "🌐 Tự động";
+      SUBJECT_NODES.find((s) => s.id === selectedSubject)?.label || "Tự động";
+    const toolMeta = activeTool !== "none" ? TOOL_CHIP_META[activeTool] : null;
+    const recentHistory = messages
+      .slice(-6)
+      .filter((m) => m.text !== WELCOME_MESSAGE.text)
+      .map((m) => ({ sender: m.sender, text: m.text }));
 
     setMessages((prev) => [
       ...prev,
@@ -1683,7 +2196,9 @@ export default function IChatPage() {
           activeSubjLabel +
           " • " +
           selectedGrade +
-          (pendingFiles.length > 0 ? ` • 📎 ${pendingFiles.length} tệp` : ""),
+          (toolMeta ? ` • ${toolMeta.label}` : "") +
+          (thinkingMode ? " • Suy luận sâu" : "") +
+          (pendingFiles.length > 0 ? ` • ${pendingFiles.length} tệp` : ""),
         attachments:
           pendingFiles.length > 0
             ? pendingFiles.map((a) => ({
@@ -1698,7 +2213,9 @@ export default function IChatPage() {
     ]);
 
     const wantsImage =
-      pendingFiles.length === 0 && (imageMode || isImageGenerationIntent(userMsg));
+      pendingFiles.length === 0 &&
+      (activeTool === "image" ||
+        (activeTool === "none" && isImageGenerationIntent(userMsg)));
 
     if (wantsImage) {
       setLoading(true);
@@ -1727,6 +2244,13 @@ export default function IChatPage() {
         };
         const elapsed = Math.round(performance.now() - startTime);
         if (data.ok && data.imageDataUrl) {
+          addLibraryItem({
+            id: `img-${Date.now()}`,
+            kind: "image",
+            title: userMsg.slice(0, 60),
+            createdAt: Date.now(),
+            previewUrl: data.imageDataUrl,
+          });
           setMessages((prev) => [
             ...prev,
             {
@@ -1766,20 +2290,24 @@ export default function IChatPage() {
       return;
     }
 
-    // Kiểm tra Bộ nhớ đệm Lượng tử ngay trên trình duyệt (0ms — bỏ qua khi có tệp đính kèm)
+    // Kiểm tra Bộ nhớ đệm Lượng tử ngay trên trình duyệt (0ms — bỏ qua khi có tệp, công cụ đặc biệt hoặc lịch sử nối tiếp)
     const clientCacheKey =
       selectedSubject + "|" + selectedGrade + "|" + selectedModel + "|" + userMsg.toLowerCase();
-    const cachedHit =
-      pendingFiles.length === 0
-        ? localQuantumCacheRef.current.get(clientCacheKey)
-        : undefined;
+    const canUseClientCache =
+      pendingFiles.length === 0 &&
+      activeTool === "none" &&
+      !thinkingMode &&
+      recentHistory.length === 0;
+    const cachedHit = canUseClientCache
+      ? localQuantumCacheRef.current.get(clientCacheKey)
+      : undefined;
     if (cachedHit) {
       setMessages((prev) => [
         ...prev,
         {
           sender: "ai",
           text: cachedHit.reply,
-          nodeInfo: cachedHit.nodeInfo + " • ⚡ Cache Lượng Tử",
+          nodeInfo: cachedHit.nodeInfo + " • Cache Lượng Tử",
           latencyMs: 5,
           generativeBlocks: cachedHit.generativeBlocks,
         },
@@ -1791,11 +2319,26 @@ export default function IChatPage() {
     setLoadingLabel(
       pendingFiles.length > 0
         ? `Đang đọc & phân tích ${pendingFiles.length} ảnh/tệp đính kèm bằng Gemini Multimodal...`
-        : ""
+        : activeTool === "web_search"
+          ? "Đang tìm kiếm thông tin mới nhất trên Google..."
+          : activeTool === "deep_research"
+            ? "Đang thực hiện Deep Research đa chiều & tổng hợp báo cáo..."
+            : activeTool === "canvas"
+              ? "Đang soạn thảo tài liệu/mã nguồn cho khung Canvas..."
+              : activeTool === "guided_learning"
+                ? "Gia sư đang chuẩn bị câu hỏi dẫn dắt từng bước..."
+                : activeTool === "music"
+                  ? "Đang sáng tác giai điệu & hòa âm cho bộ tổng hợp Web Audio..."
+                  : activeTool === "video"
+                    ? "Bước 1/2: Đang lên kịch bản 3 cảnh video..."
+                    : thinkingMode
+                      ? "Đang suy luận sâu với Gemini 4 Carbon (Think)..."
+                      : ""
     );
     const startTime = performance.now();
 
     try {
+      const apiToolMode = activeTool === "image" ? "none" : activeTool;
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -1803,7 +2346,11 @@ export default function IChatPage() {
           message: userMsg,
           grade: selectedGrade,
           subject: selectedSubject,
-          model: selectedModel,
+          model: thinkingMode ? "gemini-4-carbon" : selectedModel,
+          toolMode: apiToolMode,
+          thinkingMode,
+          personalMemory: memory,
+          history: recentHistory,
           attachments:
             pendingFiles.length > 0
               ? pendingFiles.map((a) => ({
@@ -1817,7 +2364,6 @@ export default function IChatPage() {
         }),
       });
       const data = await res.json();
-      const elapsed = Math.round(performance.now() - startTime);
 
       if (data.reply) {
         const blocks: GenerativeBlock[] | undefined = Array.isArray(
@@ -1825,12 +2371,72 @@ export default function IChatPage() {
         )
           ? data.generativeBlocks
           : undefined;
+        let finalText: string = data.reply;
+        let musicSpec: MusicSpec | undefined;
+        let videoStoryboard: VideoStoryboard | undefined;
+        let generatedCanvas: CanvasDocument | undefined;
+
+        if (activeTool === "music" || /```music\b/i.test(finalText)) {
+          const parsedMusic = extractMusicSpec(finalText, userMsg);
+          finalText = parsedMusic.cleanText;
+          musicSpec = parsedMusic.spec;
+        } else if (activeTool === "video" || /```video\b/i.test(finalText)) {
+          const parsedVideo = extractVideoStoryboard(finalText, userMsg);
+          finalText = parsedVideo.cleanText;
+          videoStoryboard = parsedVideo.storyboard;
+          // Sinh khung hình AI thực tế cho 3 cảnh bằng FLUX.1-schnell (ZeroGPU 0đ)
+          const updatedScenes = [...videoStoryboard.scenes];
+          for (let sIdx = 0; sIdx < updatedScenes.length; sIdx++) {
+            const scene = updatedScenes[sIdx]!;
+            setLoadingLabel(
+              `Bước 2/2: Đang vẽ khung hình AI cảnh ${sIdx + 1}/${updatedScenes.length}...`
+            );
+            try {
+              const imgRes = await fetch("/api/design-ai/vision", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  task: "text-to-image",
+                  prompt: scene.imagePrompt,
+                  aspectRatio: videoStoryboard.aspectRatio,
+                }),
+              });
+              const imgJson = (await imgRes.json()) as {
+                ok?: boolean;
+                imageDataUrl?: string;
+              };
+              if (imgJson.ok && imgJson.imageDataUrl) {
+                updatedScenes[sIdx] = { ...scene, imageUrl: imgJson.imageDataUrl };
+              }
+            } catch {
+              // Giữ khung gradient đẹp nếu cảnh đó lỗi mạng
+            }
+          }
+          videoStoryboard = { ...videoStoryboard, scenes: updatedScenes };
+        } else if (
+          activeTool === "canvas" ||
+          activeTool === "deep_research"
+        ) {
+          generatedCanvas = buildCanvasDocFromReply(finalText, userMsg);
+          setCanvasDoc(generatedCanvas);
+          addLibraryItem({
+            id: generatedCanvas.id,
+            kind: "canvas",
+            title: generatedCanvas.title,
+            createdAt: Date.now(),
+            content: generatedCanvas.content,
+            docKind: generatedCanvas.kind,
+          });
+        }
+
+        const elapsed = Math.round(performance.now() - startTime);
         const nodeBadge =
           (activeSubjLabel + " • " + selectedGrade) +
+          (toolMeta ? " • " + toolMeta.label : "") +
           (data.usedModel ? " • " + data.usedModel : "");
-        if (pendingFiles.length === 0) {
+        if (canUseClientCache) {
           localQuantumCacheRef.current.set(clientCacheKey, {
-            reply: data.reply,
+            reply: finalText,
             nodeInfo: nodeBadge,
             generativeBlocks: blocks,
           });
@@ -1839,10 +2445,14 @@ export default function IChatPage() {
           ...prev,
           {
             sender: "ai",
-            text: data.reply,
+            text: finalText,
             nodeInfo: nodeBadge,
             latencyMs: elapsed,
             generativeBlocks: blocks,
+            musicSpec,
+            videoStoryboard,
+            canvasDoc: generatedCanvas,
+            toolBadge: toolMeta?.label,
           },
         ]);
       } else {
@@ -1861,15 +2471,36 @@ export default function IChatPage() {
       ]);
     } finally {
       setLoading(false);
+      setLoadingLabel("");
     }
   };
 
   const activePrompts = getActiveQuickPrompts();
   const currentSubjObj =
     SUBJECT_NODES.find((s) => s.id === selectedSubject) || SUBJECT_NODES[0];
+  const activeChip = activeTool !== "none" ? TOOL_CHIP_META[activeTool] : null;
+
+  const renderToolIcon = (tool: Exclude<IChatToolMode, "none">) => {
+    switch (tool) {
+      case "web_search":
+        return <Globe className="w-3.5 h-3.5" />;
+      case "image":
+        return <ImageIcon className="w-3.5 h-3.5" />;
+      case "video":
+        return <Video className="w-3.5 h-3.5" />;
+      case "music":
+        return <Music className="w-3.5 h-3.5" />;
+      case "canvas":
+        return <FileCode2 className="w-3.5 h-3.5" />;
+      case "deep_research":
+        return <Sparkles className="w-3.5 h-3.5" />;
+      case "guided_learning":
+        return <GraduationCap className="w-3.5 h-3.5" />;
+    }
+  };
 
   return (
-    <div className="min-h-screen bg-[#f5f7fa] font-sans py-4 px-3 md:px-4 flex justify-center">
+    <div className="min-h-screen bg-[#f5f7fa] font-sans py-3 px-2 md:px-4 flex justify-center">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: ICHAT_JSON_LD }}
@@ -1890,12 +2521,12 @@ export default function IChatPage() {
           }
         }}
         className={
-          "w-full max-w-5xl bg-white rounded-xl shadow-md border flex flex-col h-[84vh] relative transition " +
+          "w-full max-w-[1440px] bg-white rounded-2xl shadow-md border flex h-[86vh] overflow-hidden relative transition " +
           (isDraggingOver ? "border-[#0072bc] ring-4 ring-sky-200" : "border-slate-200")
         }
       >
         {isDraggingOver && (
-          <div className="pointer-events-none absolute inset-0 z-40 rounded-xl bg-sky-50/90 border-2 border-dashed border-[#0072bc] flex flex-col items-center justify-center gap-2 text-[#005896]">
+          <div className="pointer-events-none absolute inset-0 z-50 rounded-2xl bg-sky-50/92 border-2 border-dashed border-[#0072bc] flex flex-col items-center justify-center gap-2 text-[#005896]">
             <Paperclip className="w-10 h-10" />
             <p className="font-extrabold text-base">
               Thả ảnh, PDF, Word (.docx), Excel (.xlsx) hoặc file vào đây
@@ -1905,383 +2536,623 @@ export default function IChatPage() {
             </p>
           </div>
         )}
-        {/* HEADER ĐỒNG BỘ THƯƠNG HIỆU ĐIỂM 10+ */}
-        <div className="bg-gradient-to-r from-[#005896] via-[#0072bc] to-[#0284c7] p-3.5 md:p-4 text-white rounded-t-xl flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-white text-[#0072bc] rounded-lg flex items-center justify-center font-black text-lg shadow-xs shrink-0">
-              10<sup className="text-xs -top-1.5">+</sup>
-            </div>
-            <div>
-              <h1 className="font-bold text-base md:text-lg leading-tight flex items-center gap-2">
-                <span>iChat — Gia sư AI Điểm 10⁺</span>
-                <span className="hidden sm:inline-block text-[11px] bg-white/15 text-amber-200 border border-white/25 px-2 py-0.5 rounded font-semibold">
-                  SGK Kết nối tri thức
-                </span>
-              </h1>
-              <p className="text-xs text-sky-100 flex items-center gap-1.5 mt-0.5">
-                <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
-                <span>
-                  Tọa độ: <strong className="text-white">{currentSubjObj?.label} • {selectedGrade}</strong>
-                </span>
-              </p>
-            </div>
-          </div>
 
-          {/* BỘ ĐIỀU KHIỂN MENU THẢ: CHỌN KHỐI LỚP & MODEL */}
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center bg-white/15 hover:bg-white/25 border border-white/25 rounded-lg px-3 py-1.5 transition">
-              <span className="text-[11px] text-sky-100 mr-1.5 font-medium">Khối:</span>
+        {/* SIDEBAR TRÁI GIỐNG GEMINI & CHATGPT (Lịch sử, Sổ ghi chú, Thư viện, Trí thông minh cá nhân) */}
+        <IChatSidebar
+          open={sidebarOpen}
+          onClose={() => setSidebarOpen(false)}
+          sessions={sessions}
+          activeSessionId={activeSessionId}
+          onNewChat={handleNewChat}
+          onSelectSession={handleSelectSession}
+          onDeleteSession={handleDeleteSession}
+          onTogglePinSession={handleTogglePinSession}
+          notebooks={notebooks}
+          onOpenNotebooks={() => setActiveModal("notebooks")}
+          onAttachNotebook={handleAttachNotebook}
+          libraryCount={library.length}
+          onOpenLibrary={() => setActiveModal("library")}
+          memory={memory}
+          onOpenMemory={() => setActiveModal("memory")}
+        />
+
+        {/* CỘT TRÒ CHUYỆN CHÍNH */}
+        <div className="flex-1 min-w-0 flex flex-col h-full">
+          {/* HEADER ĐỒNG BỘ THƯƠNG HIỆU ĐIỂM 10+ */}
+          <div className="bg-gradient-to-r from-[#005896] via-[#0072bc] to-[#0284c7] p-3 md:px-4 md:py-3 text-white flex flex-wrap items-center justify-between gap-2.5">
+            <div className="flex items-center gap-2.5">
+              {!sidebarOpen && (
+                <button
+                  type="button"
+                  onClick={() => setSidebarOpen(true)}
+                  title="Mở thanh bên (Lịch sử, Sổ ghi chú, Thư viện)"
+                  className="p-2 rounded-lg bg-white/15 hover:bg-white/25 text-white transition cursor-pointer"
+                >
+                  <PanelLeftOpen className="w-4 h-4" />
+                </button>
+              )}
+              <div className="w-9 h-9 bg-white text-[#0072bc] rounded-lg flex items-center justify-center font-black text-base shadow-xs shrink-0">
+                10<sup className="text-[10px] -top-1.5">+</sup>
+              </div>
+              <div>
+                <h1 className="font-bold text-sm md:text-base leading-tight flex items-center gap-2">
+                  <span>iChat — Gia sư AI Điểm 10⁺</span>
+                  <span className="hidden sm:inline-block text-[10px] bg-white/15 text-amber-200 border border-white/25 px-2 py-0.5 rounded font-semibold">
+                    SGK Kết nối tri thức
+                  </span>
+                </h1>
+                <p className="text-[11px] text-sky-100 flex items-center gap-1.5 mt-0.5">
+                  <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
+                  <span>
+                    Tọa độ: <strong className="text-white">{currentSubjObj?.label} • {selectedGrade}</strong>
+                  </span>
+                </p>
+              </div>
+            </div>
+
+            {/* BỘ ĐIỀU KHIỂN KHỐI LỚP & MODEL */}
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex items-center bg-white/15 hover:bg-white/25 border border-white/25 rounded-lg px-2.5 py-1.5 transition">
+                <span className="text-[11px] text-sky-100 mr-1.5 font-medium">Khối:</span>
+                <select
+                  value={selectedGrade}
+                  onChange={(e) => setSelectedGrade(e.target.value)}
+                  title="Chọn Khối lớp (Lớp 6 đến Lớp 12 hoặc Giáo sư)"
+                  className="bg-transparent text-amber-200 text-xs font-bold focus:outline-none cursor-pointer"
+                >
+                  {GRADE_LIST.map((g) => (
+                    <option key={g} value={g} className="text-slate-900 font-semibold">
+                      {g === "Giáo sư" ? "Giáo sư (Chuyên sâu)" : g}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
               <select
-                value={selectedGrade}
-                onChange={(e) => setSelectedGrade(e.target.value)}
-                title="Chọn Khối lớp (Lớp 6 đến Lớp 12)"
-                className="bg-transparent text-amber-200 text-xs font-bold focus:outline-none cursor-pointer"
+                value={thinkingMode ? "gemini-4-carbon" : selectedModel}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setSelectedModel(val);
+                  setThinkingMode(val === "gemini-4-carbon");
+                }}
+                title="Chọn cấp độ tư duy Gemini"
+                className="bg-[#004a7c] hover:bg-[#003b63] text-white text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-white/25 focus:outline-none cursor-pointer"
               >
-                {GRADE_LIST.map((g) => (
-                  <option key={g} value={g} className="text-slate-900 font-semibold">
-                    {g === "Giáo sư" ? "Giáo sư (Chuyên sâu)" : g}
-                  </option>
-                ))}
+                <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Siêu tốc)</option>
+                <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (Toàn diện)</option>
+                <option value="gemini-4-neon">Gemini 4 Neon (Thông minh nhanh)</option>
+                <option value="gemini-4-carbon">Gemini 4 Carbon (Suy luận sâu)</option>
               </select>
             </div>
-
-            <select
-              value={selectedModel}
-              onChange={(e) => setSelectedModel(e.target.value)}
-              title="Chọn cấp độ tư duy Gemini"
-              className="bg-[#004a7c] hover:bg-[#003b63] text-white text-xs font-semibold px-3 py-1.5 rounded-lg border border-white/25 focus:outline-none cursor-pointer"
-            >
-              <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Siêu tốc)</option>
-              <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (Toàn diện)</option>
-              <option value="gemini-4-neon">Gemini 4 Neon (Thông minh nhanh)</option>
-              <option value="gemini-4-carbon">Gemini 4 Carbon (Suy luận sâu)</option>
-            </select>
           </div>
-        </div>
 
-        {/* THANH NÚT BẤM CHỌN MÔN HỌC */}
-        <div className="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
-          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mr-1 shrink-0">
-            Môn học:
-          </span>
-          {SUBJECT_NODES.map((subj) => {
-            const isActive = selectedSubject === subj.id;
-            return (
+          {/* THANH NÚT BẤM CHỌN MÔN HỌC */}
+          <div className="px-3.5 py-2 bg-slate-50 border-b border-slate-200 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
+            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mr-1 shrink-0">
+              Môn học:
+            </span>
+            {SUBJECT_NODES.map((subj) => {
+              const isActive = selectedSubject === subj.id;
+              return (
+                <button
+                  key={subj.id}
+                  type="button"
+                  onClick={() => setSelectedSubject(subj.id)}
+                  className={
+                    "px-3 py-1 rounded-lg text-xs font-semibold transition-all duration-150 shrink-0 cursor-pointer " +
+                    (isActive
+                      ? "bg-gradient-to-r " +
+                        subj.color +
+                        " text-white shadow-2xs"
+                      : "bg-white text-slate-700 border border-slate-200 hover:border-[#0072bc] hover:text-[#0072bc]")
+                  }
+                >
+                  {subj.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* THANH GỢI Ý NHANH */}
+          <div className="px-3.5 py-1.5 bg-sky-50/70 border-b border-sky-100 flex items-center gap-2 overflow-x-auto whitespace-nowrap">
+            <span className="text-xs font-bold text-[#005896] shrink-0">
+              Gợi ý ({selectedGrade}):
+            </span>
+            {activePrompts.map((prompt, index) => (
               <button
-                key={subj.id}
+                key={index}
                 type="button"
-                onClick={() => setSelectedSubject(subj.id)}
-                className={
-                  "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 shrink-0 cursor-pointer " +
-                  (isActive
-                    ? "bg-gradient-to-r " +
-                      subj.color +
-                      " text-white shadow-2xs"
-                    : "bg-white text-slate-700 border border-slate-200 hover:border-[#0072bc] hover:text-[#0072bc]")
-                }
+                onClick={() => handleSend(prompt)}
+                disabled={loading}
+                className="text-xs bg-white hover:bg-[#0072bc] hover:text-white text-[#005896] border border-sky-200 px-3 py-1 rounded-full transition shrink-0 disabled:opacity-50 cursor-pointer"
               >
-                {subj.label}
+                {prompt}
               </button>
-            );
-          })}
-        </div>
+            ))}
+          </div>
 
-        {/* THANH GỢI Ý NHANH */}
-        <div className="px-3.5 py-2 bg-sky-50/70 border-b border-sky-100 flex items-center gap-2 overflow-x-auto whitespace-nowrap">
-          <span className="text-xs font-bold text-[#005896] shrink-0">
-            Gợi ý ({selectedGrade}):
-          </span>
-          {activePrompts.map((prompt, index) => (
-            <button
-              key={index}
-              type="button"
-              onClick={() => handleSend(prompt)}
-              disabled={loading}
-              className="text-xs bg-white hover:bg-[#0072bc] hover:text-white text-[#005896] border border-sky-200 px-3 py-1 rounded-full transition shrink-0 disabled:opacity-50 cursor-pointer"
-            >
-              {prompt}
-            </button>
-          ))}
-        </div>
-
-        {/* KHU VỰC TIN NHẮN */}
-        <div className="flex-1 p-4 overflow-y-auto space-y-4 bg-gray-50/50">
-          {messages.map((msg, idx) => (
-            <div
-              key={idx}
-              className={
-                "flex flex-col " +
-                (msg.sender === "user" ? "items-end" : "items-start")
-              }
-            >
-              {msg.nodeInfo && (
-                <div className="text-[11px] text-gray-400 mb-1 px-1 flex items-center gap-1.5">
-                  <span>{msg.nodeInfo}</span>
-                  {typeof msg.latencyMs === "number" && (
-                    <span className="text-emerald-600 font-semibold">
-                      • {(msg.latencyMs / 1000).toFixed(2)}s
-                    </span>
-                  )}
-                </div>
-              )}
+          {/* KHU VỰC TIN NHẮN */}
+          <div className="flex-1 p-4 overflow-y-auto space-y-4 bg-gray-50/50">
+            {messages.map((msg, idx) => (
               <div
+                key={idx}
                 className={
-                  "max-w-[88%] rounded-2xl p-4 shadow-sm text-sm md:text-base leading-relaxed " +
-                  (msg.sender === "user"
-                    ? "bg-blue-600 text-white rounded-br-none whitespace-pre-wrap"
-                    : "bg-white text-gray-800 border border-gray-100 rounded-bl-none space-y-2")
+                  "flex flex-col " +
+                  (msg.sender === "user" ? "items-end" : "items-start")
                 }
               >
-                {msg.sender === "user" && msg.attachments && msg.attachments.length > 0 && (
-                  <div className="mb-2 flex flex-wrap gap-2">
-                    {msg.attachments.map((att) =>
-                      att.kind === "image" && att.previewUrl ? (
-                        /* eslint-disable-next-line @next/next/no-img-element */
-                        <img
-                          key={att.id}
-                          src={att.previewUrl}
-                          alt={att.name}
-                          className="max-h-44 max-w-[220px] rounded-lg border border-white/30 object-cover bg-white/10"
-                        />
-                      ) : (
-                        <div
-                          key={att.id}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-white/15 border border-white/25 px-2.5 py-1.5 text-xs text-white"
-                        >
-                          <FileText className="w-3.5 h-3.5 shrink-0" />
-                          <span className="max-w-[180px] truncate font-semibold">
-                            {att.name}
-                          </span>
-                          <span className="text-[10px] text-sky-100">
-                            ({formatFileSize(att.sizeBytes)})
-                          </span>
-                        </div>
-                      )
+                {msg.nodeInfo && (
+                  <div className="text-[11px] text-gray-400 mb-1 px-1 flex items-center gap-1.5">
+                    <span>{msg.nodeInfo}</span>
+                    {typeof msg.latencyMs === "number" && (
+                      <span className="text-emerald-600 font-semibold">
+                        • {(msg.latencyMs / 1000).toFixed(2)}s
+                      </span>
                     )}
                   </div>
                 )}
-                {msg.sender === "user" ? msg.text : formatAIMessage(msg.text)}
-                {msg.sender === "ai" && msg.imageUrl && (
-                  <div className="mt-2 space-y-2">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={msg.imageUrl}
-                      alt={msg.imagePrompt || "Ảnh AI Điểm 10+"}
-                      className="rounded-xl border border-slate-200 shadow-sm max-h-[420px] w-auto object-contain bg-slate-100"
-                    />
-                    <div className="flex flex-wrap items-center gap-2">
-                      <a
-                        href={msg.imageUrl}
-                        download={`ichat-ai-${idx + 1}.webp`}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#0072bc] hover:bg-[#005896] text-white text-xs font-bold px-3 py-1.5 transition"
-                      >
-                        <span>Tải ảnh về</span>
-                      </a>
+                <div
+                  className={
+                    "max-w-[90%] rounded-2xl p-4 shadow-sm text-sm md:text-[15px] leading-relaxed " +
+                    (msg.sender === "user"
+                      ? "bg-[#0072bc] text-white rounded-br-none whitespace-pre-wrap"
+                      : "bg-white text-gray-800 border border-gray-100 rounded-bl-none space-y-2")
+                  }
+                >
+                  {msg.sender === "user" && msg.attachments && msg.attachments.length > 0 && (
+                    <div className="mb-2 flex flex-wrap gap-2">
+                      {msg.attachments.map((att) =>
+                        att.kind === "image" && att.previewUrl ? (
+                          /* eslint-disable-next-line @next/next/no-img-element */
+                          <img
+                            key={att.id}
+                            src={att.previewUrl}
+                            alt={att.name}
+                            className="max-h-44 max-w-[220px] rounded-lg border border-white/30 object-cover bg-white/10"
+                          />
+                        ) : (
+                          <div
+                            key={att.id}
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-white/15 border border-white/25 px-2.5 py-1.5 text-xs text-white"
+                          >
+                            <FileText className="w-3.5 h-3.5 shrink-0" />
+                            <span className="max-w-[180px] truncate font-semibold">
+                              {att.name}
+                            </span>
+                            <span className="text-[10px] text-sky-100">
+                              ({formatFileSize(att.sizeBytes)})
+                            </span>
+                          </div>
+                        )
+                      )}
+                    </div>
+                  )}
+                  {msg.sender === "user" ? msg.text : formatAIMessage(msg.text)}
+
+                  {/* Trình phát Nhạc AI (.WAV 0đ) */}
+                  {msg.sender === "ai" && msg.musicSpec && (
+                    <MusicPlayerCard spec={msg.musicSpec} />
+                  )}
+
+                  {/* Trình dựng Video AI (.WebM 0đ) */}
+                  {msg.sender === "ai" && msg.videoStoryboard && (
+                    <VideoStoryboardCard storyboard={msg.videoStoryboard} />
+                  )}
+
+                  {/* Ảnh AI đã tạo */}
+                  {msg.sender === "ai" && msg.imageUrl && (
+                    <div className="mt-2 space-y-2">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={msg.imageUrl}
+                        alt={msg.imagePrompt || "Ảnh AI Điểm 10+"}
+                        className="rounded-xl border border-slate-200 shadow-sm max-h-[420px] w-auto object-contain bg-slate-100"
+                      />
+                      <div className="flex flex-wrap items-center gap-2">
+                        <a
+                          href={msg.imageUrl}
+                          download={`ichat-ai-${idx + 1}.webp`}
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#0072bc] hover:bg-[#005896] text-white text-xs font-bold px-3 py-1.5 transition"
+                        >
+                          <span>Tải ảnh về</span>
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            try {
+                              localStorage.setItem(
+                                "d10_pending_studio_image",
+                                JSON.stringify({
+                                  dataUrl: msg.imageUrl,
+                                  title: (msg.imagePrompt || "Ảnh iChat AI").slice(0, 32),
+                                })
+                              );
+                            } catch {
+                              // bỏ qua nếu quá dung lượng localStorage
+                            }
+                            window.open("/design-studio?from=ichat", "_blank");
+                          }}
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold px-3 py-1.5 transition cursor-pointer"
+                        >
+                          <span>Mở sửa trong Photosop 26 pro</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Nút mở nhanh trong bảng Canvas chia đôi cho tài liệu dài / báo cáo / code */}
+                  {msg.sender === "ai" &&
+                    idx > 0 &&
+                    !msg.imageUrl &&
+                    (msg.canvasDoc || msg.text.length >= 260) && (
+                      <div className="pt-1.5 flex flex-wrap items-center gap-2 border-t border-slate-100">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const doc =
+                              msg.canvasDoc ||
+                              buildCanvasDocFromReply(
+                                msg.text,
+                                `Tài liệu iChat #${idx}`
+                              );
+                            setCanvasDoc(doc);
+                          }}
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 hover:bg-sky-50 hover:text-[#0072bc] text-slate-700 text-[11px] font-bold px-2.5 py-1 transition cursor-pointer"
+                        >
+                          <FileCode2 className="w-3.5 h-3.5" />
+                          <span>Mở trong Canvas</span>
+                        </button>
+                      </div>
+                    )}
+
+                  {msg.sender === "ai" &&
+                    msg.generativeBlocks &&
+                    msg.generativeBlocks.length > 0 && (
+                      <GenerativeCards
+                        blocks={msg.generativeBlocks}
+                        onAskFollowUp={(prompt) => handleSend(prompt)}
+                      />
+                    )}
+                </div>
+              </div>
+            ))}
+
+            {loading && (
+              <div className="flex justify-start">
+                <div className="bg-white border border-blue-100 rounded-2xl p-3.5 text-blue-700 text-sm flex items-center gap-2 shadow-2xs">
+                  <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce"></div>
+                  <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce [animation-delay:0.15s]"></div>
+                  <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce [animation-delay:0.3s]"></div>
+                  <span>
+                    {loadingLabel ? (
+                      <strong>{loadingLabel}</strong>
+                    ) : (
+                      <>
+                        Đang giải tại nút <strong>{currentSubjObj?.label} • {selectedGrade}</strong>...
+                      </>
+                    )}
+                  </span>
+                </div>
+              </div>
+            )}
+            <div ref={messagesEndRef} />
+          </div>
+
+          {/* THANH NHẬP TIN NHẮN KIỂU GEMINI + CHATGPT */}
+          <div className="p-3 md:p-3.5 bg-white border-t border-slate-200 space-y-2">
+            <input
+              ref={fileInputRef}
+              type="file"
+              multiple
+              accept={ICHAT_ACCEPT_TYPES}
+              onChange={(e) => {
+                if (e.target.files && e.target.files.length > 0) {
+                  void handleAddFiles(e.target.files);
+                }
+                e.target.value = "";
+              }}
+              className="hidden"
+            />
+
+            {/* Thanh xem trước ảnh / tệp chờ gửi */}
+            {(attachments.length > 0 || attachNotice) && (
+              <div className="flex flex-wrap items-center gap-2 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
+                {attachments.map((att) => (
+                  <div
+                    key={att.id}
+                    className="relative group flex items-center gap-2 rounded-lg bg-white border border-slate-200 px-2 py-1.5 shadow-2xs pr-7"
+                  >
+                    {att.kind === "image" && att.previewUrl ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={att.previewUrl}
+                        alt={att.name}
+                        className="w-10 h-10 rounded object-cover border border-slate-200 shrink-0"
+                      />
+                    ) : (
+                      <span className="w-9 h-9 rounded bg-sky-50 border border-sky-200 text-[#0072bc] flex items-center justify-center shrink-0">
+                        {att.kind === "pdf" ? (
+                          <span className="text-[10px] font-black">PDF</span>
+                        ) : (
+                          <FileText className="w-4 h-4" />
+                        )}
+                      </span>
+                    )}
+                    <div className="min-w-0 max-w-[150px]">
+                      <p className="text-xs font-semibold text-slate-800 truncate">
+                        {att.name}
+                      </p>
+                      <p className="text-[10px] text-slate-500">
+                        {att.kind === "image"
+                          ? "Ảnh • Vision AI"
+                          : att.kind === "pdf"
+                            ? "PDF • Đọc trực tiếp"
+                            : "Tài liệu"}{" "}
+                        • {formatFileSize(att.sizeBytes)}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setAttachments((prev) => prev.filter((x) => x.id !== att.id))
+                      }
+                      title="Gỡ tệp này"
+                      className="absolute top-1 right-1 w-5 h-5 rounded-full bg-slate-100 hover:bg-rose-500 text-slate-500 hover:text-white flex items-center justify-center transition cursor-pointer"
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                  </div>
+                ))}
+                {attachNotice && (
+                  <span className="text-xs text-amber-700 font-medium">
+                    {attachNotice}
+                  </span>
+                )}
+              </div>
+            )}
+
+            {/* Hộp nhập liệu trung tâm với nút +, Chip công cụ, Think, Micro, Gửi */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleSend();
+              }}
+              className="relative rounded-2xl border border-slate-300 focus-within:border-[#0072bc] focus-within:ring-2 focus-within:ring-sky-100 bg-white px-2.5 py-2 transition shadow-2xs"
+            >
+              {/* Menu + phân tầng kiểu Gemini & ChatGPT */}
+              <IChatToolMenu
+                open={toolMenuOpen}
+                onClose={() => setToolMenuOpen(false)}
+                activeTool={activeTool}
+                thinkingMode={thinkingMode}
+                memoryEnabled={memory.enabled}
+                onUploadFiles={() => fileInputRef.current?.click()}
+                onOpenDriveKnowledge={() => setActiveModal("drive")}
+                onOpenSketch={() => setActiveModal("sketch")}
+                onOpenNotebooks={() => setActiveModal("notebooks")}
+                onOpenCodeImport={() => setActiveModal("code")}
+                onSelectTool={(tool) => setActiveTool(tool)}
+                onToggleThinking={() => setThinkingMode((v) => !v)}
+                onToggleMemory={() => {
+                  setMemory((prev) => {
+                    const next = { ...prev, enabled: !prev.enabled };
+                    savePersonalMemory(next);
+                    return next;
+                  });
+                }}
+              />
+
+              {/* Hàng chip công cụ đang kích hoạt */}
+              {(activeChip || thinkingMode) && (
+                <div className="flex flex-wrap items-center gap-1.5 pb-1.5 px-1">
+                  {activeChip && activeTool !== "none" && (
+                    <span
+                      className={
+                        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-bold " +
+                        activeChip.className
+                      }
+                    >
+                      {renderToolIcon(activeTool)}
+                      <span>{activeChip.label}</span>
                       <button
                         type="button"
-                        onClick={() => {
-                          try {
-                            localStorage.setItem(
-                              "d10_pending_studio_image",
-                              JSON.stringify({
-                                dataUrl: msg.imageUrl,
-                                title: (msg.imagePrompt || "Ảnh iChat AI").slice(0, 32),
-                              })
-                            );
-                          } catch {
-                            // bỏ qua nếu quá dung lượng localStorage
-                          }
-                          window.open("/design-studio?from=ichat", "_blank");
-                        }}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold px-3 py-1.5 transition cursor-pointer"
+                        onClick={() => setActiveTool("none")}
+                        title="Tắt chế độ này"
+                        className="hover:opacity-70 cursor-pointer"
                       >
-                        <span>Mở sửa trong Photosop 26 pro</span>
+                        <X className="w-3 h-3" />
                       </button>
-                    </div>
-                  </div>
-                )}
-                {msg.sender === "ai" &&
-                  msg.generativeBlocks &&
-                  msg.generativeBlocks.length > 0 && (
-                    <GenerativeCards
-                      blocks={msg.generativeBlocks}
-                      onAskFollowUp={(prompt) => handleSend(prompt)}
-                    />
-                  )}
-              </div>
-            </div>
-          ))}
-
-          {loading && (
-            <div className="flex justify-start">
-              <div className="bg-white border border-blue-100 rounded-2xl p-4 text-blue-700 text-sm flex items-center gap-2 shadow-2xs">
-                <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce"></div>
-                <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce [animation-delay:0.15s]"></div>
-                <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce [animation-delay:0.3s]"></div>
-                <span>
-                  {loadingLabel ? (
-                    <strong>{loadingLabel}</strong>
-                  ) : (
-                    <>
-                      Đang giải tại nút <strong>{currentSubjObj?.label} • {selectedGrade}</strong>...
-                    </>
-                  )}
-                </span>
-              </div>
-            </div>
-          )}
-          <div ref={messagesEndRef} />
-        </div>
-
-        {/* BẢNG NHẬP TIN NHẮN (HỖ TRỢ UPLOAD ẢNH/TỆP · DÁN CTRL+V · KÉO-THẢ · TẠO ẢNH AI) */}
-        <div className="p-3.5 md:p-4 bg-white border-t border-gray-100 rounded-b-2xl space-y-2">
-          <input
-            ref={fileInputRef}
-            type="file"
-            multiple
-            accept={ICHAT_ACCEPT_TYPES}
-            onChange={(e) => {
-              if (e.target.files && e.target.files.length > 0) {
-                void handleAddFiles(e.target.files);
-              }
-              e.target.value = "";
-            }}
-            className="hidden"
-          />
-
-          {/* Thanh xem trước ảnh / tệp chờ gửi */}
-          {(attachments.length > 0 || attachNotice) && (
-            <div className="flex flex-wrap items-center gap-2 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
-              {attachments.map((att) => (
-                <div
-                  key={att.id}
-                  className="relative group flex items-center gap-2 rounded-lg bg-white border border-slate-200 px-2 py-1.5 shadow-2xs pr-7"
-                >
-                  {att.kind === "image" && att.previewUrl ? (
-                    /* eslint-disable-next-line @next/next/no-img-element */
-                    <img
-                      src={att.previewUrl}
-                      alt={att.name}
-                      className="w-11 h-11 rounded object-cover border border-slate-200 shrink-0"
-                    />
-                  ) : (
-                    <span className="w-9 h-9 rounded bg-sky-50 border border-sky-200 text-[#0072bc] flex items-center justify-center shrink-0">
-                      {att.kind === "pdf" ? (
-                        <span className="text-[10px] font-black">PDF</span>
-                      ) : (
-                        <FileText className="w-4 h-4" />
-                      )}
                     </span>
                   )}
-                  <div className="min-w-0 max-w-[150px]">
-                    <p className="text-xs font-semibold text-slate-800 truncate">
-                      {att.name}
-                    </p>
-                    <p className="text-[10px] text-slate-500">
-                      {att.kind === "image"
-                        ? "Ảnh • Vision AI"
-                        : att.kind === "pdf"
-                          ? "PDF • Đọc trực tiếp"
-                          : "Văn bản"}{" "}
-                      • {formatFileSize(att.sizeBytes)}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setAttachments((prev) => prev.filter((x) => x.id !== att.id))
-                    }
-                    title="Gỡ tệp này"
-                    className="absolute top-1 right-1 w-5 h-5 rounded-full bg-slate-100 hover:bg-rose-500 text-slate-500 hover:text-white flex items-center justify-center transition cursor-pointer"
-                  >
-                    <X className="w-3 h-3" />
-                  </button>
+                  {thinkingMode && (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 text-amber-800 px-2.5 py-0.5 text-[11px] font-bold">
+                      <Brain className="w-3.5 h-3.5" />
+                      <span>Suy luận sâu (Think)</span>
+                      <button
+                        type="button"
+                        onClick={() => setThinkingMode(false)}
+                        title="Tắt Suy luận sâu"
+                        className="hover:opacity-70 cursor-pointer"
+                      >
+                        <X className="w-3 h-3" />
+                      </button>
+                    </span>
+                  )}
                 </div>
-              ))}
-              {attachNotice && (
-                <span className="text-xs text-amber-700 font-medium">
-                  {attachNotice}
-                </span>
               )}
-            </div>
-          )}
 
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              handleSend();
-            }}
-            className="flex items-center gap-2"
-          >
-            <button
-              type="button"
-              disabled={loading}
-              onClick={() => fileInputRef.current?.click()}
-              title="Tải ảnh bài tập, PDF, Word (.docx), Excel (.xlsx), TXT, LaTeX, mã nguồn (chọn nhiều tệp bằng Shift/Ctrl)"
-              className="inline-flex items-center gap-1.5 px-3 py-3 rounded-xl text-xs font-bold border border-slate-300 bg-slate-50 text-slate-700 hover:border-[#0072bc] hover:text-[#0072bc] disabled:opacity-50 transition shrink-0 cursor-pointer"
-            >
-              <Paperclip className="w-4 h-4" />
-              <span className="hidden sm:inline">Đính kèm</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setImageMode((v) => !v)}
-              title="Bật chế độ Tạo ảnh AI (FLUX.1-schnell ZeroGPU 0đ)"
-              className={
-                "inline-flex items-center gap-1.5 px-3 py-3 rounded-xl text-xs font-bold border transition shrink-0 cursor-pointer " +
-                (imageMode
-                  ? "bg-teal-600 border-teal-600 text-white shadow-sm"
-                  : "bg-slate-50 border-slate-300 text-slate-700 hover:border-teal-500 hover:text-teal-700")
-              }
-            >
-              <ImageIcon className="w-4 h-4" />
-              <span className="hidden md:inline">
-                {imageMode ? "Đang bật: Tạo ảnh AI" : "Tạo ảnh AI"}
-              </span>
-            </button>
-            <input
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onPaste={handlePaste}
-              placeholder={
-                attachments.length > 0
-                  ? "Nhập yêu cầu phân tích / giải bài tập từ ảnh & tệp đính kèm (hoặc bấm Gửi ngay)..."
-                  : imageMode
-                    ? "Mô tả bức ảnh bạn muốn AI vẽ (VD: Cô gái Hàn 18 tuổi ánh sáng studio, Phong cảnh Đà Lạt hoàng hôn)..."
-                    : "Nhập câu hỏi, dán ảnh chụp (Ctrl+V), kéo thả file hoặc gõ 'tạo ảnh...' tại đây..."
-              }
-              className="flex-1 min-w-0 border border-gray-300 rounded-xl px-4 py-3 text-sm md:text-base focus:outline-none focus:border-blue-600 transition"
-            />
-            <button
-              type="submit"
-              disabled={loading || (!input.trim() && attachments.length === 0)}
-              className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold px-5 md:px-6 py-3 rounded-xl transition shadow-md flex items-center justify-center gap-2 shrink-0 cursor-pointer"
-            >
-              <span>Gửi</span>
-              <svg
-                className="w-5 h-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M14 5l7 7m0 0l-7 7m7-7H3"
+              <div className="flex items-end gap-1.5">
+                {/* Nút + mở menu tất cả công cụ */}
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={() => setToolMenuOpen((v) => !v)}
+                  title="Mở menu tải tệp, Kho Tri Thức/Drive, Vẽ phác thảo, Google Search, Tạo ảnh/video/nhạc, Canvas, Deep Research..."
+                  className={
+                    "w-9 h-9 rounded-full flex items-center justify-center transition shrink-0 cursor-pointer " +
+                    (toolMenuOpen
+                      ? "bg-slate-900 text-white rotate-45"
+                      : "bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-[#0072bc]")
+                  }
+                >
+                  <Plus className="w-5 h-5" />
+                </button>
+
+                <textarea
+                  rows={1}
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onPaste={handlePaste}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      handleSend();
+                    }
+                  }}
+                  placeholder={
+                    attachments.length > 0
+                      ? "Nhập yêu cầu phân tích / giải bài tập từ ảnh & tệp đính kèm (hoặc nhấn Enter gửi ngay)..."
+                      : activeChip
+                        ? activeChip.placeholder
+                        : "Hỏi iChat, dán ảnh (Ctrl+V), kéo thả file hoặc bấm nút + để mở đủ công cụ..."
+                  }
+                  className="flex-1 min-w-0 max-h-32 bg-transparent px-2 py-1.5 text-sm md:text-[15px] text-slate-800 focus:outline-none resize-none leading-relaxed"
                 />
-              </svg>
-            </button>
-          </form>
-          <p className="text-[11px] text-slate-400 px-1 flex flex-wrap items-center justify-between gap-1">
-            <span>
-              Hỗ trợ: <strong>Ảnh chụp bài tập</strong> (dán <code>Ctrl+V</code> hoặc tải lên) • <strong>PDF</strong> • <strong>Word (.docx)</strong> • <strong>Excel (.xlsx)</strong> • <strong>CSV / TXT / LaTeX / Code</strong>
-            </span>
-            <span className="text-slate-400">Tối đa 4 tệp/lượt</span>
-          </p>
+
+                {/* Nút Think giống ChatGPT */}
+                <button
+                  type="button"
+                  onClick={() => setThinkingMode((v) => !v)}
+                  title="Bật/tắt Suy luận sâu (Gemini 4 Carbon)"
+                  className={
+                    "hidden sm:inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-bold border transition shrink-0 cursor-pointer " +
+                    (thinkingMode
+                      ? "bg-amber-50 border-amber-400 text-amber-800"
+                      : "bg-white border-slate-200 text-slate-600 hover:border-amber-400 hover:text-amber-700")
+                  }
+                >
+                  <Brain className="w-3.5 h-3.5" />
+                  <span>Think</span>
+                </button>
+
+                {/* Nút Micro nhận diện giọng nói tiếng Việt */}
+                <button
+                  type="button"
+                  onClick={handleToggleVoice}
+                  title={isListening ? "Đang nghe... Bấm để dừng" : "Nhập câu hỏi bằng giọng nói tiếng Việt"}
+                  className={
+                    "w-9 h-9 rounded-full flex items-center justify-center transition shrink-0 cursor-pointer " +
+                    (isListening
+                      ? "bg-rose-500 text-white animate-pulse"
+                      : "text-slate-600 hover:bg-slate-100 hover:text-[#0072bc]")
+                  }
+                >
+                  {isListening ? (
+                    <MicOff className="w-4 h-4" />
+                  ) : (
+                    <Mic className="w-4 h-4" />
+                  )}
+                </button>
+
+                {/* Nút Gửi */}
+                <button
+                  type="submit"
+                  disabled={loading || (!input.trim() && attachments.length === 0)}
+                  className="bg-[#0072bc] hover:bg-[#005896] disabled:opacity-45 text-white font-bold px-4 py-2 rounded-xl transition shadow-xs flex items-center justify-center gap-1.5 shrink-0 cursor-pointer text-xs sm:text-sm"
+                >
+                  <span>Gửi</span>
+                  <svg
+                    className="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M14 5l7 7m0 0l-7 7m7-7H3"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </form>
+
+            <p className="text-[11px] text-slate-400 px-1 flex flex-wrap items-center justify-between gap-1">
+              <span>
+                Bấm <strong>+</strong> hoặc <code>Ctrl+U</code> tải tệp • <code>Ctrl+V</code> dán ảnh • Hỗ trợ <strong>Google Search</strong>, <strong>Canvas</strong>, <strong>Deep Research</strong>, <strong>Sketch</strong>, <strong>Tạo ảnh / Video / Nhạc</strong>
+              </span>
+              <span className="text-slate-400">Tối đa 4 tệp/lượt</span>
+            </p>
+          </div>
         </div>
+
+        {/* BẢNG CANVAS CHIA ĐÔI MÀN HÌNH BÊN PHẢI */}
+        <IChatCanvasPane
+          doc={canvasDoc}
+          onChange={setCanvasDoc}
+          onClose={() => setCanvasDoc(null)}
+          onSaveToLibrary={(doc) =>
+            addLibraryItem({
+              id: doc.id,
+              kind: "canvas",
+              title: doc.title,
+              createdAt: Date.now(),
+              content: doc.content,
+              docKind: doc.kind,
+            })
+          }
+        />
       </div>
+
+      {/* BỘ HỘP THOẠI TIỆN ÍCH (NẠP KHI MỞ) */}
+      <SketchModal
+        open={activeModal === "sketch"}
+        onClose={() => setActiveModal("none")}
+        onAttachSketch={handleAttachPreparedItem}
+      />
+      <CodeImportModal
+        open={activeModal === "code"}
+        onClose={() => setActiveModal("none")}
+        onAttachCode={handleAttachPreparedItem}
+      />
+      <DriveKnowledgeModal
+        open={activeModal === "drive"}
+        onClose={() => setActiveModal("none")}
+        onAttachItem={handleAttachPreparedItem}
+      />
+      <NotebooksModal
+        open={activeModal === "notebooks"}
+        onClose={() => setActiveModal("none")}
+        notebooks={notebooks}
+        onSaveNotebooks={(next) => {
+          setNotebooks(next);
+          saveNotebooks(next);
+        }}
+        onAttachNotebook={handleAttachNotebook}
+      />
+      <PersonalMemoryModal
+        open={activeModal === "memory"}
+        onClose={() => setActiveModal("none")}
+        memory={memory}
+        onSave={(next) => {
+          setMemory(next);
+          savePersonalMemory(next);
+        }}
+      />
+      <LibraryModal
+        open={activeModal === "library"}
+        onClose={() => setActiveModal("none")}
+        items={library}
+        onDeleteItem={(id) => {
+          setLibrary((prev) => {
+            const next = prev.filter((x) => x.id !== id);
+            saveLibrary(next);
+            return next;
+          });
+        }}
+        onOpenCanvasDoc={(doc) => setCanvasDoc(doc)}
+      />
     </div>
   );
 }

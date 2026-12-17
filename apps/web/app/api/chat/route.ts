@@ -15,6 +15,76 @@ interface IncomingAttachment {
   textContent?: string;
 }
 
+type IncomingToolMode =
+  | "none"
+  | "web_search"
+  | "deep_research"
+  | "canvas"
+  | "guided_learning"
+  | "music"
+  | "video";
+
+interface IncomingHistoryItem {
+  sender?: "user" | "ai";
+  text?: string;
+}
+
+interface IncomingPersonalMemory {
+  enabled?: boolean;
+  profile?: string;
+  style?: string;
+}
+
+const TOOL_MODE_PROMPTS: Record<Exclude<IncomingToolMode, "none">, string> = {
+  web_search: [
+    "[CÔNG CỤ ĐANG BẬT: TÌM KIẾM TRÊN GOOGLE (WEB SEARCH)]",
+    "- Hãy sử dụng công cụ Google Search để tra cứu thông tin cập nhật mới nhất và chính xác nhất.",
+    "- Trình bày kết quả súc tích, có mốc thời gian rõ ràng và liệt kê nguồn tham khảo/tên trang uy tín ở cuối câu trả lời.",
+  ].join("\n"),
+  deep_research: [
+    "[CÔNG CỤ ĐANG BẬT: DEEP RESEARCH — NGHIÊN CỨU CHUYÊN SÂU]",
+    "- Bạn là chuyên gia nghiên cứu tổng hợp. Hãy phân tích sâu sắc, đa chiều theo cấu trúc báo cáo học thuật chuẩn mực:",
+    "  ## 1. Tóm tắt điều hành (Executive Summary)",
+    "  ## 2. Bối cảnh & Số liệu cập nhật",
+    "  ## 3. Phân tích chuyên sâu & Bảng so sánh (dùng bảng Markdown | ... |)",
+    "  ## 4. Ứng dụng thực tiễn & Khuyến nghị hành động",
+    "  ## 5. Kết luận & Nguồn tham khảo",
+    "- Sử dụng kết quả tìm kiếm thực tế nếu có, trình bày chặt chẽ, rõ ràng, sẵn sàng để người dùng mở trong khung Canvas.",
+  ].join("\n"),
+  canvas: [
+    "[CÔNG CỤ ĐANG BẬT: CANVAS — SOẠN THẢO & XEM TRƯỚC TRỰC TIẾP]",
+    "- Hãy soạn một tài liệu, bài viết, mã nguồn (HTML/CSS/JS/Python/SQL) hoặc đề bài hoàn chỉnh, bố cục rõ ràng để người dùng chỉnh sửa trực tiếp trong khung Canvas chia đôi màn hình.",
+    "- Nếu người dùng yêu cầu tạo giao diện web / trò chơi nhỏ / biểu đồ tương tác / thiệp / sơ đồ HTML, hãy viết 1 khối ```html hoàn chỉnh (tự chứa CSS & JS) để trình duyệt có thể xem trước trực tiếp ngay lập tức.",
+    "- Nếu là tài liệu/bài văn/kế hoạch/giáo án, trình bày bằng Markdown chuẩn với tiêu đề rõ ràng.",
+  ].join("\n"),
+  guided_learning: [
+    "[CÔNG CỤ ĐANG BẬT: HỌC CÓ HƯỚNG DẪN (GIA SƯ SOCRATIC)]",
+    "- Đóng vai gia sư tận tâm dẫn dắt học sinh tự khám phá lời giải thay vì đưa ngay đáp án cuối cùng.",
+    "- Quy trình mỗi lượt: (1) Xác nhận đúng điểm học sinh đã làm/hỏi; (2) Chia bài toán thành bước nhỏ đầu tiên hoặc gợi ý phương pháp; (3) Kết thúc bằng ĐÚNG 1 câu hỏi gợi mở ngắn gọn để học sinh tự trả lời bước kế tiếp.",
+    "- Nếu học sinh đã giải đúng hoặc chủ động yêu cầu 'cho xem đáp án đầy đủ', lúc đó mới tổng kết lời giải hoàn chỉnh và khen ngợi.",
+  ].join("\n"),
+  music: [
+    "[CÔNG CỤ ĐANG BẬT: TẠO NHẠC AI (WEB AUDIO SYNTHESIZER)]",
+    "- Hãy sáng tác một đoạn giai điệu du dương, hài hòa đúng chủ đề người dùng yêu cầu.",
+    "- BẮT BUỘC xuất một khối mã JSON duy nhất có nhãn ```music theo đúng cấu trúc sau (từ 16 đến 32 nốt nhạc, chỉ dùng tên nốt chuẩn như C4, D4, E4, F4, G4, A4, B4, C5, D5, E5, F#4, Bb4 hoặc REST):",
+    "```music",
+    '{"title":"Tên bản nhạc","style":"piano","bpm":92,"mood":"Êm dịu, tập trung học bài","notes":[{"note":"C4","beats":1,"chord":["C3","E3","G3"]},{"note":"E4","beats":1},{"note":"G4","beats":1},{"note":"C5","beats":1}]}',
+    "```",
+    "- Trường `style` chỉ chọn 1 trong 5 giá trị: `piano`, `lofi`, `chiptune`, `ambient`, `acoustic`.",
+    "- Sau khối ```music, viết thêm 2–3 dòng tiếng Việt mô tả cảm hứng giai điệu và vòng hòa âm.",
+  ].join("\n"),
+  video: [
+    "[CÔNG CỤ ĐANG BẬT: TẠO VIDEO AI (STORYBOARD & CLIP WEBM)]",
+    "- Hãy thiết kế kịch bản video ngắn 3 cảnh thật sinh động theo đúng yêu cầu của người dùng.",
+    "- BẮT BUỘC xuất một khối mã JSON duy nhất có nhãn ```video theo đúng cấu trúc sau:",
+    "```video",
+    '{"title":"Tiêu đề video","aspectRatio":"16:9","scenes":[{"caption":"Phụ đề tiếng Việt ngắn gọn dưới 14 từ","voiceover":"Lời dẫn tiếng Việt 1-2 câu","imagePrompt":"Detailed cinematic English visual prompt for scene 1, 8k photography, natural lighting, no text","durationSec":3.5}]}',
+    "```",
+    "- Mỗi `imagePrompt` phải viết bằng tiếng Anh giàu hình ảnh, không có chữ trên ảnh để mô hình tạo ảnh FLUX vẽ thật đẹp. Số lượng cảnh luôn là 3 cảnh.",
+    "- Sau khối ```video, viết 2 dòng tóm tắt nội dung video.",
+  ].join("\n"),
+};
+
 const DEFAULT_GEMINI_MODEL = "gemini-4-hydrogen";
 const FALLBACK_GEMINI_MODELS = [
   "gemini-4-hydrogen",
@@ -410,8 +480,33 @@ export async function POST(req: Request) {
       subject?: string;
       model?: string;
       attachments?: IncomingAttachment[];
+      toolMode?: IncomingToolMode;
+      thinkingMode?: boolean;
+      personalMemory?: IncomingPersonalMemory;
+      history?: IncomingHistoryItem[];
     };
     const { message, grade, subject, model } = body;
+    const toolMode: IncomingToolMode =
+      body.toolMode && body.toolMode !== "none" ? body.toolMode : "none";
+    const thinkingMode = Boolean(body.thinkingMode);
+    const rawHistory = Array.isArray(body.history)
+      ? body.history.slice(-6).filter((h) => h && typeof h.text === "string" && h.text.trim())
+      : [];
+    const personalMemoryText =
+      body.personalMemory?.enabled &&
+      (body.personalMemory.profile?.trim() || body.personalMemory.style?.trim())
+        ? [
+            "[TRÍ THÔNG MINH CÁ NHÂN — HỒ SƠ NGƯỜI DÙNG]",
+            body.personalMemory.profile?.trim()
+              ? `- Thông tin người dùng: ${body.personalMemory.profile.trim().slice(0, 400)}`
+              : "",
+            body.personalMemory.style?.trim()
+              ? `- Phong cách trả lời ưu tiên: ${body.personalMemory.style.trim().slice(0, 400)}`
+              : "",
+          ]
+            .filter(Boolean)
+            .join("\n")
+        : "";
     const rawAttachments = Array.isArray(body.attachments)
       ? body.attachments.slice(0, 4)
       : [];
@@ -426,13 +521,25 @@ export async function POST(req: Request) {
 
     const activeSubject = detectSubjectNode(cleanMsg, subject, grade);
     const activeGrade = String(grade || "Lớp 9").trim();
-    const requestedModel = normalizeRequestedModel(model);
-    const isRealtimeQuery = !hasAttachments && needsRealtimeWebData(cleanMsg);
+    const requestedModel =
+      thinkingMode || toolMode === "deep_research"
+        ? "gemini-4-carbon"
+        : normalizeRequestedModel(model);
+    const forceWebSearch =
+      toolMode === "web_search" || toolMode === "deep_research";
+    const isRealtimeQuery =
+      forceWebSearch || (!hasAttachments && needsRealtimeWebData(cleanMsg));
+    const bypassCache =
+      isRealtimeQuery ||
+      hasAttachments ||
+      toolMode !== "none" ||
+      rawHistory.length > 0 ||
+      Boolean(personalMemoryText);
 
-    // 1. KIỂM TRA BỘ NHỚ ĐỆM LƯỢNG TỬ (Không dùng cache nếu có tệp đính kèm hoặc câu hỏi thời gian thực)
+    // 1. KIỂM TRA BỘ NHỚ ĐỆM LƯỢNG TỬ (Không dùng cache nếu có tệp đính kèm, công cụ đặc biệt hoặc mạch hội thoại)
     const cacheKey =
       activeSubject + "|" + activeGrade + "|" + requestedModel + "|" + cleanMsg.toLowerCase();
-    if (!isRealtimeQuery && !hasAttachments) {
+    if (!bypassCache) {
       const cachedHit = QUANTUM_CACHE.get(cacheKey);
       if (cachedHit) {
         return NextResponse.json({
@@ -448,10 +555,19 @@ export async function POST(req: Request) {
     // 1.5. ĐỊNH TUYẾN LƯỚI TRI THỨC MMP 2.0 + KIỂM CHỨNG ĐẠI SỐ CAS XÁC ĐỊNH
     const meshSubjectLabel =
       SUBJECT_CODE_TO_MESH_LABEL[activeSubject] || activeSubject;
-    const mesh = resolveQuantumMesh(cleanMsg, meshSubjectLabel, activeGrade);
+    const mesh =
+      toolMode === "music" || toolMode === "video"
+        ? {
+            microPromptAddon: "",
+            generativeBlocks: [] as GenerativeBlock[],
+            matchedNodeIds: [] as string[],
+            casVerification: null,
+          }
+        : resolveQuantumMesh(cleanMsg, meshSubjectLabel, activeGrade);
 
     // 2. TRA CỨU DỮ LIỆU THỜI GIAN THỰC (Chứng khoán / Tin tức mới nhất) NẾU CẦN
-    const realtimeDataBlock = hasAttachments ? "" : await buildRealtimeContext(cleanMsg);
+    const realtimeDataBlock =
+      hasAttachments && !forceWebSearch ? "" : await buildRealtimeContext(cleanMsg);
 
     // 2.5. XỬ LÝ TỆP ĐÍNH KÈM ĐA PHƯƠNG THỨC (Ảnh / PDF / Word / Excel / Văn bản)
     const textAttachmentBlocks: string[] = [];
@@ -497,21 +613,48 @@ export async function POST(req: Request) {
     const gradeKey = Object.keys(GRADE_CONSTRAINTS).find((k) => activeGrade.includes(k)) || "";
     const gradePrompt = gradeKey ? GRADE_CONSTRAINTS[gradeKey] : "TỌA ĐỘ LỚP: " + activeGrade;
 
+    const toolModeAddon =
+      toolMode !== "none" ? TOOL_MODE_PROMPTS[toolMode] : "";
+    const thinkingAddon = thinkingMode
+      ? "[CHẾ ĐỘ SUY LUẬN SÂU (THINK)]: Hãy phân tích kỹ các giả thiết, kiểm tra trường hợp biên và trình bày lập luận chặt chẽ trước khi đưa ra kết luận cuối cùng."
+      : "";
+
     const dynamicQuantumPrompt = [
       CORE_IDENTITY,
       subjectPrompt,
       gradePrompt,
+      personalMemoryText,
+      toolModeAddon,
+      thinkingAddon,
       mesh.microPromptAddon,
       attachmentGuide,
     ]
       .filter((part) => Boolean(part && part.trim()))
       .join("\n\n");
 
+    const historyContext =
+      rawHistory.length > 0
+        ? "[NGỮ CẢNH HỘI THOẠI GẦN ĐÂY]\n" +
+          rawHistory
+            .map(
+              (h) =>
+                `${h.sender === "user" ? "Người dùng" : "iChat AI"}: ${String(
+                  h.text || ""
+                )
+                  .replace(/\s+/g, " ")
+                  .slice(0, 700)}`
+            )
+            .join("\n") +
+          "\n\n"
+        : "";
+
     const userContext =
+      historyContext +
       "[Tọa độ Lưới: " +
       activeGrade +
       " | Môn: " +
       activeSubject.toUpperCase() +
+      (toolMode !== "none" ? " | Công cụ: " + toolMode.toUpperCase() : "") +
       "]\nCâu hỏi: " +
       cleanMsg +
       (textAttachmentBlocks.length > 0
@@ -569,7 +712,7 @@ export async function POST(req: Request) {
     }
 
     const saveToCache = (replyText: string) => {
-      if (isRealtimeQuery || hasAttachments) return;
+      if (bypassCache) return;
       if (QUANTUM_CACHE.size >= MAX_CACHE_SIZE) {
         const firstKey = QUANTUM_CACHE.keys().next().value;
         if (firstKey) QUANTUM_CACHE.delete(firstKey);
@@ -602,9 +745,11 @@ export async function POST(req: Request) {
         for (const modelName of geminiModels) {
           if (keyDead) break;
 
-          // Nếu câu hỏi cần tra cứu web thực tế mà chưa lấy được từ Radar riêng, thử bật công cụ google_search trước
+          // Nếu người dùng bật Tìm kiếm Google / Deep Research hoặc câu hỏi cần tra cứu web thực tế, bật công cụ google_search trước
           const attemptConfigs =
-            isRealtimeQuery && !realtimeDataBlock ? [true, false] : [false];
+            forceWebSearch || (isRealtimeQuery && !realtimeDataBlock)
+              ? [true, false]
+              : [false];
 
           for (const useGoogleSearchTool of attemptConfigs) {
             try {
