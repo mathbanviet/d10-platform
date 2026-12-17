@@ -43,6 +43,7 @@ import {
   TEXT_GRAPHIC_STYLES,
   type BlendMode,
   type ImageLayer,
+  type LayerStyleFx,
   type PathLayer,
   type ShapeLayer,
   type StudioDoc,
@@ -78,6 +79,10 @@ interface StudioRightPanelsProps {
   onDuplicateSelected: () => void;
   onDeleteSelected: () => void;
   onAiRemoveBg: () => void;
+  onSharpenImage?: () => void;
+  sharpening?: boolean;
+  onFlattenDoc?: () => void;
+  onRepeatGrid?: () => void;
   onInsertSvgAsset: (name: string, src: string, w: number, h: number) => void;
   onRunAction: (
     actionId:
@@ -112,6 +117,10 @@ export default function StudioRightPanels({
   onDuplicateSelected,
   onDeleteSelected,
   onAiRemoveBg,
+  onSharpenImage,
+  sharpening = false,
+  onFlattenDoc,
+  onRepeatGrid,
   onInsertSvgAsset,
   onRunAction,
   onAlignSelected,
@@ -370,19 +379,36 @@ export default function StudioRightPanels({
               {/* ---- THUỘC TÍNH ẢNH (PHOTOSHOP ADJUSTMENTS + 3DLUTS + AI) ---- */}
               {selectedLayer.kind === "image" && (
                 <div className="space-y-2.5">
-                  <button
-                    type="button"
-                    disabled={removingBg}
-                    onClick={onAiRemoveBg}
-                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#0072bc] to-violet-600 hover:brightness-110 disabled:opacity-60 text-white font-extrabold py-2 text-xs shadow cursor-pointer"
-                  >
-                    <Wand2 className="w-3.5 h-3.5" />
-                    <span>
-                      {removingBg
-                        ? "Đang tách nền AI..."
-                        : "✨ AI Tách nền 1 chạm (PNG)"}
-                    </span>
-                  </button>
+                  <div className="grid grid-cols-1 gap-1.5">
+                    <button
+                      type="button"
+                      disabled={removingBg}
+                      onClick={onAiRemoveBg}
+                      className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#0072bc] to-violet-600 hover:brightness-110 disabled:opacity-60 text-white font-extrabold py-2 text-xs shadow cursor-pointer"
+                    >
+                      <Wand2 className="w-3.5 h-3.5" />
+                      <span>
+                        {removingBg
+                          ? "Đang tách nền AI..."
+                          : "✨ AI Tách nền 1 chạm (PNG)"}
+                      </span>
+                    </button>
+                    {onSharpenImage && (
+                      <button
+                        type="button"
+                        disabled={sharpening}
+                        onClick={onSharpenImage}
+                        className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#2d2d30] hover:bg-[#3a3a40] border border-[#444] disabled:opacity-60 text-teal-300 font-bold py-1.5 text-[11px] cursor-pointer"
+                      >
+                        <Sparkles className="w-3 h-3" />
+                        <span>
+                          {sharpening
+                            ? "Đang làm sắc nét..."
+                            : "Làm sắc nét ảnh HD (Unsharp Mask)"}
+                        </span>
+                      </button>
+                    )}
+                  </div>
 
                   <div className="grid grid-cols-3 gap-1">
                     <button
@@ -476,7 +502,9 @@ export default function StudioRightPanels({
                         { k: "brightness", lbl: "Exposure / Sáng", min: 30, max: 190, u: "%" },
                         { k: "contrast", lbl: "Levels / Tương phản", min: 30, max: 190, u: "%" },
                         { k: "saturation", lbl: "Bão hòa màu", min: 0, max: 200, u: "%" },
+                        { k: "temperature", lbl: "Nhiệt độ (Lạnh/Ấm)", min: -50, max: 50, u: "" },
                         { k: "hue", lbl: "Hue (Tông màu)", min: -180, max: 180, u: "°" },
+                        { k: "sepia", lbl: "Hoài cổ (Sepia)", min: 0, max: 100, u: "%" },
                         { k: "blur", lbl: "Gaussian Blur", min: 0, max: 16, u: "px" },
                         { k: "vignette", lbl: "Tối góc Vignette", min: 0, max: 90, u: "%" },
                         { k: "borderRadius", lbl: "Bo góc", min: 0, max: 200, u: "px" },
@@ -756,6 +784,170 @@ export default function StudioRightPanels({
                   )}
                 </div>
               )}
+
+              {/* ---- LAYER STYLES (fx — PHOTOSHOP CS6: DROP SHADOW · OUTER GLOW · STROKE FX) ---- */}
+              <div className="space-y-2 rounded-lg bg-[#1e1e1e] p-2 border border-[#333]">
+                <p className="text-[10px] font-extrabold uppercase text-teal-300 flex items-center justify-between">
+                  <span>Hiệu ứng lớp (Layer Styles — fx)</span>
+                  <span className="font-mono text-[9px] text-gray-500">Ps CS6</span>
+                </p>
+
+                {(() => {
+                  const fx: LayerStyleFx = selectedLayer.fx ?? {};
+                  const patchFx = (next: Partial<LayerStyleFx>, label: string) =>
+                    onUpdateSelectedLayer(
+                      { fx: { ...fx, ...next } },
+                      true,
+                      label
+                    );
+                  const patchFxSilent = (next: Partial<LayerStyleFx>) =>
+                    onUpdateSelectedLayer({ fx: { ...fx, ...next } }, false);
+
+                  return (
+                    <div className="space-y-1.5 text-[10px]">
+                      {/* Drop Shadow */}
+                      <div className="flex items-center justify-between gap-1.5">
+                        <label className="inline-flex items-center gap-1.5 cursor-pointer text-gray-200">
+                          <input
+                            type="checkbox"
+                            checked={Boolean(fx.dropShadowEnabled)}
+                            onChange={(e) =>
+                              patchFx(
+                                {
+                                  dropShadowEnabled: e.target.checked,
+                                  dropShadowColor: fx.dropShadowColor || "#000000",
+                                  dropShadowBlur: fx.dropShadowBlur ?? 18,
+                                  dropShadowX: fx.dropShadowX ?? 6,
+                                  dropShadowY: fx.dropShadowY ?? 8,
+                                },
+                                "Bật/Tắt Đổ bóng (Drop Shadow)"
+                              )
+                            }
+                            className="accent-teal-400"
+                          />
+                          <span>Đổ bóng (Drop Shadow)</span>
+                        </label>
+                        {fx.dropShadowEnabled && (
+                          <div className="flex items-center gap-1">
+                            <input
+                              type="color"
+                              value={fx.dropShadowColor || "#000000"}
+                              onChange={(e) =>
+                                patchFxSilent({ dropShadowColor: e.target.value })
+                              }
+                              className="w-5 h-4 bg-transparent border-0 cursor-pointer"
+                            />
+                            <input
+                              type="range"
+                              min={2}
+                              max={45}
+                              value={fx.dropShadowBlur ?? 18}
+                              onChange={(e) =>
+                                patchFxSilent({
+                                  dropShadowBlur: Number(e.target.value),
+                                })
+                              }
+                              className="w-14 accent-teal-400"
+                            />
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Outer Glow */}
+                      <div className="flex items-center justify-between gap-1.5">
+                        <label className="inline-flex items-center gap-1.5 cursor-pointer text-gray-200">
+                          <input
+                            type="checkbox"
+                            checked={Boolean(fx.outerGlowEnabled)}
+                            onChange={(e) =>
+                              patchFx(
+                                {
+                                  outerGlowEnabled: e.target.checked,
+                                  outerGlowColor: fx.outerGlowColor || "#38bdf8",
+                                  outerGlowBlur: fx.outerGlowBlur ?? 22,
+                                },
+                                "Bật/Tắt Phát sáng (Outer Glow)"
+                              )
+                            }
+                            className="accent-teal-400"
+                          />
+                          <span>Phát sáng (Outer Glow)</span>
+                        </label>
+                        {fx.outerGlowEnabled && (
+                          <div className="flex items-center gap-1">
+                            <input
+                              type="color"
+                              value={fx.outerGlowColor || "#38bdf8"}
+                              onChange={(e) =>
+                                patchFxSilent({ outerGlowColor: e.target.value })
+                              }
+                              className="w-5 h-4 bg-transparent border-0 cursor-pointer"
+                            />
+                            <input
+                              type="range"
+                              min={4}
+                              max={50}
+                              value={fx.outerGlowBlur ?? 22}
+                              onChange={(e) =>
+                                patchFxSilent({
+                                  outerGlowBlur: Number(e.target.value),
+                                })
+                              }
+                              className="w-14 accent-teal-400"
+                            />
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Stroke Fx */}
+                      <div className="flex items-center justify-between gap-1.5">
+                        <label className="inline-flex items-center gap-1.5 cursor-pointer text-gray-200">
+                          <input
+                            type="checkbox"
+                            checked={Boolean(fx.strokeFxEnabled)}
+                            onChange={(e) =>
+                              patchFx(
+                                {
+                                  strokeFxEnabled: e.target.checked,
+                                  strokeFxColor: fx.strokeFxColor || "#ffffff",
+                                  strokeFxWidth: fx.strokeFxWidth ?? 4,
+                                },
+                                "Bật/Tắt Viền ngoài (Stroke fx)"
+                              )
+                            }
+                            className="accent-teal-400"
+                          />
+                          <span>Viền ngoài (Stroke fx)</span>
+                        </label>
+                        {fx.strokeFxEnabled && (
+                          <div className="flex items-center gap-1">
+                            <input
+                              type="color"
+                              value={fx.strokeFxColor || "#ffffff"}
+                              onChange={(e) =>
+                                patchFxSilent({ strokeFxColor: e.target.value })
+                              }
+                              className="w-5 h-4 bg-transparent border-0 cursor-pointer"
+                            />
+                            <input
+                              type="range"
+                              min={1}
+                              max={20}
+                              value={fx.strokeFxWidth ?? 4}
+                              onChange={(e) =>
+                                patchFxSilent({
+                                  strokeFxWidth: Number(e.target.value),
+                                })
+                              }
+                              className="w-14 accent-teal-400"
+                            />
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })()}
+              </div>
             </div>
           ))}
 
@@ -920,6 +1112,32 @@ export default function StudioRightPanels({
                   </button>
                 ))}
               </div>
+              {(onRepeatGrid || onFlattenDoc) && (
+                <div className="grid grid-cols-2 gap-1.5 pt-1">
+                  {onRepeatGrid && (
+                    <button
+                      type="button"
+                      disabled={!selectedLayer}
+                      onClick={onRepeatGrid}
+                      className="rounded bg-[#2d2d30] hover:bg-amber-400 hover:text-slate-950 disabled:opacity-35 py-1 text-[10px] font-bold transition cursor-pointer"
+                      title="Nhân bản đối tượng đang chọn thành lưới 2×2 (Illustrator Repeat Grid)"
+                    >
+                      Lưới 2×2 (Ai)
+                    </button>
+                  )}
+                  {onFlattenDoc && (
+                    <button
+                      type="button"
+                      disabled={doc.layers.length < 2}
+                      onClick={onFlattenDoc}
+                      className="rounded bg-[#2d2d30] hover:bg-[#31a8ff] hover:text-[#001e36] disabled:opacity-35 py-1 text-[10px] font-bold transition cursor-pointer"
+                      title="Gộp phẳng tất cả các lớp đang bật thành 1 ảnh PNG (Flatten Image)"
+                    >
+                      Gộp phẳng (Flatten)
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* 2. Kho Biểu tượng Vector (Symbols) */}
@@ -1165,6 +1383,17 @@ export default function StudioRightPanels({
                     <span className="flex-1 truncate text-[11px]">
                       {layer.name}
                     </span>
+
+                    {(layer.fx?.dropShadowEnabled ||
+                      layer.fx?.outerGlowEnabled ||
+                      layer.fx?.strokeFxEnabled) && (
+                      <span
+                        className="text-[9px] font-mono font-black px-1 rounded bg-teal-500/20 text-teal-300 border border-teal-400/30 shrink-0"
+                        title="Đang áp dụng Layer Styles (fx)"
+                      >
+                        fx
+                      </span>
+                    )}
 
                     <button
                       type="button"

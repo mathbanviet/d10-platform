@@ -15,7 +15,27 @@ export type BlendMode =
   | "screen"
   | "overlay"
   | "darken"
-  | "lighten";
+  | "lighten"
+  | "soft-light"
+  | "hard-light"
+  | "color-dodge"
+  | "color-burn"
+  | "difference"
+  | "luminosity";
+
+export interface LayerStyleFx {
+  dropShadowEnabled?: boolean;
+  dropShadowColor?: string;
+  dropShadowBlur?: number;
+  dropShadowX?: number;
+  dropShadowY?: number;
+  outerGlowEnabled?: boolean;
+  outerGlowColor?: string;
+  outerGlowBlur?: number;
+  strokeFxEnabled?: boolean;
+  strokeFxColor?: string;
+  strokeFxWidth?: number;
+}
 
 export type LutPresetId =
   | "none"
@@ -48,6 +68,7 @@ export interface BaseLayer {
   rotation: number; // độ
   opacity: number; // 0..1
   blendMode: BlendMode;
+  fx?: LayerStyleFx;
 }
 
 export interface ImageLayer extends BaseLayer {
@@ -58,6 +79,8 @@ export interface ImageLayer extends BaseLayer {
   saturation: number; // 100 = gốc
   hue: number; // 0 = gốc
   blur: number; // 0..20
+  sepia?: number; // 0..100
+  temperature?: number; // -50..50
   invert?: boolean;
   vignette?: number; // 0..100
   lut: LutPresetId;
@@ -106,6 +129,7 @@ export interface PathLayer extends BaseLayer {
   fill?: string;
   dashed?: boolean;
   isEraser?: boolean;
+  hardness?: number; // 0..100 (cọ mềm Airbrush khi < 100)
 }
 
 export interface StudioHistoryEntry {
@@ -336,8 +360,14 @@ export const BLEND_MODE_OPTIONS: { id: BlendMode; label: string }[] = [
   { id: "multiply", label: "Nhân tối (Multiply)" },
   { id: "screen", label: "Làm sáng (Screen)" },
   { id: "overlay", label: "Phủ tương phản (Overlay)" },
+  { id: "soft-light", label: "Ánh sáng mềm (Soft Light)" },
+  { id: "hard-light", label: "Ánh sáng gắt (Hard Light)" },
   { id: "darken", label: "Giữ tối (Darken)" },
   { id: "lighten", label: "Giữ sáng (Lighten)" },
+  { id: "color-dodge", label: "Tăng sáng (Color Dodge)" },
+  { id: "color-burn", label: "Đốt màu (Color Burn)" },
+  { id: "difference", label: "Tương phản ngược (Difference)" },
+  { id: "luminosity", label: "Độ chói (Luminosity)" },
 ];
 
 export const FONT_FAMILIES = [
@@ -1170,6 +1200,7 @@ function buildImageCssFilter(layer: ImageLayer): string {
   if (layer.contrast !== 100) parts.push(`contrast(${layer.contrast}%)`);
   if (layer.saturation !== 100) parts.push(`saturate(${layer.saturation}%)`);
   if (layer.hue !== 0) parts.push(`hue-rotate(${layer.hue}deg)`);
+  if (layer.sepia && layer.sepia > 0) parts.push(`sepia(${layer.sepia}%)`);
   if (layer.blur > 0) parts.push(`blur(${layer.blur}px)`);
   if (layer.invert) parts.push("invert(1)");
   const lut = LUT_PRESETS.find((l) => l.id === layer.lut);
@@ -1245,218 +1276,324 @@ export async function renderDocToCanvas(
   // 2. Vẽ từng Layer theo thứ tự dưới → trên
   for (const layer of doc.layers) {
     if (!layer.visible) continue;
+    await renderLayerToContext(ctx, layer);
+  }
+}
 
-    ctx.save();
+/** Vẽ 1 Layer độc lập lên CanvasRenderingContext2D (tái sử dụng cho cả Artboard & Export .PSD từng lớp) */
+export async function renderLayerToContext(
+  ctx: CanvasRenderingContext2D,
+  layer: StudioLayer,
+  offset: { dx?: number; dy?: number; skipOpacityAndBlend?: boolean } = {}
+): Promise<void> {
+  const dx = offset.dx ?? 0;
+  const dy = offset.dy ?? 0;
+
+  ctx.save();
+  if (!offset.skipOpacityAndBlend) {
     ctx.globalAlpha = Math.max(0, Math.min(1, layer.opacity));
     ctx.globalCompositeOperation = layer.blendMode;
+  }
 
-    const cx = layer.x + layer.w / 2;
-    const cy = layer.y + layer.h / 2;
-    ctx.translate(cx, cy);
-    if (layer.rotation) {
-      ctx.rotate((layer.rotation * Math.PI) / 180);
-    }
+  // Hiệu ứng lớp Layer Styles (fx: Drop Shadow / Outer Glow chuẩn Photoshop CS6)
+  const fx = layer.fx;
+  if (fx?.outerGlowEnabled) {
+    ctx.shadowColor = fx.outerGlowColor || "#38bdf8";
+    ctx.shadowBlur = fx.outerGlowBlur ?? 20;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+  } else if (fx?.dropShadowEnabled) {
+    ctx.shadowColor = fx.dropShadowColor || "rgba(0,0,0,0.55)";
+    ctx.shadowBlur = fx.dropShadowBlur ?? 16;
+    ctx.shadowOffsetX = fx.dropShadowX ?? 6;
+    ctx.shadowOffsetY = fx.dropShadowY ?? 8;
+  }
 
-    if (layer.kind === "image") {
-      try {
-        const img = await loadStudioImage(layer.src);
-        ctx.save();
-        if (layer.borderRadius > 0) {
-          drawRoundedRectPath(
-            ctx,
-            -layer.w / 2,
-            -layer.h / 2,
-            layer.w,
-            layer.h,
-            layer.borderRadius
-          );
-          ctx.clip();
-        }
-        ctx.scale(layer.flipX ? -1 : 1, layer.flipY ? -1 : 1);
-        ctx.filter = buildImageCssFilter(layer);
-        ctx.drawImage(img, -layer.w / 2, -layer.h / 2, layer.w, layer.h);
-        if (layer.vignette && layer.vignette > 0) {
-          ctx.filter = "none";
-          const vg = ctx.createRadialGradient(
-            0,
-            0,
-            Math.min(layer.w, layer.h) * 0.25,
-            0,
-            0,
-            Math.max(layer.w, layer.h) * 0.72
-          );
-          vg.addColorStop(0, "rgba(0,0,0,0)");
-          vg.addColorStop(
-            1,
-            `rgba(0,0,0,${Math.min(0.85, layer.vignette / 100).toFixed(2)})`
-          );
-          ctx.fillStyle = vg;
-          ctx.fillRect(-layer.w / 2, -layer.h / 2, layer.w, layer.h);
-        }
-        ctx.restore();
-      } catch {
-        ctx.fillStyle = "#334155";
-        ctx.fillRect(-layer.w / 2, -layer.h / 2, layer.w, layer.h);
-      }
-    } else if (layer.kind === "shape") {
+  const cx = layer.x + dx + layer.w / 2;
+  const cy = layer.y + dy + layer.h / 2;
+  ctx.translate(cx, cy);
+  if (layer.rotation) {
+    ctx.rotate((layer.rotation * Math.PI) / 180);
+  }
+
+  if (layer.kind === "image") {
+    try {
+      const img = await loadStudioImage(layer.src);
       ctx.save();
-      if (layer.shadowBlur > 0) {
-        ctx.shadowColor = "rgba(15, 23, 42, 0.32)";
-        ctx.shadowBlur = layer.shadowBlur;
-        ctx.shadowOffsetY = 6;
-      }
-
-      let fillStyle: string | CanvasGradient = layer.fill;
-      if (layer.gradientTo && layer.fill !== "transparent") {
-        const ang = ((layer.gradientAngle ?? 135) * Math.PI) / 180;
-        const dx = Math.cos(ang) * (layer.w / 2);
-        const dy = Math.sin(ang) * (layer.h / 2);
-        const g = ctx.createLinearGradient(-dx, -dy, dx, dy);
-        g.addColorStop(0, layer.fill);
-        g.addColorStop(1, layer.gradientTo);
-        fillStyle = g;
-      }
-
-      const hw = layer.w / 2;
-      const hh = layer.h / 2;
-
-      if (layer.shape === "rect" || layer.shape === "badge") {
+      if (layer.borderRadius > 0) {
         drawRoundedRectPath(
           ctx,
-          -hw,
-          -hh,
+          -layer.w / 2,
+          -layer.h / 2,
           layer.w,
           layer.h,
-          layer.shape === "badge" ? 999 : layer.borderRadius
+          layer.borderRadius
         );
-      } else if (layer.shape === "circle") {
-        ctx.beginPath();
-        ctx.ellipse(0, 0, hw, hh, 0, 0, Math.PI * 2);
-      } else if (layer.shape === "triangle") {
-        ctx.beginPath();
-        ctx.moveTo(0, -hh);
-        ctx.lineTo(hw, hh);
-        ctx.lineTo(-hw, hh);
-        ctx.closePath();
-      } else if (layer.shape === "star") {
-        const r = Math.min(hw, hh);
-        drawStarPath(ctx, 0, 0, r, r * 0.45, 5);
-      } else if (layer.shape === "arrow") {
-        ctx.beginPath();
-        ctx.moveTo(-hw, -hh * 0.35);
-        ctx.lineTo(hw * 0.25, -hh * 0.35);
-        ctx.lineTo(hw * 0.25, -hh);
-        ctx.lineTo(hw, 0);
-        ctx.lineTo(hw * 0.25, hh);
-        ctx.lineTo(hw * 0.25, hh * 0.35);
-        ctx.lineTo(-hw, hh * 0.35);
-        ctx.closePath();
-      } else if (layer.shape === "line") {
-        ctx.beginPath();
-        ctx.moveTo(-hw, 0);
-        ctx.lineTo(hw, 0);
+        ctx.clip();
+      }
+      ctx.scale(layer.flipX ? -1 : 1, layer.flipY ? -1 : 1);
+      ctx.filter = buildImageCssFilter(layer);
+      ctx.drawImage(img, -layer.w / 2, -layer.h / 2, layer.w, layer.h);
+
+      // Cân bằng nhiệt độ màu Ấm/Lạnh (Temperature)
+      if (layer.temperature && layer.temperature !== 0) {
+        ctx.filter = "none";
+        const alpha = Math.min(0.45, Math.abs(layer.temperature) / 120);
+        ctx.fillStyle =
+          layer.temperature > 0
+            ? `rgba(255, 148, 36, ${alpha.toFixed(2)})`
+            : `rgba(56, 165, 255, ${alpha.toFixed(2)})`;
+        ctx.globalCompositeOperation = "soft-light";
+        ctx.fillRect(-layer.w / 2, -layer.h / 2, layer.w, layer.h);
+        ctx.globalCompositeOperation = "source-over";
       }
 
-      if (layer.shape !== "line" && layer.fill !== "transparent") {
-        ctx.fillStyle = fillStyle;
-        ctx.fill();
-      }
-      if (layer.strokeWidth > 0 && layer.strokeColor !== "transparent") {
-        ctx.strokeStyle = layer.strokeColor;
-        ctx.lineWidth = layer.strokeWidth;
-        if (layer.dashed) ctx.setLineDash([12, 8]);
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
-        ctx.stroke();
+      if (layer.vignette && layer.vignette > 0) {
+        ctx.filter = "none";
+        const vg = ctx.createRadialGradient(
+          0,
+          0,
+          Math.min(layer.w, layer.h) * 0.25,
+          0,
+          0,
+          Math.max(layer.w, layer.h) * 0.72
+        );
+        vg.addColorStop(0, "rgba(0,0,0,0)");
+        vg.addColorStop(
+          1,
+          `rgba(0,0,0,${Math.min(0.85, layer.vignette / 100).toFixed(2)})`
+        );
+        ctx.fillStyle = vg;
+        ctx.fillRect(-layer.w / 2, -layer.h / 2, layer.w, layer.h);
       }
       ctx.restore();
-    } else if (layer.kind === "text") {
-      ctx.save();
-      const hw = layer.w / 2;
-      const hh = layer.h / 2;
 
-      if (layer.bgColor && layer.bgColor !== "transparent") {
+      // Stroke Fx viền ngoài lớp ảnh
+      if (fx?.strokeFxEnabled && (fx.strokeFxWidth ?? 0) > 0) {
         ctx.save();
-        if (layer.shadowBlur > 0) {
-          ctx.shadowColor = layer.shadowColor;
-          ctx.shadowBlur = layer.shadowBlur;
-        }
-        drawRoundedRectPath(ctx, -hw, -hh, layer.w, layer.h, layer.borderRadius);
-        ctx.fillStyle = layer.bgColor;
-        ctx.fill();
+        ctx.shadowBlur = 0;
+        drawRoundedRectPath(
+          ctx,
+          -layer.w / 2,
+          -layer.h / 2,
+          layer.w,
+          layer.h,
+          layer.borderRadius
+        );
+        ctx.strokeStyle = fx.strokeFxColor || "#ffffff";
+        ctx.lineWidth = fx.strokeFxWidth ?? 4;
+        ctx.stroke();
         ctx.restore();
       }
+    } catch {
+      ctx.fillStyle = "#334155";
+      ctx.fillRect(-layer.w / 2, -layer.h / 2, layer.w, layer.h);
+    }
+  } else if (layer.kind === "shape") {
+    ctx.save();
+    if (!fx?.dropShadowEnabled && !fx?.outerGlowEnabled && layer.shadowBlur > 0) {
+      ctx.shadowColor = "rgba(15, 23, 42, 0.32)";
+      ctx.shadowBlur = layer.shadowBlur;
+      ctx.shadowOffsetY = 6;
+    }
 
-      ctx.font = `${layer.italic ? "italic " : ""}${layer.bold ? "800 " : "500 "}${layer.fontSize}px ${layer.fontFamily}`;
-      ctx.textAlign = layer.align;
-      ctx.textBaseline = "top";
+    let fillStyle: string | CanvasGradient = layer.fill;
+    if (layer.gradientTo && layer.fill !== "transparent") {
+      const ang = ((layer.gradientAngle ?? 135) * Math.PI) / 180;
+      const gx = Math.cos(ang) * (layer.w / 2);
+      const gy = Math.sin(ang) * (layer.h / 2);
+      const g = ctx.createLinearGradient(-gx, -gy, gx, gy);
+      g.addColorStop(0, layer.fill);
+      g.addColorStop(1, layer.gradientTo);
+      fillStyle = g;
+    }
 
-      const lines = layer.text.split("\n");
-      const lineHeight = layer.fontSize * 1.28;
-      const totalH = lines.length * lineHeight;
-      const startY = -totalH / 2;
-      const textX =
-        layer.align === "left"
-          ? -hw + layer.padding
-          : layer.align === "right"
-            ? hw - layer.padding
-            : 0;
+    const hw = layer.w / 2;
+    const hh = layer.h / 2;
 
-      if (layer.shadowBlur > 0 && layer.shadowColor !== "transparent") {
+    if (layer.shape === "rect" || layer.shape === "badge") {
+      drawRoundedRectPath(
+        ctx,
+        -hw,
+        -hh,
+        layer.w,
+        layer.h,
+        layer.shape === "badge" ? 999 : layer.borderRadius
+      );
+    } else if (layer.shape === "circle") {
+      ctx.beginPath();
+      ctx.ellipse(0, 0, hw, hh, 0, 0, Math.PI * 2);
+    } else if (layer.shape === "triangle") {
+      ctx.beginPath();
+      ctx.moveTo(0, -hh);
+      ctx.lineTo(hw, hh);
+      ctx.lineTo(-hw, hh);
+      ctx.closePath();
+    } else if (layer.shape === "star") {
+      const r = Math.min(hw, hh);
+      drawStarPath(ctx, 0, 0, r, r * 0.45, 5);
+    } else if (layer.shape === "arrow") {
+      ctx.beginPath();
+      ctx.moveTo(-hw, -hh * 0.35);
+      ctx.lineTo(hw * 0.25, -hh * 0.35);
+      ctx.lineTo(hw * 0.25, -hh);
+      ctx.lineTo(hw, 0);
+      ctx.lineTo(hw * 0.25, hh);
+      ctx.lineTo(hw * 0.25, hh * 0.35);
+      ctx.lineTo(-hw, hh * 0.35);
+      ctx.closePath();
+    } else if (layer.shape === "line") {
+      ctx.beginPath();
+      ctx.moveTo(-hw, 0);
+      ctx.lineTo(hw, 0);
+    }
+
+    if (layer.shape !== "line" && layer.fill !== "transparent") {
+      ctx.fillStyle = fillStyle;
+      ctx.fill();
+    }
+    const effectiveStrokeWidth = fx?.strokeFxEnabled
+      ? fx.strokeFxWidth ?? layer.strokeWidth
+      : layer.strokeWidth;
+    const effectiveStrokeColor = fx?.strokeFxEnabled
+      ? fx.strokeFxColor || layer.strokeColor
+      : layer.strokeColor;
+    if (effectiveStrokeWidth > 0 && effectiveStrokeColor !== "transparent") {
+      ctx.strokeStyle = effectiveStrokeColor;
+      ctx.lineWidth = effectiveStrokeWidth;
+      if (layer.dashed) ctx.setLineDash([12, 8]);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.stroke();
+    }
+    ctx.restore();
+  } else if (layer.kind === "text") {
+    ctx.save();
+    const hw = layer.w / 2;
+    const hh = layer.h / 2;
+
+    if (layer.bgColor && layer.bgColor !== "transparent") {
+      ctx.save();
+      if (layer.shadowBlur > 0) {
         ctx.shadowColor = layer.shadowColor;
         ctx.shadowBlur = layer.shadowBlur;
-        ctx.shadowOffsetY = 3;
       }
-
-      lines.forEach((line, idx) => {
-        const ly = startY + idx * lineHeight;
-        if (layer.strokeWidth > 0 && layer.strokeColor !== "transparent") {
-          ctx.strokeStyle = layer.strokeColor;
-          ctx.lineWidth = layer.strokeWidth * 2;
-          ctx.lineJoin = "round";
-          ctx.strokeText(line, textX, ly);
-        }
-        ctx.fillStyle = layer.color;
-        ctx.fillText(line, textX, ly);
-      });
+      drawRoundedRectPath(ctx, -hw, -hh, layer.w, layer.h, layer.borderRadius);
+      ctx.fillStyle = layer.bgColor;
+      ctx.fill();
       ctx.restore();
-    } else if (layer.kind === "path") {
-      if (layer.points.length >= 2) {
-        ctx.save();
-        if (layer.isEraser) {
-          ctx.globalCompositeOperation = "destination-out";
-        }
-        ctx.strokeStyle = layer.strokeColor;
-        ctx.lineWidth = layer.strokeWidth;
-        if (layer.dashed) ctx.setLineDash([12, 8]);
-        ctx.lineCap = "round";
+    }
+
+    ctx.font = `${layer.italic ? "italic " : ""}${layer.bold ? "800 " : "500 "}${layer.fontSize}px ${layer.fontFamily}`;
+    ctx.textAlign = layer.align;
+    ctx.textBaseline = "top";
+
+    const lines = layer.text.split("\n");
+    const lineHeight = layer.fontSize * 1.28;
+    const totalH = lines.length * lineHeight;
+    const startY = -totalH / 2;
+    const textX =
+      layer.align === "left"
+        ? -hw + layer.padding
+        : layer.align === "right"
+          ? hw - layer.padding
+          : 0;
+
+    if (!fx?.dropShadowEnabled && !fx?.outerGlowEnabled && layer.shadowBlur > 0 && layer.shadowColor !== "transparent") {
+      ctx.shadowColor = layer.shadowColor;
+      ctx.shadowBlur = layer.shadowBlur;
+      ctx.shadowOffsetY = 3;
+    }
+
+    const strokeW = fx?.strokeFxEnabled
+      ? fx.strokeFxWidth ?? layer.strokeWidth
+      : layer.strokeWidth;
+    const strokeC = fx?.strokeFxEnabled
+      ? fx.strokeFxColor || layer.strokeColor
+      : layer.strokeColor;
+
+    lines.forEach((line, idx) => {
+      const ly = startY + idx * lineHeight;
+      if (strokeW > 0 && strokeC !== "transparent") {
+        ctx.strokeStyle = strokeC;
+        ctx.lineWidth = strokeW * 2;
         ctx.lineJoin = "round";
-        ctx.beginPath();
-        const first = layer.points[0];
-        if (first) {
-          ctx.moveTo(first.x - cx, first.y - cy);
+        ctx.strokeText(line, textX, ly);
+      }
+      ctx.fillStyle = layer.color;
+      ctx.fillText(line, textX, ly);
+    });
+    ctx.restore();
+  } else if (layer.kind === "path") {
+    if (layer.points.length >= 2) {
+      ctx.save();
+      if (layer.isEraser) {
+        ctx.globalCompositeOperation = "destination-out";
+      }
+      const hardness = layer.hardness ?? 100;
+      if (!layer.isEraser && hardness < 100) {
+        ctx.shadowColor = layer.strokeColor;
+        ctx.shadowBlur = Math.round(((100 - hardness) / 100) * layer.strokeWidth * 1.1);
+      }
+      ctx.strokeStyle = layer.strokeColor;
+      ctx.lineWidth = layer.strokeWidth;
+      if (layer.dashed) ctx.setLineDash([12, 8]);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      const first = layer.points[0];
+      if (first) {
+        ctx.moveTo(first.x + dx - cx, first.y + dy - cy);
+        if (layer.points.length > 2 && !layer.closed) {
+          for (let i = 1; i < layer.points.length - 1; i++) {
+            const cur = layer.points[i];
+            const nxt = layer.points[i + 1];
+            if (!cur || !nxt) continue;
+            const midX = (cur.x + nxt.x) / 2 + dx - cx;
+            const midY = (cur.y + nxt.y) / 2 + dy - cy;
+            ctx.quadraticCurveTo(cur.x + dx - cx, cur.y + dy - cy, midX, midY);
+          }
+          const last = layer.points[layer.points.length - 1];
+          if (last) ctx.lineTo(last.x + dx - cx, last.y + dy - cy);
+        } else {
           for (let i = 1; i < layer.points.length; i++) {
             const p = layer.points[i];
             if (!p) continue;
-            ctx.lineTo(p.x - cx, p.y - cy);
-          }
-          if (layer.closed) {
-            ctx.closePath();
-            if (layer.fill && layer.fill !== "transparent") {
-              ctx.fillStyle = layer.fill;
-              ctx.fill();
-            }
-          }
-          if (layer.strokeWidth > 0 && layer.strokeColor !== "transparent") {
-            ctx.stroke();
+            ctx.lineTo(p.x + dx - cx, p.y + dy - cy);
           }
         }
-        ctx.restore();
+        if (layer.closed) {
+          ctx.closePath();
+          if (layer.fill && layer.fill !== "transparent") {
+            ctx.fillStyle = layer.fill;
+            ctx.fill();
+          }
+        }
+        if (layer.strokeWidth > 0 && layer.strokeColor !== "transparent") {
+          ctx.stroke();
+        }
       }
+      ctx.restore();
     }
-
-    ctx.restore();
   }
+
+  ctx.restore();
+}
+
+/** Kết xuất 1 layer ra canvas riêng có kích thước bằng trang để đóng gói thành layer thật trong file .PSD */
+export async function renderSingleLayerCanvas(
+  layer: StudioLayer,
+  docWidth: number,
+  docHeight: number
+): Promise<HTMLCanvasElement> {
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(docWidth));
+  canvas.height = Math.max(1, Math.round(docHeight));
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    await renderLayerToContext(ctx, layer, { skipOpacityAndBlend: true });
+  }
+  return canvas;
 }
 
 function escapeXml(raw: string): string {
@@ -1595,7 +1732,7 @@ export function buildStudioSvgString(doc: StudioDoc): string {
 
 export async function exportStudioFile(
   doc: StudioDoc,
-  format: "png" | "jpg" | "svg" | "pdf" | "json"
+  format: "png" | "jpg" | "svg" | "pdf" | "json" | "psd"
 ): Promise<void> {
   const safeSlug =
     doc.title
@@ -1603,7 +1740,7 @@ export async function exportStudioFile(
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "") || "huy-photosop";
+      .replace(/^-|-$/g, "") || "photosop-26-pro";
 
   const triggerDownload = (blob: Blob, filename: string) => {
     const url = URL.createObjectURL(blob);
@@ -1613,6 +1750,13 @@ export async function exportStudioFile(
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
+
+  if (format === "psd") {
+    const { exportPsdBlob } = await import("./fileCodecs");
+    const blob = await exportPsdBlob(doc);
+    triggerDownload(blob, `${safeSlug}.psd`);
+    return;
+  }
 
   if (format === "json") {
     const blob = new Blob([JSON.stringify(doc, null, 2)], {
@@ -1811,4 +1955,304 @@ export async function removeBackgroundOneClick(
       message: "Lỗi khi chạy AI tách nền — vui lòng thử lại với ảnh chân dung rõ nét.",
     };
   }
+}
+
+// ============================================================================
+// 5. THUẬT TOÁN XỬ LÝ PIXEL THẬT (MAGIC WAND · PAINT BUCKET · SHARPEN · FLATTEN)
+// ============================================================================
+
+function parseHexColor(hex: string): [number, number, number] {
+  const clean = hex.replace("#", "").trim();
+  const full =
+    clean.length === 3
+      ? clean
+          .split("")
+          .map((c) => c + c)
+          .join("")
+      : clean.padEnd(6, "0").slice(0, 6);
+  const num = parseInt(full, 16);
+  return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+}
+
+/**
+ * Magic Wand (Đũa thần — Phím W): Chọn & xóa vùng pixel cùng màu thành trong suốt PNG
+ * Hỗ trợ chế độ liền kề (BFS Flood Fill) hoặc toàn ảnh + làm mềm biên viền
+ */
+export async function magicWandErase(
+  src: string,
+  normX: number,
+  normY: number,
+  tolerance = 32,
+  contiguous = true
+): Promise<{ ok: boolean; dataUrl?: string; count: number; message: string }> {
+  try {
+    const img = await loadStudioImage(src);
+    const w = img.naturalWidth || img.width;
+    const h = img.naturalHeight || img.height;
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return { ok: false, count: 0, message: "Không tạo được ngữ cảnh Canvas." };
+    ctx.drawImage(img, 0, 0, w, h);
+
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const data = imgData.data;
+    const sx = Math.max(0, Math.min(w - 1, Math.round(normX * w)));
+    const sy = Math.max(0, Math.min(h - 1, Math.round(normY * h)));
+    const startIdx = (sy * w + sx) * 4;
+    const tr = data[startIdx] ?? 0;
+    const tg = data[startIdx + 1] ?? 0;
+    const tb = data[startIdx + 2] ?? 0;
+    const ta = data[startIdx + 3] ?? 255;
+
+    if (ta < 10) {
+      return { ok: false, count: 0, message: "Điểm bạn bấm vốn đã trong suốt." };
+    }
+
+    const tolSq = tolerance * tolerance * 3;
+    const softSq = (tolerance + 14) * (tolerance + 14) * 3;
+    let erased = 0;
+
+    if (!contiguous) {
+      for (let i = 0; i < w * h; i++) {
+        const idx = i * 4;
+        if ((data[idx + 3] ?? 0) === 0) continue;
+        const dr = (data[idx] ?? 0) - tr;
+        const dg = (data[idx + 1] ?? 0) - tg;
+        const db = (data[idx + 2] ?? 0) - tb;
+        const distSq = dr * dr + dg * dg + db * db;
+        if (distSq <= tolSq) {
+          data[idx + 3] = 0;
+          erased++;
+        } else if (distSq <= softSq) {
+          const factor = (distSq - tolSq) / Math.max(1, softSq - tolSq);
+          data[idx + 3] = Math.round((data[idx + 3] ?? 255) * factor);
+        }
+      }
+    } else {
+      const visited = new Uint8Array(w * h);
+      const queue = new Int32Array(w * h);
+      let head = 0;
+      let tail = 0;
+      const startPos = sy * w + sx;
+      visited[startPos] = 1;
+      queue[tail++] = startPos;
+
+      while (head < tail) {
+        const pos = queue[head++] ?? 0;
+        const idx = pos * 4;
+        data[idx + 3] = 0;
+        erased++;
+
+        const px = pos % w;
+        const py = (pos - px) / w;
+        const neighbors = [
+          px > 0 ? pos - 1 : -1,
+          px + 1 < w ? pos + 1 : -1,
+          py > 0 ? pos - w : -1,
+          py + 1 < h ? pos + w : -1,
+        ];
+        for (const nPos of neighbors) {
+          if (nPos < 0 || visited[nPos]) continue;
+          visited[nPos] = 1;
+          const nIdx = nPos * 4;
+          if ((data[nIdx + 3] ?? 0) === 0) continue;
+          const dr = (data[nIdx] ?? 0) - tr;
+          const dg = (data[nIdx + 1] ?? 0) - tg;
+          const db = (data[nIdx + 2] ?? 0) - tb;
+          const distSq = dr * dr + dg * dg + db * db;
+          if (distSq <= tolSq) {
+            queue[tail++] = nPos;
+          } else if (distSq <= softSq) {
+            const factor = (distSq - tolSq) / Math.max(1, softSq - tolSq);
+            data[nIdx + 3] = Math.round((data[nIdx + 3] ?? 255) * factor);
+          }
+        }
+      }
+    }
+
+    ctx.putImageData(imgData, 0, 0);
+    return {
+      ok: true,
+      dataUrl: canvas.toDataURL("image/png"),
+      count: erased,
+      message: `Magic Wand đã tách trong suốt ${erased.toLocaleString("vi-VN")} điểm ảnh (dung sai ${tolerance})!`,
+    };
+  } catch {
+    return { ok: false, count: 0, message: "Không chạy được Magic Wand trên ảnh này." };
+  }
+}
+
+/**
+ * Paint Bucket (Thùng sơn — Phím K): Đổ màu Foreground trực tiếp vào vùng cùng màu trên ảnh
+ */
+export async function paintBucketFill(
+  src: string,
+  normX: number,
+  normY: number,
+  fillHex: string,
+  tolerance = 36
+): Promise<{ ok: boolean; dataUrl?: string; message: string }> {
+  try {
+    const img = await loadStudioImage(src);
+    const w = img.naturalWidth || img.width;
+    const h = img.naturalHeight || img.height;
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return { ok: false, message: "Không tạo được Canvas." };
+    ctx.drawImage(img, 0, 0, w, h);
+
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const data = imgData.data;
+    const sx = Math.max(0, Math.min(w - 1, Math.round(normX * w)));
+    const sy = Math.max(0, Math.min(h - 1, Math.round(normY * h)));
+    const startIdx = (sy * w + sx) * 4;
+    const tr = data[startIdx] ?? 0;
+    const tg = data[startIdx + 1] ?? 0;
+    const tb = data[startIdx + 2] ?? 0;
+    const ta = data[startIdx + 3] ?? 255;
+
+    const [fr, fg, fb] = parseHexColor(fillHex);
+    const tolSq = tolerance * tolerance * 3;
+    const visited = new Uint8Array(w * h);
+    const queue = new Int32Array(w * h);
+    let head = 0;
+    let tail = 0;
+    const startPos = sy * w + sx;
+    visited[startPos] = 1;
+    queue[tail++] = startPos;
+
+    while (head < tail) {
+      const pos = queue[head++] ?? 0;
+      const idx = pos * 4;
+      data[idx] = fr;
+      data[idx + 1] = fg;
+      data[idx + 2] = fb;
+      data[idx + 3] = 255;
+
+      const px = pos % w;
+      const py = (pos - px) / w;
+      const neighbors = [
+        px > 0 ? pos - 1 : -1,
+        px + 1 < w ? pos + 1 : -1,
+        py > 0 ? pos - w : -1,
+        py + 1 < h ? pos + w : -1,
+      ];
+      for (const nPos of neighbors) {
+        if (nPos < 0 || visited[nPos]) continue;
+        visited[nPos] = 1;
+        const nIdx = nPos * 4;
+        const dr = (data[nIdx] ?? 0) - tr;
+        const dg = (data[nIdx + 1] ?? 0) - tg;
+        const db = (data[nIdx + 2] ?? 0) - tb;
+        const da = (data[nIdx + 3] ?? 255) - ta;
+        if (dr * dr + dg * dg + db * db + da * da <= tolSq) {
+          queue[tail++] = nPos;
+        }
+      }
+    }
+
+    ctx.putImageData(imgData, 0, 0);
+    return {
+      ok: true,
+      dataUrl: canvas.toDataURL("image/png"),
+      message: `Đã tô vùng màu bằng ${fillHex.toUpperCase()}!`,
+    };
+  } catch {
+    return { ok: false, message: "Không tô được vùng này." };
+  }
+}
+
+/** Bộ lọc Làm sắc nét Unsharp Mask tích chập 3x3 (Filter -> Sharpen chuẩn Photoshop) */
+export async function applySharpenToImage(
+  src: string,
+  amount = 0.65
+): Promise<{ ok: boolean; dataUrl?: string; message: string }> {
+  try {
+    const img = await loadStudioImage(src);
+    const w = img.naturalWidth || img.width;
+    const h = img.naturalHeight || img.height;
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return { ok: false, message: "Không tạo được Canvas." };
+    ctx.drawImage(img, 0, 0, w, h);
+
+    const srcData = ctx.getImageData(0, 0, w, h);
+    const outData = ctx.createImageData(w, h);
+    const s = srcData.data;
+    const o = outData.data;
+    const k = Math.max(0.2, Math.min(1.8, amount));
+
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const idx = (y * w + x) * 4;
+        if (x === 0 || y === 0 || x === w - 1 || y === h - 1) {
+          o[idx] = s[idx] ?? 0;
+          o[idx + 1] = s[idx + 1] ?? 0;
+          o[idx + 2] = s[idx + 2] ?? 0;
+          o[idx + 3] = s[idx + 3] ?? 255;
+          continue;
+        }
+        for (let c = 0; c < 3; c++) {
+          const center = s[idx + c] ?? 0;
+          const up = s[((y - 1) * w + x) * 4 + c] ?? center;
+          const dn = s[((y + 1) * w + x) * 4 + c] ?? center;
+          const lf = s[(y * w + x - 1) * 4 + c] ?? center;
+          const rt = s[(y * w + x + 1) * 4 + c] ?? center;
+          const val = center * (1 + 4 * k) - k * (up + dn + lf + rt);
+          o[idx + c] = Math.max(0, Math.min(255, Math.round(val)));
+        }
+        o[idx + 3] = s[idx + 3] ?? 255;
+      }
+    }
+
+    ctx.putImageData(outData, 0, 0);
+    return {
+      ok: true,
+      dataUrl: canvas.toDataURL("image/png"),
+      message: "Đã áp dụng bộ lọc Unsharp Mask (Làm sắc nét HD)!",
+    };
+  } catch {
+    return { ok: false, message: "Không thể làm sắc nét lớp ảnh này." };
+  }
+}
+
+/** Gộp phẳng tất cả các lớp đang hiển thị thành 1 lớp Ảnh PNG duy nhất (Layer -> Flatten Image) */
+export async function flattenDocToImageLayer(doc: StudioDoc): Promise<ImageLayer> {
+  const canvas = document.createElement("canvas");
+  canvas.width = doc.width;
+  canvas.height = doc.height;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    await renderDocToCanvas(ctx, doc, { drawCheckerIfTransparent: false });
+  }
+  return {
+    id: createLayerId("flat"),
+    kind: "image",
+    name: `${doc.title} (Đã gộp phẳng)`,
+    visible: true,
+    locked: false,
+    x: 0,
+    y: 0,
+    w: doc.width,
+    h: doc.height,
+    rotation: 0,
+    opacity: 1,
+    blendMode: "source-over",
+    src: canvas.toDataURL("image/png"),
+    brightness: 100,
+    contrast: 100,
+    saturation: 100,
+    hue: 0,
+    blur: 0,
+    lut: "none",
+    borderRadius: 0,
+    flipX: false,
+    flipY: false,
+  };
 }

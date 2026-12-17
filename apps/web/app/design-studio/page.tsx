@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import HuyPhotosopApp from "./HuyPhotosopApp";
 
 export const metadata: Metadata = {
-  title: "huy-Photosop — Thiết Kế Ảnh & Vector Online | Điểm 10⁺ Online",
+  title: "Photosop 26 pro — huy-Photosop (Đọc/Ghi .PSD, .AI, .PDF, .SVG) | Điểm 10⁺",
   description:
-    "Trình thiết kế đồ họa Ảnh & Vector chuẩn Photoshop + Illustrator ngay trên trình duyệt: quản lý Layers, 3DLUTs, Swatches, Gradients, AI tách nền 1 chạm, mẫu bìa sách A4, xuất PNG/JPG/SVG/PDF và chế độ Pro mở trực tiếp .PSD/.AI.",
+    "Photosop 26 pro (Photopro 100% tự viết, sạch 100% quảng cáo): tự đọc & ghi tệp .PSD nhiều lớp, mở .AI/.PDF/.SVG, Magic Wand, Layer Styles fx, Pen Vector Illustrator, AI tách nền 1 chạm và xuất .PSD/.PNG/.JPG/.SVG/.PDF.",
 };
 
 export default function DesignStudioPage() {

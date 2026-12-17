@@ -18,12 +18,14 @@ import {
   Crop,
   Download,
   Eraser,
+  FolderOpen,
   Grid,
   Hand,
   ImagePlus,
   LayoutTemplate,
   Minus,
   MousePointer2,
+  PaintBucket,
   Paintbrush,
   PenTool,
   Pipette,
@@ -38,19 +40,27 @@ import {
   Triangle,
   Type,
   Undo2,
+  Wand2,
   X,
   ZoomIn,
   ZoomOut,
+  Blend,
 } from "lucide-react";
 import StudioRightPanels, {
   type BottomPanelTab,
   type TopPanelTab,
 } from "./StudioRightPanels";
+import { importAnyDesignFile } from "./fileCodecs";
 import {
+  applySharpenToImage,
+  ARTBOARD_PRESETS,
   createLayerId,
   createTemplateDoc,
   exportStudioFile,
+  flattenDocToImageLayer,
   FONT_FAMILIES,
+  magicWandErase,
+  paintBucketFill,
   removeBackgroundOneClick,
   renderDocToCanvas,
   type ImageLayer,
@@ -63,14 +73,17 @@ import {
   type TextLayer,
 } from "./studioEngine";
 
-type StudioMode = "internal" | "photopea";
+type StudioMode = "ps26" | "photopea" | "design";
 type ActiveTool =
   | "select"
   | "marquee"
+  | "wand"
   | "crop"
   | "eyedropper"
   | "brush"
   | "eraser"
+  | "gradient"
+  | "bucket"
   | "pen"
   | "hand"
   | "zoom";
@@ -117,9 +130,17 @@ function rgbToHex(r: number, g: number, b: number): string {
 }
 
 export default function HuyPhotosopApp() {
-  const [studioMode, setStudioMode] = useState<StudioMode>("photopea");
-  const [showPhotoproWelcome, setShowPhotoproWelcome] = useState(true);
+  const [studioMode, setStudioMode] = useState<StudioMode>("ps26");
+  const [showPs26Welcome, setShowPs26Welcome] = useState(true);
+  const [showNewDocModal, setShowNewDocModal] = useState(false);
+  const [newDocTitle, setNewDocTitle] = useState("Dự án Photopro 26");
+  const [newDocW, setNewDocW] = useState(1280);
+  const [newDocH, setNewDocH] = useState(720);
+  const [newDocBg, setNewDocBg] = useState<string>("#ffffff");
   const [isDraggingFile, setIsDraggingFile] = useState(false);
+  const [importingFile, setImportingFile] = useState(false);
+  const [exportingPsd, setExportingPsd] = useState(false);
+  const [sharpening, setSharpening] = useState(false);
   const [tabs, setTabs] = useState<OpenDocumentTab[]>(() => [
     {
       id: "tab_1",
@@ -138,11 +159,23 @@ export default function HuyPhotosopApp() {
     useState<BottomPanelTab>("layers");
 
   // Màu Foreground & Background kinh điển của Photoshop CS6 (phím X đảo màu, D mặc định)
-  const [fgColor, setFgColor] = useState("#31a8ff");
+  const [fgColor, setFgColor] = useState("#14b8a6");
   const [bgColor, setBgColor] = useState("#ffffff");
-  const [brushSize, setBrushSize] = useState(10);
+  const [brushSize, setBrushSize] = useState(12);
+  const [brushHardness, setBrushHardness] = useState(85);
+  const [wandTolerance, setWandTolerance] = useState(32);
+  const [wandContiguous, setWandContiguous] = useState(true);
+  const [gradientTarget, setGradientTarget] = useState<"layer" | "background">("background");
   const [penFillEnabled, setPenFillEnabled] = useState(true);
   const [penPoints, setPenPoints] = useState<{ x: number; y: number }[]>([]);
+
+  // Đường kéo Gradient Tool (G)
+  const [gradientLine, setGradientLine] = useState<{
+    x1: number;
+    y1: number;
+    x2: number;
+    y2: number;
+  } | null>(null);
 
   // Vùng chọn Marquee / Crop trên Artboard
   const [selectionRect, setSelectionRect] = useState<{
@@ -159,18 +192,19 @@ export default function HuyPhotosopApp() {
   const [removingBg, setRemovingBg] = useState(false);
   const [photopeaReady, setPhotopeaReady] = useState(false);
   const [statusMsg, setStatusMsg] = useState(
-    "huy-Photosop • Photosop Pro & Design Pro sẵn sàng"
+    "Photosop 26 pro (100% tự viết • 0% quảng cáo) — Đọc/ghi .PSD, .AI, .PDF, .SVG sẵn sàng"
   );
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const imgInputRef = useRef<HTMLInputElement | null>(null);
+  const designFileInputRef = useRef<HTMLInputElement | null>(null);
   const proFileInputRef = useRef<HTMLInputElement | null>(null);
   const projectInputRef = useRef<HTMLInputElement | null>(null);
   const photopeaIframeRef = useRef<HTMLIFrameElement | null>(null);
 
   const dragRef = useRef<{
-    mode: "move" | "resize-se" | "rotate" | "brush" | "marquee";
+    mode: "move" | "resize-se" | "rotate" | "brush" | "marquee" | "gradient";
     layerId?: string;
     startClientX: number;
     startClientY: number;
@@ -183,6 +217,8 @@ export default function HuyPhotosopApp() {
     origRot: number;
     brushPoints?: { x: number; y: number }[];
   } | null>(null);
+
+  const isNativeEngine = studioMode === "ps26" || studioMode === "design";
 
   const activeTab = tabs.find((t) => t.id === activeTabId) ?? tabs[0]!;
   const doc = activeTab.doc;
@@ -348,13 +384,14 @@ export default function HuyPhotosopApp() {
 
   // Render Canvas 60fps
   useEffect(() => {
-    if (studioMode !== "internal") return;
+    if (!isNativeEngine) return;
+    if (studioMode === "ps26" && showPs26Welcome) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     void renderDocToCanvas(ctx, doc, { drawCheckerIfTransparent: true });
-  }, [doc, studioMode]);
+  }, [doc, isNativeEngine, studioMode, showPs26Welcome]);
 
   useEffect(() => {
     const onMsg = (e: MessageEvent) => {
@@ -424,12 +461,15 @@ export default function HuyPhotosopApp() {
   // Phím tắt chuẩn Photoshop + Illustrator
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (studioMode !== "internal") return;
+      if (!isNativeEngine || (studioMode === "ps26" && showPs26Welcome)) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
       const k = e.key.toLowerCase();
-      if ((e.ctrlKey || e.metaKey) && k === "z") {
+      if ((e.ctrlKey || e.metaKey) && k === "o") {
+        e.preventDefault();
+        designFileInputRef.current?.click();
+      } else if ((e.ctrlKey || e.metaKey) && k === "z") {
         e.preventDefault();
         if (e.shiftKey) handleRedo();
         else handleUndo();
@@ -459,6 +499,7 @@ export default function HuyPhotosopApp() {
       } else if (e.key === "Escape") {
         setPenPoints([]);
         setSelectionRect(null);
+        setGradientLine(null);
         setOpenMenu(null);
       } else if (
         (e.key === "Delete" || e.key === "Backspace") &&
@@ -477,10 +518,13 @@ export default function HuyPhotosopApp() {
       } else if (!e.ctrlKey && !e.metaKey) {
         if (k === "v") setActiveTool("select");
         else if (k === "m") setActiveTool("marquee");
+        else if (k === "w") setActiveTool("wand");
         else if (k === "c") setActiveTool("crop");
         else if (k === "i") setActiveTool("eyedropper");
         else if (k === "b") setActiveTool("brush");
         else if (k === "e") setActiveTool("eraser");
+        else if (k === "g") setActiveTool("gradient");
+        else if (k === "k") setActiveTool("bucket");
         else if (k === "p") setActiveTool("pen");
         else if (k === "h") setActiveTool("hand");
         else if (k === "z") setActiveTool("zoom");
@@ -496,7 +540,9 @@ export default function HuyPhotosopApp() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [
+    isNativeEngine,
     studioMode,
+    showPs26Welcome,
     selectedLayer,
     activeTool,
     penPoints,
@@ -733,6 +779,149 @@ export default function HuyPhotosopApp() {
     }
   };
 
+  const handleSharpenImage = async () => {
+    if (!selectedLayer || selectedLayer.kind !== "image" || sharpening) return;
+    setSharpening(true);
+    setStatusMsg("Đang áp dụng bộ lọc Unsharp Mask làm sắc nét HD...");
+    const res = await applySharpenToImage(selectedLayer.src, 0.7);
+    setSharpening(false);
+    if (res.ok && res.dataUrl) {
+      updateSelectedLayer(
+        { src: res.dataUrl } as Partial<ImageLayer>,
+        true,
+        "Filter: Unsharp Mask HD"
+      );
+    }
+    setStatusMsg(res.message);
+  };
+
+  const handleFlattenDoc = async () => {
+    if (doc.layers.length < 2) return;
+    setStatusMsg("Đang gộp phẳng tất cả các lớp thành 1 lớp ảnh PNG...");
+    const flat = await flattenDocToImageLayer(doc);
+    commitDoc(
+      (prev) => ({
+        ...prev,
+        background: "transparent",
+        backgroundGradientTo: undefined,
+        layers: [flat],
+      }),
+      "Gộp phẳng tất cả lớp (Flatten Image)"
+    );
+    setSelectedId(flat.id);
+    setStatusMsg("Đã gộp phẳng toàn bộ lớp thành 1 ảnh PNG sắc nét!");
+  };
+
+  const handleRepeatGrid = () => {
+    if (!selectedLayer) return;
+    const gap = 20;
+    const copies: StudioLayer[] = [
+      {
+        ...selectedLayer,
+        id: createLayerId("grd1"),
+        name: `${selectedLayer.name} (Lưới 1,2)`,
+        x: selectedLayer.x + selectedLayer.w + gap,
+      },
+      {
+        ...selectedLayer,
+        id: createLayerId("grd2"),
+        name: `${selectedLayer.name} (Lưới 2,1)`,
+        y: selectedLayer.y + selectedLayer.h + gap,
+      },
+      {
+        ...selectedLayer,
+        id: createLayerId("grd3"),
+        name: `${selectedLayer.name} (Lưới 2,2)`,
+        x: selectedLayer.x + selectedLayer.w + gap,
+        y: selectedLayer.y + selectedLayer.h + gap,
+      },
+    ];
+    commitDoc(
+      (prev) => ({ ...prev, layers: [...prev.layers, ...copies] }),
+      `Nhân bản lưới 2×2 (${selectedLayer.name})`
+    );
+    setStatusMsg("Đã nhân bản đối tượng theo lưới 2×2 chuẩn Illustrator!");
+  };
+
+  const handleImportDesignFile = async (file: File) => {
+    if (importingFile) return;
+    setImportingFile(true);
+    setStatusMsg(`Đang giải mã tệp "${file.name}" trực tiếp trên trình duyệt...`);
+    try {
+      const { doc: importedDoc, summary } = await importAnyDesignFile(file);
+      const id = `tab_${Date.now().toString(36)}`;
+      setTabs((prev) => [
+        ...prev,
+        {
+          id,
+          doc: importedDoc,
+          history: [{ label: `Mở ${file.name}`, doc: importedDoc }],
+          future: [],
+          selectedId: importedDoc.layers[importedDoc.layers.length - 1]?.id ?? null,
+        },
+      ]);
+      setActiveTabId(id);
+      setSelectionRect(null);
+      setPenPoints([]);
+      setShowPs26Welcome(false);
+      if (studioMode === "photopea") setStudioMode("ps26");
+      setStatusMsg(summary);
+    } catch (err) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : "Không mở được tệp này — vui lòng thử lại hoặc dùng tab Photosop Pro dự phòng.";
+      setStatusMsg(msg);
+    } finally {
+      setImportingFile(false);
+    }
+  };
+
+  const handleExportPsd = async () => {
+    if (exportingPsd) return;
+    setExportingPsd(true);
+    setStatusMsg("Đang đóng gói tất cả Layer thành tệp .PSD chuẩn Adobe Photoshop...");
+    try {
+      await exportStudioFile(doc, "psd");
+      setStatusMsg(
+        `Đã xuất tệp .PSD thành công (${doc.layers.length} lớp độc lập — mở được ngay trong Photoshop)!`
+      );
+    } catch {
+      setStatusMsg("Không xuất được tệp .PSD — vui lòng thử lại.");
+    } finally {
+      setExportingPsd(false);
+    }
+  };
+
+  const handleCreateCustomDoc = () => {
+    const w = Math.max(128, Math.min(4096, Math.round(newDocW || 1280)));
+    const h = Math.max(128, Math.min(4096, Math.round(newDocH || 720)));
+    const created: StudioDoc = {
+      title: newDocTitle.trim() || "Dự án Photopro 26",
+      width: w,
+      height: h,
+      background: newDocBg,
+      layers: [],
+    };
+    const id = `tab_${Date.now().toString(36)}`;
+    setTabs((prev) => [
+      ...prev,
+      {
+        id,
+        doc: created,
+        history: [{ label: `Tạo mới ${created.title} (${w}×${h})`, doc: created }],
+        future: [],
+        selectedId: null,
+      },
+    ]);
+    setActiveTabId(id);
+    setSelectionRect(null);
+    setPenPoints([]);
+    setShowNewDocModal(false);
+    setShowPs26Welcome(false);
+    setStatusMsg(`Đã tạo dự án mới "${created.title}" (${w}×${h} px)!`);
+  };
+
   const handleApplyCropSelection = () => {
     if (!selectionRect || selectionRect.w < 30 || selectionRect.h < 30) return;
     const { x, y, w, h } = selectionRect;
@@ -902,33 +1091,20 @@ export default function HuyPhotosopApp() {
       if (!blob || !iframe.contentWindow) return;
       const buf = await blob.arrayBuffer();
       iframe.contentWindow.postMessage(buf, "*");
-      setShowPhotoproWelcome(false);
-      setStatusMsg("Đã gửi thiết kế từ Design Pro sang Photosop Pro!");
+      setStatusMsg("Đã gửi thiết kế sang chế độ Photosop Pro dự phòng!");
     }, "image/png");
   };
 
-  const handleOpenFileInPhotopro = async (file: File) => {
+  const handleOpenFileInBackupPro = async (file: File) => {
     const iframe = photopeaIframeRef.current;
     if (!iframe?.contentWindow) return;
     try {
       const buf = await file.arrayBuffer();
       iframe.contentWindow.postMessage(buf, "*");
-      setShowPhotoproWelcome(false);
-      setStatusMsg(`Đã mở "${file.name}" trong Photopro!`);
+      setStatusMsg(`Đã mở "${file.name}" trong Photosop Pro (dự phòng)!`);
     } catch {
       setStatusMsg("Không đọc được tệp này — vui lòng thử lại.");
     }
-  };
-
-  const handleCreateNewDocInPhotopro = () => {
-    const iframe = photopeaIframeRef.current;
-    if (iframe?.contentWindow) {
-      iframe.contentWindow.postMessage(
-        'app.documents.add(1280, 720, 72, "Photopro-D10", NewDocumentMode.RGB, DocumentFill.WHITE);',
-        "*"
-      );
-    }
-    setShowPhotoproWelcome(false);
   };
 
   // ==================== TƯƠNG TÁC TRÊN ARTBOARD ====================
@@ -952,6 +1128,135 @@ export default function HuyPhotosopApp() {
           ? Math.max(0.2, +(z - 0.15).toFixed(2))
           : Math.min(2.5, +(z + 0.15).toFixed(2))
       );
+      return;
+    }
+
+    if (activeTool === "wand") {
+      e.preventDefault();
+      // Tìm lớp ảnh đang chọn hoặc lớp ảnh trên cùng chứa điểm bấm
+      const targetImg =
+        selectedLayer?.kind === "image"
+          ? selectedLayer
+          : ([...doc.layers]
+              .reverse()
+              .find(
+                (l): l is ImageLayer =>
+                  l.kind === "image" &&
+                  l.visible &&
+                  pt.x >= l.x &&
+                  pt.x <= l.x + l.w &&
+                  pt.y >= l.y &&
+                  pt.y <= l.y + l.h
+              ) ?? null);
+      if (!targetImg) {
+        setStatusMsg(
+          "Magic Wand (W): Hãy chọn hoặc bấm trực tiếp lên 1 lớp Ảnh để xóa vùng cùng màu!"
+        );
+        return;
+      }
+      const normX = (pt.x - targetImg.x) / Math.max(1, targetImg.w);
+      const normY = (pt.y - targetImg.y) / Math.max(1, targetImg.h);
+      if (normX < 0 || normX > 1 || normY < 0 || normY > 1) {
+        setStatusMsg("Hãy bấm vào bên trong khung lớp ảnh đang chọn.");
+        return;
+      }
+      setSelectedId(targetImg.id);
+      void magicWandErase(
+        targetImg.src,
+        normX,
+        normY,
+        wandTolerance,
+        wandContiguous
+      ).then((res) => {
+        if (res.ok && res.dataUrl) {
+          commitDoc(
+            (prev) => ({
+              ...prev,
+              layers: prev.layers.map((l) =>
+                l.id === targetImg.id && l.kind === "image"
+                  ? { ...l, src: res.dataUrl! }
+                  : l
+              ),
+            }),
+            `Magic Wand xóa vùng màu (dung sai ${wandTolerance})`
+          );
+        }
+        setStatusMsg(res.message);
+      });
+      return;
+    }
+
+    if (activeTool === "bucket") {
+      e.preventDefault();
+      const targetImg =
+        selectedLayer?.kind === "image" &&
+        pt.x >= selectedLayer.x &&
+        pt.x <= selectedLayer.x + selectedLayer.w &&
+        pt.y >= selectedLayer.y &&
+        pt.y <= selectedLayer.y + selectedLayer.h
+          ? selectedLayer
+          : null;
+      if (targetImg) {
+        const normX = (pt.x - targetImg.x) / Math.max(1, targetImg.w);
+        const normY = (pt.y - targetImg.y) / Math.max(1, targetImg.h);
+        void paintBucketFill(
+          targetImg.src,
+          normX,
+          normY,
+          fgColor,
+          wandTolerance
+        ).then((res) => {
+          if (res.ok && res.dataUrl) {
+            commitDoc(
+              (prev) => ({
+                ...prev,
+                layers: prev.layers.map((l) =>
+                  l.id === targetImg.id && l.kind === "image"
+                    ? { ...l, src: res.dataUrl! }
+                    : l
+                ),
+              }),
+              `Paint Bucket tô màu ${fgColor.toUpperCase()}`
+            );
+          }
+          setStatusMsg(res.message);
+        });
+      } else if (selectedLayer?.kind === "shape") {
+        updateSelectedLayer(
+          { fill: fgColor, gradientTo: undefined } as Partial<ShapeLayer>,
+          true,
+          `Tô màu hình ${fgColor.toUpperCase()}`
+        );
+        setStatusMsg(`Paint Bucket: Đã tô lớp "${selectedLayer.name}" bằng màu ${fgColor.toUpperCase()}!`);
+      } else {
+        commitDoc(
+          (prev) => ({
+            ...prev,
+            background: fgColor,
+            backgroundGradientTo: undefined,
+          }),
+          `Đổ màu nền ${fgColor.toUpperCase()}`
+        );
+        setStatusMsg(`Paint Bucket: Đã đổ màu nền trang bằng ${fgColor.toUpperCase()}!`);
+      }
+      return;
+    }
+
+    if (activeTool === "gradient") {
+      e.preventDefault();
+      setGradientLine({ x1: pt.x, y1: pt.y, x2: pt.x, y2: pt.y });
+      dragRef.current = {
+        mode: "gradient",
+        startClientX: e.clientX,
+        startClientY: e.clientY,
+        startDocX: pt.x,
+        startDocY: pt.y,
+        origX: pt.x,
+        origY: pt.y,
+        origW: 0,
+        origH: 0,
+        origRot: 0,
+      };
       return;
     }
 
@@ -1017,6 +1322,7 @@ export default function HuyPhotosopApp() {
         strokeColor: isEraser ? "#000000" : fgColor,
         strokeWidth: brushSize,
         isEraser,
+        hardness: isEraser ? 100 : brushHardness,
       };
       commitDoc(
         (prev) => ({ ...prev, layers: [...prev.layers, newPath] }),
@@ -1075,6 +1381,17 @@ export default function HuyPhotosopApp() {
     const onMove = (e: PointerEvent) => {
       const drag = dragRef.current;
       if (!drag) return;
+
+      if (drag.mode === "gradient") {
+        const pt = clientToDocPoint(e.clientX, e.clientY);
+        setGradientLine({
+          x1: drag.startDocX,
+          y1: drag.startDocY,
+          x2: pt.x,
+          y2: pt.y,
+        });
+        return;
+      }
 
       if (drag.mode === "marquee") {
         const pt = clientToDocPoint(e.clientX, e.clientY);
@@ -1161,7 +1478,53 @@ export default function HuyPhotosopApp() {
     };
 
     const onUp = () => {
-      if (
+      if (dragRef.current?.mode === "gradient" && gradientLine) {
+        const dxG = gradientLine.x2 - gradientLine.x1;
+        const dyG = gradientLine.y2 - gradientLine.y1;
+        const angle = Math.round((Math.atan2(dyG, dxG) * 180) / Math.PI);
+        if (gradientTarget === "background") {
+          commitDoc(
+            (prev) => ({
+              ...prev,
+              background: fgColor,
+              backgroundGradientTo: bgColor,
+            }),
+            `Đổ Gradient nền (${fgColor} → ${bgColor})`
+          );
+          setStatusMsg(`Gradient Tool (G): Đã đổ dải màu nền ${fgColor} → ${bgColor}!`);
+        } else {
+          const gradLayer: ShapeLayer = {
+            id: createLayerId("grd"),
+            kind: "shape",
+            name: `Lớp Gradient (${angle}°)`,
+            visible: true,
+            locked: false,
+            x: 0,
+            y: 0,
+            w: doc.width,
+            h: doc.height,
+            rotation: 0,
+            opacity: 0.9,
+            blendMode: "source-over",
+            shape: "rect",
+            fill: fgColor,
+            gradientTo: bgColor,
+            gradientAngle: angle,
+            strokeColor: "transparent",
+            strokeWidth: 0,
+            dashed: false,
+            borderRadius: 0,
+            shadowBlur: 0,
+          };
+          commitDoc(
+            (prev) => ({ ...prev, layers: [...prev.layers, gradLayer] }),
+            `Tạo lớp Gradient (${angle}°)`
+          );
+          setSelectedId(gradLayer.id);
+          setStatusMsg(`Gradient Tool (G): Đã tạo lớp Gradient góc ${angle}°!`);
+        }
+        setGradientLine(null);
+      } else if (
         dragRef.current &&
         (dragRef.current.mode === "move" ||
           dragRef.current.mode === "resize-se" ||
@@ -1244,8 +1607,8 @@ export default function HuyPhotosopApp() {
             </span>
           </div>
 
-          {/* 9 MENU THẢ XUỐNG CHUẨN PHOTOSHOP CS6 + ILLUSTRATOR */}
-          {studioMode === "internal" && (
+          {/* 9 MENU THẢ XUỐNG CHUẨN PHOTOSHOP CS6 + ILLUSTRATOR (100% TỰ VIẾT) */}
+          {isNativeEngine && !(studioMode === "ps26" && showPs26Welcome) && (
             <nav className="hidden md:flex items-center gap-0.5 relative">
               {(
                 [
@@ -1287,11 +1650,11 @@ export default function HuyPhotosopApp() {
                       {m.key === "file" && (
                         <>
                           <MenuBtn
-                            label="Tài liệu mới (Trống)"
+                            label="Dự án mới (Tùy chỉnh W×H)..."
                             shortcut="Ctrl+N"
                             onClick={() => {
                               setOpenMenu(null);
-                              openNewTabFromTemplate("blank");
+                              setShowNewDocModal(true);
                             }}
                           />
                           <MenuBtn
@@ -1302,7 +1665,15 @@ export default function HuyPhotosopApp() {
                             }}
                           />
                           <MenuBtn
-                            label="Mở ảnh từ máy tính..."
+                            label="Mở tệp .PSD / .AI / .PDF / .SVG..."
+                            shortcut="Ctrl+O"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              designFileInputRef.current?.click();
+                            }}
+                          />
+                          <MenuBtn
+                            label="Chèn ảnh làm Layer mới..."
                             onClick={() => {
                               setOpenMenu(null);
                               imgInputRef.current?.click();
@@ -1316,6 +1687,13 @@ export default function HuyPhotosopApp() {
                             }}
                           />
                           <div className="my-1 border-t border-[#3c3c3c]" />
+                          <MenuBtn
+                            label="Lưu tệp .PSD (Nhiều Layer thật)"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              void handleExportPsd();
+                            }}
+                          />
                           <MenuBtn
                             label="Save for Web — PNG trong suốt"
                             onClick={() => {
@@ -1475,6 +1853,21 @@ export default function HuyPhotosopApp() {
                               handleRunAction("watermark-d10");
                             }}
                           />
+                          <div className="my-1 border-t border-[#3c3c3c]" />
+                          <MenuBtn
+                            label="Nhân bản lưới 2×2 (Ai Repeat Grid)"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              handleRepeatGrid();
+                            }}
+                          />
+                          <MenuBtn
+                            label="Gộp phẳng tất cả lớp (Flatten Image)"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              void handleFlattenDoc();
+                            }}
+                          />
                         </>
                       )}
 
@@ -1510,6 +1903,13 @@ export default function HuyPhotosopApp() {
 
                       {m.key === "filter" && (
                         <>
+                          <MenuBtn
+                            label="Làm sắc nét HD (Unsharp Mask)"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              void handleSharpenImage();
+                            }}
+                          />
                           <MenuBtn
                             label="Gaussian Blur nhẹ (3px)"
                             onClick={() => {
@@ -1675,108 +2075,262 @@ export default function HuyPhotosopApp() {
           )}
         </div>
 
-        {/* Phải Menu Bar: Công tắc 2 chế độ (Photosop Pro đứng trước & mặc định · Design Pro đứng sau) */}
+        {/* Phải Menu Bar: 3 chế độ (Photosop 26 pro mặc định 100% tự viết · Photosop Pro & Design Pro kế bên) */}
         <div className="flex items-center gap-1.5 shrink-0">
-          <div className="flex items-center bg-[#1b1b1d] p-0.5 rounded-md border border-[#3c3c3c]">
+          <div className="flex items-center bg-[#1b1b1d] p-0.5 rounded-md border border-[#3c3c3c] gap-0.5">
+            <button
+              type="button"
+              onClick={() => setStudioMode("ps26")}
+              className={
+                "px-2.5 py-0.5 rounded text-[11px] font-extrabold transition cursor-pointer " +
+                (studioMode === "ps26"
+                  ? "bg-gradient-to-r from-teal-400 to-sky-400 text-slate-950 shadow-xs"
+                  : "text-teal-200/80 hover:text-white")
+              }
+              title="Photosop 26 pro — 100% tự viết, 0% quảng cáo, tự đọc/ghi .PSD nhiều layer & mở .AI/.PDF/.SVG"
+            >
+              Photosop 26 pro
+            </button>
             <button
               type="button"
               onClick={() => setStudioMode("photopea")}
               className={
-                "px-2.5 py-0.5 rounded text-[11px] font-bold transition cursor-pointer " +
+                "px-2 py-0.5 rounded text-[11px] font-bold transition cursor-pointer " +
                 (studioMode === "photopea"
                   ? "bg-amber-400 text-slate-950 shadow-xs"
                   : "text-gray-300 hover:text-white")
               }
-              title="Photosop Pro — Mở & chỉnh trực tiếp tệp .PSD, .AI, .PDF, .RAW"
+              title="Photosop Pro (Dự phòng) — Mở file .PSD / .AI quá phức tạp"
             >
               Photosop Pro
             </button>
             <button
               type="button"
-              onClick={() => setStudioMode("internal")}
+              onClick={() => {
+                setStudioMode("design");
+                setShowPs26Welcome(false);
+              }}
               className={
-                "px-2.5 py-0.5 rounded text-[11px] font-bold transition cursor-pointer " +
-                (studioMode === "internal"
+                "px-2 py-0.5 rounded text-[11px] font-bold transition cursor-pointer " +
+                (studioMode === "design"
                   ? "bg-[#31a8ff] text-[#001e36] shadow-xs"
                   : "text-gray-300 hover:text-white")
               }
-              title="Design Pro — Studio thiết kế nhanh nội bộ 0 quảng cáo (AI tách nền, Bìa sách A4, Biểu đồ Vector)"
+              title="Design Pro — Studio thiết kế nhanh mẫu bìa sách / slide / biểu đồ"
             >
               Design Pro
             </button>
           </div>
 
-          {studioMode === "internal" ? (
+          {isNativeEngine ? (
             <>
+              {studioMode === "ps26" && !showPs26Welcome && (
+                <button
+                  type="button"
+                  onClick={() => setShowPs26Welcome(true)}
+                  className="hidden sm:inline-flex items-center gap-1 rounded bg-[#38383c] hover:bg-[#46464b] px-2 py-1 text-[11px] font-bold text-teal-200 cursor-pointer"
+                  title="Mở lại Màn hình chào Photopro"
+                >
+                  <span>Trang chủ</span>
+                </button>
+              )}
               <button
                 type="button"
-                onClick={() => setShowTemplatesModal(true)}
-                className="inline-flex items-center gap-1 rounded bg-[#38383c] hover:bg-[#46464b] px-2 py-1 text-[11px] font-bold text-white cursor-pointer"
+                onClick={() => designFileInputRef.current?.click()}
+                className="hidden lg:inline-flex items-center gap-1 rounded bg-[#38383c] hover:bg-[#46464b] px-2 py-1 text-[11px] font-bold text-white cursor-pointer"
+                title="Mở tệp .PSD, .AI, .PDF, .SVG, ảnh (Ctrl+O)"
               >
-                <LayoutTemplate className="w-3.5 h-3.5 text-[#31a8ff]" />
-                <span className="hidden sm:inline">Mẫu</span>
+                <FolderOpen className="w-3.5 h-3.5 text-teal-300" />
+                <span>Mở tệp</span>
+              </button>
+              <button
+                type="button"
+                disabled={exportingPsd}
+                onClick={() => void handleExportPsd()}
+                className="inline-flex items-center gap-1 rounded bg-teal-600 hover:bg-teal-500 disabled:opacity-60 px-2.5 py-1 text-[11px] font-extrabold text-white cursor-pointer"
+                title="Xuất tệp .PSD giữ nguyên tất cả Layer độc lập (mở trực tiếp trong Photoshop)"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>{exportingPsd ? "Đang lưu..." : "Xuất .PSD"}</span>
               </button>
               <button
                 type="button"
                 onClick={() => void exportStudioFile(doc, "png")}
                 className="inline-flex items-center gap-1 rounded bg-[#0072bc] hover:bg-[#0284c7] px-2.5 py-1 text-[11px] font-extrabold text-white cursor-pointer"
-                title="Xuất nhanh PNG độ nét cao (hoặc mở menu File để xuất JPG / SVG / PDF)"
+                title="Xuất nhanh PNG độ nét cao (hoặc mở File để xuất JPG / SVG / PDF)"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Xuất PNG</span>
+                <span className="hidden sm:inline">Xuất PNG</span>
               </button>
             </>
           ) : (
             <div className="flex items-center gap-1.5">
-              {!showPhotoproWelcome && (
-                <button
-                  type="button"
-                  onClick={() => setShowPhotoproWelcome(true)}
-                  className="inline-flex items-center gap-1 rounded bg-[#38383c] hover:bg-[#46464b] px-2 py-1 text-[11px] font-bold text-gray-200 cursor-pointer"
-                  title="Hiện lại màn hình chào Photopro"
-                >
-                  <span>Trang chủ Photopro</span>
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={() => proFileInputRef.current?.click()}
+                className="inline-flex items-center gap-1 rounded bg-[#38383c] hover:bg-[#46464b] px-2 py-1 text-[11px] font-bold text-gray-200 cursor-pointer"
+                title="Mở tệp .PSD/.AI phức tạp vào trình dự phòng"
+              >
+                <FolderOpen className="w-3.5 h-3.5 text-amber-300" />
+                <span className="hidden sm:inline">Mở tệp phức tạp</span>
+              </button>
               <button
                 type="button"
                 disabled={!photopeaReady}
                 onClick={() => void handleSendCurrentDesignToPhotopea()}
                 className="inline-flex items-center gap-1 rounded bg-[#0072bc] hover:bg-[#0284c7] disabled:opacity-50 px-2.5 py-1 text-[11px] font-bold text-white cursor-pointer"
-                title="Đưa bản thiết kế từ Design Pro sang mở trong Photosop Pro"
+                title="Gửi bản thiết kế hiện tại từ Photosop 26 pro sang chế độ dự phòng"
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Đẩy mẫu Design Pro sang</span>
+                <span className="hidden sm:inline">Đẩy thiết kế sang</span>
               </button>
             </div>
           )}
         </div>
       </header>
 
-      {/* ==================== HÀNG 2: OPTIONS BAR NGỮ CẢNH (PHOTOSHOP CS6 + PHOTOPEA) ==================== */}
-      {studioMode === "internal" && (
+      {/* Input mở mọi định dạng tệp cho Photosop 26 pro & Design Pro (.PSD, .AI, .PDF, .SVG, ảnh, .json) */}
+      <input
+        ref={designFileInputRef}
+        type="file"
+        accept=".psd,.ai,.pdf,.svg,.json,.huyps.json,.png,.jpg,.jpeg,.webp,.gif,.bmp"
+        onChange={(e) => {
+          const f = e.target.files?.[0];
+          if (f) void handleImportDesignFile(f);
+          e.target.value = "";
+        }}
+        className="hidden"
+      />
+
+      {/* ==================== HÀNG 2: OPTIONS BAR NGỮ CẢNH (PHOTOSHOP CS6 + ILLUSTRATOR) ==================== */}
+      {isNativeEngine && !(studioMode === "ps26" && showPs26Welcome) && (
         <div className="h-9 bg-[#232326] border-b border-[#3c3c3c] px-3 flex items-center justify-between gap-3 text-[11px] shrink-0 overflow-x-auto">
           <div className="flex items-center gap-2 shrink-0">
-            <span className="font-extrabold text-[#31a8ff] uppercase tracking-wide">
+            <span className="font-extrabold text-teal-300 uppercase tracking-wide">
               {activeTool === "select"
                 ? "Move (V)"
                 : activeTool === "marquee"
                   ? "Vùng chọn (M)"
-                  : activeTool === "crop"
-                    ? "Cắt Crop (C)"
-                    : activeTool === "eyedropper"
-                      ? "Hút màu (I)"
-                      : activeTool === "brush"
-                        ? "Cọ vẽ (B)"
-                        : activeTool === "eraser"
-                          ? "Tẩy nét (E)"
-                          : activeTool === "pen"
-                            ? "Pen Vector Ai (P)"
-                            : activeTool === "hand"
-                              ? "Bàn tay (H)"
-                              : "Thu phóng (Z)"}
+                  : activeTool === "wand"
+                    ? "Đũa thần Magic Wand (W)"
+                    : activeTool === "crop"
+                      ? "Cắt Crop (C)"
+                      : activeTool === "eyedropper"
+                        ? "Hút màu (I)"
+                        : activeTool === "brush"
+                          ? "Cọ vẽ (B)"
+                          : activeTool === "eraser"
+                            ? "Tẩy nét (E)"
+                            : activeTool === "gradient"
+                              ? "Chuyển sắc Gradient (G)"
+                              : activeTool === "bucket"
+                                ? "Thùng sơn (K)"
+                                : activeTool === "pen"
+                                  ? "Pen Vector Ai (P)"
+                                  : activeTool === "hand"
+                                    ? "Bàn tay (H)"
+                                    : "Thu phóng (Z)"}
             </span>
             <span className="h-4 w-px bg-[#3c3c3c]" />
+
+            {/* Ngữ cảnh Magic Wand (W) */}
+            {activeTool === "wand" && (
+              <div className="flex items-center gap-3">
+                <label className="inline-flex items-center gap-1.5">
+                  <span className="text-gray-300">Dung sai ({wandTolerance}):</span>
+                  <input
+                    type="range"
+                    min={5}
+                    max={95}
+                    value={wandTolerance}
+                    onChange={(e) => setWandTolerance(Number(e.target.value))}
+                    className="w-24 accent-teal-400"
+                  />
+                </label>
+                <label className="inline-flex items-center gap-1 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={wandContiguous}
+                    onChange={(e) => setWandContiguous(e.target.checked)}
+                    className="accent-teal-400"
+                  />
+                  <span>Liền kề (Contiguous)</span>
+                </label>
+                <span className="text-gray-400 hidden xl:inline">
+                  — Bấm vào vùng màu nền trên ảnh để xóa trong suốt PNG
+                </span>
+              </div>
+            )}
+
+            {/* Ngữ cảnh Paint Bucket (K) */}
+            {activeTool === "bucket" && (
+              <div className="flex items-center gap-3">
+                <label className="inline-flex items-center gap-1.5">
+                  <span className="text-gray-300">Màu tô:</span>
+                  <input
+                    type="color"
+                    value={fgColor}
+                    onChange={(e) => setFgColor(e.target.value)}
+                    className="w-5 h-5 rounded bg-transparent border-0 cursor-pointer"
+                  />
+                </label>
+                <label className="inline-flex items-center gap-1.5">
+                  <span className="text-gray-300">Dung sai ({wandTolerance}):</span>
+                  <input
+                    type="range"
+                    min={5}
+                    max={95}
+                    value={wandTolerance}
+                    onChange={(e) => setWandTolerance(Number(e.target.value))}
+                    className="w-24 accent-teal-400"
+                  />
+                </label>
+                <span className="text-gray-400 hidden xl:inline">
+                  — Bấm lên ảnh để tô vùng màu, hoặc bấm lên nền để đổ màu Artboard
+                </span>
+              </div>
+            )}
+
+            {/* Ngữ cảnh Gradient Tool (G) */}
+            {activeTool === "gradient" && (
+              <div className="flex items-center gap-2.5">
+                <span
+                  className="w-16 h-4 rounded border border-white/30 inline-block"
+                  style={{
+                    background: `linear-gradient(90deg, ${fgColor}, ${bgColor})`,
+                  }}
+                />
+                <div className="flex items-center bg-[#1b1b1d] p-0.5 rounded border border-[#3c3c3c]">
+                  <button
+                    type="button"
+                    onClick={() => setGradientTarget("background")}
+                    className={
+                      "px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer " +
+                      (gradientTarget === "background"
+                        ? "bg-teal-400 text-slate-950"
+                        : "text-gray-300")
+                    }
+                  >
+                    Đổ lên Nền trang
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setGradientTarget("layer")}
+                    className={
+                      "px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer " +
+                      (gradientTarget === "layer"
+                        ? "bg-teal-400 text-slate-950"
+                        : "text-gray-300")
+                    }
+                  >
+                    Tạo Lớp Gradient mới
+                  </button>
+                </div>
+                <span className="text-gray-400 hidden lg:inline">
+                  — Kéo một đường trên trang để chọn hướng chuyển sắc
+                </span>
+              </div>
+            )}
 
             {/* Ngữ cảnh Move (V): 6 nút Align chuẩn Illustrator */}
             {activeTool === "select" && (
@@ -1821,15 +2375,28 @@ export default function HuyPhotosopApp() {
                   />
                 </label>
                 {activeTool === "brush" && (
-                  <label className="inline-flex items-center gap-1.5">
-                    <span>Màu cọ:</span>
-                    <input
-                      type="color"
-                      value={fgColor}
-                      onChange={(e) => setFgColor(e.target.value)}
-                      className="w-5 h-5 rounded bg-transparent border-0 cursor-pointer"
-                    />
-                  </label>
+                  <>
+                    <label className="inline-flex items-center gap-1.5">
+                      <span className="text-gray-300">Độ cứng ({brushHardness}%):</span>
+                      <input
+                        type="range"
+                        min={15}
+                        max={100}
+                        value={brushHardness}
+                        onChange={(e) => setBrushHardness(Number(e.target.value))}
+                        className="w-20 accent-teal-400"
+                      />
+                    </label>
+                    <label className="inline-flex items-center gap-1.5">
+                      <span>Màu cọ:</span>
+                      <input
+                        type="color"
+                        value={fgColor}
+                        onChange={(e) => setFgColor(e.target.value)}
+                        className="w-5 h-5 rounded bg-transparent border-0 cursor-pointer"
+                      />
+                    </label>
+                  </>
                 )}
               </div>
             )}
@@ -2040,155 +2607,173 @@ export default function HuyPhotosopApp() {
           <iframe
             ref={photopeaIframeRef}
             src={PHOTOPEA_EMBED_URL}
-            title="Photopro — huy-Photosop Pro"
+            title="Photosop Pro — Chế độ dự phòng cho tệp phức tạp"
             className="w-full h-full border-0"
             allow="clipboard-read; clipboard-write"
           />
-
           <input
             ref={proFileInputRef}
             type="file"
             accept=".psd,.ai,.xd,.fig,.sketch,.pdf,.png,.jpg,.jpeg,.webp,.svg,.gif"
             onChange={(e) => {
               const f = e.target.files?.[0];
-              if (f) void handleOpenFileInPhotopro(f);
+              if (f) void handleOpenFileInBackupPro(f);
               e.target.value = "";
             }}
             className="hidden"
           />
-
-          {/* Màn hình chào chính chủ Photopro với Logo chữ S ở giữa (sử dụng tham số intro:false chính thức) */}
-          {showPhotoproWelcome && (
-            <div
-              onDragOver={(e) => {
-                e.preventDefault();
-                setIsDraggingFile(true);
-              }}
-              onDragLeave={() => setIsDraggingFile(false)}
-              onDrop={(e) => {
-                e.preventDefault();
-                setIsDraggingFile(false);
-                const f = e.dataTransfer.files?.[0];
-                if (f) void handleOpenFileInPhotopro(f);
-              }}
-              className="absolute inset-0 z-20 bg-[#2b2e38] flex flex-col items-center justify-between py-10 px-6 text-white overflow-y-auto"
-            >
-              <div className="w-full max-w-2xl flex-1 flex flex-col items-center justify-center gap-7">
-                {/* Logo chữ S ở giữa + Chữ Photopro */}
-                <div className="flex items-center justify-center gap-5">
-                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-[#14b8a6] via-[#0d9488] to-[#0284c7] shadow-2xl border border-teal-200/30 flex items-center justify-center">
-                    <span className="font-black text-5xl sm:text-6xl tracking-tight text-white drop-shadow-md">
-                      S
-                    </span>
-                  </div>
-                  <div className="text-left">
-                    <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-none">
-                      Photopro
-                    </h1>
-                    <p className="text-xs sm:text-sm text-teal-200/80 font-medium mt-1.5">
-                      huy-Photosop • Đồ họa Ảnh &amp; Vector chuẩn .PSD / .AI / .PDF
-                    </p>
-                  </div>
-                </div>
-
-                {/* 3 nút thao tác chính giống bố cục chuẩn */}
-                <div className="flex flex-wrap items-center justify-center gap-3">
-                  <button
-                    type="button"
-                    onClick={handleCreateNewDocInPhotopro}
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#383c4a] hover:bg-[#464b5c] border border-white/15 px-5 py-2.5 text-sm font-semibold text-white shadow transition cursor-pointer"
-                  >
-                    <Plus className="w-4 h-4 text-teal-300" />
-                    <span>Dự án mới</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => proFileInputRef.current?.click()}
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#383c4a] hover:bg-[#464b5c] border border-white/15 px-5 py-2.5 text-sm font-semibold text-white shadow transition cursor-pointer"
-                  >
-                    <ImagePlus className="w-4 h-4 text-sky-300" />
-                    <span>Mở Tệp từ Máy tính</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setStudioMode("internal");
-                      setShowTemplatesModal(true);
-                    }}
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#383c4a] hover:bg-[#464b5c] border border-white/15 px-5 py-2.5 text-sm font-semibold text-white shadow transition cursor-pointer"
-                  >
-                    <LayoutTemplate className="w-4 h-4 text-amber-300" />
-                    <span>Mẫu (Design Pro)</span>
-                  </button>
-                </div>
-
-                {/* Khu vực kéo thả bất kỳ file nào vào Photopro */}
-                <div
-                  onClick={() => proFileInputRef.current?.click()}
-                  className={
-                    "w-full max-w-xl h-44 rounded-xl border-2 border-dashed flex flex-col items-center justify-center gap-2 transition cursor-pointer " +
-                    (isDraggingFile
-                      ? "border-teal-400 bg-teal-500/15 text-teal-100"
-                      : "border-white/15 bg-black/15 hover:border-teal-400/60 hover:bg-black/25 text-gray-400")
-                  }
-                >
-                  <span className="text-sm font-semibold">
-                    {isDraggingFile
-                      ? "Thả tệp ra để mở ngay trong Photopro..."
-                      : "Thả bất kỳ file ở đây (.PSD, .AI, .PDF, .PNG, .JPG...)"}
-                  </span>
-                  <span className="text-[11px] text-gray-500">
-                    {photopeaReady
-                      ? "Động cơ Photopro đã sẵn sàng • Bấm hoặc kéo thả tệp"
-                      : "Đang khởi động động cơ Photopro..."}
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setShowPhotoproWelcome(false)}
-                  className="text-xs font-semibold text-teal-300 hover:text-teal-200 underline underline-offset-4 cursor-pointer"
-                >
-                  Vào thẳng không gian làm việc Photopro →
-                </button>
+        </div>
+      ) : studioMode === "ps26" && showPs26Welcome ? (
+        /* ==================== MÀN HÌNH CHÀO PHOTOSOP 26 PRO (100% TỰ VIẾT • 0% QUẢNG CÁO) ==================== */
+        <div
+          onDragOver={(e) => {
+            e.preventDefault();
+            setIsDraggingFile(true);
+          }}
+          onDragLeave={() => setIsDraggingFile(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setIsDraggingFile(false);
+            const f = e.dataTransfer.files?.[0];
+            if (f) void handleImportDesignFile(f);
+          }}
+          className="flex-1 min-h-0 bg-[#23262f] flex flex-col items-center justify-between py-10 px-6 text-white overflow-y-auto"
+        >
+          <div className="w-full max-w-2xl flex-1 flex flex-col items-center justify-center gap-7">
+            {/* Logo chữ S ở giữa + Photopro / Photosop 26 pro */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-[#14b8a6] via-[#0d9488] to-[#0284c7] shadow-2xl border border-teal-200/35 flex items-center justify-center shrink-0">
+                <span className="font-black text-5xl sm:text-6xl tracking-tight text-white drop-shadow-md">
+                  S
+                </span>
               </div>
-
-              {/* Dải biểu tượng định dạng tệp hỗ trợ ở chân màn hình */}
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
-                {[
-                  { ext: ".PSD", badge: "PSD", bg: "bg-[#001e36] text-[#31a8ff] border-[#31a8ff]/50" },
-                  { ext: ".AI", badge: "Ai", bg: "bg-[#330000] text-[#ff9a00] border-[#ff9a00]/50" },
-                  { ext: ".XD", badge: "Xd", bg: "bg-[#470137] text-[#ff61f6] border-[#ff61f6]/50" },
-                  { ext: ".FIG", badge: "FIG", bg: "bg-[#1e1e1e] text-emerald-300 border-emerald-400/40" },
-                  { ext: ".sketch", badge: "◆", bg: "bg-amber-500/20 text-amber-300 border-amber-400/40" },
-                  { ext: ".PDF", badge: "PDF", bg: "bg-rose-950 text-rose-300 border-rose-500/50" },
-                  { ext: ".RAW", badge: "RAW", bg: "bg-slate-800 text-gray-200 border-gray-500/50" },
-                  { ext: ".ANY", badge: "IMG", bg: "bg-sky-950 text-sky-300 border-sky-400/50" },
-                ].map((f) => (
-                  <button
-                    key={f.ext}
-                    type="button"
-                    onClick={() => proFileInputRef.current?.click()}
-                    className="flex flex-col items-center gap-1 group cursor-pointer"
-                  >
-                    <span
-                      className={`w-10 h-10 rounded-lg border font-black text-xs flex items-center justify-center shadow group-hover:scale-105 transition ${f.bg}`}
-                    >
-                      {f.badge}
-                    </span>
-                    <span className="text-[11px] font-semibold text-gray-300">
-                      {f.ext}
-                    </span>
-                  </button>
-                ))}
+              <div className="text-center sm:text-left">
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                  <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-none">
+                    Photopro
+                  </h1>
+                  <span className="rounded-full bg-teal-500/20 border border-teal-400/40 px-2.5 py-0.5 text-[11px] font-extrabold text-teal-300">
+                    Photosop 26 pro
+                  </span>
+                </div>
+                <p className="text-xs sm:text-sm text-teal-100/80 font-medium mt-2">
+                  100% Tự viết nội bộ • Sạch 100% quảng cáo • Tự đọc/ghi .PSD nhiều lớp + mở .AI / .PDF / .SVG
+                </p>
               </div>
             </div>
-          )}
+
+            {/* 3 nút thao tác chính */}
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => setShowNewDocModal(true)}
+                className="inline-flex items-center gap-2 rounded-lg bg-[#323643] hover:bg-[#3f4454] border border-white/15 px-5 py-2.5 text-sm font-semibold text-white shadow transition cursor-pointer"
+              >
+                <Plus className="w-4 h-4 text-teal-300" />
+                <span>Dự án mới</span>
+              </button>
+
+              <button
+                type="button"
+                disabled={importingFile}
+                onClick={() => designFileInputRef.current?.click()}
+                className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-teal-600 to-sky-600 hover:brightness-110 disabled:opacity-60 border border-teal-300/30 px-5 py-2.5 text-sm font-bold text-white shadow transition cursor-pointer"
+              >
+                <FolderOpen className="w-4 h-4" />
+                <span>
+                  {importingFile
+                    ? "Đang giải mã tệp..."
+                    : "Mở Tệp từ Máy tính"}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setShowPs26Welcome(false);
+                  setShowTemplatesModal(true);
+                }}
+                className="inline-flex items-center gap-2 rounded-lg bg-[#323643] hover:bg-[#3f4454] border border-white/15 px-5 py-2.5 text-sm font-semibold text-white shadow transition cursor-pointer"
+              >
+                <LayoutTemplate className="w-4 h-4 text-amber-300" />
+                <span>Mẫu thiết kế</span>
+              </button>
+            </div>
+
+            {/* Khung kéo thả bất kỳ tệp thiết kế nào trực tiếp vào Photosop 26 pro */}
+            <div
+              onClick={() => designFileInputRef.current?.click()}
+              className={
+                "w-full max-w-xl h-44 rounded-xl border-2 border-dashed flex flex-col items-center justify-center gap-2 px-4 text-center transition cursor-pointer " +
+                (isDraggingFile
+                  ? "border-teal-400 bg-teal-500/15 text-teal-100"
+                  : "border-white/15 bg-black/20 hover:border-teal-400/60 hover:bg-black/30 text-gray-300")
+              }
+            >
+              <span className="text-sm font-bold">
+                {importingFile
+                  ? "Đang giải mã Layer .PSD / .AI / .PDF ngay trên trình duyệt..."
+                  : isDraggingFile
+                    ? "Thả tệp ra để mở thẳng trong Photosop 26 pro..."
+                    : "Thả tệp .PSD, .AI, .PDF, .SVG, .PNG, .JPG vào đây"}
+              </span>
+              <span className="text-[11px] text-gray-400">
+                Xử lý 100% trên máy của bạn • Bảo mật tuyệt đối • Không tải lên máy chủ lạ • Không quảng cáo
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowPs26Welcome(false)}
+              className="text-xs font-bold text-teal-300 hover:text-teal-200 underline underline-offset-4 cursor-pointer"
+            >
+              Vào thẳng không gian làm việc Photosop 26 pro ({doc.layers.length} lớp) →
+            </button>
+          </div>
+
+          {/* Dải định dạng hỗ trợ tự chủ 100% */}
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
+            {[
+              { ext: ".PSD", badge: "PSD", bg: "bg-[#001e36] text-[#31a8ff] border-[#31a8ff]/50", note: "Đọc & Ghi nhiều Layer" },
+              { ext: ".AI", badge: "Ai", bg: "bg-[#330000] text-[#ff9a00] border-[#ff9a00]/50", note: "Đọc Adobe Illustrator" },
+              { ext: ".PDF", badge: "PDF", bg: "bg-rose-950 text-rose-300 border-rose-500/50", note: "Đọc & Xuất PDF" },
+              { ext: ".SVG", badge: "SVG", bg: "bg-amber-950 text-amber-300 border-amber-400/50", note: "Đọc & Xuất Vector" },
+              { ext: ".PNG", badge: "PNG", bg: "bg-teal-950 text-teal-300 border-teal-400/50", note: "Trong suốt & AI tách nền" },
+              { ext: ".JPG", badge: "JPG", bg: "bg-sky-950 text-sky-300 border-sky-400/50", note: "Ảnh nén tối ưu" },
+              { ext: ".WebP", badge: "WebP", bg: "bg-indigo-950 text-indigo-300 border-indigo-400/50", note: "Ảnh Web hiện đại" },
+              { ext: ".JSON", badge: "D10", bg: "bg-slate-800 text-gray-200 border-gray-500/50", note: "Dự án huy-Photosop" },
+            ].map((f) => (
+              <button
+                key={f.ext}
+                type="button"
+                title={f.note}
+                onClick={() => designFileInputRef.current?.click()}
+                className="flex flex-col items-center gap-1 group cursor-pointer"
+              >
+                <span
+                  className={`w-10 h-10 rounded-lg border font-black text-xs flex items-center justify-center shadow group-hover:scale-105 transition ${f.bg}`}
+                >
+                  {f.badge}
+                </span>
+                <span className="text-[11px] font-semibold text-gray-300">
+                  {f.ext}
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
       ) : (
-        <div className="flex-1 min-h-0 flex overflow-hidden">
+        <div
+          onDragOver={(e) => {
+            e.preventDefault();
+          }}
+          onDrop={(e) => {
+            e.preventDefault();
+            const f = e.dataTransfer.files?.[0];
+            if (f) void handleImportDesignFile(f);
+          }}
+          className="flex-1 min-h-0 flex overflow-hidden"
+        >
           {/* ==================== 1. TOOLBOX 2 CỘT CHUẨN PHOTOSHOP CS6 + AI (68PX) ==================== */}
           <aside className="w-[68px] bg-[#252526] border-r border-[#3c3c3c] p-1.5 flex flex-col justify-between shrink-0 overflow-y-auto">
             <div className="grid grid-cols-2 gap-1">
@@ -2207,6 +2792,13 @@ export default function HuyPhotosopApp() {
                 <BoxSelect className="w-3.5 h-3.5" />
               </ToolBtn>
               <ToolBtn
+                active={activeTool === "wand"}
+                title="Magic Wand — Bấm vào màu nền để xóa trong suốt (W)"
+                onClick={() => setActiveTool("wand")}
+              >
+                <Wand2 className="w-3.5 h-3.5 text-teal-300" />
+              </ToolBtn>
+              <ToolBtn
                 active={activeTool === "crop"}
                 title="Crop Tool — Cắt khung Artboard (C)"
                 onClick={() => setActiveTool("crop")}
@@ -2222,7 +2814,7 @@ export default function HuyPhotosopApp() {
               </ToolBtn>
               <ToolBtn
                 active={activeTool === "brush"}
-                title="Brush Tool — Cọ vẽ tự do (B)"
+                title="Brush Tool — Cọ vẽ tự do có độ mềm Hardness (B)"
                 onClick={() => setActiveTool("brush")}
               >
                 <Paintbrush className="w-3.5 h-3.5" />
@@ -2233,6 +2825,20 @@ export default function HuyPhotosopApp() {
                 onClick={() => setActiveTool("eraser")}
               >
                 <Eraser className="w-3.5 h-3.5" />
+              </ToolBtn>
+              <ToolBtn
+                active={activeTool === "gradient"}
+                title="Gradient Tool — Kéo tạo dải màu chuyển sắc (G)"
+                onClick={() => setActiveTool("gradient")}
+              >
+                <Blend className="w-3.5 h-3.5 text-sky-300" />
+              </ToolBtn>
+              <ToolBtn
+                active={activeTool === "bucket"}
+                title="Paint Bucket — Đổ màu vùng ảnh hoặc nền trang (K)"
+                onClick={() => setActiveTool("bucket")}
+              >
+                <PaintBucket className="w-3.5 h-3.5 text-emerald-300" />
               </ToolBtn>
               <ToolBtn
                 active={activeTool === "pen"}
@@ -2248,6 +2854,13 @@ export default function HuyPhotosopApp() {
                 onClick={addTextLayer}
               >
                 <Type className="w-3.5 h-3.5 text-amber-300" />
+              </ToolBtn>
+              <ToolBtn
+                active={false}
+                title="Mở tệp .PSD / .AI / .PDF / .SVG (Ctrl+O)"
+                onClick={() => designFileInputRef.current?.click()}
+              >
+                <FolderOpen className="w-3.5 h-3.5 text-teal-300" />
               </ToolBtn>
 
               {/* Nhóm hình Vector chuẩn Illustrator */}
@@ -2482,7 +3095,10 @@ export default function HuyPhotosopApp() {
                       activeTool === "eraser" ||
                       activeTool === "pen" ||
                       activeTool === "marquee" ||
-                      activeTool === "crop"
+                      activeTool === "crop" ||
+                      activeTool === "wand" ||
+                      activeTool === "gradient" ||
+                      activeTool === "bucket"
                         ? "cursor-crosshair"
                         : activeTool === "eyedropper"
                           ? "cursor-copy"
@@ -2527,6 +3143,40 @@ export default function HuyPhotosopApp() {
                         }}
                         className="pointer-events-none absolute border-2 border-dashed border-white bg-[#31a8ff]/15 shadow-[0_0_0_9999px_rgba(0,0,0,0.35)] z-30"
                       />
+                    )}
+
+                    {/* Đường kéo Gradient Tool (G) */}
+                    {gradientLine && (
+                      <svg
+                        viewBox={`0 0 ${doc.width} ${doc.height}`}
+                        className="pointer-events-none absolute inset-0 w-full h-full z-30"
+                      >
+                        <line
+                          x1={gradientLine.x1}
+                          y1={gradientLine.y1}
+                          x2={gradientLine.x2}
+                          y2={gradientLine.y2}
+                          stroke="#ffffff"
+                          strokeWidth={3 / zoom}
+                          strokeDasharray={`${8 / zoom} ${5 / zoom}`}
+                        />
+                        <circle
+                          cx={gradientLine.x1}
+                          cy={gradientLine.y1}
+                          r={6 / zoom}
+                          fill={fgColor}
+                          stroke="#ffffff"
+                          strokeWidth={2 / zoom}
+                        />
+                        <circle
+                          cx={gradientLine.x2}
+                          cy={gradientLine.y2}
+                          r={6 / zoom}
+                          fill={bgColor}
+                          stroke="#ffffff"
+                          strokeWidth={2 / zoom}
+                        />
+                      </svg>
                     )}
 
                     {/* Các điểm neo Pen Tool Vector đang vẽ (Illustrator) */}
@@ -2666,10 +3316,155 @@ export default function HuyPhotosopApp() {
               setSelectedId(null);
             }}
             onAiRemoveBg={() => void handleAiRemoveBg()}
+            onSharpenImage={() => void handleSharpenImage()}
+            sharpening={sharpening}
+            onFlattenDoc={() => void handleFlattenDoc()}
+            onRepeatGrid={handleRepeatGrid}
             onInsertSvgAsset={insertSvgAsset}
             onRunAction={handleRunAction}
             onAlignSelected={handleAlignSelected}
           />
+        </div>
+      )}
+
+      {/* ==================== HỘP THOẠI TẠO DỰ ÁN MỚI (NEW DOCUMENT — PHOTOSHOP) ==================== */}
+      {showNewDocModal && (
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="w-full max-w-lg rounded-2xl bg-[#252526] border border-[#454545] shadow-2xl overflow-hidden">
+            <div className="px-5 py-3 border-b border-[#3c3c3c] flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="w-5 h-5 rounded bg-gradient-to-br from-teal-500 to-sky-500 text-white font-black text-[10px] flex items-center justify-center">
+                  S
+                </span>
+                <h2 className="font-extrabold text-sm text-white">
+                  Dự án mới — Photosop 26 pro
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowNewDocModal(false)}
+                className="p-1 rounded-full hover:bg-white/10 text-gray-400 hover:text-white cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-5 space-y-4 text-xs">
+              <div>
+                <label className="block text-[11px] font-bold text-gray-300 mb-1">
+                  Tên dự án
+                </label>
+                <input
+                  type="text"
+                  value={newDocTitle}
+                  onChange={(e) => setNewDocTitle(e.target.value)}
+                  className="w-full rounded-lg bg-[#1e1e1e] border border-[#3c3c3c] px-3 py-2 text-white focus:outline-none focus:border-teal-400"
+                />
+              </div>
+
+              <div>
+                <p className="text-[11px] font-bold text-gray-300 mb-1.5">
+                  Khổ chuẩn nhanh
+                </p>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+                  {ARTBOARD_PRESETS.map((ap) => (
+                    <button
+                      key={ap.id}
+                      type="button"
+                      onClick={() => {
+                        setNewDocW(ap.width);
+                        setNewDocH(ap.height);
+                      }}
+                      className={
+                        "rounded-lg border px-2.5 py-1.5 text-left transition cursor-pointer " +
+                        (newDocW === ap.width && newDocH === ap.height
+                          ? "border-teal-400 bg-teal-500/15 text-white font-bold"
+                          : "border-[#3c3c3c] bg-[#1e1e1e] text-gray-300 hover:border-gray-500")
+                      }
+                    >
+                      <div className="truncate text-[11px]">{ap.label}</div>
+                      <div className="text-[10px] font-mono text-gray-400">
+                        {ap.width}×{ap.height} px
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <label className="block">
+                  <span className="text-[11px] font-bold text-gray-300">
+                    Chiều rộng (px)
+                  </span>
+                  <input
+                    type="number"
+                    min={128}
+                    max={4096}
+                    value={newDocW}
+                    onChange={(e) => setNewDocW(Number(e.target.value) || 1280)}
+                    className="mt-1 w-full rounded-lg bg-[#1e1e1e] border border-[#3c3c3c] px-3 py-1.5 text-white font-mono focus:outline-none focus:border-teal-400"
+                  />
+                </label>
+                <label className="block">
+                  <span className="text-[11px] font-bold text-gray-300">
+                    Chiều cao (px)
+                  </span>
+                  <input
+                    type="number"
+                    min={128}
+                    max={4096}
+                    value={newDocH}
+                    onChange={(e) => setNewDocH(Number(e.target.value) || 720)}
+                    className="mt-1 w-full rounded-lg bg-[#1e1e1e] border border-[#3c3c3c] px-3 py-1.5 text-white font-mono focus:outline-none focus:border-teal-400"
+                  />
+                </label>
+              </div>
+
+              <div>
+                <p className="text-[11px] font-bold text-gray-300 mb-1.5">
+                  Nền tài liệu
+                </p>
+                <div className="grid grid-cols-4 gap-2">
+                  {[
+                    { id: "#ffffff", lbl: "Trắng" },
+                    { id: "transparent", lbl: "Trong suốt" },
+                    { id: "#0f172a", lbl: "Đen Studio" },
+                    { id: "#004f85", lbl: "Xanh 10⁺" },
+                  ].map((bg) => (
+                    <button
+                      key={bg.id}
+                      type="button"
+                      onClick={() => setNewDocBg(bg.id)}
+                      className={
+                        "rounded-lg border py-1.5 text-[11px] font-bold cursor-pointer " +
+                        (newDocBg === bg.id
+                          ? "border-teal-400 bg-teal-500/20 text-white"
+                          : "border-[#3c3c3c] bg-[#1e1e1e] text-gray-300")
+                      }
+                    >
+                      {bg.lbl}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowNewDocModal(false)}
+                  className="rounded-lg bg-[#38383c] hover:bg-[#46464b] px-4 py-2 font-bold text-gray-200 cursor-pointer"
+                >
+                  Hủy
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCreateCustomDoc}
+                  className="rounded-lg bg-gradient-to-r from-teal-500 to-sky-500 hover:brightness-110 px-5 py-2 font-extrabold text-slate-950 shadow cursor-pointer"
+                >
+                  Tạo ngay
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       )}
 
