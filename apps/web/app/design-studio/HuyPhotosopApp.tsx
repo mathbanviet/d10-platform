@@ -19,6 +19,7 @@ import {
   Crop,
   Download,
   Eraser,
+  FolderArchive,
   FolderOpen,
   GitBranch,
   Grid,
@@ -64,6 +65,10 @@ const Ps26ProWorkspace = dynamic(() => import("./Ps26ProWorkspace"), {
       Đang khởi động động cơ Raster Photosop 26 pro...
     </div>
   ),
+});
+
+const BatchDesignModal = dynamic(() => import("./BatchDesignModal"), {
+  ssr: false,
 });
 import { importAnyDesignFile } from "./fileCodecs";
 import {
@@ -204,6 +209,7 @@ export default function HuyPhotosopApp() {
   const [showRulers, setShowRulers] = useState(true);
   const [showGrid, setShowGrid] = useState(false);
   const [showTemplatesModal, setShowTemplatesModal] = useState(false);
+  const [showBatchModal, setShowBatchModal] = useState(false);
   const [showDesignCopilot, setShowDesignCopilot] = useState(false);
   const [decomposing, setDecomposing] = useState(false);
   const [removingBg, setRemovingBg] = useState(false);
@@ -2062,6 +2068,13 @@ export default function HuyPhotosopApp() {
                           />
                           <div className="my-1 border-t border-[#3c3c3c]" />
                           <MenuBtn
+                            label="✨ Xuất hàng loạt từ CSV/Excel → .ZIP (Batch AI)..."
+                            onClick={() => {
+                              setOpenMenu(null);
+                              setShowBatchModal(true);
+                            }}
+                          />
+                          <MenuBtn
                             label="Lưu tệp .PSD (Nhiều Layer thật)"
                             onClick={() => {
                               setOpenMenu(null);
@@ -2528,6 +2541,15 @@ export default function HuyPhotosopApp() {
               </button>
               <button
                 type="button"
+                onClick={() => setShowBatchModal(true)}
+                className="inline-flex items-center gap-1 rounded bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-400/45 px-2 py-1 text-[11px] font-extrabold text-emerald-200 cursor-pointer"
+                title="Data-Driven Batch AI: Nạp CSV/Excel hoặc AI sinh bảng → Xuất hàng loạt ảnh thành tệp .ZIP (0đ)"
+              >
+                <FolderArchive className="w-3.5 h-3.5 text-emerald-300" />
+                <span>Batch CSV/ZIP</span>
+              </button>
+              <button
+                type="button"
                 onClick={() => setShowTemplatesModal(true)}
                 className="hidden sm:inline-flex items-center gap-1 rounded bg-[#38383c] hover:bg-[#46464b] px-2 py-1 text-[11px] font-bold text-white cursor-pointer"
                 title="Mở kho mẫu Design 26 Pro"
@@ -2587,9 +2609,23 @@ export default function HuyPhotosopApp() {
               </button>
             </div>
           ) : (
-            <span className="hidden md:inline-flex items-center gap-1 rounded-full bg-teal-500/15 border border-teal-400/35 px-2.5 py-0.5 text-[10px] font-bold text-teal-300">
-              100% Tự viết • 0% Quảng cáo
-            </span>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setStudioMode("design");
+                  setShowBatchModal(true);
+                }}
+                className="inline-flex items-center gap-1 rounded bg-emerald-600/25 hover:bg-emerald-600/45 border border-emerald-400/40 px-2 py-1 text-[11px] font-bold text-emerald-200 cursor-pointer"
+                title="Mở ngay công cụ Batch CSV/Excel → .ZIP trong Design 26 Pro"
+              >
+                <FolderArchive className="w-3.5 h-3.5 text-emerald-300" />
+                <span className="hidden sm:inline">Batch CSV/ZIP</span>
+              </button>
+              <span className="hidden md:inline-flex items-center gap-1 rounded-full bg-teal-500/15 border border-teal-400/35 px-2.5 py-0.5 text-[10px] font-bold text-teal-300">
+                100% Tự viết • 0% Quảng cáo
+              </span>
+            </div>
           )}
         </div>
       </header>
@@ -3319,6 +3355,15 @@ export default function HuyPhotosopApp() {
               </button>
               <button
                 type="button"
+                onClick={() => setShowBatchModal(true)}
+                className="inline-flex items-center gap-1 rounded bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-400/45 px-2 py-1 text-[11px] font-extrabold text-emerald-200 cursor-pointer"
+                title="Data-Driven Batch AI: Nạp CSV/Excel hoặc AI sinh bảng → Xuất hàng loạt ảnh thành tệp .ZIP (0đ)"
+              >
+                <FolderArchive className="w-3.5 h-3.5 text-emerald-300" />
+                <span>Batch CSV/ZIP</span>
+              </button>
+              <button
+                type="button"
                 onClick={() => setShowTemplatesModal(true)}
                 className="w-6 h-6 rounded hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center cursor-pointer shrink-0"
                 title="Mở thêm Tab thiết kế mới"
@@ -3787,6 +3832,19 @@ export default function HuyPhotosopApp() {
             </div>
           </div>
         </div>
+      )}
+
+      {/* ==================== HỘP THOẠI DATA-DRIVEN BATCH AI (CSV/EXCEL -> ZIP) ==================== */}
+      {showBatchModal && (
+        <BatchDesignModal
+          doc={doc}
+          onClose={() => setShowBatchModal(false)}
+          onApplyRowToCanvas={(nextDoc, label) => {
+            commitDoc(() => nextDoc, label);
+            setStatusMsg(label);
+          }}
+          onStatus={(msg) => setStatusMsg(msg)}
+        />
       )}
 
       {/* ==================== HỘP THOẠI MỞ MẪU MỚI (DOCUMENT TAB) ==================== */}

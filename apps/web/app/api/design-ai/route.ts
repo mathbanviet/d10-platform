@@ -52,8 +52,10 @@ export interface DesignAiAction {
 
 interface DesignAiRequestBody {
   prompt?: string;
-  mode?: "ps26" | "design26";
+  mode?: "ps26" | "design26" | "batch-csv";
   docSummary?: string;
+  headers?: string[];
+  rowCount?: number;
   byokProvider?: "auto" | "gemini" | "openai";
   byokKey?: string;
 }
@@ -250,6 +252,60 @@ function localIntentFallback(prompt: string): {
   };
 }
 
+function cleanCsvOutput(raw: string): string | null {
+  const cleaned = raw
+    .trim()
+    .replace(/^```(?:csv|text)?\s*/i, "")
+    .replace(/```\s*$/i, "")
+    .trim();
+  const lines = cleaned
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l.length > 0 && l.includes(","));
+  if (lines.length < 2) return null;
+  return lines.join("\n");
+}
+
+function buildLocalBatchCsvFallback(
+  prompt: string,
+  headers: string[],
+  rowCount: number
+): string {
+  const cols =
+    headers.length > 0
+      ? headers
+      : ["Nhan", "TieuDe", "MoTa", "MonHoc", "MauNen", "MauNen2"];
+  const palettes: [string, string][] = [
+    ["#003a66", "#0284c7"],
+    ["#1e1b4b", "#4f46e5"],
+    ["#064e3b", "#10b981"],
+    ["#7c2d12", "#f59e0b"],
+    ["#4c1d95", "#9333ea"],
+    ["#831843", "#ec4899"],
+  ];
+  const topic = prompt.slice(0, 42).replace(/"/g, "'");
+  const safeCount = Math.max(3, Math.min(20, rowCount || 6));
+  const lines: string[] = [cols.join(",")];
+
+  for (let i = 0; i < safeCount; i++) {
+    const [c1, c2] = palettes[i % palettes.length]!;
+    const cells = cols.map((col, idx) => {
+      const k = col.toLowerCase();
+      if (k.includes("maunen2") || k.includes("grad")) return `"${c2}"`;
+      if (k.includes("mau") || k.includes("bg")) return `"${c1}"`;
+      if (k.includes("nhan") || k.includes("tag"))
+        return `"ĐIỂM 10⁺ ONLINE • PHẦN ${String(i + 1).padStart(2, "0")}"`;
+      if (k.includes("tieude") || k.includes("title") || idx === 0)
+        return `"${topic.toUpperCase()}\\nBÀI ${String(i + 1).padStart(2, "0")}"`;
+      if (k.includes("mota") || k.includes("desc"))
+        return `"Kiến thức trọng tâm & bài tập luyện đề chuẩn SGK KNTT • Số ${i + 1}"`;
+      return `"MỤC ${String(i + 1).padStart(2, "0")}\\nĐIỂM 10⁺"`;
+    });
+    lines.push(cells.join(","));
+  }
+  return lines.join("\n");
+}
+
 export async function POST(req: Request) {
   try {
     const body = (await req.json()) as DesignAiRequestBody;
@@ -261,10 +317,154 @@ export async function POST(req: Request) {
       );
     }
 
-    const mode = body.mode === "design26" ? "design26" : "ps26";
-    const docSummary = (body.docSummary ?? "").slice(0, 1400);
     const byokProvider = body.byokProvider ?? "auto";
     const byokKey = cleanKey(body.byokKey);
+
+    // Chế độ sinh bảng dữ liệu CSV hàng loạt (Giai đoạn 3 — Data-Driven Batch AI)
+    if (body.mode === "batch-csv") {
+      const targetHeaders =
+        Array.isArray(body.headers) && body.headers.length > 0
+          ? body.headers.slice(0, 10)
+          : ["Nhan", "TieuDe", "MoTa", "MonHoc", "MauNen", "MauNen2"];
+      const rowCount = Math.max(2, Math.min(30, Number(body.rowCount ?? 6)));
+
+      const batchSysPrompt = `Bạn là chuyên gia biên tập nội dung đồ họa giáo dục cho hệ thống Điểm 10⁺ Online.
+Hãy xuất DUY NHẤT một bảng CSV chuẩn RFC-4180 (không markdown, không giải thích thừa).
+- Dòng 1 phải là đúng tiêu đề cột sau: ${targetHeaders.join(",")}
+- Sinh đúng ${rowCount} dòng dữ liệu tiếng Việt ngắn gọn, sắc nét, không trùng lặp.
+- Bọc các ô chứa dấu phẩy hoặc xuống dòng trong dấu ngoặc kép "...". Dùng \\n nếu muốn ngắt xuống 2 dòng đẹp mắt trong tiêu đề.
+- Nếu có cột MauNen / MauNen2, điền mã màu hex hài hòa và đa dạng giữa các dòng (ví dụ "#003a66", "#0284c7", "#064e3b", "#10b981", "#4c1d95", "#9333ea").`;
+
+      const batchUserPrompt = `Chủ đề cần tạo hàng loạt (${rowCount} thiết kế): ${prompt}`;
+
+      // 1) BYOK OpenAI
+      if (byokProvider === "openai" && byokKey.length > 10) {
+        try {
+          const res = await fetch("https://api.openai.com/v1/chat/completions", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${byokKey}`,
+            },
+            body: JSON.stringify({
+              model: "gpt-4o-mini",
+              temperature: 0.5,
+              messages: [
+                { role: "system", content: batchSysPrompt },
+                { role: "user", content: batchUserPrompt },
+              ],
+            }),
+          });
+          if (res.ok) {
+            const data = (await res.json()) as {
+              choices?: { message?: { content?: string } }[];
+            };
+            const csv = cleanCsvOutput(data.choices?.[0]?.message?.content ?? "");
+            if (csv) {
+              return NextResponse.json({
+                csv,
+                explanation: `Đã sinh bảng ${rowCount} dòng bằng BYOK OpenAI.`,
+                usedModel: "BYOK OpenAI (gpt-4o-mini)",
+              });
+            }
+          }
+        } catch {
+          // rơi xuống fallback
+        }
+      }
+
+      // 2) Gemini (ưu tiên BYOK -> xoay vòng hệ thống)
+      const batchKeys = Array.from(
+        new Set(
+          (byokProvider === "gemini" && byokKey.length > 10
+            ? [byokKey]
+            : [
+                byokKey,
+                process.env.GEMINI_API_KEY,
+                process.env.GEMINI_API_KEY_1,
+                process.env.GEMINI_API_KEY_2,
+                process.env.GEMINI_API_KEY_3,
+                process.env.GEMINI_API_KEY_4,
+                process.env.GEMINI_API_KEY_5,
+              ]
+          )
+            .map(cleanKey)
+            .filter((k) => k.length > 10)
+        )
+      );
+
+      for (const apiKey of batchKeys) {
+        const isUserKey = Boolean(byokKey && apiKey === byokKey);
+        const ai = new GoogleGenAI({ apiKey, httpOptions: { timeout: 22_000 } });
+        for (const modelName of FALLBACK_GEMINI_MODELS) {
+          try {
+            const interaction = await ai.interactions.create({
+              model: modelName,
+              input: batchUserPrompt,
+              system_instruction: batchSysPrompt,
+              store: false,
+            });
+            const csv = cleanCsvOutput(interaction.output_text || "");
+            if (csv) {
+              return NextResponse.json({
+                csv,
+                explanation: `Đã tạo bảng dữ liệu ${rowCount} dòng sẵn sàng xuất ZIP.`,
+                usedModel: isUserKey ? `BYOK Gemini (${modelName})` : modelName,
+              });
+            }
+          } catch {
+            // thử model/key tiếp
+          }
+        }
+      }
+
+      // 3) DeepSeek dự phòng
+      const dsKey = cleanKey(process.env.DEEPSEEK_API_KEY);
+      if (dsKey.length > 10) {
+        try {
+          const res = await fetch("https://api.deepseek.com/chat/completions", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${dsKey}`,
+            },
+            body: JSON.stringify({
+              model: "deepseek-chat",
+              temperature: 0.5,
+              messages: [
+                { role: "system", content: batchSysPrompt },
+                { role: "user", content: batchUserPrompt },
+              ],
+            }),
+          });
+          if (res.ok) {
+            const data = (await res.json()) as {
+              choices?: { message?: { content?: string } }[];
+            };
+            const csv = cleanCsvOutput(data.choices?.[0]?.message?.content ?? "");
+            if (csv) {
+              return NextResponse.json({
+                csv,
+                explanation: `Đã tạo bảng ${rowCount} dòng bằng DeepSeek.`,
+                usedModel: "DeepSeek Chat",
+              });
+            }
+          }
+        } catch {
+          // rơi xuống local
+        }
+      }
+
+      // 4) Local fallback 0đ
+      return NextResponse.json({
+        csv: buildLocalBatchCsvFallback(prompt, targetHeaders, rowCount),
+        explanation: `Đã tạo khung bảng ${rowCount} dòng tức thì bằng bộ mẫu cục bộ (0đ).`,
+        usedModel: "D10 Local Batch Generator (0đ)",
+      });
+    }
+
+    const mode = body.mode === "design26" ? "design26" : "ps26";
+    const docSummary = (body.docSummary ?? "").slice(0, 1400);
 
     const userInput = [
       `Chế độ hiện tại: ${mode === "ps26" ? "Photosop 26 pro (Raster Bitmap)" : "Design 26 Pro (JSON Layout)"}`,
