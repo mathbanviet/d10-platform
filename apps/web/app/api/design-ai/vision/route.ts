@@ -164,8 +164,9 @@ export async function POST(req: Request) {
     const body = (await req.json()) as VisionRequestBody;
     const task = body.task;
     const prompt = (body.prompt ?? "").trim();
-    const byokProvider = body.byokProvider ?? "auto";
     const byokKey = cleanKey(body.byokKey);
+    // Nếu người dùng chưa dán key thật (>10 ký tự) thì luôn tự động dùng chế độ hệ thống ("auto")
+    const byokProvider = byokKey.length > 10 ? (body.byokProvider ?? "auto") : "auto";
     const geminiKeys = collectGeminiKeys(byokProvider, byokKey);
 
     // ==================== 0. TEXT-TO-IMAGE (TẠO ẢNH TỪ VĂN BẢN) ====================
@@ -452,6 +453,14 @@ export async function POST(req: Request) {
               if (!isUserKey) break outerGemini;
             }
           }
+        }
+      }
+
+      // Self-Healing: Nếu Gemini BYOK bị Free Tier limit: 0 mà hệ thống có HF_TOKEN thì tự cứu sang FLUX 0đ luôn
+      if (hfToken.length > 10) {
+        const hfFallback = await tryHuggingFace();
+        if (hfFallback) {
+          return NextResponse.json({ ok: true, ...hfFallback });
         }
       }
 

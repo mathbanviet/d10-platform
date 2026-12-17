@@ -1017,12 +1017,14 @@ export default function Ps26ProWorkspace({
       const raw = window.localStorage.getItem("d10_design_ai_byok_v1");
       if (raw) {
         const p = JSON.parse(raw) as { provider?: string; apiKey?: string };
+        const key = (p.apiKey || "").trim();
         if (
-          p.provider === "gemini" ||
-          p.provider === "openai" ||
-          p.provider === "huggingface"
+          key.length > 10 &&
+          (p.provider === "gemini" ||
+            p.provider === "openai" ||
+            p.provider === "huggingface")
         ) {
-          return { byokProvider: p.provider, byokKey: p.apiKey || "" };
+          return { byokProvider: p.provider, byokKey: key };
         }
       }
     } catch {
