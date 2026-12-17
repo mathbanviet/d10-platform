@@ -177,56 +177,133 @@ export async function POST(req: Request) {
         );
       }
 
-      // 0a. Nhánh BYOK Hugging Face hoặc HF_TOKEN hệ thống (FLUX.1-schnell miễn phí, siêu nhanh 3–5 giây)
+      // 0a. Nhánh Hugging Face FLUX.1-schnell ZeroGPU (Miễn phí 0đ, siêu nhanh ~4 giây!)
       const hfToken =
         byokProvider === "huggingface" && byokKey.length > 10
           ? byokKey
           : cleanKey(process.env.HF_TOKEN);
       let hfLastError = "";
+
+      const resolveSize = (ratio?: string): [number, number] => {
+        if (ratio === "16:9") return [1024, 576];
+        if (ratio === "9:16") return [576, 1024];
+        if (ratio === "3:4") return [768, 1024];
+        if (ratio === "4:3") return [896, 672];
+        return [832, 832];
+      };
+
       const tryHuggingFace = async (): Promise<{
         imageDataUrl: string;
         usedModel: string;
       } | null> => {
         if (!hfToken || hfToken.length < 10) return null;
         const isUserHf = byokProvider === "huggingface" && byokKey.length > 10;
-        const hfModels = [
-          "black-forest-labs/FLUX.1-schnell",
-          "stabilityai/stable-diffusion-xl-base-1.0",
-        ] as const;
-        for (const hfModel of hfModels) {
-          try {
-            const res = await fetch(
-              `https://router.huggingface.co/hf-inference/models/${hfModel}`,
-              {
-                method: "POST",
-                headers: {
-                  "Content-Type": "application/json",
-                  Authorization: `Bearer ${hfToken}`,
-                },
-                body: JSON.stringify({ inputs: prompt }),
-                signal: AbortSignal.timeout(24_000),
+        const [imgW, imgH] = resolveSize(body.aspectRatio);
+        const headers: Record<string, string> = {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${hfToken}`,
+        };
+
+        // Tuyến chính: Hugging Face ZeroGPU Space chính chủ black-forest-labs/FLUX.1-schnell (0đ, 3–5 giây)
+        try {
+          const spaceBase = "https://black-forest-labs-flux-1-schnell.hf.space";
+          const callRes = await fetch(`${spaceBase}/gradio_api/call/infer`, {
+            method: "POST",
+            headers,
+            body: JSON.stringify({
+              data: [prompt, 0, true, imgW, imgH, 4],
+            }),
+            signal: AbortSignal.timeout(16_000),
+          });
+          if (callRes.ok) {
+            const { event_id } = (await callRes.json()) as { event_id?: string };
+            if (event_id) {
+              const sseRes = await fetch(
+                `${spaceBase}/gradio_api/call/infer/${event_id}`,
+                {
+                  headers: { Authorization: `Bearer ${hfToken}` },
+                  signal: AbortSignal.timeout(34_000),
+                }
+              );
+              if (sseRes.ok) {
+                const sseTxt = await sseRes.text();
+                const dataLines = sseTxt
+                  .split(/\r?\n/)
+                  .filter((ln) => ln.startsWith("data:"));
+                const lastData = dataLines[dataLines.length - 1]
+                  ?.replace(/^data:\s*/, "")
+                  .trim();
+                if (lastData && lastData.startsWith("[")) {
+                  const arr = JSON.parse(lastData) as { url?: string; path?: string }[];
+                  const first = arr[0];
+                  const fileUrl =
+                    first?.url ||
+                    (first?.path ? `${spaceBase}/gradio_api/file=${first.path}` : "");
+                  if (fileUrl) {
+                    const imgRes = await fetch(fileUrl, {
+                      headers: { Authorization: `Bearer ${hfToken}` },
+                      signal: AbortSignal.timeout(15_000),
+                    });
+                    if (imgRes.ok) {
+                      const ct = (imgRes.headers.get("content-type") || "image/webp").split(";")[0];
+                      const buf = Buffer.from(await imgRes.arrayBuffer());
+                      if (buf.byteLength > 2000) {
+                        return {
+                          imageDataUrl: `data:${ct};base64,${buf.toString("base64")}`,
+                          usedModel: isUserHf
+                            ? "BYOK HF (FLUX.1-schnell)"
+                            : "FLUX.1-schnell (ZeroGPU 0đ)",
+                        };
+                      }
+                    }
+                  }
+                } else if (sseTxt.includes("error")) {
+                  hfLastError = sseTxt.slice(0, 140);
+                }
+              } else {
+                hfLastError = `Space SSE HTTP ${sseRes.status}`;
               }
-            );
-            if (res.ok) {
-              const contentType = res.headers.get("content-type") || "image/jpeg";
-              if (contentType.startsWith("image/")) {
-                const buf = Buffer.from(await res.arrayBuffer());
+            }
+          } else {
+            hfLastError = `Space HTTP ${callRes.status}: ${(await callRes.text()).slice(0, 120)}`;
+          }
+        } catch (err) {
+          hfLastError =
+            err instanceof Error ? err.message.slice(0, 120) : "Timeout FLUX ZeroGPU";
+        }
+
+        // Dự phòng nếu người dùng có HF PRO / pre-paid credits (fal-ai router)
+        try {
+          const res = await fetch(
+            "https://router.huggingface.co/fal-ai/fal-ai/flux/schnell",
+            {
+              method: "POST",
+              headers,
+              body: JSON.stringify({ prompt }),
+              signal: AbortSignal.timeout(20_000),
+            }
+          );
+          if (res.ok) {
+            const j = (await res.json()) as {
+              images?: { url?: string }[];
+            };
+            const url = j.images?.[0]?.url;
+            if (url) {
+              const imgRes = await fetch(url, { signal: AbortSignal.timeout(15_000) });
+              if (imgRes.ok) {
+                const ct = (imgRes.headers.get("content-type") || "image/jpeg").split(";")[0];
+                const buf = Buffer.from(await imgRes.arrayBuffer());
                 if (buf.byteLength > 2000) {
                   return {
-                    imageDataUrl: `data:${contentType.split(";")[0]};base64,${buf.toString("base64")}`,
-                    usedModel: isUserHf
-                      ? `BYOK HF (${hfModel.split("/")[1]})`
-                      : `HF ${hfModel.split("/")[1]}`,
+                    imageDataUrl: `data:${ct};base64,${buf.toString("base64")}`,
+                    usedModel: isUserHf ? "BYOK HF fal-ai (FLUX)" : "HF fal-ai (FLUX)",
                   };
                 }
               }
-            } else {
-              const errTxt = (await res.text()).slice(0, 140);
-              hfLastError = `HTTP ${res.status}: ${errTxt}`;
             }
-          } catch (err) {
-            hfLastError = err instanceof Error ? err.message.slice(0, 120) : "Timeout Hugging Face";
           }
+        } catch {
+          // bỏ qua
         }
         return null;
       };
