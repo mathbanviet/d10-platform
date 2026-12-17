@@ -7,6 +7,8 @@ import {
   BoxSelect,
   Check,
   Circle,
+  CircleDot,
+  Columns2,
   Crop,
   Download,
   Droplet,
@@ -17,10 +19,12 @@ import {
   Home,
   ImagePlus,
   Lasso,
+  Maximize2,
   Monitor,
   MousePointer2,
   PaintBucket,
   Paintbrush,
+  PenTool,
   Pipette,
   Plus,
   Redo2,
@@ -36,8 +40,8 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
+import Ps26Modals, { type Ps26ModalKind } from "./Ps26Modals";
 import Ps26RightSidebar from "./Ps26RightSidebar";
-import { ARTBOARD_PRESETS } from "./studioEngine";
 import {
   applyColorAdjustmentsToCanvas,
   applyPixelFilterToLayer,
@@ -46,10 +50,12 @@ import {
   captureHistoryItem,
   cloneCanvas,
   cloneStampDab,
+  combineSelectionMasks,
   compositePs26Doc,
   computeRgbHistogram,
   copySelectionToNewLayer,
   createBlankCanvas,
+  createColorRangeSelection,
   createLassoSelection,
   createMagicWandSelection,
   createNewPs26Doc,
@@ -58,22 +64,34 @@ import {
   DEFAULT_ADJUST_PARAMS,
   dodgeBurnDab,
   drawGradientOnLayer,
+  drawWarpedTextOnCanvas,
   eraseSelectedPixels,
   exportPs26Doc,
   floodFillOnLayer,
   importFileToPs26Doc,
   invertPs26Selection,
   localBlurDab,
+  modifySelectionMask,
   paintBrushDab,
   paintLineStroke,
   removeBackgroundOneClick,
+  renderPathOnLayer,
+  resizeDocCanvas,
+  resizeDocImage,
   restoreHistoryItem,
+  rotateOrFlipDoc,
   spotHealDab,
+  strokeSelectionOnLayer,
+  transformLayerPixels,
+  trimDocTransparent,
   type ColorAdjustParams,
+  type Ps26ChannelFlags,
   type Ps26Doc,
   type Ps26FilterId,
   type Ps26Layer,
+  type Ps26PathItem,
   type RgbHistogramData,
+  type SelectionCombineMode,
 } from "./ps26Engine";
 
 type Ps26Tool =
@@ -93,6 +111,7 @@ type Ps26Tool =
   | "blur"
   | "dodge"
   | "burn"
+  | "pen"
   | "text"
   | "shape"
   | "hand"
@@ -103,9 +122,13 @@ type Ps26MenuKey =
   | "edit"
   | "image"
   | "layer"
+  | "type"
   | "select"
   | "filter"
+  | "3d"
   | "view"
+  | "window"
+  | "help"
   | null;
 
 interface Ps26ProWorkspaceProps {
@@ -129,34 +152,49 @@ export default function Ps26ProWorkspace({
   const [docs, setDocs] = useState<Ps26Doc[]>([]);
   const [activeDocId, setActiveDocId] = useState<string | null>(null);
   const [showWelcome, setShowWelcome] = useState(true);
+  const [recentNames, setRecentNames] = useState<string[]>([]);
 
   const [tool, setTool] = useState<Ps26Tool>("brush");
   const [openMenu, setOpenMenu] = useState<Ps26MenuKey>(null);
+  const [activeModal, setActiveModal] = useState<Ps26ModalKind>(null);
 
-  // Tùy chọn chuẩn Photoshop CS6 Options Bar
-  const [fgColor, setFgColor] = useState("#000000");
+  // Tùy chọn giao diện CS6 (Window & Workspace)
+  const [workspacePreset, setWorkspacePreset] = useState<
+    "Essentials" | "Photography" | "Painting"
+  >("Essentials");
+  const [showToolsBar, setShowToolsBar] = useState(true);
+  const [twoColTools, setTwoColTools] = useState(true);
+  const [showOptionsBar, setShowOptionsBar] = useState(true);
+  const [showRightSidebar, setShowRightSidebar] = useState(true);
+  const [showRulers, setShowRulers] = useState(true);
+  const [showGrid, setShowGrid] = useState(false);
+  const [showGuides, setShowGuides] = useState(true);
+  const [quickMaskMode, setQuickMaskMode] = useState(false);
+
+  // Tùy chọn công cụ Options Bar chuẩn CS6
+  const [fgColor, setFgColor] = useState("#085dc6");
   const [bgColor, setBgColor] = useState("#ffffff");
   const [brushSize, setBrushSize] = useState(28);
   const [brushHardness, setBrushHardness] = useState(75);
   const [brushOpacity, setBrushOpacity] = useState(100);
   const [tolerance, setTolerance] = useState(32);
   const [contiguous, setContiguous] = useState(true);
+  const [selCombineMode, setSelCombineMode] = useState<SelectionCombineMode>("new");
   const [gradientRadial, setGradientRadial] = useState(false);
   const [shapeKind, setShapeKind] = useState<"rect" | "ellipse">("rect");
   const [textFontSize, setTextFontSize] = useState(48);
+  const [textVertical, setTextVertical] = useState(false);
 
-  // Clone Stamp nguồn (Alt+Click)
-  const [cloneSource, setCloneSource] = useState<{ x: number; y: number } | null>(
+  // Pen Tool Path đang vẽ + Clone Stamp nguồn + Last Filter + Clipboard nội bộ
+  const [penDraftPts, setPenDraftPts] = useState<{ x: number; y: number }[]>([]);
+  const [cloneSource, setCloneSource] = useState<{ x: number; y: number } | null>(null);
+  const [lastFilter, setLastFilter] = useState<{ id: Ps26FilterId; label: string } | null>(null);
+  const clipboardCanvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  // Kéo tạm Marquee / Crop / Lasso / Gradient / Shape
+  const [dragBox, setDragBox] = useState<{ x: number; y: number; w: number; h: number } | null>(
     null
   );
-
-  // Vùng kéo tạm cho Marquee / Crop / Lasso / Gradient / Shape
-  const [dragBox, setDragBox] = useState<{
-    x: number;
-    y: number;
-    w: number;
-    h: number;
-  } | null>(null);
   const [lassoPts, setLassoPts] = useState<{ x: number; y: number }[]>([]);
   const [gradLine, setGradLine] = useState<{
     x1: number;
@@ -165,43 +203,36 @@ export default function Ps26ProWorkspace({
     y2: number;
   } | null>(null);
 
-  // Con trỏ đầu cọ thực tế trên canvas
-  const [cursorDocPt, setCursorDocPt] = useState<{ x: number; y: number } | null>(
-    null
-  );
+  // Con trỏ + Info (X, Y, R, G, B)
+  const [cursorDocPt, setCursorDocPt] = useState<{ x: number; y: number } | null>(null);
+  const [cursorInfo, setCursorInfo] = useState<{
+    x: number;
+    y: number;
+    r: number;
+    g: number;
+    b: number;
+  } | null>(null);
 
-  // Hộp thoại Gõ chữ trực tiếp trên ảnh
+  // Ô gõ chữ trực tiếp trên canvas
   const [textInputPos, setTextInputPos] = useState<{
     x: number;
     y: number;
     value: string;
   } | null>(null);
 
-  // Hộp thoại Tạo tài liệu mới
-  const [showNewModal, setShowNewModal] = useState(false);
-  const [newTitle, setNewTitle] = useState("Dự án Photopro-1");
-  const [newW, setNewW] = useState(1280);
-  const [newH, setNewH] = useState(720);
-  const [newBg, setNewBg] = useState("#ffffff");
-
-  // Hộp thoại Chỉnh màu Live Preview (Levels / Brightness-Contrast / Hue-Saturation / Color Balance)
+  // Modal Chỉnh màu Live Preview (Levels / Hue-Sat / Color Balance)
   const [adjustModalOpen, setAdjustModalOpen] = useState(false);
-  const [adjustParams, setAdjustParams] = useState<ColorAdjustParams>(
-    DEFAULT_ADJUST_PARAMS
-  );
+  const [adjustParams, setAdjustParams] = useState<ColorAdjustParams>(DEFAULT_ADJUST_PARAMS);
   const adjustOrigCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const [zoom, setZoom] = useState(0.75);
-  const [showRulers, setShowRulers] = useState(true);
-  const [showGrid, setShowGrid] = useState(false);
   const [isDraggingFile, setIsDraggingFile] = useState(false);
   const [busyMsg, setBusyMsg] = useState<string | null>(null);
   const [removingBg, setRemovingBg] = useState(false);
   const [statusMsg, setStatusMsg] = useState(
-    "Photosop 26 pro — 100% tự viết theo Photoshop CS6 & Photopea • 0% quảng cáo"
+    "Photosop 26 pro — Đầy đủ 11 Menu chuẩn Photoshop CS6 & Photopea • 0% quảng cáo"
   );
 
-  // Trigger render lại canvas + histogram + thumbnails
   const [renderTick, setRenderTick] = useState(0);
   const [histogram, setHistogram] = useState<RgbHistogramData | null>(null);
 
@@ -241,19 +272,16 @@ export default function Ps26ProWorkspace({
     [activeDoc]
   );
 
-  const pushHistory = useCallback(
-    (doc: Ps26Doc, label: string): Ps26Doc => {
-      const snap = captureHistoryItem(doc, label);
-      const trimmed = doc.history.slice(0, doc.historyIndex + 1).slice(-24);
-      const nextHistory = [...trimmed, snap];
-      return {
-        ...doc,
-        history: nextHistory,
-        historyIndex: nextHistory.length - 1,
-      };
-    },
-    []
-  );
+  const pushHistory = useCallback((doc: Ps26Doc, label: string): Ps26Doc => {
+    const snap = captureHistoryItem(doc, label);
+    const trimmed = doc.history.slice(0, doc.historyIndex + 1).slice(-24);
+    const nextHistory = [...trimmed, snap];
+    return {
+      ...doc,
+      history: nextHistory,
+      historyIndex: nextHistory.length - 1,
+    };
+  }, []);
 
   const fitZoom = useCallback((w: number, h: number) => {
     const vp = viewportRef.current;
@@ -267,7 +295,6 @@ export default function Ps26ProWorkspace({
     setZoom(Math.max(0.15, Math.round(f * 100) / 100));
   }, []);
 
-  // Vẽ lại Canvas tổng hợp & cập nhật Histogram RGB
   const redrawMainCanvas = useCallback(() => {
     if (!activeDoc || showWelcome) return;
     const canvas = displayCanvasRef.current;
@@ -288,7 +315,7 @@ export default function Ps26ProWorkspace({
     setHistogram(computeRgbHistogram(comp));
   }, [activeDoc, showWelcome, renderTick, redrawMainCanvas]);
 
-  // Animation kiến bò (Marching Ants) cho vùng chọn Selection Mask
+  // Animation kiến bò Marching Ants + lớp phủ đỏ 50% Quick Mask (Q)
   useEffect(() => {
     if (!activeDoc || showWelcome) return;
     const ants = antsCanvasRef.current;
@@ -300,6 +327,24 @@ export default function Ps26ProWorkspace({
 
     if (!activeDoc.selection) {
       ctx.clearRect(0, 0, ants.width, ants.height);
+      return;
+    }
+
+    if (quickMaskMode) {
+      // Quick Mask Mode chuẩn Photoshop CS6: phủ đỏ 45% phần NGOÀI vùng chọn
+      const imgData = ctx.createImageData(activeDoc.width, activeDoc.height);
+      const d = imgData.data;
+      const m = activeDoc.selection.mask;
+      for (let i = 0; i < activeDoc.width * activeDoc.height; i++) {
+        if ((m[i] ?? 0) <= 127) {
+          const idx = i * 4;
+          d[idx] = 235;
+          d[idx + 1] = 38;
+          d[idx + 2] = 56;
+          d[idx + 3] = 115;
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
       return;
     }
 
@@ -321,9 +366,8 @@ export default function Ps26ProWorkspace({
     };
     rafId = window.requestAnimationFrame(drawAnts);
     return () => window.cancelAnimationFrame(rafId);
-  }, [activeDoc, showWelcome, zoom]);
+  }, [activeDoc, showWelcome, zoom, quickMaskMode]);
 
-  // Đóng menu khi click ra ngoài
   useEffect(() => {
     if (!openMenu) return;
     const close = () => setOpenMenu(null);
@@ -331,17 +375,17 @@ export default function Ps26ProWorkspace({
     return () => window.removeEventListener("click", close);
   }, [openMenu]);
 
-  // ==================== HÀM MỞ / TẠO / LƯU TÀI LIỆU ====================
-  const handleCreateDoc = (title = newTitle, w = newW, h = newH, bg = newBg) => {
-    const safeW = Math.max(64, Math.min(4096, Math.round(w || 1280)));
-    const safeH = Math.max(64, Math.min(4096, Math.round(h || 720)));
+  // ==================== FILE OPS ====================
+  const handleCreateDoc = (title: string, w: number, h: number, bg: string) => {
+    const safeW = Math.max(16, Math.min(4096, Math.round(w || 1280)));
+    const safeH = Math.max(16, Math.min(4096, Math.round(h || 720)));
     const created = createNewPs26Doc(title, safeW, safeH, bg);
     setDocs((prev) => [...prev, created]);
     setActiveDocId(created.id);
     setShowWelcome(false);
-    setShowNewModal(false);
+    setActiveModal(null);
     setTimeout(() => fitZoom(safeW, safeH), 30);
-    setStatusMsg(`Đã tạo dự án "${created.title}" (${safeW}×${safeH} px) trong Photosop 26 pro!`);
+    setStatusMsg(`Đã tạo tài liệu "${created.title}" (${safeW}×${safeH} px)!`);
   };
 
   const handleOpenFile = async (file: File) => {
@@ -351,13 +395,14 @@ export default function Ps26ProWorkspace({
       setDocs((prev) => [...prev, opened]);
       setActiveDocId(opened.id);
       setShowWelcome(false);
+      setRecentNames((prev) => [file.name, ...prev.filter((n) => n !== file.name)].slice(0, 6));
       setTimeout(() => fitZoom(opened.width, opened.height), 40);
       setStatusMsg(summary);
     } catch (err) {
       setStatusMsg(
         err instanceof Error
           ? err.message
-          : 'Không đọc được tệp này — bạn có thể thử tab "Photosop Pro" dự phòng.'
+          : 'Không đọc được tệp này — hãy thử tab "Photosop Pro" dự phòng.'
       );
     } finally {
       setBusyMsg(null);
@@ -403,35 +448,45 @@ export default function Ps26ProWorkspace({
         updateActiveDoc((d) =>
           pushHistory(
             { ...d, layers: [...d.layers, newLayer], activeLayerId: newLayer.id, editingMask: false },
-            `Chèn ảnh ${newLayer.name}`
+            `Place: ${newLayer.name}`
           )
         );
         setRenderTick((t) => t + 1);
-        setStatusMsg(`Đã chèn "${file.name}" thành Layer mới!`);
       };
       img.src = reader.result;
     };
     reader.readAsDataURL(file);
   };
 
-  const handleExport = async (fmt: "psd" | "png" | "jpg" | "webp" | "pdf") => {
+  const handleExport = async (
+    fmt: "psd" | "png" | "jpg" | "webp" | "pdf",
+    quality = 0.92
+  ) => {
     if (!activeDoc) return;
-    setBusyMsg(`Đang xuất định dạng .${fmt.toUpperCase()}...`);
+    setBusyMsg(`Đang xuất .${fmt.toUpperCase()}...`);
     try {
-      await exportPs26Doc(activeDoc, fmt);
-      setStatusMsg(
-        fmt === "psd"
-          ? `Đã lưu tệp .PSD (${activeDoc.layers.length} lớp độc lập — mở được ngay trong Photoshop)!`
-          : `Đã xuất tệp .${fmt.toUpperCase()} thành công!`
-      );
+      await exportPs26Doc(activeDoc, fmt, quality);
+      setStatusMsg(`Đã lưu tệp .${fmt.toUpperCase()} thành công!`);
     } catch {
-      setStatusMsg(`Lỗi khi xuất .${fmt.toUpperCase()}.`);
+      setStatusMsg(`Không xuất được định dạng .${fmt.toUpperCase()}.`);
     } finally {
       setBusyMsg(null);
     }
   };
 
-  // ==================== UNDO / REDO / HISTORY ====================
+  const handlePrintDoc = () => {
+    if (!activeDoc) return;
+    const comp = buildCompositeCanvas(activeDoc, false);
+    const dataUrl = comp.toDataURL("image/png");
+    const win = window.open("", "_blank");
+    if (!win) return;
+    win.document.write(
+      `<!doctype html><html><head><title>In ${activeDoc.title.replace(/[<>&"]/g, "")}</title><style>body{margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh}img{max-width:100%;max-height:100vh}</style></head><body><img src="${dataUrl}" onload="window.print()" /></body></html>`
+    );
+    win.document.close();
+  };
+
+  // ==================== HISTORY & CLIPBOARD ====================
   const handleRestoreHistory = useCallback(
     async (idx: number) => {
       if (!activeDoc) return;
@@ -440,7 +495,7 @@ export default function Ps26ProWorkspace({
       const restored = await restoreHistoryItem(activeDoc, item, idx);
       setDocs((prev) => prev.map((d) => (d.id === activeDoc.id ? restored : d)));
       setRenderTick((t) => t + 1);
-      setStatusMsg(`Đã khôi phục bước lịch sử #${idx + 1}: ${item.label}`);
+      setStatusMsg(`Khôi phục bước #${idx + 1}: ${item.label}`);
     },
     [activeDoc]
   );
@@ -455,19 +510,81 @@ export default function Ps26ProWorkspace({
     void handleRestoreHistory(activeDoc.historyIndex + 1);
   }, [activeDoc, handleRestoreHistory]);
 
-  // ==================== THAO TÁC LAYER & FILTER & ADJUSTMENTS ====================
-  const handleAddNewLayer = () => {
-    if (!activeDoc) return;
-    const layer: Ps26Layer = {
-      id: createPs26Id("lyr"),
-      name: `Layer ${activeDoc.layers.length + 1}`,
+  const handleCopy = useCallback(
+    (merged = false, cut = false) => {
+      if (!activeDoc || !activeLayer) return;
+      const srcCanvas = merged
+        ? buildCompositeCanvas(activeDoc, false)
+        : copySelectionToNewLayer(
+            activeLayer,
+            activeDoc.selection,
+            activeDoc.width,
+            activeDoc.height
+          ).canvas;
+      if (merged && activeDoc.selection) {
+        const ctx = srcCanvas.getContext("2d");
+        if (ctx) {
+          const imgD = ctx.getImageData(0, 0, activeDoc.width, activeDoc.height);
+          for (let i = 0; i < activeDoc.width * activeDoc.height; i++) {
+            if ((activeDoc.selection.mask[i] ?? 0) <= 127) imgD.data[i * 4 + 3] = 0;
+          }
+          ctx.putImageData(imgD, 0, 0);
+        }
+      }
+      clipboardCanvasRef.current = srcCanvas;
+      if (cut && !activeLayer.locked) {
+        if (activeDoc.selection) {
+          eraseSelectedPixels(activeLayer, activeDoc.selection, activeDoc.width, activeDoc.height);
+        } else {
+          activeLayer.canvas.getContext("2d")?.clearRect(0, 0, activeLayer.canvas.width, activeLayer.canvas.height);
+        }
+        updateActiveDoc((d) => pushHistory({ ...d }, "Cut (Ctrl+X)"));
+        setRenderTick((t) => t + 1);
+      }
+      setStatusMsg(cut ? "Đã cắt vào bộ nhớ tạm (Ctrl+X)!" : merged ? "Đã Copy Merged (Shift+Ctrl+C)!" : "Đã sao chép vào bộ nhớ tạm (Ctrl+C)!");
+    },
+    [activeDoc, activeLayer, updateActiveDoc, pushHistory]
+  );
+
+  const handlePaste = useCallback(() => {
+    if (!activeDoc || !clipboardCanvasRef.current) {
+      setStatusMsg("Bộ nhớ tạm đang trống — hãy nhấn Ctrl+C trước.");
+      return;
+    }
+    const pasted: Ps26Layer = {
+      id: createPs26Id("paste"),
+      name: `Layer Dán (Paste)`,
       visible: true,
       locked: false,
       opacity: 1,
       blendMode: "source-over",
       x: 0,
       y: 0,
-      canvas: createBlankCanvas(activeDoc.width, activeDoc.height),
+      canvas: cloneCanvas(clipboardCanvasRef.current),
+    };
+    updateActiveDoc((d) =>
+      pushHistory(
+        { ...d, layers: [...d.layers, pasted], activeLayerId: pasted.id, editingMask: false },
+        "Dán Layer (Ctrl+V)"
+      )
+    );
+    setRenderTick((t) => t + 1);
+    setStatusMsg("Đã dán thành Layer mới (Ctrl+V)!");
+  }, [activeDoc, updateActiveDoc, pushHistory]);
+
+  // ==================== LAYER / FILTER / IMAGE / PATHS ====================
+  const handleAddNewLayer = (fillColor?: string, name?: string) => {
+    if (!activeDoc) return;
+    const layer: Ps26Layer = {
+      id: createPs26Id("lyr"),
+      name: name ?? `Layer ${activeDoc.layers.length + 1}`,
+      visible: true,
+      locked: false,
+      opacity: 1,
+      blendMode: "source-over",
+      x: 0,
+      y: 0,
+      canvas: createBlankCanvas(activeDoc.width, activeDoc.height, fillColor),
     };
     updateActiveDoc((d) =>
       pushHistory(
@@ -489,15 +606,10 @@ export default function Ps26ProWorkspace({
     updateActiveDoc((d) =>
       pushHistory(
         { ...d, layers: [...d.layers, dup], activeLayerId: dup.id, editingMask: false },
-        activeDoc.selection ? "Nhân bản vùng chọn (Ctrl+J)" : `Nhân bản ${activeLayer.name}`
+        activeDoc.selection ? "Tách vùng chọn (Ctrl+J)" : `Nhân bản ${activeLayer.name}`
       )
     );
     setRenderTick((t) => t + 1);
-    setStatusMsg(
-      activeDoc.selection
-        ? "Đã trích xuất vùng chọn thành Layer mới (Ctrl+J)!"
-        : `Đã nhân bản "${activeLayer.name}"!`
-    );
   }, [activeDoc, activeLayer, updateActiveDoc, pushHistory]);
 
   const handleDeleteLayer = () => {
@@ -512,13 +624,12 @@ export default function Ps26ProWorkspace({
     setRenderTick((t) => t + 1);
   };
 
-  const handleMergeDown = () => {
+  const handleMergeDown = useCallback(() => {
     if (!activeDoc || !activeLayer || activeDoc.layers.length < 2) return;
     const idx = activeDoc.layers.findIndex((l) => l.id === activeLayer.id);
     if (idx <= 0) return;
     const lower = activeDoc.layers[idx - 1];
     if (!lower) return;
-
     const merged = cloneCanvas(lower.canvas);
     const ctx = merged.getContext("2d");
     if (ctx) {
@@ -528,26 +639,24 @@ export default function Ps26ProWorkspace({
       ctx.drawImage(activeLayer.canvas, activeLayer.x - lower.x, activeLayer.y - lower.y);
       ctx.restore();
     }
-
     updateActiveDoc((d) => {
-      const nextLayers = d.layers
+      const next = d.layers
         .map((l) => (l.id === lower.id ? { ...l, canvas: merged } : l))
         .filter((l) => l.id !== activeLayer.id);
       return pushHistory(
-        { ...d, layers: nextLayers, activeLayerId: lower.id, editingMask: false },
-        `Gộp ${activeLayer.name} xuống ${lower.name}`
+        { ...d, layers: next, activeLayerId: lower.id, editingMask: false },
+        `Merge Down (${activeLayer.name})`
       );
     });
     setRenderTick((t) => t + 1);
-    setStatusMsg(`Đã gộp "${activeLayer.name}" xuống "${lower.name}"!`);
-  };
+  }, [activeDoc, activeLayer, updateActiveDoc, pushHistory]);
 
-  const handleFlattenAll = () => {
+  const handleFlattenAll = (visibleOnly = false) => {
     if (!activeDoc || activeDoc.layers.length < 2) return;
     const comp = buildCompositeCanvas(activeDoc, false);
-    const flatLayer: Ps26Layer = {
+    const flat: Ps26Layer = {
       id: createPs26Id("flat"),
-      name: "Background (Gộp phẳng)",
+      name: visibleOnly ? "Merged Visible" : "Background (Flatten)",
       visible: true,
       locked: false,
       opacity: 1,
@@ -558,57 +667,81 @@ export default function Ps26ProWorkspace({
     };
     updateActiveDoc((d) =>
       pushHistory(
-        { ...d, layers: [flatLayer], activeLayerId: flatLayer.id, editingMask: false },
-        "Gộp phẳng toàn bộ (Flatten Image)"
+        {
+          ...d,
+          layers: visibleOnly ? [...d.layers.filter((l) => !l.visible), flat] : [flat],
+          activeLayerId: flat.id,
+          editingMask: false,
+        },
+        visibleOnly ? "Merge Visible (Shift+Ctrl+E)" : "Flatten Image"
       )
     );
     setRenderTick((t) => t + 1);
   };
 
-  const handleToggleLayerMask = () => {
+  const handleToggleLayerMask = (forceMode?: "reveal" | "hide" | "delete") => {
     if (!activeDoc || !activeLayer) return;
     updateActiveDoc((d) => {
       const nextLayers = d.layers.map((l) => {
         if (l.id !== activeLayer.id) return l;
-        if (l.maskCanvas) {
-          return { ...l, maskEnabled: !l.maskEnabled };
+        if (forceMode === "delete") {
+          return { ...l, maskCanvas: undefined, maskEnabled: false };
         }
+        if (forceMode === "reveal" || forceMode === "hide") {
+          return {
+            ...l,
+            maskCanvas: createBlankCanvas(
+              l.canvas.width,
+              l.canvas.height,
+              forceMode === "reveal" ? "#ffffff" : "#000000"
+            ),
+            maskEnabled: true,
+          };
+        }
+        if (l.maskCanvas) return { ...l, maskEnabled: !l.maskEnabled };
         return {
           ...l,
           maskCanvas: createBlankCanvas(l.canvas.width, l.canvas.height, "#ffffff"),
           maskEnabled: true,
         };
       });
-      const enabledNow = !activeLayer.maskCanvas || !activeLayer.maskEnabled;
+      const editingNow =
+        forceMode === "delete"
+          ? false
+          : forceMode === "reveal" || forceMode === "hide"
+            ? true
+            : !activeLayer.maskCanvas || !activeLayer.maskEnabled;
       return pushHistory(
-        { ...d, layers: nextLayers, editingMask: enabledNow },
-        enabledNow ? `Thêm Mặt nạ lớp (${activeLayer.name})` : "Tắt Mặt nạ lớp"
+        { ...d, layers: nextLayers, editingMask: editingNow },
+        forceMode === "delete" ? "Xóa Layer Mask" : "Cập nhật Layer Mask"
       );
     });
     setRenderTick((t) => t + 1);
-    setStatusMsg("Layer Mask: Dùng Cọ (B) màu ĐEN để che khuất, màu TRẮNG để hiện lại ảnh gốc!");
   };
 
-  const handleRunFilter = (filterId: Ps26FilterId, label: string) => {
-    if (!activeDoc || !activeLayer || activeLayer.locked) return;
-    applyPixelFilterToLayer(
-      activeLayer,
-      filterId,
-      activeDoc.selection,
-      activeDoc.width,
-      activeDoc.height
-    );
-    updateActiveDoc((d) => pushHistory({ ...d }, `Bộ lọc: ${label}`));
-    setRenderTick((t) => t + 1);
-    setStatusMsg(`Đã áp dụng bộ lọc ${label} lên "${activeLayer.name}"!`);
-  };
+  const handleRunFilter = useCallback(
+    (filterId: Ps26FilterId, label: string) => {
+      if (!activeDoc || !activeLayer || activeLayer.locked) return;
+      applyPixelFilterToLayer(
+        activeLayer,
+        filterId,
+        activeDoc.selection,
+        activeDoc.width,
+        activeDoc.height
+      );
+      setLastFilter({ id: filterId, label });
+      updateActiveDoc((d) => pushHistory({ ...d }, `Filter: ${label}`));
+      setRenderTick((t) => t + 1);
+      setStatusMsg(`Đã áp dụng "${label}" lên "${activeLayer.name}"!`);
+    },
+    [activeDoc, activeLayer, updateActiveDoc, pushHistory]
+  );
 
   const handleAiRemoveBg = async () => {
     if (!activeDoc || !activeLayer || activeLayer.locked || removingBg) return;
     setRemovingBg(true);
     setStatusMsg("Đang chạy AI tách nền HD trực tiếp trên lớp hiện tại...");
-    const srcUrl = activeLayer.canvas.toDataURL("image/png");
-    const res = await removeBackgroundOneClick(srcUrl);
+    const res = await removeBackgroundOneClick(activeLayer.canvas.toDataURL("image/png"));
     setRemovingBg(false);
     if (res.ok && res.dataUrl) {
       const img = new Image();
@@ -658,9 +791,8 @@ export default function Ps26ProWorkspace({
     if (!activeDoc) return;
     adjustOrigCanvasRef.current = null;
     setAdjustModalOpen(false);
-    updateActiveDoc((d) => pushHistory({ ...d }, "Chỉnh màu Adjustments"));
+    updateActiveDoc((d) => pushHistory({ ...d }, "Adjustments (Levels / Màu)"));
     setRenderTick((t) => t + 1);
-    setStatusMsg("Đã áp dụng chỉnh màu lên lớp!");
   };
 
   const handleCancelAdjustments = () => {
@@ -676,13 +808,63 @@ export default function Ps26ProWorkspace({
     setAdjustModalOpen(false);
   };
 
+  const handleSavePenPath = (closed: boolean) => {
+    if (!activeDoc || penDraftPts.length < 2) {
+      setPenDraftPts([]);
+      return;
+    }
+    const newPath: Ps26PathItem = {
+      id: createPs26Id("path"),
+      name: `Work Path ${(activeDoc.paths?.length ?? 0) + 1}`,
+      points: [...penDraftPts],
+      closed,
+    };
+    updateActiveDoc((d) => ({ ...d, paths: [...(d.paths ?? []), newPath] }));
+    setPenDraftPts([]);
+    setStatusMsg(`Đã lưu "${newPath.name}" vào tab Paths! Bấm Fill / Stroke / Tạo Vùng chọn ở cột phải.`);
+  };
+
+  const handlePathAction = (
+    path: Ps26PathItem,
+    action: "fill" | "stroke" | "select" | "delete"
+  ) => {
+    if (!activeDoc) return;
+    if (action === "delete") {
+      updateActiveDoc((d) => ({
+        ...d,
+        paths: (d.paths ?? []).filter((p) => p.id !== path.id),
+      }));
+      return;
+    }
+    if (action === "select") {
+      const sel = createLassoSelection(activeDoc.width, activeDoc.height, path.points);
+      updateActiveDoc((d) => ({ ...d, selection: sel, lastSelection: sel ?? d.lastSelection }));
+      setStatusMsg(`Đã chuyển "${path.name}" thành vùng chọn Marching Ants!`);
+      return;
+    }
+    if (!activeLayer || activeLayer.locked) return;
+    renderPathOnLayer(
+      activeLayer,
+      path,
+      action,
+      fgColor,
+      Math.max(2, Math.round(brushSize / 4))
+    );
+    updateActiveDoc((d) =>
+      pushHistory({ ...d }, action === "fill" ? `Fill Path (${path.name})` : `Stroke Path (${path.name})`)
+    );
+    setRenderTick((t) => t + 1);
+  };
+
   const handleApplyCrop = () => {
-    if (!activeDoc || !dragBox || dragBox.w < 20 || dragBox.h < 20) return;
-    const cx = Math.max(0, Math.round(dragBox.x));
-    const cy = Math.max(0, Math.round(dragBox.y));
-    const cw = Math.min(activeDoc.width - cx, Math.round(dragBox.w));
-    const ch = Math.min(activeDoc.height - cy, Math.round(dragBox.h));
-    if (cw < 20 || ch < 20) return;
+    if (!activeDoc) return;
+    const box = dragBox ?? activeDoc.selection?.bounds ?? null;
+    if (!box || box.w < 16 || box.h < 16) return;
+    const cx = Math.max(0, Math.round(box.x));
+    const cy = Math.max(0, Math.round(box.y));
+    const cw = Math.min(activeDoc.width - cx, Math.round(box.w));
+    const ch = Math.min(activeDoc.height - cy, Math.round(box.h));
+    if (cw < 16 || ch < 16) return;
 
     const croppedLayers = activeDoc.layers.map((l) => {
       const c = createBlankCanvas(cw, ch);
@@ -698,12 +880,11 @@ export default function Ps26ProWorkspace({
     updateActiveDoc((d) =>
       pushHistory(
         { ...d, width: cw, height: ch, layers: croppedLayers, selection: null },
-        `Cắt khung Crop (${cw}×${ch})`
+        `Crop (${cw}×${ch})`
       )
     );
     setDragBox(null);
     setRenderTick((t) => t + 1);
-    setStatusMsg(`Đã cắt ảnh về kích thước ${cw} × ${ch} px!`);
   };
 
   const handleCommitInlineText = () => {
@@ -714,15 +895,16 @@ export default function Ps26ProWorkspace({
       return;
     }
     const c = createBlankCanvas(activeDoc.width, activeDoc.height);
-    const ctx = c.getContext("2d");
-    if (ctx) {
-      ctx.font = `700 ${textFontSize}px system-ui, -apple-system, 'Segoe UI', sans-serif`;
-      ctx.fillStyle = fgColor;
-      ctx.textBaseline = "top";
-      text.split("\n").forEach((line, idx) => {
-        ctx.fillText(line, textInputPos.x, textInputPos.y + idx * textFontSize * 1.25);
-      });
-    }
+    drawWarpedTextOnCanvas(
+      c,
+      text,
+      textInputPos.x,
+      textInputPos.y,
+      textFontSize,
+      fgColor,
+      "none",
+      textVertical
+    );
     const layer: Ps26Layer = {
       id: createPs26Id("txt"),
       name: `T: ${text.slice(0, 22)}`,
@@ -737,20 +919,48 @@ export default function Ps26ProWorkspace({
     updateActiveDoc((d) =>
       pushHistory(
         { ...d, layers: [...d.layers, layer], activeLayerId: layer.id, editingMask: false },
-        `Thêm chữ "${text.slice(0, 16)}"`
+        `Type: "${text.slice(0, 14)}"`
       )
     );
     setTextInputPos(null);
     setRenderTick((t) => t + 1);
   };
 
-  // ==================== PHÍM TẮT CHUẨN PHOTOSHOP CS6 & PHOTOPEA ====================
+  const applyWorkspacePreset = (preset: "Essentials" | "Photography" | "Painting") => {
+    setWorkspacePreset(preset);
+    setShowToolsBar(true);
+    setShowOptionsBar(true);
+    setShowRightSidebar(true);
+    if (preset === "Painting") {
+      setTool("brush");
+      setTwoColTools(true);
+    } else if (preset === "Photography") {
+      setTool("crop");
+      setShowRulers(true);
+    } else {
+      setTool("move");
+    }
+    setStatusMsg(`Đã chuyển Workspace: ${preset}`);
+  };
+
+  // ==================== PHÍM TẮT CHUẨN PHOTOSHOP CS6 ====================
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (showWelcome || !activeDoc) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       const k = e.key.toLowerCase();
+
+      if (e.key === "F12") {
+        e.preventDefault();
+        void handleRestoreHistory(0);
+        return;
+      }
+      if (e.shiftKey && e.key === "F5") {
+        e.preventDefault();
+        setActiveModal("fill");
+        return;
+      }
 
       if ((e.ctrlKey || e.metaKey) && k === "z") {
         e.preventDefault();
@@ -759,31 +969,72 @@ export default function Ps26ProWorkspace({
       } else if ((e.ctrlKey || e.metaKey) && k === "y") {
         e.preventDefault();
         handleRedo();
+      } else if ((e.ctrlKey || e.metaKey) && k === "n") {
+        e.preventDefault();
+        setActiveModal("new");
       } else if ((e.ctrlKey || e.metaKey) && k === "o") {
         e.preventDefault();
         openFileInputRef.current?.click();
+      } else if ((e.ctrlKey || e.metaKey) && e.altKey && k === "i") {
+        e.preventDefault();
+        setActiveModal("image-size");
+      } else if ((e.ctrlKey || e.metaKey) && e.altKey && k === "c") {
+        e.preventDefault();
+        setActiveModal("canvas-size");
+      } else if ((e.ctrlKey || e.metaKey) && k === "x") {
+        e.preventDefault();
+        handleCopy(false, true);
+      } else if ((e.ctrlKey || e.metaKey) && e.shiftKey && k === "c") {
+        e.preventDefault();
+        handleCopy(true, false);
+      } else if ((e.ctrlKey || e.metaKey) && k === "c") {
+        e.preventDefault();
+        handleCopy(false, false);
+      } else if ((e.ctrlKey || e.metaKey) && k === "v") {
+        e.preventDefault();
+        handlePaste();
       } else if ((e.ctrlKey || e.metaKey) && k === "a") {
         e.preventDefault();
         const sel = createRectSelection(activeDoc.width, activeDoc.height, 0, 0, activeDoc.width, activeDoc.height, false);
-        updateActiveDoc((d) => ({ ...d, selection: sel }));
+        updateActiveDoc((d) => ({ ...d, selection: sel, lastSelection: sel ?? d.lastSelection }));
+      } else if ((e.ctrlKey || e.metaKey) && e.shiftKey && k === "d") {
+        e.preventDefault();
+        if (activeDoc.lastSelection) {
+          updateActiveDoc((d) => ({ ...d, selection: d.lastSelection ?? null }));
+        }
       } else if ((e.ctrlKey || e.metaKey) && k === "d") {
         e.preventDefault();
-        updateActiveDoc((d) => ({ ...d, selection: null }));
+        updateActiveDoc((d) => ({ ...d, lastSelection: d.selection ?? d.lastSelection, selection: null }));
         setDragBox(null);
       } else if ((e.ctrlKey || e.metaKey) && e.shiftKey && k === "i") {
         e.preventDefault();
         const inv = invertPs26Selection(activeDoc.selection, activeDoc.width, activeDoc.height);
-        updateActiveDoc((d) => ({ ...d, selection: inv }));
+        updateActiveDoc((d) => ({ ...d, selection: inv, lastSelection: inv ?? d.lastSelection }));
+      } else if ((e.ctrlKey || e.metaKey) && k === "i") {
+        e.preventDefault();
+        handleRunFilter("invert", "Đảo màu Invert");
+      } else if ((e.ctrlKey || e.metaKey) && k === "f" && lastFilter) {
+        e.preventDefault();
+        handleRunFilter(lastFilter.id, lastFilter.label);
       } else if ((e.ctrlKey || e.metaKey) && k === "j") {
         e.preventDefault();
         handleDuplicateLayer();
+      } else if ((e.ctrlKey || e.metaKey) && k === "e") {
+        e.preventDefault();
+        handleMergeDown();
+      } else if ((e.ctrlKey || e.metaKey) && k === "r") {
+        e.preventDefault();
+        setShowRulers((v) => !v);
       } else if ((e.ctrlKey || e.metaKey) && k === "0") {
         e.preventDefault();
         fitZoom(activeDoc.width, activeDoc.height);
+      } else if ((e.ctrlKey || e.metaKey) && k === "1") {
+        e.preventDefault();
+        setZoom(1);
       } else if ((e.key === "Delete" || e.key === "Backspace") && activeDoc.selection && activeLayer && !activeLayer.locked) {
         e.preventDefault();
         eraseSelectedPixels(activeLayer, activeDoc.selection, activeDoc.width, activeDoc.height);
-        updateActiveDoc((d) => pushHistory({ ...d }, "Xóa pixel trong vùng chọn"));
+        updateActiveDoc((d) => pushHistory({ ...d }, "Clear Selection"));
         setRenderTick((t) => t + 1);
       } else if (k === "[") {
         setBrushSize((s) => Math.max(2, s - 6));
@@ -804,10 +1055,12 @@ export default function Ps26ProWorkspace({
         else if (k === "k") setTool("bucket");
         else if (k === "r") setTool("blur");
         else if (k === "o") setTool((t) => (t === "dodge" ? "burn" : "dodge"));
+        else if (k === "p") setTool("pen");
         else if (k === "t") setTool("text");
         else if (k === "u") setTool("shape");
         else if (k === "h") setTool("hand");
         else if (k === "z") setTool("zoom");
+        else if (k === "q") setQuickMaskMode((v) => !v);
         else if (k === "x") {
           setFgColor(bgColor);
           setBgColor(fgColor);
@@ -825,15 +1078,21 @@ export default function Ps26ProWorkspace({
     activeLayer,
     fgColor,
     bgColor,
+    lastFilter,
     handleUndo,
     handleRedo,
+    handleRestoreHistory,
+    handleCopy,
+    handlePaste,
     handleDuplicateLayer,
+    handleMergeDown,
+    handleRunFilter,
     updateActiveDoc,
     pushHistory,
     fitZoom,
   ]);
 
-  // ==================== TƯƠNG TÁC CON TRỎ TRÊN CANVAS PIXEL ====================
+  // ==================== TƯƠNG TÁC CANVAS PIXEL ====================
   const clientToDoc = (clientX: number, clientY: number) => {
     const canvas = displayCanvasRef.current;
     if (!canvas) return { x: 0, y: 0 };
@@ -872,8 +1131,14 @@ export default function Ps26ProWorkspace({
         const d = ctx.getImageData(px, py, 1, 1).data;
         const hex = rgbToHex(d[0] ?? 0, d[1] ?? 0, d[2] ?? 0);
         setFgColor(hex);
-        setStatusMsg(`Hút màu ${hex.toUpperCase()} tại (${px}, ${py}) vào ô Foreground!`);
+        setStatusMsg(`Eyedropper: Lấy màu ${hex.toUpperCase()} tại (${px}, ${py})`);
       }
+      return;
+    }
+
+    if (tool === "pen") {
+      setPenDraftPts((prev) => [...prev, pt]);
+      setStatusMsg(`Pen Tool (P): Đã đặt ${penDraftPts.length + 1} điểm neo — bấm Lưu Path trên Options Bar!`);
       return;
     }
 
@@ -884,7 +1149,7 @@ export default function Ps26ProWorkspace({
 
     if (tool === "wand") {
       if (!activeLayer) return;
-      const sel = createMagicWandSelection(
+      const rawSel = createMagicWandSelection(
         activeDoc,
         activeLayer,
         pt.x,
@@ -892,12 +1157,14 @@ export default function Ps26ProWorkspace({
         tolerance,
         contiguous
       );
-      updateActiveDoc((d) => ({ ...d, selection: sel }));
-      setStatusMsg(
-        sel
-          ? `Magic Wand: Đã chọn vùng ${sel.bounds.w}×${sel.bounds.h} px — nhấn Delete để xóa hoặc Ctrl+J để tách lớp!`
-          : "Không tìm thấy vùng chọn phù hợp."
+      const nextSel = combineSelectionMasks(
+        activeDoc.selection,
+        rawSel,
+        selCombineMode,
+        activeDoc.width,
+        activeDoc.height
       );
+      updateActiveDoc((d) => ({ ...d, selection: nextSel, lastSelection: nextSel ?? d.lastSelection }));
       return;
     }
 
@@ -913,7 +1180,7 @@ export default function Ps26ProWorkspace({
         activeDoc.width,
         activeDoc.height
       );
-      updateActiveDoc((d) => pushHistory({ ...d }, `Đổ màu ${fgColor.toUpperCase()}`));
+      updateActiveDoc((d) => pushHistory({ ...d }, `Paint Bucket (${fgColor.toUpperCase()})`));
       setRenderTick((t) => t + 1);
       return;
     }
@@ -921,7 +1188,7 @@ export default function Ps26ProWorkspace({
     if (tool === "clone" && e.altKey) {
       e.preventDefault();
       setCloneSource({ x: pt.x, y: pt.y });
-      setStatusMsg(`Clone Stamp: Đã đặt điểm lấy mẫu nguồn tại (${pt.x}, ${pt.y})!`);
+      setStatusMsg(`Clone Stamp: Đã đặt mẫu nguồn tại (${pt.x}, ${pt.y})`);
       return;
     }
 
@@ -1001,50 +1268,26 @@ export default function Ps26ProWorkspace({
       return;
     }
 
-    // Các công cụ vẽ pixel trực tiếp (Brush, Eraser, Clone Stamp, Spot Heal, Blur, Dodge, Burn)
     const target = getPaintTargetCanvas();
-    if (!target || !activeLayer) {
-      setStatusMsg("Lớp đang chọn bị khóa hoặc chưa hợp lệ.");
-      return;
-    }
-
+    if (!target || !activeLayer) return;
     const before = cloneCanvas(target);
     const lx = pt.x - activeLayer.x;
     const ly = pt.y - activeLayer.y;
-
     let cloneBase: HTMLCanvasElement | null = null;
     let cloneOffX = 0;
     let cloneOffY = 0;
 
     if (tool === "clone") {
       if (!cloneSource) {
-        setStatusMsg("Clone Stamp (S): Giữ phím Alt + Click vào vùng cần sao chép trước!");
+        setStatusMsg("Clone Stamp (S): Giữ Alt + Click trên ảnh để lấy điểm nguồn trước!");
         return;
       }
       cloneBase = cloneCanvas(target);
       cloneOffX = cloneSource.x - pt.x;
       cloneOffY = cloneSource.y - pt.y;
-      cloneStampDab(
-        cloneBase,
-        target,
-        lx + cloneOffX,
-        ly + cloneOffY,
-        lx,
-        ly,
-        brushSize,
-        brushOpacity / 100
-      );
+      cloneStampDab(cloneBase, target, lx + cloneOffX, ly + cloneOffY, lx, ly, brushSize, brushOpacity / 100);
     } else if (tool === "brush" || tool === "eraser") {
-      paintBrushDab(
-        target,
-        lx,
-        ly,
-        brushSize,
-        brushHardness,
-        brushOpacity / 100,
-        fgColor,
-        tool === "eraser"
-      );
+      paintBrushDab(target, lx, ly, brushSize, brushHardness, brushOpacity / 100, fgColor, tool === "eraser");
     } else if (tool === "heal") {
       spotHealDab(target, lx, ly, brushSize);
     } else if (tool === "blur") {
@@ -1054,15 +1297,7 @@ export default function Ps26ProWorkspace({
     }
 
     if (activeDoc.selection) {
-      applySelectionMaskGuard(
-        before,
-        target,
-        activeLayer.x,
-        activeLayer.y,
-        activeDoc.selection,
-        activeDoc.width,
-        activeDoc.height
-      );
+      applySelectionMaskGuard(before, target, activeLayer.x, activeLayer.y, activeDoc.selection, activeDoc.width, activeDoc.height);
     }
     redrawMainCanvas();
 
@@ -1088,15 +1323,19 @@ export default function Ps26ProWorkspace({
       const pt = clientToDoc(e.clientX, e.clientY);
       setCursorDocPt(pt);
 
+      // Cập nhật bảng Info (X, Y, R, G, B) trực tiếp
+      if (pt.x >= 0 && pt.x < activeDoc.width && pt.y >= 0 && pt.y < activeDoc.height) {
+        const ctx = displayCanvasRef.current?.getContext("2d");
+        if (ctx) {
+          const d = ctx.getImageData(pt.x, pt.y, 1, 1).data;
+          setCursorInfo({ x: pt.x, y: pt.y, r: d[0] ?? 0, g: d[1] ?? 0, b: d[2] ?? 0 });
+        }
+      }
+
       const st = pointerStateRef.current;
       if (!st || !st.active) return;
 
-      if (
-        st.tool === "rect-select" ||
-        st.tool === "ellipse-select" ||
-        st.tool === "crop" ||
-        st.tool === "shape"
-      ) {
+      if (st.tool === "rect-select" || st.tool === "ellipse-select" || st.tool === "crop" || st.tool === "shape") {
         setDragBox({
           x: Math.min(st.startX, pt.x),
           y: Math.min(st.startY, pt.y),
@@ -1105,22 +1344,17 @@ export default function Ps26ProWorkspace({
         });
         return;
       }
-
       if (st.tool === "lasso") {
         setLassoPts((prev) => [...prev, pt]);
         return;
       }
-
       if (st.tool === "gradient") {
         setGradLine({ x1: st.startX, y1: st.startY, x2: pt.x, y2: pt.y });
         return;
       }
-
       if (st.tool === "move" && activeLayer) {
-        const dx = pt.x - st.startX;
-        const dy = pt.y - st.startY;
-        activeLayer.x = st.layerOrigX + dx;
-        activeLayer.y = st.layerOrigY + dy;
+        activeLayer.x = st.layerOrigX + (pt.x - st.startX);
+        activeLayer.y = st.layerOrigY + (pt.y - st.startY);
         redrawMainCanvas();
         return;
       }
@@ -1133,29 +1367,9 @@ export default function Ps26ProWorkspace({
       const ly2 = pt.y - activeLayer.y;
 
       if (st.tool === "brush" || st.tool === "eraser") {
-        paintLineStroke(
-          target,
-          lx1,
-          ly1,
-          lx2,
-          ly2,
-          brushSize,
-          brushHardness,
-          brushOpacity / 100,
-          fgColor,
-          st.tool === "eraser"
-        );
+        paintLineStroke(target, lx1, ly1, lx2, ly2, brushSize, brushHardness, brushOpacity / 100, fgColor, st.tool === "eraser");
       } else if (st.tool === "clone" && st.cloneBaseCanvas) {
-        cloneStampDab(
-          st.cloneBaseCanvas,
-          target,
-          lx2 + st.cloneOffsetX,
-          ly2 + st.cloneOffsetY,
-          lx2,
-          ly2,
-          brushSize,
-          brushOpacity / 100
-        );
+        cloneStampDab(st.cloneBaseCanvas, target, lx2 + st.cloneOffsetX, ly2 + st.cloneOffsetY, lx2, ly2, brushSize, brushOpacity / 100);
       } else if (st.tool === "heal") {
         spotHealDab(target, lx2, ly2, brushSize);
       } else if (st.tool === "blur") {
@@ -1165,15 +1379,7 @@ export default function Ps26ProWorkspace({
       }
 
       if (activeDoc.selection && st.beforeCanvas) {
-        applySelectionMaskGuard(
-          st.beforeCanvas,
-          target,
-          activeLayer.x,
-          activeLayer.y,
-          activeDoc.selection,
-          activeDoc.width,
-          activeDoc.height
-        );
+        applySelectionMaskGuard(st.beforeCanvas, target, activeLayer.x, activeLayer.y, activeDoc.selection, activeDoc.width, activeDoc.height);
       }
       st.lastX = pt.x;
       st.lastY = pt.y;
@@ -1186,43 +1392,25 @@ export default function Ps26ProWorkspace({
       pointerStateRef.current = null;
 
       if ((st.tool === "rect-select" || st.tool === "ellipse-select") && dragBox) {
-        const sel = createRectSelection(
-          activeDoc.width,
-          activeDoc.height,
-          dragBox.x,
-          dragBox.y,
-          dragBox.w,
-          dragBox.h,
-          st.tool === "ellipse-select"
-        );
-        updateActiveDoc((d) => ({ ...d, selection: sel }));
+        const rawSel = createRectSelection(activeDoc.width, activeDoc.height, dragBox.x, dragBox.y, dragBox.w, dragBox.h, st.tool === "ellipse-select");
+        const nextSel = combineSelectionMasks(activeDoc.selection, rawSel, selCombineMode, activeDoc.width, activeDoc.height);
+        updateActiveDoc((d) => ({ ...d, selection: nextSel, lastSelection: nextSel ?? d.lastSelection }));
         setDragBox(null);
         return;
       }
 
       if (st.tool === "lasso") {
-        const sel = createLassoSelection(activeDoc.width, activeDoc.height, lassoPts);
-        updateActiveDoc((d) => ({ ...d, selection: sel }));
+        const rawSel = createLassoSelection(activeDoc.width, activeDoc.height, lassoPts);
+        const nextSel = combineSelectionMasks(activeDoc.selection, rawSel, selCombineMode, activeDoc.width, activeDoc.height);
+        updateActiveDoc((d) => ({ ...d, selection: nextSel, lastSelection: nextSel ?? d.lastSelection }));
         setLassoPts([]);
         return;
       }
 
       if (st.tool === "gradient" && gradLine && activeLayer && !activeLayer.locked) {
-        drawGradientOnLayer(
-          activeLayer,
-          gradLine.x1,
-          gradLine.y1,
-          gradLine.x2,
-          gradLine.y2,
-          fgColor,
-          bgColor,
-          gradientRadial,
-          activeDoc.selection,
-          activeDoc.width,
-          activeDoc.height
-        );
+        drawGradientOnLayer(activeLayer, gradLine.x1, gradLine.y1, gradLine.x2, gradLine.y2, fgColor, bgColor, gradientRadial, activeDoc.selection, activeDoc.width, activeDoc.height);
         setGradLine(null);
-        updateActiveDoc((d) => pushHistory({ ...d }, "Đổ chuyển sắc Gradient"));
+        updateActiveDoc((d) => pushHistory({ ...d }, "Gradient Tool"));
         setRenderTick((t) => t + 1);
         return;
       }
@@ -1235,25 +1423,14 @@ export default function Ps26ProWorkspace({
           ctx.strokeStyle = bgColor;
           ctx.lineWidth = 3;
           ctx.beginPath();
-          if (shapeKind === "rect") {
-            ctx.rect(dragBox.x, dragBox.y, dragBox.w, dragBox.h);
-          } else {
-            ctx.ellipse(
-              dragBox.x + dragBox.w / 2,
-              dragBox.y + dragBox.h / 2,
-              dragBox.w / 2,
-              dragBox.h / 2,
-              0,
-              0,
-              Math.PI * 2
-            );
-          }
+          if (shapeKind === "rect") ctx.rect(dragBox.x, dragBox.y, dragBox.w, dragBox.h);
+          else ctx.ellipse(dragBox.x + dragBox.w / 2, dragBox.y + dragBox.h / 2, dragBox.w / 2, dragBox.h / 2, 0, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
         }
         const shapeLayer: Ps26Layer = {
           id: createPs26Id("shp"),
-          name: shapeKind === "rect" ? "Hình chữ nhật" : "Hình Elip",
+          name: shapeKind === "rect" ? "Shape Hình chữ nhật" : "Shape Hình Elip",
           visible: true,
           locked: false,
           opacity: 1,
@@ -1262,42 +1439,20 @@ export default function Ps26ProWorkspace({
           y: 0,
           canvas: c,
         };
-        updateActiveDoc((d) =>
-          pushHistory(
-            { ...d, layers: [...d.layers, shapeLayer], activeLayerId: shapeLayer.id, editingMask: false },
-            `Vẽ ${shapeLayer.name}`
-          )
-        );
+        updateActiveDoc((d) => pushHistory({ ...d, layers: [...d.layers, shapeLayer], activeLayerId: shapeLayer.id, editingMask: false }, `Vẽ ${shapeLayer.name}`));
         setDragBox(null);
         setRenderTick((t) => t + 1);
         return;
       }
 
       if (st.tool === "move") {
-        updateActiveDoc((d) => pushHistory({ ...d }, "Di chuyển Layer"));
+        updateActiveDoc((d) => pushHistory({ ...d }, "Move Layer"));
         setRenderTick((t) => t + 1);
         return;
       }
 
-      if (
-        st.tool === "brush" ||
-        st.tool === "eraser" ||
-        st.tool === "clone" ||
-        st.tool === "heal" ||
-        st.tool === "blur" ||
-        st.tool === "dodge" ||
-        st.tool === "burn"
-      ) {
-        const lblMap: Record<string, string> = {
-          brush: activeDoc.editingMask ? "Vẽ Layer Mask" : "Cọ vẽ Brush",
-          eraser: "Tẩy Eraser",
-          clone: "Nhân bản Clone Stamp",
-          heal: "Xóa khuyết điểm Spot Heal",
-          blur: "Làm mờ cục bộ Blur",
-          dodge: "Làm sáng Dodge",
-          burn: "Làm tối Burn",
-        };
-        updateActiveDoc((d) => pushHistory({ ...d }, lblMap[st.tool] || "Vẽ pixel"));
+      if (["brush", "eraser", "clone", "heal", "blur", "dodge", "burn"].includes(st.tool)) {
+        updateActiveDoc((d) => pushHistory({ ...d }, `${st.tool.toUpperCase()} Tool`));
         setRenderTick((t) => t + 1);
       }
     };
@@ -1310,16 +1465,11 @@ export default function Ps26ProWorkspace({
     };
   });
 
-  const rulerX = activeDoc
-    ? Array.from({ length: Math.ceil(activeDoc.width / 100) + 1 }, (_, i) => i * 100)
-    : [];
-  const rulerY = activeDoc
-    ? Array.from({ length: Math.ceil(activeDoc.height / 100) + 1 }, (_, i) => i * 100)
-    : [];
+  const rulerX = activeDoc ? Array.from({ length: Math.ceil(activeDoc.width / 100) + 1 }, (_, i) => i * 100) : [];
+  const rulerY = activeDoc ? Array.from({ length: Math.ceil(activeDoc.height / 100) + 1 }, (_, i) => i * 100) : [];
 
   return (
     <div className="flex-1 min-h-0 flex flex-col bg-[#1e1e20] text-[#e5e7eb] overflow-hidden relative">
-      {/* Input ẩn đọc tệp .PSD/.AI/.PDF/.SVG/Ảnh */}
       <input
         ref={openFileInputRef}
         type="file"
@@ -1343,25 +1493,25 @@ export default function Ps26ProWorkspace({
         className="hidden"
       />
 
-      {/* ==================== THANH MENU CHUẨN PHOTOPEA + PHOTOSHOP CS6 ==================== */}
-      <div className="h-8 bg-[#2c2c30] border-b border-[#19191b] px-2.5 flex items-center justify-between gap-2 shrink-0 z-30 text-[11px]">
-        <div className="flex items-center gap-0.5 min-w-0">
+      {/* ==================== 11 MENU BAR CHUẨN 12 ẢNH ADOBE PHOTOSHOP CS6 ==================== */}
+      <div className="h-8 bg-[#2e2e32] border-b border-[#19191b] px-2 flex items-center justify-between gap-2 shrink-0 z-30 text-[11px]">
+        <div className="flex items-center gap-0.5 min-w-0 overflow-x-visible">
           {(
             [
-              { key: "file", label: "Tệp" },
-              { key: "edit", label: "Chỉnh sửa" },
-              { key: "image", label: "Hình ảnh" },
+              { key: "file", label: "File" },
+              { key: "edit", label: "Edit" },
+              { key: "image", label: "Image" },
               { key: "layer", label: "Layer" },
-              { key: "select", label: "Lựa chọn" },
-              { key: "filter", label: "Bộ lọc" },
-              { key: "view", label: "Xem" },
+              { key: "type", label: "Type" },
+              { key: "select", label: "Select" },
+              { key: "filter", label: "Filter" },
+              { key: "3d", label: "3D" },
+              { key: "view", label: "View" },
+              { key: "window", label: "Window" },
+              { key: "help", label: "Help" },
             ] as const
           ).map((m) => (
-            <div
-              key={m.key}
-              className="relative"
-              onClick={(e) => e.stopPropagation()}
-            >
+            <div key={m.key} className="relative" onClick={(e) => e.stopPropagation()}>
               <button
                 type="button"
                 onClick={() => setOpenMenu(openMenu === m.key ? null : m.key)}
@@ -1376,312 +1526,392 @@ export default function Ps26ProWorkspace({
               </button>
 
               {openMenu === m.key && (
-                <div className="absolute left-0 top-7 w-60 rounded-lg bg-[#252528] border border-[#45454a] shadow-2xl py-1 text-[11px] text-gray-200 z-50">
+                <div className="absolute left-0 top-7 w-64 max-h-[75vh] overflow-y-auto rounded-lg bg-[#252529] border border-[#4a4a52] shadow-2xl py-1 text-[11px] text-gray-200 z-50">
+                  {/* ---- 1. FILE ---- */}
                   {m.key === "file" && (
                     <>
-                      <PsMenuBtn
-                        label="Mới (Dự án mới)..."
-                        shortcut="Ctrl+N"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          setShowNewModal(true);
-                        }}
-                      />
-                      <PsMenuBtn
-                        label="Mở tệp (.PSD, .AI, .PDF, Ảnh)..."
-                        shortcut="Ctrl+O"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          openFileInputRef.current?.click();
-                        }}
-                      />
-                      <PsMenuBtn
-                        label="Chèn ảnh vào Layer mới..."
-                        onClick={() => {
-                          setOpenMenu(null);
-                          placeImageInputRef.current?.click();
-                        }}
-                      />
-                      <div className="my-1 border-t border-[#3b3b40]" />
-                      <PsMenuBtn
-                        label="Lưu dưới dạng .PSD (Nhiều Layer)"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          void handleExport("psd");
-                        }}
-                      />
-                      <PsMenuBtn
-                        label="Xuất nhanh PNG (Trong suốt)"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          void handleExport("png");
-                        }}
-                      />
-                      <PsMenuBtn
-                        label="Xuất JPG (Chất lượng 92%)"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          void handleExport("jpg");
-                        }}
-                      />
-                      <PsMenuBtn
-                        label="Xuất WebP tối ưu Web"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          void handleExport("webp");
-                        }}
-                      />
-                      <PsMenuBtn
-                        label="Xuất PDF In ấn"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          void handleExport("pdf");
-                        }}
-                      />
+                      <PsMenuBtn label="New... (Dự án mới)" shortcut="Ctrl+N" onClick={() => { setOpenMenu(null); setActiveModal("new"); }} />
+                      <PsMenuBtn label="Open... (.PSD/.AI/.PDF/Ảnh)" shortcut="Ctrl+O" onClick={() => { setOpenMenu(null); openFileInputRef.current?.click(); }} />
+                      <PsMenuBtn label="Place... (Chèn ảnh vào Layer)" onClick={() => { setOpenMenu(null); placeImageInputRef.current?.click(); }} />
+                      {recentNames.length > 0 && (
+                        <div className="px-3 py-1 text-[10px] text-gray-400 border-y border-white/10 my-1">
+                          Gần đây: {recentNames.slice(0, 3).join(", ")}
+                        </div>
+                      )}
+                      <div className="my-1 border-t border-[#3b3b42]" />
+                      <PsMenuBtn label="Close (Đóng tab hiện tại)" shortcut="Ctrl+W" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc) return;
+                        const rem = docs.filter((x) => x.id !== activeDoc.id);
+                        setDocs(rem);
+                        setActiveDocId(rem[0]?.id ?? null);
+                        if (rem.length === 0) setShowWelcome(true);
+                      }} />
+                      <PsMenuBtn label="Close All (Đóng tất cả)" onClick={() => { setOpenMenu(null); setDocs([]); setActiveDocId(null); setShowWelcome(true); }} />
+                      <PsMenuBtn label="Revert (Quay về ảnh gốc)" shortcut="F12" onClick={() => { setOpenMenu(null); void handleRestoreHistory(0); }} />
+                      <div className="my-1 border-t border-[#3b3b42]" />
+                      <PsMenuBtn label="Save as .PSD (Nhiều Layer)" shortcut="Ctrl+S" onClick={() => { setOpenMenu(null); void handleExport("psd"); }} />
+                      <PsMenuBtn label="Save for Web... (PNG/JPG/WebP)" shortcut="Alt+Shift+Ctrl+S" onClick={() => { setOpenMenu(null); setActiveModal("save-web"); }} />
+                      <PsMenuBtn label="Export PNG (Trong suốt)" onClick={() => { setOpenMenu(null); void handleExport("png"); }} />
+                      <PsMenuBtn label="Export PDF In ấn" onClick={() => { setOpenMenu(null); void handleExport("pdf"); }} />
+                      <div className="my-1 border-t border-[#3b3b42]" />
+                      <PsMenuBtn label="File Info..." shortcut="Alt+Shift+Ctrl+I" onClick={() => { setOpenMenu(null); setActiveModal("file-info"); }} />
+                      <PsMenuBtn label="Print... (In trực tiếp)" shortcut="Ctrl+P" onClick={() => { setOpenMenu(null); handlePrintDoc(); }} />
                     </>
                   )}
+
+                  {/* ---- 2. EDIT ---- */}
                   {m.key === "edit" && (
                     <>
-                      <PsMenuBtn
-                        label="Hoàn tác (Undo)"
-                        shortcut="Ctrl+Z"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          handleUndo();
-                        }}
-                      />
-                      <PsMenuBtn
-                        label="Làm lại (Redo)"
-                        shortcut="Ctrl+Y"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          handleRedo();
-                        }}
-                      />
-                      <div className="my-1 border-t border-[#3b3b40]" />
-                      <PsMenuBtn
-                        label="Tô màu Foreground vào vùng chọn"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          if (!activeDoc || !activeLayer || activeLayer.locked) return;
-                          const before = cloneCanvas(activeLayer.canvas);
-                          const ctx = activeLayer.canvas.getContext("2d");
-                          if (ctx) {
-                            ctx.fillStyle = fgColor;
-                            ctx.fillRect(0, 0, activeLayer.canvas.width, activeLayer.canvas.height);
-                            applySelectionMaskGuard(
-                              before,
-                              activeLayer.canvas,
-                              activeLayer.x,
-                              activeLayer.y,
-                              activeDoc.selection,
-                              activeDoc.width,
-                              activeDoc.height
-                            );
-                          }
-                          updateActiveDoc((d) => pushHistory({ ...d }, "Tô màu Foreground"));
-                          setRenderTick((t) => t + 1);
-                        }}
-                      />
-                      <PsMenuBtn
-                        label="Xóa pixel trong vùng chọn"
-                        shortcut="Delete"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          if (!activeDoc || !activeDoc.selection || !activeLayer || activeLayer.locked) return;
-                          eraseSelectedPixels(activeLayer, activeDoc.selection, activeDoc.width, activeDoc.height);
-                          updateActiveDoc((d) => pushHistory({ ...d }, "Xóa vùng chọn"));
-                          setRenderTick((t) => t + 1);
-                        }}
-                      />
+                      <PsMenuBtn label="Undo / Step Backward" shortcut="Ctrl+Z" onClick={() => { setOpenMenu(null); handleUndo(); }} />
+                      <PsMenuBtn label="Step Forward (Redo)" shortcut="Shift+Ctrl+Z" onClick={() => { setOpenMenu(null); handleRedo(); }} />
+                      <div className="my-1 border-t border-[#3b3b42]" />
+                      <PsMenuBtn label="Cut (Cắt vùng chọn)" shortcut="Ctrl+X" onClick={() => { setOpenMenu(null); handleCopy(false, true); }} />
+                      <PsMenuBtn label="Copy (Sao chép lớp)" shortcut="Ctrl+C" onClick={() => { setOpenMenu(null); handleCopy(false, false); }} />
+                      <PsMenuBtn label="Copy Merged (Sao chép tất cả lớp)" shortcut="Shift+Ctrl+C" onClick={() => { setOpenMenu(null); handleCopy(true, false); }} />
+                      <PsMenuBtn label="Paste (Dán thành Layer mới)" shortcut="Ctrl+V" onClick={() => { setOpenMenu(null); handlePaste(); }} />
+                      <PsMenuBtn label="Clear (Xóa trong vùng chọn)" shortcut="Delete" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc || !activeDoc.selection || !activeLayer || activeLayer.locked) return;
+                        eraseSelectedPixels(activeLayer, activeDoc.selection, activeDoc.width, activeDoc.height);
+                        updateActiveDoc((d) => pushHistory({ ...d }, "Clear Selection"));
+                        setRenderTick((t) => t + 1);
+                      }} />
+                      <div className="my-1 border-t border-[#3b3b42]" />
+                      <PsMenuBtn label="Fill... (Đổ màu FG/BG/50% Gray)" shortcut="Shift+F5" onClick={() => { setOpenMenu(null); setActiveModal("fill"); }} />
+                      <PsMenuBtn label="Stroke... (Vẽ viền vùng chọn)" onClick={() => { setOpenMenu(null); setActiveModal("stroke"); }} />
+                      <div className="my-1 border-t border-[#3b3b42]" />
+                      <PsMenuBtn label="Transform: Rotate 90° CW" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc || !activeLayer || activeLayer.locked) return;
+                        transformLayerPixels(activeLayer, "90cw");
+                        updateActiveDoc((d) => pushHistory({ ...d }, "Transform Layer 90° CW"));
+                        setRenderTick((t) => t + 1);
+                      }} />
+                      <PsMenuBtn label="Transform: Rotate 90° CCW" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc || !activeLayer || activeLayer.locked) return;
+                        transformLayerPixels(activeLayer, "90ccw");
+                        updateActiveDoc((d) => pushHistory({ ...d }, "Transform Layer 90° CCW"));
+                        setRenderTick((t) => t + 1);
+                      }} />
+                      <PsMenuBtn label="Transform: Flip Horizontal (Lật ngang)" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc || !activeLayer || activeLayer.locked) return;
+                        transformLayerPixels(activeLayer, "fliph");
+                        updateActiveDoc((d) => pushHistory({ ...d }, "Flip Layer Horizontal"));
+                        setRenderTick((t) => t + 1);
+                      }} />
+                      <PsMenuBtn label="Transform: Flip Vertical (Lật dọc)" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc || !activeLayer || activeLayer.locked) return;
+                        transformLayerPixels(activeLayer, "flipv");
+                        updateActiveDoc((d) => pushHistory({ ...d }, "Flip Layer Vertical"));
+                        setRenderTick((t) => t + 1);
+                      }} />
+                      <PsMenuBtn label="Transform: Phóng to Layer (+18%)" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc || !activeLayer || activeLayer.locked) return;
+                        transformLayerPixels(activeLayer, "scale-up");
+                        updateActiveDoc((d) => pushHistory({ ...d }, "Scale Layer Up"));
+                        setRenderTick((t) => t + 1);
+                      }} />
+                      <PsMenuBtn label="Transform: Thu nhỏ Layer (-16%)" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc || !activeLayer || activeLayer.locked) return;
+                        transformLayerPixels(activeLayer, "scale-down");
+                        updateActiveDoc((d) => pushHistory({ ...d }, "Scale Layer Down"));
+                        setRenderTick((t) => t + 1);
+                      }} />
+                      <div className="my-1 border-t border-[#3b3b42]" />
+                      <PsMenuBtn label="Purge History (Dọn bộ nhớ lịch sử)" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc) return;
+                        updateActiveDoc((d) => ({ ...d, history: [captureHistoryItem(d, "Purge History")], historyIndex: 0 }));
+                      }} />
+                      <PsMenuBtn label="Keyboard Shortcuts..." shortcut="Alt+Shift+Ctrl+K" onClick={() => { setOpenMenu(null); setActiveModal("shortcuts"); }} />
                     </>
                   )}
+
+                  {/* ---- 3. IMAGE ---- */}
                   {m.key === "image" && (
                     <>
-                      <PsMenuBtn
-                        label="Điều chỉnh Levels / Hue / Màu..."
-                        onClick={() => {
-                          setOpenMenu(null);
-                          handleOpenAdjustModal();
-                        }}
-                      />
-                      <PsMenuBtn
-                        label="Tự động cân tương phản (Auto Contrast)"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          handleRunFilter("auto-contrast", "Auto Contrast");
-                        }}
-                      />
-                      <PsMenuBtn
-                        label="Đảo màu âm bản (Invert)"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          handleRunFilter("invert", "Đảo màu Invert");
-                        }}
-                      />
-                      <PsMenuBtn
-                        label="Khử màu Đen trắng (Desaturate)"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          handleRunFilter("desaturate", "Đen trắng");
-                        }}
-                      />
-                      <div className="my-1 border-t border-[#3b3b40]" />
-                      <PsMenuBtn
-                        label="✨ AI Tách nền 1 chạm (PNG)"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          void handleAiRemoveBg();
-                        }}
-                      />
+                      <PsMenuBtn label="Adjustments (Levels / Hue / Curves)..." onClick={() => { setOpenMenu(null); handleOpenAdjustModal(); }} />
+                      <PsMenuBtn label="Auto Tone (Tự cân sáng RGB)" shortcut="Shift+Ctrl+L" onClick={() => { setOpenMenu(null); handleRunFilter("auto-tone", "Auto Tone"); }} />
+                      <PsMenuBtn label="Auto Contrast" shortcut="Alt+Shift+Ctrl+L" onClick={() => { setOpenMenu(null); handleRunFilter("auto-contrast", "Auto Contrast"); }} />
+                      <PsMenuBtn label="Auto Color" shortcut="Shift+Ctrl+B" onClick={() => { setOpenMenu(null); handleRunFilter("auto-color", "Auto Color"); }} />
+                      <PsMenuBtn label="Mode: Grayscale (Đen trắng)" onClick={() => { setOpenMenu(null); handleRunFilter("desaturate", "Grayscale"); }} />
+                      <PsMenuBtn label="Invert (Đảo màu âm bản)" shortcut="Ctrl+I" onClick={() => { setOpenMenu(null); handleRunFilter("invert", "Invert"); }} />
+                      <PsMenuBtn label="Posterize / Threshold" onClick={() => { setOpenMenu(null); handleRunFilter("posterize", "Posterize"); }} />
+                      <div className="my-1 border-t border-[#3b3b42]" />
+                      <PsMenuBtn label="Image Size... (Đổi cỡ ảnh)" shortcut="Alt+Ctrl+I" onClick={() => { setOpenMenu(null); setActiveModal("image-size"); }} />
+                      <PsMenuBtn label="Canvas Size... (Đổi khổ giấy)" shortcut="Alt+Ctrl+C" onClick={() => { setOpenMenu(null); setActiveModal("canvas-size"); }} />
+                      <PsMenuBtn label="Image Rotation: 90° CW" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc) return;
+                        updateActiveDoc((d) => pushHistory(rotateOrFlipDoc(d, "90cw"), "Xoay ảnh 90° CW"));
+                        setRenderTick((t) => t + 1);
+                      }} />
+                      <PsMenuBtn label="Image Rotation: 90° CCW" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc) return;
+                        updateActiveDoc((d) => pushHistory(rotateOrFlipDoc(d, "90ccw"), "Xoay ảnh 90° CCW"));
+                        setRenderTick((t) => t + 1);
+                      }} />
+                      <PsMenuBtn label="Image Rotation: 180°" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc) return;
+                        updateActiveDoc((d) => pushHistory(rotateOrFlipDoc(d, "180"), "Xoay ảnh 180°"));
+                        setRenderTick((t) => t + 1);
+                      }} />
+                      <PsMenuBtn label="Flip Canvas Horizontal" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc) return;
+                        updateActiveDoc((d) => pushHistory(rotateOrFlipDoc(d, "fliph"), "Lật ngang toàn ảnh"));
+                        setRenderTick((t) => t + 1);
+                      }} />
+                      <PsMenuBtn label="Crop (Cắt theo vùng chọn)" onClick={() => { setOpenMenu(null); handleApplyCrop(); }} />
+                      <PsMenuBtn label="Trim... (Cắt gọn viền trong suốt)" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc) return;
+                        const trimmed = trimDocTransparent(activeDoc);
+                        if (trimmed) {
+                          updateActiveDoc(() => pushHistory(trimmed, "Trim Transparent"));
+                          setRenderTick((t) => t + 1);
+                        }
+                      }} />
+                      <PsMenuBtn label="Duplicate... (Nhân bản sang Tab mới)" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc) return;
+                        const copyDoc: Ps26Doc = {
+                          ...activeDoc,
+                          id: createPs26Id("doc"),
+                          title: `${activeDoc.title} copy`,
+                          layers: activeDoc.layers.map((l) => ({ ...l, id: createPs26Id("l"), canvas: cloneCanvas(l.canvas), maskCanvas: l.maskCanvas ? cloneCanvas(l.maskCanvas) : undefined })),
+                        };
+                        setDocs((prev) => [...prev, copyDoc]);
+                        setActiveDocId(copyDoc.id);
+                      }} />
                     </>
                   )}
+
+                  {/* ---- 4. LAYER ---- */}
                   {m.key === "layer" && (
                     <>
-                      <PsMenuBtn
-                        label="Tạo Layer mới (Trong suốt)"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          handleAddNewLayer();
-                        }}
-                      />
-                      <PsMenuBtn
-                        label="Nhân bản Layer / Vùng chọn"
-                        shortcut="Ctrl+J"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          handleDuplicateLayer();
-                        }}
-                      />
-                      <PsMenuBtn
-                        label="Thêm / Tắt Mặt nạ lớp (Layer Mask)"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          handleToggleLayerMask();
-                        }}
-                      />
-                      <PsMenuBtn
-                        label="Gộp xuống lớp dưới (Merge Down)"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          handleMergeDown();
-                        }}
-                      />
-                      <PsMenuBtn
-                        label="Gộp phẳng toàn bộ (Flatten Image)"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          handleFlattenAll();
-                        }}
-                      />
+                      <PsMenuBtn label="New Layer (Lớp trong suốt)" onClick={() => { setOpenMenu(null); handleAddNewLayer(); }} />
+                      <PsMenuBtn label="New Fill Layer (Màu FG)" onClick={() => { setOpenMenu(null); handleAddNewLayer(fgColor, `Color Fill (${fgColor})`); }} />
+                      <PsMenuBtn label="Duplicate Layer" shortcut="Ctrl+J" onClick={() => { setOpenMenu(null); handleDuplicateLayer(); }} />
+                      <PsMenuBtn label="Delete Layer" onClick={() => { setOpenMenu(null); handleDeleteLayer(); }} />
+                      <div className="my-1 border-t border-[#3b3b42]" />
+                      <PsMenuBtn label="Layer Mask → Reveal All (Trắng)" onClick={() => { setOpenMenu(null); handleToggleLayerMask("reveal"); }} />
+                      <PsMenuBtn label="Layer Mask → Hide All (Đen)" onClick={() => { setOpenMenu(null); handleToggleLayerMask("hide"); }} />
+                      <PsMenuBtn label="Layer Mask → Delete Mask" onClick={() => { setOpenMenu(null); handleToggleLayerMask("delete"); }} />
+                      <div className="my-1 border-t border-[#3b3b42]" />
+                      <PsMenuBtn label="Arrange → Bring to Front" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc || !activeLayer) return;
+                        updateActiveDoc((d) => pushHistory({ ...d, layers: [...d.layers.filter((l) => l.id !== activeLayer.id), activeLayer] }, "Bring to Front"));
+                        setRenderTick((t) => t + 1);
+                      }} />
+                      <PsMenuBtn label="Arrange → Send to Back" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc || !activeLayer) return;
+                        updateActiveDoc((d) => pushHistory({ ...d, layers: [activeLayer, ...d.layers.filter((l) => l.id !== activeLayer.id)] }, "Send to Back"));
+                        setRenderTick((t) => t + 1);
+                      }} />
+                      <div className="my-1 border-t border-[#3b3b42]" />
+                      <PsMenuBtn label="Merge Down (Gộp xuống)" shortcut="Ctrl+E" onClick={() => { setOpenMenu(null); handleMergeDown(); }} />
+                      <PsMenuBtn label="Merge Visible (Gộp lớp đang hiện)" shortcut="Shift+Ctrl+E" onClick={() => { setOpenMenu(null); handleFlattenAll(true); }} />
+                      <PsMenuBtn label="Flatten Image (Gộp phẳng toàn bộ)" onClick={() => { setOpenMenu(null); handleFlattenAll(false); }} />
                     </>
                   )}
+
+                  {/* ---- 5. TYPE (MỚI — ẢNH 6 CS6) ---- */}
+                  {m.key === "type" && (
+                    <>
+                      <PsMenuBtn label="Horizontal Type Tool (Chữ ngang)" shortcut="T" onClick={() => { setOpenMenu(null); setTextVertical(false); setTool("text"); }} />
+                      <PsMenuBtn label="Vertical Type Tool (Chữ dọc)" onClick={() => { setOpenMenu(null); setTextVertical(true); setTool("text"); }} />
+                      <div className="my-1 border-t border-[#3b3b42]" />
+                      <PsMenuBtn label="Warp Text... (Chữ uốn cong Arc/Wave)" onClick={() => { setOpenMenu(null); setActiveModal("warp-text"); }} />
+                      <PsMenuBtn label="Paste Lorem Ipsum (Chèn chữ mẫu)" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc) return;
+                        const c = createBlankCanvas(activeDoc.width, activeDoc.height);
+                        drawWarpedTextOnCanvas(c, "Điểm 10⁺ Online — Photosop 26 pro\nThiết kế đồ họa chuẩn chuyên gia", 60, 80, 38, fgColor, "none", false);
+                        const l: Ps26Layer = { id: createPs26Id("lorem"), name: "T: Lorem Ipsum", visible: true, locked: false, opacity: 1, blendMode: "source-over", x: 0, y: 0, canvas: c };
+                        updateActiveDoc((d) => pushHistory({ ...d, layers: [...d.layers, l], activeLayerId: l.id, editingMask: false }, "Paste Lorem Ipsum"));
+                        setRenderTick((t) => t + 1);
+                      }} />
+                    </>
+                  )}
+
+                  {/* ---- 6. SELECT (ẢNH 7 CS6) ---- */}
                   {m.key === "select" && (
                     <>
-                      <PsMenuBtn
-                        label="Chọn tất cả (Select All)"
-                        shortcut="Ctrl+A"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          if (!activeDoc) return;
-                          updateActiveDoc((d) => ({
-                            ...d,
-                            selection: createRectSelection(d.width, d.height, 0, 0, d.width, d.height, false),
-                          }));
-                        }}
-                      />
-                      <PsMenuBtn
-                        label="Bỏ vùng chọn (Deselect)"
-                        shortcut="Ctrl+D"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          updateActiveDoc((d) => ({ ...d, selection: null }));
-                        }}
-                      />
-                      <PsMenuBtn
-                        label="Đảo ngược vùng chọn (Inverse)"
-                        shortcut="Ctrl+Shift+I"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          if (!activeDoc) return;
-                          updateActiveDoc((d) => ({
-                            ...d,
-                            selection: invertPs26Selection(d.selection, d.width, d.height),
-                          }));
-                        }}
-                      />
+                      <PsMenuBtn label="All (Chọn tất cả)" shortcut="Ctrl+A" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc) return;
+                        const sel = createRectSelection(activeDoc.width, activeDoc.height, 0, 0, activeDoc.width, activeDoc.height, false);
+                        updateActiveDoc((d) => ({ ...d, selection: sel, lastSelection: sel ?? d.lastSelection }));
+                      }} />
+                      <PsMenuBtn label="Deselect (Bỏ chọn)" shortcut="Ctrl+D" onClick={() => {
+                        setOpenMenu(null);
+                        updateActiveDoc((d) => ({ ...d, lastSelection: d.selection ?? d.lastSelection, selection: null }));
+                      }} />
+                      <PsMenuBtn label="Reselect (Chọn lại vùng vừa bỏ)" shortcut="Shift+Ctrl+D" onClick={() => {
+                        setOpenMenu(null);
+                        if (activeDoc?.lastSelection) updateActiveDoc((d) => ({ ...d, selection: d.lastSelection ?? null }));
+                      }} />
+                      <PsMenuBtn label="Inverse (Đảo ngược vùng chọn)" shortcut="Shift+Ctrl+I" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc) return;
+                        updateActiveDoc((d) => ({ ...d, selection: invertPs26Selection(d.selection, d.width, d.height) }));
+                      }} />
+                      <div className="my-1 border-t border-[#3b3b42]" />
+                      <PsMenuBtn label="Color Range (Chọn theo màu FG)" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc || !activeLayer) return;
+                        const sel = createColorRangeSelection(activeDoc, activeLayer, fgColor, 54);
+                        updateActiveDoc((d) => ({ ...d, selection: sel, lastSelection: sel ?? d.lastSelection }));
+                      }} />
+                      <PsMenuBtn label="Modify → Expand (+6 px)" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc?.selection) return;
+                        updateActiveDoc((d) => ({ ...d, selection: modifySelectionMask(d.selection, "expand", 6, d.width, d.height) }));
+                      }} />
+                      <PsMenuBtn label="Modify → Contract (-6 px)" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc?.selection) return;
+                        updateActiveDoc((d) => ({ ...d, selection: modifySelectionMask(d.selection, "contract", 6, d.width, d.height) }));
+                      }} />
+                      <PsMenuBtn label="Modify → Border (Viền 6 px)" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc?.selection) return;
+                        updateActiveDoc((d) => ({ ...d, selection: modifySelectionMask(d.selection, "border", 6, d.width, d.height) }));
+                      }} />
+                      <div className="my-1 border-t border-[#3b3b42]" />
+                      <PsMenuBtn label={quickMaskMode ? "✓ Thoát Quick Mask Mode" : "Edit in Quick Mask Mode"} shortcut="Q" onClick={() => { setOpenMenu(null); setQuickMaskMode((v) => !v); }} />
+                      <PsMenuBtn label="Save Selection (Lưu vùng chọn)" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc?.selection) return;
+                        updateActiveDoc((d) => ({ ...d, savedSelection: d.selection }));
+                        setStatusMsg("Đã lưu vùng chọn vào kênh tạm!");
+                      }} />
+                      <PsMenuBtn label="Load Selection (Nạp lại vùng chọn)" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc?.savedSelection) return;
+                        updateActiveDoc((d) => ({ ...d, selection: d.savedSelection ?? null }));
+                      }} />
                     </>
                   )}
+
+                  {/* ---- 7. FILTER (ẢNH 8 CS6) ---- */}
                   {m.key === "filter" && (
                     <>
-                      <PsMenuBtn
-                        label="Làm mờ Gaussian Blur (4px)"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          handleRunFilter("gaussian-blur", "Gaussian Blur");
-                        }}
-                      />
-                      <PsMenuBtn
-                        label="Làm sắc nét Unsharp Mask"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          handleRunFilter("sharpen", "Unsharp Mask");
-                        }}
-                      />
-                      <PsMenuBtn
-                        label="Thêm nhiễu phim (Add Noise)"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          handleRunFilter("noise", "Add Noise");
-                        }}
-                      />
-                      <PsMenuBtn
-                        label="Khảm điểm ảnh (Mosaic Pixelate)"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          handleRunFilter("pixelate", "Mosaic Pixelate");
-                        }}
-                      />
-                      <PsMenuBtn
-                        label="Chạm nổi 3D (Emboss)"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          handleRunFilter("emboss", "Emboss 3D");
-                        }}
-                      />
-                      <PsMenuBtn
-                        label="Tối góc điện ảnh (Vignette)"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          handleRunFilter("vignette", "Vignette");
-                        }}
-                      />
+                      {lastFilter && (
+                        <>
+                          <PsMenuBtn label={`Last Filter: ${lastFilter.label}`} shortcut="Ctrl+F" onClick={() => { setOpenMenu(null); handleRunFilter(lastFilter.id, lastFilter.label); }} />
+                          <div className="my-1 border-t border-[#3b3b42]" />
+                        </>
+                      )}
+                      <PsMenuBtn label="Blur → Gaussian Blur" onClick={() => { setOpenMenu(null); handleRunFilter("gaussian-blur", "Gaussian Blur"); }} />
+                      <PsMenuBtn label="Blur → Motion Blur (Chuyển động)" onClick={() => { setOpenMenu(null); handleRunFilter("motion-blur", "Motion Blur"); }} />
+                      <PsMenuBtn label="Blur → Radial Blur (Xoáy tâm)" onClick={() => { setOpenMenu(null); handleRunFilter("radial-blur", "Radial Blur"); }} />
+                      <div className="my-1 border-t border-[#3b3b42]" />
+                      <PsMenuBtn label="Distort → Wave (Lượn sóng)" onClick={() => { setOpenMenu(null); handleRunFilter("wave", "Distort Wave"); }} />
+                      <PsMenuBtn label="Distort → Twirl (Xoáy lốc)" onClick={() => { setOpenMenu(null); handleRunFilter("twirl", "Distort Twirl"); }} />
+                      <PsMenuBtn label="Distort → Spherize (Cầu lồi)" onClick={() => { setOpenMenu(null); handleRunFilter("spherize", "Distort Spherize"); }} />
+                      <div className="my-1 border-t border-[#3b3b42]" />
+                      <PsMenuBtn label="Noise → Add Noise" onClick={() => { setOpenMenu(null); handleRunFilter("noise", "Add Noise"); }} />
+                      <PsMenuBtn label="Pixelate → Mosaic" onClick={() => { setOpenMenu(null); handleRunFilter("pixelate", "Mosaic Pixelate"); }} />
+                      <PsMenuBtn label="Render → Clouds (Tạo mây)" onClick={() => { setOpenMenu(null); handleRunFilter("clouds", "Render Clouds"); }} />
+                      <PsMenuBtn label="Render → Lens Flare (Lóe sáng)" onClick={() => { setOpenMenu(null); handleRunFilter("lens-flare", "Lens Flare"); }} />
+                      <PsMenuBtn label="Render → Vignette (Tối góc)" onClick={() => { setOpenMenu(null); handleRunFilter("vignette", "Vignette"); }} />
+                      <div className="my-1 border-t border-[#3b3b42]" />
+                      <PsMenuBtn label="Sharpen → Unsharp Mask" onClick={() => { setOpenMenu(null); handleRunFilter("sharpen", "Unsharp Mask"); }} />
+                      <PsMenuBtn label="Stylize → Emboss 3D" onClick={() => { setOpenMenu(null); handleRunFilter("emboss", "Emboss 3D"); }} />
+                      <PsMenuBtn label="Stylize → Find Edges (Tìm viền)" onClick={() => { setOpenMenu(null); handleRunFilter("find-edges", "Find Edges"); }} />
+                      <PsMenuBtn label="Stylize → Solarize" onClick={() => { setOpenMenu(null); handleRunFilter("solarize", "Solarize"); }} />
+                      <PsMenuBtn label="Oil Paint (Tranh sơn dầu)" onClick={() => { setOpenMenu(null); handleRunFilter("oil-paint", "Oil Paint"); }} />
                     </>
                   )}
+
+                  {/* ---- 8. 3D (MỚI — ẢNH 9 CS6) ---- */}
+                  {m.key === "3d" && (
+                    <>
+                      <PsMenuBtn label="New 3D Extrusion from Layer (Đùn khối 3D)" onClick={() => { setOpenMenu(null); handleRunFilter("3d-extrude", "3D Extrusion"); }} />
+                      <PsMenuBtn label="3D Anaglyph (Hiệu ứng 3D Đỏ-Xanh)" onClick={() => { setOpenMenu(null); handleRunFilter("3d-anaglyph", "3D Anaglyph"); }} />
+                      <PsMenuBtn label="3D Perspective Tilt (Nghiêng phối cảnh)" onClick={() => { setOpenMenu(null); handleRunFilter("3d-perspective", "3D Perspective"); }} />
+                      <div className="my-1 border-t border-[#3b3b42]" />
+                      <PsMenuBtn label="Tạo Khối cầu 3D ánh sáng lên Layer mới" onClick={() => {
+                        setOpenMenu(null);
+                        if (!activeDoc) return;
+                        const c = createBlankCanvas(activeDoc.width, activeDoc.height);
+                        const ctx = c.getContext("2d");
+                        if (ctx) {
+                          const r = Math.min(activeDoc.width, activeDoc.height) * 0.24;
+                          const cx = activeDoc.width / 2;
+                          const cy = activeDoc.height / 2;
+                          const g = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.35, r * 0.08, cx, cy, r);
+                          g.addColorStop(0, "#ffffff");
+                          g.addColorStop(0.35, fgColor);
+                          g.addColorStop(1, "#020617");
+                          ctx.fillStyle = g;
+                          ctx.beginPath();
+                          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                          ctx.fill();
+                        }
+                        const l: Ps26Layer = { id: createPs26Id("3d"), name: "3D Sphere Mesh", visible: true, locked: false, opacity: 1, blendMode: "source-over", x: 0, y: 0, canvas: c };
+                        updateActiveDoc((d) => pushHistory({ ...d, layers: [...d.layers, l], activeLayerId: l.id, editingMask: false }, "3D Sphere Mesh"));
+                        setRenderTick((t) => t + 1);
+                      }} />
+                    </>
+                  )}
+
+                  {/* ---- 9. VIEW (ẢNH 10 CS6) ---- */}
                   {m.key === "view" && (
                     <>
-                      <PsMenuBtn
-                        label="Vừa khít màn hình"
-                        shortcut="Ctrl+0"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          if (activeDoc) fitZoom(activeDoc.width, activeDoc.height);
-                        }}
-                      />
-                      <PsMenuBtn
-                        label={showRulers ? "✓ Ẩn thước đo (Rulers)" : "Hiện thước đo (Rulers)"}
-                        onClick={() => {
-                          setOpenMenu(null);
-                          setShowRulers((v) => !v);
-                        }}
-                      />
-                      <PsMenuBtn
-                        label={showGrid ? "✓ Ẩn lưới pixel (Grid)" : "Hiện lưới pixel (Grid)"}
-                        onClick={() => {
-                          setOpenMenu(null);
-                          setShowGrid((v) => !v);
-                        }}
-                      />
+                      <PsMenuBtn label="Zoom In (Phóng to)" shortcut="Ctrl++" onClick={() => { setOpenMenu(null); setZoom((z) => Math.min(4, +(z + 0.15).toFixed(2))); }} />
+                      <PsMenuBtn label="Zoom Out (Thu nhỏ)" shortcut="Ctrl+-" onClick={() => { setOpenMenu(null); setZoom((z) => Math.max(0.15, +(z - 0.15).toFixed(2))); }} />
+                      <PsMenuBtn label="Fit on Screen" shortcut="Ctrl+0" onClick={() => { setOpenMenu(null); if (activeDoc) fitZoom(activeDoc.width, activeDoc.height); }} />
+                      <PsMenuBtn label="Actual Pixels (100%)" shortcut="Ctrl+1" onClick={() => { setOpenMenu(null); setZoom(1); }} />
+                      <div className="my-1 border-t border-[#3b3b42]" />
+                      <PsMenuBtn label={showRulers ? "✓ Rulers (Thước đo)" : "Rulers (Thước đo)"} shortcut="Ctrl+R" onClick={() => { setOpenMenu(null); setShowRulers((v) => !v); }} />
+                      <PsMenuBtn label={showGrid ? "✓ Show Grid (Lưới)" : "Show Grid (Lưới)"} onClick={() => { setOpenMenu(null); setShowGrid((v) => !v); }} />
+                      <PsMenuBtn label={showGuides ? "✓ Show Guides (Đường gióng)" : "Show Guides"} onClick={() => { setOpenMenu(null); setShowGuides((v) => !v); }} />
+                      <PsMenuBtn label="New Guide... (Thêm đường gióng)" onClick={() => { setOpenMenu(null); setActiveModal("new-guide"); }} />
+                      <PsMenuBtn label="Clear Guides (Xóa đường gióng)" onClick={() => {
+                        setOpenMenu(null);
+                        updateActiveDoc((d) => ({ ...d, guides: [] }));
+                      }} />
+                      <div className="my-1 border-t border-[#3b3b42]" />
+                      <PsMenuBtn label="Screen Mode: Toàn màn hình" onClick={() => {
+                        setOpenMenu(null);
+                        if (!document.fullscreenElement) void document.documentElement.requestFullscreen?.();
+                        else void document.exitFullscreen?.();
+                      }} />
+                    </>
+                  )}
+
+                  {/* ---- 10. WINDOW (MỚI — ẢNH 11 CS6) ---- */}
+                  {m.key === "window" && (
+                    <>
+                      <PsMenuBtn label={`Workspace → Essentials ${workspacePreset === "Essentials" ? "✓" : ""}`} onClick={() => { setOpenMenu(null); applyWorkspacePreset("Essentials"); }} />
+                      <PsMenuBtn label={`Workspace → Photography ${workspacePreset === "Photography" ? "✓" : ""}`} onClick={() => { setOpenMenu(null); applyWorkspacePreset("Photography"); }} />
+                      <PsMenuBtn label={`Workspace → Painting ${workspacePreset === "Painting" ? "✓" : ""}`} onClick={() => { setOpenMenu(null); applyWorkspacePreset("Painting"); }} />
+                      <div className="my-1 border-t border-[#3b3b42]" />
+                      <PsMenuBtn label={showRightSidebar ? "✓ Panels (Color / Adjustments / Layers)" : "Panels (Cột phải)"} shortcut="F7" onClick={() => { setOpenMenu(null); setShowRightSidebar((v) => !v); }} />
+                      <PsMenuBtn label={showOptionsBar ? "✓ Options Bar" : "Options Bar"} onClick={() => { setOpenMenu(null); setShowOptionsBar((v) => !v); }} />
+                      <PsMenuBtn label={showToolsBar ? "✓ Tools (Thanh công cụ trái)" : "Tools (Thanh công cụ trái)"} onClick={() => { setOpenMenu(null); setShowToolsBar((v) => !v); }} />
+                    </>
+                  )}
+
+                  {/* ---- 11. HELP (MỚI — ẢNH 12 CS6) ---- */}
+                  {m.key === "help" && (
+                    <>
+                      <PsMenuBtn label="Keyboard Shortcuts (Bảng phím tắt)" shortcut="F1" onClick={() => { setOpenMenu(null); setActiveModal("shortcuts"); }} />
+                      <PsMenuBtn label="System / File Info..." onClick={() => { setOpenMenu(null); setActiveModal("file-info"); }} />
+                      <PsMenuBtn label="About Photosop 26 pro..." onClick={() => { setOpenMenu(null); setActiveModal("about"); }} />
                     </>
                   )}
                 </div>
@@ -1690,40 +1920,54 @@ export default function Ps26ProWorkspace({
           ))}
         </div>
 
-        {/* Bên phải thanh Menu: Trang chủ · Xuất .PSD · Xuất PNG */}
+        {/* Góc phải Menu Bar: Trang chủ · Lưu .PSD · Xuất PNG · Workspace Selector (Essentials chuẩn Ảnh 1 CS6) */}
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={() => setShowWelcome((v) => !v)}
-            className="inline-flex items-center gap-1 rounded bg-[#39393f] hover:bg-[#494950] px-2 py-0.5 text-[11px] font-semibold text-gray-200 cursor-pointer"
+            className="inline-flex items-center gap-1 rounded bg-[#3b3b42] hover:bg-[#4a4a52] px-2 py-0.5 text-[10px] font-semibold text-gray-200 cursor-pointer"
           >
             <Home className="w-3 h-3 text-teal-300" />
-            <span>{showWelcome && activeDoc ? "Quay lại ảnh" : "Trang chủ"}</span>
+            <span className="hidden sm:inline">{showWelcome && activeDoc ? "Ảnh đang sửa" : "Trang chủ"}</span>
           </button>
           {activeDoc && (
             <>
               <button
                 type="button"
                 onClick={() => void handleExport("psd")}
-                className="inline-flex items-center gap-1 rounded bg-teal-600 hover:bg-teal-500 px-2.5 py-0.5 text-[11px] font-extrabold text-white cursor-pointer"
+                className="inline-flex items-center gap-1 rounded bg-teal-600 hover:bg-teal-500 px-2 py-0.5 text-[10px] font-extrabold text-white cursor-pointer"
               >
                 <Download className="w-3 h-3" />
                 <span>Lưu .PSD</span>
               </button>
               <button
                 type="button"
-                onClick={() => void handleExport("png")}
-                className="inline-flex items-center gap-1 rounded bg-[#0072bc] hover:bg-[#0284c7] px-2.5 py-0.5 text-[11px] font-extrabold text-white cursor-pointer"
+                onClick={() => setActiveModal("save-web")}
+                className="hidden md:inline-flex items-center gap-1 rounded bg-[#0072bc] hover:bg-[#0284c7] px-2 py-0.5 text-[10px] font-extrabold text-white cursor-pointer"
               >
                 <Download className="w-3 h-3" />
-                <span className="hidden sm:inline">Xuất PNG</span>
+                <span>Save for Web</span>
               </button>
             </>
           )}
+          <select
+            value={workspacePreset}
+            onChange={(e) =>
+              applyWorkspacePreset(
+                e.target.value as "Essentials" | "Photography" | "Painting"
+              )
+            }
+            className="hidden lg:block bg-[#222226] border border-[#44444c] rounded px-2 py-0.5 text-[10px] font-bold text-gray-200 cursor-pointer"
+            title="Chọn không gian làm việc (Workspace)"
+          >
+            <option value="Essentials">Essentials</option>
+            <option value="Photography">Photography</option>
+            <option value="Painting">Painting</option>
+          </select>
         </div>
       </div>
 
-      {/* ==================== MÀN HÌNH CHÀO PHOTOPRO (GIỐNG PHOTOPEA · LOGO S · 0% QUẢNG CÁO) ==================== */}
+      {/* ==================== MÀN HÌNH CHÀO PHOTOPRO (LOGO S · 0% QUẢNG CÁO) ==================== */}
       {showWelcome || !activeDoc ? (
         <div
           onDragOver={(e) => {
@@ -1739,120 +1983,65 @@ export default function Ps26ProWorkspace({
           }}
           className="flex-1 min-h-0 flex bg-[#2a2d37] overflow-hidden"
         >
-          {/* Sidebar trái giống hệt bố cục Photopea */}
           <aside className="w-44 bg-[#22252e] border-r border-white/10 p-2 hidden md:flex flex-col gap-1 text-xs shrink-0">
-            <button
-              type="button"
-              onClick={() => setShowWelcome(true)}
-              className="flex items-center gap-2 rounded px-2.5 py-2 bg-white/10 text-white font-bold cursor-pointer"
-            >
+            <button type="button" onClick={() => setShowWelcome(true)} className="flex items-center gap-2 rounded px-2.5 py-2 bg-white/10 text-white font-bold cursor-pointer">
               <Home className="w-3.5 h-3.5 text-teal-300" />
               <span>Trang chủ</span>
             </button>
-            <button
-              type="button"
-              onClick={() => openFileInputRef.current?.click()}
-              className="flex items-center gap-2 rounded px-2.5 py-2 text-gray-300 hover:bg-white/5 hover:text-white cursor-pointer"
-            >
+            <button type="button" onClick={() => openFileInputRef.current?.click()} className="flex items-center gap-2 rounded px-2.5 py-2 text-gray-300 hover:bg-white/5 hover:text-white cursor-pointer">
               <Monitor className="w-3.5 h-3.5 text-sky-300" />
               <span>Thiết bị này</span>
             </button>
-            <button
-              type="button"
-              onClick={() => setShowNewModal(true)}
-              className="flex items-center gap-2 rounded px-2.5 py-2 text-gray-300 hover:bg-white/5 hover:text-white cursor-pointer"
-            >
+            <button type="button" onClick={() => setActiveModal("new")} className="flex items-center gap-2 rounded px-2.5 py-2 text-gray-300 hover:bg-white/5 hover:text-white cursor-pointer">
               <Plus className="w-3.5 h-3.5 text-emerald-300" />
               <span>Dự án mới</span>
             </button>
-
             <div className="my-2 border-t border-white/10" />
-            <p className="px-2 text-[10px] font-bold uppercase text-gray-500">
-              Hệ sinh thái huy-Photosop
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                if (activeDoc) setShowWelcome(false);
-                else handleCreateDoc("Ảnh mới-1", 1280, 720, "#ffffff");
-              }}
-              className="flex items-center gap-2 rounded px-2.5 py-2 text-teal-200 hover:bg-white/5 cursor-pointer"
-            >
-              <span className="w-4 h-4 rounded bg-teal-500 text-slate-950 font-black text-[10px] flex items-center justify-center">
-                S
-              </span>
+            <p className="px-2 text-[10px] font-bold uppercase text-gray-500">Hệ sinh thái</p>
+            <button type="button" onClick={() => { if (activeDoc) setShowWelcome(false); else handleCreateDoc("Ảnh mới-1", 1280, 720, "#ffffff"); }} className="flex items-center gap-2 rounded px-2.5 py-2 text-teal-200 hover:bg-white/5 cursor-pointer">
+              <span className="w-4 h-4 rounded bg-teal-500 text-slate-950 font-black text-[10px] flex items-center justify-center">S</span>
               <span className="font-semibold">Photosop 26 pro</span>
             </button>
-            <button
-              type="button"
-              onClick={onSwitchToDesign26}
-              className="flex items-center gap-2 rounded px-2.5 py-2 text-sky-200 hover:bg-white/5 cursor-pointer"
-            >
-              <span className="w-4 h-4 rounded bg-sky-500 text-slate-950 font-black text-[10px] flex items-center justify-center">
-                D
-              </span>
+            <button type="button" onClick={onSwitchToDesign26} className="flex items-center gap-2 rounded px-2.5 py-2 text-sky-200 hover:bg-white/5 cursor-pointer">
+              <span className="w-4 h-4 rounded bg-sky-500 text-slate-950 font-black text-[10px] flex items-center justify-center">D</span>
               <span>Design 26 Pro</span>
             </button>
-            <button
-              type="button"
-              onClick={onSwitchToBackupPro}
-              className="flex items-center gap-2 rounded px-2.5 py-2 text-amber-200 hover:bg-white/5 cursor-pointer"
-            >
-              <span className="w-4 h-4 rounded bg-amber-400 text-slate-950 font-black text-[10px] flex items-center justify-center">
-                P
-              </span>
+            <button type="button" onClick={onSwitchToBackupPro} className="flex items-center gap-2 rounded px-2.5 py-2 text-amber-200 hover:bg-white/5 cursor-pointer">
+              <span className="w-4 h-4 rounded bg-amber-400 text-slate-950 font-black text-[10px] flex items-center justify-center">P</span>
               <span>Photosop Pro (Dự phòng)</span>
             </button>
-
             <div className="mt-auto rounded-lg bg-teal-500/10 border border-teal-400/25 p-2.5 text-[10px] text-teal-200/90 leading-relaxed">
-              <strong className="text-teal-300 block mb-0.5">
-                100% Tự viết • 0% Quảng cáo
-              </strong>
-              Chạy thuần Raster Bitmap + Layer Mask + Marching Ants trực tiếp trên trình duyệt.
+              <strong className="text-teal-300 block mb-0.5">Chuẩn Photoshop CS6</strong>
+              Đủ 11 Menu • Color/Swatches/Histogram/Info • Adjustments/Styles/History • Layers/Channels/Paths • 0% quảng cáo.
             </div>
           </aside>
 
-          {/* Trung tâm màn hình chào: Logo chữ S + Photopro + 3 nút + Kéo thả + 8 format */}
           <div className="flex-1 min-w-0 flex flex-col items-center justify-between py-10 px-6 overflow-y-auto">
             <div className="w-full max-w-2xl flex-1 flex flex-col items-center justify-center gap-7">
               <div className="flex items-center justify-center gap-5">
                 <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-[#14b8a6] via-[#0d9488] to-[#0284c7] shadow-2xl border border-teal-200/35 flex items-center justify-center">
-                  <span className="font-black text-5xl sm:text-6xl text-white drop-shadow">
-                    S
-                  </span>
+                  <span className="font-black text-5xl sm:text-6xl text-white drop-shadow">S</span>
                 </div>
                 <div className="text-left">
                   <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-none">
                     Photopro
                   </h1>
                   <p className="text-xs sm:text-sm text-teal-200/85 font-semibold mt-1.5">
-                    Photosop 26 pro • Biên tập ảnh Raster chuẩn Photoshop CS6 (0% quảng cáo)
+                    Photosop 26 pro • Đủ 11 Menu &amp; 3 nhóm Panel chuẩn Photoshop CS6 (0% quảng cáo)
                   </p>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => setShowNewModal(true)}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#383c4a] hover:bg-[#474c5e] border border-white/15 px-5 py-2.5 text-sm font-semibold text-white shadow cursor-pointer"
-                >
+                <button type="button" onClick={() => setActiveModal("new")} className="inline-flex items-center gap-2 rounded-lg bg-[#383c4a] hover:bg-[#474c5e] border border-white/15 px-5 py-2.5 text-sm font-semibold text-white shadow cursor-pointer">
                   <Plus className="w-4 h-4 text-teal-300" />
                   <span>Dự án mới</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => openFileInputRef.current?.click()}
-                  className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-teal-600 to-sky-600 hover:brightness-110 border border-teal-300/30 px-5 py-2.5 text-sm font-bold text-white shadow cursor-pointer"
-                >
+                <button type="button" onClick={() => openFileInputRef.current?.click()} className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-teal-600 to-sky-600 hover:brightness-110 border border-teal-300/30 px-5 py-2.5 text-sm font-bold text-white shadow cursor-pointer">
                   <Monitor className="w-4 h-4" />
                   <span>Mở Tệp từ Máy tính</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={onSwitchToDesign26}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#383c4a] hover:bg-[#474c5e] border border-white/15 px-5 py-2.5 text-sm font-semibold text-white shadow cursor-pointer"
-                >
+                <button type="button" onClick={onSwitchToDesign26} className="inline-flex items-center gap-2 rounded-lg bg-[#383c4a] hover:bg-[#474c5e] border border-white/15 px-5 py-2.5 text-sm font-semibold text-white shadow cursor-pointer">
                   <ImagePlus className="w-4 h-4 text-sky-300" />
                   <span>Mẫu (Design 26 Pro)</span>
                 </button>
@@ -1874,7 +2063,7 @@ export default function Ps26ProWorkspace({
                       : "Thả bất kỳ file nào ở đây (.PSD, .AI, .PDF, .SVG, .PNG, .JPG...)")}
                 </span>
                 <span className="text-[11px] text-gray-400">
-                  Mở nhiều Layer bitmap thật • Cọ vẽ · Tẩy · Clone Stamp · Magic Wand · Layer Mask · Histogram RGB
+                  Mở &amp; lưu .PSD nhiều lớp • Layers · Channels · Paths · 3D · 26 Bộ lọc · Quick Mask · 0% Quảng cáo
                 </span>
               </div>
 
@@ -1888,7 +2077,7 @@ export default function Ps26ProWorkspace({
               >
                 {activeDoc
                   ? `Quay lại không gian làm việc "${activeDoc.title}" →`
-                  : "Tạo trang trắng 1280×720 và vào thẳng Photosop 26 pro →"}
+                  : "Tạo trang trắng 1280×720 và mở ngay không gian Photoshop CS6 →"}
               </button>
             </div>
 
@@ -1902,380 +2091,177 @@ export default function Ps26ProWorkspace({
                 { ext: ".JPG", badge: "JPG", bg: "bg-sky-950 text-sky-300 border-sky-400/50" },
                 { ext: ".WebP", badge: "WebP", bg: "bg-indigo-950 text-indigo-300 border-indigo-400/50" },
               ].map((f) => (
-                <button
-                  key={f.ext}
-                  type="button"
-                  onClick={() => openFileInputRef.current?.click()}
-                  className="flex flex-col items-center gap-1 group cursor-pointer"
-                >
-                  <span
-                    className={`w-10 h-10 rounded-lg border font-black text-xs flex items-center justify-center shadow group-hover:scale-105 transition ${f.bg}`}
-                  >
+                <button key={f.ext} type="button" onClick={() => openFileInputRef.current?.click()} className="flex flex-col items-center gap-1 group cursor-pointer">
+                  <span className={`w-10 h-10 rounded-lg border font-black text-xs flex items-center justify-center shadow group-hover:scale-105 transition ${f.bg}`}>
                     {f.badge}
                   </span>
-                  <span className="text-[11px] font-semibold text-gray-300">
-                    {f.ext}
-                  </span>
+                  <span className="text-[11px] font-semibold text-gray-300">{f.ext}</span>
                 </button>
               ))}
             </div>
           </div>
         </div>
       ) : (
-        /* ==================== KHÔNG GIAN BIÊN TẬP RASTER PHOTOSHOP CS6 + PHOTOPEA ==================== */
+        /* ==================== KHÔNG GIAN LÀM VIỆC CHUẨN 12 ẢNH PHOTOSHOP CS6 ==================== */
         <>
-          {/* Hàng Options Bar ngữ cảnh */}
-          <div className="h-9 bg-[#242428] border-b border-[#3a3a3d] px-3 flex items-center justify-between gap-3 text-[11px] shrink-0 overflow-x-auto">
-            <div className="flex items-center gap-2.5 shrink-0">
-              <span className="font-extrabold text-teal-300 uppercase tracking-wide">
-                {tool === "move"
-                  ? "Move (V)"
-                  : tool === "rect-select"
-                    ? "Vùng chọn chữ nhật (M)"
-                    : tool === "ellipse-select"
-                      ? "Vùng chọn Elip (M)"
-                      : tool === "lasso"
-                        ? "Khoanh vùng Lasso (L)"
-                        : tool === "wand"
-                          ? "Magic Wand (W)"
-                          : tool === "crop"
-                            ? "Cắt ảnh Crop (C)"
-                            : tool === "eyedropper"
-                              ? "Hút màu (I)"
-                              : tool === "heal"
-                                ? "Xóa mụn Spot Heal (J)"
-                                : tool === "brush"
-                                  ? "Cọ vẽ Brush (B)"
-                                  : tool === "clone"
-                                    ? "Nhân bản Clone Stamp (S)"
-                                    : tool === "eraser"
-                                      ? "Tẩy Eraser (E)"
-                                      : tool === "gradient"
-                                        ? "Chuyển sắc Gradient (G)"
-                                        : tool === "bucket"
-                                          ? "Thùng sơn Bucket (K)"
-                                          : tool === "blur"
-                                            ? "Làm mờ cục bộ Blur (R)"
-                                            : tool === "dodge"
-                                              ? "Làm sáng Dodge (O)"
-                                              : tool === "burn"
-                                                ? "Làm tối Burn (O)"
-                                                : tool === "text"
-                                                  ? "Gõ chữ Type (T)"
-                                                  : tool === "shape"
-                                                    ? "Vẽ hình Shape (U)"
-                                                    : tool === "hand"
-                                                      ? "Bàn tay (H)"
-                                                      : "Thu phóng (Z)"}
-              </span>
-              <span className="h-4 w-px bg-[#3e3e42]" />
+          {showOptionsBar && (
+            <div className="h-9 bg-[#252529] border-b border-[#3a3a3f] px-3 flex items-center justify-between gap-3 text-[11px] shrink-0 overflow-x-auto">
+              <div className="flex items-center gap-2.5 shrink-0">
+                <span className="font-extrabold text-teal-300 uppercase tracking-wide">
+                  {tool.toUpperCase()}
+                </span>
+                <span className="h-4 w-px bg-[#3e3e44]" />
 
-              {/* Tùy chọn cho nhóm cọ pixel */}
-              {(tool === "brush" ||
-                tool === "eraser" ||
-                tool === "clone" ||
-                tool === "heal" ||
-                tool === "blur" ||
-                tool === "dodge" ||
-                tool === "burn") && (
-                <div className="flex items-center gap-3">
-                  <label className="inline-flex items-center gap-1.5">
-                    <span className="text-gray-300">Cỡ ({brushSize}px):</span>
-                    <input
-                      type="range"
-                      min={2}
-                      max={180}
-                      value={brushSize}
-                      onChange={(e) => setBrushSize(Number(e.target.value))}
-                      className="w-24 accent-teal-400"
-                    />
-                  </label>
-                  {(tool === "brush" || tool === "eraser") && (
-                    <label className="inline-flex items-center gap-1.5">
-                      <span className="text-gray-300">Cứng ({brushHardness}%):</span>
-                      <input
-                        type="range"
-                        min={0}
-                        max={100}
-                        value={brushHardness}
-                        onChange={(e) => setBrushHardness(Number(e.target.value))}
-                        className="w-20 accent-teal-400"
-                      />
-                    </label>
-                  )}
-                  <label className="inline-flex items-center gap-1.5">
-                    <span className="text-gray-300">Mờ ({brushOpacity}%):</span>
-                    <input
-                      type="range"
-                      min={5}
-                      max={100}
-                      value={brushOpacity}
-                      onChange={(e) => setBrushOpacity(Number(e.target.value))}
-                      className="w-20 accent-teal-400"
-                    />
-                  </label>
-                  {tool === "clone" && (
+                {/* 4 nút chế độ kết hợp vùng chọn chuẩn Ảnh 1 CS6 */}
+                {(tool === "rect-select" || tool === "ellipse-select" || tool === "lasso" || tool === "wand") && (
+                  <div className="flex items-center gap-1">
+                    {(
+                      [
+                        { id: "new" as const, lbl: "Mới", title: "New selection" },
+                        { id: "add" as const, lbl: "+Cộng", title: "Add to selection" },
+                        { id: "subtract" as const, lbl: "-Trừ", title: "Subtract from selection" },
+                        { id: "intersect" as const, lbl: "∩Giao", title: "Intersect with selection" },
+                      ]
+                    ).map((m) => (
+                      <button
+                        key={m.id}
+                        type="button"
+                        onClick={() => setSelCombineMode(m.id)}
+                        title={m.title}
+                        className={
+                          "px-1.5 py-0.5 rounded text-[10px] font-bold cursor-pointer " +
+                          (selCombineMode === m.id ? "bg-teal-400 text-slate-950" : "bg-[#323238] text-gray-300")
+                        }
+                      >
+                        {m.lbl}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {tool === "pen" && (
+                  <div className="flex items-center gap-2">
                     <span className="text-amber-300">
-                      {cloneSource
-                        ? `Nguồn: (${cloneSource.x}, ${cloneSource.y}) — Alt+Click đổi`
-                        : "Giữ Alt + Click trên ảnh để lấy mẫu nguồn!"}
+                      Pen Path: <strong>{penDraftPts.length}</strong> điểm neo
                     </span>
-                  )}
-                  {(tool === "dodge" || tool === "burn") && (
-                    <div className="flex items-center bg-[#1b1b1e] rounded p-0.5 border border-[#3c3c40]">
-                      <button
-                        type="button"
-                        onClick={() => setTool("dodge")}
-                        className={
-                          "px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer " +
-                          (tool === "dodge" ? "bg-amber-400 text-slate-950" : "text-gray-300")
-                        }
-                      >
-                        Làm sáng (Dodge)
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setTool("burn")}
-                        className={
-                          "px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer " +
-                          (tool === "burn" ? "bg-amber-400 text-slate-950" : "text-gray-300")
-                        }
-                      >
-                        Làm tối (Burn)
-                      </button>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {(tool === "wand" || tool === "bucket") && (
-                <div className="flex items-center gap-3">
-                  <label className="inline-flex items-center gap-1.5">
-                    <span className="text-gray-300">Dung sai ({tolerance}):</span>
-                    <input
-                      type="range"
-                      min={4}
-                      max={110}
-                      value={tolerance}
-                      onChange={(e) => setTolerance(Number(e.target.value))}
-                      className="w-24 accent-teal-400"
-                    />
-                  </label>
-                  {tool === "wand" && (
-                    <label className="inline-flex items-center gap-1 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={contiguous}
-                        onChange={(e) => setContiguous(e.target.checked)}
-                        className="accent-teal-400"
-                      />
-                      <span>Liền kề (Contiguous)</span>
-                    </label>
-                  )}
-                </div>
-              )}
-
-              {(tool === "rect-select" || tool === "ellipse-select") && (
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setTool("rect-select")}
-                    className={
-                      "px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer " +
-                      (tool === "rect-select" ? "bg-teal-400 text-slate-950" : "bg-[#323238] text-gray-300")
-                    }
-                  >
-                    Chữ nhật
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setTool("ellipse-select")}
-                    className={
-                      "px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer " +
-                      (tool === "ellipse-select" ? "bg-teal-400 text-slate-950" : "bg-[#323238] text-gray-300")
-                    }
-                  >
-                    Elip / Tròn
-                  </button>
-                  {activeDoc.selection && (
                     <button
                       type="button"
-                      onClick={() => updateActiveDoc((d) => ({ ...d, selection: null }))}
-                      className="px-2 py-0.5 rounded bg-rose-600/30 text-rose-200 text-[10px] font-bold cursor-pointer"
+                      disabled={penDraftPts.length < 3}
+                      onClick={() => handleSavePenPath(true)}
+                      className="rounded bg-teal-400 text-slate-950 font-bold px-2 py-0.5 disabled:opacity-40 cursor-pointer"
                     >
-                      Bỏ chọn (Ctrl+D)
+                      Lưu Path kín
                     </button>
-                  )}
-                </div>
-              )}
+                    <button
+                      type="button"
+                      disabled={penDraftPts.length < 2}
+                      onClick={() => handleSavePenPath(false)}
+                      className="rounded bg-[#38383f] text-white px-2 py-0.5 disabled:opacity-40 cursor-pointer"
+                    >
+                      Lưu Path hở
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPenDraftPts([])}
+                      className="text-rose-300 hover:text-rose-200 cursor-pointer"
+                    >
+                      Hủy
+                    </button>
+                  </div>
+                )}
 
-              {tool === "crop" && (
-                <div className="flex items-center gap-2">
-                  <span className="text-gray-300">
-                    {dragBox && dragBox.w > 20
-                      ? `Khung cắt: ${Math.round(dragBox.w)} × ${Math.round(dragBox.h)} px`
-                      : "Kéo chuột trên ảnh để chọn khung cắt Crop"}
-                  </span>
-                  {dragBox && dragBox.w >= 20 && (
-                    <>
-                      <button
-                        type="button"
-                        onClick={handleApplyCrop}
-                        className="inline-flex items-center gap-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-2.5 py-0.5 cursor-pointer"
-                      >
-                        <Check className="w-3 h-3" />
-                        <span>Cắt ngay</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setDragBox(null)}
-                        className="text-gray-400 hover:text-white cursor-pointer"
-                      >
-                        Hủy
-                      </button>
-                    </>
-                  )}
-                </div>
-              )}
+                {(tool === "brush" || tool === "eraser" || tool === "clone" || tool === "heal" || tool === "blur" || tool === "dodge" || tool === "burn") && (
+                  <div className="flex items-center gap-3">
+                    <label className="inline-flex items-center gap-1.5">
+                      <span>Cỡ ({brushSize}px):</span>
+                      <input type="range" min={2} max={180} value={brushSize} onChange={(e) => setBrushSize(Number(e.target.value))} className="w-20 accent-teal-400" />
+                    </label>
+                    {(tool === "brush" || tool === "eraser") && (
+                      <label className="inline-flex items-center gap-1.5">
+                        <span>Cứng ({brushHardness}%):</span>
+                        <input type="range" min={0} max={100} value={brushHardness} onChange={(e) => setBrushHardness(Number(e.target.value))} className="w-16 accent-teal-400" />
+                      </label>
+                    )}
+                    <label className="inline-flex items-center gap-1.5">
+                      <span>Mờ ({brushOpacity}%):</span>
+                      <input type="range" min={5} max={100} value={brushOpacity} onChange={(e) => setBrushOpacity(Number(e.target.value))} className="w-16 accent-teal-400" />
+                    </label>
+                    {tool === "clone" && (
+                      <span className="text-amber-300">
+                        {cloneSource ? `Nguồn (${cloneSource.x},${cloneSource.y})` : "Alt+Click lấy mẫu nguồn"}
+                      </span>
+                    )}
+                  </div>
+                )}
 
-              {tool === "gradient" && (
-                <div className="flex items-center gap-2">
-                  <span
-                    className="w-16 h-4 rounded border border-white/30"
-                    style={{ background: `linear-gradient(90deg, ${fgColor}, ${bgColor})` }}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setGradientRadial(false)}
-                    className={
-                      "px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer " +
-                      (!gradientRadial ? "bg-teal-400 text-slate-950" : "bg-[#323238] text-gray-300")
-                    }
-                  >
-                    Tuyến tính (Linear)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setGradientRadial(true)}
-                    className={
-                      "px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer " +
-                      (gradientRadial ? "bg-teal-400 text-slate-950" : "bg-[#323238] text-gray-300")
-                    }
-                  >
-                    Tỏa tròn (Radial)
-                  </button>
-                </div>
-              )}
+                {(tool === "wand" || tool === "bucket") && (
+                  <div className="flex items-center gap-2.5">
+                    <label className="inline-flex items-center gap-1">
+                      <span>Dung sai ({tolerance}):</span>
+                      <input type="range" min={4} max={110} value={tolerance} onChange={(e) => setTolerance(Number(e.target.value))} className="w-20 accent-teal-400" />
+                    </label>
+                    {tool === "wand" && (
+                      <label className="inline-flex items-center gap-1 cursor-pointer">
+                        <input type="checkbox" checked={contiguous} onChange={(e) => setContiguous(e.target.checked)} className="accent-teal-400" />
+                        <span>Contiguous</span>
+                      </label>
+                    )}
+                  </div>
+                )}
 
-              {tool === "text" && (
-                <div className="flex items-center gap-2">
-                  <label className="inline-flex items-center gap-1.5">
-                    <span>Cỡ chữ ({textFontSize}px):</span>
-                    <input
-                      type="range"
-                      min={14}
-                      max={160}
-                      value={textFontSize}
-                      onChange={(e) => setTextFontSize(Number(e.target.value))}
-                      className="w-24 accent-teal-400"
-                    />
-                  </label>
-                  <span className="text-gray-400">— Click vào vị trí bất kỳ trên ảnh để gõ chữ</span>
-                </div>
-              )}
+                {tool === "crop" && dragBox && dragBox.w >= 16 && (
+                  <div className="flex items-center gap-2">
+                    <button type="button" onClick={handleApplyCrop} className="inline-flex items-center gap-1 rounded bg-emerald-600 text-white font-bold px-2.5 py-0.5 cursor-pointer">
+                      <Check className="w-3 h-3" />
+                      <span>Cắt ngay ({Math.round(dragBox.w)}×{Math.round(dragBox.h)})</span>
+                    </button>
+                    <button type="button" onClick={() => setDragBox(null)} className="text-gray-400 hover:text-white cursor-pointer">Hủy</button>
+                  </div>
+                )}
 
-              {tool === "shape" && (
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setShapeKind("rect")}
-                    className={
-                      "px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer " +
-                      (shapeKind === "rect" ? "bg-teal-400 text-slate-950" : "bg-[#323238] text-gray-300")
-                    }
-                  >
-                    Chữ nhật
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setShapeKind("ellipse")}
-                    className={
-                      "px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer " +
-                      (shapeKind === "ellipse" ? "bg-teal-400 text-slate-950" : "bg-[#323238] text-gray-300")
-                    }
-                  >
-                    Hình Elip
-                  </button>
-                </div>
-              )}
+                {tool === "gradient" && (
+                  <div className="flex items-center gap-2">
+                    <span className="w-14 h-3.5 rounded border border-white/30" style={{ background: `linear-gradient(90deg, ${fgColor}, ${bgColor})` }} />
+                    <button type="button" onClick={() => setGradientRadial(false)} className={"px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer " + (!gradientRadial ? "bg-teal-400 text-slate-950" : "bg-[#323238]")}>Linear</button>
+                    <button type="button" onClick={() => setGradientRadial(true)} className={"px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer " + (gradientRadial ? "bg-teal-400 text-slate-950" : "bg-[#323238]")}>Radial</button>
+                  </div>
+                )}
+
+                {tool === "text" && (
+                  <div className="flex items-center gap-2">
+                    <label className="inline-flex items-center gap-1">
+                      <span>Cỡ ({textFontSize}px):</span>
+                      <input type="range" min={14} max={160} value={textFontSize} onChange={(e) => setTextFontSize(Number(e.target.value))} className="w-20 accent-teal-400" />
+                    </label>
+                    <button type="button" onClick={() => setTextVertical((v) => !v)} className={"px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer " + (textVertical ? "bg-teal-400 text-slate-950" : "bg-[#323238]")}>
+                      {textVertical ? "Chữ dọc" : "Chữ ngang"}
+                    </button>
+                    <button type="button" onClick={() => setActiveModal("warp-text")} className="px-2 py-0.5 rounded bg-amber-400/20 text-amber-200 border border-amber-400/35 font-bold text-[10px] cursor-pointer">
+                      Warp Text...
+                    </button>
+                  </div>
+                )}
+
+                {tool === "shape" && (
+                  <div className="flex items-center gap-1">
+                    <button type="button" onClick={() => setShapeKind("rect")} className={"px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer " + (shapeKind === "rect" ? "bg-teal-400 text-slate-950" : "bg-[#323238]")}>Chữ nhật</button>
+                    <button type="button" onClick={() => setShapeKind("ellipse")} className={"px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer " + (shapeKind === "ellipse" ? "bg-teal-400 text-slate-950" : "bg-[#323238]")}>Elip</button>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex items-center gap-1 shrink-0">
+                <button type="button" onClick={handleUndo} disabled={activeDoc.historyIndex <= 0} className="p-1 rounded hover:bg-white/10 disabled:opacity-30 cursor-pointer" title="Undo (Ctrl+Z)"><Undo2 className="w-3.5 h-3.5" /></button>
+                <button type="button" onClick={handleRedo} disabled={activeDoc.historyIndex >= activeDoc.history.length - 1} className="p-1 rounded hover:bg-white/10 disabled:opacity-30 cursor-pointer" title="Redo (Ctrl+Y)"><Redo2 className="w-3.5 h-3.5" /></button>
+                <span className="h-4 w-px bg-[#3c3c40] mx-0.5" />
+                <button type="button" onClick={() => setZoom((z) => Math.max(0.15, +(z - 0.1).toFixed(2)))} className="p-1 rounded hover:bg-white/10 cursor-pointer"><ZoomOut className="w-3.5 h-3.5" /></button>
+                <button type="button" onClick={() => fitZoom(activeDoc.width, activeDoc.height)} className="px-1.5 py-0.5 rounded bg-[#1b1b1e] border border-[#3a3a3d] font-mono text-[10px] cursor-pointer">{Math.round(zoom * 100)}%</button>
+                <button type="button" onClick={() => setZoom((z) => Math.min(4, +(z + 0.1).toFixed(2)))} className="p-1 rounded hover:bg-white/10 cursor-pointer"><ZoomIn className="w-3.5 h-3.5" /></button>
+                <button type="button" onClick={() => setShowRulers((v) => !v)} className={"p-1 rounded cursor-pointer " + (showRulers ? "bg-teal-500/20 text-teal-300" : "hover:bg-white/10 text-gray-400")} title="Rulers (Ctrl+R)"><Ruler className="w-3.5 h-3.5" /></button>
+                <button type="button" onClick={() => setShowGrid((v) => !v)} className={"p-1 rounded cursor-pointer " + (showGrid ? "bg-teal-500/20 text-teal-300" : "hover:bg-white/10 text-gray-400")} title="Grid"><Grid className="w-3.5 h-3.5" /></button>
+              </div>
             </div>
-
-            {/* Phải Options Bar */}
-            <div className="flex items-center gap-1 shrink-0">
-              <button
-                type="button"
-                onClick={handleUndo}
-                disabled={activeDoc.historyIndex <= 0}
-                className="p-1 rounded hover:bg-white/10 disabled:opacity-30 cursor-pointer"
-                title="Hoàn tác (Ctrl+Z)"
-              >
-                <Undo2 className="w-3.5 h-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={handleRedo}
-                disabled={activeDoc.historyIndex >= activeDoc.history.length - 1}
-                className="p-1 rounded hover:bg-white/10 disabled:opacity-30 cursor-pointer"
-                title="Làm lại (Ctrl+Y)"
-              >
-                <Redo2 className="w-3.5 h-3.5" />
-              </button>
-              <span className="h-4 w-px bg-[#3c3c40] mx-0.5" />
-              <button
-                type="button"
-                onClick={() => setZoom((z) => Math.max(0.15, +(z - 0.1).toFixed(2)))}
-                className="p-1 rounded hover:bg-white/10 cursor-pointer"
-              >
-                <ZoomOut className="w-3.5 h-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => fitZoom(activeDoc.width, activeDoc.height)}
-                className="px-1.5 py-0.5 rounded bg-[#1b1b1e] border border-[#3a3a3d] font-mono text-[10px] cursor-pointer"
-              >
-                {Math.round(zoom * 100)}%
-              </button>
-              <button
-                type="button"
-                onClick={() => setZoom((z) => Math.min(4, +(z + 0.1).toFixed(2)))}
-                className="p-1 rounded hover:bg-white/10 cursor-pointer"
-              >
-                <ZoomIn className="w-3.5 h-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setShowRulers((v) => !v)}
-                className={
-                  "p-1 rounded cursor-pointer " +
-                  (showRulers ? "bg-teal-500/20 text-teal-300" : "hover:bg-white/10 text-gray-400")
-                }
-                title="Thước đo px"
-              >
-                <Ruler className="w-3.5 h-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setShowGrid((v) => !v)}
-                className={
-                  "p-1 rounded cursor-pointer " +
-                  (showGrid ? "bg-teal-500/20 text-teal-300" : "hover:bg-white/10 text-gray-400")
-                }
-                title="Lưới pixel"
-              >
-                <Grid className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
+          )}
 
           <div
             onDragOver={(e) => e.preventDefault()}
@@ -2286,168 +2272,120 @@ export default function Ps26ProWorkspace({
             }}
             className="flex-1 min-h-0 flex overflow-hidden"
           >
-            {/* ==================== TOOLBOX TRÁI 18 CÔNG CỤ CHUẨN PHOTOSHOP CS6 ==================== */}
-            <aside className="w-[64px] bg-[#252527] border-r border-[#3a3a3d] p-1.5 flex flex-col justify-between shrink-0 overflow-y-auto">
-              <div className="grid grid-cols-2 gap-1">
-                <PsToolBtn active={tool === "move"} title="Move Tool — Di chuyển Layer (V)" onClick={() => setTool("move")}>
-                  <MousePointer2 className="w-3.5 h-3.5" />
-                </PsToolBtn>
-                <PsToolBtn active={tool === "rect-select"} title="Rectangular Marquee — Chọn vùng chữ nhật (M)" onClick={() => setTool("rect-select")}>
-                  <BoxSelect className="w-3.5 h-3.5" />
-                </PsToolBtn>
-                <PsToolBtn active={tool === "ellipse-select"} title="Elliptical Marquee — Chọn vùng Elip (M)" onClick={() => setTool("ellipse-select")}>
-                  <Circle className="w-3.5 h-3.5" />
-                </PsToolBtn>
-                <PsToolBtn active={tool === "lasso"} title="Lasso Tool — Khoanh vùng chọn tự do (L)" onClick={() => setTool("lasso")}>
-                  <Lasso className="w-3.5 h-3.5" />
-                </PsToolBtn>
-                <PsToolBtn active={tool === "wand"} title="Magic Wand — Chọn vùng cùng màu kiến bò (W)" onClick={() => setTool("wand")}>
-                  <Wand2 className="w-3.5 h-3.5 text-teal-300" />
-                </PsToolBtn>
-                <PsToolBtn active={tool === "crop"} title="Crop Tool — Cắt khung ảnh (C)" onClick={() => setTool("crop")}>
-                  <Crop className="w-3.5 h-3.5" />
-                </PsToolBtn>
-                <PsToolBtn active={tool === "eyedropper"} title="Eyedropper — Hút màu thật (I)" onClick={() => setTool("eyedropper")}>
-                  <Pipette className="w-3.5 h-3.5" />
-                </PsToolBtn>
-                <PsToolBtn active={tool === "heal"} title="Spot Healing Brush — Xóa mụn / khuyết điểm (J)" onClick={() => setTool("heal")}>
-                  <Bandage className="w-3.5 h-3.5 text-rose-300" />
-                </PsToolBtn>
-                <PsToolBtn active={tool === "brush"} title="Brush Tool — Cọ vẽ trực tiếp lên pixel (B)" onClick={() => setTool("brush")}>
-                  <Paintbrush className="w-3.5 h-3.5" />
-                </PsToolBtn>
-                <PsToolBtn active={tool === "clone"} title="Clone Stamp — Nhân bản vùng ảnh (Alt+Click lấy mẫu) (S)" onClick={() => setTool("clone")}>
-                  <Stamp className="w-3.5 h-3.5 text-amber-300" />
-                </PsToolBtn>
-                <PsToolBtn active={tool === "eraser"} title="Eraser Tool — Tẩy pixel trực tiếp (E)" onClick={() => setTool("eraser")}>
-                  <Eraser className="w-3.5 h-3.5" />
-                </PsToolBtn>
-                <PsToolBtn active={tool === "gradient"} title="Gradient Tool — Kéo dải chuyển sắc (G)" onClick={() => setTool("gradient")}>
-                  <Blend className="w-3.5 h-3.5 text-sky-300" />
-                </PsToolBtn>
-                <PsToolBtn active={tool === "bucket"} title="Paint Bucket — Đổ màu vùng chọn / cùng màu (K)" onClick={() => setTool("bucket")}>
-                  <PaintBucket className="w-3.5 h-3.5 text-emerald-300" />
-                </PsToolBtn>
-                <PsToolBtn active={tool === "blur"} title="Blur Tool — Làm mờ cục bộ theo đầu cọ (R)" onClick={() => setTool("blur")}>
-                  <Droplet className="w-3.5 h-3.5 text-sky-200" />
-                </PsToolBtn>
-                <PsToolBtn active={tool === "dodge" || tool === "burn"} title="Dodge / Burn — Làm sáng hoặc làm tối cục bộ (O)" onClick={() => setTool(tool === "dodge" ? "burn" : "dodge")}>
-                  <Sun className="w-3.5 h-3.5 text-amber-200" />
-                </PsToolBtn>
-                <PsToolBtn active={tool === "text"} title="Type Tool — Gõ chữ lên ảnh (T)" onClick={() => setTool("text")}>
-                  <Type className="w-3.5 h-3.5" />
-                </PsToolBtn>
-                <PsToolBtn active={tool === "shape"} title="Shape Tool — Vẽ hình chữ nhật / Elip (U)" onClick={() => setTool("shape")}>
-                  <Square className="w-3.5 h-3.5" />
-                </PsToolBtn>
-                <PsToolBtn active={false} title="Mở tệp .PSD / .AI / .PDF / Ảnh (Ctrl+O)" onClick={() => openFileInputRef.current?.click()}>
-                  <FolderOpen className="w-3.5 h-3.5 text-teal-300" />
-                </PsToolBtn>
-                <PsToolBtn active={tool === "hand"} title="Hand Tool (H)" onClick={() => setTool("hand")}>
-                  <Hand className="w-3.5 h-3.5" />
-                </PsToolBtn>
-                <PsToolBtn active={tool === "zoom"} title="Zoom Tool (Z)" onClick={() => setTool("zoom")}>
-                  <ZoomIn className="w-3.5 h-3.5" />
-                </PsToolBtn>
-              </div>
-
-              {/* Ô màu FG / BG chồng chéo kinh điển Photoshop CS6 */}
-              <div className="pt-2 border-t border-[#3a3a3d] flex flex-col items-center gap-1">
-                <div className="relative w-10 h-10">
-                  <input
-                    type="color"
-                    value={bgColor}
-                    onChange={(e) => setBgColor(e.target.value)}
-                    title="Màu Background (nhấn X để đảo)"
-                    className="absolute bottom-0 right-0 w-6 h-6 rounded-xs border border-white/60 cursor-pointer p-0 bg-transparent"
-                  />
-                  <input
-                    type="color"
-                    value={fgColor}
-                    onChange={(e) => setFgColor(e.target.value)}
-                    title="Màu Foreground (nhấn D để đặt Đen/Trắng)"
-                    className="absolute top-0 left-0 w-6 h-6 rounded-xs border-2 border-white cursor-pointer p-0 bg-transparent shadow-md z-10"
-                  />
+            {/* ==================== TOOLBOX TRÁI 1/2 CỘT + PEN + QUICK MASK + SCREEN MODE ==================== */}
+            {showToolsBar && (
+              <aside className={(twoColTools ? "w-[64px]" : "w-[38px]") + " bg-[#262629] border-r border-[#3a3a3f] p-1 flex flex-col justify-between shrink-0 overflow-y-auto transition-all"}>
+                <div className="space-y-1">
                   <button
                     type="button"
-                    onClick={() => {
-                      setFgColor(bgColor);
-                      setBgColor(fgColor);
-                    }}
-                    title="Đảo màu FG/BG (X)"
-                    className="absolute top-0 right-0 text-[10px] text-gray-300 hover:text-white leading-none cursor-pointer"
+                    onClick={() => setTwoColTools((v) => !v)}
+                    title="Chuyển thanh công cụ 1 cột / 2 cột (như Photoshop CS6)"
+                    className="w-full h-4 rounded bg-[#1d1d20] hover:bg-white/10 text-[9px] text-gray-400 flex items-center justify-center cursor-pointer"
                   >
-                    ⇄
+                    <Columns2 className="w-3 h-3" />
                   </button>
+                  <div className={twoColTools ? "grid grid-cols-2 gap-1" : "flex flex-col items-center gap-1"}>
+                    <PsToolBtn active={tool === "move"} title="Move Tool (V)" onClick={() => setTool("move")}><MousePointer2 className="w-3.5 h-3.5" /></PsToolBtn>
+                    <PsToolBtn active={tool === "rect-select"} title="Rectangular Marquee (M)" onClick={() => setTool("rect-select")}><BoxSelect className="w-3.5 h-3.5" /></PsToolBtn>
+                    <PsToolBtn active={tool === "ellipse-select"} title="Elliptical Marquee (M)" onClick={() => setTool("ellipse-select")}><Circle className="w-3.5 h-3.5" /></PsToolBtn>
+                    <PsToolBtn active={tool === "lasso"} title="Lasso Tool (L)" onClick={() => setTool("lasso")}><Lasso className="w-3.5 h-3.5" /></PsToolBtn>
+                    <PsToolBtn active={tool === "wand"} title="Magic Wand (W)" onClick={() => setTool("wand")}><Wand2 className="w-3.5 h-3.5 text-teal-300" /></PsToolBtn>
+                    <PsToolBtn active={tool === "crop"} title="Crop Tool (C)" onClick={() => setTool("crop")}><Crop className="w-3.5 h-3.5" /></PsToolBtn>
+                    <PsToolBtn active={tool === "eyedropper"} title="Eyedropper (I)" onClick={() => setTool("eyedropper")}><Pipette className="w-3.5 h-3.5" /></PsToolBtn>
+                    <PsToolBtn active={tool === "heal"} title="Spot Healing Brush (J)" onClick={() => setTool("heal")}><Bandage className="w-3.5 h-3.5 text-rose-300" /></PsToolBtn>
+                    <PsToolBtn active={tool === "brush"} title="Brush Tool (B)" onClick={() => setTool("brush")}><Paintbrush className="w-3.5 h-3.5" /></PsToolBtn>
+                    <PsToolBtn active={tool === "clone"} title="Clone Stamp (Alt+Click nguồn) (S)" onClick={() => setTool("clone")}><Stamp className="w-3.5 h-3.5 text-amber-300" /></PsToolBtn>
+                    <PsToolBtn active={tool === "eraser"} title="Eraser Tool (E)" onClick={() => setTool("eraser")}><Eraser className="w-3.5 h-3.5" /></PsToolBtn>
+                    <PsToolBtn active={tool === "gradient"} title="Gradient Tool (G)" onClick={() => setTool("gradient")}><Blend className="w-3.5 h-3.5 text-sky-300" /></PsToolBtn>
+                    <PsToolBtn active={tool === "bucket"} title="Paint Bucket (K)" onClick={() => setTool("bucket")}><PaintBucket className="w-3.5 h-3.5 text-emerald-300" /></PsToolBtn>
+                    <PsToolBtn active={tool === "blur"} title="Blur cục bộ (R)" onClick={() => setTool("blur")}><Droplet className="w-3.5 h-3.5 text-sky-200" /></PsToolBtn>
+                    <PsToolBtn active={tool === "dodge" || tool === "burn"} title="Dodge / Burn (O)" onClick={() => setTool(tool === "dodge" ? "burn" : "dodge")}><Sun className="w-3.5 h-3.5 text-amber-200" /></PsToolBtn>
+                    <PsToolBtn active={tool === "pen"} title="Pen Tool — Vẽ Path (P)" onClick={() => setTool("pen")}><PenTool className="w-3.5 h-3.5 text-amber-300" /></PsToolBtn>
+                    <PsToolBtn active={tool === "text"} title="Type Tool (T)" onClick={() => setTool("text")}><Type className="w-3.5 h-3.5" /></PsToolBtn>
+                    <PsToolBtn active={tool === "shape"} title="Shape Tool (U)" onClick={() => setTool("shape")}><Square className="w-3.5 h-3.5" /></PsToolBtn>
+                    <PsToolBtn active={tool === "hand"} title="Hand Tool (H)" onClick={() => setTool("hand")}><Hand className="w-3.5 h-3.5" /></PsToolBtn>
+                    <PsToolBtn active={tool === "zoom"} title="Zoom Tool (Z)" onClick={() => setTool("zoom")}><ZoomIn className="w-3.5 h-3.5" /></PsToolBtn>
+                    <PsToolBtn active={false} title="Mở tệp (Ctrl+O)" onClick={() => openFileInputRef.current?.click()}><FolderOpen className="w-3.5 h-3.5 text-teal-300" /></PsToolBtn>
+                  </div>
                 </div>
-                <span className="text-[9px] font-mono text-gray-400">FG/BG</span>
-              </div>
-            </aside>
 
-            {/* ==================== DOCUMENT TABS + RULERS + CANVAS PIXEL ==================== */}
-            <main className="flex-1 min-w-0 flex flex-col bg-[#19191c] overflow-hidden">
-              {/* Document Tabs */}
-              <div className="h-7 bg-[#202024] border-b border-[#3a3a3d] flex items-center px-1 gap-1 shrink-0 overflow-x-auto">
-                {docs.map((d) => {
-                  const isAct = d.id === activeDoc.id;
-                  return (
-                    <div
-                      key={d.id}
-                      onClick={() => {
-                        setActiveDocId(d.id);
-                        setDragBox(null);
-                      }}
-                      className={
-                        "h-6 px-2.5 rounded-t flex items-center gap-2 text-[11px] border-t border-x cursor-pointer shrink-0 max-w-[230px] " +
-                        (isAct
-                          ? "bg-[#2c2c30] border-teal-400/70 text-white font-bold"
-                          : "bg-[#1a1a1d] border-transparent text-gray-400 hover:text-gray-200")
-                      }
+                {/* FG/BG + Quick Mask (Q) + Screen Mode y hệt đáy Toolbox Ảnh 1 CS6 */}
+                <div className="pt-2 border-t border-[#3a3a3f] flex flex-col items-center gap-1.5">
+                  <div className="relative w-9 h-9">
+                    <input type="color" value={bgColor} onChange={(e) => setBgColor(e.target.value)} title="Background Color (X đảo)" className="absolute bottom-0 right-0 w-5 h-5 border border-white/60 p-0 bg-transparent cursor-pointer" />
+                    <input type="color" value={fgColor} onChange={(e) => setFgColor(e.target.value)} title="Foreground Color (D mặc định)" className="absolute top-0 left-0 w-5 h-5 border-2 border-white p-0 bg-transparent cursor-pointer z-10 shadow" />
+                    <button type="button" onClick={() => { setFgColor(bgColor); setBgColor(fgColor); }} title="Đảo màu (X)" className="absolute top-0 right-0 text-[9px] text-gray-300 leading-none cursor-pointer">⇄</button>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => setQuickMaskMode((v) => !v)}
+                      title="Edit in Quick Mask Mode (Q)"
+                      className={"p-1 rounded cursor-pointer " + (quickMaskMode ? "bg-rose-500 text-white" : "hover:bg-white/10 text-gray-300")}
                     >
-                      <span className="truncate">
-                        {d.title}.psd @ {Math.round(zoom * 100)}% (RGB/8)
-                      </span>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          const rem = docs.filter((x) => x.id !== d.id);
-                          setDocs(rem);
-                          if (activeDoc.id === d.id) {
-                            setActiveDocId(rem[0]?.id ?? null);
-                            if (rem.length === 0) setShowWelcome(true);
-                          }
-                        }}
-                        className="hover:text-rose-400 cursor-pointer"
-                      >
-                        <X className="w-3 h-3" />
-                      </button>
-                    </div>
-                  );
-                })}
-                <button
-                  type="button"
-                  onClick={() => setShowNewModal(true)}
-                  className="w-6 h-6 rounded hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center cursor-pointer"
-                  title="Tạo tab dự án mới"
-                >
+                      <CircleDot className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!document.fullscreenElement) void document.documentElement.requestFullscreen?.();
+                        else void document.exitFullscreen?.();
+                      }}
+                      title="Change Screen Mode (Toàn màn hình)"
+                      className="p-1 rounded hover:bg-white/10 text-gray-300 cursor-pointer"
+                    >
+                      <Maximize2 className="w-3 h-3" />
+                    </button>
+                  </div>
+                </div>
+              </aside>
+            )}
+
+            {/* ==================== DOCUMENT TABS + RULERS + CANVAS PIXEL + GUIDES ==================== */}
+            <main className="flex-1 min-w-0 flex flex-col bg-[#19191c] overflow-hidden">
+              <div className="h-7 bg-[#202024] border-b border-[#3a3a3f] flex items-center px-1 gap-1 shrink-0 overflow-x-auto">
+                {docs.map((d) => (
+                  <div
+                    key={d.id}
+                    onClick={() => { setActiveDocId(d.id); setDragBox(null); }}
+                    className={
+                      "h-6 px-2.5 rounded-t flex items-center gap-2 text-[11px] border-t border-x cursor-pointer shrink-0 max-w-[230px] " +
+                      (d.id === activeDoc.id
+                        ? "bg-[#2e2e32] border-teal-400/70 text-white font-bold"
+                        : "bg-[#1a1a1d] border-transparent text-gray-400 hover:text-gray-200")
+                    }
+                  >
+                    <span className="truncate">
+                      {d.title}.psd @ {Math.round(zoom * 100)}% (RGB/8)
+                    </span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        const rem = docs.filter((x) => x.id !== d.id);
+                        setDocs(rem);
+                        if (activeDoc.id === d.id) {
+                          setActiveDocId(rem[0]?.id ?? null);
+                          if (rem.length === 0) setShowWelcome(true);
+                        }
+                      }}
+                      className="hover:text-rose-400 cursor-pointer"
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                  </div>
+                ))}
+                <button type="button" onClick={() => setActiveModal("new")} className="w-6 h-6 rounded hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center cursor-pointer" title="New Document (Ctrl+N)">
                   <Plus className="w-3.5 h-3.5" />
                 </button>
               </div>
 
-              {/* Rulers + Viewport Canvas */}
               <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
                 {showRulers && (
-                  <div className="h-5 bg-[#232327] border-b border-[#3a3a3d] pl-5 flex items-end overflow-hidden text-[9px] font-mono text-gray-400 shrink-0">
+                  <div className="h-5 bg-[#232327] border-b border-[#3a3a3f] pl-5 flex items-end overflow-hidden text-[9px] font-mono text-gray-400 shrink-0">
                     <div className="flex items-end">
                       {rulerX.map((tk) => (
-                        <div
-                          key={tk}
-                          style={{ width: Math.max(24, Math.round(100 * zoom)) }}
-                          className="border-l border-gray-500/70 pl-0.5 leading-none pb-0.5 shrink-0"
-                        >
-                          {tk}
-                        </div>
+                        <div key={tk} style={{ width: Math.max(24, Math.round(100 * zoom)) }} className="border-l border-gray-500/70 pl-0.5 leading-none pb-0.5 shrink-0">{tk}</div>
                       ))}
                     </div>
                   </div>
@@ -2455,15 +2393,9 @@ export default function Ps26ProWorkspace({
 
                 <div className="flex-1 min-h-0 flex overflow-hidden">
                   {showRulers && (
-                    <div className="w-5 bg-[#232327] border-r border-[#3a3a3d] overflow-hidden text-[8px] font-mono text-gray-400 shrink-0">
+                    <div className="w-5 bg-[#232327] border-r border-[#3a3a3f] overflow-hidden text-[8px] font-mono text-gray-400 shrink-0">
                       {rulerY.map((tk) => (
-                        <div
-                          key={tk}
-                          style={{ height: Math.max(24, Math.round(100 * zoom)) }}
-                          className="border-t border-gray-500/70 pt-0.5 text-center leading-none"
-                        >
-                          {tk}
-                        </div>
+                        <div key={tk} style={{ height: Math.max(24, Math.round(100 * zoom)) }} className="border-t border-gray-500/70 pt-0.5 text-center leading-none">{tk}</div>
                       ))}
                     </div>
                   )}
@@ -2475,59 +2407,65 @@ export default function Ps26ProWorkspace({
                     className="flex-1 overflow-auto flex items-center justify-center p-8"
                   >
                     <div
-                      style={{
-                        width: Math.round(activeDoc.width * zoom),
-                        height: Math.round(activeDoc.height * zoom),
-                      }}
+                      style={{ width: Math.round(activeDoc.width * zoom), height: Math.round(activeDoc.height * zoom) }}
                       className={
                         "relative shrink-0 shadow-[0_20px_60px_rgba(0,0,0,0.8)] ring-1 ring-white/20 " +
-                        (tool === "move"
-                          ? "cursor-move"
-                          : tool === "zoom"
-                            ? "cursor-zoom-in"
-                            : tool === "hand"
-                              ? "cursor-grab"
-                              : tool === "text"
-                                ? "cursor-text"
-                                : "cursor-crosshair")
+                        (tool === "move" ? "cursor-move" : tool === "zoom" ? "cursor-zoom-in" : tool === "hand" ? "cursor-grab" : tool === "text" ? "cursor-text" : "cursor-crosshair")
                       }
                     >
                       <canvas
                         ref={displayCanvasRef}
                         width={activeDoc.width}
                         height={activeDoc.height}
-                        style={{
-                          width: Math.round(activeDoc.width * zoom),
-                          height: Math.round(activeDoc.height * zoom),
-                        }}
+                        style={{ width: Math.round(activeDoc.width * zoom), height: Math.round(activeDoc.height * zoom) }}
                         className="block pointer-events-none"
                       />
-
-                      {/* Lớp phủ Kiến bò Marching Ants cho vùng chọn */}
                       <canvas
                         ref={antsCanvasRef}
                         width={activeDoc.width}
                         height={activeDoc.height}
-                        style={{
-                          width: Math.round(activeDoc.width * zoom),
-                          height: Math.round(activeDoc.height * zoom),
-                        }}
+                        style={{ width: Math.round(activeDoc.width * zoom), height: Math.round(activeDoc.height * zoom) }}
                         className="pointer-events-none absolute inset-0 z-20"
                       />
 
-                      {/* Lưới pixel */}
                       {showGrid && (
                         <div
                           className="pointer-events-none absolute inset-0 opacity-30 z-10"
                           style={{
-                            backgroundImage:
-                              "linear-gradient(to right, rgba(45,212,191,0.5) 1px, transparent 1px), linear-gradient(to bottom, rgba(45,212,191,0.5) 1px, transparent 1px)",
+                            backgroundImage: "linear-gradient(to right, rgba(45,212,191,0.5) 1px, transparent 1px), linear-gradient(to bottom, rgba(45,212,191,0.5) 1px, transparent 1px)",
                             backgroundSize: `${Math.max(16, Math.round(64 * zoom))}px ${Math.max(16, Math.round(64 * zoom))}px`,
                           }}
                         />
                       )}
 
-                      {/* Khung kéo tạm cho Marquee / Crop / Shape */}
+                      {/* Đường gióng Guides xanh cyan chuẩn Photoshop CS6 */}
+                      {showGuides &&
+                        (activeDoc.guides ?? []).map((g) =>
+                          g.orientation === "v" ? (
+                            <div
+                              key={g.id}
+                              style={{ left: g.position * zoom }}
+                              className="pointer-events-none absolute top-0 bottom-0 w-px bg-cyan-400/90 z-25"
+                            />
+                          ) : (
+                            <div
+                              key={g.id}
+                              style={{ top: g.position * zoom }}
+                              className="pointer-events-none absolute left-0 right-0 h-px bg-cyan-400/90 z-25"
+                            />
+                          )
+                        )}
+
+                      {/* Đường Pen Path đang vẽ */}
+                      {penDraftPts.length > 0 && (
+                        <svg viewBox={`0 0 ${activeDoc.width} ${activeDoc.height}`} className="pointer-events-none absolute inset-0 w-full h-full z-30">
+                          <polyline points={penDraftPts.map((p) => `${p.x},${p.y}`).join(" ")} fill="none" stroke="#38bdf8" strokeWidth={2.5 / zoom} />
+                          {penDraftPts.map((p, idx) => (
+                            <rect key={idx} x={p.x - 4 / zoom} y={p.y - 4 / zoom} width={8 / zoom} height={8 / zoom} fill="#ffffff" stroke="#0284c7" strokeWidth={1.5 / zoom} />
+                          ))}
+                        </svg>
+                      )}
+
                       {dragBox && dragBox.w > 2 && dragBox.h > 2 && (
                         <div
                           style={{
@@ -2535,124 +2473,59 @@ export default function Ps26ProWorkspace({
                             top: dragBox.y * zoom,
                             width: dragBox.w * zoom,
                             height: dragBox.h * zoom,
-                            borderRadius:
-                              tool === "ellipse-select" ||
-                              (tool === "shape" && shapeKind === "ellipse")
-                                ? "9999px"
-                                : undefined,
+                            borderRadius: tool === "ellipse-select" || (tool === "shape" && shapeKind === "ellipse") ? "9999px" : undefined,
                           }}
-                          className={
-                            "pointer-events-none absolute border-2 border-dashed border-white z-30 " +
-                            (tool === "crop"
-                              ? "shadow-[0_0_0_9999px_rgba(0,0,0,0.45)]"
-                              : "bg-teal-400/15")
-                          }
+                          className={"pointer-events-none absolute border-2 border-dashed border-white z-30 " + (tool === "crop" ? "shadow-[0_0_0_9999px_rgba(0,0,0,0.45)]" : "bg-teal-400/15")}
                         />
                       )}
 
-                      {/* Đường khoanh Lasso đang vẽ */}
                       {lassoPts.length > 1 && (
-                        <svg
-                          viewBox={`0 0 ${activeDoc.width} ${activeDoc.height}`}
-                          className="pointer-events-none absolute inset-0 w-full h-full z-30"
-                        >
-                          <polyline
-                            points={lassoPts.map((p) => `${p.x},${p.y}`).join(" ")}
-                            fill="rgba(45,212,191,0.15)"
-                            stroke="#ffffff"
-                            strokeWidth={2 / zoom}
-                            strokeDasharray={`${6 / zoom} ${4 / zoom}`}
-                          />
+                        <svg viewBox={`0 0 ${activeDoc.width} ${activeDoc.height}`} className="pointer-events-none absolute inset-0 w-full h-full z-30">
+                          <polyline points={lassoPts.map((p) => `${p.x},${p.y}`).join(" ")} fill="rgba(45,212,191,0.15)" stroke="#ffffff" strokeWidth={2 / zoom} strokeDasharray={`${6 / zoom} ${4 / zoom}`} />
                         </svg>
                       )}
 
-                      {/* Đường kéo Gradient */}
                       {gradLine && (
-                        <svg
-                          viewBox={`0 0 ${activeDoc.width} ${activeDoc.height}`}
-                          className="pointer-events-none absolute inset-0 w-full h-full z-30"
-                        >
-                          <line
-                            x1={gradLine.x1}
-                            y1={gradLine.y1}
-                            x2={gradLine.x2}
-                            y2={gradLine.y2}
-                            stroke="#ffffff"
-                            strokeWidth={2.5 / zoom}
-                          />
+                        <svg viewBox={`0 0 ${activeDoc.width} ${activeDoc.height}`} className="pointer-events-none absolute inset-0 w-full h-full z-30">
+                          <line x1={gradLine.x1} y1={gradLine.y1} x2={gradLine.x2} y2={gradLine.y2} stroke="#ffffff" strokeWidth={2.5 / zoom} />
                           <circle cx={gradLine.x1} cy={gradLine.y1} r={5 / zoom} fill={fgColor} stroke="#fff" strokeWidth={1.5 / zoom} />
                           <circle cx={gradLine.x2} cy={gradLine.y2} r={5 / zoom} fill={bgColor} stroke="#fff" strokeWidth={1.5 / zoom} />
                         </svg>
                       )}
 
-                      {/* Dấu + điểm lấy mẫu nguồn Clone Stamp */}
                       {tool === "clone" && cloneSource && (
-                        <div
-                          style={{
-                            left: cloneSource.x * zoom - 8,
-                            top: cloneSource.y * zoom - 8,
-                          }}
-                          className="pointer-events-none absolute w-4 h-4 rounded-full border border-amber-300 flex items-center justify-center text-[10px] font-black text-amber-300 z-30"
-                        >
-                          +
-                        </div>
+                        <div style={{ left: cloneSource.x * zoom - 8, top: cloneSource.y * zoom - 8 }} className="pointer-events-none absolute w-4 h-4 rounded-full border border-amber-300 flex items-center justify-center text-[10px] font-black text-amber-300 z-30">+</div>
                       )}
 
-                      {/* Vòng tròn hiển thị kích thước đầu cọ thực tế */}
-                      {cursorDocPt &&
-                        (tool === "brush" ||
-                          tool === "eraser" ||
-                          tool === "clone" ||
-                          tool === "heal" ||
-                          tool === "blur" ||
-                          tool === "dodge" ||
-                          tool === "burn") && (
-                          <div
-                            style={{
-                              left: (cursorDocPt.x - brushSize / 2) * zoom,
-                              top: (cursorDocPt.y - brushSize / 2) * zoom,
-                              width: Math.max(4, brushSize * zoom),
-                              height: Math.max(4, brushSize * zoom),
-                            }}
-                            className="pointer-events-none absolute rounded-full border border-white/90 shadow-[0_0_0_1px_rgba(0,0,0,0.65)] z-30"
-                          />
-                        )}
+                      {cursorDocPt && ["brush", "eraser", "clone", "heal", "blur", "dodge", "burn"].includes(tool) && (
+                        <div
+                          style={{
+                            left: (cursorDocPt.x - brushSize / 2) * zoom,
+                            top: (cursorDocPt.y - brushSize / 2) * zoom,
+                            width: Math.max(4, brushSize * zoom),
+                            height: Math.max(4, brushSize * zoom),
+                          }}
+                          className="pointer-events-none absolute rounded-full border border-white/90 shadow-[0_0_0_1px_rgba(0,0,0,0.65)] z-30"
+                        />
+                      )}
 
-                      {/* Ô gõ chữ trực tiếp trên ảnh khi dùng Type Tool (T) */}
                       {textInputPos && (
                         <div
                           onPointerDown={(e) => e.stopPropagation()}
-                          style={{
-                            left: Math.max(8, textInputPos.x * zoom),
-                            top: Math.max(8, textInputPos.y * zoom),
-                          }}
+                          style={{ left: Math.max(8, textInputPos.x * zoom), top: Math.max(8, textInputPos.y * zoom) }}
                           className="absolute z-40 bg-[#1e1e22]/95 border border-teal-400 rounded-lg p-2 shadow-2xl flex flex-col gap-1.5 min-w-[200px]"
                         >
                           <textarea
                             autoFocus
                             rows={2}
                             value={textInputPos.value}
-                            onChange={(e) =>
-                              setTextInputPos({ ...textInputPos, value: e.target.value })
-                            }
+                            onChange={(e) => setTextInputPos({ ...textInputPos, value: e.target.value })}
                             placeholder="Nhập chữ muốn đặt lên ảnh..."
                             className="bg-black/40 border border-white/15 rounded px-2 py-1 text-xs text-white focus:outline-none"
                           />
                           <div className="flex justify-end gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() => setTextInputPos(null)}
-                              className="px-2 py-0.5 rounded bg-[#35353a] text-[10px] text-gray-300 cursor-pointer"
-                            >
-                              Hủy
-                            </button>
-                            <button
-                              type="button"
-                              onClick={handleCommitInlineText}
-                              className="px-2.5 py-0.5 rounded bg-teal-500 text-slate-950 font-bold text-[10px] cursor-pointer"
-                            >
-                              Đặt chữ
-                            </button>
+                            <button type="button" onClick={() => setTextInputPos(null)} className="px-2 py-0.5 rounded bg-[#35353a] text-[10px] text-gray-300 cursor-pointer">Hủy</button>
+                            <button type="button" onClick={handleCommitInlineText} className="px-2.5 py-0.5 rounded bg-teal-500 text-slate-950 font-bold text-[10px] cursor-pointer">Đặt chữ</button>
                           </div>
                         </div>
                       )}
@@ -2661,99 +2534,106 @@ export default function Ps26ProWorkspace({
                 </div>
               </div>
 
-              {/* Thanh trạng thái đáy chuẩn Photoshop CS6 */}
-              <div className="h-6 bg-[#252527] border-t border-[#3a3a3d] px-3 flex items-center justify-between text-[10px] text-gray-400 shrink-0">
+              <div className="h-6 bg-[#252527] border-t border-[#3a3a3f] px-3 flex items-center justify-between text-[10px] text-gray-400 shrink-0">
                 <span className="truncate">{busyMsg ?? statusMsg}</span>
                 <span className="shrink-0 font-mono text-gray-300">
-                  {Math.round(zoom * 100)}% • {activeDoc.width} × {activeDoc.height} px • RGB/8 •{" "}
-                  {activeDoc.layers.length} lớp
+                  {Math.round(zoom * 100)}% • {activeDoc.width}×{activeDoc.height} px • RGB/8 • {activeDoc.layers.length} lớp
+                  {quickMaskMode ? " • [QUICK MASK]" : ""}
                   {activeDoc.editingMask ? " • [LAYER MASK]" : ""}
                 </span>
               </div>
             </main>
 
-            {/* ==================== CỘT PHẢI: HISTOGRAM · COLOR · HISTORY · LAYERS ==================== */}
-            <Ps26RightSidebar
-              doc={activeDoc}
-              activeLayer={activeLayer}
-              histogram={histogram}
-              renderTick={renderTick}
-              fgColor={fgColor}
-              bgColor={bgColor}
-              removingBg={removingBg}
-              onChangeFgColor={setFgColor}
-              onChangeBgColor={setBgColor}
-              onSelectLayer={(id, editMask = false) =>
-                updateActiveDoc((d) => ({ ...d, activeLayerId: id, editingMask: editMask }))
-              }
-              onUpdateLayerMeta={(id, patch, histLabel) => {
-                updateActiveDoc((d) => {
-                  const nextDoc = {
-                    ...d,
-                    layers: d.layers.map((l) => (l.id === id ? { ...l, ...patch } : l)),
-                  };
-                  return histLabel ? pushHistory(nextDoc, histLabel) : nextDoc;
-                });
-                setRenderTick((t) => t + 1);
-              }}
-              onAddNewLayer={handleAddNewLayer}
-              onDuplicateLayer={handleDuplicateLayer}
-              onDeleteLayer={handleDeleteLayer}
-              onMergeDown={handleMergeDown}
-              onMoveLayer={(id, dir) => {
-                updateActiveDoc((d) => {
-                  const idx = d.layers.findIndex((l) => l.id === id);
-                  if (idx < 0) return d;
-                  const tgt = dir === "up" ? idx + 1 : idx - 1;
-                  if (tgt < 0 || tgt >= d.layers.length) return d;
-                  const arr = [...d.layers];
-                  const a = arr[idx]!;
-                  const b = arr[tgt]!;
-                  arr[idx] = b;
-                  arr[tgt] = a;
-                  return pushHistory(
-                    { ...d, layers: arr },
-                    dir === "up" ? "Đưa lớp lên trên" : "Đưa lớp xuống dưới"
-                  );
-                });
-                setRenderTick((t) => t + 1);
-              }}
-              onToggleLayerMask={handleToggleLayerMask}
-              onOpenAdjustModal={handleOpenAdjustModal}
-              onAiRemoveBg={() => void handleAiRemoveBg()}
-              onRestoreHistory={(idx) => void handleRestoreHistory(idx)}
-            />
+            {/* ==================== CỘT PHẢI 3 NHÓM TAB CHUẨN ẢNH 1 PHOTOSHOP CS6 ==================== */}
+            {showRightSidebar && (
+              <Ps26RightSidebar
+                doc={activeDoc}
+                activeLayer={activeLayer}
+                histogram={histogram}
+                cursorInfo={cursorInfo}
+                renderTick={renderTick}
+                fgColor={fgColor}
+                bgColor={bgColor}
+                removingBg={removingBg}
+                onChangeFgColor={setFgColor}
+                onChangeBgColor={setBgColor}
+                onSelectLayer={(id, editMask = false) =>
+                  updateActiveDoc((d) => ({ ...d, activeLayerId: id, editingMask: editMask }))
+                }
+                onUpdateLayerMeta={(id, patch, histLabel) => {
+                  updateActiveDoc((d) => {
+                    const nextDoc = {
+                      ...d,
+                      layers: d.layers.map((l) => (l.id === id ? { ...l, ...patch } : l)),
+                    };
+                    return histLabel ? pushHistory(nextDoc, histLabel) : nextDoc;
+                  });
+                  setRenderTick((t) => t + 1);
+                }}
+                onAddNewLayer={() => handleAddNewLayer()}
+                onDuplicateLayer={handleDuplicateLayer}
+                onDeleteLayer={handleDeleteLayer}
+                onMergeDown={handleMergeDown}
+                onMoveLayer={(id, dir) => {
+                  updateActiveDoc((d) => {
+                    const idx = d.layers.findIndex((l) => l.id === id);
+                    if (idx < 0) return d;
+                    const tgt = dir === "up" ? idx + 1 : idx - 1;
+                    if (tgt < 0 || tgt >= d.layers.length) return d;
+                    const arr = [...d.layers];
+                    const a = arr[idx]!;
+                    const b = arr[tgt]!;
+                    arr[idx] = b;
+                    arr[tgt] = a;
+                    return pushHistory({ ...d, layers: arr }, dir === "up" ? "Đưa lớp lên" : "Đưa lớp xuống");
+                  });
+                  setRenderTick((t) => t + 1);
+                }}
+                onToggleLayerMask={() => handleToggleLayerMask()}
+                onOpenAdjustModal={handleOpenAdjustModal}
+                onQuickFilter={handleRunFilter}
+                onAiRemoveBg={() => void handleAiRemoveBg()}
+                onRestoreHistory={(idx) => void handleRestoreHistory(idx)}
+                onToggleChannel={(ch) => {
+                  updateActiveDoc((d) => {
+                    const cur: Ps26ChannelFlags = d.channels ?? { r: true, g: true, b: true };
+                    if (ch === "rgb") {
+                      return { ...d, channels: { r: true, g: true, b: true } };
+                    }
+                    return { ...d, channels: { ...cur, [ch]: !cur[ch] } };
+                  });
+                  setRenderTick((t) => t + 1);
+                }}
+                onPathAction={handlePathAction}
+              />
+            )}
           </div>
         </>
       )}
 
-      {/* ==================== MODAL CHỈNH MÀU LIVE PREVIEW (LEVELS / HUE / COLOR BALANCE) ==================== */}
+      {/* ==================== MODAL CHỈNH MÀU LIVE PREVIEW ==================== */}
       {adjustModalOpen && (
         <div className="fixed right-80 top-20 z-50 w-80 rounded-xl bg-[#252529] border border-teal-400/50 shadow-2xl overflow-hidden text-xs">
-          <div className="px-4 py-2.5 bg-[#1e1e21] border-b border-[#3a3a3d] flex items-center justify-between">
+          <div className="px-4 py-2.5 bg-[#1e1e21] border-b border-[#3a3a3f] flex items-center justify-between">
             <span className="font-extrabold text-white inline-flex items-center gap-1.5">
               <SlidersHorizontal className="w-3.5 h-3.5 text-teal-400" />
-              <span>Chỉnh màu &amp; Levels (Xem trước trực tiếp)</span>
+              <span>Adjustments — Live Preview</span>
             </span>
-            <button
-              type="button"
-              onClick={handleCancelAdjustments}
-              className="text-gray-400 hover:text-white cursor-pointer"
-            >
+            <button type="button" onClick={handleCancelAdjustments} className="text-gray-400 hover:text-white cursor-pointer">
               <X className="w-4 h-4" />
             </button>
           </div>
           <div className="p-4 space-y-2.5 text-[11px]">
             {(
               [
-                { k: "brightness", lbl: "Độ sáng (Brightness)", min: -80, max: 80, step: 1 },
-                { k: "contrast", lbl: "Tương phản (Contrast)", min: -80, max: 80, step: 1 },
-                { k: "gamma", lbl: "Levels Gamma (Midtones)", min: 0.4, max: 2.2, step: 0.05 },
-                { k: "saturation", lbl: "Bão hòa (Saturation)", min: -100, max: 100, step: 1 },
-                { k: "hue", lbl: "Tông màu (Hue)", min: -180, max: 180, step: 2 },
-                { k: "redShift", lbl: "Cân bằng Đỏ (Red)", min: -50, max: 50, step: 1 },
-                { k: "greenShift", lbl: "Cân bằng Lục (Green)", min: -50, max: 50, step: 1 },
-                { k: "blueShift", lbl: "Cân bằng Lam (Blue)", min: -50, max: 50, step: 1 },
+                { k: "brightness", lbl: "Brightness (Sáng)", min: -80, max: 80, step: 1 },
+                { k: "contrast", lbl: "Contrast (Tương phản)", min: -80, max: 80, step: 1 },
+                { k: "gamma", lbl: "Levels Gamma", min: 0.4, max: 2.2, step: 0.05 },
+                { k: "saturation", lbl: "Saturation (Bão hòa)", min: -100, max: 100, step: 1 },
+                { k: "hue", lbl: "Hue (Tông màu)", min: -180, max: 180, step: 2 },
+                { k: "redShift", lbl: "Color Balance: Red", min: -50, max: 50, step: 1 },
+                { k: "greenShift", lbl: "Color Balance: Green", min: -50, max: 50, step: 1 },
+                { k: "blueShift", lbl: "Color Balance: Blue", min: -50, max: 50, step: 1 },
               ] as const
             ).map((s) => (
               <label key={s.k} className="block space-y-0.5">
@@ -2761,174 +2641,86 @@ export default function Ps26ProWorkspace({
                   <span>{s.lbl}</span>
                   <span className="font-mono text-teal-300">{adjustParams[s.k]}</span>
                 </div>
-                <input
-                  type="range"
-                  min={s.min}
-                  max={s.max}
-                  step={s.step}
-                  value={adjustParams[s.k]}
-                  onChange={(e) =>
-                    handleAdjustParamChange({ [s.k]: Number(e.target.value) })
-                  }
-                  className="w-full accent-teal-400"
-                />
+                <input type="range" min={s.min} max={s.max} step={s.step} value={adjustParams[s.k]} onChange={(e) => handleAdjustParamChange({ [s.k]: Number(e.target.value) })} className="w-full accent-teal-400" />
               </label>
             ))}
-
-            <div className="flex items-center justify-between pt-2 border-t border-[#3a3a3d]">
-              <button
-                type="button"
-                onClick={() => handleAdjustParamChange(DEFAULT_ADJUST_PARAMS)}
-                className="text-[10px] text-gray-400 hover:text-white underline cursor-pointer"
-              >
-                Đặt lại 0
-              </button>
+            <div className="flex items-center justify-between pt-2 border-t border-[#3a3a3f]">
+              <button type="button" onClick={() => handleAdjustParamChange(DEFAULT_ADJUST_PARAMS)} className="text-[10px] text-gray-400 hover:text-white underline cursor-pointer">Reset</button>
               <div className="flex gap-1.5">
-                <button
-                  type="button"
-                  onClick={handleCancelAdjustments}
-                  className="rounded bg-[#38383d] hover:bg-[#48484f] px-3 py-1 font-bold text-gray-200 cursor-pointer"
-                >
-                  Hủy
-                </button>
-                <button
-                  type="button"
-                  onClick={handleCommitAdjustments}
-                  className="rounded bg-teal-500 hover:bg-teal-400 px-3.5 py-1 font-extrabold text-slate-950 cursor-pointer"
-                >
-                  Áp dụng
-                </button>
+                <button type="button" onClick={handleCancelAdjustments} className="rounded bg-[#38383d] px-3 py-1 font-bold text-gray-200 cursor-pointer">Hủy</button>
+                <button type="button" onClick={handleCommitAdjustments} className="rounded bg-teal-500 px-3.5 py-1 font-extrabold text-slate-950 cursor-pointer">OK</button>
               </div>
             </div>
           </div>
         </div>
       )}
 
-      {/* ==================== MODAL TẠO DỰ ÁN MỚI ==================== */}
-      {showNewModal && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-[#252528] border border-[#45454a] shadow-2xl overflow-hidden text-xs">
-            <div className="px-5 py-3 border-b border-[#3a3a3d] flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="w-5 h-5 rounded bg-gradient-to-br from-teal-500 to-sky-500 text-white font-black text-[10px] flex items-center justify-center">
-                  S
-                </span>
-                <h2 className="font-extrabold text-sm text-white">
-                  Dự án mới — Photosop 26 pro
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowNewModal(false)}
-                className="p-1 rounded-full hover:bg-white/10 text-gray-400 hover:text-white cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="p-5 space-y-4">
-              <div>
-                <label className="block text-[11px] font-bold text-gray-300 mb-1">
-                  Tên tệp ảnh
-                </label>
-                <input
-                  type="text"
-                  value={newTitle}
-                  onChange={(e) => setNewTitle(e.target.value)}
-                  className="w-full rounded-lg bg-[#1c1c1f] border border-[#3a3a3d] px-3 py-2 text-white focus:outline-none focus:border-teal-400"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
-                {ARTBOARD_PRESETS.map((ap) => (
-                  <button
-                    key={ap.id}
-                    type="button"
-                    onClick={() => {
-                      setNewW(ap.width);
-                      setNewH(ap.height);
-                    }}
-                    className={
-                      "rounded-lg border px-2.5 py-1.5 text-left transition cursor-pointer " +
-                      (newW === ap.width && newH === ap.height
-                        ? "border-teal-400 bg-teal-500/15 text-white font-bold"
-                        : "border-[#3a3a3d] bg-[#1c1c1f] text-gray-300 hover:border-gray-500")
-                    }
-                  >
-                    <div className="truncate text-[11px]">{ap.label}</div>
-                    <div className="text-[10px] font-mono text-gray-400">
-                      {ap.width}×{ap.height}
-                    </div>
-                  </button>
-                ))}
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <label className="block">
-                  <span className="text-[11px] font-bold text-gray-300">Rộng (px)</span>
-                  <input
-                    type="number"
-                    min={64}
-                    max={4096}
-                    value={newW}
-                    onChange={(e) => setNewW(Number(e.target.value) || 1280)}
-                    className="mt-1 w-full rounded-lg bg-[#1c1c1f] border border-[#3a3a3d] px-3 py-1.5 text-white font-mono"
-                  />
-                </label>
-                <label className="block">
-                  <span className="text-[11px] font-bold text-gray-300">Cao (px)</span>
-                  <input
-                    type="number"
-                    min={64}
-                    max={4096}
-                    value={newH}
-                    onChange={(e) => setNewH(Number(e.target.value) || 720)}
-                    className="mt-1 w-full rounded-lg bg-[#1c1c1f] border border-[#3a3a3d] px-3 py-1.5 text-white font-mono"
-                  />
-                </label>
-              </div>
-
-              <div className="grid grid-cols-3 gap-2">
-                {[
-                  { id: "#ffffff", lbl: "Nền Trắng" },
-                  { id: "transparent", lbl: "Trong suốt PNG" },
-                  { id: "#0f172a", lbl: "Nền Đen" },
-                ].map((bg) => (
-                  <button
-                    key={bg.id}
-                    type="button"
-                    onClick={() => setNewBg(bg.id)}
-                    className={
-                      "rounded-lg border py-1.5 text-[11px] font-bold cursor-pointer " +
-                      (newBg === bg.id
-                        ? "border-teal-400 bg-teal-500/20 text-white"
-                        : "border-[#3a3a3d] bg-[#1c1c1f] text-gray-300")
-                    }
-                  >
-                    {bg.lbl}
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setShowNewModal(false)}
-                  className="rounded-lg bg-[#38383d] hover:bg-[#46464c] px-4 py-2 font-bold text-gray-200 cursor-pointer"
-                >
-                  Hủy
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleCreateDoc()}
-                  className="rounded-lg bg-gradient-to-r from-teal-500 to-sky-500 hover:brightness-110 px-5 py-2 font-extrabold text-slate-950 shadow cursor-pointer"
-                >
-                  Tạo dự án
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* ==================== BỘ HỘP THOẠI CHUẨN CS6 (NEW / IMAGE SIZE / CANVAS SIZE / FILL / STROKE / SAVE WEB / WARP TEXT / GUIDE / INFO / HELP) ==================== */}
+      <Ps26Modals
+        modal={activeModal}
+        doc={activeDoc}
+        fgColor={fgColor}
+        bgColor={bgColor}
+        onClose={() => setActiveModal(null)}
+        onCreateDoc={handleCreateDoc}
+        onResizeImage={(w, h) => {
+          if (!activeDoc) return;
+          updateActiveDoc((d) => pushHistory(resizeDocImage(d, w, h), `Image Size (${w}×${h})`));
+          setRenderTick((t) => t + 1);
+          setTimeout(() => fitZoom(w, h), 30);
+        }}
+        onResizeCanvas={(w, h, ax, ay) => {
+          if (!activeDoc) return;
+          updateActiveDoc((d) => pushHistory(resizeDocCanvas(d, w, h, ax, ay), `Canvas Size (${w}×${h})`));
+          setRenderTick((t) => t + 1);
+          setTimeout(() => fitZoom(w, h), 30);
+        }}
+        onApplyFill={(color) => {
+          if (!activeDoc || !activeLayer || activeLayer.locked) return;
+          const before = cloneCanvas(activeLayer.canvas);
+          const ctx = activeLayer.canvas.getContext("2d");
+          if (ctx) {
+            ctx.fillStyle = color;
+            ctx.fillRect(0, 0, activeLayer.canvas.width, activeLayer.canvas.height);
+            applySelectionMaskGuard(before, activeLayer.canvas, activeLayer.x, activeLayer.y, activeDoc.selection, activeDoc.width, activeDoc.height);
+          }
+          updateActiveDoc((d) => pushHistory({ ...d }, `Fill (${color})`));
+          setRenderTick((t) => t + 1);
+        }}
+        onApplyStroke={(color, widthPx) => {
+          if (!activeDoc || !activeLayer || activeLayer.locked) return;
+          strokeSelectionOnLayer(activeLayer, activeDoc.selection, color, widthPx, activeDoc.width, activeDoc.height);
+          updateActiveDoc((d) => pushHistory({ ...d }, `Stroke (${widthPx}px)`));
+          setRenderTick((t) => t + 1);
+        }}
+        onSaveForWeb={(fmt, q) => void handleExport(fmt, q)}
+        onApplyWarpText={(text, fontSize, color, warp, vertical) => {
+          if (!activeDoc || !text.trim()) return;
+          const c = createBlankCanvas(activeDoc.width, activeDoc.height);
+          drawWarpedTextOnCanvas(c, text, Math.round(activeDoc.width * 0.14), Math.round(activeDoc.height * 0.5), fontSize, color, warp, vertical);
+          const l: Ps26Layer = {
+            id: createPs26Id("warp"),
+            name: `Warp: ${text.slice(0, 18)}`,
+            visible: true,
+            locked: false,
+            opacity: 1,
+            blendMode: "source-over",
+            x: 0,
+            y: 0,
+            canvas: c,
+          };
+          updateActiveDoc((d) => pushHistory({ ...d, layers: [...d.layers, l], activeLayerId: l.id, editingMask: false }, `Warp Text (${warp})`));
+          setRenderTick((t) => t + 1);
+        }}
+        onAddGuide={(orientation, position) => {
+          if (!activeDoc) return;
+          updateActiveDoc((d) => ({
+            ...d,
+            guides: [...(d.guides ?? []), { id: createPs26Id("g"), orientation, position }],
+          }));
+          setShowGuides(true);
+        }}
+      />
     </div>
   );
 }
@@ -2951,9 +2743,7 @@ function PsToolBtn({
       onClick={onClick}
       className={
         "w-6 h-6 rounded flex items-center justify-center transition cursor-pointer " +
-        (active
-          ? "bg-teal-400 text-slate-950 shadow"
-          : "text-gray-300 hover:bg-white/10 hover:text-white")
+        (active ? "bg-teal-400 text-slate-950 shadow" : "text-gray-300 hover:bg-white/10 hover:text-white")
       }
     >
       {children}
@@ -2976,8 +2766,8 @@ function PsMenuBtn({
       onClick={onClick}
       className="w-full px-3 py-1.5 hover:bg-teal-500/25 hover:text-white flex items-center justify-between gap-2 text-left cursor-pointer"
     >
-      <span>{label}</span>
-      {shortcut && <span className="text-[10px] font-mono text-gray-400">{shortcut}</span>}
+      <span className="truncate">{label}</span>
+      {shortcut && <span className="text-[9px] font-mono text-gray-400 shrink-0">{shortcut}</span>}
     </button>
   );
 }

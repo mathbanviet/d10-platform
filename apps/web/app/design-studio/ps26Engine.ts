@@ -26,7 +26,9 @@ export interface Ps26Layer {
   name: string;
   visible: boolean;
   locked: boolean;
+  lockTransparent?: boolean;
   opacity: number; // 0..1
+  fillOpacity?: number; // 0..1 (thanh Fill chuẩn Photoshop CS6)
   blendMode: BlendMode;
   x: number; // offset dịch chuyển layer so với (0,0) của tài liệu
   y: number;
@@ -34,6 +36,25 @@ export interface Ps26Layer {
   maskCanvas?: HTMLCanvasElement; // Mặt nạ lớp trắng/đen (Alpha Mask)
   maskEnabled?: boolean;
   fx?: LayerStyleFx;
+}
+
+export interface Ps26PathItem {
+  id: string;
+  name: string;
+  points: { x: number; y: number }[];
+  closed: boolean;
+}
+
+export interface Ps26ChannelFlags {
+  r: boolean;
+  g: boolean;
+  b: boolean;
+}
+
+export interface Ps26Guide {
+  id: string;
+  orientation: "h" | "v";
+  position: number;
 }
 
 export interface Ps26Selection {
@@ -73,6 +94,11 @@ export interface Ps26Doc {
   activeLayerId: string;
   editingMask: boolean;
   selection: Ps26Selection | null;
+  lastSelection?: Ps26Selection | null;
+  savedSelection?: Ps26Selection | null;
+  paths?: Ps26PathItem[];
+  channels?: Ps26ChannelFlags;
+  guides?: Ps26Guide[];
   history: Ps26HistoryItem[];
   historyIndex: number;
 }
@@ -282,7 +308,10 @@ export function compositePs26Doc(
     if (!layer.visible) continue;
     const src = renderLayerWithMask(layer);
     ctx.save();
-    ctx.globalAlpha = Math.max(0, Math.min(1, layer.opacity));
+    const effectiveOpacity =
+      Math.max(0, Math.min(1, layer.opacity)) *
+      Math.max(0, Math.min(1, layer.fillOpacity ?? 1));
+    ctx.globalAlpha = effectiveOpacity;
     ctx.globalCompositeOperation = layer.blendMode;
 
     const fx = layer.fx;
@@ -300,6 +329,20 @@ export function compositePs26Doc(
 
     ctx.drawImage(src, layer.x, layer.y);
     ctx.restore();
+  }
+
+  // Áp dụng lọc kênh màu Channels (RGB / R / G / B) chuẩn Photoshop CS6
+  const ch = doc.channels;
+  if (ch && (!ch.r || !ch.g || !ch.b)) {
+    const imgData = ctx.getImageData(0, 0, width, height);
+    const d = imgData.data;
+    for (let i = 0; i < width * height; i++) {
+      const idx = i * 4;
+      if (!ch.r) d[idx] = 0;
+      if (!ch.g) d[idx + 1] = 0;
+      if (!ch.b) d[idx + 2] = 0;
+    }
+    ctx.putImageData(imgData, 0, 0);
   }
 }
 
@@ -1133,14 +1176,31 @@ export function applyColorAdjustmentsToCanvas(
 
 export type Ps26FilterId =
   | "gaussian-blur"
+  | "motion-blur"
+  | "radial-blur"
   | "sharpen"
   | "invert"
   | "desaturate"
   | "auto-contrast"
+  | "auto-tone"
+  | "auto-color"
+  | "posterize"
+  | "threshold"
   | "noise"
   | "pixelate"
+  | "wave"
+  | "twirl"
+  | "spherize"
+  | "clouds"
+  | "lens-flare"
   | "emboss"
-  | "vignette";
+  | "find-edges"
+  | "solarize"
+  | "oil-paint"
+  | "vignette"
+  | "3d-extrude"
+  | "3d-anaglyph"
+  | "3d-perspective";
 
 export function applyPixelFilterToLayer(
   layer: Ps26Layer,
@@ -1161,6 +1221,92 @@ export function applyPixelFilterToLayer(
     ctx.filter = "blur(4px)";
     ctx.drawImage(tmp, 0, 0);
     ctx.filter = "none";
+  } else if (filterId === "motion-blur") {
+    const tmp = cloneCanvas(layer.canvas);
+    ctx.clearRect(0, 0, w, h);
+    const steps = 11;
+    ctx.globalAlpha = 1 / steps;
+    for (let i = -5; i <= 5; i++) {
+      ctx.drawImage(tmp, i * 2.4, 0);
+    }
+    ctx.globalAlpha = 1;
+  } else if (filterId === "radial-blur") {
+    const tmp = cloneCanvas(layer.canvas);
+    ctx.clearRect(0, 0, w, h);
+    const steps = 9;
+    ctx.globalAlpha = 1 / steps;
+    for (let i = -4; i <= 4; i++) {
+      ctx.save();
+      ctx.translate(w / 2, h / 2);
+      ctx.rotate((i * 1.1 * Math.PI) / 180);
+      ctx.drawImage(tmp, -w / 2, -h / 2);
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+  } else if (filterId === "clouds") {
+    const imgData = ctx.createImageData(w, h);
+    const d = imgData.data;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const v =
+          Math.sin(x * 0.025) * Math.cos(y * 0.025) +
+          0.5 * Math.sin(x * 0.06 + y * 0.04) +
+          0.25 * Math.cos(x * 0.13 - y * 0.11);
+        const lum = Math.max(0, Math.min(255, Math.round((v + 1.75) * 73)));
+        const idx = (y * w + x) * 4;
+        d[idx] = lum;
+        d[idx + 1] = lum;
+        d[idx + 2] = Math.min(255, lum + 18);
+        d[idx + 3] = 255;
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
+  } else if (filterId === "lens-flare") {
+    const cx = w * 0.34;
+    const cy = h * 0.32;
+    const rad = Math.min(w, h) * 0.42;
+    ctx.save();
+    ctx.globalCompositeOperation = "screen";
+    const g = ctx.createRadialGradient(cx, cy, 4, cx, cy, rad);
+    g.addColorStop(0, "rgba(255,255,255,0.95)");
+    g.addColorStop(0.2, "rgba(255,236,170,0.6)");
+    g.addColorStop(0.55, "rgba(56,189,248,0.22)");
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    // Vòng phản xạ phụ
+    const g2 = ctx.createRadialGradient(w * 0.65, h * 0.62, 2, w * 0.65, h * 0.62, rad * 0.35);
+    g2.addColorStop(0, "rgba(167,139,250,0.45)");
+    g2.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g2;
+    ctx.fillRect(0, 0, w, h);
+    ctx.restore();
+  } else if (filterId === "3d-extrude") {
+    // Hiệu ứng đùn khối 3D nổi thực thụ từ hình dáng pixel lớp hiện tại
+    const tmp = cloneCanvas(layer.canvas);
+    ctx.clearRect(0, 0, w, h);
+    const depth = 16;
+    for (let i = depth; i >= 1; i--) {
+      ctx.save();
+      ctx.filter = `brightness(${Math.max(28, 72 - i * 2.5)}%)`;
+      ctx.drawImage(tmp, i, i);
+      ctx.restore();
+    }
+    ctx.filter = "none";
+    ctx.drawImage(tmp, 0, 0);
+  } else if (filterId === "3d-perspective") {
+    // Hiệu ứng nghiêng phối cảnh 3D (trapezoid slice rendering)
+    const tmp = cloneCanvas(layer.canvas);
+    ctx.clearRect(0, 0, w, h);
+    const strips = Math.min(w, 320);
+    const stripW = w / strips;
+    for (let i = 0; i < strips; i++) {
+      const t = i / strips;
+      const scaleY = 1 - t * 0.28;
+      const dh = h * scaleY;
+      const dy = (h - dh) / 2;
+      ctx.drawImage(tmp, i * stripW, 0, stripW + 1, h, i * stripW * 0.92 + w * 0.04, dy, stripW + 1, dh);
+    }
   } else if (filterId === "vignette") {
     const g = ctx.createRadialGradient(
       w / 2,
@@ -1218,6 +1364,133 @@ export function applyPixelFilterToLayer(
         d[idx + 2] = Math.max(0, Math.min(255, Math.round((d[idx + 2] ?? 0) + delta)));
       }
       ctx.putImageData(imgData, 0, 0);
+    } else if (filterId === "posterize") {
+      const levels = 5;
+      const step = 255 / (levels - 1);
+      for (let i = 0; i < w * h; i++) {
+        const idx = i * 4;
+        if ((d[idx + 3] ?? 0) === 0) continue;
+        d[idx] = Math.round(Math.round((d[idx] ?? 0) / step) * step);
+        d[idx + 1] = Math.round(Math.round((d[idx + 1] ?? 0) / step) * step);
+        d[idx + 2] = Math.round(Math.round((d[idx + 2] ?? 0) / step) * step);
+      }
+      ctx.putImageData(imgData, 0, 0);
+    } else if (filterId === "threshold") {
+      for (let i = 0; i < w * h; i++) {
+        const idx = i * 4;
+        if ((d[idx + 3] ?? 0) === 0) continue;
+        const lv = 0.299 * (d[idx] ?? 0) + 0.587 * (d[idx + 1] ?? 0) + 0.114 * (d[idx + 2] ?? 0);
+        const v = lv >= 128 ? 255 : 0;
+        d[idx] = v;
+        d[idx + 1] = v;
+        d[idx + 2] = v;
+      }
+      ctx.putImageData(imgData, 0, 0);
+    } else if (filterId === "solarize") {
+      for (let i = 0; i < w * h; i++) {
+        const idx = i * 4;
+        if ((d[idx + 3] ?? 0) === 0) continue;
+        for (let c = 0; c < 3; c++) {
+          const val = d[idx + c] ?? 0;
+          d[idx + c] = val > 128 ? 255 - val : val;
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+    } else if (filterId === "3d-anaglyph") {
+      // Hiệu ứng 3D kính Đỏ-Xanh (Anaglyph) tách kênh Đỏ dịch trái, Xanh dịch phải
+      const srcCopy = new Uint8ClampedArray(d);
+      const shift = Math.max(4, Math.round(w * 0.008));
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const idx = (y * w + x) * 4;
+          const rx = Math.max(0, x - shift);
+          const bx = Math.min(w - 1, x + shift);
+          d[idx] = srcCopy[(y * w + rx) * 4] ?? 0;
+          d[idx + 1] = srcCopy[idx + 1] ?? 0;
+          d[idx + 2] = srcCopy[(y * w + bx) * 4 + 2] ?? 0;
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+    } else if (filterId === "wave" || filterId === "twirl" || filterId === "spherize") {
+      const srcCopy = new Uint8ClampedArray(d);
+      const cx = w / 2;
+      const cy = h / 2;
+      const maxR = Math.min(w, h) * 0.48;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          let sx = x;
+          let sy = y;
+          if (filterId === "wave") {
+            sx = Math.round(x + Math.sin(y * 0.045) * 10);
+            sy = Math.round(y + Math.cos(x * 0.045) * 6);
+          } else {
+            const dx = x - cx;
+            const dy = y - cy;
+            const dist = Math.hypot(dx, dy);
+            if (dist < maxR && dist > 0) {
+              const frac = 1 - dist / maxR;
+              if (filterId === "twirl") {
+                const ang = Math.atan2(dy, dx) + frac * frac * 1.9;
+                sx = Math.round(cx + Math.cos(ang) * dist);
+                sy = Math.round(cy + Math.sin(ang) * dist);
+              } else {
+                const nr = Math.pow(dist / maxR, 0.72) * maxR;
+                sx = Math.round(cx + (dx / dist) * nr);
+                sy = Math.round(cy + (dy / dist) * nr);
+              }
+            }
+          }
+          sx = Math.max(0, Math.min(w - 1, sx));
+          sy = Math.max(0, Math.min(h - 1, sy));
+          const dstIdx = (y * w + x) * 4;
+          const sIdx = (sy * w + sx) * 4;
+          d[dstIdx] = srcCopy[sIdx] ?? 0;
+          d[dstIdx + 1] = srcCopy[sIdx + 1] ?? 0;
+          d[dstIdx + 2] = srcCopy[sIdx + 2] ?? 0;
+          d[dstIdx + 3] = srcCopy[sIdx + 3] ?? 255;
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+    } else if (filterId === "auto-tone" || filterId === "auto-color") {
+      // Cân bằng riêng từng kênh R, G, B (Auto Tone / Auto Color chuẩn Photoshop)
+      const mins = [255, 255, 255];
+      const maxs = [0, 0, 0];
+      for (let i = 0; i < w * h; i++) {
+        const idx = i * 4;
+        if ((d[idx + 3] ?? 0) < 20) continue;
+        for (let c = 0; c < 3; c++) {
+          const val = d[idx + c] ?? 0;
+          if (val < (mins[c] ?? 255)) mins[c] = val;
+          if (val > (maxs[c] ?? 0)) maxs[c] = val;
+        }
+      }
+      for (let i = 0; i < w * h; i++) {
+        const idx = i * 4;
+        if ((d[idx + 3] ?? 0) === 0) continue;
+        for (let c = 0; c < 3; c++) {
+          const mn = mins[c] ?? 0;
+          const sp = Math.max(1, (maxs[c] ?? 255) - mn);
+          d[idx + c] = Math.max(0, Math.min(255, Math.round((((d[idx + c] ?? 0) - mn) * 255) / sp)));
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+    } else if (filterId === "oil-paint") {
+      // Hiệu ứng tranh sơn dầu (quantize + mịn cục bộ)
+      const tmp = cloneCanvas(layer.canvas);
+      ctx.clearRect(0, 0, w, h);
+      ctx.filter = "blur(1.4px) saturate(135%) contrast(115%)";
+      ctx.drawImage(tmp, 0, 0);
+      ctx.filter = "none";
+      const oilData = ctx.getImageData(0, 0, w, h);
+      const od = oilData.data;
+      for (let i = 0; i < w * h; i++) {
+        const idx = i * 4;
+        if ((od[idx + 3] ?? 0) === 0) continue;
+        od[idx] = Math.round((od[idx] ?? 0) / 24) * 24;
+        od[idx + 1] = Math.round((od[idx + 1] ?? 0) / 24) * 24;
+        od[idx + 2] = Math.round((od[idx + 2] ?? 0) / 24) * 24;
+      }
+      ctx.putImageData(oilData, 0, 0);
     } else if (filterId === "auto-contrast") {
       let minV = 255;
       let maxV = 0;
@@ -1242,13 +1515,15 @@ export function applyPixelFilterToLayer(
         }
       }
       ctx.putImageData(imgData, 0, 0);
-    } else if (filterId === "sharpen" || filterId === "emboss") {
+    } else if (filterId === "sharpen" || filterId === "emboss" || filterId === "find-edges") {
       const out = ctx.createImageData(w, h);
       const o = out.data;
       const kernel =
         filterId === "sharpen"
           ? [0, -0.7, 0, -0.7, 3.8, -0.7, 0, -0.7, 0]
-          : [-2, -1, 0, -1, 1, 1, 0, 1, 2];
+          : filterId === "find-edges"
+            ? [-1, -1, -1, -1, 8, -1, -1, -1, -1]
+            : [-2, -1, 0, -1, 1, 1, 0, 1, 2];
       const bias = filterId === "emboss" ? 128 : 0;
 
       for (let y = 1; y < h - 1; y++) {
@@ -1527,7 +1802,8 @@ export async function importFileToPs26Doc(
 
 export async function exportPs26Doc(
   doc: Ps26Doc,
-  format: "psd" | "png" | "jpg" | "webp" | "pdf"
+  format: "psd" | "png" | "jpg" | "webp" | "pdf",
+  quality = 0.92
 ): Promise<void> {
   const slug =
     doc.title
@@ -1591,7 +1867,7 @@ export async function exportPs26Doc(
         if (b) download(b, `${slug}.jpg`);
       },
       "image/jpeg",
-      0.92
+      Math.max(0.1, Math.min(1, quality))
     );
     return;
   }
@@ -1602,7 +1878,7 @@ export async function exportPs26Doc(
         if (b) download(b, `${slug}.webp`);
       },
       "image/webp",
-      0.92
+      Math.max(0.1, Math.min(1, quality))
     );
     return;
   }
@@ -1624,3 +1900,454 @@ export async function exportPs26Doc(
     download(new Blob([new Uint8Array(out)], { type: "application/pdf" }), `${slug}.pdf`);
   }
 }
+
+// ============================================================================
+// 6. CÁC TÍNH NĂNG BỔ SUNG CHUẨN PHOTOSHOP CS6 (SELECTION OPS · IMAGE/CANVAS
+//    SIZE · TRIM · TRANSFORM · STROKE · WARP TEXT · PATHS · STYLE PRESETS)
+// ============================================================================
+
+export type SelectionCombineMode = "new" | "add" | "subtract" | "intersect";
+
+export function combineSelectionMasks(
+  base: Ps26Selection | null,
+  incoming: Ps26Selection | null,
+  mode: SelectionCombineMode,
+  docW: number,
+  docH: number
+): Ps26Selection | null {
+  if (mode === "new" || !base) return incoming;
+  if (!incoming) return base;
+
+  const mask = new Uint8Array(docW * docH);
+  for (let i = 0; i < docW * docH; i++) {
+    const a = (base.mask[i] ?? 0) > 127;
+    const b = (incoming.mask[i] ?? 0) > 127;
+    const keep =
+      mode === "add" ? a || b : mode === "subtract" ? a && !b : a && b;
+    mask[i] = keep ? 255 : 0;
+  }
+  return extractSelectionMetadata(mask, docW, docH);
+}
+
+/** Modify Selection: Expand / Contract / Border chuẩn Select -> Modify của CS6 */
+export function modifySelectionMask(
+  sel: Ps26Selection | null,
+  mode: "expand" | "contract" | "border",
+  radius: number,
+  docW: number,
+  docH: number
+): Ps26Selection | null {
+  if (!sel) return null;
+  const r = Math.max(1, Math.min(20, Math.round(radius)));
+  const src = sel.mask;
+  const out = new Uint8Array(docW * docH);
+
+  for (let y = 0; y < docH; y++) {
+    for (let x = 0; x < docW; x++) {
+      const center = (src[y * docW + x] ?? 0) > 127;
+      let anyOn = false;
+      let anyOff = false;
+      for (let dy = -r; dy <= r; dy += Math.max(1, Math.floor(r / 2))) {
+        const ny = y + dy;
+        if (ny < 0 || ny >= docH) {
+          anyOff = true;
+          continue;
+        }
+        for (let dx = -r; dx <= r; dx += Math.max(1, Math.floor(r / 2))) {
+          const nx = x + dx;
+          if (nx < 0 || nx >= docW) {
+            anyOff = true;
+            continue;
+          }
+          if ((src[ny * docW + nx] ?? 0) > 127) anyOn = true;
+          else anyOff = true;
+        }
+      }
+      if (mode === "expand") out[y * docW + x] = anyOn ? 255 : 0;
+      else if (mode === "contract") out[y * docW + x] = center && !anyOff ? 255 : 0;
+      else out[y * docW + x] = anyOn && anyOff ? 255 : 0;
+    }
+  }
+  return extractSelectionMetadata(out, docW, docH);
+}
+
+/** Select -> Color Range: chọn mọi pixel cùng tông màu với màu mẫu trên toàn lớp */
+export function createColorRangeSelection(
+  doc: Ps26Doc,
+  layer: Ps26Layer,
+  hexColor: string,
+  fuzziness = 48
+): Ps26Selection | null {
+  const { width: docW, height: docH } = doc;
+  const tmp = createBlankCanvas(docW, docH);
+  tmp.getContext("2d")?.drawImage(layer.canvas, layer.x, layer.y);
+  const data = tmp.getContext("2d")?.getImageData(0, 0, docW, docH).data;
+  if (!data) return null;
+
+  const [tr, tg, tb] = parseHex(hexColor);
+  const tolSq = fuzziness * fuzziness * 3;
+  const mask = new Uint8Array(docW * docH);
+  for (let i = 0; i < docW * docH; i++) {
+    const idx = i * 4;
+    if ((data[idx + 3] ?? 0) < 15) continue;
+    const dr = (data[idx] ?? 0) - tr;
+    const dg = (data[idx + 1] ?? 0) - tg;
+    const db = (data[idx + 2] ?? 0) - tb;
+    if (dr * dr + dg * dg + db * db <= tolSq) mask[i] = 255;
+  }
+  return extractSelectionMetadata(mask, docW, docH);
+}
+
+/** Edit -> Stroke: vẽ đường viền quanh vùng chọn hiện tại (hoặc viền khung ảnh) */
+export function strokeSelectionOnLayer(
+  layer: Ps26Layer,
+  selection: Ps26Selection | null,
+  color: string,
+  widthPx: number,
+  docW: number,
+  docH: number
+): void {
+  const ctx = layer.canvas.getContext("2d");
+  if (!ctx) return;
+  const w = Math.max(1, Math.min(40, Math.round(widthPx)));
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = w;
+  if (selection) {
+    const r = Math.max(1, Math.ceil(w / 2));
+    for (const pt of selection.outline) {
+      ctx.fillRect(pt.x - layer.x - r, pt.y - layer.y - r, w, w);
+    }
+  } else {
+    ctx.strokeRect(w / 2, w / 2, Math.max(1, docW - w), Math.max(1, docH - w));
+  }
+  ctx.restore();
+}
+
+/** Image -> Image Size (Alt+Ctrl+I): thay đổi kích thước ảnh & scale toàn bộ lớp */
+export function resizeDocImage(
+  doc: Ps26Doc,
+  newW: number,
+  newH: number
+): Ps26Doc {
+  const tw = Math.max(16, Math.min(4096, Math.round(newW)));
+  const th = Math.max(16, Math.min(4096, Math.round(newH)));
+  const sx = tw / Math.max(1, doc.width);
+  const sy = th / Math.max(1, doc.height);
+
+  const layers = doc.layers.map((l) => {
+    const c = createBlankCanvas(tw, th);
+    c.getContext("2d")?.drawImage(l.canvas, l.x * sx, l.y * sy, l.canvas.width * sx, l.canvas.height * sy);
+    let m: HTMLCanvasElement | undefined;
+    if (l.maskCanvas) {
+      m = createBlankCanvas(tw, th, "#ffffff");
+      m.getContext("2d")?.drawImage(l.maskCanvas, l.x * sx, l.y * sy, l.maskCanvas.width * sx, l.maskCanvas.height * sy);
+    }
+    return { ...l, x: 0, y: 0, canvas: c, maskCanvas: m };
+  });
+
+  return { ...doc, width: tw, height: th, layers, selection: null };
+}
+
+/** Image -> Canvas Size (Alt+Ctrl+C): đổi khổ giấy không co giãn ảnh theo neo 9 điểm */
+export function resizeDocCanvas(
+  doc: Ps26Doc,
+  newW: number,
+  newH: number,
+  anchorX: 0 | 1 | 2,
+  anchorY: 0 | 1 | 2
+): Ps26Doc {
+  const tw = Math.max(16, Math.min(4096, Math.round(newW)));
+  const th = Math.max(16, Math.min(4096, Math.round(newH)));
+  const offX =
+    anchorX === 0 ? 0 : anchorX === 1 ? Math.round((tw - doc.width) / 2) : tw - doc.width;
+  const offY =
+    anchorY === 0 ? 0 : anchorY === 1 ? Math.round((th - doc.height) / 2) : th - doc.height;
+
+  const layers = doc.layers.map((l) => {
+    const c = createBlankCanvas(tw, th);
+    c.getContext("2d")?.drawImage(l.canvas, l.x + offX, l.y + offY);
+    let m: HTMLCanvasElement | undefined;
+    if (l.maskCanvas) {
+      m = createBlankCanvas(tw, th, "#ffffff");
+      m.getContext("2d")?.drawImage(l.maskCanvas, l.x + offX, l.y + offY);
+    }
+    return { ...l, x: 0, y: 0, canvas: c, maskCanvas: m };
+  });
+
+  return { ...doc, width: tw, height: th, layers, selection: null };
+}
+
+/** Image -> Image Rotation / Flip Canvas */
+export function rotateOrFlipDoc(
+  doc: Ps26Doc,
+  op: "180" | "90cw" | "90ccw" | "fliph" | "flipv"
+): Ps26Doc {
+  const swap = op === "90cw" || op === "90ccw";
+  const nw = swap ? doc.height : doc.width;
+  const nh = swap ? doc.width : doc.height;
+
+  const transformCanvas = (src: HTMLCanvasElement, ox: number, oy: number) => {
+    const flat = createBlankCanvas(doc.width, doc.height);
+    flat.getContext("2d")?.drawImage(src, ox, oy);
+    const dst = createBlankCanvas(nw, nh);
+    const ctx = dst.getContext("2d");
+    if (!ctx) return dst;
+    ctx.save();
+    ctx.translate(nw / 2, nh / 2);
+    if (op === "180") ctx.rotate(Math.PI);
+    else if (op === "90cw") ctx.rotate(Math.PI / 2);
+    else if (op === "90ccw") ctx.rotate(-Math.PI / 2);
+    else if (op === "fliph") ctx.scale(-1, 1);
+    else if (op === "flipv") ctx.scale(1, -1);
+    ctx.drawImage(flat, -doc.width / 2, -doc.height / 2);
+    ctx.restore();
+    return dst;
+  };
+
+  const layers = doc.layers.map((l) => ({
+    ...l,
+    x: 0,
+    y: 0,
+    canvas: transformCanvas(l.canvas, l.x, l.y),
+    maskCanvas: l.maskCanvas ? transformCanvas(l.maskCanvas, l.x, l.y) : undefined,
+  }));
+
+  return { ...doc, width: nw, height: nh, layers, selection: null };
+}
+
+/** Image -> Trim: cắt bỏ phần viền trong suốt thừa quanh ảnh */
+export function trimDocTransparent(doc: Ps26Doc): Ps26Doc | null {
+  const comp = buildCompositeCanvas(doc, false);
+  const ctx = comp.getContext("2d");
+  if (!ctx) return null;
+  const data = ctx.getImageData(0, 0, doc.width, doc.height).data;
+  let minX = doc.width;
+  let minY = doc.height;
+  let maxX = -1;
+  let maxY = -1;
+  for (let y = 0; y < doc.height; y++) {
+    for (let x = 0; x < doc.width; x++) {
+      if ((data[(y * doc.width + x) * 4 + 3] ?? 0) > 8) {
+        if (x < minX) minX = x;
+        if (y < minY) minY = y;
+        if (x > maxX) maxX = x;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (maxX < minX || maxY < minY) return null;
+  const cw = maxX - minX + 1;
+  const ch = maxY - minY + 1;
+  const layers = doc.layers.map((l) => {
+    const c = createBlankCanvas(cw, ch);
+    c.getContext("2d")?.drawImage(l.canvas, l.x - minX, l.y - minY);
+    return { ...l, x: 0, y: 0, canvas: c };
+  });
+  return { ...doc, width: cw, height: ch, layers, selection: null };
+}
+
+/** Edit -> Transform Layer (Rotate / Flip / Scale trên Layer hiện tại) */
+export function transformLayerPixels(
+  layer: Ps26Layer,
+  op: "90cw" | "90ccw" | "180" | "fliph" | "flipv" | "scale-up" | "scale-down"
+): void {
+  const tmp = cloneCanvas(layer.canvas);
+  const ctx = layer.canvas.getContext("2d");
+  if (!ctx) return;
+  const w = layer.canvas.width;
+  const h = layer.canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  ctx.save();
+  ctx.translate(w / 2, h / 2);
+  if (op === "90cw") ctx.rotate(Math.PI / 2);
+  else if (op === "90ccw") ctx.rotate(-Math.PI / 2);
+  else if (op === "180") ctx.rotate(Math.PI);
+  else if (op === "fliph") ctx.scale(-1, 1);
+  else if (op === "flipv") ctx.scale(1, -1);
+  else if (op === "scale-up") ctx.scale(1.18, 1.18);
+  else if (op === "scale-down") ctx.scale(0.84, 0.84);
+  ctx.drawImage(tmp, -w / 2, -h / 2);
+  ctx.restore();
+}
+
+/** Type -> Warp Text: vẽ chữ uốn cong Arc / Wave / Bulge hoặc chữ dọc Vertical */
+export function drawWarpedTextOnCanvas(
+  canvas: HTMLCanvasElement,
+  text: string,
+  x: number,
+  y: number,
+  fontSize: number,
+  color: string,
+  warp: "none" | "arc" | "wave" | "flag" = "none",
+  vertical = false,
+  fontFamily = "system-ui, -apple-system, 'Segoe UI', sans-serif"
+): void {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.save();
+  ctx.font = `800 ${fontSize}px ${fontFamily}`;
+  ctx.fillStyle = color;
+  ctx.textBaseline = "middle";
+
+  if (vertical) {
+    const chars = Array.from(text.replace(/\n/g, " "));
+    chars.forEach((ch, idx) => {
+      ctx.fillText(ch, x, y + idx * fontSize * 1.08);
+    });
+    ctx.restore();
+    return;
+  }
+
+  if (warp === "none") {
+    ctx.textBaseline = "top";
+    text.split("\n").forEach((ln, idx) => {
+      ctx.fillText(ln, x, y + idx * fontSize * 1.25);
+    });
+    ctx.restore();
+    return;
+  }
+
+  const chars = Array.from(text.replace(/\n/g, " "));
+  const totalW = ctx.measureText(chars.join("")).width;
+  let curX = x;
+  chars.forEach((ch, idx) => {
+    const cw = ctx.measureText(ch).width;
+    const t = chars.length > 1 ? idx / (chars.length - 1) : 0.5; // 0..1
+    let dy = 0;
+    let rot = 0;
+    if (warp === "arc") {
+      const arch = Math.sin(t * Math.PI);
+      dy = -arch * Math.min(110, totalW * 0.22);
+      rot = (t - 0.5) * 0.7;
+    } else if (warp === "wave") {
+      dy = Math.sin(t * Math.PI * 2) * (fontSize * 0.45);
+      rot = Math.cos(t * Math.PI * 2) * 0.25;
+    } else if (warp === "flag") {
+      dy = Math.sin(t * Math.PI * 1.5) * (fontSize * 0.55);
+      rot = Math.cos(t * Math.PI * 1.5) * 0.22;
+    }
+    ctx.save();
+    ctx.translate(curX + cw / 2, y + dy);
+    ctx.rotate(rot);
+    ctx.fillText(ch, -cw / 2, 0);
+    ctx.restore();
+    curX += cw;
+  });
+  ctx.restore();
+}
+
+/** Vẽ Path (Pen Tool) thành nét hoặc tô màu lên Layer */
+export function renderPathOnLayer(
+  layer: Ps26Layer,
+  path: Ps26PathItem,
+  mode: "fill" | "stroke",
+  color: string,
+  strokeWidth = 4
+): void {
+  if (path.points.length < 2) return;
+  const ctx = layer.canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.save();
+  ctx.beginPath();
+  const p0 = path.points[0]!;
+  ctx.moveTo(p0.x - layer.x, p0.y - layer.y);
+  for (let i = 1; i < path.points.length; i++) {
+    const p = path.points[i];
+    if (p) ctx.lineTo(p.x - layer.x, p.y - layer.y);
+  }
+  if (path.closed || mode === "fill") ctx.closePath();
+  if (mode === "fill") {
+    ctx.fillStyle = color;
+    ctx.fill();
+  } else {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = strokeWidth;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/** 12 Bộ Layer Styles Preset chuẩn bảng Styles của Photoshop CS6 */
+export const PS26_STYLE_PRESETS: {
+  id: string;
+  label: string;
+  swatch: string;
+  fx: LayerStyleFx;
+}[] = [
+  {
+    id: "none",
+    label: "Gốc (Không fx)",
+    swatch: "linear-gradient(135deg,#475569,#1e293b)",
+    fx: { dropShadowEnabled: false, outerGlowEnabled: false, strokeFxEnabled: false },
+  },
+  {
+    id: "soft-shadow",
+    label: "Bóng mềm CS6",
+    swatch: "linear-gradient(135deg,#cbd5e1,#475569)",
+    fx: { dropShadowEnabled: true, dropShadowColor: "#000000", dropShadowBlur: 18, dropShadowX: 6, dropShadowY: 8 },
+  },
+  {
+    id: "deep-shadow",
+    label: "Bóng sâu 3D",
+    swatch: "linear-gradient(135deg,#94a3b8,#020617)",
+    fx: { dropShadowEnabled: true, dropShadowColor: "#000000", dropShadowBlur: 32, dropShadowX: 12, dropShadowY: 14 },
+  },
+  {
+    id: "neon-cyan",
+    label: "Neon Xanh Cyan",
+    swatch: "linear-gradient(135deg,#22d3ee,#0284c7)",
+    fx: { outerGlowEnabled: true, outerGlowColor: "#22d3ee", outerGlowBlur: 26 },
+  },
+  {
+    id: "neon-gold",
+    label: "Ánh Vàng Kim",
+    swatch: "linear-gradient(135deg,#fde047,#d97706)",
+    fx: { outerGlowEnabled: true, outerGlowColor: "#facc15", outerGlowBlur: 24 },
+  },
+  {
+    id: "neon-pink",
+    label: "Neon Hồng Tím",
+    swatch: "linear-gradient(135deg,#f472b6,#9333ea)",
+    fx: { outerGlowEnabled: true, outerGlowColor: "#ec4899", outerGlowBlur: 28 },
+  },
+  {
+    id: "neon-emerald",
+    label: "Hào quang Lục",
+    swatch: "linear-gradient(135deg,#34d399,#059669)",
+    fx: { outerGlowEnabled: true, outerGlowColor: "#10b981", outerGlowBlur: 24 },
+  },
+  {
+    id: "white-glow",
+    label: "Phát sáng Trắng",
+    swatch: "linear-gradient(135deg,#ffffff,#94a3b8)",
+    fx: { outerGlowEnabled: true, outerGlowColor: "#ffffff", outerGlowBlur: 20 },
+  },
+  {
+    id: "red-fire",
+    label: "Lửa Đỏ Rực",
+    swatch: "linear-gradient(135deg,#fb7185,#b91c1c)",
+    fx: { outerGlowEnabled: true, outerGlowColor: "#ef4444", outerGlowBlur: 26 },
+  },
+  {
+    id: "blue-shadow",
+    label: "Bóng Xanh 10⁺",
+    swatch: "linear-gradient(135deg,#38bdf8,#004f85)",
+    fx: { dropShadowEnabled: true, dropShadowColor: "#0284c7", dropShadowBlur: 22, dropShadowX: 4, dropShadowY: 8 },
+  },
+  {
+    id: "warm-glow",
+    label: "Nắng Hoàng Hôn",
+    swatch: "linear-gradient(135deg,#fb923c,#ea580c)",
+    fx: { outerGlowEnabled: true, outerGlowColor: "#f97316", outerGlowBlur: 24 },
+  },
+  {
+    id: "violet-aura",
+    label: "Vũ trụ Tím",
+    swatch: "linear-gradient(135deg,#a78bfa,#4c1d95)",
+    fx: { outerGlowEnabled: true, outerGlowColor: "#8b5cf6", outerGlowBlur: 26 },
+  },
+];
