@@ -8,6 +8,12 @@ import {
   type BlendMode,
   type LayerStyleFx,
 } from "./studioEngine";
+import {
+  getWebGl2GpuInfo,
+  runGpuColorAdjust,
+  runGpuPixelFilter,
+  type GpuFilterName,
+} from "./webglFilterEngine";
 
 // ============================================================================
 // PHOTOSOP 26 PRO — RASTER BITMAP ENGINE (CHUẨN PHOTOSHOP CS6 & PHOTOPEA)
@@ -18,7 +24,7 @@ import {
 // Đọc/Ghi .PSD nhiều lớp · Mở .AI / .PDF / .SVG / Ảnh
 // ============================================================================
 
-export { BLEND_MODE_OPTIONS, removeBackgroundOneClick };
+export { BLEND_MODE_OPTIONS, getWebGl2GpuInfo, removeBackgroundOneClick };
 export type { BlendMode, LayerStyleFx };
 
 export interface Ps26Layer {
@@ -1125,6 +1131,11 @@ export function applyColorAdjustmentsToCanvas(
   targetCanvas: HTMLCanvasElement,
   params: ColorAdjustParams
 ): void {
+  // Ưu tiên tăng tốc GPU WebGL2 1-pass (siêu mượt 60 FPS kể cả ảnh >2000px)
+  if (runGpuColorAdjust(sourceCanvas, targetCanvas, params)) {
+    return;
+  }
+
   const ctx = targetCanvas.getContext("2d");
   if (!ctx) return;
 
@@ -1210,18 +1221,45 @@ export type Ps26FilterId =
   | "3d-anaglyph"
   | "3d-perspective";
 
+const GPU_ACCELERATED_FILTERS = new Set<GpuFilterName>([
+  "gaussian-blur",
+  "sharpen",
+  "emboss",
+  "find-edges",
+  "invert",
+  "desaturate",
+  "posterize",
+  "threshold",
+  "solarize",
+  "vignette",
+  "pixelate",
+  "wave",
+  "twirl",
+  "spherize",
+  "3d-anaglyph",
+]);
+
 export function applyPixelFilterToLayer(
   layer: Ps26Layer,
   filterId: Ps26FilterId,
   selection: Ps26Selection | null,
   docW: number,
   docH: number
-): void {
+): boolean {
   const before = cloneCanvas(layer.canvas);
   const ctx = layer.canvas.getContext("2d");
-  if (!ctx) return;
+  if (!ctx) return false;
   const w = layer.canvas.width;
   const h = layer.canvas.height;
+
+  // Ưu tiên tăng tốc GPU WebGL2 cho các bộ lọc nặng (Blur 2-pass, Convolution, Distort, Tone)
+  if (
+    GPU_ACCELERATED_FILTERS.has(filterId as GpuFilterName) &&
+    runGpuPixelFilter(before, layer.canvas, filterId as GpuFilterName)
+  ) {
+    applySelectionMaskGuard(before, layer.canvas, layer.x, layer.y, selection, docW, docH);
+    return true;
+  }
 
   if (filterId === "gaussian-blur") {
     const tmp = cloneCanvas(layer.canvas);
@@ -1555,6 +1593,7 @@ export function applyPixelFilterToLayer(
   }
 
   applySelectionMaskGuard(before, layer.canvas, layer.x, layer.y, selection, docW, docH);
+  return false;
 }
 
 // ============================================================================

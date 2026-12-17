@@ -1,6 +1,11 @@
 "use client";
 
 import { PDFDocument } from "pdf-lib";
+import {
+  universalRemoveBackground,
+  type CutoutMode,
+  type UniversalCutoutOptions,
+} from "./universalCutoutEngine";
 
 // ============================================================================
 // HUY-PHOTOSOP ENGINE (DATA-FIRST MMP 2.0 — 0Đ HẠ TẦNG)
@@ -1826,135 +1831,36 @@ export async function exportStudioFile(
 }
 
 // ============================================================================
-// 4. AI TÁCH NỀN 1 CHẠM CHO LAYER ẢNH (TÁI SỬ DỤNG MEDIAPIPE TASKS VISION)
+// 4. AI TÁCH NỀN ĐA TẦNG CHO LAYER ẢNH (TÁI SỬ DỤNG UNIVERSAL CUTOUT ENGINE)
 // ============================================================================
 
-const MEDIAPIPE_WASM_ROOT =
-  "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/wasm";
-
-const IMAGE_SEG_MODEL =
-  "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite";
-
+/**
+ * Tách nền AI Đa tầng (Giai đoạn 4 — Người, Tóc mịn khử ám viền, Vạn vật & WebGPU RMBG-1.4)
+ */
 export async function removeBackgroundOneClick(
-  src: string
-): Promise<{ ok: boolean; dataUrl?: string; message: string }> {
-  try {
-    const img = await loadStudioImage(src);
-    const visionMod = await import("@mediapipe/tasks-vision");
-    const fileset = await visionMod.FilesetResolver.forVisionTasks(
-      MEDIAPIPE_WASM_ROOT
-    );
-
-    let segmenter = null;
-    for (const delegate of ["GPU", "CPU"] as const) {
-      try {
-        segmenter = await visionMod.ImageSegmenter.createFromOptions(fileset, {
-          baseOptions: { modelAssetPath: IMAGE_SEG_MODEL, delegate },
-          runningMode: "IMAGE",
-          outputCategoryMask: false,
-          outputConfidenceMasks: true,
-        });
-        break;
-      } catch {
-        // fallback CPU
-      }
-    }
-    if (!segmenter) {
-      return {
-        ok: false,
-        message: "Không khởi tạo được AI tách nền trên trình duyệt này.",
-      };
-    }
-
-    const result = segmenter.segment(img);
-    const masks = result.confidenceMasks;
-    if (!masks || masks.length === 0) {
-      segmenter.close();
-      return { ok: false, message: "Không nhận diện được chủ thể trong ảnh." };
-    }
-
-    const labels = segmenter.getLabels?.() ?? [];
-    let mask = masks[0];
-    let invert = false;
-    if (masks.length >= 2) {
-      const bgIdx = labels.findIndex((l) =>
-        l.toLowerCase().includes("background")
-      );
-      if (bgIdx >= 0 && masks[bgIdx]) {
-        mask = masks[bgIdx];
-        invert = true;
-      } else {
-        mask = masks[1] ?? masks[0];
-      }
-    } else if (mask) {
-      const lbl0 = (labels[0] ?? "").toLowerCase();
-      if (lbl0.includes("background")) {
-        invert = true;
-      } else {
-        const probe = mask.getAsFloat32Array();
-        const mw = mask.width;
-        const mh = mask.height;
-        const center = probe[Math.floor(mh / 2) * mw + Math.floor(mw / 2)] ?? 0.5;
-        const corner = probe[2 * mw + 2] ?? 0.5;
-        if (center < corner - 0.15) invert = true;
-      }
-    }
-
-    if (!mask) {
-      segmenter.close();
-      return { ok: false, message: "Không đọc được mặt nạ AI." };
-    }
-
-    const mw = mask.width;
-    const mh = mask.height;
-    const floats = mask.getAsFloat32Array();
-
-    const maskCanvas = document.createElement("canvas");
-    maskCanvas.width = mw;
-    maskCanvas.height = mh;
-    const mCtx = maskCanvas.getContext("2d")!;
-    const imgData = mCtx.createImageData(mw, mh);
-    for (let i = 0; i < mw * mh; i++) {
-      const raw = floats[i] ?? 0;
-      const prob = invert ? 1 - raw : raw;
-      const t = Math.max(0, Math.min(1, (prob - 0.3) / 0.42));
-      const smooth = t * t * (3 - 2 * t);
-      const idx = i * 4;
-      imgData.data[idx] = 255;
-      imgData.data[idx + 1] = 255;
-      imgData.data[idx + 2] = 255;
-      imgData.data[idx + 3] = Math.round(smooth * 255);
-    }
-    mCtx.putImageData(imgData, 0, 0);
-
-    const outW = img.naturalWidth || img.width;
-    const outH = img.naturalHeight || img.height;
-    const outCanvas = document.createElement("canvas");
-    outCanvas.width = outW;
-    outCanvas.height = outH;
-    const oCtx = outCanvas.getContext("2d")!;
-    oCtx.save();
-    oCtx.filter = "blur(1.2px)";
-    oCtx.drawImage(maskCanvas, 0, 0, outW, outH);
-    oCtx.filter = "none";
-    oCtx.globalCompositeOperation = "source-in";
-    oCtx.drawImage(img, 0, 0, outW, outH);
-    oCtx.restore();
-
-    result.close();
-    segmenter.close();
-
-    return {
-      ok: true,
-      dataUrl: outCanvas.toDataURL("image/png"),
-      message: "Đã tách nền trong suốt thành công!",
-    };
-  } catch {
-    return {
-      ok: false,
-      message: "Lỗi khi chạy AI tách nền — vui lòng thử lại với ảnh chân dung rõ nét.",
-    };
-  }
+  src: string,
+  options?: UniversalCutoutOptions & { mode?: CutoutMode }
+): Promise<{
+  ok: boolean;
+  dataUrl?: string;
+  maskCanvas?: HTMLCanvasElement;
+  engineUsed?: string;
+  message: string;
+}> {
+  const res = await universalRemoveBackground(src, {
+    mode: options?.mode ?? "auto",
+    decontaminateEdges: options?.decontaminateEdges ?? true,
+    featherPx: options?.featherPx ?? 0.9,
+    objectTolerance: options?.objectTolerance ?? 36,
+    onStatus: options?.onStatus,
+  });
+  return {
+    ok: res.ok,
+    dataUrl: res.dataUrl,
+    maskCanvas: res.maskCanvas,
+    engineUsed: res.engineUsed,
+    message: res.message,
+  };
 }
 
 // ============================================================================

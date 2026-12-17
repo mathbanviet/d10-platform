@@ -51,6 +51,7 @@ import {
 } from "lucide-react";
 import type { DesignAiAction } from "../api/design-ai/route";
 import type { DecomposedTextBlock } from "../api/design-ai/vision/route";
+import type { CutoutMode } from "./universalCutoutEngine";
 import DesignAiCopilotPanel from "./DesignAiCopilotPanel";
 import StudioRightPanels, {
   type BottomPanelTab,
@@ -781,17 +782,27 @@ export default function HuyPhotosopApp() {
     e.target.value = "";
   };
 
-  const handleAiRemoveBg = async () => {
+  const handleAiRemoveBg = async (mode: CutoutMode = "auto") => {
     if (!selectedLayer || selectedLayer.kind !== "image" || removingBg) return;
     setRemovingBg(true);
-    setStatusMsg("Đang chạy AI tách nền HD trực tiếp trên trình duyệt...");
-    const res = await removeBackgroundOneClick(selectedLayer.src);
+    setStatusMsg(
+      mode === "rmbg-pro"
+        ? "Đang tải & chạy AI WebGPU/ONNX RMBG-1.4 tách nền siêu nét..."
+        : mode === "object"
+          ? "Đang tách nền vạn vật/sản phẩm 0đ + khử ám viền..."
+          : "Đang chạy AI tách nền đa tầng (Người & Vạn vật + khử ám viền tóc)..."
+    );
+    const res = await removeBackgroundOneClick(selectedLayer.src, {
+      mode,
+      decontaminateEdges: true,
+      onStatus: (m) => setStatusMsg(m),
+    });
     setRemovingBg(false);
     if (res.ok && res.dataUrl) {
       updateSelectedLayer(
         { src: res.dataUrl } as Partial<ImageLayer>,
         true,
-        "AI Tách nền PNG"
+        `AI Tách nền (${res.engineUsed || mode})`
       );
       setStatusMsg("✨ " + res.message);
     } else {
@@ -2177,10 +2188,24 @@ export default function HuyPhotosopApp() {
                       {m.key === "image" && (
                         <>
                           <MenuBtn
-                            label="✨ AI Tách nền 1 chạm (PNG)"
+                            label="✨ AI Tách nền (Người & Vạn vật • Khử viền tóc)"
                             onClick={() => {
                               setOpenMenu(null);
-                              void handleAiRemoveBg();
+                              void handleAiRemoveBg("auto");
+                            }}
+                          />
+                          <MenuBtn
+                            label="✨ Tách nền Vạn vật / Sản phẩm / Logo (0đ)"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              void handleAiRemoveBg("object");
+                            }}
+                          />
+                          <MenuBtn
+                            label="✨ Tách nền Siêu nét WebGPU (RMBG-1.4)"
+                            onClick={() => {
+                              setOpenMenu(null);
+                              void handleAiRemoveBg("rmbg-pro");
                             }}
                           />
                           <MenuBtn

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import {
   Bandage,
   Blend,
@@ -9,6 +10,7 @@ import {
   Circle,
   CircleDot,
   Columns2,
+  Cpu,
   Crop,
   Download,
   Droplet,
@@ -40,6 +42,7 @@ import {
   Undo2,
   Wand2,
   X,
+  Zap,
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
@@ -48,6 +51,12 @@ import type { DecomposedTextBlock } from "../api/design-ai/vision/route";
 import DesignAiCopilotPanel from "./DesignAiCopilotPanel";
 import Ps26Modals, { type Ps26ModalKind } from "./Ps26Modals";
 import Ps26RightSidebar from "./Ps26RightSidebar";
+import type { CutoutMode } from "./universalCutoutEngine";
+import type { WebGl2GpuInfo } from "./webglFilterEngine";
+
+const LiquifyGpuModal = dynamic(() => import("./LiquifyGpuModal"), {
+  ssr: false,
+});
 import {
   applyColorAdjustmentsToCanvas,
   applyPixelFilterToLayer,
@@ -78,6 +87,7 @@ import {
   eraseSelectedPixels,
   exportPs26Doc,
   floodFillOnLayer,
+  getWebGl2GpuInfo,
   importFileToPs26Doc,
   inpaintRectOnCanvas,
   invertPs26Selection,
@@ -189,8 +199,10 @@ export default function Ps26ProWorkspace({
   const [showGuides, setShowGuides] = useState(true);
   const [quickMaskMode, setQuickMaskMode] = useState(false);
 
-  // Giai đoạn 1 & 2 AI-Native: AI Copilot + Split View + Contextual Generative Fill
+  // Giai đoạn 1, 2 & 4 AI-Native: AI Copilot + Split View + Contextual Generative Fill + GPU Liquify
   const [showAiCopilot, setShowAiCopilot] = useState(false);
+  const [showLiquifyModal, setShowLiquifyModal] = useState(false);
+  const [gpuInfo, setGpuInfo] = useState<WebGl2GpuInfo | null>(null);
   const [splitCompare, setSplitCompare] = useState(false);
   const [splitPercent, setSplitPercent] = useState(50);
   const [beforeCompareUrl, setBeforeCompareUrl] = useState<string | null>(null);
@@ -773,31 +785,83 @@ export default function Ps26ProWorkspace({
     setRenderTick((t) => t + 1);
   };
 
+  useEffect(() => {
+    setGpuInfo(getWebGl2GpuInfo());
+  }, []);
+
   const handleRunFilter = useCallback(
     (filterId: Ps26FilterId, label: string) => {
       if (!activeDoc || !activeLayer || activeLayer.locked) return;
-      applyPixelFilterToLayer(
+      const t0 = performance.now();
+      const usedGpu = applyPixelFilterToLayer(
         activeLayer,
         filterId,
         activeDoc.selection,
         activeDoc.width,
         activeDoc.height
       );
+      const ms = Math.max(1, Math.round(performance.now() - t0));
       setLastFilter({ id: filterId, label });
       updateActiveDoc((d) => pushHistory({ ...d }, `Filter: ${label}`));
       setRenderTick((t) => t + 1);
-      setStatusMsg(`Đã áp dụng "${label}" lên "${activeLayer.name}"!`);
+      setStatusMsg(
+        `Đã áp dụng "${label}" lên "${activeLayer.name}" (${usedGpu ? "⚡ WebGL2 GPU" : "CPU 2D"} • ${ms}ms)!`
+      );
     },
     [activeDoc, activeLayer, updateActiveDoc, pushHistory]
   );
 
-  const handleAiRemoveBg = async () => {
+  const handleAiRemoveBg = async (
+    mode: CutoutMode = "auto",
+    asLayerMask = false
+  ) => {
     if (!activeDoc || !activeLayer || activeLayer.locked || removingBg) return;
     setRemovingBg(true);
-    setStatusMsg("Đang chạy AI tách nền HD trực tiếp trên lớp hiện tại...");
-    const res = await removeBackgroundOneClick(activeLayer.canvas.toDataURL("image/png"));
+    setStatusMsg(
+      mode === "rmbg-pro"
+        ? "Đang chuẩn bị mô hình AI WebGPU/ONNX RMBG-1.4 tách tóc & vạn vật..."
+        : mode === "object"
+          ? "Đang tách nền vạn vật/sản phẩm 0đ + khử ám viền..."
+          : "Đang chạy AI tách nền đa tầng (Chân dung / Vạn vật + khử ám viền tóc)..."
+    );
+    const res = await removeBackgroundOneClick(
+      activeLayer.canvas.toDataURL("image/png"),
+      {
+        mode,
+        decontaminateEdges: true,
+        onStatus: (m) => setStatusMsg(m),
+      }
+    );
     setRemovingBg(false);
-    if (res.ok && res.dataUrl) {
+    if (!res.ok) {
+      setStatusMsg(res.message);
+      return;
+    }
+
+    if (asLayerMask && res.maskCanvas) {
+      const maskCopy = cloneCanvas(res.maskCanvas);
+      updateActiveDoc((d) =>
+        pushHistory(
+          {
+            ...d,
+            layers: d.layers.map((l) =>
+              l.id === activeLayer.id
+                ? { ...l, maskCanvas: maskCopy, maskEnabled: true }
+                : l
+            ),
+            editingMask: true,
+          },
+          "AI Tách nền (Layer Mask không phá hủy)"
+        )
+      );
+      setRenderTick((t) => t + 1);
+      setStatusMsg(
+        `✨ ${res.message} — Đã gắn vào Layer Mask (giữ nguyên 100% ảnh gốc, dùng cọ Trắng/Đen để chỉnh thêm tóc/viền)!`
+      );
+      return;
+    }
+
+    if (res.dataUrl) {
       const img = new Image();
       img.onload = () => {
         const ctx = activeLayer.canvas.getContext("2d");
@@ -805,13 +869,16 @@ export default function Ps26ProWorkspace({
           ctx.clearRect(0, 0, activeLayer.canvas.width, activeLayer.canvas.height);
           ctx.drawImage(img, 0, 0, activeLayer.canvas.width, activeLayer.canvas.height);
         }
-        updateActiveDoc((d) => pushHistory({ ...d }, "AI Tách nền PNG"));
+        updateActiveDoc((d) =>
+          pushHistory(
+            { ...d },
+            `AI Tách nền (${res.engineUsed || mode})`
+          )
+        );
         setRenderTick((t) => t + 1);
         setStatusMsg("✨ " + res.message);
       };
       img.src = res.dataUrl;
-    } else {
-      setStatusMsg(res.message);
     }
   };
 
@@ -2283,7 +2350,11 @@ export default function Ps26ProWorkspace({
                       <PsMenuBtn label="✨ Smart Harmonize (Khớp sáng & Bóng 3D)" onClick={() => { setOpenMenu(null); handleSmartHarmonize(0.75); }} />
                       <PsMenuBtn label="✨ AI Outpaint (Mở rộng khung 4 hướng)" onClick={() => { setOpenMenu(null); void handleAiOutpaint(); }} />
                       <PsMenuBtn label="✨ Bung ảnh thành đa lớp (Decompose)" onClick={() => { setOpenMenu(null); void handleDecomposeToLayers(); }} />
-                      <PsMenuBtn label="✨ AI Tách nền 1 chạm (PNG)" onClick={() => { setOpenMenu(null); void handleAiRemoveBg(); }} />
+                      <div className="my-1 border-t border-[#3b3b42]" />
+                      <PsMenuBtn label="✨ Tách nền AI (Người & Vạn vật • Khử viền tóc)" onClick={() => { setOpenMenu(null); void handleAiRemoveBg("auto", false); }} />
+                      <PsMenuBtn label="✨ Tách nền Vạn vật / Sản phẩm / Logo (0đ)" onClick={() => { setOpenMenu(null); void handleAiRemoveBg("object", false); }} />
+                      <PsMenuBtn label="✨ Tách nền Siêu nét WebGPU RMBG-1.4" onClick={() => { setOpenMenu(null); void handleAiRemoveBg("rmbg-pro", false); }} />
+                      <PsMenuBtn label="✨ Tách nền → Layer Mask (Giữ ảnh gốc)" onClick={() => { setOpenMenu(null); void handleAiRemoveBg("auto", true); }} />
                       <div className="my-1 border-t border-[#3b3b42]" />
                       <PsMenuBtn label="Layer Mask → Reveal All (Trắng)" onClick={() => { setOpenMenu(null); handleToggleLayerMask("reveal"); }} />
                       <PsMenuBtn label="Layer Mask → Hide All (Đen)" onClick={() => { setOpenMenu(null); handleToggleLayerMask("hide"); }} />
@@ -2390,6 +2461,16 @@ export default function Ps26ProWorkspace({
                   {/* ---- 7. FILTER (ẢNH 8 CS6) ---- */}
                   {m.key === "filter" && (
                     <>
+                      <PsMenuBtn
+                        label="⚡ Liquify Studio (WebGL2 GPU 60 FPS)..."
+                        shortcut="Shift+Ctrl+X"
+                        onClick={() => {
+                          setOpenMenu(null);
+                          if (!activeLayer || activeLayer.locked) return;
+                          setShowLiquifyModal(true);
+                        }}
+                      />
+                      <div className="my-1 border-t border-[#3b3b42]" />
                       {lastFilter && (
                         <>
                           <PsMenuBtn label={`Last Filter: ${lastFilter.label}`} shortcut="Ctrl+F" onClick={() => { setOpenMenu(null); handleRunFilter(lastFilter.id, lastFilter.label); }} />
@@ -3260,13 +3341,37 @@ export default function Ps26ProWorkspace({
                 </div>
               )}
 
-              <div className="h-6 bg-[#252527] border-t border-[#3a3a3f] px-3 flex items-center justify-between text-[10px] text-gray-400 shrink-0">
+              <div className="h-6 bg-[#252527] border-t border-[#3a3a3f] px-3 flex items-center justify-between gap-2 text-[10px] text-gray-400 shrink-0">
                 <span className="truncate">{busyMsg ?? statusMsg}</span>
-                <span className="shrink-0 font-mono text-gray-300">
-                  {Math.round(zoom * 100)}% • {activeDoc.width}×{activeDoc.height} px • RGB/8 • {activeDoc.layers.length} lớp
-                  {quickMaskMode ? " • [QUICK MASK]" : ""}
-                  {activeDoc.editingMask ? " • [LAYER MASK]" : ""}
-                </span>
+                <div className="flex items-center gap-2 shrink-0">
+                  {gpuInfo && (
+                    <span
+                      title={
+                        gpuInfo.supported
+                          ? `Tăng tốc phần cứng GPU WebGL2 đang hoạt động: ${gpuInfo.renderer} (Max Texture ${gpuInfo.maxTextureSize}px)`
+                          : "Trình duyệt đang chạy bộ lọc ở chế độ CPU 2D Fallback"
+                      }
+                      className={
+                        "hidden sm:inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[9px] font-bold " +
+                        (gpuInfo.supported
+                          ? "bg-emerald-500/15 text-emerald-300 border border-emerald-400/30"
+                          : "bg-amber-500/15 text-amber-300 border border-amber-400/30")
+                      }
+                    >
+                      {gpuInfo.supported ? (
+                        <Zap className="w-2.5 h-2.5" />
+                      ) : (
+                        <Cpu className="w-2.5 h-2.5" />
+                      )}
+                      <span>{gpuInfo.supported ? "WebGL2 GPU" : "CPU 2D"}</span>
+                    </span>
+                  )}
+                  <span className="font-mono text-gray-300">
+                    {Math.round(zoom * 100)}% • {activeDoc.width}×{activeDoc.height} px • RGB/8 • {activeDoc.layers.length} lớp
+                    {quickMaskMode ? " • [QUICK MASK]" : ""}
+                    {activeDoc.editingMask ? " • [LAYER MASK]" : ""}
+                  </span>
+                </div>
               </div>
             </main>
 
@@ -3379,6 +3484,30 @@ export default function Ps26ProWorkspace({
             </div>
           </div>
         </div>
+      )}
+
+      {/* ==================== LIQUIFY STUDIO (WEBGL2 GPU 60 FPS) ==================== */}
+      {showLiquifyModal && activeDoc && activeLayer && (
+        <LiquifyGpuModal
+          layerName={activeLayer.name}
+          sourceCanvas={activeLayer.canvas}
+          onClose={() => setShowLiquifyModal(false)}
+          onApply={(resultCanvas, usedGpu) => {
+            const ctx = activeLayer.canvas.getContext("2d");
+            if (ctx) {
+              ctx.clearRect(0, 0, activeLayer.canvas.width, activeLayer.canvas.height);
+              ctx.drawImage(resultCanvas, 0, 0, activeLayer.canvas.width, activeLayer.canvas.height);
+            }
+            updateActiveDoc((d) =>
+              pushHistory({ ...d }, `Filter: Liquify (${usedGpu ? "WebGL2 GPU" : "CPU"})`)
+            );
+            setRenderTick((t) => t + 1);
+            setShowLiquifyModal(false);
+            setStatusMsg(
+              `⚡ Đã áp dụng Liquify lên "${activeLayer.name}" (${usedGpu ? "WebGL2 GPU 60 FPS" : "CPU 2D"})!`
+            );
+          }}
+        />
       )}
 
       {/* ==================== AI COPILOT PANEL (CHUNG + BYOK) ==================== */}
