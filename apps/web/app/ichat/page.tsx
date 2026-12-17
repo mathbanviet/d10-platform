@@ -103,6 +103,24 @@ interface MessageMeta {
   nodeInfo?: string;
   latencyMs?: number;
   generativeBlocks?: GenerativeBlock[];
+  imageUrl?: string;
+  imagePrompt?: string;
+}
+
+function isImageGenerationIntent(raw: string): boolean {
+  const p = raw.toLowerCase().trim();
+  if (!p) return false;
+  // Không chặn các yêu cầu vẽ đồ thị / hình học toán / sơ đồ khối
+  if (
+    /(đồ thị|parabol|hàm số|tam giác|đường tròn|tứ giác|hình chóp|hình lăng trụ|oxy|oxyz|sơ đồ khối|biểu đồ|bảng biến thiên|tiệm cận)/i.test(
+      p
+    )
+  ) {
+    return false;
+  }
+  return /(tạo\s*(cho|giúp|mình|em|tôi)?\s*(một|1)?\s*(bức|tấm)?\s*(hình\s*)?ảnh|tạo\s*(một|1)?\s*hình|vẽ\s*(cho|giúp|mình|em|tôi)?\s*(một|1)?\s*(bức|tấm)?\s*(ảnh|tranh|hình|minh họa)|sinh\s*ảnh|generate\s*(an?\s*)?image)/i.test(
+    p
+  );
 }
 
 const SUBJECT_NODES = [
@@ -345,6 +363,8 @@ export default function IChatPage() {
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const [imageMode, setImageMode] = useState(false);
+  const [loadingLabel, setLoadingLabel] = useState("");
   const [selectedModel, setSelectedModel] = useState("gemini-4-hydrogen");
   const [selectedSubject, setSelectedSubject] = useState("auto");
   const [selectedGrade, setSelectedGrade] = useState("Lớp 9");
@@ -1584,6 +1604,74 @@ export default function IChatPage() {
       },
     ]);
 
+    const wantsImage = imageMode || isImageGenerationIntent(userMsg);
+
+    if (wantsImage) {
+      setLoading(true);
+      setLoadingLabel("Đang tạo ảnh AI bằng FLUX.1-schnell (ZeroGPU 0đ)...");
+      const startTime = performance.now();
+      try {
+        const aspectRatio = /(16:9|ngang|phong cảnh|ảnh bìa|banner|thumbnail)/i.test(userMsg)
+          ? "16:9"
+          : /(9:16|dọc|poster|điện thoại|story)/i.test(userMsg)
+            ? "9:16"
+            : "1:1";
+        const res = await fetch("/api/design-ai/vision", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            task: "text-to-image",
+            prompt: userMsg,
+            aspectRatio,
+          }),
+        });
+        const data = (await res.json()) as {
+          ok?: boolean;
+          imageDataUrl?: string;
+          usedModel?: string;
+          error?: string;
+        };
+        const elapsed = Math.round(performance.now() - startTime);
+        if (data.ok && data.imageDataUrl) {
+          setMessages((prev) => [
+            ...prev,
+            {
+              sender: "ai",
+              text: `Đã tạo ảnh theo yêu cầu: **${userMsg}**`,
+              nodeInfo: `Tạo ảnh AI • ${data.usedModel || "FLUX.1-schnell (ZeroGPU 0đ)"}`,
+              latencyMs: elapsed,
+              imageUrl: data.imageDataUrl,
+              imagePrompt: userMsg,
+            },
+          ]);
+        } else {
+          setMessages((prev) => [
+            ...prev,
+            {
+              sender: "ai",
+              text:
+                data.error ||
+                "Hiện chưa tạo được ảnh — bạn thử lại sau vài giây nhé!",
+              nodeInfo: "Tạo ảnh AI",
+              latencyMs: elapsed,
+            },
+          ]);
+        }
+      } catch {
+        setMessages((prev) => [
+          ...prev,
+          {
+            sender: "ai",
+            text: "Có lỗi kết nối khi gọi bộ tạo ảnh AI — vui lòng thử lại!",
+          },
+        ]);
+      } finally {
+        setLoading(false);
+        setLoadingLabel("");
+      }
+      return;
+    }
+
     // Kiểm tra Bộ nhớ đệm Lượng tử ngay trên trình duyệt (0ms)
     const clientCacheKey =
       selectedSubject + "|" + selectedGrade + "|" + selectedModel + "|" + userMsg.toLowerCase();
@@ -1603,6 +1691,7 @@ export default function IChatPage() {
     }
 
     setLoading(true);
+    setLoadingLabel("");
     const startTime = performance.now();
 
     try {
@@ -1801,6 +1890,45 @@ export default function IChatPage() {
                 }
               >
                 {msg.sender === "user" ? msg.text : formatAIMessage(msg.text)}
+                {msg.sender === "ai" && msg.imageUrl && (
+                  <div className="mt-2 space-y-2">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={msg.imageUrl}
+                      alt={msg.imagePrompt || "Ảnh AI Điểm 10+"}
+                      className="rounded-xl border border-slate-200 shadow-sm max-h-[420px] w-auto object-contain bg-slate-100"
+                    />
+                    <div className="flex flex-wrap items-center gap-2">
+                      <a
+                        href={msg.imageUrl}
+                        download={`ichat-ai-${idx + 1}.webp`}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#0072bc] hover:bg-[#005896] text-white text-xs font-bold px-3 py-1.5 transition"
+                      >
+                        <span>Tải ảnh về</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          try {
+                            localStorage.setItem(
+                              "d10_pending_studio_image",
+                              JSON.stringify({
+                                dataUrl: msg.imageUrl,
+                                title: (msg.imagePrompt || "Ảnh iChat AI").slice(0, 32),
+                              })
+                            );
+                          } catch {
+                            // bỏ qua nếu quá dung lượng localStorage
+                          }
+                          window.open("/design-studio?from=ichat", "_blank");
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold px-3 py-1.5 transition cursor-pointer"
+                      >
+                        <span>Mở sửa trong Photosop 26 pro</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
                 {msg.sender === "ai" &&
                   msg.generativeBlocks &&
                   msg.generativeBlocks.length > 0 && (
@@ -1820,7 +1948,13 @@ export default function IChatPage() {
                 <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce [animation-delay:0.15s]"></div>
                 <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce [animation-delay:0.3s]"></div>
                 <span>
-                  Đang giải tại nút <strong>{currentSubjObj?.label} • {selectedGrade}</strong>...
+                  {loadingLabel ? (
+                    <strong>{loadingLabel}</strong>
+                  ) : (
+                    <>
+                      Đang giải tại nút <strong>{currentSubjObj?.label} • {selectedGrade}</strong>...
+                    </>
+                  )}
                 </span>
               </div>
             </div>
@@ -1837,16 +1971,31 @@ export default function IChatPage() {
             }}
             className="flex gap-2"
           >
+            <button
+              type="button"
+              onClick={() => setImageMode((v) => !v)}
+              title="Bật chế độ Tạo ảnh AI (FLUX.1-schnell ZeroGPU 0đ)"
+              className={
+                "px-3 py-3 rounded-xl text-xs font-bold border transition shrink-0 cursor-pointer " +
+                (imageMode
+                  ? "bg-teal-600 border-teal-600 text-white shadow-sm"
+                  : "bg-slate-50 border-slate-300 text-slate-700 hover:border-teal-500 hover:text-teal-700")
+              }
+            >
+              {imageMode ? "Đang bật: Tạo ảnh AI" : "Tạo ảnh AI"}
+            </button>
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={
-                "Nhập câu hỏi " +
-                (currentSubjObj?.label.replace(/^[^\s]+\s/, "") || "bất kỳ") +
-                " (" +
-                selectedGrade +
-                " - SGK Kết nối tri thức) tại đây..."
+                imageMode
+                  ? "Mô tả bức ảnh bạn muốn AI vẽ (VD: Cô gái Hàn 18 tuổi ánh sáng studio, Phong cảnh Đà Lạt hoàng hôn)..."
+                  : "Nhập câu hỏi " +
+                    (currentSubjObj?.label.replace(/^[^\s]+\s/, "") || "bất kỳ") +
+                    " (" +
+                    selectedGrade +
+                    " - SGK Kết nối tri thức) hoặc gõ 'tạo ảnh...' tại đây..."
               }
               className="flex-1 border border-gray-300 rounded-xl px-4 py-3 text-sm md:text-base focus:outline-none focus:border-blue-600 transition"
             />

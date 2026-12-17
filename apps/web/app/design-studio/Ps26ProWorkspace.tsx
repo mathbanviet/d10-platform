@@ -867,6 +867,53 @@ export default function Ps26ProWorkspace({
 
   useEffect(() => {
     setGpuInfo(getWebGl2GpuInfo());
+    // Tự động mở ảnh được chuyển sang từ iChat (?from=ichat)
+    try {
+      const raw = window.localStorage.getItem("d10_pending_studio_image");
+      if (!raw) return;
+      window.localStorage.removeItem("d10_pending_studio_image");
+      const parsed = JSON.parse(raw) as { dataUrl?: string; title?: string };
+      if (!parsed.dataUrl) return;
+      const img = new Image();
+      img.onload = () => {
+        const w = Math.max(64, img.naturalWidth || 832);
+        const h = Math.max(64, img.naturalHeight || 832);
+        const c = createBlankCanvas(w, h);
+        c.getContext("2d")?.drawImage(img, 0, 0, w, h);
+        const layer: Ps26Layer = {
+          id: createPs26Id("ichat_img"),
+          name: (parsed.title || "Ảnh iChat AI").slice(0, 28),
+          visible: true,
+          locked: false,
+          opacity: 1,
+          blendMode: "source-over",
+          x: 0,
+          y: 0,
+          canvas: c,
+        };
+        const newDoc: Ps26Doc = {
+          id: createPs26Id("doc"),
+          title: (parsed.title || "Ảnh iChat AI").slice(0, 32),
+          width: w,
+          height: h,
+          layers: [layer],
+          activeLayerId: layer.id,
+          editingMask: false,
+          selection: null,
+          history: [],
+          historyIndex: -1,
+        };
+        newDoc.history = [captureHistoryItem(newDoc, "Nhận ảnh từ iChat AI")];
+        newDoc.historyIndex = 0;
+        setDocs((prev) => [...prev, newDoc]);
+        setActiveDocId(newDoc.id);
+        setShowWelcome(false);
+        setStatusMsg(`✨ Đã mở ảnh từ iChat AI (${w}×${h} px) sẵn sàng tách nền / gắn chữ thư pháp!`);
+      };
+      img.src = parsed.dataUrl;
+    } catch {
+      // ignore
+    }
   }, []);
 
   const handleRunFilter = useCallback(

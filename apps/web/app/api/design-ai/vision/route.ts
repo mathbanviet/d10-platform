@@ -177,6 +177,31 @@ export async function POST(req: Request) {
         );
       }
 
+      // Tự dịch & tối ưu prompt Tiếng Việt -> Tiếng Anh nhiếp ảnh (~0.8s) để FLUX.1-schnell vẽ chuẩn đẹp hơn hẳn
+      let renderPrompt = prompt;
+      if (/[\u00C0-\u1EF9]/.test(prompt) && geminiKeys.length > 0) {
+        try {
+          const translatorAi = new GoogleGenAI({
+            apiKey: geminiKeys[0]!,
+            httpOptions: { timeout: 5_000 },
+          });
+          const tr = await Promise.race([
+            translatorAi.interactions.create({
+              model: "gemini-3.5-flash-lite",
+              store: false,
+              input: `Translate and refine this Vietnamese image request into ONE concise, vivid, photorealistic or artistic English image-generation prompt (under 45 words, no quotes, no explanation): "${prompt}"`,
+            }),
+            new Promise<never>((_, rej) => setTimeout(() => rej(new Error("timeout")), 4_500)),
+          ]);
+          const translated = (tr.output_text || "").trim().replace(/^["']|["']$/g, "");
+          if (translated.length >= 8 && translated.length <= 360) {
+            renderPrompt = translated;
+          }
+        } catch {
+          // giữ nguyên prompt gốc nếu dịch chậm
+        }
+      }
+
       // 0a. Nhánh Hugging Face FLUX.1-schnell ZeroGPU (Miễn phí 0đ, siêu nhanh ~4 giây!)
       const hfToken =
         byokProvider === "huggingface" && byokKey.length > 10
@@ -211,7 +236,7 @@ export async function POST(req: Request) {
             method: "POST",
             headers,
             body: JSON.stringify({
-              data: [prompt, 0, true, imgW, imgH, 4],
+              data: [renderPrompt, 0, true, imgW, imgH, 4],
             }),
             signal: AbortSignal.timeout(16_000),
           });
@@ -279,7 +304,7 @@ export async function POST(req: Request) {
             {
               method: "POST",
               headers,
-              body: JSON.stringify({ prompt }),
+              body: JSON.stringify({ prompt: renderPrompt }),
               signal: AbortSignal.timeout(20_000),
             }
           );
