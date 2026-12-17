@@ -1471,12 +1471,21 @@ export default function Ps26ProWorkspace({
               ...byok,
             }),
           });
-          const data = (await res.json()) as {
+          const rawText = await res.text();
+          let data: {
             ok?: boolean;
             imageDataUrl?: string;
             usedModel?: string;
             error?: string;
-          };
+          } = {};
+          try {
+            data = JSON.parse(rawText) as typeof data;
+          } catch {
+            data = {
+              ok: false,
+              error: `Máy chủ tạo ảnh phản hồi chậm (HTTP ${res.status}) — hãy dán token Hugging Face miễn phí (hf_...) vào nút BYOK!`,
+            };
+          }
           if (data.ok && data.imageDataUrl) {
             const img = new Image();
             await new Promise<void>((resolve) => {

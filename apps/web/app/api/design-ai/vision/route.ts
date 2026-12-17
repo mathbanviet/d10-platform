@@ -182,6 +182,7 @@ export async function POST(req: Request) {
         byokProvider === "huggingface" && byokKey.length > 10
           ? byokKey
           : cleanKey(process.env.HF_TOKEN);
+      let hfLastError = "";
       const tryHuggingFace = async (): Promise<{
         imageDataUrl: string;
         usedModel: string;
@@ -203,6 +204,7 @@ export async function POST(req: Request) {
                   Authorization: `Bearer ${hfToken}`,
                 },
                 body: JSON.stringify({ inputs: prompt }),
+                signal: AbortSignal.timeout(24_000),
               }
             );
             if (res.ok) {
@@ -218,15 +220,37 @@ export async function POST(req: Request) {
                   };
                 }
               }
+            } else {
+              const errTxt = (await res.text()).slice(0, 140);
+              hfLastError = `HTTP ${res.status}: ${errTxt}`;
             }
-          } catch {
-            // thử model kế tiếp
+          } catch (err) {
+            hfLastError = err instanceof Error ? err.message.slice(0, 120) : "Timeout Hugging Face";
           }
         }
         return null;
       };
 
-      if (byokProvider === "huggingface" && byokKey.length > 10) {
+      if (byokProvider === "huggingface") {
+        if (byokKey.length <= 10) {
+          return NextResponse.json({
+            ok: false,
+            error:
+              "⚠️ Bạn đang chọn 'HF Free (Ảnh 0đ)' nhưng chưa dán token hf_... vào ô BYOK!",
+          });
+        }
+        const hfRes = await tryHuggingFace();
+        if (hfRes) {
+          return NextResponse.json({ ok: true, ...hfRes });
+        }
+        return NextResponse.json({
+          ok: false,
+          error: `⚠️ Token Hugging Face chưa tạo được ảnh (${hfLastError || "hãy kiểm tra token đã bật quyền 'Make calls to Inference Providers' tại huggingface.co/settings/tokens"}).`,
+        });
+      }
+
+      // Nếu server đã có HF_TOKEN sẵn, ưu tiên dùng trước khi Gemini Free Tier bị limit: 0
+      if (byokProvider === "auto" && hfToken.length > 10) {
         const hfRes = await tryHuggingFace();
         if (hfRes) {
           return NextResponse.json({ ok: true, ...hfRes });
@@ -235,6 +259,7 @@ export async function POST(req: Request) {
 
       // 0b. Nhánh BYOK OpenAI (gpt-image-1 / dall-e-3) nếu người dùng chọn OpenAI Key
       if (byokProvider === "openai" && byokKey.length > 10) {
+        let openAiErr = "";
         for (const openAiModel of ["gpt-image-1", "dall-e-3"] as const) {
           try {
             const res = await fetch("https://api.openai.com/v1/images/generations", {
@@ -249,6 +274,7 @@ export async function POST(req: Request) {
                 size: "1024x1024",
                 ...(openAiModel === "dall-e-3" ? { response_format: "b64_json" } : {}),
               }),
+              signal: AbortSignal.timeout(28_000),
             });
             if (res.ok) {
               const data = (await res.json()) as {
@@ -262,32 +288,51 @@ export async function POST(req: Request) {
                   usedModel: `BYOK OpenAI (${openAiModel})`,
                 });
               }
+            } else {
+              openAiErr = `HTTP ${res.status}: ${(await res.text()).slice(0, 120)}`;
             }
-          } catch {
-            // thử model tiếp theo
+          } catch (err) {
+            openAiErr = err instanceof Error ? err.message.slice(0, 100) : "Lỗi OpenAI";
           }
         }
+        return NextResponse.json({
+          ok: false,
+          error: `⚠️ OpenAI Key chưa tạo được ảnh (${openAiErr || "kiểm tra số dư/quyền key"}).`,
+        });
       }
 
-      // 0c. Nhánh Gemini Nano Banana (BẮT BUỘC apiVersion: "v1beta" cho response_modalities: ["image"])
+      // 0c. Nhánh Gemini Nano Banana (v1beta + fail-fast chống 504 Timeout trên Vercel!)
       let lastErrDetail = "";
       let isFreeTierLimitZero = false;
+      const deadline = Date.now() + 26_000;
       const fullPrompt = `${prompt}. High quality, crisp details, balanced natural lighting, no unwanted text watermark.`;
-      for (const apiKey of geminiKeys) {
+      const keysToTry =
+        byokProvider === "gemini" && byokKey.length > 10
+          ? [byokKey]
+          : geminiKeys.slice(0, 2);
+
+      outerGemini: for (const apiKey of keysToTry) {
+        if (Date.now() > deadline) break;
         const isUserKey = Boolean(byokKey && apiKey === byokKey);
         const ai = new GoogleGenAI({
           apiKey,
           apiVersion: "v1beta",
-          httpOptions: { timeout: 42_000 },
+          httpOptions: { timeout: 14_000 },
         });
         for (const modelName of IMAGE_EDIT_MODELS) {
+          if (Date.now() > deadline) break outerGemini;
           try {
-            const interaction = await ai.interactions.create({
-              model: modelName,
-              response_modalities: ["image"],
-              store: false,
-              input: fullPrompt,
-            });
+            const interaction = await Promise.race([
+              ai.interactions.create({
+                model: modelName,
+                response_modalities: ["image"],
+                store: false,
+                input: fullPrompt,
+              }),
+              new Promise<never>((_, reject) =>
+                setTimeout(() => reject(new Error("Quá thời gian chờ model tạo ảnh")), 14_000)
+              ),
+            ]);
             const img = extractImageFromInteraction(interaction);
             if (img) {
               return NextResponse.json({
@@ -298,24 +343,20 @@ export async function POST(req: Request) {
             }
           } catch (err) {
             const msg = err instanceof Error ? err.message : "Lỗi kết nối model ảnh";
-            if (/limit:\s*0|free tier/i.test(msg)) isFreeTierLimitZero = true;
             lastErrDetail = msg.slice(0, 140);
+            if (/limit:\s*0|free tier/i.test(msg)) {
+              isFreeTierLimitZero = true;
+              // Nếu là khóa Free Tier bị Google chặn limit: 0 -> thoát nhanh sau 1 lần để không treo 60s gây 504!
+              if (!isUserKey) break outerGemini;
+            }
           }
-        }
-      }
-
-      // 0d. Fallback sang HF_TOKEN hệ thống nếu Gemini Free Tier bị limit: 0
-      if (byokProvider !== "huggingface") {
-        const hfRes = await tryHuggingFace();
-        if (hfRes) {
-          return NextResponse.json({ ok: true, ...hfRes });
         }
       }
 
       return NextResponse.json({
         ok: false,
         error: isFreeTierLimitZero
-          ? "⚠️ Khóa Gemini miễn phí (Free Tier) bị Google giới hạn tạo ảnh (limit: 0). Hãy bấm nút BYOK góc trên → chọn tab 'HF Free (Ảnh)' dán token miễn phí từ huggingface.co/settings/tokens (tạo ảnh FLUX 0đ), hoặc dán Gemini Paid Key / OpenAI Key!"
+          ? "⚠️ 3 khóa Gemini miễn phí trên hệ thống bị Google chặn tạo ảnh (Free Tier limit: 0). Để tạo ảnh thật 0đ ngay: bấm nút BYOK ở trên → chọn 'HF Free (Ảnh 0đ)' và dán token miễn phí (hf_...) lấy tại huggingface.co/settings/tokens (hoặc dán Gemini Paid Key / OpenAI Key)!"
           : geminiKeys.length === 0
             ? "⚠️ Chưa có API Key tạo ảnh — hãy bấm nút BYOK và dán khóa Hugging Face miễn phí (hf_...), Gemini Paid Key hoặc OpenAI Key!"
             : `⚠️ Không tạo được ảnh từ API Key hiện tại (${lastErrDetail || "hết hạn mức tạo ảnh"}). Hãy bấm nút BYOK để dán khóa Hugging Face miễn phí (hf_...), Gemini Paid Key hoặc OpenAI Key!`,
