@@ -360,6 +360,11 @@ export default function FreeMediaHubModal({
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
+                {videoEngine === "wan2.2-faster" && !sourceImage && (
+                  <p className="w-full text-[11px] font-medium text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
+                    Wan 2.2 chỉ biến ảnh thành video. Chưa chọn ảnh nguồn nên hệ thống sẽ dùng LTX-Video để tạo từ mô tả.
+                  </p>
+                )}
                 <input
                   ref={fileRef}
                   type="file"
@@ -427,13 +432,12 @@ export default function FreeMediaHubModal({
                   />
                   <p className="text-[11px] text-slate-500">Động cơ: {videoModel}</p>
                   <a
-                    href={videoUrl}
-                    target="_blank"
-                    rel="noreferrer"
+                    href={`/api/design-ai/video/download?url=${encodeURIComponent(videoUrl)}&name=video-ai-d10`}
+                    download="video-ai-d10.mp4"
                     className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5"
                   >
                     <Download className="w-3.5 h-3.5" />
-                    <span>Mở / tải video MP4</span>
+                    <span>Tải video MP4 về máy</span>
                   </a>
                 </div>
               )}
