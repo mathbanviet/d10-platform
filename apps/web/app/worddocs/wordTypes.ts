@@ -192,7 +192,9 @@ export type RibbonTabId =
   | "mailings"
   | "review"
   | "view"
-  | "help";
+  | "help"
+  | "tableDesign"
+  | "tableLayout";
 
 export interface UiState {
   viewMode: ViewMode;

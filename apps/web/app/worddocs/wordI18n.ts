@@ -36,6 +36,8 @@ export const WORD_DICT = {
       review: "Xem lại",
       view: "Xem",
       help: "Trợ giúp",
+      tableDesign: "Thiết kế bảng",
+      tableLayout: "Bố cục bảng",
     },
     // Title bar & Status bar
     saved: "Đã lưu",
@@ -257,6 +259,8 @@ export const WORD_DICT = {
       review: "Review",
       view: "View",
       help: "Help",
+      tableDesign: "Table Design",
+      tableLayout: "Table Layout",
     },
     saved: "Saved",
     saving: "Saving...",

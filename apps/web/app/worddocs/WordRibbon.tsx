@@ -3,7 +3,7 @@
 import type { Editor } from "@tiptap/core";
 import type { DocSettings, RibbonTabId, ViewMode } from "./wordTypes";
 import type { ExportFormat } from "./docExport";
-import type { WordDict } from "./wordI18n";
+import type { WordDict, WordLang } from "./wordI18n";
 import { HomeRibbon } from "./tabs/HomeRibbon";
 import { InsertRibbon } from "./tabs/InsertRibbon";
 import { DesignRibbon } from "./tabs/DesignRibbon";
@@ -13,6 +13,8 @@ import { MailingsRibbon } from "./tabs/MailingsRibbon";
 import { ReviewRibbon } from "./tabs/ReviewRibbon";
 import { ViewRibbon } from "./tabs/ViewRibbon";
 import { HelpRibbon } from "./tabs/HelpRibbon";
+import { TableDesignRibbon } from "./tabs/TableDesignRibbon";
+import { TableLayoutRibbon } from "./tabs/TableLayoutRibbon";
 
 export interface WordRibbonProps {
   tab: RibbonTabId;
@@ -48,6 +50,7 @@ export interface WordRibbonProps {
   onShowShortcuts: () => void;
   onExport: (fmt: ExportFormat) => void;
   onBackstage: () => void;
+  lang: WordLang;
   t: WordDict;
 }
 
@@ -86,6 +89,7 @@ export function WordRibbon({
   onShowShortcuts,
   onExport,
   onBackstage,
+  lang,
   t,
 }: WordRibbonProps) {
   switch (tab) {
@@ -159,6 +163,10 @@ export function WordRibbon({
           t={t}
         />
       );
+    case "tableDesign":
+      return <TableDesignRibbon editor={editor} lang={lang} />;
+    case "tableLayout":
+      return <TableLayoutRibbon editor={editor} lang={lang} />;
     case "help":
       return (
         <HelpRibbon

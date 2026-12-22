@@ -92,6 +92,8 @@ const TAB_IDS: RibbonTabId[] = [
   "help",
 ];
 
+const TABLE_TAB_IDS: RibbonTabId[] = ["tableDesign", "tableLayout"];
+
 const SHORTCUTS: Array<{ keys: string; desc: string }> = [
   { keys: "Ctrl + S", desc: "Lưu tài liệu hiện tại" },
   { keys: "Ctrl + P", desc: "In tài liệu / Xuất PDF" },
@@ -133,6 +135,7 @@ export function WordApp() {
   const [versions, setVersions] = useState<DocVersionSnapshot[]>([]);
   const [embedModalOpen, setEmbedModalOpen] = useState(false);
   const [showQat, setShowQat] = useState(true);
+  const [inTable, setInTable] = useState(false);
   const [stats, setStats] = useState({ words: 0, chars: 0 });
   const titleInputRef = useRef<HTMLInputElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
@@ -217,6 +220,26 @@ export function WordApp() {
       if (draftTimer.current) clearTimeout(draftTimer.current);
     };
   }, []);
+
+  // Tự động phát hiện con trỏ trong bảng để hiện/ẩn 2 thẻ ngữ cảnh Thiết kế bảng & Bố cục bảng
+  useEffect(() => {
+    if (!editor) return;
+    const syncTableContext = () => {
+      const active = editor.isActive("table");
+      setInTable(active);
+      if (!active) {
+        setRibbonTab((prev) =>
+          prev === "tableDesign" || prev === "tableLayout" ? "home" : prev
+        );
+      }
+    };
+    editor.on("selectionUpdate", syncTableContext);
+    editor.on("transaction", syncTableContext);
+    return () => {
+      editor.off("selectionUpdate", syncTableContext);
+      editor.off("transaction", syncTableContext);
+    };
+  }, [editor]);
 
   const syncEditorContent = useCallback(
     (nextJson: JSONContent) => {
@@ -939,6 +962,33 @@ export function WordApp() {
                   </button>
                 ))}
 
+                {/* 2 thẻ ngữ cảnh Thiết kế bảng & Bố cục bảng — tự xuất hiện khi con trỏ ở trong bảng */}
+                {inTable &&
+                  TABLE_TAB_IDS.map((tabId) => (
+                    <button
+                      key={tabId}
+                      type="button"
+                      onClick={() => {
+                        setRibbonTab(tabId);
+                        if (ui.ribbonCollapsed) {
+                          setUi((u) => ({ ...u, ribbonCollapsed: false }));
+                        }
+                      }}
+                      onDoubleClick={() =>
+                        setUi((u) => ({ ...u, ribbonCollapsed: !u.ribbonCollapsed }))
+                      }
+                      aria-current={ribbonTab === tabId ? "page" : undefined}
+                      className={
+                        "whitespace-nowrap px-1.5 py-1 transition " +
+                        (ribbonTab === tabId && !ui.ribbonCollapsed
+                          ? "border-b-2 border-[#0f4490] bg-[#e1ecfa] font-bold text-[#0f4490]"
+                          : "font-semibold text-[#185abd] hover:bg-[#e8f0fa]")
+                      }
+                    >
+                      {t.tabs[tabId]}
+                    </button>
+                  ))}
+
                 {/* Nút rút gọn / thả xuống Ribbon chuẩn Microsoft Word 2024 */}
                 <div className="ml-auto flex shrink-0 items-center pl-2">
                   <RPopover
@@ -1087,6 +1137,7 @@ export function WordApp() {
                     onShowShortcuts={() => setShowShortcuts(true)}
                     onExport={(fmt) => void handleExport(fmt)}
                     onBackstage={() => setView("backstage")}
+                    lang={lang}
                     t={t}
                   />
                 </div>
