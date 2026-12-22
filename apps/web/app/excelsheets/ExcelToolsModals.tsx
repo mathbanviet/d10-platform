@@ -1021,6 +1021,88 @@ export function PivotTableModal({
   );
 }
 
+/* ============================ 7. HỘP THOẠI CHÈN Ô / XÓA Ô (INSERT / DELETE CELLS) ============================ */
+
+export type CellShiftAction =
+  | "shiftRight"
+  | "shiftDown"
+  | "shiftLeft"
+  | "shiftUp"
+  | "entireRow"
+  | "entireCol";
+
+export function InsertDeleteCellsModal({
+  mode,
+  onConfirm,
+  onClose,
+}: {
+  mode: "insert" | "delete";
+  onConfirm: (action: CellShiftAction) => void;
+  onClose: () => void;
+}) {
+  const [choice, setChoice] = useState<CellShiftAction>(
+    mode === "insert" ? "shiftDown" : "shiftUp"
+  );
+
+  const options: Array<{ value: CellShiftAction; label: string }> =
+    mode === "insert"
+      ? [
+          { value: "shiftRight", label: "Dịch các ô sang phải (Shift cells right)" },
+          { value: "shiftDown", label: "Dịch các ô xuống dưới (Shift cells down)" },
+          { value: "entireRow", label: "Chèn cả hàng (Entire row)" },
+          { value: "entireCol", label: "Chèn cả cột (Entire column)" },
+        ]
+      : [
+          { value: "shiftLeft", label: "Dịch các ô sang trái (Shift cells left)" },
+          { value: "shiftUp", label: "Dịch các ô lên trên (Shift cells up)" },
+          { value: "entireRow", label: "Xóa cả hàng (Entire row)" },
+          { value: "entireCol", label: "Xóa cả cột (Entire column)" },
+        ];
+
+  return (
+    <WdModal
+      title={mode === "insert" ? "Chèn ô (Insert Cells)" : "Xóa ô (Delete Cells)"}
+      onClose={onClose}
+      width={380}
+      footer={
+        <>
+          <WdButton onClick={onClose}>Hủy</WdButton>
+          <WdButton
+            primary
+            onClick={() => {
+              onConfirm(choice);
+              onClose();
+            }}
+          >
+            OK
+          </WdButton>
+        </>
+      }
+    >
+      <div className="space-y-2 text-xs">
+        <div className="font-semibold text-slate-700">
+          {mode === "insert" ? "Chọn kiểu chèn:" : "Chọn kiểu xóa:"}
+        </div>
+        {options.map((opt) => (
+          <label
+            key={opt.value}
+            className="flex cursor-pointer items-center gap-2 rounded border border-slate-200 px-3 py-2 hover:bg-emerald-50/60"
+          >
+            <input
+              type="radio"
+              name="cellShift"
+              checked={choice === opt.value}
+              onChange={() => setChoice(opt.value)}
+              className="accent-[#107c41]"
+            />
+            <span>{opt.label}</span>
+          </label>
+        ))}
+      </div>
+    </WdModal>
+  );
+}
+
 /* ============================ 6. BẢNG PHÍM TẮT EXCEL 365 ============================ */
 
 export function ShortcutsModal({ onClose }: { onClose: () => void }) {

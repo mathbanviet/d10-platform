@@ -56,9 +56,11 @@ import {
   ChartModal,
   FormulaAuditModal,
   GoalSeekModal,
+  InsertDeleteCellsModal,
   InsertFunctionModal,
   PivotTableModal,
   ShortcutsModal,
+  type CellShiftAction,
 } from "./ExcelToolsModals";
 
 const EXCEL_TABS: Array<{ id: ExcelTabId; vi: string; en: string }> = [
@@ -187,6 +189,9 @@ export function ExcelApp() {
   const [chartType, setChartType] = useState<"bar" | "line" | "pie" | null>(null);
   const [showPivot, setShowPivot] = useState(false);
   const [showShortcuts, setShowShortcuts] = useState(false);
+  const [cellShiftModal, setCellShiftModal] = useState<"insert" | "delete" | null>(
+    null
+  );
 
   // Vùng chọn ô & trạng thái đang sửa ô
   const [sel, setSel] = useState<SelRange>({ r1: 0, c1: 0, r2: 0, c2: 0 });
@@ -663,6 +668,234 @@ export function ExcelApp() {
     },
     [isVi, showToast, updateActiveSheet]
   );
+
+  /** Chèn thật sự hàng trống tại vùng đang chọn (đẩy các hàng dưới xuống & tự cập nhật công thức). */
+  const handleInsertRows = useCallback(() => {
+    const count = maxR - minR + 1;
+    updateActiveSheet((sh) => {
+      const nextRows = Math.min(200, sh.rows + count);
+      const nextCells: Record<string, SheetCell> = {};
+      Object.entries(sh.cells).forEach(([k, cell]) => {
+        const [rs, cs] = k.split(",");
+        const r = Number(rs) || 0;
+        const c = Number(cs) || 0;
+        const nr = r >= minR ? r + count : r;
+        if (nr >= nextRows) return;
+        const nextRaw = cell.raw.trim().startsWith("=")
+          ? cell.raw.replace(/(\$?)([A-Za-z])(\$?)(\d+)\b/g, (full, cd: string, col: string, rd: string, rowStr: string) => {
+              const refR = Number.parseInt(rowStr, 10) - 1;
+              if (refR >= minR) return `${cd}${col}${rd}${refR + 1 + count}`;
+              return full;
+            })
+          : cell.raw;
+        nextCells[cellKey(nr, c)] = { ...cell, raw: nextRaw };
+      });
+      return { ...sh, rows: nextRows, cells: nextCells };
+    });
+    showToast(isVi ? `Đã chèn ${count} hàng tại hàng ${minR + 1}.` : `Inserted ${count} row(s).`);
+  }, [isVi, maxR, minR, showToast, updateActiveSheet]);
+
+  /** Chèn thật sự cột trống tại vùng đang chọn (đẩy các cột bên phải sang & tự cập nhật công thức). */
+  const handleInsertCols = useCallback(() => {
+    const count = maxC - minC + 1;
+    updateActiveSheet((sh) => {
+      const nextCols = Math.min(26, sh.cols + count);
+      const nextCells: Record<string, SheetCell> = {};
+      Object.entries(sh.cells).forEach(([k, cell]) => {
+        const [rs, cs] = k.split(",");
+        const r = Number(rs) || 0;
+        const c = Number(cs) || 0;
+        const nc = c >= minC ? c + count : c;
+        if (nc >= nextCols) return;
+        const nextRaw = cell.raw.trim().startsWith("=")
+          ? cell.raw.replace(/(\$?)([A-Za-z])(\$?)(\d+)\b/g, (full, cd: string, col: string, rd: string, rowStr: string) => {
+              const refC = EXCEL_COLS.indexOf(col.toUpperCase());
+              if (refC >= minC && refC + count < nextCols) {
+                return `${cd}${EXCEL_COLS[refC + count]}${rd}${rowStr}`;
+              }
+              return full;
+            })
+          : cell.raw;
+        nextCells[cellKey(r, nc)] = { ...cell, raw: nextRaw };
+      });
+      return { ...sh, cols: nextCols, cells: nextCells };
+    });
+    showToast(
+      isVi
+        ? `Đã chèn ${count} cột tại cột ${EXCEL_COLS[minC]}.`
+        : `Inserted ${count} column(s).`
+    );
+  }, [isVi, maxC, minC, showToast, updateActiveSheet]);
+
+  /** Xóa thật sự hàng đang chọn (kéo các hàng bên dưới lên). */
+  const handleDeleteRows = useCallback(() => {
+    const count = maxR - minR + 1;
+    updateActiveSheet((sh) => {
+      const nextCells: Record<string, SheetCell> = {};
+      Object.entries(sh.cells).forEach(([k, cell]) => {
+        const [rs, cs] = k.split(",");
+        const r = Number(rs) || 0;
+        const c = Number(cs) || 0;
+        if (r >= minR && r <= maxR) return;
+        const nr = r > maxR ? r - count : r;
+        const nextRaw = cell.raw.trim().startsWith("=")
+          ? cell.raw.replace(/(\$?)([A-Za-z])(\$?)(\d+)\b/g, (full, cd: string, col: string, rd: string, rowStr: string) => {
+              const refR = Number.parseInt(rowStr, 10) - 1;
+              if (refR > maxR) return `${cd}${col}${rd}${refR + 1 - count}`;
+              return full;
+            })
+          : cell.raw;
+        nextCells[cellKey(nr, c)] = { ...cell, raw: nextRaw };
+      });
+      return { ...sh, cells: nextCells };
+    });
+    showToast(isVi ? `Đã xóa ${count} hàng.` : `Deleted ${count} row(s).`);
+  }, [isVi, maxR, minR, showToast, updateActiveSheet]);
+
+  /** Xóa thật sự cột đang chọn (kéo các cột bên phải sang trái). */
+  const handleDeleteCols = useCallback(() => {
+    const count = maxC - minC + 1;
+    updateActiveSheet((sh) => {
+      const nextCells: Record<string, SheetCell> = {};
+      Object.entries(sh.cells).forEach(([k, cell]) => {
+        const [rs, cs] = k.split(",");
+        const r = Number(rs) || 0;
+        const c = Number(cs) || 0;
+        if (c >= minC && c <= maxC) return;
+        const nc = c > maxC ? c - count : c;
+        const nextRaw = cell.raw.trim().startsWith("=")
+          ? cell.raw.replace(/(\$?)([A-Za-z])(\$?)(\d+)\b/g, (full, cd: string, col: string, rd: string, rowStr: string) => {
+              const refC = EXCEL_COLS.indexOf(col.toUpperCase());
+              if (refC > maxC) return `${cd}${EXCEL_COLS[refC - count]}${rd}${rowStr}`;
+              return full;
+            })
+          : cell.raw;
+        nextCells[cellKey(r, nc)] = { ...cell, raw: nextRaw };
+      });
+      return { ...sh, cells: nextCells };
+    });
+    showToast(isVi ? `Đã xóa ${count} cột.` : `Deleted ${count} column(s).`);
+  }, [isVi, maxC, minC, showToast, updateActiveSheet]);
+
+  /** Chèn/Xóa ô theo 4 hướng từ hộp thoại Insert Cells / Delete Cells. */
+  const handleCellShiftAction = useCallback(
+    (mode: "insert" | "delete", action: CellShiftAction) => {
+      if (action === "entireRow") {
+        if (mode === "insert") handleInsertRows();
+        else handleDeleteRows();
+        return;
+      }
+      if (action === "entireCol") {
+        if (mode === "insert") handleInsertCols();
+        else handleDeleteCols();
+        return;
+      }
+      const rowSpan = maxR - minR + 1;
+      const colSpan = maxC - minC + 1;
+      updateActiveSheet((sh) => {
+        const nextCells: Record<string, SheetCell> = {};
+        Object.entries(sh.cells).forEach(([k, cell]) => {
+          const [rs, cs] = k.split(",");
+          const r = Number(rs) || 0;
+          const c = Number(cs) || 0;
+
+          if (action === "shiftDown") {
+            if (c >= minC && c <= maxC && r >= minR) {
+              if (r + rowSpan < sh.rows) nextCells[cellKey(r + rowSpan, c)] = cell;
+            } else {
+              nextCells[k] = cell;
+            }
+          } else if (action === "shiftRight") {
+            if (r >= minR && r <= maxR && c >= minC) {
+              if (c + colSpan < sh.cols) nextCells[cellKey(r, c + colSpan)] = cell;
+            } else {
+              nextCells[k] = cell;
+            }
+          } else if (action === "shiftUp") {
+            if (c >= minC && c <= maxC && r >= minR && r <= maxR) return;
+            if (c >= minC && c <= maxC && r > maxR) {
+              nextCells[cellKey(r - rowSpan, c)] = cell;
+            } else {
+              nextCells[k] = cell;
+            }
+          } else if (action === "shiftLeft") {
+            if (r >= minR && r <= maxR && c >= minC && c <= maxC) return;
+            if (r >= minR && r <= maxR && c > maxC) {
+              nextCells[cellKey(r, c - colSpan)] = cell;
+            } else {
+              nextCells[k] = cell;
+            }
+          }
+        });
+        return { ...sh, cells: nextCells };
+      });
+    },
+    [
+      handleDeleteCols,
+      handleDeleteRows,
+      handleInsertCols,
+      handleInsertRows,
+      maxC,
+      maxR,
+      minC,
+      minR,
+      updateActiveSheet,
+    ]
+  );
+
+  const handleInsertSheet = useCallback(() => {
+    if (!workbook) return;
+    const nextSh = createBlankSheet(`Sheet${workbook.sheets.length + 1}`);
+    persistWorkbook({
+      ...workbook,
+      sheets: [...workbook.sheets, nextSh],
+      activeSheetId: nextSh.id,
+    });
+    setSel({ r1: 0, c1: 0, r2: 0, c2: 0 });
+  }, [persistWorkbook, workbook]);
+
+  const handleDeleteSheet = useCallback(() => {
+    if (!workbook || !activeSheet) return;
+    if (workbook.sheets.length <= 1) {
+      showToast(
+        isVi
+          ? "Sổ tính phải có ít nhất 1 trang tính."
+          : "Workbook must keep at least 1 sheet."
+      );
+      return;
+    }
+    if (
+      !window.confirm(
+        isVi
+          ? `Xóa vĩnh viễn trang tính "${activeSheet.name}"?`
+          : `Delete sheet "${activeSheet.name}"?`
+      )
+    ) {
+      return;
+    }
+    const remaining = workbook.sheets.filter((s) => s.id !== activeSheet.id);
+    persistWorkbook({
+      ...workbook,
+      sheets: remaining,
+      activeSheetId: remaining[0]!.id,
+    });
+  }, [activeSheet, isVi, persistWorkbook, showToast, workbook]);
+
+  const handleRenameActiveSheet = useCallback(() => {
+    if (!workbook || !activeSheet) return;
+    const nextName = window.prompt(
+      isVi ? "Đổi tên trang tính:" : "Rename sheet:",
+      activeSheet.name
+    );
+    if (nextName && nextName.trim()) {
+      persistWorkbook({
+        ...workbook,
+        sheets: workbook.sheets.map((s) =>
+          s.id === activeSheet.id ? { ...s, name: nextName.trim() } : s
+        ),
+      });
+    }
+  }, [activeSheet, isVi, persistWorkbook, workbook]);
 
   const handleCreatePivotSheet = useCallback(
     (title: string, cells: Record<string, SheetCell>) => {
@@ -1581,20 +1814,15 @@ export function ExcelApp() {
                 onOpenInsertFn={() => setShowInsertFn(true)}
                 onSortCol={handleSortCol}
                 onRemoveDuplicates={handleRemoveDuplicates}
-                onAddRow={() =>
-                  updateActiveSheet((sh) => ({
-                    ...sh,
-                    rows: Math.min(100, sh.rows + 5),
-                  }))
-                }
-                onAddCol={() =>
-                  updateActiveSheet((sh) => ({
-                    ...sh,
-                    cols: Math.min(26, sh.cols + 1),
-                  }))
-                }
-                onDeleteRow={handleClearSelection}
-                onDeleteCol={handleClearSelection}
+                onAddRow={handleInsertRows}
+                onAddCol={handleInsertCols}
+                onDeleteRow={handleDeleteRows}
+                onDeleteCol={handleDeleteCols}
+                onOpenInsertCells={() => setCellShiftModal("insert")}
+                onOpenDeleteCells={() => setCellShiftModal("delete")}
+                onInsertSheet={handleInsertSheet}
+                onDeleteSheet={handleDeleteSheet}
+                onRenameSheet={handleRenameActiveSheet}
                 onFormatAsTable={handleFormatAsTable}
                 onConditionalHighlight={handleConditionalHighlight}
                 onOpenChart={(t) => setChartType(t)}
@@ -2422,6 +2650,14 @@ export function ExcelApp() {
 
           {showShortcuts && (
             <ShortcutsModal onClose={() => setShowShortcuts(false)} />
+          )}
+
+          {cellShiftModal && (
+            <InsertDeleteCellsModal
+              mode={cellShiftModal}
+              onConfirm={(action) => handleCellShiftAction(cellShiftModal, action)}
+              onClose={() => setCellShiftModal(null)}
+            />
           )}
 
           {/* 8. Menu gợi ý hàm tự động chuẩn Excel 2024 (Formula AutoComplete) */}

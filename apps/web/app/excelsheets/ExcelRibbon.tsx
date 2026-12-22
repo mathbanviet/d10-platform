@@ -90,6 +90,11 @@ export interface ExcelRibbonProps {
   onAddCol: () => void;
   onDeleteRow: () => void;
   onDeleteCol: () => void;
+  onOpenInsertCells: () => void;
+  onOpenDeleteCells: () => void;
+  onInsertSheet: () => void;
+  onDeleteSheet: () => void;
+  onRenameSheet: () => void;
   onFormatAsTable: () => void;
   onConditionalHighlight: () => void;
   onOpenChart: (type: "bar" | "line" | "pie") => void;
@@ -151,6 +156,11 @@ export function ExcelRibbon(props: ExcelRibbonProps) {
     onAddCol,
     onDeleteRow,
     onDeleteCol,
+    onOpenInsertCells,
+    onOpenDeleteCells,
+    onInsertSheet,
+    onDeleteSheet,
+    onRenameSheet,
     onFormatAsTable,
     onConditionalHighlight,
     onOpenChart,
@@ -963,42 +973,197 @@ export function ExcelRibbon(props: ExcelRibbonProps) {
         />
       </RGroup>
 
-      {/* 6. Ô (Cells) */}
+      {/* 6. Ô (Cells) — Chuẩn Excel 2024: Chèn ▾ | Xóa ▾ | Định dạng ▾ */}
       <RGroup label={isVi ? "Ô" : "Cells"}>
-        <RCol>
-          <RSmall
-            icon={Rows}
-            label={isVi ? "Chèn hàng" : "Insert Row"}
-            iconClass="text-[#107c41]"
-            onClick={onAddRow}
-          />
-          <RSmall
-            icon={Columns}
-            label={isVi ? "Chèn cột" : "Insert Col"}
-            iconClass="text-[#107c41]"
-            onClick={onAddCol}
-          />
-          <RSmall
-            icon={Trash2}
-            label={isVi ? "Xóa hàng" : "Delete Row"}
-            iconClass="text-rose-600"
-            onClick={onDeleteRow}
-          />
-        </RCol>
-        <RCol>
-          <RSmall
-            icon={Trash2}
-            label={isVi ? "Xóa cột" : "Delete Col"}
-            iconClass="text-rose-600"
-            onClick={onDeleteCol}
-          />
-          <RSmall
-            icon={FilterX}
-            label={isVi ? "Xóa trùng" : "Dedup"}
-            iconClass="text-amber-600"
-            onClick={onRemoveDuplicates}
-          />
-        </RCol>
+        <RPopover
+          width={215}
+          trigger={(_o, toggle) => (
+            <RBig
+              icon={Rows}
+              label={isVi ? "Chèn" : "Insert"}
+              arrow
+              iconClass="text-[#107c41]"
+              onClick={toggle}
+            />
+          )}
+        >
+          {(close) => (
+            <div className="flex flex-col py-0.5 text-[12.5px]">
+              <button
+                type="button"
+                onClick={() => {
+                  onOpenInsertCells();
+                  close();
+                }}
+                className="flex items-center gap-2 px-3 py-1.5 text-left hover:bg-emerald-50 cursor-pointer"
+              >
+                <Grid3X3 className="h-4 w-4 text-[#107c41]" />
+                <span>{isVi ? "Chèn ô..." : "Insert Cells..."}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onAddRow();
+                  close();
+                }}
+                className="flex items-center gap-2 px-3 py-1.5 text-left hover:bg-emerald-50 cursor-pointer"
+              >
+                <Rows className="h-4 w-4 text-[#107c41]" />
+                <span>{isVi ? "Chèn hàng trang tính" : "Insert Sheet Rows"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onAddCol();
+                  close();
+                }}
+                className="flex items-center gap-2 px-3 py-1.5 text-left hover:bg-emerald-50 cursor-pointer"
+              >
+                <Columns className="h-4 w-4 text-[#107c41]" />
+                <span>{isVi ? "Chèn cột trang tính" : "Insert Sheet Columns"}</span>
+              </button>
+              <div className="my-1 border-t border-slate-200" />
+              <button
+                type="button"
+                onClick={() => {
+                  onInsertSheet();
+                  close();
+                }}
+                className="flex items-center gap-2 px-3 py-1.5 text-left hover:bg-emerald-50 cursor-pointer"
+              >
+                <FileSpreadsheet className="h-4 w-4 text-[#107c41]" />
+                <span>{isVi ? "Chèn trang tính" : "Insert Sheet"}</span>
+              </button>
+            </div>
+          )}
+        </RPopover>
+
+        <RPopover
+          width={215}
+          trigger={(_o, toggle) => (
+            <RBig
+              icon={Trash2}
+              label={isVi ? "Xóa" : "Delete"}
+              arrow
+              iconClass="text-rose-600"
+              onClick={toggle}
+            />
+          )}
+        >
+          {(close) => (
+            <div className="flex flex-col py-0.5 text-[12.5px]">
+              <button
+                type="button"
+                onClick={() => {
+                  onOpenDeleteCells();
+                  close();
+                }}
+                className="flex items-center gap-2 px-3 py-1.5 text-left hover:bg-rose-50 cursor-pointer"
+              >
+                <Grid3X3 className="h-4 w-4 text-rose-600" />
+                <span>{isVi ? "Xóa ô..." : "Delete Cells..."}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onDeleteRow();
+                  close();
+                }}
+                className="flex items-center gap-2 px-3 py-1.5 text-left hover:bg-rose-50 cursor-pointer"
+              >
+                <Rows className="h-4 w-4 text-rose-600" />
+                <span>{isVi ? "Xóa hàng trang tính" : "Delete Sheet Rows"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onDeleteCol();
+                  close();
+                }}
+                className="flex items-center gap-2 px-3 py-1.5 text-left hover:bg-rose-50 cursor-pointer"
+              >
+                <Columns className="h-4 w-4 text-rose-600" />
+                <span>{isVi ? "Xóa cột trang tính" : "Delete Sheet Columns"}</span>
+              </button>
+              <div className="my-1 border-t border-slate-200" />
+              <button
+                type="button"
+                onClick={() => {
+                  onDeleteSheet();
+                  close();
+                }}
+                className="flex items-center gap-2 px-3 py-1.5 text-left hover:bg-rose-50 cursor-pointer"
+              >
+                <FileSpreadsheet className="h-4 w-4 text-rose-600" />
+                <span>{isVi ? "Xóa trang tính" : "Delete Sheet"}</span>
+              </button>
+            </div>
+          )}
+        </RPopover>
+
+        <RPopover
+          width={215}
+          trigger={(_o, toggle) => (
+            <RBig
+              icon={Table}
+              label={isVi ? "Định dạng" : "Format"}
+              arrow
+              iconClass="text-[#107c41]"
+              onClick={toggle}
+            />
+          )}
+        >
+          {(close) => (
+            <div className="flex flex-col py-0.5 text-[12.5px]">
+              <button
+                type="button"
+                onClick={() => {
+                  onRenameSheet();
+                  close();
+                }}
+                className="flex items-center gap-2 px-3 py-1.5 text-left hover:bg-emerald-50 cursor-pointer"
+              >
+                <FileSpreadsheet className="h-4 w-4 text-[#107c41]" />
+                <span>{isVi ? "Đổi tên trang tính" : "Rename Sheet"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onToggleReadOnly();
+                  close();
+                }}
+                className="flex items-center gap-2 px-3 py-1.5 text-left hover:bg-emerald-50 cursor-pointer"
+              >
+                {readOnly ? (
+                  <Unlock className="h-4 w-4 text-[#107c41]" />
+                ) : (
+                  <Lock className="h-4 w-4 text-rose-600" />
+                )}
+                <span>
+                  {readOnly
+                    ? isVi
+                      ? "Mở khóa trang tính"
+                      : "Unprotect Sheet"
+                    : isVi
+                      ? "Khóa trang tính"
+                      : "Protect Sheet"}
+                </span>
+              </button>
+              <div className="my-1 border-t border-slate-200" />
+              <button
+                type="button"
+                onClick={() => {
+                  onRemoveDuplicates();
+                  close();
+                }}
+                className="flex items-center gap-2 px-3 py-1.5 text-left hover:bg-emerald-50 cursor-pointer"
+              >
+                <FilterX className="h-4 w-4 text-amber-600" />
+                <span>{isVi ? "Xóa hàng trùng lặp" : "Remove Duplicates"}</span>
+              </button>
+            </div>
+          )}
+        </RPopover>
       </RGroup>
 
       {/* 7. Chỉnh sửa (Editing) */}
