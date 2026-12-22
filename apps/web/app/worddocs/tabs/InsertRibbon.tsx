@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import katex from "katex";
+import "katex/dist/katex.min.css";
 import {
   Asterisk,
   BadgeCheck,
@@ -45,6 +47,16 @@ import {
 import type { DocSettings } from "../wordTypes";
 import type { WordDict } from "../wordI18n";
 import { ExcelSheetModal, QuickTablesModal } from "../TableToolsModal";
+import { compressImageToWebp } from "../fileSystem";
+
+const MATH_PRESETS: Array<{ label: string; latex: string }> = [
+  { label: "Phân số", latex: "\\frac{a}{b}" },
+  { label: "Căn bậc hai", latex: "\\sqrt{x^2 + y^2}" },
+  { label: "PT bậc hai", latex: "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}" },
+  { label: "Tích phân", latex: "\\int_{a}^{b} f(x)\\,dx" },
+  { label: "Tổng Sigma", latex: "\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}" },
+  { label: "Ma trận 2×2", latex: "\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}" },
+];
 
 export interface InsertRibbonProps {
   editor: Editor | null;
@@ -83,7 +95,20 @@ export function InsertRibbon({
   const [tableModalOpen, setTableModalOpen] = useState(false);
   const [excelModalOpen, setExcelModalOpen] = useState(false);
   const [quickTablesOpen, setQuickTablesOpen] = useState(false);
+  const [mathModalOpen, setMathModalOpen] = useState(false);
+  const [latexInput, setLatexInput] = useState("x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}");
   const [modalCols, setModalCols] = useState<number>(() => loadSavedTableDim().cols);
+
+  const mathPreviewHtml = useMemo(() => {
+    try {
+      return katex.renderToString(latexInput || "x^2", {
+        throwOnError: false,
+        displayMode: false,
+      });
+    } catch {
+      return latexInput;
+    }
+  }, [latexInput]);
   const [modalRows, setModalRows] = useState<number>(() => loadSavedTableDim().rows);
   const [autoFit, setAutoFit] = useState<"fixed" | "contents" | "window">("fixed");
   const [withHeader, setWithHeader] = useState(true);
@@ -165,16 +190,11 @@ export function InsertRibbon({
       const input = document.createElement("input");
       input.type = "file";
       input.accept = "image/*";
-      input.onchange = () => {
+      input.onchange = async () => {
         const f = input.files?.[0];
         if (!f || !editor) return;
-        const r = new FileReader();
-        r.onload = () => {
-          if (typeof r.result === "string") {
-            editor.chain().focus().setImage({ src: r.result }).run();
-          }
-        };
-        r.readAsDataURL(f);
+        const compressed = await compressImageToWebp(f);
+        editor.chain().focus().setImage({ src: compressed }).run();
       };
       input.click();
     } else {
@@ -477,7 +497,7 @@ export function InsertRibbon({
           <RSmall
             icon={Sigma}
             label={t.equation}
-            onClick={() => insertHtml("<span><em>x² + y² = r²</em></span> ")}
+            onClick={() => setMathModalOpen(true)}
           />
           <RSmall
             icon={Asterisk}
@@ -607,6 +627,77 @@ export function InsertRibbon({
           onClose={() => setQuickTablesOpen(false)}
           onInsertHtml={insertHtml}
         />
+      )}
+
+      {mathModalOpen && (
+        <WdModal
+          title="Chèn Công thức Toán LaTeX (KaTeX)"
+          width={520}
+          onClose={() => setMathModalOpen(false)}
+          footer={
+            <>
+              <WdButton onClick={() => setMathModalOpen(false)}>Hủy</WdButton>
+              <WdButton
+                primary
+                onClick={() => {
+                  const trimmed = latexInput.trim();
+                  if (trimmed) {
+                    run(() =>
+                      editor
+                        ?.chain()
+                        .focus()
+                        .insertContent({
+                          type: "mathInline",
+                          attrs: { latex: trimmed },
+                        })
+                        .run()
+                    );
+                  }
+                  setMathModalOpen(false);
+                }}
+              >
+                Chèn công thức
+              </WdButton>
+            </>
+          }
+        >
+          <div className="space-y-3 text-xs">
+            <div className="flex flex-wrap gap-1.5">
+              {MATH_PRESETS.map((p) => (
+                <button
+                  key={p.label}
+                  type="button"
+                  onClick={() => setLatexInput(p.latex)}
+                  className="rounded border border-slate-300 bg-slate-50 px-2 py-1 text-[11px] font-medium text-slate-700 hover:border-[#185abd] hover:bg-[#e8f0fa] hover:text-[#185abd]"
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+
+            <div>
+              <label className="mb-1 block font-medium text-slate-600">
+                Nhập mã LaTeX:
+              </label>
+              <textarea
+                rows={3}
+                value={latexInput}
+                onChange={(e) => setLatexInput(e.target.value)}
+                className="w-full rounded border border-slate-300 p-2 font-mono text-xs focus:border-[#185abd] focus:outline-none"
+              />
+            </div>
+
+            <div className="rounded border border-slate-200 bg-slate-50 p-3 text-center">
+              <div className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                Xem trước công thức
+              </div>
+              <div
+                className="text-base text-slate-900"
+                dangerouslySetInnerHTML={{ __html: mathPreviewHtml }}
+              />
+            </div>
+          </div>
+        </WdModal>
       )}
     </div>
   );

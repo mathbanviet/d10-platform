@@ -2,7 +2,10 @@
 
 import { useState } from "react";
 import {
+  Check,
+  FileDiff,
   FileText,
+  GitCompare,
   Languages,
   Lock,
   MessageSquareText,
@@ -11,6 +14,7 @@ import {
   Unlock,
   Volume2,
   VolumeX,
+  X,
 } from "lucide-react";
 import type { Editor } from "@tiptap/core";
 import { RBig, RCol, RGroup, RSmall } from "../wdUi";
@@ -20,12 +24,15 @@ export interface ReviewRibbonProps {
   editor: Editor | null;
   spellcheck: boolean;
   readOnly: boolean;
+  trackChanges: boolean;
+  onToggleTrackChanges: () => void;
   onToggleSpellcheck: () => void;
   onWordCount: () => void;
   onInsertComment: () => void;
   onSetReadOnly: (v: boolean) => void;
   onToggleLang: () => void;
   onToggleAi: () => void;
+  onOpenCompare: () => void;
   t: WordDict;
 }
 
@@ -34,12 +41,15 @@ export function ReviewRibbon({
   editor,
   spellcheck,
   readOnly,
+  trackChanges,
+  onToggleTrackChanges,
   onToggleSpellcheck,
   onWordCount,
   onInsertComment,
   onSetReadOnly,
   onToggleLang,
   onToggleAi,
+  onOpenCompare,
   t,
 }: ReviewRibbonProps) {
   const [speaking, setSpeaking] = useState(false);
@@ -101,6 +111,49 @@ export function ReviewRibbon({
           label={t.newComment}
           onClick={onInsertComment}
         />
+      </RGroup>
+
+      <RGroup label="Theo dõi sửa đổi">
+        <RBig
+          icon={FileDiff}
+          label={trackChanges ? "Đang theo dõi" : "Theo dõi sửa"}
+          active={trackChanges}
+          onClick={() => {
+            onToggleTrackChanges();
+            if (!trackChanges) {
+              editor?.chain().focus().setHighlight({ color: "#dcfce7" }).run();
+            } else {
+              editor?.chain().focus().unsetHighlight().run();
+            }
+          }}
+        />
+        <RCol>
+          <RSmall
+            icon={Check}
+            label="Chấp nhận sửa"
+            iconClass="text-emerald-600"
+            onClick={() =>
+              editor?.chain().focus().selectAll().unsetHighlight().unsetStrike().run()
+            }
+          />
+          <RSmall
+            icon={X}
+            label="Đánh dấu xóa"
+            iconClass="text-rose-600"
+            onClick={() =>
+              editor
+                ?.chain()
+                .focus()
+                .setHighlight({ color: "#fee2e2" })
+                .toggleStrike()
+                .run()
+            }
+          />
+        </RCol>
+      </RGroup>
+
+      <RGroup label="So sánh">
+        <RBig icon={GitCompare} label="So sánh 2 bản" onClick={onOpenCompare} />
       </RGroup>
 
       <RGroup label={t.gProtect}>

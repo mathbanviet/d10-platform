@@ -11,6 +11,7 @@ import {
   Ruler,
   Scan,
   Sparkles,
+  Zap,
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
@@ -34,6 +35,7 @@ export interface ViewRibbonProps {
   onToggleFocus: () => void;
   aiOpen: boolean;
   onToggleAi: () => void;
+  onOpenMacro: () => void;
   t: WordDict;
 }
 
@@ -54,6 +56,7 @@ export function ViewRibbon({
   onToggleFocus,
   aiOpen,
   onToggleAi,
+  onOpenMacro,
   t,
 }: ViewRibbonProps) {
   return (
@@ -131,6 +134,15 @@ export function ViewRibbon({
           icon={FilePlus2}
           label={t.newWindow}
           onClick={() => window.open("/worddocs", "_blank", "noopener,noreferrer")}
+        />
+      </RGroup>
+
+      <RGroup label="Macro">
+        <RBig
+          icon={Zap}
+          label="Tự động hóa"
+          iconClass="text-amber-600"
+          onClick={onOpenMacro}
         />
       </RGroup>
     </div>

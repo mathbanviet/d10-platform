@@ -13,6 +13,13 @@ import { NavigationPane } from "./NavigationPane";
 import { WordAiCopilot } from "./WordAiCopilot";
 import { FileMenu } from "./FileMenu";
 import { TableSelectionOverlay, selectTableRows } from "./TableSelectionOverlay";
+import { CompareModal } from "./CompareModal";
+import { MacroModal } from "./MacroModal";
+import {
+  openWdocFromDisk,
+  saveWdocToDisk,
+  type FsFileHandle,
+} from "./fileSystem";
 import { mdToHtml } from "./wordUtils";
 import { RMenuDivider, RMenuItem, RMenuLabel, RPopover, WdButton, WdModal } from "./wdUi";
 import {
@@ -134,12 +141,16 @@ export function WordApp() {
   const [showHistory, setShowHistory] = useState(false);
   const [versions, setVersions] = useState<DocVersionSnapshot[]>([]);
   const [embedModalOpen, setEmbedModalOpen] = useState(false);
+  const [showCompare, setShowCompare] = useState(false);
+  const [showMacro, setShowMacro] = useState(false);
+  const [trackChanges, setTrackChanges] = useState(false);
   const [showQat, setShowQat] = useState(true);
   const [inTable, setInTable] = useState(false);
   const [stats, setStats] = useState({ words: 0, chars: 0 });
   const titleInputRef = useRef<HTMLInputElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
   const editorWrapRef = useRef<HTMLDivElement>(null);
+  const diskHandleRef = useRef<FsFileHandle | null>(null);
   const [docRevision, setDocRevision] = useState(0);
   const [autosave, setAutosave] = useState(true);
   const [saveStatus, setSaveStatus] = useState<"saved" | "saving" | "dirty">("saved");
@@ -336,10 +347,77 @@ export function WordApp() {
       json: latestJson,
       settings,
     });
+    if (diskHandleRef.current) {
+      void saveWdocToDisk(doc, diskHandleRef.current).catch(() => undefined);
+    }
     setCurrent(doc);
     setSaveStatus("saved");
     refresh();
   }, [current, editor, json, lang, settings, sources, refresh]);
+
+  const handleSaveDiskWdoc = useCallback(async () => {
+    if (!current) return;
+    const latestJson = editor ? editor.getJSON() : json;
+    const doc: StoredDoc = {
+      ...current,
+      json: latestJson,
+      settings,
+      sources,
+      updatedAt: Date.now(),
+    };
+    try {
+      const res = await saveWdocToDisk(doc, diskHandleRef.current);
+      if (res.handle) diskHandleRef.current = res.handle;
+      setSaveStatus("saved");
+      if (res.savedDirect) {
+        window.alert(
+          lang === "vi"
+            ? "Đã lưu trực tiếp tệp .wdoc.json ra ổ cứng! Từ giờ nhấn Ctrl+S sẽ tự động ghi đè tệp này."
+            : "Saved directly to .wdoc.json on disk! Ctrl+S will now overwrite this file."
+        );
+      }
+    } catch {
+      /* người dùng hủy hộp thoại */
+    }
+  }, [current, editor, json, lang, settings, sources]);
+
+  const handleOpenDiskWdoc = useCallback(async () => {
+    try {
+      const opened = await openWdocFromDisk();
+      if (!opened) {
+        fileInputRef.current?.click();
+        return;
+      }
+      diskHandleRef.current = opened.handle;
+      const doc: StoredDoc = {
+        id: opened.payload.id,
+        title: opened.payload.title,
+        json: opened.payload.content,
+        settings: opened.payload.settings ?? DEFAULT_SETTINGS,
+        sources: opened.payload.sources ?? [],
+        comments: {},
+        recipients: null,
+        createdAt: opened.payload.updatedAt,
+        updatedAt: opened.payload.updatedAt,
+        favorite: false,
+        author: "Bạn",
+      };
+      saveDoc(doc);
+      refresh();
+      setCurrent(doc);
+      setSettings(doc.settings);
+      setSources(doc.sources);
+      syncEditorContent(doc.json);
+      setSaveStatus("saved");
+      setView("editor");
+    } catch {
+      window.alert(
+        lang === "vi"
+          ? "Không đọc được tệp .wdoc.json này."
+          : "Could not read this .wdoc.json file."
+      );
+    }
+  }, [lang, refresh, syncEditorContent]);
 
   const handleDuplicate = useCallback(() => {
     if (!current) return;
@@ -928,6 +1006,8 @@ export function WordApp() {
                   }
                   onOpenBackstage={() => setView("backstage")}
                   onImportDocx={() => fileInputRef.current?.click()}
+                  onOpenDiskWdoc={() => void handleOpenDiskWdoc()}
+                  onSaveDiskWdoc={() => void handleSaveDiskWdoc()}
                   onDuplicate={handleDuplicate}
                   onExport={(fmt) => void handleExport(fmt)}
                   onPrint={() => void handleExport("pdf")}
@@ -1113,10 +1193,14 @@ export function WordApp() {
                     onToggleAi={() => setUi((u) => ({ ...u, aiOpen: !u.aiOpen }))}
                     spellcheck={ui.spellcheck}
                     readOnly={ui.readOnly}
+                    trackChanges={trackChanges}
+                    onToggleTrackChanges={() => setTrackChanges((v) => !v)}
                     onToggleSpellcheck={() =>
                       setUi((u) => ({ ...u, spellcheck: !u.spellcheck }))
                     }
                     onToggleLang={toggleLang}
+                    onOpenCompare={() => setShowCompare(true)}
+                    onOpenMacro={() => setShowMacro(true)}
                     onFind={() => setFindOpen((v) => !v)}
                     onWordCount={() =>
                       window.alert(
@@ -1554,6 +1638,26 @@ export function WordApp() {
             {`<iframe src="https://lms.d10hub.io.vn/worddocs?embed=1" width="100%" height="720" frameborder="0"></iframe>`}
           </pre>
         </WdModal>
+      )}
+
+      {showCompare && (
+        <CompareModal
+          currentDocId={current?.id ?? ""}
+          currentText={editor?.getText() ?? ""}
+          onInsertHtml={(html) =>
+            editor?.chain().focus().insertContent(html).run()
+          }
+          onClose={() => setShowCompare(false)}
+        />
+      )}
+
+      {showMacro && (
+        <MacroModal
+          editor={editor}
+          settings={settings}
+          updateSettings={updateSettings}
+          onClose={() => setShowMacro(false)}
+        />
       )}
     </div>
   );

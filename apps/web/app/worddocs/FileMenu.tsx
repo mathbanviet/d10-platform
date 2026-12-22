@@ -44,6 +44,8 @@ export interface FileMenuProps {
   onNewBlank: () => void;
   onOpenBackstage: () => void;
   onImportDocx: () => void;
+  onOpenDiskWdoc: () => void;
+  onSaveDiskWdoc: () => void;
   onDuplicate: () => void;
   onExport: (fmt: ExportFormat) => void;
   onPrint: () => void;
@@ -161,6 +163,8 @@ export function FileMenu({
   onNewBlank,
   onOpenBackstage,
   onImportDocx,
+  onOpenDiskWdoc,
+  onSaveDiskWdoc,
   onDuplicate,
   onExport,
   onPrint,
@@ -434,6 +438,19 @@ export function FileMenu({
                         onImportDocx();
                       }}
                     />
+                    <MenuRow
+                      icon={FileCode2}
+                      iconClass="text-violet-600"
+                      label={
+                        lang === "vi"
+                          ? "Mở trực tiếp từ ổ cứng (.wdoc.json)"
+                          : "Open directly from disk (.wdoc.json)"
+                      }
+                      onClick={() => {
+                        closeAll();
+                        onOpenDiskWdoc();
+                      }}
+                    />
                     <Divider />
                     <MenuRow
                       icon={FolderOpen}
@@ -495,6 +512,19 @@ export function FileMenu({
                       onClick={() => {
                         closeAll();
                         onDuplicate();
+                      }}
+                    />
+                    <MenuRow
+                      icon={FileCode2}
+                      iconClass="text-violet-600"
+                      label={
+                        lang === "vi"
+                          ? "Lưu thẳng ra ổ cứng (.wdoc.json)"
+                          : "Save directly to disk (.wdoc.json)"
+                      }
+                      onClick={() => {
+                        closeAll();
+                        onSaveDiskWdoc();
                       }}
                     />
                   </>

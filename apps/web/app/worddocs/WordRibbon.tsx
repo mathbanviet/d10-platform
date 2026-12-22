@@ -38,8 +38,12 @@ export interface WordRibbonProps {
   onToggleAi: () => void;
   spellcheck: boolean;
   readOnly: boolean;
+  trackChanges: boolean;
+  onToggleTrackChanges: () => void;
   onToggleSpellcheck: () => void;
   onToggleLang: () => void;
+  onOpenCompare: () => void;
+  onOpenMacro: () => void;
   onFind: () => void;
   onWordCount: () => void;
   onInsertFootnote: () => void;
@@ -77,8 +81,12 @@ export function WordRibbon({
   onToggleAi,
   spellcheck,
   readOnly,
+  trackChanges,
+  onToggleTrackChanges,
   onToggleSpellcheck,
   onToggleLang,
+  onOpenCompare,
+  onOpenMacro,
   onFind,
   onWordCount,
   onInsertFootnote,
@@ -133,12 +141,15 @@ export function WordRibbon({
           editor={editor}
           spellcheck={spellcheck}
           readOnly={readOnly}
+          trackChanges={trackChanges}
+          onToggleTrackChanges={onToggleTrackChanges}
           onToggleSpellcheck={onToggleSpellcheck}
           onWordCount={onWordCount}
           onInsertComment={onInsertComment}
           onSetReadOnly={onSetReadOnly}
           onToggleLang={onToggleLang}
           onToggleAi={onToggleAi}
+          onOpenCompare={onOpenCompare}
           t={t}
         />
       );
@@ -160,6 +171,7 @@ export function WordRibbon({
           onToggleFocus={onToggleFocus}
           aiOpen={aiOpen}
           onToggleAi={onToggleAi}
+          onOpenMacro={onOpenMacro}
           t={t}
         />
       );
