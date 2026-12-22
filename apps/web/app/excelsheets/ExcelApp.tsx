@@ -988,6 +988,88 @@ export function ExcelApp() {
     return () => window.removeEventListener("mouseup", onUp);
   }, []);
 
+  // Tự động focus vào lưới bảng tính ngay khi mở sổ tính mới hoặc chuyển Sheet
+  useEffect(() => {
+    if (view !== "editor" || !activeSheet) return;
+    const raf = requestAnimationFrame(() => {
+      gridRef.current?.focus();
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [activeSheet, view]);
+
+  // Nếu focus đang ở body hoặc nút Ribbon (không phải input/modal), tự động nhận phím gõ trực tiếp vào ô đang chọn
+  useEffect(() => {
+    if (view !== "editor" || !activeSheet || editing) return;
+    const anyModalOpen =
+      showInsertFn ||
+      Boolean(auditTab) ||
+      showGoalSeek ||
+      Boolean(chartType) ||
+      showPivot ||
+      showShortcuts;
+    if (anyModalOpen) return;
+
+    const onWinKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target === gridRef.current ||
+          gridRef.current?.contains(target) ||
+          target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      const mod = e.ctrlKey || e.metaKey;
+      if (
+        e.key === "ArrowDown" ||
+        e.key === "ArrowUp" ||
+        e.key === "ArrowLeft" ||
+        e.key === "ArrowRight" ||
+        e.key === "Enter" ||
+        e.key === "Tab"
+      ) {
+        e.preventDefault();
+        gridRef.current?.focus();
+        if (e.key === "ArrowDown" || e.key === "Enter") moveSelection(1, 0);
+        else if (e.key === "ArrowUp") moveSelection(-1, 0);
+        else if (e.key === "ArrowRight" || e.key === "Tab") moveSelection(0, 1);
+        else if (e.key === "ArrowLeft") moveSelection(0, -1);
+      } else if (e.key.length === 1 && !mod && !e.altKey) {
+        e.preventDefault();
+        if (readOnly) {
+          showToast(
+            isVi ? "Trang tính đang khóa chỉ đọc." : "Sheet is read-only."
+          );
+          return;
+        }
+        editModeRef.current = "type";
+        setAcDismissed(false);
+        setEditing(true);
+        setDraftValue(e.key);
+      }
+    };
+
+    window.addEventListener("keydown", onWinKeyDown);
+    return () => window.removeEventListener("keydown", onWinKeyDown);
+  }, [
+    activeSheet,
+    auditTab,
+    chartType,
+    editing,
+    isVi,
+    moveSelection,
+    readOnly,
+    showGoalSeek,
+    showInsertFn,
+    showPivot,
+    showShortcuts,
+    showToast,
+    view,
+  ]);
+
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-[#f3f2f1] font-sans text-[#242424]">
       <input
