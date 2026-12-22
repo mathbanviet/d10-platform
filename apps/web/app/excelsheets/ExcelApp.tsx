@@ -86,6 +86,39 @@ interface WatchItem {
   c: number;
 }
 
+function cycleSingleRef(refStr: string): string {
+  const m = refStr.match(/^(\$?)([A-Za-z]+)(\$?)(\d+)$/);
+  if (!m) return refStr;
+  const [, cDol, col, rDol, row] = m;
+  const colUp = col!.toUpperCase();
+  if (!cDol && !rDol) return `$${colUp}$${row}`;
+  if (cDol && rDol) return `${colUp}$${row}`;
+  if (!cDol && rDol) return `$${colUp}${row}`;
+  return `${colUp}${row}`;
+}
+
+function toggleF4AtCursor(
+  draft: string,
+  cursorPos: number
+): { nextDraft: string; nextCursor: number } | null {
+  if (!draft.trim().startsWith("=")) return null;
+  const tokenRegex = /\$?[A-Za-z]+\$?\d+(?::\$?[A-Za-z]+\$?\d+)?/g;
+  let match: RegExpExecArray | null;
+  while ((match = tokenRegex.exec(draft)) !== null) {
+    const start = match.index;
+    const end = start + match[0].length;
+    if (cursorPos >= start && cursorPos <= end) {
+      const toggled = match[0]
+        .split(":")
+        .map((part) => cycleSingleRef(part))
+        .join(":");
+      const nextDraft = draft.slice(0, start) + toggled + draft.slice(end);
+      return { nextDraft, nextCursor: start + toggled.length };
+    }
+  }
+  return null;
+}
+
 export function ExcelApp() {
   const [view, setView] = useState<"backstage" | "editor">("backstage");
   const [lang, setLang] = useState<ExcelLang>("vi");
@@ -905,9 +938,36 @@ export function ExcelApp() {
     [acToken, draftValue]
   );
 
+  const handleF4Toggle = useCallback(
+    (inputEl: HTMLInputElement | null) => {
+      const cursor = inputEl?.selectionStart ?? draftValue.length;
+      const res = toggleF4AtCursor(draftValue, cursor);
+      if (!res) return;
+      setDraftValue(res.nextDraft);
+      if (formulaPickRef.current) {
+        formulaPickRef.current.lastRef = res.nextDraft.slice(
+          formulaPickRef.current.baseDraft.length
+        );
+      }
+      requestAnimationFrame(() => {
+        if (inputEl) {
+          inputEl.focus();
+          inputEl.setSelectionRange(res.nextCursor, res.nextCursor);
+        }
+      });
+    },
+    [draftValue]
+  );
+
   const handleGridKeyDown = (e: React.KeyboardEvent) => {
     if (!activeSheet) return;
     if (editing) {
+      if (e.key === "F4" && draftValue.trim().startsWith("=")) {
+        e.preventDefault();
+        handleF4Toggle(inlineInputRef.current);
+        return;
+      }
+
       // Điều hướng danh sách gợi ý hàm (Formula AutoComplete)
       if (acSuggestions.length > 0) {
         if (e.key === "ArrowDown") {
@@ -1461,6 +1521,11 @@ export function ExcelApp() {
                   setDraftValue(e.target.value);
                 }}
                 onKeyDown={(e) => {
+                  if (e.key === "F4" && draftValue.trim().startsWith("=")) {
+                    e.preventDefault();
+                    handleF4Toggle(formulaBarInputRef.current);
+                    return;
+                  }
                   if (acSuggestions.length > 0) {
                     if (e.key === "ArrowDown") {
                       e.preventDefault();
