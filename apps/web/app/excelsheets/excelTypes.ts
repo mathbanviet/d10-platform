@@ -32,6 +32,7 @@ export interface CellStyle {
 export interface SheetCell {
   raw: string;
   style?: CellStyle;
+  note?: string;
 }
 
 export interface SheetData {

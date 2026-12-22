@@ -6,14 +6,17 @@ import {
   ChevronDown,
   ChevronUp,
   Download,
+  Eye,
   Grid3X3,
   Languages,
+  Lock,
   Minus,
   Plus,
   Redo,
   Save,
   Search,
   Share2,
+  Trash2,
   Undo,
   X,
 } from "lucide-react";
@@ -29,7 +32,14 @@ import {
   type WorkbookDoc,
   type WorkbookMeta,
 } from "./excelTypes";
-import { evaluateCell, formatCellValue } from "./excelFormula";
+import {
+  evaluateCell,
+  extractPrecedents,
+  findDependents,
+  formatCellValue,
+  isExcelError,
+  parseCellRef,
+} from "./excelFormula";
 import {
   createBlankSheet,
   createWorkbookFromTemplate,
@@ -39,6 +49,14 @@ import {
 } from "./excelStorage";
 import { ExcelBackstage } from "./ExcelBackstage";
 import { ExcelRibbon } from "./ExcelRibbon";
+import {
+  ChartModal,
+  FormulaAuditModal,
+  GoalSeekModal,
+  InsertFunctionModal,
+  PivotTableModal,
+  ShortcutsModal,
+} from "./ExcelToolsModals";
 
 const EXCEL_TABS: Array<{ id: ExcelTabId; vi: string; en: string }> = [
   { id: "home", vi: "Trang chủ", en: "Home" },
@@ -59,6 +77,12 @@ interface SelRange {
   c2: number;
 }
 
+interface WatchItem {
+  sheetId: string;
+  r: number;
+  c: number;
+}
+
 export function ExcelApp() {
   const [view, setView] = useState<"backstage" | "editor">("backstage");
   const [lang, setLang] = useState<ExcelLang>("vi");
@@ -66,9 +90,35 @@ export function ExcelApp() {
   const [workbook, setWorkbook] = useState<WorkbookDoc | null>(null);
   const [tab, setTab] = useState<ExcelTabId>("home");
   const [ribbonCollapsed, setRibbonCollapsed] = useState(false);
+
+  // Tùy chọn hiển thị & bảo vệ
   const [showGridlines, setShowGridlines] = useState(true);
+  const [showFormulaBar, setShowFormulaBar] = useState(true);
+  const [showHeaders, setShowHeaders] = useState(true);
+  const [showFormulas, setShowFormulas] = useState(false);
+  const [freezeTopRow, setFreezeTopRow] = useState(false);
+  const [readOnly, setReadOnly] = useState(false);
+  const [pageOrientation, setPageOrientation] = useState<"portrait" | "landscape">(
+    "portrait"
+  );
+  const [paperSize, setPaperSize] = useState<"A4" | "Letter">("A4");
   const [zoom, setZoom] = useState(100);
   const [saveStatus, setSaveStatus] = useState<"saved" | "saving">("saved");
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
+
+  // Kiểm toán công thức (Formula Auditing) & Cửa sổ theo dõi (Watch Window)
+  const [tracePrecedents, setTracePrecedents] = useState<Set<string>>(new Set());
+  const [traceDependents, setTraceDependents] = useState<Set<string>>(new Set());
+  const [watchList, setWatchList] = useState<WatchItem[]>([]);
+  const [showWatchWindow, setShowWatchWindow] = useState(false);
+
+  // Các hộp thoại công cụ chuyên sâu (lazy render khi mở)
+  const [showInsertFn, setShowInsertFn] = useState(false);
+  const [auditTab, setAuditTab] = useState<"errors" | "evaluate" | null>(null);
+  const [showGoalSeek, setShowGoalSeek] = useState(false);
+  const [chartType, setChartType] = useState<"bar" | "line" | "pie" | null>(null);
+  const [showPivot, setShowPivot] = useState(false);
+  const [showShortcuts, setShowShortcuts] = useState(false);
 
   // Vùng chọn ô & trạng thái đang sửa ô
   const [sel, setSel] = useState<SelRange>({ r1: 0, c1: 0, r2: 0, c2: 0 });
@@ -84,6 +134,13 @@ export function ExcelApp() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const isVi = lang === "vi";
+
+  const showToast = useCallback((msg: string) => {
+    setToastMsg(msg);
+    setTimeout(() => {
+      setToastMsg((prev) => (prev === msg ? null : prev));
+    }, 2800);
+  }, []);
 
   const activeSheet: SheetData | null = useMemo(() => {
     if (!workbook) return null;
@@ -123,6 +180,14 @@ export function ExcelApp() {
   const updateActiveSheet = useCallback(
     (updater: (sheet: SheetData) => SheetData, recordUndo = true) => {
       if (!workbook || !activeSheet) return;
+      if (readOnly) {
+        showToast(
+          isVi
+            ? "Trang tính đang khóa chỉ đọc (Xem lại → Mở khóa)."
+            : "Sheet is read-only (Review → Unprotect)."
+        );
+        return;
+      }
       if (recordUndo) {
         undoStackRef.current.push(activeSheet.cells);
         if (undoStackRef.current.length > 30) undoStackRef.current.shift();
@@ -138,7 +203,7 @@ export function ExcelApp() {
       };
       persistWorkbook(nextWb);
     },
-    [activeSheet, persistWorkbook, workbook]
+    [activeSheet, isVi, persistWorkbook, readOnly, showToast, workbook]
   );
 
   const handleNew = useCallback(
@@ -150,6 +215,8 @@ export function ExcelApp() {
       setSel({ r1: 0, c1: 0, r2: 0, c2: 0 });
       setEditing(false);
       setDraftValue(wb.sheets[0]?.cells["0,0"]?.raw ?? "");
+      setTracePrecedents(new Set());
+      setTraceDependents(new Set());
       setView("editor");
     },
     [refreshList]
@@ -162,6 +229,8 @@ export function ExcelApp() {
     setSel({ r1: 0, c1: 0, r2: 0, c2: 0 });
     setEditing(false);
     setDraftValue(wb.sheets[0]?.cells["0,0"]?.raw ?? "");
+    setTracePrecedents(new Set());
+    setTraceDependents(new Set());
     setView("editor");
   }, []);
 
@@ -178,10 +247,10 @@ export function ExcelApp() {
         const k = cellKey(r, c);
         const prev = sh.cells[k];
         const nextCells = { ...sh.cells };
-        if (!val && !prev?.style) {
+        if (!val && !prev?.style && !prev?.note) {
           delete nextCells[k];
         } else {
-          nextCells[k] = { raw: val, style: prev?.style };
+          nextCells[k] = { raw: val, style: prev?.style, note: prev?.note };
         }
         return { ...sh, cells: nextCells };
       });
@@ -236,7 +305,8 @@ export function ExcelApp() {
       lines.push(rowVals.join("\t"));
     }
     navigator.clipboard?.writeText(lines.join("\n")).catch(() => undefined);
-  }, [activeSheet, maxC, maxR, minC, minR]);
+    showToast(isVi ? "Đã sao chép vùng chọn." : "Copied selection.");
+  }, [activeSheet, isVi, maxC, maxR, minC, minR, showToast]);
 
   const handlePaste = useCallback(() => {
     navigator.clipboard
@@ -252,7 +322,11 @@ export function ExcelApp() {
               const c = minC + ci;
               if (r < sh.rows && c < sh.cols) {
                 const k = cellKey(r, c);
-                nextCells[k] = { raw: val, style: nextCells[k]?.style };
+                nextCells[k] = {
+                  raw: val,
+                  style: nextCells[k]?.style,
+                  note: nextCells[k]?.note,
+                };
               }
             });
           });
@@ -264,9 +338,11 @@ export function ExcelApp() {
 
   const handleAutoSum = useCallback(() => {
     if (!activeSheet) return;
-    // Tính tổng các ô số phía trên ô hiện tại
     let startR = sel.r1 - 1;
-    while (startR >= 0 && (activeSheet.cells[cellKey(startR, sel.c1)]?.raw ?? "").trim() !== "") {
+    while (
+      startR >= 0 &&
+      (activeSheet.cells[cellKey(startR, sel.c1)]?.raw ?? "").trim() !== ""
+    ) {
       startR--;
     }
     const fromR = Math.max(0, startR + 1);
@@ -281,7 +357,6 @@ export function ExcelApp() {
   const handleSortCol = useCallback(
     (asc: boolean) => {
       updateActiveSheet((sh) => {
-        // Sắp xếp các hàng có dữ liệu từ hàng 1 trở đi theo cột đang chọn (giữ hàng 0 làm tiêu đề)
         const populatedRows: number[] = [];
         for (let r = 1; r < sh.rows; r++) {
           let hasData = false;
@@ -308,7 +383,6 @@ export function ExcelApp() {
         });
 
         const nextCells: Record<string, SheetCell> = {};
-        // Giữ nguyên hàng tiêu đề 0
         for (let c = 0; c < sh.cols; c++) {
           const hCell = sh.cells[cellKey(0, c)];
           if (hCell) nextCells[cellKey(0, c)] = hCell;
@@ -321,8 +395,188 @@ export function ExcelApp() {
         });
         return { ...sh, cells: nextCells };
       });
+      showToast(
+        isVi
+          ? `Đã sắp xếp cột ${EXCEL_COLS[sel.c1]} (${asc ? "A→Z" : "Z→A"}).`
+          : `Sorted column ${EXCEL_COLS[sel.c1]}.`
+      );
     },
-    [sel.c1, updateActiveSheet]
+    [isVi, sel.c1, showToast, updateActiveSheet]
+  );
+
+  /** Xóa các hàng trùng lặp theo cột đang chọn (giữ hàng tiêu đề 0). */
+  const handleRemoveDuplicates = useCallback(() => {
+    let removedCount = 0;
+    updateActiveSheet((sh) => {
+      const seen = new Set<string>();
+      const keptRows: Array<Record<number, SheetCell>> = [];
+      for (let r = 1; r < sh.rows; r++) {
+        let hasData = false;
+        const rowData: Record<number, SheetCell> = {};
+        for (let c = 0; c < sh.cols; c++) {
+          const cell = sh.cells[cellKey(r, c)];
+          if (cell && cell.raw.trim()) {
+            hasData = true;
+            rowData[c] = cell;
+          } else if (cell) {
+            rowData[c] = cell;
+          }
+        }
+        if (!hasData) continue;
+        const keyVal = evaluateCell(rowData[sel.c1]?.raw ?? "", sh.cells)
+          .trim()
+          .toLowerCase();
+        if (keyVal && seen.has(keyVal)) {
+          removedCount++;
+          continue;
+        }
+        if (keyVal) seen.add(keyVal);
+        keptRows.push(rowData);
+      }
+
+      const nextCells: Record<string, SheetCell> = {};
+      for (let c = 0; c < sh.cols; c++) {
+        const hCell = sh.cells[cellKey(0, c)];
+        if (hCell) nextCells[cellKey(0, c)] = hCell;
+      }
+      keptRows.forEach((rowData, idx) => {
+        const targetR = idx + 1;
+        Object.entries(rowData).forEach(([cStr, cell]) => {
+          nextCells[cellKey(targetR, Number(cStr))] = cell;
+        });
+      });
+      return { ...sh, cells: nextCells };
+    });
+    showToast(
+      removedCount > 0
+        ? isVi
+          ? `Đã xóa ${removedCount} hàng trùng lặp theo cột ${EXCEL_COLS[sel.c1]}.`
+          : `Removed ${removedCount} duplicate rows.`
+        : isVi
+          ? `Không có giá trị trùng lặp ở cột ${EXCEL_COLS[sel.c1]}.`
+          : "No duplicates found."
+    );
+  }, [isVi, sel.c1, showToast, updateActiveSheet]);
+
+  const handleTracePrecedents = useCallback(() => {
+    if (!activeSheet) return;
+    const raw = activeSheet.cells[cellKey(sel.r1, sel.c1)]?.raw ?? "";
+    const precs = extractPrecedents(raw);
+    if (precs.length === 0) {
+      showToast(
+        isVi
+          ? `Ô ${cellAddr(sel.r1, sel.c1)} không có ô tiền lệ nào.`
+          : "No precedent cells found."
+      );
+      return;
+    }
+    setTracePrecedents(new Set(precs.map((p) => cellKey(p.r, p.c))));
+    showToast(
+      isVi
+        ? `Đang đánh dấu ${precs.length} ô tiền lệ (viền xanh dương).`
+        : `Highlighted ${precs.length} precedent cells.`
+    );
+  }, [activeSheet, isVi, sel.c1, sel.r1, showToast]);
+
+  const handleTraceDependents = useCallback(() => {
+    if (!activeSheet) return;
+    const deps = findDependents(sel.r1, sel.c1, activeSheet.cells);
+    if (deps.length === 0) {
+      showToast(
+        isVi
+          ? `Chưa có công thức nào phụ thuộc vào ô ${cellAddr(sel.r1, sel.c1)}.`
+          : "No dependent cells found."
+      );
+      return;
+    }
+    setTraceDependents(new Set(deps.map((d) => cellKey(d.r, d.c))));
+    showToast(
+      isVi
+        ? `Đang đánh dấu ${deps.length} ô phụ thuộc (viền tím).`
+        : `Highlighted ${deps.length} dependent cells.`
+    );
+  }, [activeSheet, isVi, sel.c1, sel.r1, showToast]);
+
+  const handleAddWatch = useCallback(() => {
+    if (!activeSheet) return;
+    setWatchList((prev) => {
+      if (
+        prev.some(
+          (w) =>
+            w.sheetId === activeSheet.id && w.r === sel.r1 && w.c === sel.c1
+        )
+      ) {
+        return prev;
+      }
+      return [...prev, { sheetId: activeSheet.id, r: sel.r1, c: sel.c1 }];
+    });
+  }, [activeSheet, sel.c1, sel.r1]);
+
+  const handleAddNote = useCallback(() => {
+    if (!activeSheet) return;
+    const prevNote = activeSheet.cells[cellKey(sel.r1, sel.c1)]?.note ?? "";
+    const nextNote = window.prompt(
+      isVi
+        ? `Nhập ghi chú cho ô ${cellAddr(sel.r1, sel.c1)} (để trống để xóa):`
+        : `Note for ${cellAddr(sel.r1, sel.c1)}:`,
+      prevNote
+    );
+    if (nextNote === null) return;
+    updateActiveSheet((sh) => {
+      const k = cellKey(sel.r1, sel.c1);
+      const prev = sh.cells[k] ?? { raw: "" };
+      return {
+        ...sh,
+        cells: {
+          ...sh.cells,
+          [k]: { ...prev, note: nextNote.trim() || undefined },
+        },
+      };
+    });
+  }, [activeSheet, isVi, sel.c1, sel.r1, updateActiveSheet]);
+
+  const handleApplyGoalSeek = useCallback(
+    (changingAddr: string, solvedValue: number) => {
+      const pos = parseCellRef(changingAddr);
+      if (!pos) return;
+      updateActiveSheet((sh) => {
+        const k = cellKey(pos.r, pos.c);
+        const prev = sh.cells[k] ?? { raw: "" };
+        return {
+          ...sh,
+          cells: {
+            ...sh.cells,
+            [k]: { ...prev, raw: String(solvedValue) },
+          },
+        };
+      });
+      showToast(
+        isVi
+          ? `Goal Seek: Đã cập nhật ${changingAddr.toUpperCase()} = ${solvedValue}.`
+          : `Goal Seek applied: ${changingAddr.toUpperCase()} = ${solvedValue}.`
+      );
+    },
+    [isVi, showToast, updateActiveSheet]
+  );
+
+  const handleCreatePivotSheet = useCallback(
+    (title: string, cells: Record<string, SheetCell>) => {
+      if (!workbook) return;
+      const newSh = createBlankSheet(title);
+      newSh.cells = cells;
+      persistWorkbook({
+        ...workbook,
+        sheets: [...workbook.sheets, newSh],
+        activeSheetId: newSh.id,
+      });
+      setSel({ r1: 0, c1: 0, r2: 0, c2: 0 });
+      showToast(
+        isVi
+          ? `Đã tạo trang tính tổng hợp "${title}".`
+          : `Created PivotTable sheet "${title}".`
+      );
+    },
+    [isVi, persistWorkbook, showToast, workbook]
   );
 
   const handleFormatAsTable = useCallback(() => {
@@ -339,7 +593,11 @@ export function ExcelApp() {
               ...(prev.style ?? {}),
               bold: isHeader ? true : prev.style?.bold,
               color: isHeader ? "#ffffff" : prev.style?.color,
-              bgColor: isHeader ? "#107c41" : (r - minR) % 2 === 1 ? "#f0fdf4" : "#ffffff",
+              bgColor: isHeader
+                ? "#107c41"
+                : (r - minR) % 2 === 1
+                  ? "#f0fdf4"
+                  : "#ffffff",
               border: true,
             },
           };
@@ -386,7 +644,10 @@ export function ExcelApp() {
     for (let r = 0; r <= maxUsedR; r++) {
       const cols: string[] = [];
       for (let c = 0; c <= maxUsedC; c++) {
-        const val = evaluateCell(activeSheet.cells[cellKey(r, c)]?.raw ?? "", activeSheet.cells);
+        const val = evaluateCell(
+          activeSheet.cells[cellKey(r, c)]?.raw ?? "",
+          activeSheet.cells
+        );
         cols.push(`"${val.replace(/"/g, '""')}"`);
       }
       lines.push(cols.join(","));
@@ -432,7 +693,6 @@ export function ExcelApp() {
             return;
           }
         }
-        // Nhập CSV
         const wb = createWorkbookFromTemplate(
           f.name.replace(/\.(csv|txt|json)$/i, "") || "Imported",
           "blank"
@@ -505,6 +765,16 @@ export function ExcelApp() {
     }
 
     const mod = e.ctrlKey || e.metaKey;
+    if (mod && (e.key === "`" || e.key === "~")) {
+      e.preventDefault();
+      setShowFormulas((v) => !v);
+      return;
+    }
+    if (e.altKey && e.key === "=") {
+      e.preventDefault();
+      handleAutoSum();
+      return;
+    }
     if (mod && e.key.toLowerCase() === "c") {
       e.preventDefault();
       handleCopy();
@@ -542,8 +812,12 @@ export function ExcelApp() {
       handleClearSelection();
     } else if (e.key === "F2") {
       e.preventDefault();
-      setEditing(true);
+      if (!readOnly) setEditing(true);
     } else if (e.key.length === 1 && !mod && !e.altKey) {
+      if (readOnly) {
+        showToast(isVi ? "Trang tính đang khóa chỉ đọc." : "Sheet is read-only.");
+        return;
+      }
       setEditing(true);
       setDraftValue(e.key);
     }
@@ -600,7 +874,9 @@ export function ExcelApp() {
                 <span
                   className={
                     "h-2 w-2 rounded-full " +
-                    (saveStatus === "saving" ? "animate-pulse bg-amber-500" : "bg-[#107c41]")
+                    (saveStatus === "saving"
+                      ? "animate-pulse bg-amber-500"
+                      : "bg-[#107c41]")
                   }
                 />
                 {saveStatus === "saving"
@@ -611,6 +887,13 @@ export function ExcelApp() {
                     ? "Đã lưu"
                     : "Saved"}
               </span>
+
+              {readOnly && (
+                <span className="flex items-center gap-1 rounded bg-rose-50 px-1.5 py-0.5 text-[11px] font-semibold text-rose-700">
+                  <Lock className="h-3 w-3" />
+                  {isVi ? "Chỉ đọc" : "Read-only"}
+                </span>
+              )}
 
               <div className="flex items-center gap-0.5">
                 <button
@@ -665,7 +948,9 @@ export function ExcelApp() {
                 ref={searchInputRef}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={isVi ? "Tìm kiếm giá trị trong bảng tính..." : "Search in sheet..."}
+                placeholder={
+                  isVi ? "Tìm kiếm giá trị trong bảng tính..." : "Search in sheet..."
+                }
                 className="w-full bg-transparent text-xs outline-none"
               />
             </div>
@@ -690,8 +975,10 @@ export function ExcelApp() {
               <button
                 type="button"
                 onClick={() => {
-                  navigator.clipboard?.writeText(window.location.href).catch(() => undefined);
-                  window.alert(
+                  navigator.clipboard
+                    ?.writeText(window.location.href)
+                    .catch(() => undefined);
+                  showToast(
                     isVi ? "Đã sao chép liên kết ExcelSheets 365!" : "Link copied!"
                   );
                 }}
@@ -765,178 +1052,268 @@ export function ExcelApp() {
                   setEditing(true);
                   setDraftValue(fn);
                 }}
+                onOpenInsertFn={() => setShowInsertFn(true)}
                 onSortCol={handleSortCol}
+                onRemoveDuplicates={handleRemoveDuplicates}
                 onAddRow={() =>
-                  updateActiveSheet((sh) => ({ ...sh, rows: Math.min(100, sh.rows + 5) }))
+                  updateActiveSheet((sh) => ({
+                    ...sh,
+                    rows: Math.min(100, sh.rows + 5),
+                  }))
                 }
                 onAddCol={() =>
-                  updateActiveSheet((sh) => ({ ...sh, cols: Math.min(26, sh.cols + 1) }))
+                  updateActiveSheet((sh) => ({
+                    ...sh,
+                    cols: Math.min(26, sh.cols + 1),
+                  }))
                 }
                 onDeleteRow={handleClearSelection}
                 onDeleteCol={handleClearSelection}
                 onFormatAsTable={handleFormatAsTable}
                 onConditionalHighlight={handleConditionalHighlight}
-                onToggleGridlines={() => setShowGridlines((v) => !v)}
+                onOpenChart={(t) => setChartType(t)}
+                onOpenPivot={() => setShowPivot(true)}
+                onOpenGoalSeek={() => setShowGoalSeek(true)}
+                onOpenAudit={(t) => setAuditTab(t)}
+                onTracePrecedents={handleTracePrecedents}
+                onTraceDependents={handleTraceDependents}
+                onClearArrows={() => {
+                  setTracePrecedents(new Set());
+                  setTraceDependents(new Set());
+                }}
+                showFormulas={showFormulas}
+                onToggleShowFormulas={() => setShowFormulas((v) => !v)}
+                onAddWatch={handleAddWatch}
+                showWatchWindow={showWatchWindow}
+                onToggleWatchWindow={() => setShowWatchWindow((v) => !v)}
+                onAddNote={handleAddNote}
+                readOnly={readOnly}
+                onToggleReadOnly={() => setReadOnly((v) => !v)}
+                onToggleLang={() => setLang((l) => (l === "vi" ? "en" : "vi"))}
                 showGridlines={showGridlines}
+                onToggleGridlines={() => setShowGridlines((v) => !v)}
+                showFormulaBar={showFormulaBar}
+                onToggleFormulaBar={() => setShowFormulaBar((v) => !v)}
+                showHeaders={showHeaders}
+                onToggleHeaders={() => setShowHeaders((v) => !v)}
+                freezeTopRow={freezeTopRow}
+                onToggleFreezeTopRow={() => setFreezeTopRow((v) => !v)}
+                pageOrientation={pageOrientation}
+                onToggleOrientation={() =>
+                  setPageOrientation((o) =>
+                    o === "portrait" ? "landscape" : "portrait"
+                  )
+                }
+                paperSize={paperSize}
+                onTogglePaperSize={() =>
+                  setPaperSize((p) => (p === "A4" ? "Letter" : "A4"))
+                }
                 onZoom={(d) => setZoom((z) => Math.min(200, Math.max(60, z + d)))}
                 onResetZoom={() => setZoom(100)}
                 onExportCsv={handleExportCsv}
                 onExportJson={handleExportJson}
                 onPrint={() => window.print()}
                 onFocusSearch={() => searchInputRef.current?.focus()}
+                onOpenShortcuts={() => setShowShortcuts(true)}
               />
             </div>
           )}
 
           {/* 3. Thanh Công thức (Formula Bar: A1 | × ✓ fx | input) */}
-          <div className="flex h-8 shrink-0 items-center gap-1.5 border-y border-[#d4d4d4] bg-white px-2 text-xs">
-            <div className="flex h-6 w-20 items-center justify-center rounded border border-slate-300 bg-slate-50 font-mono font-semibold text-slate-700">
-              {rangeLabel}
-            </div>
-            <div className="flex items-center border-r border-slate-200 pr-1.5 text-slate-500">
-              <button
-                type="button"
-                onClick={() => {
-                  setEditing(false);
-                  setDraftValue(activeCell?.raw ?? "");
+          {showFormulaBar && (
+            <div className="flex h-8 shrink-0 items-center gap-1.5 border-y border-[#d4d4d4] bg-white px-2 text-xs">
+              <div className="flex h-6 w-20 items-center justify-center rounded border border-slate-300 bg-slate-50 font-mono font-semibold text-slate-700">
+                {rangeLabel}
+              </div>
+              <div className="flex items-center border-r border-slate-200 pr-1.5 text-slate-500">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditing(false);
+                    setDraftValue(activeCell?.raw ?? "");
+                  }}
+                  title={isVi ? "Hủy" : "Cancel"}
+                  className="rounded p-0.5 hover:bg-slate-100 hover:text-rose-600"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => commitDraft(draftValue)}
+                  title={isVi ? "Xác nhận" : "Enter"}
+                  className="rounded p-0.5 hover:bg-slate-100 hover:text-[#107c41]"
+                >
+                  <Check className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowInsertFn(true)}
+                  title={isVi ? "Mở Thư viện 60+ hàm (fx)" : "Insert Function (fx)"}
+                  className="rounded px-1 font-serif text-sm font-bold italic text-[#107c41] hover:bg-emerald-50"
+                >
+                  fx
+                </button>
+              </div>
+              <input
+                value={draftValue}
+                readOnly={readOnly}
+                onFocus={() => {
+                  if (!readOnly) setEditing(true);
                 }}
-                title={isVi ? "Hủy" : "Cancel"}
-                className="rounded p-0.5 hover:bg-slate-100 hover:text-rose-600"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => commitDraft(draftValue)}
-                title={isVi ? "Xác nhận" : "Enter"}
-                className="rounded p-0.5 hover:bg-slate-100 hover:text-[#107c41]"
-              >
-                <Check className="h-3.5 w-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={handleAutoSum}
-                title={isVi ? "Chèn hàm AutoSum" : "Insert AutoSum"}
-                className="rounded px-1 font-serif text-sm font-bold italic text-[#107c41] hover:bg-emerald-50"
-              >
-                fx
-              </button>
-            </div>
-            <input
-              value={draftValue}
-              onFocus={() => setEditing(true)}
-              onChange={(e) => setDraftValue(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  e.preventDefault();
-                  commitDraft(draftValue);
-                } else if (e.key === "Escape") {
-                  setEditing(false);
-                  setDraftValue(activeCell?.raw ?? "");
+                onChange={(e) => setDraftValue(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    commitDraft(draftValue);
+                  } else if (e.key === "Escape") {
+                    setEditing(false);
+                    setDraftValue(activeCell?.raw ?? "");
+                  }
+                }}
+                placeholder={
+                  isVi
+                    ? "Nhập giá trị hoặc công thức (=SUM(B4:B10), =XLOOKUP(...), =IF(...), =PMT(...)...)"
+                    : "Enter value or formula (=SUM(A1:A5)...)"
                 }
-              }}
-              placeholder={
-                isVi
-                  ? "Nhập giá trị hoặc công thức (=SUM(B4:B10), =AVERAGE(...), =B4*C4...)"
-                  : "Enter value or formula (=SUM(A1:A5)...)"
-              }
-              className="h-6 flex-1 bg-transparent px-1 font-mono text-xs outline-none"
-            />
-          </div>
+                className="h-6 flex-1 bg-transparent px-1 font-mono text-xs outline-none"
+              />
+              {showFormulas && (
+                <span className="rounded bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800">
+                  {isVi ? "Đang hiện công thức (Ctrl+~)" : "Showing Formulas"}
+                </span>
+              )}
+            </div>
+          )}
 
           {/* 4. Lưới bảng tính (Spreadsheet Grid) */}
           <div
             tabIndex={0}
             onKeyDown={handleGridKeyDown}
-            className="min-h-0 flex-1 overflow-auto bg-white outline-none"
+            className="relative min-h-0 flex-1 overflow-auto bg-white outline-none"
           >
+            {toastMsg && (
+              <div className="fixed bottom-12 right-4 z-50 rounded-md bg-slate-900/90 px-3 py-1.5 text-xs font-medium text-white shadow-lg">
+                {toastMsg}
+              </div>
+            )}
+
             <table
               style={{ zoom: zoom / 100 }}
               className="border-collapse select-none text-[12px]"
             >
-              <thead className="sticky top-0 z-20">
-                <tr>
-                  <th
-                    onClick={() =>
-                      setSel({
-                        r1: 0,
-                        c1: 0,
-                        r2: activeSheet.rows - 1,
-                        c2: activeSheet.cols - 1,
-                      })
-                    }
-                    className="sticky left-0 z-30 h-6 w-10 cursor-pointer border border-[#d4d4d4] bg-[#f3f2f1] text-center text-[10px] text-slate-400 hover:bg-emerald-50"
-                    title={isVi ? "Chọn toàn bộ trang tính" : "Select All"}
-                  >
-                    ◢
-                  </th>
-                  {Array.from({ length: activeSheet.cols }).map((_, ci) => {
-                    const colSelected = ci >= minC && ci <= maxC;
-                    return (
-                      <th
-                        key={ci}
-                        onClick={() =>
-                          setSel({
-                            r1: 0,
-                            c1: ci,
-                            r2: activeSheet.rows - 1,
-                            c2: ci,
-                          })
-                        }
-                        className={
-                          "h-6 min-w-[92px] cursor-pointer border border-[#d4d4d4] text-center text-[11px] font-medium " +
-                          (colSelected
-                            ? "border-b-2 border-b-[#107c41] bg-[#d9ece2] font-semibold text-[#107c41]"
-                            : "bg-[#f3f2f1] text-slate-600 hover:bg-slate-200")
-                        }
-                      >
-                        {EXCEL_COLS[ci]}
-                      </th>
-                    );
-                  })}
-                </tr>
-              </thead>
+              {showHeaders && (
+                <thead className="sticky top-0 z-20">
+                  <tr>
+                    <th
+                      onClick={() =>
+                        setSel({
+                          r1: 0,
+                          c1: 0,
+                          r2: activeSheet.rows - 1,
+                          c2: activeSheet.cols - 1,
+                        })
+                      }
+                      className="sticky left-0 z-30 h-6 w-10 cursor-pointer border border-[#d4d4d4] bg-[#f3f2f1] text-center text-[10px] text-slate-400 hover:bg-emerald-50"
+                      title={isVi ? "Chọn toàn bộ trang tính" : "Select All"}
+                    >
+                      ◢
+                    </th>
+                    {Array.from({ length: activeSheet.cols }).map((_, ci) => {
+                      const colSelected = ci >= minC && ci <= maxC;
+                      return (
+                        <th
+                          key={ci}
+                          onClick={() =>
+                            setSel({
+                              r1: 0,
+                              c1: ci,
+                              r2: activeSheet.rows - 1,
+                              c2: ci,
+                            })
+                          }
+                          className={
+                            "h-6 min-w-[92px] cursor-pointer border border-[#d4d4d4] text-center text-[11px] font-medium " +
+                            (colSelected
+                              ? "border-b-2 border-b-[#107c41] bg-[#d9ece2] font-semibold text-[#107c41]"
+                              : "bg-[#f3f2f1] text-slate-600 hover:bg-slate-200")
+                          }
+                        >
+                          {EXCEL_COLS[ci]}
+                        </th>
+                      );
+                    })}
+                  </tr>
+                </thead>
+              )}
               <tbody>
                 {Array.from({ length: activeSheet.rows }).map((_, ri) => {
                   const rowSelected = ri >= minR && ri <= maxR;
+                  const isFrozenRow = freezeTopRow && ri === 0;
                   return (
-                    <tr key={ri}>
-                      <td
-                        onClick={() =>
-                          setSel({
-                            r1: ri,
-                            c1: 0,
-                            r2: ri,
-                            c2: activeSheet.cols - 1,
-                          })
-                        }
-                        className={
-                          "sticky left-0 z-10 h-6 w-10 cursor-pointer border border-[#d4d4d4] text-center text-[11px] " +
-                          (rowSelected
-                            ? "border-r-2 border-r-[#107c41] bg-[#d9ece2] font-semibold text-[#107c41]"
-                            : "bg-[#f3f2f1] text-slate-600 hover:bg-slate-200")
-                        }
-                      >
-                        {ri + 1}
-                      </td>
+                    <tr
+                      key={ri}
+                      className={
+                        isFrozenRow
+                          ? "sticky top-6 z-15 shadow-[0_2px_0_#107c41]"
+                          : undefined
+                      }
+                    >
+                      {showHeaders && (
+                        <td
+                          onClick={() =>
+                            setSel({
+                              r1: ri,
+                              c1: 0,
+                              r2: ri,
+                              c2: activeSheet.cols - 1,
+                            })
+                          }
+                          className={
+                            "sticky left-0 z-10 h-6 w-10 cursor-pointer border border-[#d4d4d4] text-center text-[11px] " +
+                            (rowSelected
+                              ? "border-r-2 border-r-[#107c41] bg-[#d9ece2] font-semibold text-[#107c41]"
+                              : "bg-[#f3f2f1] text-slate-600 hover:bg-slate-200")
+                          }
+                        >
+                          {ri + 1}
+                        </td>
+                      )}
                       {Array.from({ length: activeSheet.cols }).map((__, ci) => {
-                        const cell = activeSheet.cells[cellKey(ri, ci)];
+                        const k = cellKey(ri, ci);
+                        const cell = activeSheet.cells[k];
                         const isPrimary = ri === sel.r1 && ci === sel.c1;
                         const isInRange =
                           ri >= minR && ri <= maxR && ci >= minC && ci <= maxC;
                         const evaluated = cell
-                          ? evaluateCell(cell.raw, activeSheet.cells)
+                          ? evaluateCell(
+                              cell.raw,
+                              activeSheet.cells,
+                              new Set([k]),
+                              { r: ri, c: ci }
+                            )
                           : "";
-                        const formatted = formatCellValue(evaluated, cell?.style);
+                        const hasError = isExcelError(evaluated);
+                        const displayVal = showFormulas
+                          ? (cell?.raw ?? "")
+                          : formatCellValue(evaluated, cell?.style);
                         const isMatch =
                           Boolean(searchQuery.trim()) &&
-                          formatted
+                          displayVal
                             .toLowerCase()
                             .includes(searchQuery.trim().toLowerCase());
+                        const isPrecedent = tracePrecedents.has(k);
+                        const isDependent = traceDependents.has(k);
 
                         return (
                           <td
                             key={ci}
+                            title={
+                              cell?.note
+                                ? `Ghi chú: ${cell.note}`
+                                : hasError
+                                  ? `Lỗi công thức: ${evaluated}`
+                                  : undefined
+                            }
                             onMouseDown={(e) => {
                               if (e.button !== 0) return;
                               if (editing && (sel.r1 !== ri || sel.c1 !== ci)) {
@@ -952,10 +1329,12 @@ export function ExcelApp() {
                             onDoubleClick={() => {
                               setSel({ r1: ri, c1: ci, r2: ri, c2: ci });
                               setDraftValue(cell?.raw ?? "");
-                              setEditing(true);
+                              if (!readOnly) setEditing(true);
                             }}
                             style={{
-                              fontFamily: cell?.style?.fontFamily,
+                              fontFamily: showFormulas
+                                ? "monospace"
+                                : cell?.style?.fontFamily,
                               fontSize: cell?.style?.fontSize
                                 ? `${cell.style.fontSize}pt`
                                 : undefined,
@@ -964,23 +1343,33 @@ export function ExcelApp() {
                               textDecoration: cell?.style?.underline
                                 ? "underline"
                                 : undefined,
-                              color: cell?.style?.color,
+                              color: hasError
+                                ? "#b91c1c"
+                                : cell?.style?.color,
                               backgroundColor: isMatch
                                 ? "#fef08a"
                                 : isInRange && !isPrimary
                                   ? "#e6f4ec"
-                                  : cell?.style?.bgColor,
+                                  : cell?.style?.bgColor ??
+                                    (isFrozenRow ? "#f8fafc" : undefined),
                               textAlign: cell?.style?.align,
                               whiteSpace: cell?.style?.wrap ? "normal" : "nowrap",
                             }}
                             className={
-                              "relative h-6 max-w-[220px] overflow-hidden px-1.5 py-0.5 align-middle " +
+                              "relative h-6 max-w-[240px] overflow-hidden px-1.5 py-0.5 align-middle " +
                               (cell?.style?.border
                                 ? "border border-slate-600 "
                                 : showGridlines
                                   ? "border border-[#e2e8f0] "
                                   : "border border-transparent ") +
-                              (isPrimary ? "outline-2 outline-[#107c41] -outline-offset-2 z-10" : "")
+                              (isPrecedent
+                                ? "ring-2 ring-inset ring-blue-500 "
+                                : isDependent
+                                  ? "ring-2 ring-inset ring-violet-500 "
+                                  : "") +
+                              (isPrimary
+                                ? "outline-2 outline-[#107c41] -outline-offset-2 z-10"
+                                : "")
                             }
                           >
                             {isPrimary && editing ? (
@@ -992,7 +1381,15 @@ export function ExcelApp() {
                                 className="h-full w-full bg-white text-[12px] outline-none"
                               />
                             ) : (
-                              <span className="block truncate">{formatted}</span>
+                              <span className="block truncate">{displayVal}</span>
+                            )}
+                            {/* Tam giác xanh lá báo lỗi công thức (Chương 3) */}
+                            {hasError && (
+                              <span className="pointer-events-none absolute top-0 left-0 h-0 w-0 border-t-[6px] border-r-[6px] border-t-rose-600 border-r-transparent" />
+                            )}
+                            {/* Tam giác đỏ góc phải trên báo có ghi chú (Note) */}
+                            {cell?.note && (
+                              <span className="pointer-events-none absolute top-0 right-0 h-0 w-0 border-t-[6px] border-l-[6px] border-t-amber-500 border-l-transparent" />
                             )}
                             {isPrimary && !editing && (
                               <span className="pointer-events-none absolute -bottom-[2px] -right-[2px] h-[6px] w-[6px] border border-white bg-[#107c41]" />
@@ -1007,6 +1404,101 @@ export function ExcelApp() {
             </table>
           </div>
 
+          {/* 4.5. Cửa sổ Theo dõi (Watch Window — Chương 3) */}
+          {showWatchWindow && (
+            <div className="shrink-0 border-t border-emerald-200 bg-emerald-50/70 px-3 py-1.5 text-xs">
+              <div className="mb-1 flex items-center justify-between">
+                <div className="flex items-center gap-1.5 font-semibold text-[#107c41]">
+                  <Eye className="h-3.5 w-3.5" />
+                  <span>
+                    {isVi
+                      ? `Cửa sổ theo dõi (Watch Window — ${watchList.length} ô)`
+                      : `Watch Window (${watchList.length})`}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleAddWatch}
+                    className="rounded bg-[#107c41] px-2 py-0.5 text-[11px] font-medium text-white hover:bg-[#0b5e31]"
+                  >
+                    + {isVi ? `Theo dõi ${cellAddr(sel.r1, sel.c1)}` : `Watch ${cellAddr(sel.r1, sel.c1)}`}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowWatchWindow(false)}
+                    className="rounded p-0.5 text-slate-500 hover:bg-slate-200"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+              {watchList.length === 0 ? (
+                <div className="text-[11px] text-slate-500">
+                  {isVi
+                    ? "Bấm nút + để ghim ô công thức quan trọng cần theo dõi liên tục."
+                    : "Click + to pin cells to monitor."}
+                </div>
+              ) : (
+                <div className="flex flex-wrap gap-2">
+                  {watchList.map((w, idx) => {
+                    const sh = workbook.sheets.find((s) => s.id === w.sheetId);
+                    const cell = sh?.cells[cellKey(w.r, w.c)];
+                    const val =
+                      sh && cell
+                        ? evaluateCell(cell.raw, sh.cells, new Set([cellKey(w.r, w.c)]), {
+                            r: w.r,
+                            c: w.c,
+                          })
+                        : "";
+                    return (
+                      <div
+                        key={`${w.sheetId}-${w.r}-${w.c}-${idx}`}
+                        className="flex items-center gap-2 rounded border border-emerald-200 bg-white px-2 py-1 text-[11px]"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (sh) {
+                              persistWorkbook({
+                                ...workbook,
+                                activeSheetId: sh.id,
+                              });
+                              setSel({ r1: w.r, c1: w.c, r2: w.r, c2: w.c });
+                            }
+                          }}
+                          className="font-mono font-bold text-[#107c41] hover:underline"
+                        >
+                          {sh?.name}!{cellAddr(w.r, w.c)}
+                        </button>
+                        <span className="font-mono text-slate-800">
+                          {formatCellValue(val, cell?.style) || "(trống)"}
+                        </span>
+                        {cell?.raw.startsWith("=") && (
+                          <code className="text-[10px] text-slate-400">
+                            {cell.raw}
+                          </code>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setWatchList((prev) =>
+                              prev.filter((_, i) => i !== idx)
+                            )
+                          }
+                          className="text-slate-400 hover:text-rose-600"
+                          title="Xóa khỏi Watch Window"
+                        >
+                          <Trash2 className="h-3 w-3" />
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+
           {/* 5. Thanh Sheet dưới đáy (Sheet1 | +) */}
           <div className="flex h-8 shrink-0 items-center gap-1 border-t border-[#d4d4d4] bg-[#f3f2f1] px-3 text-xs">
             {workbook.sheets.map((sh) => {
@@ -1019,6 +1511,8 @@ export function ExcelApp() {
                     persistWorkbook({ ...workbook, activeSheetId: sh.id });
                     setSel({ r1: 0, c1: 0, r2: 0, c2: 0 });
                     setEditing(false);
+                    setTracePrecedents(new Set());
+                    setTraceDependents(new Set());
                   }}
                   onDoubleClick={() => {
                     const nextName = window.prompt(
@@ -1074,20 +1568,35 @@ export function ExcelApp() {
                     ? "Sẵn sàng"
                     : "Ready"}
               </span>
+              <span className="hidden text-slate-500 sm:inline">
+                {paperSize} •{" "}
+                {pageOrientation === "portrait"
+                  ? isVi
+                    ? "Khổ dọc"
+                    : "Portrait"
+                  : isVi
+                    ? "Khổ ngang"
+                    : "Landscape"}
+              </span>
               {selectionStats.count > 1 && (
                 <>
                   <span>
-                    {isVi ? "Số ô:" : "Count:"} <strong>{selectionStats.count}</strong>
+                    {isVi ? "Số ô:" : "Count:"}{" "}
+                    <strong>{selectionStats.count}</strong>
                   </span>
                   {selectionStats.numericCount > 0 && (
                     <>
                       <span>
                         {isVi ? "Trung bình:" : "Average:"}{" "}
-                        <strong>{selectionStats.avg.toLocaleString("vi-VN")}</strong>
+                        <strong>
+                          {selectionStats.avg.toLocaleString("vi-VN")}
+                        </strong>
                       </span>
                       <span>
                         {isVi ? "Tổng:" : "Sum:"}{" "}
-                        <strong>{selectionStats.sum.toLocaleString("vi-VN")}</strong>
+                        <strong>
+                          {selectionStats.sum.toLocaleString("vi-VN")}
+                        </strong>
                       </span>
                     </>
                   )}
@@ -1131,6 +1640,61 @@ export function ExcelApp() {
               <span className="w-9 text-right tabular-nums">{zoom}%</span>
             </div>
           </footer>
+
+          {/* 7. Các hộp thoại công cụ chuyên sâu (Lazy render) */}
+          {showInsertFn && (
+            <InsertFunctionModal
+              onInsert={(formula) => {
+                setEditing(true);
+                setDraftValue(formula);
+              }}
+              onClose={() => setShowInsertFn(false)}
+            />
+          )}
+
+          {auditTab && (
+            <FormulaAuditModal
+              sheet={activeSheet}
+              activeR={sel.r1}
+              activeC={sel.c1}
+              initialTab={auditTab}
+              onJumpToCell={(r, c) => setSel({ r1: r, c1: c, r2: r, c2: c })}
+              onClose={() => setAuditTab(null)}
+            />
+          )}
+
+          {showGoalSeek && (
+            <GoalSeekModal
+              sheet={activeSheet}
+              defaultTargetAddr={cellAddr(sel.r1, sel.c1)}
+              onApply={handleApplyGoalSeek}
+              onClose={() => setShowGoalSeek(false)}
+            />
+          )}
+
+          {chartType && (
+            <ChartModal
+              sheet={activeSheet}
+              minR={minR}
+              maxR={maxR}
+              minC={minC}
+              maxC={maxC}
+              initialType={chartType}
+              onClose={() => setChartType(null)}
+            />
+          )}
+
+          {showPivot && (
+            <PivotTableModal
+              sheet={activeSheet}
+              onCreatePivotSheet={handleCreatePivotSheet}
+              onClose={() => setShowPivot(false)}
+            />
+          )}
+
+          {showShortcuts && (
+            <ShortcutsModal onClose={() => setShowShortcuts(false)} />
+          )}
         </>
       )}
     </div>
