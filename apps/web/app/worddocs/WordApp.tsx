@@ -222,12 +222,17 @@ export function WordApp() {
   }, []);
 
   // Tự động phát hiện con trỏ trong bảng để hiện/ẩn 2 thẻ ngữ cảnh Thiết kế bảng & Bố cục bảng
+  const prevInTableRef = useRef(false);
   useEffect(() => {
     if (!editor) return;
     const syncTableContext = () => {
       const active = editor.isActive("table");
+      const justEntered = active && !prevInTableRef.current;
+      prevInTableRef.current = active;
       setInTable(active);
-      if (!active) {
+      if (justEntered) {
+        setRibbonTab((prev) => (prev === "insert" ? "tableDesign" : prev));
+      } else if (!active) {
         setRibbonTab((prev) =>
           prev === "tableDesign" || prev === "tableLayout" ? "home" : prev
         );
