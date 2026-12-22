@@ -17,11 +17,14 @@ import {
   Minus,
   PanelBottom,
   PanelTop,
+  PencilRuler,
   Rows,
   Shapes,
   Sigma,
   Signature,
   Table,
+  TableCellsMerge,
+  TableCellsSplit,
   TableProperties,
   TextCursor,
   Trash2,
@@ -41,6 +44,7 @@ import {
 } from "../wdUi";
 import type { DocSettings } from "../wordTypes";
 import type { WordDict } from "../wordI18n";
+import { ExcelSheetModal, QuickTablesModal } from "../TableToolsModal";
 
 export interface InsertRibbonProps {
   editor: Editor | null;
@@ -77,6 +81,8 @@ export function InsertRibbon({
 }: InsertRibbonProps) {
   const [hoverCell, setHoverCell] = useState<{ r: number; c: number }>({ r: 0, c: 0 });
   const [tableModalOpen, setTableModalOpen] = useState(false);
+  const [excelModalOpen, setExcelModalOpen] = useState(false);
+  const [quickTablesOpen, setQuickTablesOpen] = useState(false);
   const [modalCols, setModalCols] = useState<number>(() => loadSavedTableDim().cols);
   const [modalRows, setModalRows] = useState<number>(() => loadSavedTableDim().rows);
   const [autoFit, setAutoFit] = useState<"fixed" | "contents" | "window">("fixed");
@@ -264,7 +270,15 @@ export function InsertRibbon({
                 }}
               />
               <RMenuItem
-                icon={FileSpreadsheet}
+                icon={PencilRuler}
+                label="Vẽ bảng (Khung 1×1 để tự chia)"
+                onClick={() => {
+                  insertTableBySize(1, 1, false);
+                  close();
+                }}
+              />
+              <RMenuItem
+                icon={Table}
                 label="Chuyển văn bản thành bảng..."
                 onClick={() => {
                   handleConvertTextToTable();
@@ -272,12 +286,18 @@ export function InsertRibbon({
                 }}
               />
               <RMenuItem
-                icon={Table}
-                label="Bảng nhanh (Mẫu lịch / Điểm)"
+                icon={FileSpreadsheet}
+                label="Bảng tính Excel (Có công thức fx)"
                 onClick={() => {
-                  insertHtml(
-                    "<table><tbody><tr><th>STT</th><th>Họ và tên</th><th>Điểm</th><th>Ghi chú</th></tr><tr><td><p>1</p></td><td><p>Nguyễn Văn A</p></td><td><p>9.5</p></td><td><p>Xuất sắc</p></td></tr><tr><td><p>2</p></td><td><p>Trần Thị B</p></td><td><p>9.0</p></td><td><p>Giỏi</p></td></tr></tbody></table><p></p>"
-                  );
+                  setExcelModalOpen(true);
+                  close();
+                }}
+              />
+              <RMenuItem
+                icon={LayoutTemplate}
+                label="Bảng nhanh (Quick Tables) ▸"
+                onClick={() => {
+                  setQuickTablesOpen(true);
                   close();
                 }}
               />
@@ -300,6 +320,19 @@ export function InsertRibbon({
             icon={Trash2}
             label={t.deleteTable}
             onClick={() => run(() => editor?.chain().focus().deleteTable().run())}
+          />
+        </RCol>
+
+        <RCol>
+          <RSmall
+            icon={TableCellsMerge}
+            label="Gộp ô"
+            onClick={() => run(() => editor?.chain().focus().mergeCells().run())}
+          />
+          <RSmall
+            icon={TableCellsSplit}
+            label="Tách ô"
+            onClick={() => run(() => editor?.chain().focus().splitCell().run())}
           />
         </RCol>
       </RGroup>
@@ -560,6 +593,20 @@ export function InsertRibbon({
             </div>
           </div>
         </WdModal>
+      )}
+
+      {excelModalOpen && (
+        <ExcelSheetModal
+          onClose={() => setExcelModalOpen(false)}
+          onInsertHtml={insertHtml}
+        />
+      )}
+
+      {quickTablesOpen && (
+        <QuickTablesModal
+          onClose={() => setQuickTablesOpen(false)}
+          onInsertHtml={insertHtml}
+        />
       )}
     </div>
   );
