@@ -119,6 +119,38 @@ function toggleF4AtCursor(
   return null;
 }
 
+/** Dịch chuyển tham chiếu ô trong công thức khi kéo Fill Handle (tôn trọng dấu $ cố định, bỏ qua chuỗi trong "..."). */
+function shiftFormulaReferences(
+  raw: string,
+  dr: number,
+  dc: number,
+  maxRows: number,
+  maxCols: number
+): string {
+  if (!raw.trim().startsWith("=")) return raw;
+  const parts = raw.split(/("[^"]*")/g);
+  return parts
+    .map((seg, idx) => {
+      if (idx % 2 === 1) return seg; // Giữ nguyên chuỗi nằm trong dấu ngoặc kép
+      return seg.replace(
+        /(\$?)([A-Za-z])(\$?)(\d+)\b/g,
+        (_full, colDol: string, colChar: string, rowDol: string, rowStr: string) => {
+          const origC = EXCEL_COLS.indexOf(colChar.toUpperCase());
+          const origR = Number.parseInt(rowStr, 10) - 1;
+          if (origC < 0 || origR < 0) return _full;
+          const nextC = colDol
+            ? origC
+            : Math.max(0, Math.min(maxCols - 1, origC + dc));
+          const nextR = rowDol
+            ? origR
+            : Math.max(0, Math.min(maxRows - 1, origR + dr));
+          return `${colDol}${EXCEL_COLS[nextC] ?? colChar.toUpperCase()}${rowDol}${nextR + 1}`;
+        }
+      );
+    })
+    .join("");
+}
+
 export function ExcelApp() {
   const [view, setView] = useState<"backstage" | "editor">("backstage");
   const [lang, setLang] = useState<ExcelLang>("vi");
@@ -184,6 +216,14 @@ export function ExcelApp() {
     lastRef: string;
   } | null>(null);
   const [formulaPickRange, setFormulaPickRange] = useState<SelRange | null>(null);
+  const fillDragRef = useRef<{
+    srcMinR: number;
+    srcMaxR: number;
+    srcMinC: number;
+    srcMaxC: number;
+  } | null>(null);
+  const [fillTargetRange, setFillTargetRange] = useState<SelRange | null>(null);
+  const fillTargetRef = useRef<SelRange | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -1093,16 +1133,147 @@ export function ExcelApp() {
     }
   };
 
+  /** Thực thi điền dữ liệu/công thức từ vùng nguồn sang vùng đích (Fill Handle kéo hoặc nháy đúp). */
+  const applyAutoFill = useCallback(
+    (
+      src: { minR: number; maxR: number; minC: number; maxC: number },
+      dst: { r1: number; c1: number; r2: number; c2: number }
+    ) => {
+      const dstMinR = Math.min(dst.r1, dst.r2);
+      const dstMaxR = Math.max(dst.r1, dst.r2);
+      const dstMinC = Math.min(dst.c1, dst.c2);
+      const dstMaxC = Math.max(dst.c1, dst.c2);
+      const srcRows = src.maxR - src.minR + 1;
+      const srcCols = src.maxC - src.minC + 1;
+
+      updateActiveSheet((sh) => {
+        const nextCells = { ...sh.cells };
+
+        for (let r = dstMinR; r <= dstMaxR; r++) {
+          for (let c = dstMinC; c <= dstMaxC; c++) {
+            // Bỏ qua vùng nguồn đã có sẵn
+            if (
+              r >= src.minR &&
+              r <= src.maxR &&
+              c >= src.minC &&
+              c <= src.maxC
+            ) {
+              continue;
+            }
+
+            // Kiểm tra điền dãy số theo chiều dọc (khi chọn >= 2 ô số liên tiếp cùng cột)
+            if (srcRows >= 2 && c >= src.minC && c <= src.maxC) {
+              const v0 = Number(sh.cells[cellKey(src.minR, c)]?.raw ?? "");
+              const v1 = Number(sh.cells[cellKey(src.minR + 1, c)]?.raw ?? "");
+              const allNumeric =
+                Number.isFinite(v0) &&
+                Number.isFinite(v1) &&
+                (sh.cells[cellKey(src.minR, c)]?.raw ?? "").trim() !== "" &&
+                !(sh.cells[cellKey(src.minR, c)]?.raw ?? "").trim().startsWith("=");
+              if (allNumeric) {
+                const step = v1 - v0;
+                const val = Number((v0 + (r - src.minR) * step).toFixed(6));
+                const baseStyle = sh.cells[cellKey(src.minR, c)]?.style;
+                nextCells[cellKey(r, c)] = { raw: String(val), style: baseStyle };
+                continue;
+              }
+            }
+
+            // Ánh xạ ô nguồn tương ứng (xoay vòng nếu vùng nguồn nhiều ô)
+            const offsetR = ((r - src.minR) % srcRows + srcRows) % srcRows;
+            const offsetC = ((c - src.minC) % srcCols + srcCols) % srcCols;
+            const srcR = src.minR + offsetR;
+            const srcC = src.minC + offsetC;
+            const srcCell = sh.cells[cellKey(srcR, srcC)];
+            if (!srcCell) continue;
+
+            const dr = r - srcR;
+            const dc = c - srcC;
+            const nextRaw = srcCell.raw.trim().startsWith("=")
+              ? shiftFormulaReferences(srcCell.raw, dr, dc, sh.rows, sh.cols)
+              : srcCell.raw;
+
+            nextCells[cellKey(r, c)] = {
+              raw: nextRaw,
+              style: srcCell.style ? { ...srcCell.style } : undefined,
+            };
+          }
+        }
+        return { ...sh, cells: nextCells };
+      });
+
+      setSel({ r1: dstMinR, c1: dstMinC, r2: dstMaxR, c2: dstMaxC });
+    },
+    [updateActiveSheet]
+  );
+
+  /** Nháy đúp chấm vuông Fill Handle: tự động copy công thức xuống hết các dòng có dữ liệu ở cột liền kề. */
+  const handleFillHandleDoubleClick = useCallback(() => {
+    if (!activeSheet || readOnly) return;
+    const neighborCols = [minC - 1, maxC + 1].filter(
+      (col) => col >= 0 && col < activeSheet.cols
+    );
+    let lastRow = maxR;
+    for (const col of neighborCols) {
+      let r = maxR + 1;
+      while (
+        r < activeSheet.rows &&
+        (activeSheet.cells[cellKey(r, col)]?.raw ?? "").trim() !== ""
+      ) {
+        r++;
+      }
+      if (r - 1 > lastRow) {
+        lastRow = r - 1;
+        break;
+      }
+    }
+    if (lastRow <= maxR) {
+      showToast(
+        isVi
+          ? "Không tìm thấy thêm dòng dữ liệu ở cột liền kề để điền tự động."
+          : "No adjacent data rows below to auto-fill."
+      );
+      return;
+    }
+    applyAutoFill(
+      { minR, maxR, minC, maxC },
+      { r1: minR, c1: minC, r2: lastRow, c2: maxC }
+    );
+    showToast(
+      isVi
+        ? `Đã tự động điền công thức xuống đến hàng ${lastRow + 1}.`
+        : `Auto-filled down to row ${lastRow + 1}.`
+    );
+  }, [activeSheet, applyAutoFill, isVi, maxC, maxR, minC, minR, readOnly, showToast]);
+
   useEffect(() => {
     const onUp = () => {
       draggingRef.current = false;
       if (formulaPickRef.current) {
         formulaPickRef.current.dragging = false;
       }
+      if (fillDragRef.current) {
+        const src = fillDragRef.current;
+        const dst = fillTargetRef.current;
+        fillDragRef.current = null;
+        fillTargetRef.current = null;
+        setFillTargetRange(null);
+        if (dst) {
+          applyAutoFill(
+            {
+              minR: src.srcMinR,
+              maxR: src.srcMaxR,
+              minC: src.srcMinC,
+              maxC: src.srcMaxC,
+            },
+            dst
+          );
+        }
+      }
     };
     window.addEventListener("mouseup", onUp);
     return () => window.removeEventListener("mouseup", onUp);
-  }, []);
+  }, [applyAutoFill]);
 
   // Tự động focus vào lưới bảng tính ngay khi mở sổ tính mới hoặc chuyển Sheet
   useEffect(() => {
@@ -1699,6 +1870,13 @@ export function ExcelApp() {
                           ri <= Math.max(formulaPickRange!.r1, formulaPickRange!.r2) &&
                           ci >= Math.min(formulaPickRange!.c1, formulaPickRange!.c2) &&
                           ci <= Math.max(formulaPickRange!.c1, formulaPickRange!.c2);
+                        const isFillPreview =
+                          Boolean(fillTargetRange) &&
+                          ri >= Math.min(fillTargetRange!.r1, fillTargetRange!.r2) &&
+                          ri <= Math.max(fillTargetRange!.r1, fillTargetRange!.r2) &&
+                          ci >= Math.min(fillTargetRange!.c1, fillTargetRange!.c2) &&
+                          ci <= Math.max(fillTargetRange!.c1, fillTargetRange!.c2);
+                        const isFillCorner = ri === maxR && ci === maxC && !editing;
 
                         return (
                           <td
@@ -1763,6 +1941,37 @@ export function ExcelApp() {
                               }
                             }}
                             onMouseEnter={() => {
+                              if (fillDragRef.current) {
+                                const { srcMinR, srcMaxR, srcMinC, srcMaxC } =
+                                  fillDragRef.current;
+                                const dRow = Math.max(
+                                  0,
+                                  ri - srcMaxR,
+                                  srcMinR - ri
+                                );
+                                const dCol = Math.max(
+                                  0,
+                                  ci - srcMaxC,
+                                  srcMinC - ci
+                                );
+                                const nextTarget: SelRange =
+                                  dRow >= dCol
+                                    ? {
+                                        r1: Math.min(srcMinR, ri),
+                                        c1: srcMinC,
+                                        r2: Math.max(srcMaxR, ri),
+                                        c2: srcMaxC,
+                                      }
+                                    : {
+                                        r1: srcMinR,
+                                        c1: Math.min(srcMinC, ci),
+                                        r2: srcMaxR,
+                                        c2: Math.max(srcMaxC, ci),
+                                      };
+                                fillTargetRef.current = nextTarget;
+                                setFillTargetRange(nextTarget);
+                                return;
+                              }
                               if (formulaPickRef.current?.dragging) {
                                 const { startR, startC, baseDraft } = formulaPickRef.current;
                                 const rA = Math.min(startR, ri);
@@ -1814,19 +2023,22 @@ export function ExcelApp() {
                               whiteSpace: cell?.style?.wrap ? "normal" : "nowrap",
                             }}
                             className={
-                              "relative h-6 max-w-[240px] overflow-hidden px-1.5 py-0.5 align-middle " +
+                              "relative h-6 max-w-[240px] px-1.5 py-0.5 align-middle " +
+                              (isFillCorner ? "overflow-visible " : "overflow-hidden ") +
                               (cell?.style?.border
                                 ? "border border-slate-600 "
                                 : showGridlines
                                   ? "border border-[#e2e8f0] "
                                   : "border border-transparent ") +
-                              (isFormulaPicked
-                                ? "ring-2 ring-inset ring-blue-500 bg-blue-50/70 "
-                                : isPrecedent
-                                  ? "ring-2 ring-inset ring-blue-500 "
-                                  : isDependent
-                                    ? "ring-2 ring-inset ring-violet-500 "
-                                    : "") +
+                              (isFillPreview
+                                ? "outline-2 outline-dashed outline-[#107c41] -outline-offset-2 bg-emerald-50/50 "
+                                : isFormulaPicked
+                                  ? "ring-2 ring-inset ring-blue-500 bg-blue-50/70 "
+                                  : isPrecedent
+                                    ? "ring-2 ring-inset ring-blue-500 "
+                                    : isDependent
+                                      ? "ring-2 ring-inset ring-violet-500 "
+                                      : "") +
                               (isPrimary
                                 ? "outline-2 outline-[#107c41] -outline-offset-2 z-10"
                                 : "")
@@ -1865,8 +2077,50 @@ export function ExcelApp() {
                             {cell?.note && (
                               <span className="pointer-events-none absolute top-0 right-0 h-0 w-0 border-t-[6px] border-l-[6px] border-t-amber-500 border-l-transparent" />
                             )}
-                            {isPrimary && !editing && (
-                              <span className="pointer-events-none absolute -bottom-[2px] -right-[2px] h-[6px] w-[6px] border border-white bg-[#107c41]" />
+                            {/* Tay nắm điền tự động Fill Handle (kéo dấu + hoặc nháy đúp copy công thức) */}
+                            {isFillCorner && (
+                              <span
+                                title={
+                                  isVi
+                                    ? "Kéo hoặc nháy đúp để sao chép công thức / điền dãy tự động"
+                                    : "Drag or double-click to auto-fill"
+                                }
+                                onMouseDown={(e) => {
+                                  e.stopPropagation();
+                                  e.preventDefault();
+                                  if (readOnly) {
+                                    showToast(
+                                      isVi
+                                        ? "Trang tính đang khóa chỉ đọc."
+                                        : "Sheet is read-only."
+                                    );
+                                    return;
+                                  }
+                                  fillDragRef.current = {
+                                    srcMinR: minR,
+                                    srcMaxR: maxR,
+                                    srcMinC: minC,
+                                    srcMaxC: maxC,
+                                  };
+                                  const initialTarget = {
+                                    r1: minR,
+                                    c1: minC,
+                                    r2: maxR,
+                                    c2: maxC,
+                                  };
+                                  fillTargetRef.current = initialTarget;
+                                  setFillTargetRange(initialTarget);
+                                }}
+                                onDoubleClick={(e) => {
+                                  e.stopPropagation();
+                                  e.preventDefault();
+                                  fillDragRef.current = null;
+                                  fillTargetRef.current = null;
+                                  setFillTargetRange(null);
+                                  handleFillHandleDoubleClick();
+                                }}
+                                className="absolute -bottom-[3px] -right-[3px] z-20 h-[9px] w-[9px] cursor-crosshair border border-white bg-[#107c41] hover:scale-125"
+                              />
                             )}
                           </td>
                         );
