@@ -1,41 +1,50 @@
-﻿"use client";
+"use client";
 
 import {
-  Minus,
-  FileDown,
-  LayoutTemplate,
-  Rows,
-  Columns,
-  Image as ImageIcon,
-  Shapes,
-  PanelsTopLeft,
-  ChartNoAxesCombined,
-  Video,
-  Link2,
-  Bookmark,
-  Quote,
-  MessageSquareText,
-  PanelTop,
-  PanelBottom,
-  Type,
-  TextCursor,
-  Signature,
-  CalendarDays,
-  Box,
-  Sigma,
   Asterisk,
   BadgeCheck,
+  Bookmark,
+  CalendarDays,
+  ChartNoAxesCombined,
+  Columns,
+  FilePlus2,
+  Image as ImageIcon,
+  LayoutTemplate,
+  Link2,
+  MessageSquareText,
+  Minus,
+  PanelBottom,
+  PanelTop,
+  Rows,
+  Shapes,
+  Sigma,
+  Signature,
   Table,
+  TextCursor,
+  Trash2,
+  Type,
 } from "lucide-react";
 import type { Editor } from "@tiptap/core";
-import { RCol, RGroup, RIcon, RSmall } from "../wdUi";
+import { RBig, RCol, RGroup, RSmall } from "../wdUi";
+import type { DocSettings } from "../wordTypes";
+import type { WordDict } from "../wordI18n";
 
 export interface InsertRibbonProps {
   editor: Editor | null;
+  settings: DocSettings;
+  updateSettings: (patch: Partial<DocSettings>) => void;
+  onInsertComment: () => void;
+  t: WordDict;
 }
 
-/** Tab ChÃ¨n: Pages, Tables, Illustrations, Media, Links, Comments, Header/Footer, Text, Symbols, eSignature. */
-export function InsertRibbon({ editor }: InsertRibbonProps) {
+/** Tab Chèn chuẩn Microsoft Word 2024: Trang, Bảng, Minh họa, Liên kết, Đầu & Chân trang, Văn bản, Ký hiệu. */
+export function InsertRibbon({
+  editor,
+  settings,
+  updateSettings,
+  onInsertComment,
+  t,
+}: InsertRibbonProps) {
   const run = (fn: () => void) => {
     if (!editor) return;
     try {
@@ -45,7 +54,8 @@ export function InsertRibbon({ editor }: InsertRibbonProps) {
     }
   };
 
-  const insertHtml = (html: string) => run(() => editor?.chain().focus().insertContent(html).run());
+  const insertHtml = (html: string) =>
+    run(() => editor?.chain().focus().insertContent(html).run());
 
   const pickImage = (fromDevice: boolean) => {
     if (fromDevice) {
@@ -56,95 +66,233 @@ export function InsertRibbon({ editor }: InsertRibbonProps) {
         const f = input.files?.[0];
         if (!f || !editor) return;
         const r = new FileReader();
-        r.onload = () => typeof r.result === "string" && editor.chain().focus().setImage({ src: r.result }).run();
+        r.onload = () => {
+          if (typeof r.result === "string") {
+            editor.chain().focus().setImage({ src: r.result }).run();
+          }
+        };
         r.readAsDataURL(f);
       };
       input.click();
     } else {
-      const u = window.prompt("URL áº£nh:");
+      const u = window.prompt("Nhập đường dẫn (URL) hình ảnh:");
       if (u) run(() => editor?.chain().focus().setImage({ src: u }).run());
     }
   };
 
   return (
-    <div className="flex h-full items-stretch overflow-x-auto whitespace-nowrap">
-      <RGroup label="Pages" ariaLabel="Pages">
+    <div className="flex h-full items-stretch whitespace-nowrap">
+      {/* Trang */}
+      <RGroup label={t.gPages}>
         <RCol>
-          <RIcon icon={LayoutTemplate} title="Cover Page" onClick={() => insertHtml("<h1 style=\"text-align:center\">COVER PAGE</h1><p></p>")} />
-          <RIcon icon={FileDown} title="Blank Page" onClick={() => insertHtml("<p></p>")} />
-          <RIcon icon={Minus} title="Page Break" onClick={() => insertHtml("<div data-page-break></div>")} />
+          <RSmall
+            icon={LayoutTemplate}
+            label={t.coverPage}
+            onClick={() =>
+              insertHtml(
+                '<h1 style="text-align:center">TIÊU ĐỀ BÁO CÁO</h1><p style="text-align:center"><em>Tác giả · Ngày tháng năm</em></p><div data-page-break="true"></div><p></p>'
+              )
+            }
+          />
+          <RSmall
+            icon={FilePlus2}
+            label={t.blankPage}
+            onClick={() => insertHtml('<div data-page-break="true"></div><p></p>')}
+          />
+          <RSmall
+            icon={Minus}
+            label={t.pageBreak}
+            onClick={() => insertHtml('<div data-page-break="true"></div><p></p>')}
+          />
         </RCol>
       </RGroup>
 
-      <RGroup label="Tables" ariaLabel="Tables">
+      {/* Bảng */}
+      <RGroup label={t.gTables}>
+        <RBig
+          icon={Table}
+          label={t.insertTable}
+          onClick={() =>
+            run(() =>
+              editor
+                ?.chain()
+                .focus()
+                .insertTable({ rows: 3, cols: 3, withHeaderRow: true })
+                .run()
+            )
+          }
+        />
         <RCol>
-          <RIcon icon={Table} title="Insert Table" onClick={() => insertHtml("<table><tbody><tr><td><p></p></td><td><p></p></td><td><p></p></td></tr><tr><td><p></p></td><td><p></p></td><td><p></p></td></tr><tr><td><p></p></td><td><p></p></td><td><p></p></td></tr></tbody></table>")} />
-          <RSmall icon={Rows} label="Rows" onClick={() => window.alert("ChÃ¨n hÃ ng: dÃ¹ng báº£ng máº«u hoáº·c má»Ÿ rá»™ng.")} />
-          <RSmall icon={Columns} label="Columns" onClick={() => window.alert("ChÃ¨n cá»™t: dÃ¹ng báº£ng máº«u hoáº·c má»Ÿ rá»™ng.")} />
+          <RSmall
+            icon={Rows}
+            label={t.addRow}
+            onClick={() => run(() => editor?.chain().focus().addRowAfter().run())}
+          />
+          <RSmall
+            icon={Columns}
+            label={t.addCol}
+            onClick={() => run(() => editor?.chain().focus().addColumnAfter().run())}
+          />
+          <RSmall
+            icon={Trash2}
+            label={t.deleteTable}
+            onClick={() => run(() => editor?.chain().focus().deleteTable().run())}
+          />
         </RCol>
       </RGroup>
 
-      <RGroup label="Illustrations" ariaLabel="Illustrations">
+      {/* Minh họa */}
+      <RGroup label={t.gIllustrations}>
+        <RBig
+          icon={ImageIcon}
+          label={t.pictureDevice}
+          onClick={() => pickImage(true)}
+        />
         <RCol>
-          <RIcon icon={ImageIcon} title="Pictures (URL)" onClick={() => pickImage(false)} />
-          <RIcon icon={ImageIcon} title="Pictures (Device)" onClick={() => pickImage(true)} />
-          <RIcon icon={Shapes} title="Shapes" onClick={() => window.alert("HÃ¬nh: há»— trá»£ má»Ÿ rá»™ng.")} />
-          <RIcon icon={PanelsTopLeft} title="Icons" onClick={() => window.alert("Biá»ƒu tÆ°á»£ng: há»— trá»£ má»Ÿ rá»™ng.")} />
-          <RIcon icon={ChartNoAxesCombined} title="Chart" onClick={() => insertHtml("<table><tbody><tr><td><p>Chart placeholder</p></td></tr></tbody></table>")} />
-          <RIcon icon={ChartNoAxesCombined} title="SmartArt" onClick={() => window.alert("SmartArt: há»— trá»£ má»Ÿ rá»™ng.")} />
+          <RSmall
+            icon={ImageIcon}
+            label={t.pictureUrl}
+            onClick={() => pickImage(false)}
+          />
+          <RSmall
+            icon={Shapes}
+            label={t.shapes}
+            onClick={() =>
+              insertHtml(
+                '<blockquote><p><strong>Khung nhấn mạnh:</strong> Nhập nội dung nổi bật tại đây...</p></blockquote><p></p>'
+              )
+            }
+          />
+          <RSmall
+            icon={ChartNoAxesCombined}
+            label={t.chart}
+            onClick={() =>
+              insertHtml(
+                "<table><tbody><tr><th>Hạng mục</th><th>Quý 1</th><th>Quý 2</th></tr><tr><td><p>Mục A</p></td><td><p>85%</p></td><td><p>92%</p></td></tr><tr><td><p>Mục B</p></td><td><p>78%</p></td><td><p>88%</p></td></tr></tbody></table><p></p>"
+              )
+            }
+          />
         </RCol>
       </RGroup>
 
-      <RGroup label="Media" ariaLabel="Media">
+      {/* Liên kết & Bình luận */}
+      <RGroup label={t.gLinksComments}>
         <RCol>
-          <RIcon icon={Video} title="Online Videos" onClick={() => window.alert("Nháº­p URL video (má»Ÿ rá»™ng):")} />
+          <RSmall
+            icon={Link2}
+            label={t.link}
+            onClick={() => {
+              const u = window.prompt("Nhập địa chỉ liên kết (URL):", "https://");
+              if (u) run(() => editor?.chain().focus().setLink({ href: u }).run());
+            }}
+          />
+          <RSmall
+            icon={Bookmark}
+            label={t.bookmark}
+            onClick={() => insertHtml("<p>🔖 <em>[Dấu trang]</em></p>")}
+          />
+          <RSmall
+            icon={MessageSquareText}
+            label={t.comment}
+            onClick={onInsertComment}
+          />
         </RCol>
       </RGroup>
 
-      <RGroup label="Links" ariaLabel="Links">
+      {/* Đầu & Chân trang */}
+      <RGroup label={t.gHeaderFooter}>
         <RCol>
-          <RIcon icon={Link2} title="Link" onClick={() => { const u = window.prompt("URL:"); if (u) run(() => editor?.chain().focus().setLink({ href: u }).run()); }} />
-          <RIcon icon={Bookmark} title="Bookmark" onClick={() => window.alert("Bookmark: há»— trá»£ má»Ÿ rá»™ng.")} />
-          <RIcon icon={Quote} title="Cross-reference" onClick={() => window.alert("Cross-reference: há»— trá»£ má»Ÿ rá»™ng.")} />
+          <RSmall
+            icon={PanelTop}
+            label={t.header}
+            onClick={() => {
+              const val = window.prompt("Nội dung Đầu trang (Header):", settings.header);
+              if (val !== null) updateSettings({ header: val });
+            }}
+          />
+          <RSmall
+            icon={PanelBottom}
+            label={t.footer}
+            onClick={() => {
+              const val = window.prompt("Nội dung Chân trang (Footer):", settings.footer);
+              if (val !== null) updateSettings({ footer: val });
+            }}
+          />
+          <RSmall
+            icon={Type}
+            label={t.pageNumber}
+            onClick={() =>
+              updateSettings({
+                pageNumber:
+                  settings.pageNumber === "none"
+                    ? "bottom-center"
+                    : settings.pageNumber === "bottom-center"
+                      ? "bottom-right"
+                      : settings.pageNumber === "bottom-right"
+                        ? "top-right"
+                        : "none",
+              })
+            }
+          />
         </RCol>
       </RGroup>
 
-      <RGroup label="Comments" ariaLabel="Comments">
+      {/* Văn bản */}
+      <RGroup label={t.gText}>
+        <RBig
+          icon={TextCursor}
+          label={t.textBox}
+          onClick={() =>
+            insertHtml(
+              '<blockquote><p>Nhập nội dung hộp văn bản tại đây...</p></blockquote><p></p>'
+            )
+          }
+        />
         <RCol>
-          <RIcon icon={MessageSquareText} title="Comment" onClick={() => editor?.chain().focus().insertContent('<span data-comment-id="c1">[comment]</span>').run()} />
+          <RSmall
+            icon={Type}
+            label={t.wordArt}
+            onClick={() =>
+              insertHtml(
+                '<h1 style="text-align:center"><strong>✨ CHỮ NGHỆ THUẬT ✨</strong></h1><p></p>'
+              )
+            }
+          />
+          <RSmall
+            icon={Signature}
+            label={t.signature}
+            onClick={() =>
+              insertHtml(
+                '<p style="text-align:right">_______________________<br><strong>Người ký tên</strong></p>'
+              )
+            }
+          />
+          <RSmall
+            icon={CalendarDays}
+            label={t.dateTime}
+            onClick={() => insertHtml(`<span>${new Date().toLocaleDateString("vi-VN")}</span> `)}
+          />
         </RCol>
       </RGroup>
 
-      <RGroup label="Header & Footer" ariaLabel="Header & Footer">
+      {/* Ký hiệu */}
+      <RGroup label={t.gSymbols}>
         <RCol>
-          <RIcon icon={PanelTop} title="Header" onClick={() => window.alert("Header: há»— trá»£ má»Ÿ rá»™ng.")} />
-          <RIcon icon={PanelBottom} title="Footer" onClick={() => window.alert("Footer: há»— trá»£ má»Ÿ rá»™ng.")} />
-          <RIcon icon={Type} title="Page Number" onClick={() => insertHtml("<p>[Page Number]</p>")} />
-        </RCol>
-      </RGroup>
-
-      <RGroup label="Text" ariaLabel="Text">
-        <RCol>
-          <RIcon icon={TextCursor} title="Text Box" onClick={() => window.alert("Text Box: há»— trá»£ má»Ÿ rá»™ng.")} />
-          <RIcon icon={FileDown} title="Quick Parts" onClick={() => window.alert("Quick Parts: há»— trá»£ má»Ÿ rá»™ng.")} />
-          <RIcon icon={Type} title="WordArt" onClick={() => insertHtml("<p style=\"font-size:28px;font-weight:bold;text-align:center\">WORDART</p>")} />
-          <RIcon icon={Type} title="Drop Cap" onClick={() => window.alert("Drop Cap: há»— trá»£ má»Ÿ rá»™ng.")} />
-          <RIcon icon={Signature} title="Signature Line" onClick={() => insertHtml("<p>_________________<br><em>NgÆ°á»i kÃ½</em></p>")} />
-          <RIcon icon={CalendarDays} title="Date & Time" onClick={() => insertHtml(`<p>${new Date().toLocaleString("vi-VN")}</p>`)} />
-          <RIcon icon={Box} title="Object" onClick={() => window.alert("Object: há»— trá»£ má»Ÿ rá»™ng.")} />
-        </RCol>
-      </RGroup>
-
-      <RGroup label="Symbols" ariaLabel="Symbols">
-        <RCol>
-<RIcon icon={Sigma} title="Equation" onClick={() => insertHtml("<p>[x² + y² = z²]</p>")} />
-          <RIcon icon={Asterisk} title="Symbol" onClick={() => insertHtml("<p>§ © ™</p>")} />
-        </RCol>
-      </RGroup>
-
-      <RGroup label="eSignature" ariaLabel="eSignature">
-        <RCol>
-          <RIcon icon={BadgeCheck} title="eSignature fields" onClick={() => insertHtml("<p>[E-signature field]</p>")} />
+          <RSmall
+            icon={Sigma}
+            label={t.equation}
+            onClick={() => insertHtml("<span><em>x² + y² = r²</em></span> ")}
+          />
+          <RSmall
+            icon={Asterisk}
+            label={t.symbol}
+            onClick={() => insertHtml("<span>± × ÷ ≤ ≥ ≠ ∞ π α β Δ → © ® ™</span> ")}
+          />
+          <RSmall
+            icon={BadgeCheck}
+            label={t.eSignature}
+            onClick={() => insertHtml("<p><em>[Đã ký số xác thực • WordDocs 365]</em></p>")}
+          />
         </RCol>
       </RGroup>
     </div>

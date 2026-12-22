@@ -1,18 +1,34 @@
 "use client";
 
-import { List, FileText, BookOpen, Quote, Type, ChevronDown, RefreshCw } from "lucide-react";
+import {
+  BookMarked,
+  BookOpen,
+  FileText,
+  List,
+  ListTree,
+  Quote,
+  Type,
+} from "lucide-react";
 import type { Editor } from "@tiptap/core";
-import { RCol, RGroup, RIcon, RSmall } from "../wdUi";
+import { RBig, RCol, RGroup, RSmall } from "../wdUi";
+import type { WordDict } from "../wordI18n";
 
 export interface ReferencesRibbonProps {
   editor: Editor | null;
   onInsertFootnote: () => void;
-  onInsertComment: () => void;
   onCitations: () => void;
+  onToggleNav: () => void;
+  t: WordDict;
 }
 
-/** Tab Tham chiếu: TOC, Footnotes, Citations, Captions, Index, Table of Authorities. */
-export function ReferencesRibbon({ editor, onInsertFootnote, onInsertComment, onCitations }: ReferencesRibbonProps) {
+/** Tab Tham chiếu chuẩn Microsoft Word 2024: Mục lục, Chú thích, Trích dẫn, Chú thích hình. */
+export function ReferencesRibbon({
+  editor,
+  onInsertFootnote,
+  onCitations,
+  onToggleNav,
+  t,
+}: ReferencesRibbonProps) {
   const run = (fn: () => void) => {
     if (!editor) return;
     try {
@@ -21,58 +37,64 @@ export function ReferencesRibbon({ editor, onInsertFootnote, onInsertComment, on
       /* ignore */
     }
   };
+
   return (
-    <div className="flex h-full items-stretch overflow-x-auto whitespace-nowrap">
-      <RGroup label="Table of Contents" ariaLabel="Table of Contents">
+    <div className="flex h-full items-stretch whitespace-nowrap">
+      <RGroup label={t.gToc}>
+        <RBig
+          icon={List}
+          label={t.insertToc}
+          onClick={() =>
+            run(() =>
+              editor
+                ?.chain()
+                .focus()
+                .insertContent('<h2>MỤC LỤC</h2><div data-toc-block="true"></div><p></p>')
+                .run()
+            )
+          }
+        />
+        <RBig icon={ListTree} label={t.openNav} onClick={onToggleNav} />
+      </RGroup>
+
+      <RGroup label={t.gFootnotes}>
+        <RBig
+          icon={FileText}
+          label={t.insertFootnote}
+          onClick={onInsertFootnote}
+        />
         <RCol>
-          <RIcon icon={List} title="Table of Contents" onClick={() => run(() => editor?.chain().focus().insertContent("<p>[Table of Contents]</p>").run())} />
-          <RSmall icon={FileText} label="Add Text" onClick={() => window.alert("Add Text: đánh dấu mục (mở rộng).")} />
-          <RSmall icon={FileText} label="Update Table" onClick={() => window.alert("Update Table: cập nhật (mở rộng).")} />
+          <RSmall
+            icon={BookMarked}
+            label={t.insertEndnote}
+            onClick={() =>
+              run(() => editor?.chain().focus().insertContent("<sup>[i]</sup>").run())
+            }
+          />
         </RCol>
       </RGroup>
 
-      <RGroup label="Footnotes" ariaLabel="Footnotes">
+      <RGroup label={t.gCitations}>
+        <RBig icon={BookOpen} label={t.manageSources} onClick={onCitations} />
         <RCol>
-          <RIcon icon={FileText} title="Insert Footnote" onClick={onInsertFootnote} />
-          <RIcon icon={FileText} title="Insert Endnote" onClick={() => run(() => editor?.chain().focus().insertContent("<p>¹</p>").run())} />
-          <RSmall icon={FileText} label="Next Footnote" onClick={() => window.alert("Next Footnote: hỗ trợ mở rộng.")} />
-          <RSmall icon={FileText} label="Show Notes" onClick={() => window.alert("Show Notes: hỗ trợ mở rộng.")} />
+          <RSmall icon={Quote} label={t.citationStyle} onClick={onCitations} />
         </RCol>
       </RGroup>
 
-      <RGroup label="Citations & Bibliography" ariaLabel="Citations & Bibliography">
-        <RCol>
-          <RIcon icon={BookOpen} title="Insert Citation" onClick={onCitations} />
-          <RSmall icon={BookOpen} label="Manage Sources" onClick={onCitations} />
-          <RSmall icon={ChevronDown} label="Style (APA/MLA/IEEE)" onClick={onCitations} />
-          <RSmall icon={BookOpen} label="Bibliography" onClick={onCitations} />
-<RSmall icon={RefreshCw} label="Change Provider" onClick={() => window.alert("Change Provider: đổi nguồn trích dẫn (mở rộng).")} />
-        </RCol>
-      </RGroup>
-
-      <RGroup label="Captions" ariaLabel="Captions">
-        <RCol>
-          <RIcon icon={Type} title="Insert Caption" onClick={() => run(() => editor?.chain().focus().insertContent("<p>[Caption]</p>").run())} />
-          <RSmall icon={FileText} label="Insert Table of Figures" onClick={() => window.alert("Table of Figures: mở rộng.")} />
-          <RSmall icon={FileText} label="Update Table" onClick={() => window.alert("Update Table: mở rộng.")} />
-          <RIcon icon={Quote} title="Cross-reference" onClick={() => window.alert("Cross-reference: mở rộng.")} />
-        </RCol>
-      </RGroup>
-
-      <RGroup label="Index" ariaLabel="Index">
-        <RCol>
-          <RIcon icon={Type} title="Mark Entry" onClick={() => window.alert("Mark Entry: đánh dấu mục lục (mở rộng).")} />
-          <RIcon icon={List} title="Insert Index" onClick={() => run(() => editor?.chain().focus().insertContent("<p>[Index]</p>").run())} />
-          <RSmall icon={FileText} label="Update Index" onClick={() => window.alert("Update Index: mở rộng.")} />
-        </RCol>
-      </RGroup>
-
-      <RGroup label="Table of Authorities" ariaLabel="Table of Authorities">
-        <RCol>
-          <RIcon icon={Quote} title="Mark Citation" onClick={() => window.alert("Mark Citation: đánh dấu trích dẫn (mở rộng).")} />
-          <RIcon icon={BookOpen} title="Insert Table of Authorities" onClick={() => window.alert("Table of Authorities: mở rộng.")} />
-          <RSmall icon={FileText} label="Update Table" onClick={() => window.alert("Update Table: mở rộng.")} />
-        </RCol>
+      <RGroup label={t.gCaptions}>
+        <RBig
+          icon={Type}
+          label={t.insertCaption}
+          onClick={() =>
+            run(() =>
+              editor
+                ?.chain()
+                .focus()
+                .insertContent('<p style="text-align:center"><em>Hình 1. Nhập mô tả hình minh họa</em></p>')
+                .run()
+            )
+          }
+        />
       </RGroup>
     </div>
   );

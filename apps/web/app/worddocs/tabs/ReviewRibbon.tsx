@@ -1,102 +1,115 @@
 "use client";
 
-import { SpellCheck, Mic, Accessibility, Languages, MessageSquareText, Filter, Eye, EyeOff, GitCompare, Shield, Pen, Search, SkipBack, SkipForward, Check, X, Trash2, FileText } from "lucide-react";
+import { useState } from "react";
+import {
+  FileText,
+  Languages,
+  Lock,
+  MessageSquareText,
+  Sparkles,
+  SpellCheck,
+  Unlock,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
 import type { Editor } from "@tiptap/core";
-import { RCol, RGroup, RIcon, RSmall } from "../wdUi";
+import { RBig, RCol, RGroup, RSmall } from "../wdUi";
+import type { WordDict } from "../wordI18n";
 
 export interface ReviewRibbonProps {
   editor: Editor | null;
-  onFind: () => void;
+  spellcheck: boolean;
+  readOnly: boolean;
+  onToggleSpellcheck: () => void;
   onWordCount: () => void;
   onInsertComment: () => void;
   onSetReadOnly: (v: boolean) => void;
-  onMailMerge: () => void;
-  onCitations: () => void;
+  onToggleLang: () => void;
+  onToggleAi: () => void;
+  t: WordDict;
 }
 
-/** Tab Xem lại: Proofing, Speech, Accessibility, Language, Comments, Markup, Tracking, Compare, Protect, Ink. */
-export function ReviewRibbon({ editor, onFind, onWordCount, onInsertComment, onSetReadOnly, onMailMerge, onCitations }: ReviewRibbonProps) {
-  const run = (fn: () => void) => {
-    if (!editor) return;
-    try {
-      fn();
-    } catch {
-      /* ignore */
+/** Tab Xem lại chuẩn Microsoft Word 2024: Soát lỗi, Đọc to, Ngôn ngữ, Bình luận, Bảo vệ. */
+export function ReviewRibbon({
+  editor,
+  spellcheck,
+  readOnly,
+  onToggleSpellcheck,
+  onWordCount,
+  onInsertComment,
+  onSetReadOnly,
+  onToggleLang,
+  onToggleAi,
+  t,
+}: ReviewRibbonProps) {
+  const [speaking, setSpeaking] = useState(false);
+
+  const handleReadAloud = () => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    if (speaking) {
+      window.speechSynthesis.cancel();
+      setSpeaking(false);
+      return;
     }
+    const text = editor?.getText().trim() ?? "";
+    if (!text) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text.slice(0, 2000));
+    utter.lang = "vi-VN";
+    utter.onend = () => setSpeaking(false);
+    utter.onerror = () => setSpeaking(false);
+    setSpeaking(true);
+    window.speechSynthesis.speak(utter);
   };
+
   return (
-    <div className="flex h-full items-stretch overflow-x-auto whitespace-nowrap">
-      <RGroup label="Proofing" ariaLabel="Proofing">
+    <div className="flex h-full items-stretch whitespace-nowrap">
+      <RGroup label={t.gProofing}>
+        <RBig
+          icon={SpellCheck}
+          label={t.spellCheck}
+          active={spellcheck}
+          onClick={onToggleSpellcheck}
+        />
+        <RBig icon={FileText} label={t.wordCount} onClick={onWordCount} />
+      </RGroup>
+
+      <RGroup label={t.gSpeech}>
+        <RBig
+          icon={speaking ? VolumeX : Volume2}
+          label={speaking ? t.stopRead : t.readAloud}
+          active={speaking}
+          onClick={handleReadAloud}
+        />
+      </RGroup>
+
+      <RGroup label={t.gLanguage}>
+        <RBig icon={Languages} label={t.switchLang} onClick={onToggleLang} />
         <RCol>
-          <RSmall icon={SpellCheck} label="Spelling & Grammar" onClick={() => window.alert("Kiểm tra chính tả (mở rộng).")} />
-          <RSmall icon={Languages} label="Thesaurus" onClick={() => window.alert("Từ đồng nghĩa (mở rộng).")} />
-          <RSmall icon={FileText} label="Word Count" onClick={onWordCount} />
+          <RSmall
+            icon={Sparkles}
+            label={t.aiTranslate}
+            iconClass="text-violet-600"
+            onClick={onToggleAi}
+          />
         </RCol>
       </RGroup>
 
-      <RGroup label="Speech" ariaLabel="Speech">
-        <RCol>
-          <RSmall icon={Mic} label="Read Aloud" onClick={() => window.alert("Đọc thành tiếng (mở rộng).")} />
-        </RCol>
+      <RGroup label={t.gReviewComments}>
+        <RBig
+          icon={MessageSquareText}
+          label={t.newComment}
+          onClick={onInsertComment}
+        />
       </RGroup>
 
-      <RGroup label="Accessibility" ariaLabel="Accessibility">
-        <RCol>
-          <RSmall icon={Accessibility} label="Check Accessibility" onClick={() => window.alert("Kiểm tra khả năng tiếp cận (mở rộng).")} />
-        </RCol>
-      </RGroup>
-
-      <RGroup label="Language" ariaLabel="Language">
-        <RCol>
-          <RSmall icon={Languages} label="Translate" onClick={() => window.alert("Dịch (mở rộng).")} />
-          <RSmall icon={Languages} label="Language" onClick={() => window.alert("Ngôn ngữ: chọn ngôn ngữ (mở rộng).")} />
-        </RCol>
-      </RGroup>
-
-      <RGroup label="Comments" ariaLabel="Comments">
-        <RCol>
-          <RSmall icon={MessageSquareText} label="New Comment" onClick={onInsertComment} />
-          <RSmall icon={Trash2} label="Delete" onClick={() => window.alert("Xoá comment (mở rộng).")} />
-          <RSmall icon={SkipBack} label="Previous" onClick={() => window.alert("Previous (mở rộng).")} />
-          <RSmall icon={SkipForward} label="Next" onClick={() => window.alert("Next (mở rộng).")} />
-          <RSmall icon={Eye} label="Show Comments" onClick={() => window.alert("Show Comments: hỗ trợ.")} />
-        </RCol>
-      </RGroup>
-
-      <RGroup label="Markup" ariaLabel="Markup">
-        <RCol>
-          <RSmall icon={Filter} label="Filter All Markup" onClick={() => window.alert("Filter All Markup: hỗ trợ.")} />
-          <RSmall icon={EyeOff} label="Show Markup (All)" onClick={() => window.alert("Show Markup: chọn chế độ (mở rộng).")} />
-          <RSmall icon={Eye} label="Reviewing Pane" onClick={() => window.alert("Reviewing Pane: hỗ trợ.")} />
-        </RCol>
-      </RGroup>
-
-      <RGroup label="Tracking" ariaLabel="Tracking">
-        <RCol>
-          <RSmall icon={GitCompare} label="Track Changes" onClick={() => window.alert("Track Changes: bật/tắt (mở rộng).")} />
-          <RSmall icon={Check} label="Accept" onClick={() => window.alert("Accept (mở rộng).")} />
-          <RSmall icon={X} label="Reject" onClick={() => window.alert("Reject (mở rộng).")} />
-          <RSmall icon={SkipBack} label="Previous" onClick={() => window.alert("Previous (mở rộng).")} />
-          <RSmall icon={SkipForward} label="Next" onClick={() => window.alert("Next (mở rộng).")} />
-        </RCol>
-      </RGroup>
-
-      <RGroup label="Compare" ariaLabel="Compare">
-        <RCol>
-          <RSmall icon={GitCompare} label="Compare" onClick={() => window.alert("So sánh bản (mở rộng).")} />
-        </RCol>
-      </RGroup>
-
-      <RGroup label="Protect" ariaLabel="Protect">
-        <RCol>
-          <RSmall icon={Shield} label="Protect" onClick={() => window.alert("Bảo vệ tài liệu (mở rộng).")} />
-        </RCol>
-      </RGroup>
-
-      <RGroup label="Ink" ariaLabel="Ink">
-        <RCol>
-          <RSmall icon={Pen} label="Hide Ink" onClick={() => window.alert("Ẩn bút (mở rộng).")} />
-        </RCol>
+      <RGroup label={t.gProtect}>
+        <RBig
+          icon={readOnly ? Lock : Unlock}
+          label={readOnly ? t.readOnly : t.editable}
+          active={readOnly}
+          onClick={() => onSetReadOnly(!readOnly)}
+        />
       </RGroup>
     </div>
   );

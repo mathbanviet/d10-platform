@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { RBig, RCol, RGroup, RSmall } from "../wdUi";
 import type { ViewMode } from "../wordTypes";
+import type { WordDict } from "../wordI18n";
 
 export interface ViewRibbonProps {
   viewMode: ViewMode;
@@ -33,6 +34,7 @@ export interface ViewRibbonProps {
   onToggleFocus: () => void;
   aiOpen: boolean;
   onToggleAi: () => void;
+  t: WordDict;
 }
 
 /** Tab Xem chuẩn Microsoft Word 2024: Chế độ xem, Tập trung, Hiển thị, Thu phóng, Cửa sổ. */
@@ -52,88 +54,83 @@ export function ViewRibbon({
   onToggleFocus,
   aiOpen,
   onToggleAi,
+  t,
 }: ViewRibbonProps) {
   return (
-    <div className="flex h-full items-stretch overflow-x-auto whitespace-nowrap">
-      <RGroup label="Chế độ xem">
+    <div className="flex h-full items-stretch whitespace-nowrap">
+      <RGroup label={t.gViews}>
         <RBig
           icon={BookOpen}
-          label="Chế độ đọc"
+          label={t.readMode}
           active={viewMode === "read"}
           onClick={() => onSetViewMode("read")}
-          title="Chế độ đọc toàn màn hình (Read Mode)"
         />
         <RBig
           icon={FileText}
-          label="Bố cục in"
+          label={t.printLayout}
           active={viewMode === "print"}
           onClick={() => onSetViewMode("print")}
-          title="Bố cục in chuẩn trang A4/Letter (Print Layout)"
         />
         <RBig
           icon={Monitor}
-          label="Bố cục Web"
+          label={t.webLayout}
           active={viewMode === "web"}
           onClick={() => onSetViewMode("web")}
-          title="Hiển thị toàn chiều rộng màn hình (Web Layout)"
         />
       </RGroup>
 
-      <RGroup label="Tập trung">
+      <RGroup label={t.gImmersive}>
         <RBig
           icon={Maximize2}
-          label="Tập trung"
+          label={t.focusMode}
           active={focusMode}
           onClick={onToggleFocus}
-          title="Ẩn thanh công cụ để tập trung viết (Esc để thoát)"
         />
         <RBig
           icon={Sparkles}
-          label="AI Copilot"
+          label={t.aiBtn}
           active={aiOpen}
           iconClass="text-violet-600"
           onClick={onToggleAi}
-          title="Bật/tắt bảng Trợ lý AI Copilot bên phải"
         />
       </RGroup>
 
-      <RGroup label="Hiển thị">
+      <RGroup label={t.gShow}>
         <RCol>
           <RSmall
             icon={Ruler}
-            label={showRuler ? "✓ Thước kẻ (Ruler)" : "Thước kẻ (Ruler)"}
+            label={showRuler ? `✓ ${t.ruler}` : t.ruler}
             active={showRuler}
             onClick={onToggleRuler}
           />
           <RSmall
             icon={Grid3X3}
-            label={showGrid ? "✓ Đường lưới (Grid)" : "Đường lưới (Grid)"}
+            label={showGrid ? `✓ ${t.gridlines}` : t.gridlines}
             active={showGrid}
             onClick={onToggleGrid}
           />
           <RSmall
             icon={ListTree}
-            label={showNav ? "✓ Điều hướng (Nav)" : "Điều hướng (Nav)"}
+            label={showNav ? `✓ ${t.navPane}` : t.navPane}
             active={showNav}
             onClick={onToggleNav}
           />
         </RCol>
       </RGroup>
 
-      <RGroup label={`Thu phóng (${zoom}%)`}>
+      <RGroup label={`${t.gZoom} (${zoom}%)`}>
         <RCol>
-          <RSmall icon={ZoomIn} label="Phóng to (+10%)" onClick={() => onZoom(10)} />
-          <RSmall icon={ZoomOut} label="Thu nhỏ (-10%)" onClick={() => onZoom(-10)} />
-          <RSmall icon={Scan} label="Đặt lại 100%" onClick={onResetZoom} />
+          <RSmall icon={ZoomIn} label={`${t.zoomIn} (+10%)`} onClick={() => onZoom(10)} />
+          <RSmall icon={ZoomOut} label={`${t.zoomOut} (-10%)`} onClick={() => onZoom(-10)} />
+          <RSmall icon={Scan} label={t.zoom100} onClick={onResetZoom} />
         </RCol>
       </RGroup>
 
-      <RGroup label="Cửa sổ">
+      <RGroup label={t.gWindow}>
         <RBig
           icon={FilePlus2}
-          label="Cửa sổ mới"
+          label={t.newWindow}
           onClick={() => window.open("/worddocs", "_blank", "noopener,noreferrer")}
-          title="Mở thêm một cửa sổ WordDocs 365 mới"
         />
       </RGroup>
     </div>

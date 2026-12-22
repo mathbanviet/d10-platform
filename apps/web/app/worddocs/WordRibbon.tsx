@@ -3,6 +3,7 @@
 import type { Editor } from "@tiptap/core";
 import type { DocSettings, RibbonTabId, ViewMode } from "./wordTypes";
 import type { ExportFormat } from "./docExport";
+import type { WordDict } from "./wordI18n";
 import { HomeRibbon } from "./tabs/HomeRibbon";
 import { InsertRibbon } from "./tabs/InsertRibbon";
 import { DesignRibbon } from "./tabs/DesignRibbon";
@@ -33,6 +34,10 @@ export interface WordRibbonProps {
   onToggleFocus: () => void;
   aiOpen: boolean;
   onToggleAi: () => void;
+  spellcheck: boolean;
+  readOnly: boolean;
+  onToggleSpellcheck: () => void;
+  onToggleLang: () => void;
   onFind: () => void;
   onWordCount: () => void;
   onInsertFootnote: () => void;
@@ -43,9 +48,10 @@ export interface WordRibbonProps {
   onShowShortcuts: () => void;
   onExport: (fmt: ExportFormat) => void;
   onBackstage: () => void;
+  t: WordDict;
 }
 
-/** Bộ điều phối Ribbon theo 9 tab chuẩn Microsoft Word 2024. */
+/** Bộ điều phối 9 tab Ribbon chuẩn Microsoft Word 2024 (hỗ trợ song ngữ VI / EN). */
 export function WordRibbon({
   tab,
   editor,
@@ -66,6 +72,10 @@ export function WordRibbon({
   onToggleFocus,
   aiOpen,
   onToggleAi,
+  spellcheck,
+  readOnly,
+  onToggleSpellcheck,
+  onToggleLang,
   onFind,
   onWordCount,
   onInsertFootnote,
@@ -76,12 +86,21 @@ export function WordRibbon({
   onShowShortcuts,
   onExport,
   onBackstage,
+  t,
 }: WordRibbonProps) {
   switch (tab) {
     case "insert":
-      return <InsertRibbon editor={editor} />;
+      return (
+        <InsertRibbon
+          editor={editor}
+          settings={settings}
+          updateSettings={updateSettings}
+          onInsertComment={onInsertComment}
+          t={t}
+        />
+      );
     case "design":
-      return <DesignRibbon settings={settings} updateSettings={updateSettings} />;
+      return <DesignRibbon settings={settings} updateSettings={updateSettings} t={t} />;
     case "layout":
       return (
         <LayoutRibbon
@@ -89,6 +108,7 @@ export function WordRibbon({
           updateSettings={updateSettings}
           onZoom={onZoom}
           onToggleRuler={onToggleRuler}
+          t={t}
         />
       );
     case "references":
@@ -96,22 +116,26 @@ export function WordRibbon({
         <ReferencesRibbon
           editor={editor}
           onInsertFootnote={onInsertFootnote}
-          onInsertComment={onInsertComment}
           onCitations={onCitations}
+          onToggleNav={onToggleNav}
+          t={t}
         />
       );
     case "mailings":
-      return <MailingsRibbon editor={editor} onMailMerge={onMailMerge} />;
+      return <MailingsRibbon editor={editor} onMailMerge={onMailMerge} t={t} />;
     case "review":
       return (
         <ReviewRibbon
           editor={editor}
-          onFind={onFind}
+          spellcheck={spellcheck}
+          readOnly={readOnly}
+          onToggleSpellcheck={onToggleSpellcheck}
           onWordCount={onWordCount}
           onInsertComment={onInsertComment}
           onSetReadOnly={onSetReadOnly}
-          onMailMerge={onMailMerge}
-          onCitations={onCitations}
+          onToggleLang={onToggleLang}
+          onToggleAi={onToggleAi}
+          t={t}
         />
       );
     case "view":
@@ -132,6 +156,7 @@ export function WordRibbon({
           onToggleFocus={onToggleFocus}
           aiOpen={aiOpen}
           onToggleAi={onToggleAi}
+          t={t}
         />
       );
     case "help":
@@ -141,6 +166,8 @@ export function WordRibbon({
           onToggleAi={onToggleAi}
           onExport={onExport}
           onBackstage={onBackstage}
+          onToggleLang={onToggleLang}
+          t={t}
         />
       );
     case "home":
@@ -151,10 +178,7 @@ export function WordRibbon({
           settings={settings}
           updateSettings={updateSettings}
           onFind={onFind}
-          onWordCount={onWordCount}
-          onInsertComment={onInsertComment}
-          onMailMerge={onMailMerge}
-          onCitations={onCitations}
+          t={t}
         />
       );
   }

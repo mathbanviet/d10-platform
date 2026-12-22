@@ -1,72 +1,76 @@
 "use client";
 
+import { useRef } from "react";
 import {
-  ClipboardPaste,
-  Scissors,
-  Copy,
-  Paintbrush,
-  Type,
-  Minus,
-  Plus,
+  AlignCenter,
+  AlignJustify,
+  AlignLeft,
+  AlignRight,
   Bold,
+  CheckSquare,
+  ClipboardPaste,
+  Copy,
+  Eraser,
+  Highlighter,
+  IndentDecrease,
+  IndentIncrease,
   Italic,
-  Underline,
+  List,
+  ListOrdered,
+  Minus,
+  PaintBucket,
+  Paintbrush,
+  Palette,
+  Plus,
+  Replace,
+  Scissors,
+  Search,
   Strikethrough,
   Subscript,
   Superscript,
-  Palette,
-  Highlighter,
-  List,
-  ListOrdered,
-  IndentIncrease,
-  IndentDecrease,
-  AlignLeft,
-  AlignCenter,
-  AlignRight,
-  AlignJustify,
   Text,
-  Square,
-  Search,
-  Heading1,
-  Heading2,
-  Eraser,
-  Lightbulb,
-  FileText,
-  BookOpen,
-  Mail,
+  Underline,
 } from "lucide-react";
 import type { Editor } from "@tiptap/core";
-import { RCol, RGroup, RIcon, RSelect, RSmall } from "../wdUi";
-import { FONT_SIZES_PT, WORD_FONTS, type DocSettings } from "../wordTypes";
+import {
+  ColorMenu,
+  RBig,
+  RCol,
+  RGroup,
+  RIcon,
+  RPopover,
+  RRow,
+  RSelect,
+  RSmall,
+} from "../wdUi";
+import { FontPicker } from "../FontPicker";
+import { FONT_SIZES_PT, type DocSettings } from "../wordTypes";
+import type { WordDict } from "../wordI18n";
 
 export interface HomeRibbonProps {
   editor: Editor | null;
   settings: DocSettings;
   updateSettings: (patch: Partial<DocSettings>) => void;
   onFind: () => void;
-  onWordCount: () => void;
-  onInsertComment: () => void;
-  onMailMerge: () => void;
-  onCitations: () => void;
+  t: WordDict;
 }
 
-/** Tab Trang chủ: Clipboard, Font, Paragraph, Styles, Editing, Add-ins. */
+/** Tab Trang chủ chuẩn Microsoft Word 2024: Bảng tạm, Phông chữ (kèm Việt hóa & Thư pháp), Đoạn văn, Kiểu chữ, Chỉnh sửa. */
 export function HomeRibbon({
   editor,
   settings,
   updateSettings,
   onFind,
-  onWordCount,
-  onInsertComment,
-  onMailMerge,
-  onCitations,
+  t,
 }: HomeRibbonProps) {
-  const attrs = editor?.getAttributes("text") ?? {};
-  const currentFont =
-    WORD_FONTS.find((f) => f.css === attrs.fontFamily)?.label ?? WORD_FONTS[0]!.label;
-  const currentSize = Number.parseInt(String(attrs.size ?? "12"), 10) || 12;
-  const currentIndent = (attrs.indentLeft as number) ?? 0;
-  const currentSpace = (attrs.spaceAfter as number) ?? 0;
+  const textAttrs = editor?.getAttributes("textStyle") ?? {};
+  const paraAttrs = editor?.getAttributes("paragraph") ?? {};
+  const currentFontCss = String(textAttrs.fontFamily ?? "");
+  const currentSize =
+    Number.parseInt(String(textAttrs.fontSize ?? "12"), 10) || 12;
+  const currentIndent = Number(paraAttrs.indentLeft ?? 0);
+
+  const paintRef = useRef<Record<string, unknown> | null>(null);
 
   const run = (fn: () => void) => {
     if (!editor) return;
@@ -77,240 +81,416 @@ export function HomeRibbon({
     }
   };
 
-  const paintRef = { current: null as null | Record<string, unknown> };
-
-  const copyFormat = () => {
+  const handleFormatPainter = () => {
     if (!editor) return;
-    paintRef.current = {
-      fontFamily: attrs.fontFamily ?? null,
-      fontSize: attrs.size ?? null,
-      bold: editor.isActive("bold") ? true : false,
-      italic: editor.isActive("italic") ? true : false,
-      color: attrs.color ?? null,
-      backgroundColor: attrs.backgroundColor ?? null,
-    };
-  };
-
-  const applyFormat = () => {
-    const f = paintRef.current;
-    if (!f || !editor) return;
-    const c = editor.chain().focus();
-    if (f.fontFamily) c.setFontFamily(f.fontFamily as string);
-    if (f.fontSize) c.setFontSize(f.fontSize as string);
-    if (f.color) c.setColor(f.color as string);
-    if (f.backgroundColor) c.setBackgroundColor(f.backgroundColor as string);
-    if (f.bold) c.toggleBold().run();
-    if (f.italic) c.toggleItalic().run();
-    c.run();
-    paintRef.current = null;
+    if (!paintRef.current) {
+      paintRef.current = {
+        fontFamily: textAttrs.fontFamily ?? null,
+        fontSize: textAttrs.fontSize ?? null,
+        color: textAttrs.color ?? null,
+        bold: editor.isActive("bold"),
+        italic: editor.isActive("italic"),
+        underline: editor.isActive("underline"),
+      };
+    } else {
+      const f = paintRef.current;
+      const chain = editor.chain().focus();
+      if (f.fontFamily) chain.setFontFamily(String(f.fontFamily));
+      if (f.fontSize) chain.setFontSize(String(f.fontSize));
+      if (f.color) chain.setColor(String(f.color));
+      if (f.bold && !editor.isActive("bold")) chain.toggleBold();
+      if (f.italic && !editor.isActive("italic")) chain.toggleItalic();
+      if (f.underline && !editor.isActive("underline")) chain.toggleUnderline();
+      chain.run();
+      paintRef.current = null;
+    }
   };
 
   return (
-    <div className="flex h-full items-stretch overflow-x-auto whitespace-nowrap">
-      {/* Clipboard */}
-      <RGroup label="Clipboard" ariaLabel="Clipboard">
-        <div className="flex items-stretch gap-2">
-          <button
-            type="button"
+    <div className="flex h-full items-stretch whitespace-nowrap">
+      {/* 1. Bảng tạm (Clipboard) */}
+      <RGroup label={t.gClipboard}>
+        <RBig
+          icon={ClipboardPaste}
+          label={t.paste}
+          onClick={() =>
+            run(() => {
+              navigator.clipboard
+                .readText()
+                .then((txt) => txt && editor?.chain().focus().insertContent(txt).run())
+                .catch(() => undefined);
+            })
+          }
+        />
+        <RCol>
+          <RSmall
+            icon={Scissors}
+            label={t.cut}
             onClick={() =>
               run(() => {
-                navigator.clipboard
-                  .readText()
-                  .then((t) => t && editor?.chain().focus().insertContent(t).run())
-                  .catch(() => undefined);
+                const txt = editor?.state.doc.textBetween(
+                  editor.state.selection.from,
+                  editor.state.selection.to,
+                  " "
+                );
+                if (txt) {
+                  navigator.clipboard.writeText(txt).catch(() => undefined);
+                  editor?.chain().focus().deleteSelection().run();
+                }
               })
             }
-            className="flex h-[44px] w-[44px] flex-col items-center justify-center rounded text-[#2b579a] hover:bg-[#e1e9f4]"
-            aria-label="Paste"
-            title="Paste"
-          >
-            <ClipboardPaste className="h-5 w-5" />
-            <span className="text-[10px] leading-none">Paste</span>
-          </button>
-          <RCol>
-            <RSmall
-              icon={Scissors}
-              label="Cut"
-              onClick={() =>
-                run(() => {
-                  const t = editor?.state.doc.textBetween(
-                    editor.state.selection.from,
-                    editor.state.selection.to,
-                    " "
-                  );
-                  if (t) {
-                    navigator.clipboard.writeText(t).catch(() => undefined);
-                    editor?.chain().focus().deleteSelection().run();
-                  }
-                })
-              }
-            />
-            <RSmall
-              icon={Copy}
-              label="Copy"
-              onClick={() =>
-                run(() => {
-                  const t = editor?.state.doc.textBetween(
-                    editor.state.selection.from,
-                    editor.state.selection.to,
-                    " "
-                  );
-                  if (t) navigator.clipboard.writeText(t).catch(() => undefined);
-                })
-              }
-            />
-            <RSmall
-              icon={Paintbrush}
-              label="Format Painter"
-              onClick={() => (paintRef.current ? applyFormat() : copyFormat())}
-            />
-          </RCol>
-        </div>
+          />
+          <RSmall
+            icon={Copy}
+            label={t.copy}
+            onClick={() =>
+              run(() => {
+                const txt = editor?.state.doc.textBetween(
+                  editor.state.selection.from,
+                  editor.state.selection.to,
+                  " "
+                );
+                if (txt) navigator.clipboard.writeText(txt).catch(() => undefined);
+              })
+            }
+          />
+          <RSmall
+            icon={Paintbrush}
+            label={t.formatPainter}
+            onClick={handleFormatPainter}
+          />
+        </RCol>
       </RGroup>
 
-      {/* Font */}
-      <RGroup label="Font" ariaLabel="Font">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-1">
-            <RSelect
-              value={currentFont}
-              onChange={(v) =>
-                run(() =>
-                  editor?.chain().focus().setFontFamily(WORD_FONTS.find((f) => f.label === v)?.css ?? v).run()
-                )
+      {/* 2. Phông chữ (Font) */}
+      <RGroup label={t.gFont}>
+        <div className="flex flex-col justify-center gap-1.5">
+          <RRow className="gap-1">
+            <FontPicker
+              currentCss={currentFontCss}
+              onSelect={(css) =>
+                run(() => editor?.chain().focus().setFontFamily(css).run())
               }
-              options={WORD_FONTS.map((f) => ({ value: f.label, label: f.label }))}
-              width={110}
-              title="Phông chữ"
+              t={t}
             />
             <RSelect
               value={String(currentSize)}
-              onChange={(v) => run(() => editor?.chain().focus().setFontSize(`${Number(v)}px`).run())}
-              options={FONT_SIZES_PT.map((s) => ({ value: String(s), label: `${s}` }))}
-              width={48}
-              title="Cỡ chữ"
+              onChange={(v) =>
+                run(() => editor?.chain().focus().setFontSize(`${Number(v)}pt`).run())
+              }
+              options={FONT_SIZES_PT.map((s) => ({ value: String(s), label: String(s) }))}
+              width={52}
+              title={t.fontSizeTitle}
             />
-            <RSmall
-              icon={Minus}
-              label="A-"
-              onClick={() => run(() => editor?.chain().focus().setFontSize(`${Math.max(6, currentSize - 1)}px`).run())}
-            />
-            <RSmall
+            <RIcon
               icon={Plus}
-              label="A+"
-              onClick={() => run(() => editor?.chain().focus().setFontSize(`${Math.min(72, currentSize + 1)}px`).run())}
-            />
-            <RSmall
-              label="Aa"
+              title={t.growFont}
               onClick={() =>
                 run(() =>
-                  editor?.chain()
+                  editor
+                    ?.chain()
                     .focus()
-                    .unsetBold()
-                    .unsetItalic()
-                    .unsetUnderline()
-                    .unsetStrike()
-                    .unsetSubscript()
-                    .unsetSuperscript()
-                    .unsetColor()
-                    .unsetFontFamily()
-                    .unsetFontSize()
-                    .unsetHighlight()
+                    .setFontSize(`${Math.min(72, currentSize + 1)}pt`)
                     .run()
                 )
               }
             />
-          </div>
-          <div className="flex items-center gap-0.5">
-            <RSmall icon={Bold} label="B" active={editor?.isActive("bold")} onClick={() => run(() => editor?.chain().focus().toggleBold().run())} />
-            <RSmall icon={Italic} label="I" active={editor?.isActive("italic")} onClick={() => run(() => editor?.chain().focus().toggleItalic().run())} />
-            <RSmall icon={Underline} label="U" active={editor?.isActive("underline")} onClick={() => run(() => editor?.chain().focus().toggleUnderline().run())} />
-            <RSmall icon={Strikethrough} label="ab" active={editor?.isActive("strike")} onClick={() => run(() => editor?.chain().focus().toggleStrike().run())} />
-            <RSmall icon={Subscript} label="x₂" active={editor?.isActive("subscript")} onClick={() => run(() => editor?.chain().focus().toggleSubscript().run())} />
-            <RSmall icon={Superscript} label="x²" active={editor?.isActive("superscript")} onClick={() => run(() => editor?.chain().focus().toggleSuperscript().run())} />
-            <RSmall icon={Text} label="Hiệu ứng" onClick={() => window.alert("Hiệu ứng chữ (đổ bóng/nền): dùng Highlight bên trái để tô nền.")} />
-            <RSmall icon={Highlighter} label="Highlight" onClick={() => { const c = window.prompt("Màu tô (hex):"); if (c) run(() => editor?.chain().focus().setHighlight({ color: c }).run()); }} />
-            <RSmall icon={Palette} label="Màu chữ" onClick={() => { const c = window.prompt("Màu chữ (hex #rrggbb):"); if (c) run(() => editor?.chain().focus().setColor(c).run()); }} />
-          </div>
-        </div>
-      </RGroup>
-
-      {/* Paragraph */}
-      <RGroup label="Paragraph" ariaLabel="Paragraph">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-0.5">
-            <RSmall icon={List} label="Bullet" active={editor?.isActive("bulletList")} onClick={() => run(() => editor?.chain().focus().toggleBulletList().run())} />
-            <RSmall icon={ListOrdered} label="Numbering" active={editor?.isActive("orderedList")} onClick={() => run(() => editor?.chain().focus().toggleOrderedList().run())} />
-            <RSmall icon={ListOrdered} label="Multilevel" onClick={() => window.alert("Danh sách nhiều cấp: dùng Numbering rồi chỉnh cấp trong bảng nhanh.")} />
-            <RSmall icon={IndentDecrease} label="Giảm thụt lề" onClick={() => run(() => editor?.chain().focus().updateAttributes("paragraph", { indentLeft: Math.max(0, currentIndent - 0.635) }).run())} />
-            <RSmall icon={IndentIncrease} label="Tăng thụt lề" onClick={() => run(() => editor?.chain().focus().updateAttributes("paragraph", { indentLeft: Math.min(8, currentIndent + 0.635) }).run())} />
-            <RSmall icon={AlignLeft} label="A-Z" onClick={() => window.alert("Sắp xếp A-Z: chọn vùng rồi dùng Siêu dữ liệu/Dò tìm để xử lý.")} />
-            <RSmall icon={Text} label="¶" onClick={() => window.alert("Hiện/ẩn ký tự ẩn (¶) là tính năng trình bày; bản web này ẩn theo mặc định.")} />
-          </div>
-          <div className="flex items-center gap-0.5">
-            <RSmall icon={AlignLeft} label="Trái" active={editor?.isActive("textAlign", { textAlign: "left" })} onClick={() => run(() => editor?.chain().focus().setTextAlign("left").run())} />
-            <RSmall icon={AlignCenter} label="Giữa" active={editor?.isActive("textAlign", { textAlign: "center" })} onClick={() => run(() => editor?.chain().focus().setTextAlign("center").run())} />
-            <RSmall icon={AlignRight} label="Phải" active={editor?.isActive("textAlign", { textAlign: "right" })} onClick={() => run(() => editor?.chain().focus().setTextAlign("right").run())} />
-            <RSmall icon={AlignJustify} label="Đều" active={editor?.isActive("textAlign", { textAlign: "justify" })} onClick={() => run(() => editor?.chain().focus().setTextAlign("justify").run())} />
-            <RSmall icon={Text} label="Giãn dòng" onClick={() => run(() => editor?.chain().focus().updateAttributes("paragraph", { spaceAfter: currentSpace === 0 ? 12 : currentSpace === 12 ? 24 : 0 }).run())} />
-            <RSmall icon={Square} label="Tô nền" onClick={() => { const c = window.prompt("Màu tô nền (hex):"); if (c) run(() => editor?.chain().focus().setBackgroundColor(c).run()); }} />
-            <RIcon icon={Square} title="Kẻ viền" onClick={() => window.alert("Kẻ viền bảng/đoạn: dùng Insert > Table hoặc định dạng khung trong bản mở rộng.")} />
-          </div>
-        </div>
-      </RGroup>
-
-      {/* Styles */}
-      <RGroup label="Styles" ariaLabel="Styles">
-        <div className="flex items-center gap-1">
-          {[
-            { id: "normal", label: "Normal" },
-            { id: "spacing", label: "No Spacing" },
-            { id: "h1", label: "Heading 1" },
-            { id: "h2", label: "Heading 2" },
-          ].map((s) => (
-            <button
-              key={s.id}
-              type="button"
+            <RIcon
+              icon={Minus}
+              title={t.shrinkFont}
               onClick={() =>
-                run(() => {
-                  const c = editor!.chain().focus();
-                  if (s.id === "h1") c.setHeading({ level: 1 }).run();
-                  else if (s.id === "h2") c.setHeading({ level: 2 }).run();
-                  else c.setFontSize("12px").setTextAlign("left").run();
+                run(() =>
+                  editor
+                    ?.chain()
+                    .focus()
+                    .setFontSize(`${Math.max(8, currentSize - 1)}pt`)
+                    .run()
+                )
+              }
+            />
+            <RIcon
+              icon={Eraser}
+              title={t.clearFormat}
+              onClick={() =>
+                run(() =>
+                  editor
+                    ?.chain()
+                    .focus()
+                    .unsetAllMarks()
+                    .clearNodes()
+                    .run()
+                )
+              }
+            />
+          </RRow>
+
+          <RRow className="gap-0.5">
+            <RIcon
+              icon={Bold}
+              title={t.bold}
+              active={editor?.isActive("bold")}
+              onClick={() => run(() => editor?.chain().focus().toggleBold().run())}
+            />
+            <RIcon
+              icon={Italic}
+              title={t.italic}
+              active={editor?.isActive("italic")}
+              onClick={() => run(() => editor?.chain().focus().toggleItalic().run())}
+            />
+            <RIcon
+              icon={Underline}
+              title={t.underline}
+              active={editor?.isActive("underline")}
+              onClick={() => run(() => editor?.chain().focus().toggleUnderline().run())}
+            />
+            <RIcon
+              icon={Strikethrough}
+              title={t.strike}
+              active={editor?.isActive("strike")}
+              onClick={() => run(() => editor?.chain().focus().toggleStrike().run())}
+            />
+            <RIcon
+              icon={Subscript}
+              title={t.subscript}
+              active={editor?.isActive("subscript")}
+              onClick={() => run(() => editor?.chain().focus().toggleSubscript().run())}
+            />
+            <RIcon
+              icon={Superscript}
+              title={t.superscript}
+              active={editor?.isActive("superscript")}
+              onClick={() => run(() => editor?.chain().focus().toggleSuperscript().run())}
+            />
+
+            <RPopover
+              width={215}
+              trigger={(_open, toggle) => (
+                <RIcon
+                  icon={Highlighter}
+                  title={t.highlight}
+                  arrow
+                  iconClass="text-amber-500"
+                  onClick={toggle}
+                />
+              )}
+            >
+              {(close) => (
+                <ColorMenu
+                  title={t.highlight}
+                  clearLabel={t.noColor}
+                  onPick={(c) => {
+                    run(() => editor?.chain().focus().setHighlight({ color: c }).run());
+                    close();
+                  }}
+                  onClear={() => {
+                    run(() => editor?.chain().focus().unsetHighlight().run());
+                    close();
+                  }}
+                />
+              )}
+            </RPopover>
+
+            <RPopover
+              width={215}
+              trigger={(_open, toggle) => (
+                <RIcon
+                  icon={Palette}
+                  title={t.textColor}
+                  arrow
+                  iconClass="text-rose-600"
+                  onClick={toggle}
+                />
+              )}
+            >
+              {(close) => (
+                <ColorMenu
+                  title={t.textColor}
+                  clearLabel={t.noColor}
+                  onPick={(c) => {
+                    run(() => editor?.chain().focus().setColor(c).run());
+                    close();
+                  }}
+                  onClear={() => {
+                    run(() => editor?.chain().focus().unsetColor().run());
+                    close();
+                  }}
+                />
+              )}
+            </RPopover>
+          </RRow>
+        </div>
+      </RGroup>
+
+      {/* 3. Đoạn văn (Paragraph) */}
+      <RGroup label={t.gParagraph}>
+        <div className="flex flex-col justify-center gap-1.5">
+          <RRow className="gap-0.5">
+            <RIcon
+              icon={List}
+              title={t.bullets}
+              active={editor?.isActive("bulletList")}
+              onClick={() => run(() => editor?.chain().focus().toggleBulletList().run())}
+            />
+            <RIcon
+              icon={ListOrdered}
+              title={t.numbering}
+              active={editor?.isActive("orderedList")}
+              onClick={() => run(() => editor?.chain().focus().toggleOrderedList().run())}
+            />
+            <RIcon
+              icon={CheckSquare}
+              title={t.checklist}
+              active={editor?.isActive("taskList")}
+              onClick={() => run(() => editor?.chain().focus().toggleTaskList().run())}
+            />
+            <RIcon
+              icon={IndentDecrease}
+              title={t.indentDec}
+              onClick={() =>
+                run(() =>
+                  editor
+                    ?.chain()
+                    .focus()
+                    .updateAttributes("paragraph", {
+                      indentLeft: Math.max(0, currentIndent - 0.635),
+                    })
+                    .run()
+                )
+              }
+            />
+            <RIcon
+              icon={IndentIncrease}
+              title={t.indentInc}
+              onClick={() =>
+                run(() =>
+                  editor
+                    ?.chain()
+                    .focus()
+                    .updateAttributes("paragraph", {
+                      indentLeft: Math.min(8, currentIndent + 0.635),
+                    })
+                    .run()
+                )
+              }
+            />
+          </RRow>
+
+          <RRow className="gap-0.5">
+            <RIcon
+              icon={AlignLeft}
+              title={t.alignLeft}
+              active={editor?.isActive({ textAlign: "left" })}
+              onClick={() => run(() => editor?.chain().focus().setTextAlign("left").run())}
+            />
+            <RIcon
+              icon={AlignCenter}
+              title={t.alignCenter}
+              active={editor?.isActive({ textAlign: "center" })}
+              onClick={() => run(() => editor?.chain().focus().setTextAlign("center").run())}
+            />
+            <RIcon
+              icon={AlignRight}
+              title={t.alignRight}
+              active={editor?.isActive({ textAlign: "right" })}
+              onClick={() => run(() => editor?.chain().focus().setTextAlign("right").run())}
+            />
+            <RIcon
+              icon={AlignJustify}
+              title={t.alignJustify}
+              active={editor?.isActive({ textAlign: "justify" })}
+              onClick={() => run(() => editor?.chain().focus().setTextAlign("justify").run())}
+            />
+            <RIcon
+              icon={Text}
+              title={t.lineSpacing}
+              onClick={() =>
+                updateSettings({
+                  paraSpacing:
+                    settings.paraSpacing === "default"
+                      ? "relaxed"
+                      : settings.paraSpacing === "relaxed"
+                        ? "compact"
+                        : "default",
                 })
               }
-              className={
-                "rounded border px-2 py-1 text-[11px] hover:bg-slate-100 " +
-                (s.id === "h1" && editor?.isActive("heading", { level: 1 })
-                  ? "border-[#185abd] bg-[#e8f0fa] font-semibold"
-                  : s.id === "h2" && editor?.isActive("heading", { level: 2 })
-                    ? "border-[#185abd] bg-[#e8f0fa] font-semibold"
-                    : "border-slate-300")
-              }
+            />
+            <RPopover
+              width={215}
+              trigger={(_open, toggle) => (
+                <RIcon icon={PaintBucket} title={t.shading} onClick={toggle} />
+              )}
             >
-              {s.label}
-            </button>
-          ))}
+              {(close) => (
+                <ColorMenu
+                  title={t.shading}
+                  clearLabel={t.noColor}
+                  onPick={(c) => {
+                    run(() => editor?.chain().focus().setBackgroundColor(c).run());
+                    close();
+                  }}
+                  onClear={() => {
+                    run(() => editor?.chain().focus().unsetBackgroundColor().run());
+                    close();
+                  }}
+                />
+              )}
+            </RPopover>
+          </RRow>
         </div>
       </RGroup>
 
-      {/* Editing */}
-      <RGroup label="Editing" ariaLabel="Editing">
-        <RCol>
-          <RSmall icon={Search} label="Find" onClick={onFind} />
-          <RSmall icon={Search} label="Replace" onClick={onFind} />
-          <RSmall icon={Text} label="Select" onClick={() => run(() => editor?.chain().focus().selectAll().run())} />
-          <RSmall icon={Lightbulb} label="Add-ins" onClick={() => window.alert("Add-ins: tải bổ sung từ Store khi có kết nối.")} />
-        </RCol>
+      {/* 4. Kiểu chữ (Styles) */}
+      <RGroup label={t.gStyles}>
+        <div className="flex items-center gap-1.5">
+          {[
+            { id: "normal", label: t.styleNormal, cls: "text-[12px] text-slate-800" },
+            { id: "h1", label: t.styleH1, cls: "text-[15px] font-bold text-[#1f3864]" },
+            { id: "h2", label: t.styleH2, cls: "text-[13px] font-semibold text-[#2f5496]" },
+            { id: "h3", label: t.styleH3, cls: "text-[12px] font-semibold text-[#1f4e79]" },
+          ].map((s) => {
+            const active =
+              (s.id === "h1" && editor?.isActive("heading", { level: 1 })) ||
+              (s.id === "h2" && editor?.isActive("heading", { level: 2 })) ||
+              (s.id === "h3" && editor?.isActive("heading", { level: 3 })) ||
+              (s.id === "normal" && !editor?.isActive("heading"));
+            return (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() =>
+                  run(() => {
+                    const c = editor!.chain().focus();
+                    if (s.id === "h1") c.setHeading({ level: 1 }).run();
+                    else if (s.id === "h2") c.setHeading({ level: 2 }).run();
+                    else if (s.id === "h3") c.setHeading({ level: 3 }).run();
+                    else c.setParagraph().run();
+                  })
+                }
+                className={
+                  "flex h-[58px] min-w-[76px] flex-col items-center justify-center rounded border px-2 transition " +
+                  (active
+                    ? "border-[#185abd] bg-[#e8f0fa] shadow-xs"
+                    : "border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50")
+                }
+              >
+                <span className={s.cls}>AaBb</span>
+                <span className="mt-0.5 text-[10px] text-slate-600">{s.label}</span>
+              </button>
+            );
+          })}
+        </div>
       </RGroup>
 
-      {/* Mail/References shortcut nuts in Home per spec extras */}
-      <RGroup label="Insert" ariaLabel="Insert nhanh">
+      {/* 5. Chỉnh sửa (Editing) */}
+      <RGroup label={t.gEditing}>
         <RCol>
-          <RSmall icon={FileText} label="Comment" onClick={onInsertComment} />
-          <RSmall icon={BookOpen} label="Trích dẫn" onClick={onCitations} />
-          <RSmall icon={Mail} label="Mail merge" onClick={onMailMerge} />
-          <RSmall icon={Type} label="Đếm từ" onClick={onWordCount} />
+          <RSmall icon={Search} label={t.find} onClick={onFind} />
+          <RSmall icon={Replace} label={t.replace} onClick={onFind} />
+          <RSmall
+            icon={Text}
+            label={t.selectAll}
+            onClick={() => run(() => editor?.chain().focus().selectAll().run())}
+          />
         </RCol>
       </RGroup>
     </div>

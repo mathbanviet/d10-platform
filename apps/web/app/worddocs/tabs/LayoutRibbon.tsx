@@ -1,63 +1,151 @@
 "use client";
 
-import { AlignLeft, AlignRight, AlignJustify, Columns, FileDown, IndentDecrease, IndentIncrease, MoveUp, SpellCheck, Square, Type } from "lucide-react";
-import type { DocSettings } from "../wordTypes";
-import { RCol, RGroup, RSelect, RSmall } from "../wdUi";
-import { PAGE_SIZES } from "../wordTypes";
+import {
+  Columns,
+  FileText,
+  Maximize2,
+  RotateCw,
+  Ruler,
+  ZoomIn,
+} from "lucide-react";
+import {
+  MARGIN_PRESETS,
+  PAGE_SIZES,
+  type DocSettings,
+  type PageSizeId,
+} from "../wordTypes";
+import { RBig, RCol, RGroup, RMenuItem, RPopover, RSmall } from "../wdUi";
+import type { WordDict } from "../wordI18n";
 
 export interface LayoutRibbonProps {
   settings: DocSettings;
   updateSettings: (patch: Partial<DocSettings>) => void;
   onZoom: (delta: number) => void;
   onToggleRuler: () => void;
+  t: WordDict;
 }
 
-/** Tab Bố cục: Page Setup, Paragraph, Arrange. */
-export function LayoutRibbon({ settings, updateSettings, onZoom, onToggleRuler }: LayoutRibbonProps) {
+/** Tab Bố cục chuẩn Microsoft Word 2024: Lề trang, Hướng giấy, Khổ giấy, Chia cột. */
+export function LayoutRibbon({
+  settings,
+  updateSettings,
+  onZoom,
+  onToggleRuler,
+  t,
+}: LayoutRibbonProps) {
   return (
-    <div className="flex h-full items-stretch overflow-x-auto whitespace-nowrap">
-      <RGroup label="Page Setup" ariaLabel="Page Setup">
-        <RCol>
-          <RSelect
-            value={settings.page.size}
-            onChange={(v) => updateSettings({ page: { ...settings.page, size: v as DocSettings["page"]["size"] } })}
-            options={Object.values(PAGE_SIZES).map((p) => ({ value: p.label, label: p.label }))}
-            width={140}
-            title="Size"
-          />
-          <RSmall icon={AlignJustify} label="Margins" onClick={() => window.alert("Chọn lề trong tab Trang chủ/Bố cục.")} />
-          <RSmall icon={MoveUp} label="Orientation" onClick={() => updateSettings({ page: { ...settings.page, landscape: !settings.page.landscape } })} />
-          <RSmall icon={Columns} label="Columns" onClick={() => window.alert("Chọn số cột (1/2/3).")} />
-          <RSmall icon={MoveUp} label="Breaks" onClick={() => window.alert("Chèn ngắt trang/trang (Chèn > Page Break).")} />
-          <RSmall icon={FileDown} label="Line Numbers" onClick={() => window.alert("Số dòng: hỗ trợ mở rộng.")} />
-          <RSmall icon={SpellCheck} label="Hyphenation" onClick={() => window.alert("Yếu tố ngắt: hỗ trợ mở rộng.")} />
-        </RCol>
+    <div className="flex h-full items-stretch whitespace-nowrap">
+      {/* Thiết lập trang */}
+      <RGroup label={t.gPageSetup}>
+        <RPopover
+          width={260}
+          trigger={(_open, toggle) => (
+            <RBig icon={Maximize2} label={t.margins} arrow onClick={toggle} />
+          )}
+        >
+          {(close) => (
+            <>
+              {MARGIN_PRESETS.map((m) => (
+                <RMenuItem
+                  key={m.id}
+                  label={m.label}
+                  hint={m.hint}
+                  onClick={() => {
+                    updateSettings({ page: { ...settings.page, margin: m.margin } });
+                    close();
+                  }}
+                />
+              ))}
+            </>
+          )}
+        </RPopover>
+
+        <RBig
+          icon={RotateCw}
+          label={`${t.orientation}: ${settings.page.landscape ? t.landscape : t.portrait}`}
+          active={settings.page.landscape}
+          onClick={() =>
+            updateSettings({
+              page: { ...settings.page, landscape: !settings.page.landscape },
+            })
+          }
+        />
+
+        <RPopover
+          width={220}
+          trigger={(_open, toggle) => (
+            <RBig
+              icon={FileText}
+              label={`${t.paperSize} (${settings.page.size})`}
+              arrow
+              onClick={toggle}
+            />
+          )}
+        >
+          {(close) => (
+            <>
+              {(Object.keys(PAGE_SIZES) as PageSizeId[]).map((id) => (
+                <RMenuItem
+                  key={id}
+                  label={PAGE_SIZES[id].label}
+                  active={settings.page.size === id}
+                  onClick={() => {
+                    updateSettings({ page: { ...settings.page, size: id } });
+                    close();
+                  }}
+                />
+              ))}
+            </>
+          )}
+        </RPopover>
+
+        <RPopover
+          width={180}
+          trigger={(_open, toggle) => (
+            <RBig
+              icon={Columns}
+              label={`${t.columns} (${settings.page.columns})`}
+              arrow
+              onClick={toggle}
+            />
+          )}
+        >
+          {(close) => (
+            <>
+              <RMenuItem
+                label={t.col1}
+                active={settings.page.columns === 1}
+                onClick={() => {
+                  updateSettings({ page: { ...settings.page, columns: 1 } });
+                  close();
+                }}
+              />
+              <RMenuItem
+                label={t.col2}
+                active={settings.page.columns === 2}
+                onClick={() => {
+                  updateSettings({ page: { ...settings.page, columns: 2 } });
+                  close();
+                }}
+              />
+              <RMenuItem
+                label={t.col3}
+                active={settings.page.columns === 3}
+                onClick={() => {
+                  updateSettings({ page: { ...settings.page, columns: 3 } });
+                  close();
+                }}
+              />
+            </>
+          )}
+        </RPopover>
       </RGroup>
 
-      <RGroup label="Paragraph" ariaLabel="Paragraph">
+      {/* Hiển thị nhanh */}
+      <RGroup label={t.gShow}>
         <RCol>
-          <RSmall icon={IndentDecrease} label="Left -" onClick={() => window.alert("Indent Left: nhập theo inch/cm (mở rộng).")} />
-          <RSmall icon={IndentIncrease} label="Right +" onClick={() => window.alert("Indent Right: nhập theo inch/cm (mở rộng).")} />
-          <RSmall icon={AlignLeft} label="Before" onClick={() => window.alert("Spacing Before: nhập pt (mở rộng).")} />
-          <RSmall icon={AlignRight} label="After" onClick={() => window.alert("Spacing After: nhập pt (mở rộng).")} />
-          <RSmall icon={AlignJustify} label="Align" onClick={() => window.alert("Căn lề: dùng Trang chủ > Paragraph.")} />
-        </RCol>
-      </RGroup>
-
-      <RGroup label="Arrange" ariaLabel="Arrange">
-        <RCol>
-          <RSmall icon={MoveUp} label="Position" onClick={() => window.alert("Position: hỗ trợ mở rộng.")} />
-          <RSmall icon={FileDown} label="Wrap Text" onClick={() => window.alert("Wrap Text: hỗ trợ mở rộng.")} />
-          <RSmall icon={AlignLeft} label="Align" onClick={() => window.alert("Align: hỗ trợ mở rộng.")} />
-          <RSmall icon={FileDown} label="Rotate" onClick={() => window.alert("Rotate: hỗ trợ mở rộng.")} />
-          <RSmall icon={Square} label="Selection Pane" onClick={() => window.alert("Selection Pane: hỗ trợ mở rộng.")} />
-        </RCol>
-      </RGroup>
-
-      <RGroup label="View" ariaLabel="View">
-        <RCol>
-          <RSmall icon={Square} label="Zoom" onClick={() => onZoom(10)} />
-          <RSmall icon={Type} label="Ruler" onClick={onToggleRuler} />
+          <RSmall icon={Ruler} label={t.ruler} onClick={onToggleRuler} />
+          <RSmall icon={ZoomIn} label={t.zoomIn} onClick={() => onZoom(10)} />
         </RCol>
       </RGroup>
     </div>

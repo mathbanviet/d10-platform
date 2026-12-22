@@ -12,6 +12,13 @@ import { Citations } from "./Citations";
 import { NavigationPane } from "./NavigationPane";
 import { WordAiCopilot } from "./WordAiCopilot";
 import { RMenuDivider, RMenuItem, RPopover, WdButton, WdModal } from "./wdUi";
+import {
+  WORD_DICT,
+  loadWordLang,
+  saveWordLang,
+  type WordLang,
+} from "./wordI18n";
+import styles from "./worddocs.module.css";
 import { createDocFromHtml } from "./docFactory";
 import {
   exportDocx,
@@ -46,6 +53,7 @@ import {
   FileUp,
   Focus,
   Globe,
+  Languages,
   ListTree,
   Minimize2,
   Minus,
@@ -60,16 +68,16 @@ import {
 
 type View = "backstage" | "editor";
 
-const TABS: Array<{ id: RibbonTabId; label: string }> = [
-  { id: "home", label: "Trang chủ" },
-  { id: "insert", label: "Chèn" },
-  { id: "design", label: "Thiết kế" },
-  { id: "layout", label: "Bố cục" },
-  { id: "references", label: "Tham chiếu" },
-  { id: "mailings", label: "Thư tín" },
-  { id: "review", label: "Xem lại" },
-  { id: "view", label: "Xem" },
-  { id: "help", label: "Trợ giúp" },
+const TAB_IDS: RibbonTabId[] = [
+  "home",
+  "insert",
+  "design",
+  "layout",
+  "references",
+  "mailings",
+  "review",
+  "view",
+  "help",
 ];
 
 const SHORTCUTS: Array<{ keys: string; desc: string }> = [
@@ -113,6 +121,17 @@ export function WordApp() {
   const [docRevision, setDocRevision] = useState(0);
   const [autosave, setAutosave] = useState(true);
   const [saveStatus, setSaveStatus] = useState<"saved" | "saving" | "dirty">("saved");
+  const [lang, setLang] = useState<WordLang>(() => loadWordLang());
+
+  const t = WORD_DICT[lang];
+
+  const toggleLang = useCallback(() => {
+    setLang((prev) => {
+      const next: WordLang = prev === "vi" ? "en" : "vi";
+      saveWordLang(next);
+      return next;
+    });
+  }, []);
 
   const autosaveRef = useRef(autosave);
   const currentRef = useRef(current);
@@ -398,6 +417,9 @@ export function WordApp() {
           docs={docs}
           hasCurrent={Boolean(current)}
           currentTitle={current?.title}
+          lang={lang}
+          t={t}
+          onToggleLang={toggleLang}
           onNew={handleNew}
           onOpen={handleOpen}
           onImportDocx={() => fileInputRef.current?.click()}
@@ -441,16 +463,16 @@ export function WordApp() {
                     }
                   />
                   {saveStatus === "saving"
-                    ? "Đang lưu..."
+                    ? t.saving
                     : saveStatus === "saved"
-                      ? "Đã lưu"
-                      : "Chưa lưu"}
+                      ? t.saved
+                      : t.unsaved}
                 </button>
                 <div className="ml-0.5 flex items-center gap-0.5">
                   <button
                     type="button"
                     onClick={handleSave}
-                    title="Lưu (Ctrl+S)"
+                    title={t.saveTip}
                     className="rounded p-1 text-slate-600 hover:bg-slate-200"
                   >
                     <Save className="h-4 w-4" />
@@ -458,7 +480,7 @@ export function WordApp() {
                   <button
                     type="button"
                     onClick={() => editor?.chain().focus().undo().run()}
-                    title="Hoàn tác (Ctrl+Z)"
+                    title={t.undoTip}
                     className="rounded p-1 text-slate-600 hover:bg-slate-200"
                   >
                     <Undo className="h-4 w-4" />
@@ -466,7 +488,7 @@ export function WordApp() {
                   <button
                     type="button"
                     onClick={() => editor?.chain().focus().redo().run()}
-                    title="Làm lại (Ctrl+Y)"
+                    title={t.redoTip}
                     className="rounded p-1 text-slate-600 hover:bg-slate-200"
                   >
                     <Redo className="h-4 w-4" />
@@ -474,7 +496,7 @@ export function WordApp() {
                   <button
                     type="button"
                     onClick={() => void handleExport("pdf")}
-                    title="In / Xuất PDF (Ctrl+P)"
+                    title={t.printTip}
                     className="rounded p-1 text-slate-600 hover:bg-slate-200"
                   >
                     <Printer className="h-4 w-4" />
@@ -486,7 +508,7 @@ export function WordApp() {
                     setCurrent((c) => (c ? { ...c, title: e.target.value } : c));
                     setSaveStatus("dirty");
                   }}
-                  className="h-7 w-44 rounded border border-transparent bg-transparent px-2 text-sm font-semibold hover:border-[#b7b7b7] focus:border-[#185abd] focus:bg-white focus:outline-none sm:w-56"
+                  className="h-7 w-40 rounded border border-transparent bg-transparent px-2 text-sm font-semibold hover:border-[#b7b7b7] focus:border-[#185abd] focus:bg-white focus:outline-none sm:w-52"
                   aria-label="Tên tài liệu"
                 />
               </div>
@@ -495,8 +517,8 @@ export function WordApp() {
                 <Search className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                 <input
                   className="min-w-0 flex-1 bg-transparent text-xs outline-none"
-                  placeholder="Tìm kiếm trong văn bản (Ctrl+F)..."
-                  aria-label="Tìm kiếm"
+                  placeholder={t.searchPlaceholder}
+                  aria-label={t.searchPlaceholder}
                   onFocus={() => setFindOpen(true)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter") setFindOpen(true);
@@ -508,8 +530,18 @@ export function WordApp() {
               <div className="ml-auto flex items-center gap-1.5">
                 <button
                   type="button"
+                  onClick={toggleLang}
+                  title={lang === "vi" ? "Chuyển sang English" : "Switch to Tiếng Việt"}
+                  className="flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                >
+                  <Languages className="h-3.5 w-3.5 text-[#185abd]" />
+                  {lang === "vi" ? "VI" : "EN"}
+                </button>
+
+                <button
+                  type="button"
                   onClick={() => setUi((u) => ({ ...u, showNav: !u.showNav }))}
-                  title="Bật/tắt Khung Điều hướng (Mục lục)"
+                  title={t.navPane}
                   className={
                     "hidden items-center gap-1 rounded-md border px-2 py-1 text-xs font-medium sm:flex " +
                     (ui.showNav
@@ -518,23 +550,23 @@ export function WordApp() {
                   }
                 >
                   <ListTree className="h-3.5 w-3.5" />
-                  Mục lục
+                  {t.navBtn}
                 </button>
 
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  title="Mở tệp Word (.docx) từ máy tính"
+                  title={t.bsSideOpenDocx}
                   className="hidden items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 md:flex"
                 >
                   <FileUp className="h-3.5 w-3.5 text-[#185abd]" />
-                  Mở .docx
+                  {t.openDocxBtn}
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setUi((u) => ({ ...u, aiOpen: !u.aiOpen }))}
-                  title="Mở Trợ lý AI Copilot"
+                  title={t.aiBtn}
                   className={
                     "flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold transition " +
                     (ui.aiOpen
@@ -543,7 +575,7 @@ export function WordApp() {
                   }
                 >
                   <Sparkles className="h-3.5 w-3.5" />
-                  AI Copilot
+                  {t.aiBtn}
                 </button>
 
                 <RPopover
@@ -555,7 +587,7 @@ export function WordApp() {
                       className="flex items-center gap-1 rounded-md bg-[#185abd] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#0f4490]"
                     >
                       <Download className="h-3.5 w-3.5" />
-                      Xuất tệp
+                      {t.exportBtn}
                       <ChevronDown className="h-3 w-3" />
                     </button>
                   )}
@@ -628,29 +660,34 @@ export function WordApp() {
                 <button
                   type="button"
                   onClick={() => setView("backstage")}
-                  className="whitespace-nowrap rounded px-2 py-0.5 font-medium text-[#185abd] hover:bg-[#e1e9f4]"
+                  className="whitespace-nowrap rounded px-2.5 py-0.5 font-semibold text-[#185abd] hover:bg-[#e1e9f4]"
                 >
-                  Tệp (File)
+                  {t.fileTab}
                 </button>
-                {TABS.map((t) => (
+                {TAB_IDS.map((tabId) => (
                   <button
-                    key={t.id}
+                    key={tabId}
                     type="button"
-                    onClick={() => setRibbonTab(t.id)}
-                    aria-current={ribbonTab === t.id ? "page" : undefined}
+                    onClick={() => setRibbonTab(tabId)}
+                    aria-current={ribbonTab === tabId ? "page" : undefined}
                     className={
                       "whitespace-nowrap px-1 py-1 " +
-                      (ribbonTab === t.id
+                      (ribbonTab === tabId
                         ? "border-b-2 border-[#185abd] font-semibold text-[#185abd]"
                         : "text-slate-700 hover:bg-slate-200")
                     }
                   >
-                    {t.label}
+                    {t.tabs[tabId]}
                   </button>
                 ))}
               </div>
 
-              <div className="mx-2 mb-2 h-[96px] shrink-0 rounded-lg border border-[#e5e5e5] bg-white px-2.5 py-1 shadow-sm">
+              <div
+                className={
+                  "mx-2 mb-2 min-h-[106px] shrink-0 overflow-x-auto overflow-y-hidden rounded-lg border border-[#e5e5e5] bg-white px-2.5 py-1 shadow-sm " +
+                  styles.ribbonScroll
+                }
+              >
                 <WordRibbon
                   tab={ribbonTab}
                   editor={editor}
@@ -676,10 +713,16 @@ export function WordApp() {
                   onToggleFocus={() => setUi((u) => ({ ...u, focusMode: !u.focusMode }))}
                   aiOpen={ui.aiOpen}
                   onToggleAi={() => setUi((u) => ({ ...u, aiOpen: !u.aiOpen }))}
+                  spellcheck={ui.spellcheck}
+                  readOnly={ui.readOnly}
+                  onToggleSpellcheck={() =>
+                    setUi((u) => ({ ...u, spellcheck: !u.spellcheck }))
+                  }
+                  onToggleLang={toggleLang}
                   onFind={() => setFindOpen((v) => !v)}
                   onWordCount={() =>
                     window.alert(
-                      `Thống kê văn bản:\n• Số từ: ${stats.words}\n• Số ký tự: ${stats.chars}\n• Khổ giấy: ${settings.page.size} (${settings.page.landscape ? "Ngang" : "Dọc"})`
+                      `Thống kê văn bản:\n• Số từ: ${stats.words}\n• Số ký tự: ${stats.chars}\n• Khổ giấy: ${settings.page.size} (${settings.page.landscape ? t.landscape : t.portrait})`
                     )
                   }
                   onInsertFootnote={() =>
@@ -689,7 +732,7 @@ export function WordApp() {
                     editor
                       ?.chain()
                       .focus()
-                      .insertContent('<mark>[Ghi chú: ...]</mark> ')
+                      .insertContent("<mark>[Ghi chú: ...]</mark> ")
                       .run()
                   }
                   onSetReadOnly={(v) => {
@@ -701,6 +744,7 @@ export function WordApp() {
                   onShowShortcuts={() => setShowShortcuts(true)}
                   onExport={(fmt) => void handleExport(fmt)}
                   onBackstage={() => setView("backstage")}
+                  t={t}
                 />
               </div>
             </>
@@ -709,11 +753,7 @@ export function WordApp() {
           {/* Thanh nổi thoát Focus Mode / Read Mode */}
           {(ui.focusMode || viewMode === "read") && (
             <div className="flex shrink-0 items-center justify-between bg-slate-800/90 px-4 py-1.5 text-xs text-white">
-              <span>
-                {ui.focusMode
-                  ? "Đang ở Chế độ Tập trung (Focus Mode)"
-                  : "Đang ở Chế độ Đọc (Read Mode)"}
-              </span>
+              <span>{ui.focusMode ? t.focusBanner : t.readBanner}</span>
               <button
                 type="button"
                 onClick={() =>
@@ -722,7 +762,7 @@ export function WordApp() {
                 className="flex items-center gap-1 rounded bg-white/15 px-2.5 py-1 hover:bg-white/25"
               >
                 <Minimize2 className="h-3.5 w-3.5" />
-                Thoát (Esc)
+                {t.exitMode}
               </button>
             </div>
           )}
@@ -819,11 +859,9 @@ export function WordApp() {
                       columnGap: settings.page.columns > 1 ? "12mm" : undefined,
                     }}
                     spellCheck={ui.spellcheck}
+                    className={styles.wordEditor}
                   >
-                    <EditorContent
-                      editor={editor}
-                      className="min-h-[680px] outline-none"
-                    />
+                    <EditorContent editor={editor} />
                   </div>
 
                   {/* Chân trang (Footer) & Số trang cuối trang */}
@@ -855,10 +893,14 @@ export function WordApp() {
           <footer className="flex h-[26px] shrink-0 items-center justify-between border-t border-[#e0e0e0] bg-[#f3f2f1] px-4 text-xs text-[#555]">
             <div className="flex items-center gap-4">
               <span>
-                {settings.page.size} · {settings.page.landscape ? "Ngang" : "Dọc"}
+                {settings.page.size} · {settings.page.landscape ? t.landscape : t.portrait}
               </span>
-              <span>{stats.words} từ</span>
-              <span className="hidden sm:inline">{stats.chars} ký tự</span>
+              <span>
+                {stats.words} {t.words}
+              </span>
+              <span className="hidden sm:inline">
+                {stats.chars} {t.chars}
+              </span>
               <button
                 type="button"
                 onClick={() => setUi((u) => ({ ...u, spellcheck: !u.spellcheck }))}
@@ -870,7 +912,7 @@ export function WordApp() {
                     (ui.spellcheck ? "bg-emerald-500" : "bg-slate-400")
                   }
                 />
-                {ui.spellcheck ? "Chính tả: Bật" : "Chính tả: Tắt"}
+                {ui.spellcheck ? t.spellOn : t.spellOff}
               </button>
             </div>
             <div className="flex items-center gap-2">

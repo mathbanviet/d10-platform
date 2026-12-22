@@ -6,80 +6,74 @@ import {
   FileText,
   HelpCircle,
   Keyboard,
+  Languages,
   Printer,
   Sparkles,
 } from "lucide-react";
 import { RBig, RCol, RGroup, RSmall } from "../wdUi";
 import type { ExportFormat } from "../docExport";
+import type { WordDict } from "../wordI18n";
 
 export interface HelpRibbonProps {
   onShowShortcuts: () => void;
   onToggleAi: () => void;
   onExport: (fmt: ExportFormat) => void;
   onBackstage: () => void;
+  onToggleLang: () => void;
+  t: WordDict;
 }
 
-/** Tab Trợ giúp chuẩn Microsoft Word 2024 + lối tắt AI Copilot & Xuất nhanh. */
+/** Tab Trợ giúp chuẩn Microsoft Word 2024 + lối tắt AI Copilot, Đổi ngôn ngữ & Xuất nhanh. */
 export function HelpRibbon({
   onShowShortcuts,
   onToggleAi,
   onExport,
   onBackstage,
+  onToggleLang,
+  t,
 }: HelpRibbonProps) {
   return (
-    <div className="flex h-full items-stretch overflow-x-auto whitespace-nowrap">
-      <RGroup label="Trợ giúp">
-        <RBig
-          icon={Keyboard}
-          label="Phím tắt"
-          title="Xem bảng phím tắt chuẩn Microsoft Word 2024"
-          onClick={onShowShortcuts}
-        />
+    <div className="flex h-full items-stretch whitespace-nowrap">
+      <RGroup label={t.gHelp}>
+        <RBig icon={Keyboard} label={t.shortcuts} onClick={onShowShortcuts} />
         <RBig
           icon={Sparkles}
-          label="AI Copilot"
-          title="Mở bảng Trợ lý AI viết, sửa lỗi, dịch và tóm tắt văn bản"
+          label={t.aiBtn}
           iconClass="text-violet-600"
           onClick={onToggleAi}
         />
-        <RBig
-          icon={BookOpen}
-          label="Mẫu văn bản"
-          title="Mở kho mẫu Giáo án, Đề kiểm tra, Đơn từ, Báo cáo"
-          onClick={onBackstage}
-        />
+        <RBig icon={BookOpen} label={t.templates} onClick={onBackstage} />
+        <RBig icon={Languages} label={t.switchLang} onClick={onToggleLang} />
       </RGroup>
 
-      <RGroup label="Xuất nhanh (Office & LibreOffice)">
+      <RGroup label={t.gQuickExport}>
         <RCol>
           <RSmall
             icon={Download}
-            label="Tải Word (.docx)"
+            label={t.exportDocx}
             onClick={() => onExport("docx")}
           />
           <RSmall
             icon={FileText}
-            label="Tải LibreOffice (.odt)"
+            label={t.exportOdt}
             onClick={() => onExport("odt")}
           />
           <RSmall
             icon={Printer}
-            label="In / Xuất PDF (Ctrl+P)"
+            label={t.exportPdf}
             onClick={() => onExport("pdf")}
           />
         </RCol>
       </RGroup>
 
-      <RGroup label="Thông tin">
+      <RGroup label={t.gInfo}>
         <RCol>
           <RSmall
             icon={HelpCircle}
-            label="WordDocs 365 • Điểm 10⁺"
+            label={t.aboutWordDocs}
             onClick={onShowShortcuts}
           />
-          <div className="px-1.5 text-[11px] text-slate-500">
-            Chuẩn Office 2024 • Tự động lưu • 0% Quảng cáo
-          </div>
+          <div className="px-1.5 text-[11px] text-slate-500">{t.infoDesc}</div>
         </RCol>
       </RGroup>
     </div>

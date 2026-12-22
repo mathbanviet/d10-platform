@@ -30,19 +30,21 @@ export function RGroup({
 }) {
   return (
     <div
-      className={"flex flex-col items-stretch px-1.5 border-r border-slate-200 last:border-r-0 shrink-0 " + className}
+      className={"flex flex-col justify-between px-2 border-r border-slate-200 last:border-r-0 shrink-0 " + className}
       role="group"
       aria-label={ariaLabel ?? label}
     >
-      <div className="flex-1 flex items-start gap-0.5 pt-1 min-h-[68px]">{children}</div>
-      <div className="text-[11px] text-slate-500 text-center pb-0.5 leading-none pt-1">{label}</div>
+      <div className="flex flex-1 items-center gap-1 py-0.5">{children}</div>
+      <div className="text-[11px] text-slate-500 text-center leading-none pt-1 pb-0.5 whitespace-nowrap select-none">
+        {label}
+      </div>
     </div>
   );
 }
 
 /** Cột xếp các nút nhỏ theo chiều dọc (tối đa 3 hàng như Word). */
 export function RCol({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={"flex flex-col justify-start gap-0.5 " + className}>{children}</div>;
+  return <div className={"flex flex-col justify-center gap-0.5 " + className}>{children}</div>;
 }
 
 export function RRow({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -80,7 +82,7 @@ export function RBig({
       disabled={off}
       title={soon ? `${label} — ${SOON_TIP}` : title || label}
       className={
-        "w-[58px] flex flex-col items-center gap-0.5 rounded px-1 py-1 text-[11px] leading-tight text-slate-800 transition " +
+        "min-w-[54px] max-w-[76px] h-[68px] flex flex-col items-center justify-center gap-1 rounded px-1.5 py-1 text-[11px] leading-[1.15] text-slate-800 transition " +
         (off
           ? "opacity-40 cursor-not-allowed"
           : active
@@ -88,8 +90,8 @@ export function RBig({
             : "hover:bg-[#e1e9f4] cursor-pointer")
       }
     >
-      <Icon className={"w-[26px] h-[26px] " + iconClass} strokeWidth={1.5} />
-      <span className="text-center break-words">{label}</span>
+      <Icon className={"w-[22px] h-[22px] shrink-0 " + iconClass} strokeWidth={1.6} />
+      <span className="text-center whitespace-normal line-clamp-2">{label}</span>
       {arrow && <ChevronDown className="w-3 h-3 -mt-0.5 text-slate-500" />}
     </button>
   );

@@ -9,6 +9,7 @@ import {
   FileUp,
   FolderOpen,
   Info,
+  Languages,
   Plus,
   Printer,
   Save,
@@ -20,11 +21,15 @@ import {
 } from "lucide-react";
 import { DOC_TEMPLATES, type DocMeta } from "./wordTypes";
 import type { ExportFormat } from "./docExport";
+import type { WordDict, WordLang } from "./wordI18n";
 
 export interface BackstageProps {
   docs: DocMeta[];
   hasCurrent: boolean;
   currentTitle?: string;
+  lang: WordLang;
+  t: WordDict;
+  onToggleLang: () => void;
   onNew: (title: string, templateId?: string) => void;
   onOpen: (id: string) => void;
   onImportDocx: () => void;
@@ -40,6 +45,9 @@ export function Backstage({
   docs,
   hasCurrent,
   currentTitle,
+  lang,
+  t,
+  onToggleLang,
   onNew,
   onOpen,
   onImportDocx,
@@ -80,64 +88,69 @@ export function Backstage({
         </div>
 
         <nav className="p-2 text-[13px]">
-          <SideSection title="Tệp tin">
+          <SideSection title={t.bsSideFile}>
             <SideItem
               icon={Plus}
-              label="Tài liệu mới"
-              onClick={() => onNew("Tài liệu mới", "blank")}
+              label={t.bsSideNew}
+              onClick={() => onNew(lang === "vi" ? "Tài liệu mới" : "New Document", "blank")}
             />
             <SideItem
               icon={FileUp}
-              label="Mở tệp Word (.docx)"
+              label={t.bsSideOpenDocx}
               onClick={onImportDocx}
             />
             {recent[0] && (
               <SideItem
                 icon={FolderOpen}
-                label="Mở tệp gần nhất"
+                label={t.bsSideOpenRecent}
                 onClick={() => onOpen(recent[0]!.id)}
               />
             )}
+            <SideItem
+              icon={Languages}
+              label={lang === "vi" ? "Ngôn ngữ: Tiếng Việt (→ EN)" : "Language: English (→ VI)"}
+              onClick={onToggleLang}
+            />
           </SideSection>
 
           {hasCurrent && (
-            <SideSection title={`Đang mở: ${currentTitle ?? "Tài liệu"}`}>
-              <SideItem icon={Save} label="Lưu (Ctrl+S)" onClick={onSave} />
+            <SideSection title={`${t.bsSideCurrent}: ${currentTitle ?? ""}`}>
+              <SideItem icon={Save} label={t.saveTip} onClick={onSave} />
               <SideItem
                 icon={Download}
-                label="Tải về Word (.docx)"
+                label={t.exportDocx}
                 onClick={() => onExport("docx")}
               />
               <SideItem
                 icon={FileText}
-                label="Tải về LibreOffice (.odt)"
+                label={t.exportOdt}
                 onClick={() => onExport("odt")}
               />
               <SideItem
                 icon={Printer}
-                label="In / Xuất PDF (Ctrl+P)"
+                label={t.exportPdf}
                 onClick={() => onExport("pdf")}
               />
               <SideItem
                 icon={Share2}
-                label="Chia sẻ / Lưu máy"
+                label="HTML"
                 onClick={() => onExport("html")}
               />
               <SideItem
                 icon={X}
-                label="Quay lại soạn thảo"
+                label={t.bsSideBack}
                 onClick={onClose}
               />
             </SideSection>
           )}
 
-          <SideSection title="Thông tin">
+          <SideSection title={t.gInfo}>
             <SideItem
               icon={Info}
-              label="Chuẩn Office 2024 • Điểm 10⁺"
+              label={t.aboutWordDocs}
               onClick={() =>
                 window.alert(
-                  "WordDocs 365 thuộc hệ sinh thái Điểm 10⁺ Online.\nHỗ trợ đọc/ghi .docx, xuất .odt/.pdf/.html/.md/.txt, tự động lưu cục bộ và tích hợp Trợ lý AI Copilot."
+                  "WordDocs 365 thuộc hệ sinh thái Điểm 10⁺ Online.\nHỗ trợ đọc/ghi .docx, xuất .odt/.pdf/.html/.md/.txt, 52+ font Việt hóa & Thư pháp, tự động lưu cục bộ và Trợ lý AI Copilot."
                 )
               }
             />
@@ -149,25 +162,33 @@ export function Backstage({
       <main className="flex-1 overflow-y-auto p-6">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Trang chủ WordDocs 365</h1>
-            <p className="text-xs text-slate-500">
-              Soạn thảo văn bản chuẩn Microsoft Word 2024 · Hỗ trợ mở/xuất .docx, .odt, PDF &amp; AI Copilot
-            </p>
+            <h1 className="text-2xl font-bold text-slate-900">{t.bsTitle}</h1>
+            <p className="text-xs text-slate-500">{t.bsSubtitle}</p>
           </div>
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onToggleLang}
+              className="flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+            >
+              <Languages className="h-4 w-4 text-[#185abd]" />
+              {lang === "vi" ? "Tiếng Việt" : "English"}
+            </button>
             <button
               type="button"
               onClick={onImportDocx}
               className="flex items-center gap-1.5 rounded-md border border-[#185abd] bg-white px-3 py-1.5 text-sm font-medium text-[#185abd] hover:bg-[#e8f0fa]"
             >
-              <FileUp className="h-4 w-4" /> Mở tệp .docx
+              <FileUp className="h-4 w-4" /> {t.openDocxBtn}
             </button>
             <button
               type="button"
-              onClick={() => onNew("Tài liệu mới", "blank")}
+              onClick={() =>
+                onNew(lang === "vi" ? "Tài liệu mới" : "New Document", "blank")
+              }
               className="flex items-center gap-1.5 rounded-md bg-[#185abd] px-3.5 py-1.5 text-sm font-medium text-white hover:bg-[#0f4490]"
             >
-              <Plus className="h-4 w-4" /> Tạo trang trắng
+              <Plus className="h-4 w-4" /> {t.bsNewBlank}
             </button>
           </div>
         </div>
@@ -175,7 +196,7 @@ export function Backstage({
         {/* Thư viện mẫu */}
         <section className="mb-6">
           <h2 className="mb-2.5 text-sm font-semibold text-slate-700">
-            Tạo mới từ mẫu (Giáo án, Đề kiểm tra, Văn bản hành chính)
+            {t.bsTemplatesTitle}
           </h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-4 xl:grid-cols-8">
             {DOC_TEMPLATES.map((t) => (
@@ -220,9 +241,9 @@ export function Backstage({
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Tìm kiếm tài liệu đã lưu trên máy..."
+                placeholder={t.bsSearchFiles}
                 className="min-w-0 flex-1 bg-transparent text-sm outline-none"
-                aria-label="Tìm kiếm tệp"
+                aria-label={t.bsSearchFiles}
               />
             </div>
           </div>
@@ -230,24 +251,24 @@ export function Backstage({
           <div className="mb-2 flex items-center gap-1 border-b border-[#d0d0d0]">
             {(
               [
-                { id: "recent", label: "Gần đây", icon: Clock },
-                { id: "favorites", label: "Yêu thích", icon: Star },
-                { id: "shared", label: "Được chia sẻ", icon: Users },
+                { id: "recent", label: t.bsRecent, icon: Clock },
+                { id: "favorites", label: t.bsFavorites, icon: Star },
+                { id: "shared", label: t.bsShared, icon: Users },
               ] as const
-            ).map((t) => (
+            ).map((tabItem) => (
               <button
-                key={t.id}
+                key={tabItem.id}
                 type="button"
-                onClick={() => setListTab(t.id)}
+                onClick={() => setListTab(tabItem.id)}
                 className={
                   "flex items-center gap-1.5 border-b-2 px-3 py-2 text-[13px] " +
-                  (listTab === t.id
+                  (listTab === tabItem.id
                     ? "border-[#185abd] font-semibold text-[#185abd]"
                     : "border-transparent text-slate-600 hover:bg-slate-100")
                 }
               >
-                <t.icon className="h-4 w-4" />
-                {t.label}
+                <tabItem.icon className="h-4 w-4" />
+                {tabItem.label}
               </button>
             ))}
           </div>
@@ -256,16 +277,16 @@ export function Backstage({
             <table className="w-full text-left text-[13px]">
               <thead className="bg-[#f3f2f1] text-slate-600">
                 <tr>
-                  <th className="px-3 py-2 font-medium">Tên tài liệu</th>
-                  <th className="px-3 py-2 font-medium">Chỉnh sửa lần cuối</th>
-                  <th className="px-3 py-2 font-medium">Xem trước</th>
+                  <th className="px-3 py-2 font-medium">{t.bsColName}</th>
+                  <th className="px-3 py-2 font-medium">{t.bsColDate}</th>
+                  <th className="px-3 py-2 font-medium">{t.bsColPreview}</th>
                 </tr>
               </thead>
               <tbody>
                 {filtered.length === 0 && (
                   <tr>
                     <td colSpan={3} className="px-3 py-8 text-center text-slate-500">
-                      Chưa có tệp nào. Hãy chọn một mẫu ở trên hoặc bấm &ldquo;Mở tệp .docx&rdquo;.
+                      {t.bsEmpty}
                     </td>
                   </tr>
                 )}
