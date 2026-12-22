@@ -131,8 +131,17 @@ export function ExcelApp() {
   const redoStackRef = useRef<Record<string, SheetCell>[]>([]);
   const draggingRef = useRef(false);
   const gridRef = useRef<HTMLDivElement>(null);
+  const inlineInputRef = useRef<HTMLInputElement>(null);
   const editModeRef = useRef<"type" | "edit">("type");
   const skipNextBlurRef = useRef(false);
+  const formulaPickRef = useRef<{
+    dragging: boolean;
+    startR: number;
+    startC: number;
+    baseDraft: string;
+    lastRef: string;
+  } | null>(null);
+  const [formulaPickRange, setFormulaPickRange] = useState<SelRange | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -246,14 +255,25 @@ export function ExcelApp() {
 
   const commitDraft = useCallback(
     (val: string, r = sel.r1, c = sel.c1) => {
+      // Tự động cân bằng dấu ngoặc đơn nếu công thức còn thiếu dấu ')' ở cuối
+      let finalVal = val;
+      if (finalVal.trim().startsWith("=")) {
+        const opens = (finalVal.match(/\(/g) ?? []).length;
+        const closes = (finalVal.match(/\)/g) ?? []).length;
+        if (opens > closes) {
+          finalVal += ")".repeat(opens - closes);
+        }
+      }
+      formulaPickRef.current = null;
+      setFormulaPickRange(null);
       updateActiveSheet((sh) => {
         const k = cellKey(r, c);
         const prev = sh.cells[k];
         const nextCells = { ...sh.cells };
-        if (!val && !prev?.style && !prev?.note) {
+        if (!finalVal && !prev?.style && !prev?.note) {
           delete nextCells[k];
         } else {
-          nextCells[k] = { raw: val, style: prev?.style, note: prev?.note };
+          nextCells[k] = { raw: finalVal, style: prev?.style, note: prev?.note };
         }
         return { ...sh, cells: nextCells };
       });
@@ -793,6 +813,8 @@ export function ExcelApp() {
       } else if (e.key === "Escape") {
         e.preventDefault();
         skipNextBlurRef.current = true;
+        formulaPickRef.current = null;
+        setFormulaPickRange(null);
         setEditing(false);
         setDraftValue(activeCell?.raw ?? "");
         requestAnimationFrame(() => gridRef.current?.focus());
@@ -863,6 +885,9 @@ export function ExcelApp() {
   useEffect(() => {
     const onUp = () => {
       draggingRef.current = false;
+      if (formulaPickRef.current) {
+        formulaPickRef.current.dragging = false;
+      }
     };
     window.addEventListener("mouseup", onUp);
     return () => window.removeEventListener("mouseup", onUp);
@@ -1341,6 +1366,12 @@ export function ExcelApp() {
                             .includes(searchQuery.trim().toLowerCase());
                         const isPrecedent = tracePrecedents.has(k);
                         const isDependent = traceDependents.has(k);
+                        const isFormulaPicked =
+                          Boolean(formulaPickRange) &&
+                          ri >= Math.min(formulaPickRange!.r1, formulaPickRange!.r2) &&
+                          ri <= Math.max(formulaPickRange!.r1, formulaPickRange!.r2) &&
+                          ci >= Math.min(formulaPickRange!.c1, formulaPickRange!.c2) &&
+                          ci <= Math.max(formulaPickRange!.c1, formulaPickRange!.c2);
 
                         return (
                           <td
@@ -1354,6 +1385,46 @@ export function ExcelApp() {
                             }
                             onMouseDown={(e) => {
                               if (e.button !== 0) return;
+
+                              // Chế độ Point-and-Click công thức chuẩn Excel: đang gõ "=" rồi bấm chọn ô/kéo vùng
+                              if (
+                                editing &&
+                                draftValue.trim().startsWith("=") &&
+                                (sel.r1 !== ri || sel.c1 !== ci)
+                              ) {
+                                const prevPick = formulaPickRef.current;
+                                const canReplacePrev =
+                                  Boolean(prevPick) &&
+                                  draftValue === `${prevPick!.baseDraft}${prevPick!.lastRef}`;
+                                const readyForRef = /[=+\-*/^(,;&<>]\s*$/.test(draftValue);
+
+                                if (canReplacePrev || readyForRef) {
+                                  e.preventDefault();
+                                  const refStr = cellAddr(ri, ci);
+                                  const baseDraft = canReplacePrev
+                                    ? prevPick!.baseDraft
+                                    : draftValue;
+                                  formulaPickRef.current = {
+                                    dragging: true,
+                                    startR: ri,
+                                    startC: ci,
+                                    baseDraft,
+                                    lastRef: refStr,
+                                  };
+                                  setFormulaPickRange({ r1: ri, c1: ci, r2: ri, c2: ci });
+                                  setDraftValue(`${baseDraft}${refStr}`);
+                                  requestAnimationFrame(() => {
+                                    const inp = inlineInputRef.current;
+                                    if (inp) {
+                                      inp.focus();
+                                      const len = inp.value.length;
+                                      inp.setSelectionRange(len, len);
+                                    }
+                                  });
+                                  return;
+                                }
+                              }
+
                               if (editing && (sel.r1 !== ri || sel.c1 !== ci)) {
                                 skipNextBlurRef.current = true;
                                 commitDraft(draftValue);
@@ -1365,6 +1436,21 @@ export function ExcelApp() {
                               }
                             }}
                             onMouseEnter={() => {
+                              if (formulaPickRef.current?.dragging) {
+                                const { startR, startC, baseDraft } = formulaPickRef.current;
+                                const rA = Math.min(startR, ri);
+                                const rB = Math.max(startR, ri);
+                                const cA = Math.min(startC, ci);
+                                const cB = Math.max(startC, ci);
+                                const refStr =
+                                  rA === rB && cA === cB
+                                    ? cellAddr(rA, cA)
+                                    : `${cellAddr(rA, cA)}:${cellAddr(rB, cB)}`;
+                                formulaPickRef.current.lastRef = refStr;
+                                setFormulaPickRange({ r1: rA, c1: cA, r2: rB, c2: cB });
+                                setDraftValue(`${baseDraft}${refStr}`);
+                                return;
+                              }
                               if (!draggingRef.current) return;
                               setSel((s) => ({ ...s, r2: ri, c2: ci }));
                             }}
@@ -1407,11 +1493,13 @@ export function ExcelApp() {
                                 : showGridlines
                                   ? "border border-[#e2e8f0] "
                                   : "border border-transparent ") +
-                              (isPrecedent
-                                ? "ring-2 ring-inset ring-blue-500 "
-                                : isDependent
-                                  ? "ring-2 ring-inset ring-violet-500 "
-                                  : "") +
+                              (isFormulaPicked
+                                ? "ring-2 ring-inset ring-blue-500 bg-blue-50/70 "
+                                : isPrecedent
+                                  ? "ring-2 ring-inset ring-blue-500 "
+                                  : isDependent
+                                    ? "ring-2 ring-inset ring-violet-500 "
+                                    : "") +
                               (isPrimary
                                 ? "outline-2 outline-[#107c41] -outline-offset-2 z-10"
                                 : "")
@@ -1419,6 +1507,7 @@ export function ExcelApp() {
                           >
                             {isPrimary && editing ? (
                               <input
+                                ref={inlineInputRef}
                                 autoFocus
                                 value={draftValue}
                                 onFocus={(e) => {
