@@ -134,6 +134,7 @@ export function WordApp() {
   const [showQat, setShowQat] = useState(true);
   const [stats, setStats] = useState({ words: 0, chars: 0 });
   const titleInputRef = useRef<HTMLInputElement>(null);
+  const editorWrapRef = useRef<HTMLDivElement>(null);
   const [docRevision, setDocRevision] = useState(0);
   const [autosave, setAutosave] = useState(true);
   const [saveStatus, setSaveStatus] = useState<"saved" | "saving" | "dirty">("saved");
@@ -380,6 +381,31 @@ export function WordApp() {
     titleInputRef.current?.focus();
     titleInputRef.current?.select();
   }, []);
+
+  /** Vùng chọn lề trái chuẩn Microsoft Word: bấm 1 lần bôi đen cả dòng/đoạn ngang hàng, bấm 3 lần chọn toàn bộ. */
+  const handleLeftMarginClick = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (!editor || !editorWrapRef.current) return;
+      e.preventDefault();
+      if (e.detail >= 3) {
+        editor.chain().focus().selectAll().run();
+        return;
+      }
+      const rect = editorWrapRef.current.getBoundingClientRect();
+      const probeX = rect.left + 12;
+      const found = editor.view.posAtCoords({ left: probeX, top: e.clientY });
+      if (!found) {
+        editor.commands.focus();
+        return;
+      }
+      const $pos = editor.state.doc.resolve(found.pos);
+      const depth = $pos.depth > 0 ? $pos.depth : 1;
+      const from = $pos.start(depth);
+      const to = $pos.end(depth);
+      editor.chain().focus().setTextSelection({ from, to }).run();
+    },
+    [editor]
+  );
 
   const handleExport = useCallback(
     async (fmt: ExportFormat) => {
@@ -1095,8 +1121,26 @@ export function WordApp() {
                     </div>
                   )}
 
+                  {/* Vùng lề trái chọn cả dòng/đoạn chuẩn Microsoft Word (mũi tên nghiêng phải) */}
+                  <div
+                    aria-hidden="true"
+                    onMouseDown={handleLeftMarginClick}
+                    title={
+                      lang === "vi"
+                        ? "Bấm để bôi đen cả dòng/đoạn (bấm 3 lần chọn tất cả)"
+                        : "Click to select line/paragraph (triple-click to select all)"
+                    }
+                    style={{
+                      width: `${Math.max(18, settings.page.margin.left)}mm`,
+                      cursor:
+                        "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath fill='%231e293b' stroke='%23ffffff' stroke-width='1.5' d='M19 4L6 10.5l5.5 2L14 18z'/%3E%3C/svg%3E\") 16 4, pointer",
+                    }}
+                    className="absolute bottom-0 left-0 top-0 z-10 select-none"
+                  />
+
                   {/* Nội dung trình soạn thảo TipTap */}
                   <div
+                    ref={editorWrapRef}
                     style={{
                       columnCount: settings.page.columns,
                       columnGap: settings.page.columns > 1 ? "12mm" : undefined,

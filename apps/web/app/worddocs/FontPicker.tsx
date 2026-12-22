@@ -140,6 +140,7 @@ export function FontPicker({ currentCss, onSelect, t }: FontPickerProps) {
         trigger={(_open, toggle) => (
           <button
             type="button"
+            onMouseDown={(e) => e.preventDefault()}
             onClick={() => {
               preloadVietFontCategory("thuphap");
               preloadVietFontCategory("hiendai");

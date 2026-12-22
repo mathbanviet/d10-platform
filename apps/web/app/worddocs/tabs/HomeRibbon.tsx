@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AlignCenter,
   AlignJustify,
@@ -63,9 +63,30 @@ export function HomeRibbon({
   onFind,
   t,
 }: HomeRibbonProps) {
-  const textAttrs = editor?.getAttributes("textStyle") ?? {};
+  const [, setEditorTick] = useState(0);
+  const [selectedFontCss, setSelectedFontCss] = useState<string>("");
+
+  // Lắng nghe mọi transaction / selectionUpdate của TipTap để ô Phông chữ, Cỡ chữ, B/I/U luôn cập nhật tức thì
+  useEffect(() => {
+    if (!editor) return;
+    const onSync = () => setEditorTick((v) => (v + 1) % 100000);
+    editor.on("selectionUpdate", onSync);
+    editor.on("transaction", onSync);
+    return () => {
+      editor.off("selectionUpdate", onSync);
+      editor.off("transaction", onSync);
+    };
+  }, [editor]);
+
+  const storedTextStyle = editor?.state.storedMarks?.find(
+    (m) => m.type.name === "textStyle"
+  )?.attrs;
+  const textAttrs = {
+    ...(editor?.getAttributes("textStyle") ?? {}),
+    ...(storedTextStyle ?? {}),
+  };
   const paraAttrs = editor?.getAttributes("paragraph") ?? {};
-  const currentFontCss = String(textAttrs.fontFamily ?? "");
+  const currentFontCss = String(textAttrs.fontFamily ?? selectedFontCss ?? "");
   const currentSize =
     Number.parseInt(String(textAttrs.fontSize ?? "12"), 10) || 12;
   const currentIndent = Number(paraAttrs.indentLeft ?? 0);
@@ -168,9 +189,10 @@ export function HomeRibbon({
           <RRow className="gap-1">
             <FontPicker
               currentCss={currentFontCss}
-              onSelect={(css) =>
-                run(() => editor?.chain().focus().setFontFamily(css).run())
-              }
+              onSelect={(css) => {
+                setSelectedFontCss(css);
+                run(() => editor?.chain().focus().setFontFamily(css).run());
+              }}
               t={t}
             />
             <RSelect
