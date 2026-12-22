@@ -86,8 +86,10 @@ export interface ExcelRibbonProps {
   onOpenInsertFn: () => void;
   onSortCol: (asc: boolean) => void;
   onRemoveDuplicates: () => void;
-  onAddRow: () => void;
-  onAddCol: () => void;
+  onAddRowAbove: () => void;
+  onAddRowBelow: () => void;
+  onAddColLeft: () => void;
+  onAddColRight: () => void;
   onDeleteRow: () => void;
   onDeleteCol: () => void;
   onOpenInsertCells: () => void;
@@ -152,8 +154,10 @@ export function ExcelRibbon(props: ExcelRibbonProps) {
     onOpenInsertFn,
     onSortCol,
     onRemoveDuplicates,
-    onAddRow,
-    onAddCol,
+    onAddRowAbove,
+    onAddRowBelow,
+    onAddColLeft,
+    onAddColRight,
     onDeleteRow,
     onDeleteCol,
     onOpenInsertCells,
@@ -246,18 +250,34 @@ export function ExcelRibbon(props: ExcelRibbonProps) {
           </RCol>
         </RGroup>
         <RGroup label={isVi ? "Hàng & Cột" : "Rows & Columns"}>
-          <RBig
-            icon={Rows}
-            label={isVi ? "Thêm hàng" : "Insert Row"}
-            iconClass="text-[#107c41]"
-            onClick={onAddRow}
-          />
-          <RBig
-            icon={Columns}
-            label={isVi ? "Thêm cột" : "Insert Col"}
-            iconClass="text-[#107c41]"
-            onClick={onAddCol}
-          />
+          <RCol>
+            <RSmall
+              icon={Rows}
+              label={isVi ? "Chèn 1 hàng lên trên" : "Insert Row Above"}
+              iconClass="text-[#107c41]"
+              onClick={onAddRowAbove}
+            />
+            <RSmall
+              icon={Rows}
+              label={isVi ? "Chèn 1 hàng phía dưới" : "Insert Row Below"}
+              iconClass="text-[#107c41]"
+              onClick={onAddRowBelow}
+            />
+          </RCol>
+          <RCol>
+            <RSmall
+              icon={Columns}
+              label={isVi ? "Chèn 1 cột bên trái" : "Insert Col Left"}
+              iconClass="text-[#107c41]"
+              onClick={onAddColLeft}
+            />
+            <RSmall
+              icon={Columns}
+              label={isVi ? "Chèn 1 cột bên phải" : "Insert Col Right"}
+              iconClass="text-[#107c41]"
+              onClick={onAddColRight}
+            />
+          </RCol>
         </RGroup>
         <RGroup label={isVi ? "Hàm & Ghi chú" : "Functions & Notes"}>
           <RBig
@@ -976,7 +996,7 @@ export function ExcelRibbon(props: ExcelRibbonProps) {
       {/* 6. Ô (Cells) — Chuẩn Excel 2024: Chèn ▾ | Xóa ▾ | Định dạng ▾ */}
       <RGroup label={isVi ? "Ô" : "Cells"}>
         <RPopover
-          width={215}
+          width={225}
           trigger={(_o, toggle) => (
             <RBig
               icon={Rows}
@@ -1000,27 +1020,51 @@ export function ExcelRibbon(props: ExcelRibbonProps) {
                 <Grid3X3 className="h-4 w-4 text-[#107c41]" />
                 <span>{isVi ? "Chèn ô..." : "Insert Cells..."}</span>
               </button>
+              <div className="my-1 border-t border-slate-200" />
               <button
                 type="button"
                 onClick={() => {
-                  onAddRow();
+                  onAddRowAbove();
                   close();
                 }}
                 className="flex items-center gap-2 px-3 py-1.5 text-left hover:bg-emerald-50 cursor-pointer"
               >
                 <Rows className="h-4 w-4 text-[#107c41]" />
-                <span>{isVi ? "Chèn hàng trang tính" : "Insert Sheet Rows"}</span>
+                <span>{isVi ? "Chèn 1 hàng lên trên" : "Insert Row Above"}</span>
               </button>
               <button
                 type="button"
                 onClick={() => {
-                  onAddCol();
+                  onAddRowBelow();
+                  close();
+                }}
+                className="flex items-center gap-2 px-3 py-1.5 text-left hover:bg-emerald-50 cursor-pointer"
+              >
+                <Rows className="h-4 w-4 text-[#107c41]" />
+                <span>{isVi ? "Chèn 1 hàng phía dưới" : "Insert Row Below"}</span>
+              </button>
+              <div className="my-1 border-t border-slate-200" />
+              <button
+                type="button"
+                onClick={() => {
+                  onAddColLeft();
                   close();
                 }}
                 className="flex items-center gap-2 px-3 py-1.5 text-left hover:bg-emerald-50 cursor-pointer"
               >
                 <Columns className="h-4 w-4 text-[#107c41]" />
-                <span>{isVi ? "Chèn cột trang tính" : "Insert Sheet Columns"}</span>
+                <span>{isVi ? "Chèn 1 cột bên trái" : "Insert Column Left"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onAddColRight();
+                  close();
+                }}
+                className="flex items-center gap-2 px-3 py-1.5 text-left hover:bg-emerald-50 cursor-pointer"
+              >
+                <Columns className="h-4 w-4 text-[#107c41]" />
+                <span>{isVi ? "Chèn 1 cột bên phải" : "Insert Column Right"}</span>
               </button>
               <div className="my-1 border-t border-slate-200" />
               <button

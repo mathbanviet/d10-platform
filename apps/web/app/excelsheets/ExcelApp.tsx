@@ -669,63 +669,89 @@ export function ExcelApp() {
     [isVi, showToast, updateActiveSheet]
   );
 
-  /** Chèn thật sự hàng trống tại vùng đang chọn (đẩy các hàng dưới xuống & tự cập nhật công thức). */
-  const handleInsertRows = useCallback(() => {
-    const count = maxR - minR + 1;
-    updateActiveSheet((sh) => {
-      const nextRows = Math.min(200, sh.rows + count);
-      const nextCells: Record<string, SheetCell> = {};
-      Object.entries(sh.cells).forEach(([k, cell]) => {
-        const [rs, cs] = k.split(",");
-        const r = Number(rs) || 0;
-        const c = Number(cs) || 0;
-        const nr = r >= minR ? r + count : r;
-        if (nr >= nextRows) return;
-        const nextRaw = cell.raw.trim().startsWith("=")
-          ? cell.raw.replace(/(\$?)([A-Za-z])(\$?)(\d+)\b/g, (full, cd: string, col: string, rd: string, rowStr: string) => {
-              const refR = Number.parseInt(rowStr, 10) - 1;
-              if (refR >= minR) return `${cd}${col}${rd}${refR + 1 + count}`;
-              return full;
-            })
-          : cell.raw;
-        nextCells[cellKey(nr, c)] = { ...cell, raw: nextRaw };
+  /** Chèn thật sự hàng trống (lên trên hoặc phía dưới vùng đang chọn, đẩy dữ liệu & tự cập nhật công thức). */
+  const handleInsertRows = useCallback(
+    (position: "above" | "below" = "above") => {
+      const insertAt = position === "above" ? minR : maxR + 1;
+      const count = 1;
+      updateActiveSheet((sh) => {
+        const nextRows = Math.min(200, sh.rows + count);
+        const nextCells: Record<string, SheetCell> = {};
+        Object.entries(sh.cells).forEach(([k, cell]) => {
+          const [rs, cs] = k.split(",");
+          const r = Number(rs) || 0;
+          const c = Number(cs) || 0;
+          const nr = r >= insertAt ? r + count : r;
+          if (nr >= nextRows) return;
+          const nextRaw = cell.raw.trim().startsWith("=")
+            ? cell.raw.replace(
+                /(\$?)([A-Za-z])(\$?)(\d+)\b/g,
+                (full, cd: string, col: string, rd: string, rowStr: string) => {
+                  const refR = Number.parseInt(rowStr, 10) - 1;
+                  if (refR >= insertAt) return `${cd}${col}${rd}${refR + 1 + count}`;
+                  return full;
+                }
+              )
+            : cell.raw;
+          nextCells[cellKey(nr, c)] = { ...cell, raw: nextRaw };
+        });
+        return { ...sh, rows: nextRows, cells: nextCells };
       });
-      return { ...sh, rows: nextRows, cells: nextCells };
-    });
-    showToast(isVi ? `Đã chèn ${count} hàng tại hàng ${minR + 1}.` : `Inserted ${count} row(s).`);
-  }, [isVi, maxR, minR, showToast, updateActiveSheet]);
+      showToast(
+        isVi
+          ? position === "above"
+            ? `Đã chèn 1 hàng lên trên hàng ${minR + 1}.`
+            : `Đã chèn 1 hàng phía dưới hàng ${maxR + 1}.`
+          : position === "above"
+            ? `Inserted 1 row above row ${minR + 1}.`
+            : `Inserted 1 row below row ${maxR + 1}.`
+      );
+    },
+    [isVi, maxR, minR, showToast, updateActiveSheet]
+  );
 
-  /** Chèn thật sự cột trống tại vùng đang chọn (đẩy các cột bên phải sang & tự cập nhật công thức). */
-  const handleInsertCols = useCallback(() => {
-    const count = maxC - minC + 1;
-    updateActiveSheet((sh) => {
-      const nextCols = Math.min(26, sh.cols + count);
-      const nextCells: Record<string, SheetCell> = {};
-      Object.entries(sh.cells).forEach(([k, cell]) => {
-        const [rs, cs] = k.split(",");
-        const r = Number(rs) || 0;
-        const c = Number(cs) || 0;
-        const nc = c >= minC ? c + count : c;
-        if (nc >= nextCols) return;
-        const nextRaw = cell.raw.trim().startsWith("=")
-          ? cell.raw.replace(/(\$?)([A-Za-z])(\$?)(\d+)\b/g, (full, cd: string, col: string, rd: string, rowStr: string) => {
-              const refC = EXCEL_COLS.indexOf(col.toUpperCase());
-              if (refC >= minC && refC + count < nextCols) {
-                return `${cd}${EXCEL_COLS[refC + count]}${rd}${rowStr}`;
-              }
-              return full;
-            })
-          : cell.raw;
-        nextCells[cellKey(r, nc)] = { ...cell, raw: nextRaw };
+  /** Chèn thật sự cột trống (bên trái hoặc bên phải vùng đang chọn, đẩy dữ liệu & tự cập nhật công thức). */
+  const handleInsertCols = useCallback(
+    (position: "left" | "right" = "left") => {
+      const insertAt = position === "left" ? minC : maxC + 1;
+      const count = 1;
+      updateActiveSheet((sh) => {
+        const nextCols = Math.min(26, sh.cols + count);
+        const nextCells: Record<string, SheetCell> = {};
+        Object.entries(sh.cells).forEach(([k, cell]) => {
+          const [rs, cs] = k.split(",");
+          const r = Number(rs) || 0;
+          const c = Number(cs) || 0;
+          const nc = c >= insertAt ? c + count : c;
+          if (nc >= nextCols) return;
+          const nextRaw = cell.raw.trim().startsWith("=")
+            ? cell.raw.replace(
+                /(\$?)([A-Za-z])(\$?)(\d+)\b/g,
+                (full, cd: string, col: string, rd: string, rowStr: string) => {
+                  const refC = EXCEL_COLS.indexOf(col.toUpperCase());
+                  if (refC >= insertAt && refC + count < nextCols) {
+                    return `${cd}${EXCEL_COLS[refC + count]}${rd}${rowStr}`;
+                  }
+                  return full;
+                }
+              )
+            : cell.raw;
+          nextCells[cellKey(r, nc)] = { ...cell, raw: nextRaw };
+        });
+        return { ...sh, cols: nextCols, cells: nextCells };
       });
-      return { ...sh, cols: nextCols, cells: nextCells };
-    });
-    showToast(
-      isVi
-        ? `Đã chèn ${count} cột tại cột ${EXCEL_COLS[minC]}.`
-        : `Inserted ${count} column(s).`
-    );
-  }, [isVi, maxC, minC, showToast, updateActiveSheet]);
+      showToast(
+        isVi
+          ? position === "left"
+            ? `Đã chèn 1 cột bên trái cột ${EXCEL_COLS[minC]}.`
+            : `Đã chèn 1 cột bên phải cột ${EXCEL_COLS[maxC]}.`
+          : position === "left"
+            ? `Inserted 1 column left of ${EXCEL_COLS[minC]}.`
+            : `Inserted 1 column right of ${EXCEL_COLS[maxC]}.`
+      );
+    },
+    [isVi, maxC, minC, showToast, updateActiveSheet]
+  );
 
   /** Xóa thật sự hàng đang chọn (kéo các hàng bên dưới lên). */
   const handleDeleteRows = useCallback(() => {
@@ -1814,8 +1840,10 @@ export function ExcelApp() {
                 onOpenInsertFn={() => setShowInsertFn(true)}
                 onSortCol={handleSortCol}
                 onRemoveDuplicates={handleRemoveDuplicates}
-                onAddRow={handleInsertRows}
-                onAddCol={handleInsertCols}
+                onAddRowAbove={() => handleInsertRows("above")}
+                onAddRowBelow={() => handleInsertRows("below")}
+                onAddColLeft={() => handleInsertCols("left")}
+                onAddColRight={() => handleInsertCols("right")}
                 onDeleteRow={handleDeleteRows}
                 onDeleteCol={handleDeleteCols}
                 onOpenInsertCells={() => setCellShiftModal("insert")}
