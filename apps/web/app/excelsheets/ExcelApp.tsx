@@ -88,6 +88,89 @@ interface WatchItem {
   c: number;
 }
 
+const FORMULA_REF_PALETTE = [
+  { text: "#2563eb", border: "#2563eb", bg: "rgba(37, 99, 235, 0.11)" },
+  { text: "#dc2626", border: "#dc2626", bg: "rgba(220, 38, 38, 0.11)" },
+  { text: "#7c3aed", border: "#7c3aed", bg: "rgba(124, 58, 237, 0.11)" },
+  { text: "#059669", border: "#059669", bg: "rgba(5, 150, 105, 0.11)" },
+  { text: "#d97706", border: "#d97706", bg: "rgba(217, 119, 6, 0.11)" },
+  { text: "#0891b2", border: "#0891b2", bg: "rgba(8, 145, 178, 0.11)" },
+] as const;
+
+interface ColoredFormulaSegment {
+  text: string;
+  color?: string;
+}
+
+interface ColoredFormulaRange {
+  r1: number;
+  c1: number;
+  r2: number;
+  c2: number;
+  border: string;
+  bg: string;
+}
+
+/** Phân tách công thức thành các đoạn có màu & danh sách vùng ô cần tô khung đồng bộ. */
+function parseColoredFormula(draft: string): {
+  segments: ColoredFormulaSegment[];
+  ranges: ColoredFormulaRange[];
+} {
+  if (!draft.trim().startsWith("=")) {
+    return { segments: [{ text: draft }], ranges: [] };
+  }
+  const segments: ColoredFormulaSegment[] = [];
+  const ranges: ColoredFormulaRange[] = [];
+  const colorByRef = new Map<string, (typeof FORMULA_REF_PALETTE)[number]>();
+  let colorIdx = 0;
+
+  const parts = draft.split(/("[^"]*")/g);
+  parts.forEach((part, idx) => {
+    if (!part) return;
+    if (idx % 2 === 1) {
+      segments.push({ text: part, color: "#0f766e" });
+      return;
+    }
+    const regex = /\$?[A-Za-z]\$?\d+(?::\$?[A-Za-z]\$?\d+)?/g;
+    let lastIdx = 0;
+    let m: RegExpExecArray | null;
+    while ((m = regex.exec(part)) !== null) {
+      if (m.index > lastIdx) {
+        segments.push({ text: part.slice(lastIdx, m.index) });
+      }
+      const token = m[0];
+      const normKey = token.toUpperCase();
+      let palette = colorByRef.get(normKey);
+      if (!palette) {
+        palette = FORMULA_REF_PALETTE[colorIdx % FORMULA_REF_PALETTE.length]!;
+        colorByRef.set(normKey, palette);
+        colorIdx++;
+
+        const [a, b] = token.split(":");
+        const p1 = parseCellRef(a ?? "");
+        const p2 = b ? parseCellRef(b) : p1;
+        if (p1 && p2) {
+          ranges.push({
+            r1: Math.min(p1.r, p2.r),
+            c1: Math.min(p1.c, p2.c),
+            r2: Math.max(p1.r, p2.r),
+            c2: Math.max(p1.c, p2.c),
+            border: palette.border,
+            bg: palette.bg,
+          });
+        }
+      }
+      segments.push({ text: token, color: palette.text });
+      lastIdx = m.index + token.length;
+    }
+    if (lastIdx < part.length) {
+      segments.push({ text: part.slice(lastIdx) });
+    }
+  });
+
+  return { segments, ranges };
+}
+
 function cycleSingleRef(refStr: string): string {
   const m = refStr.match(/^(\$?)([A-Za-z]+)(\$?)(\d+)$/);
   if (!m) return refStr;
@@ -1139,6 +1222,14 @@ export function ExcelApp() {
   const safeAcIndex =
     acSuggestions.length > 0 ? Math.min(acIndex, acSuggestions.length - 1) : 0;
 
+  // Phân tích màu sắc công thức & khung vùng ô tham chiếu đồng bộ chuẩn Excel 2024
+  const coloredFormula = useMemo(() => {
+    if (!editing || !draftValue.trim().startsWith("=")) {
+      return { segments: [] as ColoredFormulaSegment[], ranges: [] as ColoredFormulaRange[] };
+    }
+    return parseColoredFormula(draftValue);
+  }, [draftValue, editing]);
+
   // Phân tích hàm đang mở ngoặc (hỗ trợ cả hàm lồng nhau) để hiện ScreenTip & bôi đậm đúng tham số hiện tại
   const activeFuncHint = useMemo(() => {
     if (
@@ -1936,63 +2027,85 @@ export function ExcelApp() {
                   fx
                 </button>
               </div>
-              <input
-                ref={formulaBarInputRef}
-                value={draftValue}
-                readOnly={readOnly}
-                onFocus={() => {
-                  if (!readOnly) setEditing(true);
-                }}
-                onChange={(e) => {
-                  setAcDismissed(false);
-                  setDraftValue(e.target.value);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "F4" && draftValue.trim().startsWith("=")) {
-                    e.preventDefault();
-                    handleF4Toggle(formulaBarInputRef.current);
-                    return;
+              <div className="relative h-6 flex-1 overflow-hidden">
+                {editing && draftValue.trim().startsWith("=") && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 flex items-center overflow-hidden whitespace-pre px-1 font-mono text-xs"
+                  >
+                    {coloredFormula.segments.map((seg, idx) => (
+                      <span
+                        key={idx}
+                        style={seg.color ? { color: seg.color, fontWeight: 600 } : undefined}
+                      >
+                        {seg.text}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                <input
+                  ref={formulaBarInputRef}
+                  value={draftValue}
+                  readOnly={readOnly}
+                  onFocus={() => {
+                    if (!readOnly) setEditing(true);
+                  }}
+                  onChange={(e) => {
+                    setAcDismissed(false);
+                    setDraftValue(e.target.value);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "F4" && draftValue.trim().startsWith("=")) {
+                      e.preventDefault();
+                      handleF4Toggle(formulaBarInputRef.current);
+                      return;
+                    }
+                    if (acSuggestions.length > 0) {
+                      if (e.key === "ArrowDown") {
+                        e.preventDefault();
+                        setAcIndex((i) => (i + 1) % acSuggestions.length);
+                        return;
+                      }
+                      if (e.key === "ArrowUp") {
+                        e.preventDefault();
+                        setAcIndex(
+                          (i) => (i - 1 + acSuggestions.length) % acSuggestions.length
+                        );
+                        return;
+                      }
+                      if (e.key === "Tab") {
+                        e.preventDefault();
+                        const picked = acSuggestions[safeAcIndex];
+                        if (picked) applyAutocomplete(picked.name);
+                        return;
+                      }
+                      if (e.key === "Escape") {
+                        e.preventDefault();
+                        setAcDismissed(true);
+                        return;
+                      }
+                    }
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      commitDraft(draftValue);
+                    } else if (e.key === "Escape") {
+                      setEditing(false);
+                      setDraftValue(activeCell?.raw ?? "");
+                    }
+                  }}
+                  placeholder={
+                    isVi
+                      ? "Nhập giá trị hoặc công thức (=SUM(B4:B10), =XLOOKUP(...), =IF(...), =PMT(...)...)"
+                      : "Enter value or formula (=SUM(A1:A5)...)"
                   }
-                  if (acSuggestions.length > 0) {
-                    if (e.key === "ArrowDown") {
-                      e.preventDefault();
-                      setAcIndex((i) => (i + 1) % acSuggestions.length);
-                      return;
-                    }
-                    if (e.key === "ArrowUp") {
-                      e.preventDefault();
-                      setAcIndex(
-                        (i) => (i - 1 + acSuggestions.length) % acSuggestions.length
-                      );
-                      return;
-                    }
-                    if (e.key === "Tab") {
-                      e.preventDefault();
-                      const picked = acSuggestions[safeAcIndex];
-                      if (picked) applyAutocomplete(picked.name);
-                      return;
-                    }
-                    if (e.key === "Escape") {
-                      e.preventDefault();
-                      setAcDismissed(true);
-                      return;
-                    }
+                  style={
+                    editing && draftValue.trim().startsWith("=")
+                      ? { color: "transparent", caretColor: "#111827" }
+                      : undefined
                   }
-                  if (e.key === "Enter") {
-                    e.preventDefault();
-                    commitDraft(draftValue);
-                  } else if (e.key === "Escape") {
-                    setEditing(false);
-                    setDraftValue(activeCell?.raw ?? "");
-                  }
-                }}
-                placeholder={
-                  isVi
-                    ? "Nhập giá trị hoặc công thức (=SUM(B4:B10), =XLOOKUP(...), =IF(...), =PMT(...)...)"
-                    : "Enter value or formula (=SUM(A1:A5)...)"
-                }
-                className="h-6 flex-1 bg-transparent px-1 font-mono text-xs outline-none"
-              />
+                  className="relative z-10 h-6 w-full bg-transparent px-1 font-mono text-xs outline-none"
+                />
+              </div>
               {showFormulas && (
                 <span className="rounded bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800">
                   {isVi ? "Đang hiện công thức (Ctrl+~)" : "Showing Formulas"}
@@ -2120,7 +2233,12 @@ export function ExcelApp() {
                             .includes(searchQuery.trim().toLowerCase());
                         const isPrecedent = tracePrecedents.has(k);
                         const isDependent = traceDependents.has(k);
+                        const matchedFormulaRef = coloredFormula.ranges.find(
+                          (rg) =>
+                            ri >= rg.r1 && ri <= rg.r2 && ci >= rg.c1 && ci <= rg.c2
+                        );
                         const isFormulaPicked =
+                          !matchedFormulaRef &&
                           Boolean(formulaPickRange) &&
                           ri >= Math.min(formulaPickRange!.r1, formulaPickRange!.r2) &&
                           ri <= Math.max(formulaPickRange!.r1, formulaPickRange!.r2) &&
@@ -2269,12 +2387,30 @@ export function ExcelApp() {
                               color: hasError
                                 ? "#b91c1c"
                                 : cell?.style?.color,
-                              backgroundColor: isMatch
-                                ? "#fef08a"
-                                : isInRange && !isPrimary
-                                  ? "#e6f4ec"
-                                  : cell?.style?.bgColor ??
-                                    (isFrozenRow ? "#f8fafc" : undefined),
+                              backgroundColor: matchedFormulaRef
+                                ? matchedFormulaRef.bg
+                                : isMatch
+                                  ? "#fef08a"
+                                  : isInRange && !isPrimary
+                                    ? "#e6f4ec"
+                                    : cell?.style?.bgColor ??
+                                      (isFrozenRow ? "#f8fafc" : undefined),
+                              borderTop:
+                                matchedFormulaRef && ri === matchedFormulaRef.r1
+                                  ? `2px solid ${matchedFormulaRef.border}`
+                                  : undefined,
+                              borderBottom:
+                                matchedFormulaRef && ri === matchedFormulaRef.r2
+                                  ? `2px solid ${matchedFormulaRef.border}`
+                                  : undefined,
+                              borderLeft:
+                                matchedFormulaRef && ci === matchedFormulaRef.c1
+                                  ? `2px solid ${matchedFormulaRef.border}`
+                                  : undefined,
+                              borderRight:
+                                matchedFormulaRef && ci === matchedFormulaRef.c2
+                                  ? `2px solid ${matchedFormulaRef.border}`
+                                  : undefined,
                               textAlign: cell?.style?.align,
                               whiteSpace: cell?.style?.wrap ? "normal" : "nowrap",
                             }}
@@ -2301,27 +2437,56 @@ export function ExcelApp() {
                             }
                           >
                             {isPrimary && editing ? (
-                              <input
-                                ref={inlineInputRef}
-                                autoFocus
-                                value={draftValue}
-                                onFocus={(e) => {
-                                  const len = e.currentTarget.value.length;
-                                  e.currentTarget.setSelectionRange(len, len);
-                                }}
-                                onChange={(e) => {
-                                  setAcDismissed(false);
-                                  setDraftValue(e.target.value);
-                                }}
-                                onBlur={() => {
-                                  if (skipNextBlurRef.current) {
-                                    skipNextBlurRef.current = false;
-                                    return;
+                              <div className="relative h-full w-full bg-white">
+                                {draftValue.trim().startsWith("=") && (
+                                  <div
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute inset-0 flex items-center overflow-hidden whitespace-pre font-mono text-[12px]"
+                                  >
+                                    {coloredFormula.segments.map((seg, idx) => (
+                                      <span
+                                        key={idx}
+                                        style={
+                                          seg.color
+                                            ? { color: seg.color, fontWeight: 600 }
+                                            : undefined
+                                        }
+                                      >
+                                        {seg.text}
+                                      </span>
+                                    ))}
+                                  </div>
+                                )}
+                                <input
+                                  ref={inlineInputRef}
+                                  autoFocus
+                                  value={draftValue}
+                                  onFocus={(e) => {
+                                    const len = e.currentTarget.value.length;
+                                    e.currentTarget.setSelectionRange(len, len);
+                                  }}
+                                  onChange={(e) => {
+                                    setAcDismissed(false);
+                                    setDraftValue(e.target.value);
+                                  }}
+                                  onBlur={() => {
+                                    if (skipNextBlurRef.current) {
+                                      skipNextBlurRef.current = false;
+                                      return;
+                                    }
+                                    commitDraft(draftValue, ri, ci);
+                                  }}
+                                  style={
+                                    draftValue.trim().startsWith("=")
+                                      ? { color: "transparent", caretColor: "#111827" }
+                                      : undefined
                                   }
-                                  commitDraft(draftValue, ri, ci);
-                                }}
-                                className="h-full w-full bg-white text-[12px] outline-none"
-                              />
+                                  className={
+                                    "relative z-10 h-full w-full bg-transparent text-[12px] outline-none " +
+                                    (draftValue.trim().startsWith("=") ? "font-mono" : "")
+                                  }
+                                />
+                              </div>
                             ) : (
                               <span className="block truncate">{displayVal}</span>
                             )}
