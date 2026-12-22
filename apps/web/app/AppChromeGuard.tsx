@@ -41,6 +41,7 @@ export default function AppChromeGuard({ children }: AppChromeGuardProps) {
   // huy-Photosop (/design-studio) luôn tràn toàn màn hình (ẩn Header & Footer web)
   const isImmersiveRoute =
     (pathname?.startsWith("/worddocs") ?? false) ||
+    (pathname?.startsWith("/excelsheets") ?? false) ||
     (pathname?.startsWith("/live-class") ?? false) ||
     (pathname?.startsWith("/design-studio") ?? false);
 
