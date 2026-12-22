@@ -1,13 +1,15 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Plus, Trash2 } from "lucide-react";
+import { Minus, Plus, Trash2 } from "lucide-react";
 import { WdButton, WdModal } from "./wdUi";
 
-const COL_LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
+const COL_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const MAX_ROWS = 50;
+const MAX_COLS = COL_LETTERS.length;
 
 function cellRefToCoords(ref: string): { r: number; c: number } | null {
-  const m = ref.trim().toUpperCase().match(/^([A-J])(\d+)$/);
+  const m = ref.trim().toUpperCase().match(/^([A-Z])(\d+)$/);
   if (!m) return null;
   const c = COL_LETTERS.indexOf(m[1]!);
   const r = Number.parseInt(m[2]!, 10) - 1;
@@ -32,7 +34,7 @@ function evalExcelCell(
   };
 
   // Hàm vùng: SUM(A1:A5), AVERAGE(B1:B4), MIN(...), MAX(...), COUNT(...)
-  const fnMatch = expr.match(/^(SUM|AVERAGE|AVG|MIN|MAX|COUNT)\s*\(\s*([A-Ja-j]\d+)\s*:\s*([A-Ja-j]\d+)\s*\)$/i);
+  const fnMatch = expr.match(/^(SUM|AVERAGE|AVG|MIN|MAX|COUNT)\s*\(\s*([A-Za-z]\d+)\s*:\s*([A-Za-z]\d+)\s*\)$/i);
   if (fnMatch) {
     const fn = fnMatch[1]!.toUpperCase();
     const start = cellRefToCoords(fnMatch[2]!);
@@ -55,7 +57,7 @@ function evalExcelCell(
   }
 
   // Phép tính số học cơ bản: =A1+B1, =A2*B2, =(A1+B1)/2
-  const replaced = expr.replace(/\b([A-Ja-j]\d+)\b/g, (m) => {
+  const replaced = expr.replace(/\b([A-Za-z]\d+)\b/g, (m) => {
     const coords = cellRefToCoords(m);
     if (!coords) return "0";
     return String(getNum(coords.r, coords.c));
@@ -125,9 +127,24 @@ export function ExcelSheetModal({ onClose, onInsertHtml }: ExcelSheetModalProps)
   ]);
   const [selected, setSelected] = useState<{ r: number; c: number }>({ r: 1, c: 3 });
 
+  const rowCount = grid.length;
   const colCount = grid[0]?.length ?? 5;
   const activeRaw = grid[selected.r]?.[selected.c] ?? "";
   const activeRef = `${COL_LETTERS[selected.c] ?? "A"}${selected.r + 1}`;
+
+  const resizeGrid = (nextRows: number, nextCols: number) => {
+    const rTarget = Math.min(MAX_ROWS, Math.max(1, Math.round(nextRows)));
+    const cTarget = Math.min(MAX_COLS, Math.max(1, Math.round(nextCols)));
+    setGrid((prev) =>
+      Array.from({ length: rTarget }, (_, ri) =>
+        Array.from({ length: cTarget }, (__, ci) => prev[ri]?.[ci] ?? "")
+      )
+    );
+    setSelected((s) => ({
+      r: Math.min(s.r, rTarget - 1),
+      c: Math.min(s.c, cTarget - 1),
+    }));
+  };
 
   const updateCell = (r: number, c: number, val: string) => {
     setGrid((prev) =>
@@ -137,33 +154,12 @@ export function ExcelSheetModal({ onClose, onInsertHtml }: ExcelSheetModalProps)
     );
   };
 
-  const addRow = () =>
-    setGrid((prev) => [...prev, Array.from({ length: colCount }, () => "")]);
-
-  const addCol = () => {
-    if (colCount >= COL_LETTERS.length) return;
-    setGrid((prev) => prev.map((row) => [...row, ""]));
-  };
-
   const handleInsert = () => {
-    // Cắt bỏ hàng/cột hoàn toàn trống ở cuối
-    let maxR = 0;
-    let maxC = 0;
-    grid.forEach((row, ri) =>
-      row.forEach((cell, ci) => {
-        if (cell.trim()) {
-          maxR = Math.max(maxR, ri);
-          maxC = Math.max(maxC, ci);
-        }
-      })
-    );
     const rowsHtml = grid
-      .slice(0, maxR + 1)
       .map((row, ri) => {
         const tag = ri === 0 ? "th" : "td";
         const cells = row
-          .slice(0, maxC + 1)
-          .map((cell, ci) => {
+          .map((cell) => {
             const out = evalExcelCell(cell, grid);
             const isNum = ri > 0 && /^-?\d+(?:\.\d+)?$/.test(out);
             const formatted = isNum
@@ -182,7 +178,7 @@ export function ExcelSheetModal({ onClose, onInsertHtml }: ExcelSheetModalProps)
   return (
     <WdModal
       title="Bảng tính Excel (Excel Spreadsheet)"
-      width={680}
+      width={720}
       onClose={onClose}
       footer={
         <>
@@ -194,6 +190,81 @@ export function ExcelSheetModal({ onClose, onInsertHtml }: ExcelSheetModalProps)
       }
     >
       <div className="space-y-2.5">
+        {/* Thanh điều chỉnh số hàng / số cột tùy ý */}
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs">
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1">
+              <span className="font-medium text-slate-600">Số hàng:</span>
+              <button
+                type="button"
+                onClick={() => resizeGrid(rowCount - 1, colCount)}
+                disabled={rowCount <= 1}
+                title="Giảm 1 hàng"
+                className="flex h-6 w-6 items-center justify-center rounded border border-slate-300 bg-slate-50 hover:bg-slate-200 disabled:opacity-40"
+              >
+                <Minus className="h-3 w-3" />
+              </button>
+              <input
+                type="number"
+                min={1}
+                max={MAX_ROWS}
+                value={rowCount}
+                onChange={(e) =>
+                  resizeGrid(Number(e.target.value) || 1, colCount)
+                }
+                aria-label="Số hàng"
+                className="h-6 w-12 rounded border border-slate-300 px-1 text-center font-semibold focus:border-[#185abd] focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => resizeGrid(rowCount + 1, colCount)}
+                disabled={rowCount >= MAX_ROWS}
+                title="Tăng 1 hàng"
+                className="flex h-6 w-6 items-center justify-center rounded border border-slate-300 bg-slate-50 hover:bg-slate-200 disabled:opacity-40"
+              >
+                <Plus className="h-3 w-3" />
+              </button>
+            </div>
+
+            <div className="flex items-center gap-1">
+              <span className="font-medium text-slate-600">Số cột:</span>
+              <button
+                type="button"
+                onClick={() => resizeGrid(rowCount, colCount - 1)}
+                disabled={colCount <= 1}
+                title="Giảm 1 cột"
+                className="flex h-6 w-6 items-center justify-center rounded border border-slate-300 bg-slate-50 hover:bg-slate-200 disabled:opacity-40"
+              >
+                <Minus className="h-3 w-3" />
+              </button>
+              <input
+                type="number"
+                min={1}
+                max={MAX_COLS}
+                value={colCount}
+                onChange={(e) =>
+                  resizeGrid(rowCount, Number(e.target.value) || 1)
+                }
+                aria-label="Số cột"
+                className="h-6 w-12 rounded border border-slate-300 px-1 text-center font-semibold focus:border-[#185abd] focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => resizeGrid(rowCount, colCount + 1)}
+                disabled={colCount >= MAX_COLS}
+                title="Tăng 1 cột"
+                className="flex h-6 w-6 items-center justify-center rounded border border-slate-300 bg-slate-50 hover:bg-slate-200 disabled:opacity-40"
+              >
+                <Plus className="h-3 w-3" />
+              </button>
+            </div>
+          </div>
+
+          <span className="text-[11px] text-slate-400">
+            Tối đa {MAX_ROWS} hàng × {MAX_COLS} cột (A–Z)
+          </span>
+        </div>
+
         {/* Thanh công thức fx giống Excel */}
         <div className="flex items-center gap-2 rounded border border-slate-300 bg-slate-50 px-2 py-1 text-xs">
           <span className="w-10 rounded border border-slate-300 bg-white px-1.5 py-0.5 text-center font-mono font-semibold text-emerald-700">
@@ -206,20 +277,6 @@ export function ExcelSheetModal({ onClose, onInsertHtml }: ExcelSheetModalProps)
             placeholder="Nhập chữ, số hoặc công thức (=SUM(B2:B4), =B2*C2, =AVERAGE(...))"
             className="flex-1 bg-white px-2 py-0.5 font-mono text-xs outline-none focus:ring-1 focus:ring-emerald-600"
           />
-          <button
-            type="button"
-            onClick={addRow}
-            className="flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] hover:bg-slate-100"
-          >
-            <Plus className="h-3 w-3" /> Hàng
-          </button>
-          <button
-            type="button"
-            onClick={addCol}
-            className="flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] hover:bg-slate-100"
-          >
-            <Plus className="h-3 w-3" /> Cột
-          </button>
         </div>
 
         {/* Lưới bảng tính A-J */}
@@ -284,8 +341,8 @@ export function ExcelSheetModal({ onClose, onInsertHtml }: ExcelSheetModalProps)
             type="button"
             onClick={() =>
               setGrid(
-                Array.from({ length: 5 }, () =>
-                  Array.from({ length: 5 }, () => "")
+                Array.from({ length: rowCount }, () =>
+                  Array.from({ length: colCount }, () => "")
                 )
               )
             }
