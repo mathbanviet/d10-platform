@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import {
   Asterisk,
   BadgeCheck,
@@ -8,6 +9,7 @@ import {
   ChartNoAxesCombined,
   Columns,
   FilePlus2,
+  FileSpreadsheet,
   Image as ImageIcon,
   LayoutTemplate,
   Link2,
@@ -20,12 +22,23 @@ import {
   Sigma,
   Signature,
   Table,
+  TableProperties,
   TextCursor,
   Trash2,
   Type,
 } from "lucide-react";
 import type { Editor } from "@tiptap/core";
-import { RBig, RCol, RGroup, RSmall } from "../wdUi";
+import {
+  RBig,
+  RCol,
+  RGroup,
+  RMenuDivider,
+  RMenuItem,
+  RPopover,
+  RSmall,
+  WdButton,
+  WdModal,
+} from "../wdUi";
 import type { DocSettings } from "../wordTypes";
 import type { WordDict } from "../wordI18n";
 
@@ -37,7 +50,24 @@ export interface InsertRibbonProps {
   t: WordDict;
 }
 
-/** Tab Chèn chuẩn Microsoft Word 2024: Trang, Bảng, Minh họa, Liên kết, Đầu & Chân trang, Văn bản, Ký hiệu. */
+const TABLE_PREF_KEY = "worddocs_table_dim_v1";
+
+function loadSavedTableDim(): { cols: number; rows: number } {
+  if (typeof window === "undefined") return { cols: 5, rows: 2 };
+  try {
+    const raw = window.localStorage.getItem(TABLE_PREF_KEY);
+    if (!raw) return { cols: 5, rows: 2 };
+    const parsed = JSON.parse(raw) as { cols?: number; rows?: number };
+    return {
+      cols: Math.min(20, Math.max(1, Number(parsed.cols) || 5)),
+      rows: Math.min(50, Math.max(1, Number(parsed.rows) || 2)),
+    };
+  } catch {
+    return { cols: 5, rows: 2 };
+  }
+}
+
+/** Tab Chèn chuẩn Microsoft Word 2024: Trang, Bảng (lưới 10x8 + hộp thoại), Minh họa, Liên kết, Đầu & Chân trang, Văn bản, Ký hiệu. */
 export function InsertRibbon({
   editor,
   settings,
@@ -45,6 +75,14 @@ export function InsertRibbon({
   onInsertComment,
   t,
 }: InsertRibbonProps) {
+  const [hoverCell, setHoverCell] = useState<{ r: number; c: number }>({ r: 0, c: 0 });
+  const [tableModalOpen, setTableModalOpen] = useState(false);
+  const [modalCols, setModalCols] = useState<number>(() => loadSavedTableDim().cols);
+  const [modalRows, setModalRows] = useState<number>(() => loadSavedTableDim().rows);
+  const [autoFit, setAutoFit] = useState<"fixed" | "contents" | "window">("fixed");
+  const [withHeader, setWithHeader] = useState(true);
+  const [rememberDim, setRememberDim] = useState(false);
+
   const run = (fn: () => void) => {
     if (!editor) return;
     try {
@@ -52,6 +90,65 @@ export function InsertRibbon({
     } catch {
       /* ignore */
     }
+  };
+
+  const insertTableBySize = (rows: number, cols: number, headerRow = true) => {
+    const safeRows = Math.min(50, Math.max(1, Math.round(rows)));
+    const safeCols = Math.min(20, Math.max(1, Math.round(cols)));
+    run(() =>
+      editor
+        ?.chain()
+        .focus()
+        .insertTable({ rows: safeRows, cols: safeCols, withHeaderRow: headerRow })
+        .run()
+    );
+  };
+
+  const handleConfirmTableModal = () => {
+    if (rememberDim && typeof window !== "undefined") {
+      try {
+        window.localStorage.setItem(
+          TABLE_PREF_KEY,
+          JSON.stringify({ cols: modalCols, rows: modalRows })
+        );
+      } catch {
+        /* ignore */
+      }
+    }
+    insertTableBySize(modalRows, modalCols, withHeader);
+    setTableModalOpen(false);
+  };
+
+  const handleConvertTextToTable = () => {
+    if (!editor) return;
+    const { from, to } = editor.state.selection;
+    const text = editor.state.doc.textBetween(from, to, "\n").trim();
+    if (!text) {
+      window.alert("Hãy bôi đen các dòng văn bản trước khi chuyển thành bảng.");
+      return;
+    }
+    const rows = text
+      .split(/\r?\n/)
+      .filter(Boolean)
+      .map((line) => line.split(/\t|,|;/).map((s) => s.trim()));
+    const colCount = Math.max(1, ...rows.map((r) => r.length));
+    const htmlRows = rows
+      .map((cells, idx) => {
+        const tag = idx === 0 ? "th" : "td";
+        const tds = Array.from({ length: colCount })
+          .map((_, ci) => `<${tag}><p>${cells[ci] ?? ""}</p></${tag}>`)
+          .join("");
+        return `<tr>${tds}</tr>`;
+      })
+      .join("");
+    run(() =>
+      editor
+        ?.chain()
+        .focus()
+        .deleteSelection()
+        .insertContent(`<table><tbody>${htmlRows}</tbody></table><p></p>`)
+        .run()
+    );
   };
 
   const insertHtml = (html: string) =>
@@ -107,21 +204,87 @@ export function InsertRibbon({
         </RCol>
       </RGroup>
 
-      {/* Bảng */}
+      {/* Bảng (Lưới 10x8 + Hộp thoại Chèn bảng... chuẩn Word 2024) */}
       <RGroup label={t.gTables}>
-        <RBig
-          icon={Table}
-          label={t.insertTable}
-          onClick={() =>
-            run(() =>
-              editor
-                ?.chain()
-                .focus()
-                .insertTable({ rows: 3, cols: 3, withHeaderRow: true })
-                .run()
-            )
-          }
-        />
+        <RPopover
+          width={248}
+          trigger={(_open, toggle) => (
+            <RBig icon={Table} label={t.insertTable} arrow onClick={toggle} />
+          )}
+        >
+          {(close) => (
+            <div className="p-2" onMouseLeave={() => setHoverCell({ r: 0, c: 0 })}>
+              <div className="mb-1.5 text-[12px] font-semibold text-slate-700">
+                {hoverCell.r > 0 && hoverCell.c > 0
+                  ? `${t.insertTable} ${hoverCell.c} × ${hoverCell.r}`
+                  : t.insertTable}
+              </div>
+
+              {/* Lưới chọn kích thước 10 cột × 8 hàng giống Microsoft Word 2024 */}
+              <div className="grid grid-cols-10 gap-1 pb-2">
+                {Array.from({ length: 8 }).map((_, ri) =>
+                  Array.from({ length: 10 }).map((__, ci) => {
+                    const r = ri + 1;
+                    const c = ci + 1;
+                    const active = r <= hoverCell.r && c <= hoverCell.c;
+                    return (
+                      <button
+                        key={`${r}-${c}`}
+                        type="button"
+                        onMouseEnter={() => setHoverCell({ r, c })}
+                        onClick={() => {
+                          insertTableBySize(r, c, true);
+                          setHoverCell({ r: 0, c: 0 });
+                          close();
+                        }}
+                        aria-label={`${c} x ${r}`}
+                        className={
+                          "h-[18px] w-[18px] border transition " +
+                          (active
+                            ? "border-[#c2410c] bg-[#fed7aa]"
+                            : "border-slate-400 bg-slate-100 hover:border-[#185abd]")
+                        }
+                      />
+                    );
+                  })
+                )}
+              </div>
+
+              <RMenuDivider />
+
+              <RMenuItem
+                icon={TableProperties}
+                label={`${t.insertTable}...`}
+                onClick={() => {
+                  const saved = loadSavedTableDim();
+                  setModalCols(saved.cols);
+                  setModalRows(saved.rows);
+                  setTableModalOpen(true);
+                  close();
+                }}
+              />
+              <RMenuItem
+                icon={FileSpreadsheet}
+                label="Chuyển văn bản thành bảng..."
+                onClick={() => {
+                  handleConvertTextToTable();
+                  close();
+                }}
+              />
+              <RMenuItem
+                icon={Table}
+                label="Bảng nhanh (Mẫu lịch / Điểm)"
+                onClick={() => {
+                  insertHtml(
+                    "<table><tbody><tr><th>STT</th><th>Họ và tên</th><th>Điểm</th><th>Ghi chú</th></tr><tr><td><p>1</p></td><td><p>Nguyễn Văn A</p></td><td><p>9.5</p></td><td><p>Xuất sắc</p></td></tr><tr><td><p>2</p></td><td><p>Trần Thị B</p></td><td><p>9.0</p></td><td><p>Giỏi</p></td></tr></tbody></table><p></p>"
+                  );
+                  close();
+                }}
+              />
+            </div>
+          )}
+        </RPopover>
+
         <RCol>
           <RSmall
             icon={Rows}
@@ -295,6 +458,109 @@ export function InsertRibbon({
           />
         </RCol>
       </RGroup>
+
+      {/* Hộp thoại Chèn bảng... chuẩn Microsoft Word 2024 */}
+      {tableModalOpen && (
+        <WdModal
+          title={`${t.insertTable}`}
+          width={360}
+          onClose={() => setTableModalOpen(false)}
+          footer={
+            <>
+              <WdButton primary onClick={handleConfirmTableModal}>
+                OK
+              </WdButton>
+              <WdButton onClick={() => setTableModalOpen(false)}>Hủy</WdButton>
+            </>
+          }
+        >
+          <div className="space-y-4 text-[13px]">
+            <div>
+              <div className="mb-2 border-b border-slate-200 pb-1 text-xs font-semibold text-slate-600">
+                Kích thước bảng (Table size)
+              </div>
+              <div className="space-y-2">
+                <label className="flex items-center justify-between gap-3">
+                  <span>Số cột (Number of columns):</span>
+                  <input
+                    type="number"
+                    min={1}
+                    max={20}
+                    value={modalCols}
+                    onChange={(e) => setModalCols(Math.min(20, Math.max(1, Number(e.target.value) || 1)))}
+                    className="h-7 w-20 rounded border border-slate-300 px-2 text-right focus:border-[#185abd] focus:outline-none"
+                  />
+                </label>
+                <label className="flex items-center justify-between gap-3">
+                  <span>Số hàng (Number of rows):</span>
+                  <input
+                    type="number"
+                    min={1}
+                    max={50}
+                    value={modalRows}
+                    onChange={(e) => setModalRows(Math.min(50, Math.max(1, Number(e.target.value) || 1)))}
+                    className="h-7 w-20 rounded border border-slate-300 px-2 text-right focus:border-[#185abd] focus:outline-none"
+                  />
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <div className="mb-2 border-b border-slate-200 pb-1 text-xs font-semibold text-slate-600">
+                Hành vi tự khớp (AutoFit behavior)
+              </div>
+              <div className="space-y-1.5 text-xs">
+                <label className="flex cursor-pointer items-center gap-2">
+                  <input
+                    type="radio"
+                    name="wd-autofit"
+                    checked={autoFit === "fixed"}
+                    onChange={() => setAutoFit("fixed")}
+                  />
+                  <span>Độ rộng cột cố định (Tự động)</span>
+                </label>
+                <label className="flex cursor-pointer items-center gap-2">
+                  <input
+                    type="radio"
+                    name="wd-autofit"
+                    checked={autoFit === "contents"}
+                    onChange={() => setAutoFit("contents")}
+                  />
+                  <span>Tự khớp theo nội dung</span>
+                </label>
+                <label className="flex cursor-pointer items-center gap-2">
+                  <input
+                    type="radio"
+                    name="wd-autofit"
+                    checked={autoFit === "window"}
+                    onChange={() => setAutoFit("window")}
+                  />
+                  <span>Tự khớp theo cửa sổ</span>
+                </label>
+              </div>
+            </div>
+
+            <div className="space-y-1.5 border-t border-slate-200 pt-2 text-xs">
+              <label className="flex cursor-pointer items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={withHeader}
+                  onChange={(e) => setWithHeader(e.target.checked)}
+                />
+                <span>Hàng đầu tiên là hàng tiêu đề</span>
+              </label>
+              <label className="flex cursor-pointer items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={rememberDim}
+                  onChange={(e) => setRememberDim(e.target.checked)}
+                />
+                <span>Ghi nhớ kích thước cho các bảng mới</span>
+              </label>
+            </div>
+          </div>
+        </WdModal>
+      )}
     </div>
   );
 }

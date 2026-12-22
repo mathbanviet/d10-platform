@@ -382,7 +382,7 @@ export function WordApp() {
     titleInputRef.current?.select();
   }, []);
 
-  /** Vùng chọn lề trái chuẩn Microsoft Word: bấm 1 lần bôi đen cả dòng/đoạn ngang hàng, bấm 3 lần chọn toàn bộ. */
+  /** Vùng chọn lề trái chuẩn Microsoft Word: bấm 1 lần bôi đen dòng/đoạn, giữ chuột kéo lên/xuống bôi đen nhiều dòng liên tiếp, bấm 3 lần chọn tất cả. */
   const handleLeftMarginClick = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
       if (!editor || !editorWrapRef.current) return;
@@ -391,18 +391,40 @@ export function WordApp() {
         editor.chain().focus().selectAll().run();
         return;
       }
-      const rect = editorWrapRef.current.getBoundingClientRect();
-      const probeX = rect.left + 12;
-      const found = editor.view.posAtCoords({ left: probeX, top: e.clientY });
-      if (!found) {
+
+      const resolveLineRange = (clientY: number): { from: number; to: number } | null => {
+        if (!editorWrapRef.current) return null;
+        const rect = editorWrapRef.current.getBoundingClientRect();
+        const probeX = rect.left + 12;
+        const found = editor.view.posAtCoords({ left: probeX, top: clientY });
+        if (!found) return null;
+        const $pos = editor.state.doc.resolve(found.pos);
+        const depth = $pos.depth > 0 ? $pos.depth : 1;
+        return { from: $pos.start(depth), to: $pos.end(depth) };
+      };
+
+      const anchor = resolveLineRange(e.clientY);
+      if (!anchor) {
         editor.commands.focus();
         return;
       }
-      const $pos = editor.state.doc.resolve(found.pos);
-      const depth = $pos.depth > 0 ? $pos.depth : 1;
-      const from = $pos.start(depth);
-      const to = $pos.end(depth);
-      editor.chain().focus().setTextSelection({ from, to }).run();
+      editor.chain().focus().setTextSelection(anchor).run();
+
+      const onMove = (ev: MouseEvent) => {
+        const cur = resolveLineRange(ev.clientY);
+        if (!cur) return;
+        const from = Math.min(anchor.from, cur.from);
+        const to = Math.max(anchor.to, cur.to);
+        editor.chain().setTextSelection({ from, to }).run();
+      };
+
+      const onUp = () => {
+        window.removeEventListener("mousemove", onMove);
+        window.removeEventListener("mouseup", onUp);
+      };
+
+      window.addEventListener("mousemove", onMove);
+      window.addEventListener("mouseup", onUp);
     },
     [editor]
   );
