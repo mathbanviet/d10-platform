@@ -12,6 +12,7 @@ import { Citations } from "./Citations";
 import { NavigationPane } from "./NavigationPane";
 import { WordAiCopilot } from "./WordAiCopilot";
 import { FileMenu } from "./FileMenu";
+import { TableSelectionOverlay, selectTableRows } from "./TableSelectionOverlay";
 import { mdToHtml } from "./wordUtils";
 import { RMenuDivider, RMenuItem, RMenuLabel, RPopover, WdButton, WdModal } from "./wdUi";
 import {
@@ -134,6 +135,7 @@ export function WordApp() {
   const [showQat, setShowQat] = useState(true);
   const [stats, setStats] = useState({ words: 0, chars: 0 });
   const titleInputRef = useRef<HTMLInputElement>(null);
+  const pageRef = useRef<HTMLDivElement>(null);
   const editorWrapRef = useRef<HTMLDivElement>(null);
   const [docRevision, setDocRevision] = useState(0);
   const [autosave, setAutosave] = useState(true);
@@ -389,6 +391,57 @@ export function WordApp() {
       e.preventDefault();
       if (e.detail >= 3) {
         editor.chain().focus().selectAll().run();
+        return;
+      }
+
+      const resolveTableRow = (
+        clientY: number
+      ): { tablePos: number; rowIndex: number } | null => {
+        if (!editorWrapRef.current) return null;
+        const rect = editorWrapRef.current.getBoundingClientRect();
+        const found = editor.view.posAtCoords({ left: rect.left + 12, top: clientY });
+        if (!found) return null;
+        const $pos = editor.state.doc.resolve(found.pos);
+        let tablePos = -1;
+        let rowIndex = -1;
+        for (let d = $pos.depth; d > 0; d--) {
+          const name = $pos.node(d).type.name;
+          if (name === "tableRow" && rowIndex === -1) {
+            rowIndex = $pos.index(d - 1);
+          }
+          if (name === "table") {
+            tablePos = $pos.before(d);
+            break;
+          }
+        }
+        return tablePos >= 0 && rowIndex >= 0 ? { tablePos, rowIndex } : null;
+      };
+
+      const anchorTableRow = resolveTableRow(e.clientY);
+      if (anchorTableRow) {
+        selectTableRows(
+          editor,
+          anchorTableRow.tablePos,
+          anchorTableRow.rowIndex,
+          anchorTableRow.rowIndex
+        );
+        const onMoveRow = (ev: MouseEvent) => {
+          const cur = resolveTableRow(ev.clientY);
+          if (cur && cur.tablePos === anchorTableRow.tablePos) {
+            selectTableRows(
+              editor,
+              anchorTableRow.tablePos,
+              anchorTableRow.rowIndex,
+              cur.rowIndex
+            );
+          }
+        };
+        const onUpRow = () => {
+          window.removeEventListener("mousemove", onMoveRow);
+          window.removeEventListener("mouseup", onUpRow);
+        };
+        window.addEventListener("mousemove", onMoveRow);
+        window.addEventListener("mouseup", onUpRow);
         return;
       }
 
@@ -1099,6 +1152,7 @@ export function WordApp() {
 
                 {/* Tờ giấy soạn thảo */}
                 <div
+                  ref={pageRef}
                   style={{
                     width: viewMode === "web" ? "100%" : pageWidthPx,
                     maxWidth: viewMode === "web" ? 1160 : undefined,
@@ -1172,6 +1226,13 @@ export function WordApp() {
                   >
                     <EditorContent editor={editor} />
                   </div>
+
+                  {/* Overlay chọn bảng chuẩn Word 2024 (nút 4 chiều chọn bảng, chọn cột, chọn hàng, góc trái dưới chọn ô) */}
+                  <TableSelectionOverlay
+                    editor={editor}
+                    pageRef={pageRef}
+                    editorWrapRef={editorWrapRef}
+                  />
 
                   {/* Chân trang (Footer) & Số trang cuối trang */}
                   {(settings.footer ||
