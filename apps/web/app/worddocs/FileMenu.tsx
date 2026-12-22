@@ -64,8 +64,9 @@ const LABELS = {
     newBlank: "Tài liệu trống",
     browseTemplates: "Duyệt kho mẫu",
     openItem: "Mở",
-    viewAllFiles: "Xem tất cả tệp",
-    openFromDevice: "Mở tệp từ thiết bị này (.docx)",
+    viewAllFiles: "Xem tất cả tệp đã lưu",
+    openFromComputer: "Chọn tệp từ Máy tính (.docx, .md, .html, .txt)",
+    openDocxOnly: "Mở nhanh tài liệu Word (.docx)",
     shareItem: "Chia sẻ",
     shareNow: "Chia sẻ tài liệu",
     copyLink: "Sao chép liên kết tài liệu",
@@ -109,8 +110,9 @@ const LABELS = {
     newBlank: "Blank document",
     browseTemplates: "Browse templates",
     openItem: "Open",
-    viewAllFiles: "View all files",
-    openFromDevice: "Open files from this device (.docx)",
+    viewAllFiles: "View all saved files",
+    openFromComputer: "Open from this PC (.docx, .md, .html, .txt)",
+    openDocxOnly: "Quick open Word (.docx)",
     shareItem: "Share",
     shareNow: "Share",
     copyLink: "Copy link to this document",
@@ -415,20 +417,30 @@ export function FileMenu({
                 {sub === "open" && (
                   <>
                     <MenuRow
+                      icon={Laptop}
+                      iconClass="text-[#185abd]"
+                      label={L.openFromComputer}
+                      onClick={() => {
+                        closeAll();
+                        onImportDocx();
+                      }}
+                    />
+                    <MenuRow
+                      icon={Upload}
+                      iconClass="text-emerald-600"
+                      label={L.openDocxOnly}
+                      onClick={() => {
+                        closeAll();
+                        onImportDocx();
+                      }}
+                    />
+                    <Divider />
+                    <MenuRow
                       icon={FolderOpen}
                       label={L.viewAllFiles}
                       onClick={() => {
                         closeAll();
                         onOpenBackstage();
-                      }}
-                    />
-                    <MenuRow
-                      icon={Upload}
-                      iconClass="text-[#185abd]"
-                      label={L.openFromDevice}
-                      onClick={() => {
-                        closeAll();
-                        onImportDocx();
                       }}
                     />
                   </>

@@ -12,7 +12,8 @@ import { Citations } from "./Citations";
 import { NavigationPane } from "./NavigationPane";
 import { WordAiCopilot } from "./WordAiCopilot";
 import { FileMenu } from "./FileMenu";
-import { RMenuDivider, RMenuItem, RPopover, WdButton, WdModal } from "./wdUi";
+import { mdToHtml } from "./wordUtils";
+import { RMenuDivider, RMenuItem, RMenuLabel, RPopover, WdButton, WdModal } from "./wdUi";
 import {
   WORD_DICT,
   loadWordLang,
@@ -53,7 +54,9 @@ import {
 } from "./wordTypes";
 import {
   BookOpen,
+  Check,
   ChevronDown,
+  ChevronUp,
   Download,
   FileCode2,
   FileText,
@@ -62,6 +65,7 @@ import {
   Globe,
   Languages,
   ListTree,
+  Maximize2,
   Minimize2,
   Minus,
   Plus,
@@ -127,6 +131,7 @@ export function WordApp() {
   const [showHistory, setShowHistory] = useState(false);
   const [versions, setVersions] = useState<DocVersionSnapshot[]>([]);
   const [embedModalOpen, setEmbedModalOpen] = useState(false);
+  const [showQat, setShowQat] = useState(true);
   const [stats, setStats] = useState({ words: 0, chars: 0 });
   const titleInputRef = useRef<HTMLInputElement>(null);
   const [docRevision, setDocRevision] = useState(0);
@@ -414,11 +419,29 @@ export function WordApp() {
       e.target.value = "";
       if (!file) return;
       try {
-        const arrayBuffer = await file.arrayBuffer();
-        const mammothMod = await import("mammoth");
-        const result = await mammothMod.convertToHtml({ arrayBuffer });
-        const title = file.name.replace(/\.docx$/i, "") || "Tài liệu nhập";
-        const doc = createDocFromHtml(title, result.value || "<p></p>", DEFAULT_SETTINGS);
+        const lower = file.name.toLowerCase();
+        const title = file.name.replace(/\.(docx|html|htm|md|txt)$/i, "") || "Tài liệu nhập";
+        let html = "<p></p>";
+        if (lower.endsWith(".docx")) {
+          const arrayBuffer = await file.arrayBuffer();
+          const mammothMod = await import("mammoth");
+          const result = await mammothMod.convertToHtml({ arrayBuffer });
+          html = result.value || "<p></p>";
+        } else if (lower.endsWith(".html") || lower.endsWith(".htm")) {
+          const raw = await file.text();
+          const bodyMatch = raw.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+          html = bodyMatch ? (bodyMatch[1] ?? raw) : raw;
+        } else if (lower.endsWith(".md")) {
+          const raw = await file.text();
+          html = mdToHtml(raw);
+        } else {
+          const raw = await file.text();
+          html = raw
+            .split(/\r?\n/)
+            .map((line) => `<p>${line.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") || "<br>"}</p>`)
+            .join("");
+        }
+        const doc = createDocFromHtml(title, html, DEFAULT_SETTINGS);
         saveDoc(doc);
         refresh();
         setCurrent(doc);
@@ -428,11 +451,26 @@ export function WordApp() {
         setSaveStatus("saved");
         setView("editor");
       } catch {
-        window.alert("Không thể đọc tệp .docx này. Vui lòng kiểm tra định dạng tệp.");
+        window.alert(
+          lang === "vi"
+            ? "Không thể đọc tệp này. Hỗ trợ các định dạng .docx, .html, .md và .txt."
+            : "Could not read this file. Supported formats: .docx, .html, .md, .txt."
+        );
       }
     },
-    [refresh, syncEditorContent]
+    [lang, refresh, syncEditorContent]
   );
+
+  const toggleFullScreen = useCallback(() => {
+    if (typeof document === "undefined") return;
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => undefined);
+      setUi((u) => ({ ...u, focusMode: true }));
+    } else {
+      document.exitFullscreen?.().catch(() => undefined);
+      setUi((u) => ({ ...u, focusMode: false }));
+    }
+  }, []);
 
   // Phím tắt chuẩn Microsoft Word 2024
   useEffect(() => {
@@ -492,11 +530,11 @@ export function WordApp() {
         (ui.focusMode ? "bg-[#1e293b]" : "bg-[#f3f2f1]")
       }
     >
-      {/* Input ẩn để nhập tệp .docx */}
+      {/* Input ẩn để mở tệp từ Máy tính (.docx, .html, .md, .txt) */}
       <input
         ref={fileInputRef}
         type="file"
-        accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        accept=".docx,.html,.htm,.md,.txt,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown,text/html"
         className="hidden"
         onChange={handleDocxFileChange}
       />
@@ -557,40 +595,42 @@ export function WordApp() {
                       ? t.saved
                       : t.unsaved}
                 </button>
-                <div className="ml-0.5 flex items-center gap-0.5">
-                  <button
-                    type="button"
-                    onClick={handleSave}
-                    title={t.saveTip}
-                    className="rounded p-1 text-slate-600 hover:bg-slate-200"
-                  >
-                    <Save className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => editor?.chain().focus().undo().run()}
-                    title={t.undoTip}
-                    className="rounded p-1 text-slate-600 hover:bg-slate-200"
-                  >
-                    <Undo className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => editor?.chain().focus().redo().run()}
-                    title={t.redoTip}
-                    className="rounded p-1 text-slate-600 hover:bg-slate-200"
-                  >
-                    <Redo className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => void handleExport("pdf")}
-                    title={t.printTip}
-                    className="rounded p-1 text-slate-600 hover:bg-slate-200"
-                  >
-                    <Printer className="h-4 w-4" />
-                  </button>
-                </div>
+                {showQat && (
+                  <div className="ml-0.5 flex items-center gap-0.5">
+                    <button
+                      type="button"
+                      onClick={handleSave}
+                      title={t.saveTip}
+                      className="rounded p-1 text-slate-600 hover:bg-slate-200"
+                    >
+                      <Save className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => editor?.chain().focus().undo().run()}
+                      title={t.undoTip}
+                      className="rounded p-1 text-slate-600 hover:bg-slate-200"
+                    >
+                      <Undo className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => editor?.chain().focus().redo().run()}
+                      title={t.redoTip}
+                      className="rounded p-1 text-slate-600 hover:bg-slate-200"
+                    >
+                      <Redo className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleExport("pdf")}
+                      title={t.printTip}
+                      className="rounded p-1 text-slate-600 hover:bg-slate-200"
+                    >
+                      <Printer className="h-4 w-4" />
+                    </button>
+                  </div>
+                )}
                 <input
                   ref={titleInputRef}
                   value={current?.title ?? ""}
@@ -777,11 +817,19 @@ export function WordApp() {
                   <button
                     key={tabId}
                     type="button"
-                    onClick={() => setRibbonTab(tabId)}
+                    onClick={() => {
+                      setRibbonTab(tabId);
+                      if (ui.ribbonCollapsed) {
+                        setUi((u) => ({ ...u, ribbonCollapsed: false }));
+                      }
+                    }}
+                    onDoubleClick={() =>
+                      setUi((u) => ({ ...u, ribbonCollapsed: !u.ribbonCollapsed }))
+                    }
                     aria-current={ribbonTab === tabId ? "page" : undefined}
                     className={
                       "whitespace-nowrap px-1 py-1 " +
-                      (ribbonTab === tabId
+                      (ribbonTab === tabId && !ui.ribbonCollapsed
                         ? "border-b-2 border-[#185abd] font-semibold text-[#185abd]"
                         : "text-slate-700 hover:bg-slate-200")
                     }
@@ -789,73 +837,159 @@ export function WordApp() {
                     {t.tabs[tabId]}
                   </button>
                 ))}
+
+                {/* Nút rút gọn / thả xuống Ribbon chuẩn Microsoft Word 2024 */}
+                <div className="ml-auto flex shrink-0 items-center pl-2">
+                  <RPopover
+                    width={250}
+                    trigger={(_open, toggle) => (
+                      <button
+                        type="button"
+                        onClick={toggle}
+                        title={
+                          ui.ribbonCollapsed
+                            ? lang === "vi"
+                              ? "Mở rộng thanh Ribbon"
+                              : "Expand Ribbon"
+                            : lang === "vi"
+                              ? "Tùy chọn hiển thị / Rút gọn Ribbon"
+                              : "Ribbon Display Options"
+                        }
+                        className="flex h-6 w-6 items-center justify-center rounded text-slate-600 hover:bg-slate-200"
+                      >
+                        {ui.ribbonCollapsed ? (
+                          <ChevronDown className="h-4 w-4" />
+                        ) : (
+                          <ChevronUp className="h-4 w-4" />
+                        )}
+                      </button>
+                    )}
+                  >
+                    {(close) => (
+                      <>
+                        <RMenuLabel>
+                          {lang === "vi" ? "Hiển thị thanh Ribbon" : "Show Ribbon"}
+                        </RMenuLabel>
+                        <RMenuItem
+                          icon={Maximize2}
+                          label={
+                            lang === "vi" ? "Chế độ toàn màn hình" : "Full-screen mode"
+                          }
+                          active={ui.focusMode}
+                          onClick={() => {
+                            close();
+                            toggleFullScreen();
+                          }}
+                        />
+                        <RMenuItem
+                          icon={ui.ribbonCollapsed ? Check : undefined}
+                          label={
+                            lang === "vi" ? "Chỉ hiển thị thẻ Tab" : "Show tabs only"
+                          }
+                          active={ui.ribbonCollapsed}
+                          onClick={() => {
+                            setUi((u) => ({ ...u, ribbonCollapsed: true }));
+                            close();
+                          }}
+                        />
+                        <RMenuItem
+                          icon={!ui.ribbonCollapsed ? Check : undefined}
+                          label={
+                            lang === "vi" ? "Luôn hiển thị Ribbon" : "Always show Ribbon"
+                          }
+                          active={!ui.ribbonCollapsed}
+                          onClick={() => {
+                            setUi((u) => ({ ...u, ribbonCollapsed: false }));
+                            close();
+                          }}
+                        />
+                        <RMenuDivider />
+                        <RMenuItem
+                          icon={showQat ? Check : undefined}
+                          label={
+                            lang === "vi"
+                              ? "Hiển thị Thanh công cụ truy cập nhanh"
+                              : "Show Quick Access Toolbar"
+                          }
+                          active={showQat}
+                          onClick={() => {
+                            setShowQat((v) => !v);
+                            close();
+                          }}
+                        />
+                      </>
+                    )}
+                  </RPopover>
+                </div>
               </div>
 
-              <div
-                className={
-                  "mx-2 mb-2 min-h-[106px] shrink-0 overflow-x-auto overflow-y-hidden rounded-lg border border-[#e5e5e5] bg-white px-2.5 py-1 shadow-sm " +
-                  styles.ribbonScroll
-                }
-              >
-                <WordRibbon
-                  tab={ribbonTab}
-                  editor={editor}
-                  settings={settings}
-                  updateSettings={updateSettings}
-                  viewMode={viewMode}
-                  onSetViewMode={(mode) => setUi((u) => ({ ...u, viewMode: mode }))}
-                  zoom={zoom}
-                  onZoom={(delta) =>
-                    setUi((u) => ({
-                      ...u,
-                      zoom: Math.min(250, Math.max(50, (u.zoom ?? 100) + delta)),
-                    }))
+              {!ui.ribbonCollapsed && (
+                <div
+                  className={
+                    "relative mx-2 mb-2 min-h-[106px] shrink-0 overflow-x-auto overflow-y-hidden rounded-lg border border-[#e5e5e5] bg-white px-2.5 py-1 shadow-sm " +
+                    styles.ribbonScroll
                   }
-                  onResetZoom={() => setUi((u) => ({ ...u, zoom: 100 }))}
-                  showRuler={ui.showRuler}
-                  onToggleRuler={() => setUi((u) => ({ ...u, showRuler: !u.showRuler }))}
-                  showGrid={ui.showGrid}
-                  onToggleGrid={() => setUi((u) => ({ ...u, showGrid: !u.showGrid }))}
-                  showNav={ui.showNav}
-                  onToggleNav={() => setUi((u) => ({ ...u, showNav: !u.showNav }))}
-                  focusMode={ui.focusMode}
-                  onToggleFocus={() => setUi((u) => ({ ...u, focusMode: !u.focusMode }))}
-                  aiOpen={ui.aiOpen}
-                  onToggleAi={() => setUi((u) => ({ ...u, aiOpen: !u.aiOpen }))}
-                  spellcheck={ui.spellcheck}
-                  readOnly={ui.readOnly}
-                  onToggleSpellcheck={() =>
-                    setUi((u) => ({ ...u, spellcheck: !u.spellcheck }))
-                  }
-                  onToggleLang={toggleLang}
-                  onFind={() => setFindOpen((v) => !v)}
-                  onWordCount={() =>
-                    window.alert(
-                      `Thống kê văn bản:\n• Số từ: ${stats.words}\n• Số ký tự: ${stats.chars}\n• Khổ giấy: ${settings.page.size} (${settings.page.landscape ? t.landscape : t.portrait})`
-                    )
-                  }
-                  onInsertFootnote={() =>
-                    editor?.chain().focus().insertContent("<sup>[1]</sup>").run()
-                  }
-                  onInsertComment={() =>
-                    editor
-                      ?.chain()
-                      .focus()
-                      .insertContent("<mark>[Ghi chú: ...]</mark> ")
-                      .run()
-                  }
-                  onSetReadOnly={(v) => {
-                    editor?.setEditable(!v);
-                    setUi((u) => ({ ...u, readOnly: v }));
-                  }}
-                  onMailMerge={() => setShowMerge(true)}
-                  onCitations={() => setShowCitations(true)}
-                  onShowShortcuts={() => setShowShortcuts(true)}
-                  onExport={(fmt) => void handleExport(fmt)}
-                  onBackstage={() => setView("backstage")}
-                  t={t}
-                />
-              </div>
+                >
+                  <WordRibbon
+                    tab={ribbonTab}
+                    editor={editor}
+                    settings={settings}
+                    updateSettings={updateSettings}
+                    viewMode={viewMode}
+                    onSetViewMode={(mode) => setUi((u) => ({ ...u, viewMode: mode }))}
+                    zoom={zoom}
+                    onZoom={(delta) =>
+                      setUi((u) => ({
+                        ...u,
+                        zoom: Math.min(250, Math.max(50, (u.zoom ?? 100) + delta)),
+                      }))
+                    }
+                    onResetZoom={() => setUi((u) => ({ ...u, zoom: 100 }))}
+                    showRuler={ui.showRuler}
+                    onToggleRuler={() => setUi((u) => ({ ...u, showRuler: !u.showRuler }))}
+                    showGrid={ui.showGrid}
+                    onToggleGrid={() => setUi((u) => ({ ...u, showGrid: !u.showGrid }))}
+                    showNav={ui.showNav}
+                    onToggleNav={() => setUi((u) => ({ ...u, showNav: !u.showNav }))}
+                    focusMode={ui.focusMode}
+                    onToggleFocus={() => setUi((u) => ({ ...u, focusMode: !u.focusMode }))}
+                    aiOpen={ui.aiOpen}
+                    onToggleAi={() => setUi((u) => ({ ...u, aiOpen: !u.aiOpen }))}
+                    spellcheck={ui.spellcheck}
+                    readOnly={ui.readOnly}
+                    onToggleSpellcheck={() =>
+                      setUi((u) => ({ ...u, spellcheck: !u.spellcheck }))
+                    }
+                    onToggleLang={toggleLang}
+                    onFind={() => setFindOpen((v) => !v)}
+                    onWordCount={() =>
+                      window.alert(
+                        `Thống kê văn bản:\n• Số từ: ${stats.words}\n• Số ký tự: ${stats.chars}\n• Khổ giấy: ${settings.page.size} (${settings.page.landscape ? t.landscape : t.portrait})`
+                      )
+                    }
+                    onInsertFootnote={() =>
+                      editor?.chain().focus().insertContent("<sup>[1]</sup>").run()
+                    }
+                    onInsertComment={() =>
+                      editor
+                        ?.chain()
+                        .focus()
+                        .insertContent("<mark>[Ghi chú: ...]</mark> ")
+                        .run()
+                    }
+                    onSetReadOnly={(v) => {
+                      editor?.setEditable(!v);
+                      setUi((u) => ({ ...u, readOnly: v }));
+                    }}
+                    onMailMerge={() => setShowMerge(true)}
+                    onCitations={() => setShowCitations(true)}
+                    onShowShortcuts={() => setShowShortcuts(true)}
+                    onExport={(fmt) => void handleExport(fmt)}
+                    onBackstage={() => setView("backstage")}
+                    t={t}
+                  />
+                </div>
+              )}
             </>
           )}
 
