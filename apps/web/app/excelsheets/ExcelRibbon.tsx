@@ -64,7 +64,8 @@ import {
   RSelect,
   RSmall,
 } from "../worddocs/wdUi";
-import { WORD_FONTS } from "../worddocs/wordTypes";
+import { FontPicker } from "../worddocs/FontPicker";
+import { WORD_DICT } from "../worddocs/wordI18n";
 import type {
   CellStyle,
   ExcelLang,
@@ -206,8 +207,7 @@ export function ExcelRibbon(props: ExcelRibbonProps) {
 
   const isVi = lang === "vi";
   const fontSize = activeStyle.fontSize ?? 11;
-  const fontLabel =
-    WORD_FONTS.find((f) => f.css === activeStyle.fontFamily)?.label ?? "Calibri";
+  const wordDict = WORD_DICT[lang];
 
   /* ---------------- TAB 2: CHÈN (INSERT) ---------------- */
   if (tab === "insert") {
@@ -767,19 +767,14 @@ export function ExcelRibbon(props: ExcelRibbonProps) {
         </RCol>
       </RGroup>
 
-      {/* 2. Phông chữ (Font) */}
+      {/* 2. Phông chữ (Font) — Kho Office + 52+ Font Tiếng Việt & Thư pháp Việt hóa */}
       <RGroup label={isVi ? "Phông chữ" : "Font"}>
         <div className="flex flex-col justify-center gap-1.5">
           <RRow className="gap-1">
-            <RSelect
-              value={fontLabel}
-              onChange={(v) => {
-                const found = WORD_FONTS.find((f) => f.label === v);
-                if (found) onPatchStyle({ fontFamily: found.css });
-              }}
-              options={WORD_FONTS.map((f) => ({ value: f.label, label: f.label }))}
-              width={120}
-              title={isVi ? "Phông chữ" : "Font"}
+            <FontPicker
+              currentCss={activeStyle.fontFamily ?? ""}
+              onSelect={(css) => onPatchStyle({ fontFamily: css })}
+              t={wordDict}
             />
             <RSelect
               value={String(fontSize)}

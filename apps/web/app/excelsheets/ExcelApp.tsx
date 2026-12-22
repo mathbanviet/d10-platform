@@ -52,6 +52,7 @@ import {
 } from "./excelStorage";
 import { ExcelBackstage } from "./ExcelBackstage";
 import { ExcelRibbon } from "./ExcelRibbon";
+import { ensureVietFontLoaded } from "../design-studio/vietFonts";
 import {
   ChartModal,
   FormulaAuditModal,
@@ -1624,6 +1625,19 @@ export function ExcelApp() {
     window.addEventListener("mouseup", onUp);
     return () => window.removeEventListener("mouseup", onUp);
   }, [applyAutoFill]);
+
+  // Tự động nạp các phông chữ Việt hóa đang dùng trong trang tính hiện tại
+  useEffect(() => {
+    if (!activeSheet) return;
+    const seen = new Set<string>();
+    Object.values(activeSheet.cells).forEach((cell) => {
+      const ff = cell.style?.fontFamily;
+      if (ff && !seen.has(ff)) {
+        seen.add(ff);
+        void ensureVietFontLoaded(ff);
+      }
+    });
+  }, [activeSheet]);
 
   // Tự động focus vào lưới bảng tính ngay khi mở sổ tính mới hoặc chuyển Sheet
   useEffect(() => {
