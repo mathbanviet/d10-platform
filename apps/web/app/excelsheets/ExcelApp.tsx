@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   Check,
   ChevronDown,
@@ -33,12 +34,14 @@ import {
   type WorkbookMeta,
 } from "./excelTypes";
 import {
+  EXCEL_FUNCTION_CATALOG,
   evaluateCell,
   extractPrecedents,
   findDependents,
   formatCellValue,
   isExcelError,
   parseCellRef,
+  type ExcelFuncDoc,
 } from "./excelFormula";
 import {
   createBlankSheet,
@@ -132,8 +135,12 @@ export function ExcelApp() {
   const draggingRef = useRef(false);
   const gridRef = useRef<HTMLDivElement>(null);
   const inlineInputRef = useRef<HTMLInputElement>(null);
+  const formulaBarInputRef = useRef<HTMLInputElement>(null);
   const editModeRef = useRef<"type" | "edit">("type");
   const skipNextBlurRef = useRef(false);
+  const [acIndex, setAcIndex] = useState(0);
+  const [acDismissed, setAcDismissed] = useState(false);
+  const [acPos, setAcPos] = useState<{ left: number; top: number } | null>(null);
   const formulaPickRef = useRef<{
     dragging: boolean;
     startR: number;
@@ -779,9 +786,97 @@ export function ExcelApp() {
     [activeSheet, sel.c1, sel.r1]
   );
 
+  // Gợi ý hàm tự động (Formula AutoComplete chuẩn Excel 2024 khi gõ =SU...)
+  const acToken = useMemo(() => {
+    if (!editing || acDismissed || !draftValue.trim().startsWith("=")) return null;
+    const m = draftValue.match(/(?:^|[=+\-*/^(,;&<>]\s*)([A-Za-z][A-Za-z0-9.]*)$/);
+    if (!m || !m[1]) return null;
+    return m[1].toUpperCase();
+  }, [acDismissed, draftValue, editing]);
+
+  const acSuggestions: ExcelFuncDoc[] = useMemo(() => {
+    if (!acToken) return [];
+    return EXCEL_FUNCTION_CATALOG.filter((f) => f.name.startsWith(acToken)).slice(
+      0,
+      12
+    );
+  }, [acToken]);
+
+  const safeAcIndex =
+    acSuggestions.length > 0 ? Math.min(acIndex, acSuggestions.length - 1) : 0;
+
+  useEffect(() => {
+    setAcIndex(0);
+    setAcDismissed(false);
+  }, [acToken]);
+
+  useEffect(() => {
+    if (acSuggestions.length === 0) {
+      setAcPos(null);
+      return;
+    }
+    const anchor =
+      document.activeElement === formulaBarInputRef.current
+        ? formulaBarInputRef.current
+        : inlineInputRef.current ?? formulaBarInputRef.current;
+    if (!anchor) return;
+    const rect = anchor.getBoundingClientRect();
+    setAcPos({
+      left: Math.max(8, Math.min(rect.left, window.innerWidth - 420)),
+      top: Math.min(rect.bottom + 2, window.innerHeight - 260),
+    });
+  }, [acSuggestions.length, sel.c1, sel.r1, draftValue]);
+
+  const applyAutocomplete = useCallback(
+    (fnName: string) => {
+      if (!acToken) return;
+      const nextDraft =
+        draftValue.slice(0, draftValue.length - acToken.length) + `${fnName}(`;
+      setDraftValue(nextDraft);
+      setAcDismissed(true);
+      requestAnimationFrame(() => {
+        const targetInput =
+          document.activeElement === formulaBarInputRef.current
+            ? formulaBarInputRef.current
+            : inlineInputRef.current ?? formulaBarInputRef.current;
+        if (targetInput) {
+          targetInput.focus();
+          const len = targetInput.value.length;
+          targetInput.setSelectionRange(len, len);
+        }
+      });
+    },
+    [acToken, draftValue]
+  );
+
   const handleGridKeyDown = (e: React.KeyboardEvent) => {
     if (!activeSheet) return;
     if (editing) {
+      // Điều hướng danh sách gợi ý hàm (Formula AutoComplete)
+      if (acSuggestions.length > 0) {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          setAcIndex((i) => (i + 1) % acSuggestions.length);
+          return;
+        }
+        if (e.key === "ArrowUp") {
+          e.preventDefault();
+          setAcIndex((i) => (i - 1 + acSuggestions.length) % acSuggestions.length);
+          return;
+        }
+        if (e.key === "Tab") {
+          e.preventDefault();
+          const picked = acSuggestions[safeAcIndex];
+          if (picked) applyAutocomplete(picked.name);
+          return;
+        }
+        if (e.key === "Escape") {
+          e.preventDefault();
+          setAcDismissed(true);
+          return;
+        }
+      }
+
       if (e.key === "Enter") {
         e.preventDefault();
         skipNextBlurRef.current = true;
@@ -1217,13 +1312,42 @@ export function ExcelApp() {
                 </button>
               </div>
               <input
+                ref={formulaBarInputRef}
                 value={draftValue}
                 readOnly={readOnly}
                 onFocus={() => {
                   if (!readOnly) setEditing(true);
                 }}
-                onChange={(e) => setDraftValue(e.target.value)}
+                onChange={(e) => {
+                  setAcDismissed(false);
+                  setDraftValue(e.target.value);
+                }}
                 onKeyDown={(e) => {
+                  if (acSuggestions.length > 0) {
+                    if (e.key === "ArrowDown") {
+                      e.preventDefault();
+                      setAcIndex((i) => (i + 1) % acSuggestions.length);
+                      return;
+                    }
+                    if (e.key === "ArrowUp") {
+                      e.preventDefault();
+                      setAcIndex(
+                        (i) => (i - 1 + acSuggestions.length) % acSuggestions.length
+                      );
+                      return;
+                    }
+                    if (e.key === "Tab") {
+                      e.preventDefault();
+                      const picked = acSuggestions[safeAcIndex];
+                      if (picked) applyAutocomplete(picked.name);
+                      return;
+                    }
+                    if (e.key === "Escape") {
+                      e.preventDefault();
+                      setAcDismissed(true);
+                      return;
+                    }
+                  }
                   if (e.key === "Enter") {
                     e.preventDefault();
                     commitDraft(draftValue);
@@ -1514,7 +1638,10 @@ export function ExcelApp() {
                                   const len = e.currentTarget.value.length;
                                   e.currentTarget.setSelectionRange(len, len);
                                 }}
-                                onChange={(e) => setDraftValue(e.target.value)}
+                                onChange={(e) => {
+                                  setAcDismissed(false);
+                                  setDraftValue(e.target.value);
+                                }}
                                 onBlur={() => {
                                   if (skipNextBlurRef.current) {
                                     skipNextBlurRef.current = false;
@@ -1839,6 +1966,69 @@ export function ExcelApp() {
           {showShortcuts && (
             <ShortcutsModal onClose={() => setShowShortcuts(false)} />
           )}
+
+          {/* 8. Menu gợi ý hàm tự động chuẩn Excel 2024 (Formula AutoComplete) */}
+          {acSuggestions.length > 0 &&
+            acPos &&
+            typeof document !== "undefined" &&
+            createPortal(
+              <div
+                style={{
+                  position: "fixed",
+                  left: acPos.left,
+                  top: acPos.top,
+                  zIndex: 9200,
+                }}
+                onMouseDown={(e) => e.preventDefault()}
+                className="flex items-start gap-1.5 font-sans"
+              >
+                <div className="max-h-60 w-48 overflow-y-auto rounded border border-slate-400 bg-white py-0.5 shadow-lg">
+                  {acSuggestions.map((fn, idx) => {
+                    const active = idx === safeAcIndex;
+                    return (
+                      <button
+                        key={fn.name}
+                        type="button"
+                        onMouseEnter={() => setAcIndex(idx)}
+                        onClick={() => applyAutocomplete(fn.name)}
+                        className={
+                          "flex w-full items-center gap-2 px-2 py-1 text-left text-[12px] cursor-pointer " +
+                          (active
+                            ? "bg-[#2563eb] font-semibold text-white"
+                            : "text-slate-800 hover:bg-slate-100")
+                        }
+                      >
+                        <span
+                          className={
+                            "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border font-serif text-[10px] italic " +
+                            (active
+                              ? "border-white/80 text-white"
+                              : "border-slate-400 text-slate-600")
+                          }
+                        >
+                          fx
+                        </span>
+                        <span className="truncate font-mono">{fn.name}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                {acSuggestions[safeAcIndex] && (
+                  <div className="max-w-[260px] rounded border border-slate-300 bg-[#f8fafc] px-2.5 py-1.5 text-[11.5px] text-slate-700 shadow-md">
+                    <div className="font-mono text-[11px] font-bold text-[#107c41]">
+                      {acSuggestions[safeAcIndex]!.syntax}
+                    </div>
+                    <div className="mt-0.5 leading-snug">
+                      {acSuggestions[safeAcIndex]!.desc}
+                    </div>
+                    <div className="mt-1 text-[10px] text-slate-400">
+                      Nhấn Tab hoặc bấm chuột để chèn
+                    </div>
+                  </div>
+                )}
+              </div>,
+              document.body
+            )}
         </>
       )}
     </div>
