@@ -130,6 +130,9 @@ export function ExcelApp() {
   const undoStackRef = useRef<Record<string, SheetCell>[]>([]);
   const redoStackRef = useRef<Record<string, SheetCell>[]>([]);
   const draggingRef = useRef(false);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const editModeRef = useRef<"type" | "edit">("type");
+  const skipNextBlurRef = useRef(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -745,21 +748,54 @@ export function ExcelApp() {
   }, [activeSheet, maxC, maxR, minC, minR]);
 
   // Phím tắt điều hướng & chỉnh sửa lưới bảng tính
+  const moveSelection = useCallback(
+    (dr: number, dc: number) => {
+      if (!activeSheet) return;
+      const nr = Math.max(0, Math.min(activeSheet.rows - 1, sel.r1 + dr));
+      const nc = Math.max(0, Math.min(activeSheet.cols - 1, sel.c1 + dc));
+      setSel({ r1: nr, c1: nc, r2: nr, c2: nc });
+      requestAnimationFrame(() => gridRef.current?.focus());
+    },
+    [activeSheet, sel.c1, sel.r1]
+  );
+
   const handleGridKeyDown = (e: React.KeyboardEvent) => {
     if (!activeSheet) return;
     if (editing) {
       if (e.key === "Enter") {
         e.preventDefault();
+        skipNextBlurRef.current = true;
         commitDraft(draftValue);
-        setSel((s) => ({
-          r1: Math.min(activeSheet.rows - 1, s.r1 + 1),
-          c1: s.c1,
-          r2: Math.min(activeSheet.rows - 1, s.r1 + 1),
-          c2: s.c1,
-        }));
+        moveSelection(e.shiftKey ? -1 : 1, 0);
+      } else if (e.key === "Tab") {
+        e.preventDefault();
+        skipNextBlurRef.current = true;
+        commitDraft(draftValue);
+        moveSelection(0, e.shiftKey ? -1 : 1);
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        skipNextBlurRef.current = true;
+        commitDraft(draftValue);
+        moveSelection(1, 0);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        skipNextBlurRef.current = true;
+        commitDraft(draftValue);
+        moveSelection(-1, 0);
+      } else if (
+        (e.key === "ArrowRight" || e.key === "ArrowLeft") &&
+        editModeRef.current === "type"
+      ) {
+        e.preventDefault();
+        skipNextBlurRef.current = true;
+        commitDraft(draftValue);
+        moveSelection(0, e.key === "ArrowRight" ? 1 : -1);
       } else if (e.key === "Escape") {
+        e.preventDefault();
+        skipNextBlurRef.current = true;
         setEditing(false);
         setDraftValue(activeCell?.raw ?? "");
+        requestAnimationFrame(() => gridRef.current?.focus());
       }
       return;
     }
@@ -793,31 +829,32 @@ export function ExcelApp() {
 
     if (e.key === "ArrowDown" || e.key === "Enter") {
       e.preventDefault();
-      const nr = Math.min(activeSheet.rows - 1, sel.r1 + 1);
-      setSel({ r1: nr, c1: sel.c1, r2: nr, c2: sel.c1 });
+      moveSelection(e.key === "Enter" && e.shiftKey ? -1 : 1, 0);
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      const nr = Math.max(0, sel.r1 - 1);
-      setSel({ r1: nr, c1: sel.c1, r2: nr, c2: sel.c1 });
+      moveSelection(-1, 0);
     } else if (e.key === "ArrowRight" || e.key === "Tab") {
       e.preventDefault();
-      const nc = Math.min(activeSheet.cols - 1, sel.c1 + 1);
-      setSel({ r1: sel.r1, c1: nc, r2: sel.r1, c2: nc });
+      moveSelection(0, e.key === "Tab" && e.shiftKey ? -1 : 1);
     } else if (e.key === "ArrowLeft") {
       e.preventDefault();
-      const nc = Math.max(0, sel.c1 - 1);
-      setSel({ r1: sel.r1, c1: nc, r2: sel.r1, c2: nc });
+      moveSelection(0, -1);
     } else if (e.key === "Delete" || e.key === "Backspace") {
       e.preventDefault();
       handleClearSelection();
     } else if (e.key === "F2") {
       e.preventDefault();
-      if (!readOnly) setEditing(true);
+      if (!readOnly) {
+        editModeRef.current = "edit";
+        setEditing(true);
+      }
     } else if (e.key.length === 1 && !mod && !e.altKey) {
+      e.preventDefault();
       if (readOnly) {
         showToast(isVi ? "Trang tính đang khóa chỉ đọc." : "Sheet is read-only.");
         return;
       }
+      editModeRef.current = "type";
       setEditing(true);
       setDraftValue(e.key);
     }
@@ -1187,6 +1224,7 @@ export function ExcelApp() {
 
           {/* 4. Lưới bảng tính (Spreadsheet Grid) */}
           <div
+            ref={gridRef}
             tabIndex={0}
             onKeyDown={handleGridKeyDown}
             className="relative min-h-0 flex-1 overflow-auto bg-white outline-none"
@@ -1317,10 +1355,14 @@ export function ExcelApp() {
                             onMouseDown={(e) => {
                               if (e.button !== 0) return;
                               if (editing && (sel.r1 !== ri || sel.c1 !== ci)) {
+                                skipNextBlurRef.current = true;
                                 commitDraft(draftValue);
                               }
                               draggingRef.current = true;
                               setSel({ r1: ri, c1: ci, r2: ri, c2: ci });
+                              if (!editing || sel.r1 !== ri || sel.c1 !== ci) {
+                                gridRef.current?.focus();
+                              }
                             }}
                             onMouseEnter={() => {
                               if (!draggingRef.current) return;
@@ -1329,7 +1371,10 @@ export function ExcelApp() {
                             onDoubleClick={() => {
                               setSel({ r1: ri, c1: ci, r2: ri, c2: ci });
                               setDraftValue(cell?.raw ?? "");
-                              if (!readOnly) setEditing(true);
+                              if (!readOnly) {
+                                editModeRef.current = "edit";
+                                setEditing(true);
+                              }
                             }}
                             style={{
                               fontFamily: showFormulas
@@ -1376,8 +1421,18 @@ export function ExcelApp() {
                               <input
                                 autoFocus
                                 value={draftValue}
+                                onFocus={(e) => {
+                                  const len = e.currentTarget.value.length;
+                                  e.currentTarget.setSelectionRange(len, len);
+                                }}
                                 onChange={(e) => setDraftValue(e.target.value)}
-                                onBlur={() => commitDraft(draftValue, ri, ci)}
+                                onBlur={() => {
+                                  if (skipNextBlurRef.current) {
+                                    skipNextBlurRef.current = false;
+                                    return;
+                                  }
+                                  commitDraft(draftValue, ri, ci);
+                                }}
                                 className="h-full w-full bg-white text-[12px] outline-none"
                               />
                             ) : (
