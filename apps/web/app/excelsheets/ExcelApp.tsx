@@ -141,6 +141,8 @@ export function ExcelApp() {
   const [acIndex, setAcIndex] = useState(0);
   const [acDismissed, setAcDismissed] = useState(false);
   const [acPos, setAcPos] = useState<{ left: number; top: number } | null>(null);
+  const [paramHintDismissed, setParamHintDismissed] = useState(false);
+  const [paramHintExpanded, setParamHintExpanded] = useState(true);
   const formulaPickRef = useRef<{
     dragging: boolean;
     startR: number;
@@ -805,13 +807,67 @@ export function ExcelApp() {
   const safeAcIndex =
     acSuggestions.length > 0 ? Math.min(acIndex, acSuggestions.length - 1) : 0;
 
+  // Phân tích hàm đang mở ngoặc (hỗ trợ cả hàm lồng nhau) để hiện ScreenTip & bôi đậm đúng tham số hiện tại
+  const activeFuncHint = useMemo(() => {
+    if (
+      !editing ||
+      paramHintDismissed ||
+      acSuggestions.length > 0 ||
+      !draftValue.trim().startsWith("=")
+    ) {
+      return null;
+    }
+    const expr = draftValue.slice(1);
+    const stack: Array<{ fnName: string | null; argIndex: number }> = [];
+    let inQuotes = false;
+
+    for (let i = 0; i < expr.length; i++) {
+      const ch = expr[i]!;
+      if (ch === '"') {
+        inQuotes = !inQuotes;
+        continue;
+      }
+      if (inQuotes) continue;
+      if (ch === "(") {
+        const before = expr.slice(0, i);
+        const fnMatch = before.match(/([A-Za-z][A-Za-z0-9.]*)\s*$/);
+        stack.push({
+          fnName: fnMatch?.[1] ? fnMatch[1].toUpperCase() : null,
+          argIndex: 0,
+        });
+      } else if (ch === ")" && stack.length > 0) {
+        stack.pop();
+      } else if ((ch === "," || ch === ";") && stack.length > 0) {
+        stack[stack.length - 1]!.argIndex++;
+      }
+    }
+
+    for (let i = stack.length - 1; i >= 0; i--) {
+      const top = stack[i]!;
+      if (!top.fnName) continue;
+      const doc = EXCEL_FUNCTION_CATALOG.find((f) => f.name === top.fnName);
+      if (!doc) continue;
+      const innerMatch = doc.syntax.match(/\((.*)\)/);
+      const inner = innerMatch?.[1]?.trim() ?? "";
+      const params = inner
+        ? inner.split(",").map((p) => p.trim())
+        : [];
+      return { doc, params, argIndex: top.argIndex };
+    }
+    return null;
+  }, [acSuggestions.length, draftValue, editing, paramHintDismissed]);
+
   useEffect(() => {
     setAcIndex(0);
     setAcDismissed(false);
   }, [acToken]);
 
   useEffect(() => {
-    if (acSuggestions.length === 0) {
+    if (!editing) setParamHintDismissed(false);
+  }, [editing, sel.c1, sel.r1]);
+
+  useEffect(() => {
+    if (acSuggestions.length === 0 && !activeFuncHint) {
       setAcPos(null);
       return;
     }
@@ -822,10 +878,10 @@ export function ExcelApp() {
     if (!anchor) return;
     const rect = anchor.getBoundingClientRect();
     setAcPos({
-      left: Math.max(8, Math.min(rect.left, window.innerWidth - 420)),
-      top: Math.min(rect.bottom + 2, window.innerHeight - 260),
+      left: Math.max(8, Math.min(rect.left, window.innerWidth - 440)),
+      top: Math.min(rect.bottom + 3, window.innerHeight - 260),
     });
-  }, [acSuggestions.length, sel.c1, sel.r1, draftValue]);
+  }, [acSuggestions.length, activeFuncHint, sel.c1, sel.r1, draftValue]);
 
   const applyAutocomplete = useCallback(
     (fnName: string) => {
@@ -2105,6 +2161,90 @@ export function ExcelApp() {
                     </div>
                     <div className="mt-1 text-[10px] text-slate-400">
                       Nhấn Tab hoặc bấm chuột để chèn
+                    </div>
+                  </div>
+                )}
+              </div>,
+              document.body
+            )}
+          {/* 9. Hộp hướng dẫn tham số hàm trực tiếp (Function ScreenTip chuẩn Excel / Google Sheets) */}
+          {activeFuncHint &&
+            acPos &&
+            typeof document !== "undefined" &&
+            createPortal(
+              <div
+                style={{
+                  position: "fixed",
+                  left: acPos.left,
+                  top: acPos.top,
+                  zIndex: 9200,
+                }}
+                onMouseDown={(e) => e.preventDefault()}
+                className="max-w-[430px] rounded-md border border-emerald-300 bg-white shadow-lg font-sans"
+              >
+                <div className="flex items-center justify-between gap-2 rounded-t-md bg-emerald-50/90 px-2.5 py-1.5 font-mono text-[12px] text-slate-800">
+                  <div className="flex flex-wrap items-center gap-0.5 leading-snug">
+                    <span className="font-bold text-[#107c41]">
+                      {activeFuncHint.doc.name}
+                    </span>
+                    <span className="text-slate-500">(</span>
+                    {activeFuncHint.params.map((param, idx) => {
+                      const isCurrent =
+                        idx ===
+                        Math.min(
+                          activeFuncHint.argIndex,
+                          Math.max(0, activeFuncHint.params.length - 1)
+                        );
+                      return (
+                        <span key={`${param}-${idx}`} className="inline-flex items-center">
+                          <span
+                            className={
+                              isCurrent
+                                ? "rounded bg-[#107c41] px-1 py-0.5 font-bold text-white"
+                                : "px-0.5 text-slate-700"
+                            }
+                          >
+                            {param}
+                          </span>
+                          {idx < activeFuncHint.params.length - 1 && (
+                            <span className="mr-0.5 text-slate-400">,</span>
+                          )}
+                        </span>
+                      );
+                    })}
+                    <span className="text-slate-500">)</span>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-0.5">
+                    <button
+                      type="button"
+                      onClick={() => setParamHintExpanded((v) => !v)}
+                      title={paramHintExpanded ? "Thu gọn mô tả" : "Xem mô tả"}
+                      className="rounded p-0.5 text-slate-500 hover:bg-emerald-100 cursor-pointer"
+                    >
+                      {paramHintExpanded ? (
+                        <ChevronUp className="h-3.5 w-3.5" />
+                      ) : (
+                        <ChevronDown className="h-3.5 w-3.5" />
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setParamHintDismissed(true)}
+                      title="Đóng gợi ý"
+                      className="rounded p-0.5 text-slate-500 hover:bg-emerald-100 cursor-pointer"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+                {paramHintExpanded && (
+                  <div className="border-t border-emerald-100 px-2.5 py-1.5 text-[11.5px] text-slate-600">
+                    <div>{activeFuncHint.doc.desc}</div>
+                    <div className="mt-1 flex items-center gap-1.5 text-[11px] text-slate-500">
+                      <span>Ví dụ:</span>
+                      <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[#107c41]">
+                        {activeFuncHint.doc.sample}
+                      </code>
                     </div>
                   </div>
                 )}
