@@ -37,8 +37,10 @@ export default function AppChromeGuard({ children }: AppChromeGuardProps) {
   const pathname = usePathname();
   const [hideChrome, setHideChrome] = useState<boolean>(false);
 
-  // Phòng học trực tuyến (/live-class) & huy-Photosop (/design-studio) luôn tràn toàn màn hình (ẩn Header & Footer web)
+  // WordDocs 365 (/worddocs) và phòng học trực tuyến (/live-class) &
+  // huy-Photosop (/design-studio) luôn tràn toàn màn hình (ẩn Header & Footer web)
   const isImmersiveRoute =
+    (pathname?.startsWith("/worddocs") ?? false) ||
     (pathname?.startsWith("/live-class") ?? false) ||
     (pathname?.startsWith("/design-studio") ?? false);
 

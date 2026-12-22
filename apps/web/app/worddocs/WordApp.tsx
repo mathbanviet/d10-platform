@@ -1,0 +1,1016 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEditor, EditorContent } from "@tiptap/react";
+import type { JSONContent } from "@tiptap/core";
+import { buildExtensions } from "./wordEditorSetup";
+import { WordRibbon } from "./WordRibbon";
+import { FindBar } from "./FindBar";
+import { Backstage } from "./Backstage";
+import { MailMerge } from "./MailMerge";
+import { Citations } from "./Citations";
+import { NavigationPane } from "./NavigationPane";
+import { WordAiCopilot } from "./WordAiCopilot";
+import { RMenuDivider, RMenuItem, RPopover, WdButton, WdModal } from "./wdUi";
+import { createDocFromHtml } from "./docFactory";
+import {
+  exportDocx,
+  exportHtml,
+  exportMd,
+  exportTxt,
+  printDocument,
+  type ExportFormat,
+} from "./docExport";
+import { exportOdt } from "./odfExport";
+import { listDocs, loadDoc, saveDoc } from "./docStorage";
+import { saveDraft, loadDraft, clearDraft } from "./sessionRecovery";
+import {
+  DOC_TEMPLATES,
+  DEFAULT_SETTINGS,
+  DEFAULT_UI,
+  DOC_THEMES,
+  pageDimensionsMm,
+  type CitationSource,
+  type DocMeta,
+  type DocSettings,
+  type RibbonTabId,
+  type StoredDoc,
+  type UiState,
+} from "./wordTypes";
+import {
+  BookOpen,
+  ChevronDown,
+  Download,
+  FileCode2,
+  FileText,
+  FileUp,
+  Focus,
+  Globe,
+  ListTree,
+  Minimize2,
+  Minus,
+  Plus,
+  Printer,
+  Redo,
+  Save,
+  Search,
+  Sparkles,
+  Undo,
+} from "lucide-react";
+
+type View = "backstage" | "editor";
+
+const TABS: Array<{ id: RibbonTabId; label: string }> = [
+  { id: "home", label: "Trang chủ" },
+  { id: "insert", label: "Chèn" },
+  { id: "design", label: "Thiết kế" },
+  { id: "layout", label: "Bố cục" },
+  { id: "references", label: "Tham chiếu" },
+  { id: "mailings", label: "Thư tín" },
+  { id: "review", label: "Xem lại" },
+  { id: "view", label: "Xem" },
+  { id: "help", label: "Trợ giúp" },
+];
+
+const SHORTCUTS: Array<{ keys: string; desc: string }> = [
+  { keys: "Ctrl + S", desc: "Lưu tài liệu hiện tại" },
+  { keys: "Ctrl + P", desc: "In tài liệu / Xuất PDF" },
+  { keys: "Ctrl + F / Ctrl + H", desc: "Tìm kiếm & Thay thế trong văn bản" },
+  { keys: "Ctrl + Z / Ctrl + Y", desc: "Hoàn tác / Làm lại thao tác" },
+  { keys: "Ctrl + B / I / U", desc: "Chữ Đậm / Nghiêng / Gạch chân" },
+  { keys: "Ctrl + Enter", desc: "Chèn ngắt trang mới (Page Break)" },
+  { keys: "Esc", desc: "Thoát chế độ Tập trung / Đọc / Đóng hộp thoại" },
+];
+
+const MM_TO_PX = 96 / 25.4;
+
+function countTextStats(text: string): { words: number; chars: number } {
+  const trimmed = text.trim();
+  return {
+    words: trimmed ? trimmed.split(/\s+/).length : 0,
+    chars: text.length,
+  };
+}
+
+export function WordApp() {
+  const [view, setView] = useState<View>("backstage");
+  const [current, setCurrent] = useState<StoredDoc | null>(null);
+  const [docs, setDocs] = useState<DocMeta[]>(() => listDocs());
+  const [json, setJson] = useState<JSONContent>({
+    type: "doc",
+    content: [{ type: "paragraph" }],
+  });
+
+  const [settings, setSettings] = useState<DocSettings>(DEFAULT_SETTINGS);
+  const [sources, setSources] = useState<CitationSource[]>([]);
+  const [ui, setUi] = useState<UiState>(DEFAULT_UI);
+  const [ribbonTab, setRibbonTab] = useState<RibbonTabId>("home");
+  const [findOpen, setFindOpen] = useState(false);
+  const [showMerge, setShowMerge] = useState(false);
+  const [showCitations, setShowCitations] = useState(false);
+  const [showShortcuts, setShowShortcuts] = useState(false);
+  const [stats, setStats] = useState({ words: 0, chars: 0 });
+  const [docRevision, setDocRevision] = useState(0);
+  const [autosave, setAutosave] = useState(true);
+  const [saveStatus, setSaveStatus] = useState<"saved" | "saving" | "dirty">("saved");
+
+  const autosaveRef = useRef(autosave);
+  const currentRef = useRef(current);
+  const settingsRef = useRef(settings);
+  const sourcesRef = useRef(sources);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const draftTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => {
+    autosaveRef.current = autosave;
+  }, [autosave]);
+  useEffect(() => {
+    currentRef.current = current;
+  }, [current]);
+  useEffect(() => {
+    settingsRef.current = settings;
+  }, [settings]);
+  useEffect(() => {
+    sourcesRef.current = sources;
+  }, [sources]);
+
+  const extensions = useMemo(() => buildExtensions(), []);
+
+  const editor = useEditor({
+    extensions,
+    content: json,
+    immediatelyRender: false,
+    onUpdate: ({ editor: ed }) => {
+      const nextJson = ed.getJSON();
+      setJson(nextJson);
+      setStats(countTextStats(ed.getText()));
+      setDocRevision((r) => r + 1);
+      setSaveStatus("dirty");
+
+      const activeDoc = currentRef.current;
+      if (autosaveRef.current && activeDoc) {
+        if (draftTimer.current) clearTimeout(draftTimer.current);
+        setSaveStatus("saving");
+        draftTimer.current = setTimeout(() => {
+          const updated: StoredDoc = {
+            ...activeDoc,
+            json: nextJson,
+            settings: settingsRef.current,
+            sources: sourcesRef.current,
+            updatedAt: Date.now(),
+          };
+          saveDoc(updated);
+          saveDraft({
+            docId: activeDoc.id,
+            title: activeDoc.title,
+            json: nextJson,
+            settings: settingsRef.current,
+            sources: sourcesRef.current,
+            updatedAt: Date.now(),
+          });
+          setSaveStatus("saved");
+        }, 1200);
+      }
+    },
+  });
+
+  useEffect(() => {
+    return () => {
+      if (draftTimer.current) clearTimeout(draftTimer.current);
+    };
+  }, []);
+
+  const syncEditorContent = useCallback(
+    (nextJson: JSONContent) => {
+      setJson(nextJson);
+      if (editor) {
+        editor.commands.setContent(nextJson, { emitUpdate: false });
+        setStats(countTextStats(editor.getText()));
+        setDocRevision((r) => r + 1);
+      }
+    },
+    [editor]
+  );
+
+  // Khôi phục phiên từ bản nháp tự động lưu nếu bản nháp mới hơn bản đã lưu
+  const checkedDraftIdRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!current || checkedDraftIdRef.current === current.id) return;
+    checkedDraftIdRef.current = current.id;
+    const draft = loadDraft(current.id);
+    if (draft && draft.updatedAt > current.updatedAt + 2000) {
+      if (window.confirm(`Khôi phục bản nháp chưa lưu gần nhất cho "${draft.title}"?`)) {
+        syncEditorContent(draft.json);
+        setSettings(draft.settings ?? DEFAULT_SETTINGS);
+        setSources(draft.sources ?? []);
+      }
+      clearDraft(current.id);
+    }
+  }, [current, syncEditorContent]);
+
+  const updateSettings = useCallback((patch: Partial<DocSettings>) => {
+    setSettings((s) => ({
+      ...s,
+      ...patch,
+      page: patch.page ? { ...s.page, ...patch.page } : s.page,
+    }));
+    setSaveStatus("dirty");
+  }, []);
+
+  const refresh = useCallback(() => setDocs(listDocs()), []);
+
+  const handleNew = useCallback(
+    (title: string, templateId?: string) => {
+      const template = DOC_TEMPLATES.find((t) => t.id === templateId);
+      const doc = createDocFromHtml(title, template?.html ?? "<p></p>", DEFAULT_SETTINGS);
+      saveDoc(doc);
+      refresh();
+      setCurrent(doc);
+      setSettings(doc.settings);
+      setSources([]);
+      syncEditorContent(doc.json);
+      setSaveStatus("saved");
+      setView("editor");
+      setTimeout(() => editor?.commands.focus(), 50);
+    },
+    [editor, refresh, syncEditorContent]
+  );
+
+  const handleOpen = useCallback(
+    (id: string) => {
+      const doc = loadDoc(id);
+      if (!doc) return;
+      setCurrent(doc);
+      setSettings(doc.settings ?? DEFAULT_SETTINGS);
+      setSources(doc.sources ?? []);
+      syncEditorContent(doc.json);
+      setSaveStatus("saved");
+      setView("editor");
+      setTimeout(() => editor?.commands.focus(), 50);
+    },
+    [editor, syncEditorContent]
+  );
+
+  const handleSave = useCallback(() => {
+    if (!current) return;
+    const latestJson = editor ? editor.getJSON() : json;
+    const doc: StoredDoc = {
+      ...current,
+      json: latestJson,
+      settings,
+      sources,
+      updatedAt: Date.now(),
+    };
+    saveDoc(doc);
+    clearDraft(current.id);
+    setCurrent(doc);
+    setSaveStatus("saved");
+    refresh();
+  }, [current, editor, json, settings, sources, refresh]);
+
+  const handleExport = useCallback(
+    async (fmt: ExportFormat) => {
+      if (!current) return;
+      const latestJson = editor ? editor.getJSON() : json;
+      try {
+        switch (fmt) {
+          case "docx":
+            await exportDocx(latestJson, current.title);
+            break;
+          case "html":
+            exportHtml(latestJson, current.title);
+            break;
+          case "txt":
+            exportTxt(latestJson, current.title);
+            break;
+          case "md":
+            exportMd(latestJson, current.title);
+            break;
+          case "odt":
+            await exportOdt(latestJson, current.title);
+            break;
+          case "pdf":
+            printDocument();
+            break;
+        }
+      } catch {
+        window.alert("Xuất tài liệu thất bại. Vui lòng thử lại hoặc chọn định dạng khác.");
+      }
+    },
+    [current, editor, json]
+  );
+
+  const handleDocxFileChange = useCallback(
+    async (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
+      e.target.value = "";
+      if (!file) return;
+      try {
+        const arrayBuffer = await file.arrayBuffer();
+        const mammothMod = await import("mammoth");
+        const result = await mammothMod.convertToHtml({ arrayBuffer });
+        const title = file.name.replace(/\.docx$/i, "") || "Tài liệu nhập";
+        const doc = createDocFromHtml(title, result.value || "<p></p>", DEFAULT_SETTINGS);
+        saveDoc(doc);
+        refresh();
+        setCurrent(doc);
+        setSettings(doc.settings);
+        setSources([]);
+        syncEditorContent(doc.json);
+        setSaveStatus("saved");
+        setView("editor");
+      } catch {
+        window.alert("Không thể đọc tệp .docx này. Vui lòng kiểm tra định dạng tệp.");
+      }
+    },
+    [refresh, syncEditorContent]
+  );
+
+  // Phím tắt chuẩn Microsoft Word 2024
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (view !== "editor") return;
+      const mod = e.ctrlKey || e.metaKey;
+      if (mod && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        handleSave();
+      } else if (mod && e.key.toLowerCase() === "p") {
+        e.preventDefault();
+        void handleExport("pdf");
+      } else if (mod && (e.key.toLowerCase() === "f" || e.key.toLowerCase() === "h")) {
+        e.preventDefault();
+        setFindOpen(true);
+      } else if (mod && e.key === "Enter") {
+        e.preventDefault();
+        editor?.chain().focus().insertContent('<div data-page-break="true"></div><p></p>').run();
+      } else if (e.key === "Escape") {
+        if (showShortcuts) {
+          setShowShortcuts(false);
+        } else if (findOpen) {
+          setFindOpen(false);
+        } else if (ui.focusMode) {
+          setUi((u) => ({ ...u, focusMode: false }));
+        } else if (ui.viewMode === "read") {
+          setUi((u) => ({ ...u, viewMode: "print" }));
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [editor, findOpen, handleExport, handleSave, showShortcuts, ui.focusMode, ui.viewMode, view]);
+
+  const zoom = ui.zoom ?? 100;
+  const viewMode = ui.viewMode ?? "print";
+  const activeTheme = useMemo(
+    () => DOC_THEMES.find((t) => t.id === settings.themeId) ?? DOC_THEMES[0]!,
+    [settings.themeId]
+  );
+  const dimsMm = pageDimensionsMm(settings.page);
+  const pageWidthPx = Math.round(dimsMm.w * MM_TO_PX);
+  const pageMinHeightPx = Math.round(dimsMm.h * MM_TO_PX);
+  const rulerCmCount = Math.floor(dimsMm.w / 10);
+
+  const lineHeightValue =
+    settings.paraSpacing === "compact"
+      ? 1.15
+      : settings.paraSpacing === "relaxed"
+        ? 1.7
+        : activeTheme.lineHeight;
+
+  return (
+    <div
+      className={
+        "flex h-screen flex-col overflow-hidden font-sans text-[#242424] " +
+        (ui.focusMode ? "bg-[#1e293b]" : "bg-[#f3f2f1]")
+      }
+    >
+      {/* Input ẩn để nhập tệp .docx */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        className="hidden"
+        onChange={handleDocxFileChange}
+      />
+
+      {view === "backstage" ? (
+        <Backstage
+          docs={docs}
+          hasCurrent={Boolean(current)}
+          currentTitle={current?.title}
+          onNew={handleNew}
+          onOpen={handleOpen}
+          onImportDocx={() => fileInputRef.current?.click()}
+          onSave={handleSave}
+          onExport={(fmt) => void handleExport(fmt)}
+          onClose={() => {
+            if (current) setView("editor");
+          }}
+        />
+      ) : (
+        <>
+          {/* Thanh tiêu đề (ẩn khi Focus Mode) */}
+          {!ui.focusMode && (
+            <header className="flex h-10 shrink-0 items-center gap-2 border-b border-[#e0e0e0] bg-[#f0f4f9] px-3">
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setView("backstage")}
+                  title="Về màn hình Tệp (Backstage)"
+                  className="flex h-6 w-6 items-center justify-center rounded bg-[#185abd] text-sm font-black text-white hover:bg-[#0f4490]"
+                >
+                  W
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAutosave((v) => !v)}
+                  title={autosave ? "Tự động lưu: Đang bật" : "Tự động lưu: Đang tắt"}
+                  className={
+                    "flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium " +
+                    (autosave ? "bg-[#e8f0fa] text-[#185abd]" : "text-slate-500")
+                  }
+                >
+                  <span
+                    className={
+                      "h-2 w-2 rounded-full " +
+                      (autosave
+                        ? saveStatus === "saving"
+                          ? "bg-amber-500 animate-pulse"
+                          : "bg-emerald-500"
+                        : "bg-slate-400")
+                    }
+                  />
+                  {saveStatus === "saving"
+                    ? "Đang lưu..."
+                    : saveStatus === "saved"
+                      ? "Đã lưu"
+                      : "Chưa lưu"}
+                </button>
+                <div className="ml-0.5 flex items-center gap-0.5">
+                  <button
+                    type="button"
+                    onClick={handleSave}
+                    title="Lưu (Ctrl+S)"
+                    className="rounded p-1 text-slate-600 hover:bg-slate-200"
+                  >
+                    <Save className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => editor?.chain().focus().undo().run()}
+                    title="Hoàn tác (Ctrl+Z)"
+                    className="rounded p-1 text-slate-600 hover:bg-slate-200"
+                  >
+                    <Undo className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => editor?.chain().focus().redo().run()}
+                    title="Làm lại (Ctrl+Y)"
+                    className="rounded p-1 text-slate-600 hover:bg-slate-200"
+                  >
+                    <Redo className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleExport("pdf")}
+                    title="In / Xuất PDF (Ctrl+P)"
+                    className="rounded p-1 text-slate-600 hover:bg-slate-200"
+                  >
+                    <Printer className="h-4 w-4" />
+                  </button>
+                </div>
+                <input
+                  value={current?.title ?? ""}
+                  onChange={(e) => {
+                    setCurrent((c) => (c ? { ...c, title: e.target.value } : c));
+                    setSaveStatus("dirty");
+                  }}
+                  className="h-7 w-44 rounded border border-transparent bg-transparent px-2 text-sm font-semibold hover:border-[#b7b7b7] focus:border-[#185abd] focus:bg-white focus:outline-none sm:w-56"
+                  aria-label="Tên tài liệu"
+                />
+              </div>
+
+              <div className="mx-auto hidden min-w-0 max-w-md flex-1 items-center gap-2 rounded-md border border-[#e0e0e0] bg-white px-2.5 py-1 lg:flex">
+                <Search className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                <input
+                  className="min-w-0 flex-1 bg-transparent text-xs outline-none"
+                  placeholder="Tìm kiếm trong văn bản (Ctrl+F)..."
+                  aria-label="Tìm kiếm"
+                  onFocus={() => setFindOpen(true)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") setFindOpen(true);
+                    if (e.key === "Escape") setFindOpen(false);
+                  }}
+                />
+              </div>
+
+              <div className="ml-auto flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setUi((u) => ({ ...u, showNav: !u.showNav }))}
+                  title="Bật/tắt Khung Điều hướng (Mục lục)"
+                  className={
+                    "hidden items-center gap-1 rounded-md border px-2 py-1 text-xs font-medium sm:flex " +
+                    (ui.showNav
+                      ? "border-[#185abd] bg-[#e8f0fa] text-[#185abd]"
+                      : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100")
+                  }
+                >
+                  <ListTree className="h-3.5 w-3.5" />
+                  Mục lục
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  title="Mở tệp Word (.docx) từ máy tính"
+                  className="hidden items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 md:flex"
+                >
+                  <FileUp className="h-3.5 w-3.5 text-[#185abd]" />
+                  Mở .docx
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setUi((u) => ({ ...u, aiOpen: !u.aiOpen }))}
+                  title="Mở Trợ lý AI Copilot"
+                  className={
+                    "flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold transition " +
+                    (ui.aiOpen
+                      ? "bg-violet-600 text-white shadow-sm"
+                      : "bg-violet-50 text-violet-700 border border-violet-200 hover:bg-violet-100")
+                  }
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  AI Copilot
+                </button>
+
+                <RPopover
+                  width={220}
+                  trigger={(_open, toggle) => (
+                    <button
+                      type="button"
+                      onClick={toggle}
+                      className="flex items-center gap-1 rounded-md bg-[#185abd] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#0f4490]"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      Xuất tệp
+                      <ChevronDown className="h-3 w-3" />
+                    </button>
+                  )}
+                >
+                  {(close) => (
+                    <>
+                      <RMenuItem
+                        icon={FileText}
+                        label="Microsoft Word (.docx)"
+                        hint="Tương thích Word 2016–2024 / 365"
+                        onClick={() => {
+                          close();
+                          void handleExport("docx");
+                        }}
+                      />
+                      <RMenuItem
+                        icon={FileText}
+                        label="LibreOffice Writer (.odt)"
+                        hint="Chuẩn OpenDocument"
+                        onClick={() => {
+                          close();
+                          void handleExport("odt");
+                        }}
+                      />
+                      <RMenuItem
+                        icon={Printer}
+                        label="In / Xuất PDF (Ctrl+P)"
+                        hint="Giữ nguyên bố cục trang"
+                        onClick={() => {
+                          close();
+                          void handleExport("pdf");
+                        }}
+                      />
+                      <RMenuDivider />
+                      <RMenuItem
+                        icon={FileCode2}
+                        label="Trang Web (.html)"
+                        onClick={() => {
+                          close();
+                          void handleExport("html");
+                        }}
+                      />
+                      <RMenuItem
+                        icon={FileCode2}
+                        label="Markdown (.md)"
+                        onClick={() => {
+                          close();
+                          void handleExport("md");
+                        }}
+                      />
+                      <RMenuItem
+                        icon={FileText}
+                        label="Văn bản thuần (.txt)"
+                        onClick={() => {
+                          close();
+                          void handleExport("txt");
+                        }}
+                      />
+                    </>
+                  )}
+                </RPopover>
+              </div>
+            </header>
+          )}
+
+          {/* Thanh tab & Ribbon (ẩn khi Focus Mode hoặc Read Mode) */}
+          {!ui.focusMode && viewMode !== "read" && (
+            <>
+              <div className="flex h-9 shrink-0 items-center gap-4 overflow-x-auto border-b border-[#e0e0e0] bg-[#f0f4f9] px-4 text-sm">
+                <button
+                  type="button"
+                  onClick={() => setView("backstage")}
+                  className="whitespace-nowrap rounded px-2 py-0.5 font-medium text-[#185abd] hover:bg-[#e1e9f4]"
+                >
+                  Tệp (File)
+                </button>
+                {TABS.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setRibbonTab(t.id)}
+                    aria-current={ribbonTab === t.id ? "page" : undefined}
+                    className={
+                      "whitespace-nowrap px-1 py-1 " +
+                      (ribbonTab === t.id
+                        ? "border-b-2 border-[#185abd] font-semibold text-[#185abd]"
+                        : "text-slate-700 hover:bg-slate-200")
+                    }
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="mx-2 mb-2 h-[96px] shrink-0 rounded-lg border border-[#e5e5e5] bg-white px-2.5 py-1 shadow-sm">
+                <WordRibbon
+                  tab={ribbonTab}
+                  editor={editor}
+                  settings={settings}
+                  updateSettings={updateSettings}
+                  viewMode={viewMode}
+                  onSetViewMode={(mode) => setUi((u) => ({ ...u, viewMode: mode }))}
+                  zoom={zoom}
+                  onZoom={(delta) =>
+                    setUi((u) => ({
+                      ...u,
+                      zoom: Math.min(250, Math.max(50, (u.zoom ?? 100) + delta)),
+                    }))
+                  }
+                  onResetZoom={() => setUi((u) => ({ ...u, zoom: 100 }))}
+                  showRuler={ui.showRuler}
+                  onToggleRuler={() => setUi((u) => ({ ...u, showRuler: !u.showRuler }))}
+                  showGrid={ui.showGrid}
+                  onToggleGrid={() => setUi((u) => ({ ...u, showGrid: !u.showGrid }))}
+                  showNav={ui.showNav}
+                  onToggleNav={() => setUi((u) => ({ ...u, showNav: !u.showNav }))}
+                  focusMode={ui.focusMode}
+                  onToggleFocus={() => setUi((u) => ({ ...u, focusMode: !u.focusMode }))}
+                  aiOpen={ui.aiOpen}
+                  onToggleAi={() => setUi((u) => ({ ...u, aiOpen: !u.aiOpen }))}
+                  onFind={() => setFindOpen((v) => !v)}
+                  onWordCount={() =>
+                    window.alert(
+                      `Thống kê văn bản:\n• Số từ: ${stats.words}\n• Số ký tự: ${stats.chars}\n• Khổ giấy: ${settings.page.size} (${settings.page.landscape ? "Ngang" : "Dọc"})`
+                    )
+                  }
+                  onInsertFootnote={() =>
+                    editor?.chain().focus().insertContent("<sup>[1]</sup>").run()
+                  }
+                  onInsertComment={() =>
+                    editor
+                      ?.chain()
+                      .focus()
+                      .insertContent('<mark>[Ghi chú: ...]</mark> ')
+                      .run()
+                  }
+                  onSetReadOnly={(v) => {
+                    editor?.setEditable(!v);
+                    setUi((u) => ({ ...u, readOnly: v }));
+                  }}
+                  onMailMerge={() => setShowMerge(true)}
+                  onCitations={() => setShowCitations(true)}
+                  onShowShortcuts={() => setShowShortcuts(true)}
+                  onExport={(fmt) => void handleExport(fmt)}
+                  onBackstage={() => setView("backstage")}
+                />
+              </div>
+            </>
+          )}
+
+          {/* Thanh nổi thoát Focus Mode / Read Mode */}
+          {(ui.focusMode || viewMode === "read") && (
+            <div className="flex shrink-0 items-center justify-between bg-slate-800/90 px-4 py-1.5 text-xs text-white">
+              <span>
+                {ui.focusMode
+                  ? "Đang ở Chế độ Tập trung (Focus Mode)"
+                  : "Đang ở Chế độ Đọc (Read Mode)"}
+              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  setUi((u) => ({ ...u, focusMode: false, viewMode: "print" }))
+                }
+                className="flex items-center gap-1 rounded bg-white/15 px-2.5 py-1 hover:bg-white/25"
+              >
+                <Minimize2 className="h-3.5 w-3.5" />
+                Thoát (Esc)
+              </button>
+            </div>
+          )}
+
+          {/* Vùng làm việc trung tâm: Navigation Pane + Trang soạn thảo + AI Copilot */}
+          <div className="flex min-h-0 flex-1 overflow-hidden">
+            {ui.showNav && !ui.focusMode && (
+              <NavigationPane
+                editor={editor}
+                revision={docRevision}
+                onClose={() => setUi((u) => ({ ...u, showNav: false }))}
+              />
+            )}
+
+            <main
+              className={
+                "min-h-0 flex-1 overflow-y-auto px-4 py-5 " +
+                (ui.focusMode ? "bg-[#1e293b]" : "bg-[#f3f2f1]")
+              }
+            >
+              <div
+                className="mx-auto flex flex-col items-center"
+                style={{ zoom: zoom / 100 }}
+              >
+                {/* Thước kẻ ngang theo cm (Print Layout) */}
+                {ui.showRuler && viewMode === "print" && !ui.focusMode && (
+                  <div
+                    style={{ width: pageWidthPx }}
+                    className="mb-2 flex h-5 select-none items-end overflow-hidden rounded-sm border border-[#d0d0d0] bg-white text-[9px] text-slate-500"
+                    aria-hidden="true"
+                  >
+                    {Array.from({ length: rulerCmCount }).map((_, idx) => (
+                      <div
+                        key={idx}
+                        style={{ width: 10 * MM_TO_PX }}
+                        className="relative h-full shrink-0 border-r border-slate-300"
+                      >
+                        <span className="absolute left-1 top-0.5">{idx + 1}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* Tờ giấy soạn thảo */}
+                <div
+                  style={{
+                    width: viewMode === "web" ? "100%" : pageWidthPx,
+                    maxWidth: viewMode === "web" ? 1160 : undefined,
+                    minHeight: viewMode === "web" ? "75vh" : pageMinHeightPx,
+                    backgroundColor: settings.pageColor || "#ffffff",
+                    paddingTop: `${settings.page.margin.top}mm`,
+                    paddingRight: `${settings.page.margin.right}mm`,
+                    paddingBottom: `${settings.page.margin.bottom}mm`,
+                    paddingLeft: `${settings.page.margin.left}mm`,
+                    fontFamily: activeTheme.bodyFont,
+                    fontSize: `${activeTheme.bodySizePt}pt`,
+                    lineHeight: lineHeightValue,
+                    backgroundImage: ui.showGrid
+                      ? "linear-gradient(to right, rgba(24,90,189,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(24,90,189,0.08) 1px, transparent 1px)"
+                      : undefined,
+                    backgroundSize: ui.showGrid ? "20px 20px" : undefined,
+                  }}
+                  className={
+                    "relative border bg-white shadow-[0_2px_10px_rgba(0,0,0,0.09)] outline-none " +
+                    (settings.pageBorder
+                      ? "border-4 border-double border-slate-700"
+                      : "border-[#d8d8d8]")
+                  }
+                >
+                  {/* Hình mờ (Watermark) */}
+                  {settings.watermark && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 flex select-none items-center justify-center overflow-hidden"
+                    >
+                      <span className="-rotate-45 text-6xl font-black uppercase tracking-widest text-slate-300/45">
+                        {settings.watermark}
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Đầu trang (Header) & Số trang đầu trang */}
+                  {(settings.header || settings.pageNumber === "top-right") && (
+                    <div className="mb-4 flex items-center justify-between border-b border-slate-200 pb-1 text-[10pt] text-slate-500">
+                      <span>{settings.header}</span>
+                      {settings.pageNumber === "top-right" && <span>Trang 1</span>}
+                    </div>
+                  )}
+
+                  {/* Nội dung trình soạn thảo TipTap */}
+                  <div
+                    style={{
+                      columnCount: settings.page.columns,
+                      columnGap: settings.page.columns > 1 ? "12mm" : undefined,
+                    }}
+                    spellCheck={ui.spellcheck}
+                  >
+                    <EditorContent
+                      editor={editor}
+                      className="min-h-[680px] outline-none"
+                    />
+                  </div>
+
+                  {/* Chân trang (Footer) & Số trang cuối trang */}
+                  {(settings.footer ||
+                    settings.pageNumber === "bottom-center" ||
+                    settings.pageNumber === "bottom-right") && (
+                    <div className="mt-8 flex items-center justify-between border-t border-slate-200 pt-1 text-[10pt] text-slate-500">
+                      <span>{settings.footer}</span>
+                      {settings.pageNumber === "bottom-center" && (
+                        <span className="mx-auto">Trang 1</span>
+                      )}
+                      {settings.pageNumber === "bottom-right" && <span>Trang 1</span>}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </main>
+
+            {ui.aiOpen && !ui.focusMode && (
+              <WordAiCopilot
+                editor={editor}
+                docTitle={current?.title ?? "Tài liệu"}
+                onClose={() => setUi((u) => ({ ...u, aiOpen: false }))}
+              />
+            )}
+          </div>
+
+          {/* Thanh trạng thái (Status bar) */}
+          <footer className="flex h-[26px] shrink-0 items-center justify-between border-t border-[#e0e0e0] bg-[#f3f2f1] px-4 text-xs text-[#555]">
+            <div className="flex items-center gap-4">
+              <span>
+                {settings.page.size} · {settings.page.landscape ? "Ngang" : "Dọc"}
+              </span>
+              <span>{stats.words} từ</span>
+              <span className="hidden sm:inline">{stats.chars} ký tự</span>
+              <button
+                type="button"
+                onClick={() => setUi((u) => ({ ...u, spellcheck: !u.spellcheck }))}
+                className="flex items-center gap-1 hover:text-[#185abd]"
+              >
+                <span
+                  className={
+                    "h-2 w-2 rounded-full " +
+                    (ui.spellcheck ? "bg-emerald-500" : "bg-slate-400")
+                  }
+                />
+                {ui.spellcheck ? "Chính tả: Bật" : "Chính tả: Tắt"}
+              </button>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setUi((u) => ({ ...u, focusMode: !u.focusMode }))}
+                title="Chế độ tập trung (Focus)"
+                className={
+                  "rounded p-1 hover:bg-slate-200 " +
+                  (ui.focusMode ? "bg-slate-200 text-[#185abd]" : "")
+                }
+              >
+                <Focus className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setUi((u) => ({ ...u, viewMode: "read" }))}
+                title="Chế độ đọc (Read Mode)"
+                className={
+                  "rounded p-1 hover:bg-slate-200 " +
+                  (viewMode === "read" ? "bg-slate-200 text-[#185abd]" : "")
+                }
+              >
+                <BookOpen className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setUi((u) => ({ ...u, viewMode: "print" }))}
+                title="Bố cục in (Print Layout)"
+                className={
+                  "rounded p-1 hover:bg-slate-200 " +
+                  (viewMode === "print" ? "bg-slate-200 text-[#185abd]" : "")
+                }
+              >
+                <Printer className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setUi((u) => ({ ...u, viewMode: "web" }))}
+                title="Bố cục Web (Web Layout)"
+                className={
+                  "rounded p-1 hover:bg-slate-200 " +
+                  (viewMode === "web" ? "bg-slate-200 text-[#185abd]" : "")
+                }
+              >
+                <Globe className="h-3.5 w-3.5" />
+              </button>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setUi((u) => ({ ...u, zoom: Math.max(50, (u.zoom ?? 100) - 10) }))
+                  }
+                  title="Thu nhỏ"
+                  className="rounded p-1 hover:bg-slate-200"
+                >
+                  <Minus className="h-3 w-3" />
+                </button>
+                <input
+                  aria-label="Zoom"
+                  type="range"
+                  min={50}
+                  max={250}
+                  step={5}
+                  value={zoom}
+                  onChange={(e) => setUi((u) => ({ ...u, zoom: Number(e.target.value) }))}
+                  className="w-20"
+                />
+                <button
+                  type="button"
+                  onClick={() =>
+                    setUi((u) => ({ ...u, zoom: Math.min(250, (u.zoom ?? 100) + 10) }))
+                  }
+                  title="Phóng to"
+                  className="rounded p-1 hover:bg-slate-200"
+                >
+                  <Plus className="h-3 w-3" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setUi((u) => ({ ...u, zoom: 100 }))}
+                  title="Đặt lại 100%"
+                  className="w-10 text-right tabular-nums hover:text-[#185abd]"
+                >
+                  {zoom}%
+                </button>
+              </div>
+            </div>
+          </footer>
+        </>
+      )}
+
+      {findOpen && <FindBar editor={editor} onClose={() => setFindOpen(false)} />}
+
+      {current && showMerge && (
+        <MailMerge
+          doc={{ ...current, json, sources, recipients: current.recipients }}
+          editor={editor}
+          onClose={() => setShowMerge(false)}
+          onDocChanged={(d) => {
+            setCurrent(d);
+          }}
+        />
+      )}
+
+      {current && showCitations && (
+        <Citations
+          sources={sources}
+          onSourcesChange={setSources}
+          citationStyle={settings.citationStyle}
+          editor={editor}
+          onClose={() => setShowCitations(false)}
+        />
+      )}
+
+      {showShortcuts && (
+        <WdModal
+          title="Phím tắt chuẩn Microsoft Word 2024"
+          onClose={() => setShowShortcuts(false)}
+          footer={
+            <WdButton primary onClick={() => setShowShortcuts(false)}>
+              Đóng
+            </WdButton>
+          }
+        >
+          <div className="space-y-2">
+            {SHORTCUTS.map((s) => (
+              <div
+                key={s.keys}
+                className="flex items-center justify-between border-b border-slate-100 pb-1.5 text-xs"
+              >
+                <span className="text-slate-700">{s.desc}</span>
+                <kbd className="rounded border border-slate-300 bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-800">
+                  {s.keys}
+                </kbd>
+              </div>
+            ))}
+          </div>
+        </WdModal>
+      )}
+    </div>
+  );
+}
