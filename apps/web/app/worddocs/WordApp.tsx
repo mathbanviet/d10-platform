@@ -11,6 +11,7 @@ import { MailMerge } from "./MailMerge";
 import { Citations } from "./Citations";
 import { NavigationPane } from "./NavigationPane";
 import { WordAiCopilot } from "./WordAiCopilot";
+import { FileMenu } from "./FileMenu";
 import { RMenuDivider, RMenuItem, RPopover, WdButton, WdModal } from "./wdUi";
 import {
   WORD_DICT,
@@ -18,6 +19,12 @@ import {
   saveWordLang,
   type WordLang,
 } from "./wordI18n";
+import {
+  clearVersions,
+  listVersions,
+  pushVersionSnapshot,
+  type DocVersionSnapshot,
+} from "./versionHistory";
 import styles from "./worddocs.module.css";
 import { createDocFromHtml } from "./docFactory";
 import {
@@ -29,7 +36,7 @@ import {
   type ExportFormat,
 } from "./docExport";
 import { exportOdt } from "./odfExport";
-import { listDocs, loadDoc, saveDoc } from "./docStorage";
+import { deleteDoc, listDocs, loadDoc, saveDoc, toggleFavorite, uid } from "./docStorage";
 import { saveDraft, loadDraft, clearDraft } from "./sessionRecovery";
 import {
   DOC_TEMPLATES,
@@ -117,7 +124,11 @@ export function WordApp() {
   const [showMerge, setShowMerge] = useState(false);
   const [showCitations, setShowCitations] = useState(false);
   const [showShortcuts, setShowShortcuts] = useState(false);
+  const [showHistory, setShowHistory] = useState(false);
+  const [versions, setVersions] = useState<DocVersionSnapshot[]>([]);
+  const [embedModalOpen, setEmbedModalOpen] = useState(false);
   const [stats, setStats] = useState({ words: 0, chars: 0 });
+  const titleInputRef = useRef<HTMLInputElement>(null);
   const [docRevision, setDocRevision] = useState(0);
   const [autosave, setAutosave] = useState(true);
   const [saveStatus, setSaveStatus] = useState<"saved" | "saving" | "dirty">("saved");
@@ -282,10 +293,88 @@ export function WordApp() {
     };
     saveDoc(doc);
     clearDraft(current.id);
+    pushVersionSnapshot(current.id, {
+      title: doc.title,
+      words: countTextStats(editor ? editor.getText() : "").words,
+      note: lang === "vi" ? "Lưu thủ công" : "Manual save",
+      json: latestJson,
+      settings,
+    });
     setCurrent(doc);
     setSaveStatus("saved");
     refresh();
-  }, [current, editor, json, settings, sources, refresh]);
+  }, [current, editor, json, lang, settings, sources, refresh]);
+
+  const handleDuplicate = useCallback(() => {
+    if (!current) return;
+    const latestJson = editor ? editor.getJSON() : json;
+    const copyDoc: StoredDoc = {
+      ...current,
+      id: uid("doc"),
+      title: `${current.title} (${lang === "vi" ? "Bản sao" : "Copy"})`,
+      json: latestJson,
+      settings,
+      sources,
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+      favorite: false,
+    };
+    saveDoc(copyDoc);
+    refresh();
+    setCurrent(copyDoc);
+    syncEditorContent(copyDoc.json);
+    setSaveStatus("saved");
+  }, [current, editor, json, lang, refresh, settings, sources, syncEditorContent]);
+
+  const handleDeleteCurrent = useCallback(() => {
+    if (!current) return;
+    const msg =
+      lang === "vi"
+        ? `Bạn có chắc chắn muốn xóa tài liệu "${current.title}"? Thao tác này không thể hoàn tác.`
+        : `Delete document "${current.title}"? This action cannot be undone.`;
+    if (!window.confirm(msg)) return;
+    deleteDoc(current.id);
+    clearDraft(current.id);
+    clearVersions(current.id);
+    setCurrent(null);
+    refresh();
+    setView("backstage");
+  }, [current, lang, refresh]);
+
+  const handleToggleFavorite = useCallback(() => {
+    if (!current) return;
+    toggleFavorite(current.id);
+    setCurrent((c) => (c ? { ...c, favorite: !c.favorite } : c));
+    refresh();
+  }, [current, refresh]);
+
+  const handleOpenHistory = useCallback(() => {
+    if (!current) return;
+    setVersions(listVersions(current.id));
+    setShowHistory(true);
+  }, [current]);
+
+  const handleRestoreVersion = useCallback(
+    (snap: DocVersionSnapshot) => {
+      if (!current) return;
+      const ok = window.confirm(
+        lang === "vi"
+          ? `Khôi phục nội dung về phiên bản lúc ${new Date(snap.createdAt).toLocaleString("vi-VN")}?`
+          : `Restore document to version from ${new Date(snap.createdAt).toLocaleString()}?`
+      );
+      if (!ok) return;
+      syncEditorContent(snap.json);
+      setSettings(snap.settings);
+      setSaveStatus("dirty");
+      setShowHistory(false);
+    },
+    [current, lang, syncEditorContent]
+  );
+
+  const handleRenameFocus = useCallback(() => {
+    titleInputRef.current?.focus();
+    titleInputRef.current?.select();
+  }, []);
 
   const handleExport = useCallback(
     async (fmt: ExportFormat) => {
@@ -503,6 +592,7 @@ export function WordApp() {
                   </button>
                 </div>
                 <input
+                  ref={titleInputRef}
                   value={current?.title ?? ""}
                   onChange={(e) => {
                     setCurrent((c) => (c ? { ...c, title: e.target.value } : c));
@@ -657,13 +747,32 @@ export function WordApp() {
           {!ui.focusMode && viewMode !== "read" && (
             <>
               <div className="flex h-9 shrink-0 items-center gap-4 overflow-x-auto border-b border-[#e0e0e0] bg-[#f0f4f9] px-4 text-sm">
-                <button
-                  type="button"
-                  onClick={() => setView("backstage")}
-                  className="whitespace-nowrap rounded px-2.5 py-0.5 font-semibold text-[#185abd] hover:bg-[#e1e9f4]"
-                >
-                  {t.fileTab}
-                </button>
+                <FileMenu
+                  lang={lang}
+                  docId={current?.id ?? "unsaved"}
+                  docTitle={current?.title ?? "Tài liệu"}
+                  isFavorite={Boolean(current?.favorite)}
+                  readOnly={ui.readOnly}
+                  words={stats.words}
+                  onNewBlank={() =>
+                    handleNew(lang === "vi" ? "Tài liệu mới" : "New Document", "blank")
+                  }
+                  onOpenBackstage={() => setView("backstage")}
+                  onImportDocx={() => fileInputRef.current?.click()}
+                  onDuplicate={handleDuplicate}
+                  onExport={(fmt) => void handleExport(fmt)}
+                  onPrint={() => void handleExport("pdf")}
+                  onRename={handleRenameFocus}
+                  onToggleFavorite={handleToggleFavorite}
+                  onOpenHistory={handleOpenHistory}
+                  onDelete={handleDeleteCurrent}
+                  onToggleReadOnly={() => {
+                    const next = !ui.readOnly;
+                    editor?.setEditable(!next);
+                    setUi((u) => ({ ...u, readOnly: next }));
+                  }}
+                  onEmbedDoc={() => setEmbedModalOpen(true)}
+                />
                 {TAB_IDS.map((tabId) => (
                   <button
                     key={tabId}
@@ -1051,6 +1160,82 @@ export function WordApp() {
               </div>
             ))}
           </div>
+        </WdModal>
+      )}
+
+      {showHistory && (
+        <WdModal
+          title={lang === "vi" ? "Lịch sử phiên bản" : "Version History"}
+          onClose={() => setShowHistory(false)}
+          width={520}
+          footer={
+            <WdButton primary onClick={() => setShowHistory(false)}>
+              {lang === "vi" ? "Đóng" : "Close"}
+            </WdButton>
+          }
+        >
+          {versions.length === 0 ? (
+            <p className="py-4 text-center text-xs text-slate-500">
+              {lang === "vi"
+                ? "Chưa có mốc phiên bản nào. Hãy bấm Lưu (Ctrl+S) để tạo mốc lưu trữ."
+                : "No saved versions yet. Press Save (Ctrl+S) to create a snapshot."}
+            </p>
+          ) : (
+            <div className="space-y-2">
+              {versions.map((v) => (
+                <div
+                  key={v.id}
+                  className="flex items-center justify-between rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-xs"
+                >
+                  <div>
+                    <div className="font-semibold text-slate-800">
+                      {new Date(v.createdAt).toLocaleString("vi-VN")}
+                    </div>
+                    <div className="text-[11px] text-slate-500">
+                      {v.note} · {v.words} {t.words}
+                    </div>
+                  </div>
+                  <WdButton onClick={() => handleRestoreVersion(v)}>
+                    {lang === "vi" ? "Khôi phục" : "Restore"}
+                  </WdButton>
+                </div>
+              ))}
+            </div>
+          )}
+        </WdModal>
+      )}
+
+      {embedModalOpen && (
+        <WdModal
+          title={lang === "vi" ? "Nhúng tài liệu WordDocs 365" : "Embed this document"}
+          onClose={() => setEmbedModalOpen(false)}
+          width={520}
+          footer={
+            <>
+              <WdButton
+                primary
+                onClick={() => {
+                  const code = `<iframe src="https://lms.d10hub.io.vn/worddocs?embed=1" width="100%" height="720" frameborder="0"></iframe>`;
+                  navigator.clipboard?.writeText(code).catch(() => undefined);
+                  setEmbedModalOpen(false);
+                }}
+              >
+                {lang === "vi" ? "Sao chép mã nhúng" : "Copy embed code"}
+              </WdButton>
+              <WdButton onClick={() => setEmbedModalOpen(false)}>
+                {lang === "vi" ? "Đóng" : "Close"}
+              </WdButton>
+            </>
+          }
+        >
+          <p className="mb-2 text-xs text-slate-600">
+            {lang === "vi"
+              ? "Dán đoạn mã HTML sau vào trang web, blog hoặc hệ thống LMS để nhúng trình soạn thảo WordDocs 365:"
+              : "Paste this HTML snippet into your website or LMS to embed WordDocs 365:"}
+          </p>
+          <pre className="overflow-x-auto rounded border border-slate-200 bg-slate-900 p-3 text-[11px] text-emerald-300">
+            {`<iframe src="https://lms.d10hub.io.vn/worddocs?embed=1" width="100%" height="720" frameborder="0"></iframe>`}
+          </pre>
         </WdModal>
       )}
     </div>
