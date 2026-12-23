@@ -264,7 +264,7 @@ export default function TongQuanClient({ posts }: TongQuanClientProps) {
                     • Đủ <strong>{featured.questionCount} câu tự luận</strong> hiển thị công thức KaTeX sắc nét.
                   </li>
                   <li>
-                    • Bật <strong>Chế độ Thi thử</strong> để bấm giờ {featured.durationMinutes ?? 90} phút &amp; mở khóa <strong>Quân Huy D10</strong>.
+                    • Bật <strong>Chế độ Thi thử</strong> để bấm giờ {featured.durationMinutes ?? 90} phút &amp; mở khóa rương <strong>CP – KC – Vàng – Bạc – Xu</strong>.
                   </li>
                   <li>
                     • Kéo <strong>huy-990 PRO</strong> ngay cạnh đề, hỏi <strong>iChat AI</strong> từng câu, và tải <strong>PDF 14pt</strong> in ngay.

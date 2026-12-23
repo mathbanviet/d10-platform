@@ -63,7 +63,7 @@ export default function TongQuanPage() {
       <PageBanner
         eyebrow="1 File JSON – 3 Đầu Ra • Kho Đề Chuẩn KaTeX & Tin Tức"
         title="Kho Đề Thi, Lời Giải Chi Tiết & Tin Tức Giáo Dục"
-        description="Tuyển tập đề kiểm tra, đề thi các cấp kèm lời giải từng bước sắc nét, chế độ Thi thử bấm giờ tích lũy Quân Huy D10, máy tính CAS huy-990 PRO và xuất PDF 14pt in ngay."
+        description="Tuyển tập đề kiểm tra, đề thi các cấp kèm lời giải từng bước sắc nét, chế độ Thi thử bấm giờ tích lũy CP – KC – Vàng – Bạc – Xu, máy tính CAS huy-990 PRO và xuất PDF 14pt in ngay."
         breadcrumbs={[
           { label: "Trang chủ", href: "/" },
           { label: "Kho đề & Tin tức" },

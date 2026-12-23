@@ -62,7 +62,9 @@
     {
       "number": 3,
       "points": "1,0 điểm",
-      "prompt": "Một cột đèn thẳng đứng vuông góc với mặt đất có bóng trên mặt đất dài $4{,}5\\text{ m}$. Các tia nắng mặt trời tạo với mặt đất một góc bằng $55^\\circ$. Tính chiều cao của cột đèn (làm tròn kết quả đến hàng phần mười của mét), biết rằng mặt đất xem như phẳng.",
+      "prompt": "Một cột đèn thẳng đứng vuông góc với mặt đất có bóng trên mặt đất dài $4{,}5\\text{ m}$. Các tia nắng mặt trời tạo với mặt đất một góc bằng $55^\\circ$ như hình vẽ bên. Tính chiều cao của cột đèn (làm tròn kết quả đến hàng phần mười của mét), biết rằng mặt đất xem như phẳng.",
+      "svgDiagram": "toan9-ck1-cau3",
+      "diagramCaption": "Hình 1: Mô hình hóa bài toán cột đèn và bóng trên mặt đất bằng tam giác vuông ABC.",
       "hint": "Mô hình hóa bằng tam giác vuông $ABC$ vuông tại $B$ với $BC = 4{,}5\\text{ m}$, $\\widehat{ACB} = 55^\\circ$ và dùng tỉ số lượng giác $\\tan$.",
       "solution": [
         "Mô hình hóa cột đèn là đoạn thẳng $AB = h\\text{ (m)}$, bóng trên mặt đất là $BC = 4{,}5\\text{ m}$ và góc tạo bởi tia nắng với mặt đất là $\\widehat{ACB} = 55^\\circ$. Vì cột đèn vuông góc với mặt đất nên $\\triangle ABC$ vuông tại $B$.",
@@ -73,7 +75,9 @@
     {
       "number": 4,
       "points": "1,0 điểm",
-      "prompt": "Một khu vườn hình chữ nhật có chiều rộng $x$ mét ($x > 0$) và chiều dài hơn chiều rộng $5$ mét. Ở bốn góc của khu vườn, người ta làm các bồn hoa hình quạt tròn có tâm là đỉnh của khu vườn, bán kính $\\dfrac{x}{3}$ mét, ứng với góc $90^\\circ$. Phần còn lại được lát gạch.\na) Viết biểu thức thu gọn theo $x$ biểu thị tổng diện tích của bốn bồn hoa.\nb) Tính diện tích phần được lát gạch (làm tròn kết quả đến hàng phần chục của mét vuông), biết rằng bán kính bồn hoa bằng $\\dfrac{1}{5}$ chiều dài của khu vườn.",
+      "prompt": "Một khu vườn hình chữ nhật có chiều rộng $x$ mét ($x > 0$) và chiều dài hơn chiều rộng $5$ mét. Ở bốn góc của khu vườn, người ta làm các bồn hoa hình quạt tròn có tâm là đỉnh của khu vườn, bán kính $\\dfrac{x}{3}$ mét, ứng với góc $90^\\circ$ như hình vẽ. Phần còn lại được lát gạch.\na) Viết biểu thức thu gọn theo $x$ biểu thị tổng diện tích của bốn bồn hoa.\nb) Tính diện tích phần được lát gạch (làm tròn kết quả đến hàng phần chục của mét vuông), biết rằng bán kính bồn hoa bằng $\\dfrac{1}{5}$ chiều dài của khu vườn.",
+      "svgDiagram": "toan9-ck1-cau4",
+      "diagramCaption": "Hình 2: Sơ đồ khu vườn hình chữ nhật và bốn bồn hoa hình quạt tròn ở bốn góc.",
       "hint": "Diện tích mỗi hình quạt tròn góc $90^\\circ$ bằng $\\dfrac{1}{4}$ diện tích hình tròn bán kính $\\dfrac{x}{3}$.",
       "solution": [
         "a) Diện tích một bồn hoa hình quạt tròn là: $S_1 = \\dfrac{\\pi \\left(\\dfrac{x}{3}\\right)^2 \\cdot 90}{360} = \\dfrac{\\pi x^2}{36}\\text{ (m}^2\\text{)}$. Tổng diện tích bốn bồn hoa là: $S_{\\text{hoa}} = 4 \\cdot S_1 = \\dfrac{\\pi x^2}{9}\\text{ (m}^2\\text{)}$.",
@@ -99,6 +103,8 @@
       "number": 6,
       "points": "3,0 điểm",
       "prompt": "Cho đường tròn $(O; R)$ và điểm $A$ nằm ngoài đường tròn. Từ $A$ kẻ hai tiếp tuyến $AB, AC$ đến $(O)$ ($B, C$ là các tiếp điểm). Gọi $H$ là giao điểm của $OA$ và $BC$.\na) Chứng minh $OA$ vuông góc với $BC$ tại $H$.\nb) Kẻ đường kính $BD$ của đường tròn $(O)$. Chứng minh tam giác $AHB$ đồng dạng với tam giác $BCD$ và $AB = \\dfrac{BC \\cdot BD}{2CD}$.\nc) Cho $CD = \\dfrac{R}{2}$. Tính độ dài đoạn thẳng $AD$ theo $R$.",
+      "svgDiagram": "toan9-ck1-cau6",
+      "diagramCaption": "Hình 3: Hình vẽ minh họa bài toán hình học Câu 6.",
       "hint": "Câu a dùng tính chất đường trung trực; câu b chứng minh tam giác $BCD$ vuông tại $C$ qua đường trung tuyến $CO$ ứng với cạnh $BD$; câu c dùng định lí Pythagore trong $\\triangle BCD$ và $\\triangle ABD$.",
       "solution": [
         "a) Ta có $AB = AC$ (tính chất hai tiếp tuyến cắt nhau) và $OB = OC = R$. Do đó $OA$ là đường trung trực của đoạn thẳng $BC$, suy ra $OA \\perp BC$ tại $H$ và $H$ là trung điểm của $BC$.",

@@ -13,6 +13,7 @@ export interface ExamQuestion {
   hint?: string;
   solution: string[];
   svgDiagram?: string;
+  diagramCaption?: string;
 }
 
 export interface EditorialPost {

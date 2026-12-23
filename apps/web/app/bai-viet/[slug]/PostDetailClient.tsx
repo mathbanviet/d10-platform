@@ -36,7 +36,16 @@ import {
   ZoomIn,
 } from "lucide-react";
 import type { EditorialPost, PostImage } from "../../../lib/posts";
+import {
+  D10_CURRENCY_RATE_TEXT,
+  D10_CURRENCY_TIERS,
+  XU_PER_CP,
+  XU_PER_KC,
+  formatD10Wallet,
+  splitXuToWallet,
+} from "../../../lib/d10Currency";
 import { d10GameStore } from "../../schooli-os/games/gameStore";
+import ExamDiagram from "./ExamDiagrams";
 
 interface PostDetailClientProps {
   post: EditorialPost;
@@ -46,29 +55,33 @@ interface PostDetailClientProps {
   availableImages: PostImage[];
 }
 
-interface QuanHuyVault {
-  totalLocked: number;
-  unlocked: number;
+interface RewardVault {
+  /** Tổng rương khóa tính bằng Xu (1 CP = 10 KC = 100 Vàng = 1.000 Bạc = 10.000 Xu) */
+  totalLockedXu: number;
+  unlockedXu: number;
   completedKeys: string[];
 }
 
-const VAULT_STORAGE_KEY = "d10_quanhuy_vault_v1";
-const INITIAL_VAULT: QuanHuyVault = {
-  totalLocked: 1000,
-  unlocked: 0,
+const VAULT_STORAGE_KEY = "d10_reward_vault_v2";
+const QUESTION_BONUS_XU = XU_PER_KC; // +1 KC (= 10 Vàng = 100 Bạc = 1.000 Xu) mỗi câu
+const INITIAL_VAULT: RewardVault = {
+  totalLockedXu: XU_PER_CP, // 1 CP = 10 KC = 100 Vàng = 1.000 Bạc = 10.000 Xu
+  unlockedXu: 0,
   completedKeys: [],
 };
 
-function loadVault(): QuanHuyVault {
+function loadVault(): RewardVault {
   if (typeof window === "undefined") return INITIAL_VAULT;
   try {
     const raw = window.localStorage.getItem(VAULT_STORAGE_KEY);
     if (!raw) return INITIAL_VAULT;
-    const parsed = JSON.parse(raw) as Partial<QuanHuyVault>;
+    const parsed = JSON.parse(raw) as Partial<RewardVault>;
     return {
-      totalLocked:
-        typeof parsed.totalLocked === "number" ? parsed.totalLocked : 1000,
-      unlocked: typeof parsed.unlocked === "number" ? parsed.unlocked : 0,
+      totalLockedXu:
+        typeof parsed.totalLockedXu === "number"
+          ? parsed.totalLockedXu
+          : XU_PER_CP,
+      unlockedXu: typeof parsed.unlockedXu === "number" ? parsed.unlockedXu : 0,
       completedKeys: Array.isArray(parsed.completedKeys)
         ? parsed.completedKeys
         : [],
@@ -78,7 +91,7 @@ function loadVault(): QuanHuyVault {
   }
 }
 
-function saveVault(vault: QuanHuyVault): void {
+function saveVault(vault: RewardVault): void {
   if (typeof window === "undefined") return;
   try {
     window.localStorage.setItem(VAULT_STORAGE_KEY, JSON.stringify(vault));
@@ -129,8 +142,8 @@ export default function PostDetailClient({
   const [secondsLeft, setSecondsLeft] = useState(defaultSeconds);
   const [timerRunning, setTimerRunning] = useState(false);
 
-  // Rương Quân Huy D10 (Đơn vị tiền game — KHÔNG dùng tiền mặt) & Streak
-  const [vault, setVault] = useState<QuanHuyVault>(INITIAL_VAULT);
+  // Rương thưởng 5 bậc CP – KC – Vàng – Bạc – Xu & Streak
+  const [vault, setVault] = useState<RewardVault>(INITIAL_VAULT);
   const [streakDays, setStreakDays] = useState(1);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
@@ -174,18 +187,17 @@ export default function PostDetailClient({
   const handleCompleteQuestion = (qNum: number) => {
     const key = `${post.slug}#q${qNum}`;
     if (vault.completedKeys.includes(key)) {
-      showToast(`Bạn đã nhận Quân Huy D10 cho Câu ${qNum} rồi!`);
+      showToast(`Bạn đã nhận thưởng cho Câu ${qNum} rồi!`);
       return;
     }
-    const bonus = 25;
-    const nextVault: QuanHuyVault = {
-      totalLocked: vault.totalLocked,
-      unlocked: Math.min(vault.totalLocked, vault.unlocked + bonus),
+    const nextVault: RewardVault = {
+      totalLockedXu: vault.totalLockedXu,
+      unlockedXu: Math.min(vault.totalLockedXu, vault.unlockedXu + QUESTION_BONUS_XU),
       completedKeys: [...vault.completedKeys, key],
     };
     setVault(nextVault);
     saveVault(nextVault);
-    showToast(`+${bonus} Quân Huy D10 đã được mở khóa từ Câu ${qNum}!`);
+    showToast(`+1 KC (10 Vàng = 1.000 Xu) đã được mở khóa từ Câu ${qNum}!`);
   };
 
   /** Xuất ảnh thẻ thành tích PNG (HTML5 Canvas) để học sinh gửi khoe Phụ huynh qua Zalo. */
@@ -250,8 +262,8 @@ export default function PostDetailClient({
 
     const boxes = [
       {
-        label: "QUÂN HUY D10 ĐÃ MỞ",
-        value: `${vault.unlocked} / ${vault.totalLocked}`,
+        label: "RƯƠNG THƯỞNG ĐÃ MỞ",
+        value: formatD10Wallet(vault.unlockedXu),
         bg: "#fef3c7",
         color: "#b45309",
       },
@@ -310,8 +322,9 @@ export default function PostDetailClient({
   ).length;
   const vaultPct = Math.min(
     100,
-    Math.round((vault.unlocked / Math.max(1, vault.totalLocked)) * 100)
+    Math.round((vault.unlockedXu / Math.max(1, vault.totalLockedXu)) * 100)
   );
+  const walletBreakdown = splitXuToWallet(vault.unlockedXu);
 
   return (
     <div className="min-h-screen bg-[#f8fafc] pb-16 print:bg-white print:pb-0">
@@ -544,6 +557,13 @@ export default function PostDetailClient({
                       text={q.prompt.replace(/\n/g, "  \n")}
                       className="text-[16px] leading-[1.75] text-slate-800"
                     />
+                    {q.svgDiagram && (
+                      <ExamDiagram
+                        diagramId={q.svgDiagram}
+                        caption={q.diagramCaption}
+                        variant="prompt"
+                      />
+                    )}
                   </div>
                 ))}
               </div>
@@ -683,7 +703,7 @@ export default function PostDetailClient({
                           {isCompleted && (
                             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700">
                               <CheckCircle2 className="h-3.5 w-3.5" />
-                              Đã tự luyện (+25 Quân Huy)
+                              Đã tự luyện (+1 KC)
                             </span>
                           )}
                         </div>
@@ -768,6 +788,13 @@ export default function PostDetailClient({
                           <div className="mb-2 text-xs font-extrabold uppercase tracking-wide text-emerald-800">
                             Lời giải chi tiết (Chuẩn SGK Kết nối tri thức)
                           </div>
+                          {q.svgDiagram && (
+                            <ExamDiagram
+                              diagramId={q.svgDiagram}
+                              caption={q.diagramCaption}
+                              variant="solution"
+                            />
+                          )}
                           <div className="space-y-2">
                             {q.solution.map((step, sIdx) => (
                               <MathText
@@ -790,8 +817,8 @@ export default function PostDetailClient({
                             >
                               <Shield className="h-3.5 w-3.5" />
                               {isCompleted
-                                ? "Đã nhận +25 Quân Huy D10"
-                                : "Đánh dấu đã hiểu (+25 Quân Huy D10)"}
+                                ? "Đã nhận +1 KC (10 Vàng)"
+                                : "Đánh dấu đã hiểu (+1 KC = 10 Vàng)"}
                             </button>
                           </div>
                         </div>
@@ -886,12 +913,12 @@ export default function PostDetailClient({
 
         {/* CỘT PHẢI: SIDEBAR BÁM DÍNH (Mục lục + Quân Huy D10 + Công cụ nhanh) */}
         <aside className="no-print space-y-5 lg:sticky lg:top-24 lg:self-start">
-          {/* 1. Rương Quân Huy D10 (Đơn vị game Liên Quân — KHÔNG dùng tiền mặt) */}
+          {/* 1. Rương thưởng 5 bậc CP – KC – Vàng – Bạc – Xu */}
           <div className="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-sky-50 p-4 shadow-2xs">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-800">
                 <Award className="h-4 w-4 text-amber-600" />
-                Rương Quân Huy D10
+                Rương thưởng CP • KC
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-bold text-rose-700">
                 <Flame className="h-3 w-3" />
@@ -899,12 +926,12 @@ export default function PostDetailClient({
               </span>
             </div>
 
-            <div className="mt-2.5 flex items-baseline justify-between">
-              <span className="text-2xl font-black text-[#004d95]">
-                {vault.unlocked}
+            <div className="mt-2.5 flex items-baseline justify-between gap-2">
+              <span className="text-xl font-black text-[#004d95]">
+                {formatD10Wallet(vault.unlockedXu)}
               </span>
               <span className="text-xs font-semibold text-slate-500">
-                / {vault.totalLocked} Quân Huy D10
+                / {formatD10Wallet(vault.totalLockedXu)}
               </span>
             </div>
 
@@ -915,8 +942,31 @@ export default function PostDetailClient({
               />
             </div>
 
+            {/* Thanh phân rã 5 bậc CP – KC – Vàng – Bạc – Xu */}
+            <div className="mt-2.5 grid grid-cols-5 gap-1">
+              {D10_CURRENCY_TIERS.map((tier) => (
+                <div
+                  key={tier.key}
+                  className={
+                    "rounded-md border px-1 py-1 text-center " + tier.badgeClass
+                  }
+                  title={`1 ${tier.fullLabel} = ${tier.xuValue.toLocaleString("vi-VN")} Xu`}
+                >
+                  <div className="text-[11px] font-black leading-none">
+                    {walletBreakdown[tier.key]}
+                  </div>
+                  <div className="mt-0.5 text-[9px] font-bold leading-none">
+                    {tier.shortLabel}
+                  </div>
+                </div>
+              ))}
+            </div>
+
             <p className="mt-2 text-[11px] leading-relaxed text-slate-600">
-              Tặng sẵn rương <strong>1.000 Quân Huy D10</strong> (vật phẩm thưởng học tập trong hệ sinh thái). Hoàn thành mỗi câu tự luyện mở khóa ngay <strong>+25 Quân Huy D10</strong> ({completedInThisPost}/{post.questions.length} câu đề này).
+              Hoàn thành mỗi câu tự luyện mở khóa <strong>+1 KC (10 Vàng)</strong> ({completedInThisPost}/{post.questions.length} câu đề này).
+            </p>
+            <p className="mt-1 rounded bg-white/80 px-2 py-1 text-[10px] font-semibold text-slate-500 border border-slate-200/70">
+              Quy đổi: {D10_CURRENCY_RATE_TEXT}
             </p>
 
             <button
