@@ -1,0 +1,55 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "luyen-tap-chung-trang-63-toan-9-tap-1",
+  "chapterId": "chuong-3",
+  "volume": 1,
+  "title": "Luyện tập chung (trang 63)",
+  "seoTitle": "Giải Toán 9 Luyện tập chung trang 63 (Tập 1) - Kết nối tri thức",
+  "summary": "Lời giải chi tiết Luyện tập chung trang 63 SGK Toán 9 Tập 1 Kết nối tri thức: ôn tập rút gọn biểu thức chứa căn bậc hai, trục căn thức ở mẫu và tính giá trị biểu thức.",
+  "updatedAt": "2026-12-23T15:28:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "quickQuizzes": [
+    {
+      "question": "Rút gọn biểu thức $\\sqrt{8} - 2\\sqrt{\\dfrac{9}{2}} + \\sqrt{(1 - \\sqrt{2})^2}$ ta được kết quả:",
+      "options": [
+        "$1$",
+        "$-1$",
+        "$\\sqrt{2} - 1$",
+        "$0$"
+      ],
+      "correctIndex": 1,
+      "explanation": "$2\\sqrt{2} - 3\\sqrt{2} + (\\sqrt{2} - 1) = -1$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-3-28-trang-63-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.28 trang 63 Toán 9 Tập 1",
+      "sectionTitle": "Luyện tập chung",
+      "page": 63,
+      "excerpt": "Rút gọn biểu thức: A = √(27) - 2√(12) + √(75).",
+      "prompt": "Rút gọn biểu thức:\n\n$$A = \\sqrt{27} - 2\\sqrt{12} + \\sqrt{75}.$$",
+      "hint": "Đưa thừa số ra ngoài dấu căn để xuất hiện cùng căn thức $\\sqrt{3}$.",
+      "solution": [
+        "Ta có:",
+        "$$\\begin{aligned} A &= \\sqrt{9 \\cdot 3} - 2\\sqrt{4 \\cdot 3} + \\sqrt{25 \\cdot 3} \\\\[4pt] &= 3\\sqrt{3} - 4\\sqrt{3} + 5\\sqrt{3} \\\\[4pt] &= (3 - 4 + 5)\\sqrt{3} = 4\\sqrt{3}. \\end{aligned}$$"
+      ]
+    },
+    {
+      "slug": "bai-3-29-trang-63-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.29 trang 63 Toán 9 Tập 1",
+      "sectionTitle": "Luyện tập chung",
+      "page": 63,
+      "excerpt": "Rút gọn biểu thức chứa biến: P = (1/(√x - 1) - 1/(√x + 1)) · (x - 1)/2 với x ≥ 0, x ≠ 1.",
+      "prompt": "Rút gọn biểu thức $P = \\left(\\dfrac{1}{\\sqrt{x} - 1} - \\dfrac{1}{\\sqrt{x} + 1}\\right) \\cdot \\dfrac{x - 1}{2}$ với $x \\ge 0$ và $x \\neq 1$.",
+      "hint": "Quy đồng trong ngoặc với mẫu chung $(\\sqrt{x} - 1)(\\sqrt{x} + 1) = x - 1$.",
+      "solution": [
+        "Với $x \\ge 0$ và $x \\neq 1$, ta có:",
+        "$$\\begin{aligned} P &= \\dfrac{(\\sqrt{x} + 1) - (\\sqrt{x} - 1)}{(\\sqrt{x} - 1)(\\sqrt{x} + 1)} \\cdot \\dfrac{x - 1}{2} \\\\[6pt] &= \\dfrac{2}{x - 1} \\cdot \\dfrac{x - 1}{2} = 1. \\end{aligned}$$",
+        "Vậy **$P = 1$** với mọi $x \\ge 0, x \\neq 1$."
+      ]
+    }
+  ]
+}

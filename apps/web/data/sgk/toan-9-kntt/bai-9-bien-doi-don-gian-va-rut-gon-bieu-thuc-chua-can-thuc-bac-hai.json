@@ -1,0 +1,86 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-9-bien-doi-don-gian-va-rut-gon-bieu-thuc-chua-can-thuc-bac-hai",
+  "chapterId": "chuong-3",
+  "volume": 1,
+  "title": "Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+  "seoTitle": "Giải Toán 9 Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai - Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm và lời giải chi tiết Bài 9 SGK Toán 9 Tập 1 Kết nối tri thức (trang 59): đưa thừa số ra ngoài/vào trong dấu căn và trục căn thức ở mẫu.",
+  "updatedAt": "2026-12-23T15:24:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "theory": {
+    "slug": "ly-thuyet-bai-9-bien-doi-don-gian-va-rut-gon-bieu-thuc-chua-can-thuc-bac-hai",
+    "title": "Lý thuyết Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai — Toán 9 Kết nối tri thức",
+    "summary": "1. Đưa thừa số ra ngoài / vào trong dấu căn — 2. Trục căn thức ở mẫu (nhân lượng liên hợp) để rút gọn biểu thức.",
+    "blocks": [
+      {
+        "heading": "1. Đưa thừa số ra ngoài và vào trong dấu căn",
+        "subHeading": "Công thức biến đổi cơ bản",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "- **Đưa thừa số ra ngoài dấu căn:** Với $B \\ge 0$, ta có $\\sqrt{A^2 B} = |A|\\sqrt{B}$.",
+          "- **Đưa thừa số vào trong dấu căn:** Với $B \\ge 0$: nếu $A \\ge 0$ thì $A\\sqrt{B} = \\sqrt{A^2 B}$; nếu $A < 0$ thì $A\\sqrt{B} = -\\sqrt{A^2 B}$."
+        ]
+      },
+      {
+        "heading": "2. Trục căn thức ở mẫu",
+        "subHeading": "Nhân cả tử và mẫu với biểu thức liên hợp",
+        "boxTitle": "Ba mẫu trục căn thường gặp",
+        "boxContent": [
+          "- $\\dfrac{A}{\\sqrt{B}} = \\dfrac{A\\sqrt{B}}{B}$ (với $B > 0$).",
+          "- $\\dfrac{C}{\\sqrt{A} \\pm B} = \\dfrac{C(\\sqrt{A} \\mp B)}{A - B^2}$ (với $A \\ge 0, A \\neq B^2$).",
+          "- $\\dfrac{C}{\\sqrt{A} \\pm \\sqrt{B}} = \\dfrac{C(\\sqrt{A} \\mp \\sqrt{B})}{A - B}$ (với $A, B \\ge 0, A \\neq B$)."
+        ],
+        "example": [
+          "Trục căn thức ở mẫu của $\\dfrac{2}{\\sqrt{3} - 1} = \\dfrac{2(\\sqrt{3} + 1)}{3 - 1} = \\sqrt{3} + 1$."
+        ]
+      }
+    ]
+  },
+  "quickQuizzes": [
+    {
+      "question": "Rút gọn biểu thức $\\dfrac{2}{\\sqrt{3} - 1} - \\sqrt{3}$ ta được kết quả bằng:",
+      "options": [
+        "$1$",
+        "$-1$",
+        "$2\\sqrt{3} + 1$",
+        "$2$"
+      ],
+      "correctIndex": 0,
+      "explanation": "$\\dfrac{2}{\\sqrt{3} - 1} = \\sqrt{3} + 1$, suy ra $(\\sqrt{3} + 1) - \\sqrt{3} = 1$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-3-17-trang-59-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.17 trang 59 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 59,
+      "excerpt": "Đưa thừa số ra ngoài dấu căn rồi rút gọn: a) √20 - √45 + 3√5; b) 2√18 - √32 + √50.",
+      "prompt": "Rút gọn các biểu thức sau:\na) $\\sqrt{20} - \\sqrt{45} + 3\\sqrt{5}$;\nb) $2\\sqrt{18} - \\sqrt{32} + \\sqrt{50}$.",
+      "hint": "Tách mỗi số dưới dấu căn thành tích một số chính phương với $5$ (câu a) hoặc với $2$ (câu b).",
+      "solution": [
+        "#### a) $\\boldsymbol{\\sqrt{20} - \\sqrt{45} + 3\\sqrt{5}}$",
+        "$$\\begin{aligned} \\sqrt{20} - \\sqrt{45} + 3\\sqrt{5} &= 2\\sqrt{5} - 3\\sqrt{5} + 3\\sqrt{5} \\\\[4pt] &= (2 - 3 + 3)\\sqrt{5} = 2\\sqrt{5}. \\end{aligned}$$",
+        "#### b) $\\boldsymbol{2\\sqrt{18} - \\sqrt{32} + \\sqrt{50}}$",
+        "$$\\begin{aligned} 2\\sqrt{18} - \\sqrt{32} + \\sqrt{50} &= 2 \\cdot 3\\sqrt{2} - 4\\sqrt{2} + 5\\sqrt{2} \\\\[4pt] &= (6 - 4 + 5)\\sqrt{2} = 7\\sqrt{2}. \\end{aligned}$$"
+      ]
+    },
+    {
+      "slug": "bai-3-18-trang-59-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.18 trang 59 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 59,
+      "excerpt": "Trục căn thức ở mẫu: a) 6/√3; b) 4/(√5 + 1); c) 2/(√5 - √3).",
+      "prompt": "Trục căn thức ở mẫu của các biểu thức sau:\na) $\\dfrac{6}{\\sqrt{3}}$;\nb) $\\dfrac{4}{\\sqrt{5} + 1}$;\nc) $\\dfrac{2}{\\sqrt{5} - \\sqrt{3}}$.",
+      "hint": "Nhân cả tử và mẫu với lượng liên hợp của mẫu để khử căn ở mẫu.",
+      "solution": [
+        "- **a)** $\\dfrac{6}{\\sqrt{3}} = \\dfrac{6\\sqrt{3}}{3} = 2\\sqrt{3}$.",
+        "- **b)** $\\dfrac{4}{\\sqrt{5} + 1} = \\dfrac{4(\\sqrt{5} - 1)}{(\\sqrt{5} + 1)(\\sqrt{5} - 1)} = \\dfrac{4(\\sqrt{5} - 1)}{5 - 1} = \\sqrt{5} - 1$.",
+        "- **c)** $\\dfrac{2}{\\sqrt{5} - \\sqrt{3}} = \\dfrac{2(\\sqrt{5} + \\sqrt{3})}{5 - 3} = \\sqrt{5} + \\sqrt{3}$."
+      ]
+    }
+  ]
+}

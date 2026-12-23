@@ -1,0 +1,56 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-tap-cuoi-chuong-3-toan-9-tap-1",
+  "chapterId": "chuong-3",
+  "volume": 1,
+  "title": "Bài tập cuối chương 3",
+  "seoTitle": "Giải Toán 9 Bài tập cuối chương 3 (trang 64, 65 Tập 1) - Kết nối tri thức",
+  "summary": "Lời giải chi tiết Bài tập cuối chương 3 SGK Toán 9 Tập 1 Kết nối tri thức: ôn tập tổng hợp căn bậc hai, rút gọn biểu thức chứa căn và căn bậc ba.",
+  "updatedAt": "2026-12-23T15:30:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "quickQuizzes": [
+    {
+      "question": "Biểu thức $\\sqrt{4 - 2x}$ xác định khi và chỉ khi:",
+      "options": [
+        "$x \\ge 2$",
+        "$x \\le 2$",
+        "$x > 2$",
+        "$x < -2$"
+      ],
+      "correctIndex": 1,
+      "explanation": "$4 - 2x \\ge 0 \\Rightarrow -2x \\ge -4 \\Rightarrow x \\le 2$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-3-32-trang-64-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.32 trang 64 Toán 9 Tập 1",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 64,
+      "excerpt": "Giá trị của biểu thức √(64) - ∛(-27) bằng: A. 5 — B. 11 — C. -11 — D. -5.",
+      "prompt": "Giá trị của biểu thức $\\sqrt{64} - \\sqrt[3]{-27}$ bằng:\n\nA. $5$\nB. $11$\nC. $-11$\nD. $-5$",
+      "hint": "Tính riêng $\\sqrt{64} = 8$ và $\\sqrt[3]{-27} = -3$ rồi trừ cẩn thận dấu âm.",
+      "solution": [
+        "Ta có $\\sqrt{64} = 8$ và $\\sqrt[3]{-27} = -3$.",
+        "Do đó $\\sqrt{64} - \\sqrt[3]{-27} = 8 - (-3) = 8 + 3 = 11$.",
+        "**Chọn đáp án B.**"
+      ]
+    },
+    {
+      "slug": "bai-3-33-trang-65-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.33 trang 65 Toán 9 Tập 1",
+      "sectionTitle": "B. Tự luận",
+      "page": 65,
+      "excerpt": "Rút gọn biểu thức M = (√x/(√x + 2) + 2/(√x - 2)) : (x + 4)/(x - 4) với x ≥ 0, x ≠ 4.",
+      "prompt": "Rút gọn biểu thức:\n\n$$M = \\left(\\dfrac{\\sqrt{x}}{\\sqrt{x} + 2} + \\dfrac{2}{\\sqrt{x} - 2}\\right) : \\dfrac{x + 4}{x - 4} \\quad (\\text{với } x \\ge 0,\\, x \\neq 4).$$",
+      "hint": "Quy đồng trong ngoặc với mẫu chung $(\\sqrt{x} + 2)(\\sqrt{x} - 2) = x - 4$, sau đó nhân nghịch đảo.",
+      "solution": [
+        "Với $x \\ge 0$ và $x \\neq 4$, ta có:",
+        "$$\\begin{aligned} M &= \\dfrac{\\sqrt{x}(\\sqrt{x} - 2) + 2(\\sqrt{x} + 2)}{(\\sqrt{x} + 2)(\\sqrt{x} - 2)} \\cdot \\dfrac{x - 4}{x + 4} \\\\[6pt] &= \\dfrac{x - 2\\sqrt{x} + 2\\sqrt{x} + 4}{x - 4} \\cdot \\dfrac{x - 4}{x + 4} \\\\[6pt] &= \\dfrac{x + 4}{x - 4} \\cdot \\dfrac{x - 4}{x + 4} = 1. \\end{aligned}$$",
+        "Vậy **$M = 1$** với mọi $x \\ge 0, x \\neq 4$."
+      ]
+    }
+  ]
+}

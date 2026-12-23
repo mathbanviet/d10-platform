@@ -1,0 +1,114 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-7-can-bac-hai-va-can-thuc-bac-hai",
+  "chapterId": "chuong-3",
+  "volume": 1,
+  "title": "Bài 7: Căn bậc hai và căn thức bậc hai",
+  "seoTitle": "Giải Toán 9 Bài 7: Căn bậc hai và căn thức bậc hai - Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm và lời giải chi tiết Bài 7 SGK Toán 9 Tập 1 Kết nối tri thức (trang 48): căn bậc hai của số không âm, điều kiện xác định căn thức bậc hai và hằng đẳng thức √(A²) = |A|.",
+  "updatedAt": "2026-12-23T15:20:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "theory": {
+    "slug": "ly-thuyet-bai-7-can-bac-hai-va-can-thuc-bac-hai",
+    "title": "Lý thuyết Bài 7: Căn bậc hai và căn thức bậc hai — Toán 9 Kết nối tri thức",
+    "summary": "1. Căn bậc hai của số thực không âm — 2. Căn thức bậc hai, điều kiện xác định A ≥ 0 và hằng đẳng thức √(A²) = |A|.",
+    "blocks": [
+      {
+        "heading": "1. Căn bậc hai",
+        "subHeading": "Khái niệm căn bậc hai và căn bậc hai số học",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "- **Căn bậc hai** của một số thực không âm $a$ là số thực $x$ sao cho $x^2 = a$.",
+          "- Mỗi số dương $a$ có đúng **hai căn bậc hai** là hai số đối nhau: $\\sqrt{a}$ (số dương, gọi là căn bậc hai số học) và $-\\sqrt{a}$ (số âm).",
+          "- Số $0$ có duy nhất một căn bậc hai là $0$. Số âm **không có** căn bậc hai."
+        ],
+        "example": [
+          "Số $25$ có hai căn bậc hai là $\\sqrt{25} = 5$ và $-\\sqrt{25} = -5$ (vì $5^2 = (-5)^2 = 25$)."
+        ]
+      },
+      {
+        "heading": "2. Căn thức bậc hai và hằng đẳng thức √(A²) = |A|",
+        "subHeading": "Điều kiện xác định và phá dấu giá trị tuyệt đối",
+        "boxTitle": "Công thức bắt buộc nhớ",
+        "boxContent": [
+          "- Với $A$ là một biểu thức đại số, $\\sqrt{A}$ gọi là **căn thức bậc hai** của $A$, và $\\sqrt{A}$ **xác định** khi và chỉ khi **$A \\ge 0$**.",
+          "- Với mọi biểu thức $A$, ta luôn có hằng đẳng thức:",
+          "$$\\sqrt{A^2} = |A| = \\begin{cases} A & \\text{nếu } A \\ge 0 \\\\[4pt] -A & \\text{nếu } A < 0. \\end{cases}$$"
+        ],
+        "example": [
+          "Tính $\\sqrt{(1 - \\sqrt{2})^2} = |1 - \\sqrt{2}| = \\sqrt{2} - 1$ (vì $1 < \\sqrt{2}$ nên $1 - \\sqrt{2} < 0$)."
+        ],
+        "note": "Rất nhiều học sinh viết sai $\\sqrt{(1 - \\sqrt{2})^2} = 1 - \\sqrt{2}$! Hãy luôn viết qua bước **$|A|$** rồi xét dấu của $A$ trước khi bỏ dấu giá trị tuyệt đối."
+      }
+    ]
+  },
+  "quickQuizzes": [
+    {
+      "question": "Điều kiện xác định của căn thức $\\sqrt{2x - 6}$ là:",
+      "options": [
+        "$x > 3$",
+        "$x \\ge 3$",
+        "$x \\le 3$",
+        "$x \\ge -3$"
+      ],
+      "correctIndex": 1,
+      "explanation": "$\\sqrt{2x - 6}$ xác định khi $2x - 6 \\ge 0 \\Rightarrow x \\ge 3$."
+    },
+    {
+      "question": "Giá trị của biểu thức $\\sqrt{(2 - \\sqrt{5})^2}$ bằng:",
+      "options": [
+        "$2 - \\sqrt{5}$",
+        "$\\sqrt{5} - 2$",
+        "$2 + \\sqrt{5}$",
+        "$1$"
+      ],
+      "correctIndex": 1,
+      "explanation": "Vì $2 = \\sqrt{4} < \\sqrt{5}$ nên $2 - \\sqrt{5} < 0$, do đó $|2 - \\sqrt{5}| = \\sqrt{5} - 2$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-3-1-trang-48-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.1 trang 48 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 48,
+      "excerpt": "Tìm căn bậc hai của mỗi số sau: a) 16; b) 2 500; c) 4/81; d) 0,09.",
+      "prompt": "Tìm căn bậc hai của mỗi số sau:\na) $16$;\nb) $2\\,500$;\nc) $\\dfrac{4}{81}$;\nd) $0{,}09$.",
+      "hint": "Mỗi số dương $a$ có hai căn bậc hai đối nhau là $\\sqrt{a}$ và $-\\sqrt{a}$.",
+      "solution": [
+        "- **a)** Vì $4^2 = 16$ và $(-4)^2 = 16$ nên $16$ có hai căn bậc hai là **$4$ và $-4$**.\n- **b)** Vì $50^2 = (-50)^2 = 2\\,500$ nên $2\\,500$ có hai căn bậc hai là **$50$ và $-50$**.\n- **c)** Vì $\\left(\\dfrac{2}{9}\\right)^2 = \\left(-\\dfrac{2}{9}\\right)^2 = \\dfrac{4}{81}$ nên $\\dfrac{4}{81}$ có hai căn bậc hai là **$\\dfrac{2}{9}$ và $-\\dfrac{2}{9}$**.\n- **d)** Vì $(0{,}3)^2 = (-0{,}3)^2 = 0{,}09$ nên $0{,}09$ có hai căn bậc hai là **$0{,}3$ và $-0{,}3$**."
+      ]
+    },
+    {
+      "slug": "bai-3-2-trang-48-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.2 trang 48 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 48,
+      "excerpt": "Tính giá trị của các biểu thức: a) √((-5)²); b) √((√3 - 2)²); c) √((3 - √7)²).",
+      "prompt": "Áp dụng hằng đẳng thức $\\sqrt{A^2} = |A|$, tính:\na) $\\sqrt{(-5)^2}$;\nb) $\\sqrt{(\\sqrt{3} - 2)^2}$;\nc) $\\sqrt{(3 - \\sqrt{7})^2}$.",
+      "hint": "So sánh $2 = \\sqrt{4}$ với $\\sqrt{3}$ và $3 = \\sqrt{9}$ với $\\sqrt{7}$ để xét dấu trước khi bỏ trị tuyệt đối.",
+      "solution": [
+        "- **a)** $\\sqrt{(-5)^2} = |-5| = 5$.",
+        "- **b)** $\\sqrt{(\\sqrt{3} - 2)^2} = |\\sqrt{3} - 2| = 2 - \\sqrt{3}$ (vì $\\sqrt{3} < \\sqrt{4} = 2$ nên $\\sqrt{3} - 2 < 0$).",
+        "- **c)** $\\sqrt{(3 - \\sqrt{7})^2} = |3 - \\sqrt{7}| = 3 - \\sqrt{7}$ (vì $3 = \\sqrt{9} > \\sqrt{7}$ nên $3 - \\sqrt{7} > 0$)."
+      ]
+    },
+    {
+      "slug": "bai-3-3-trang-48-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.3 trang 48 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 48,
+      "excerpt": "Tìm điều kiện xác định của mỗi căn thức bậc hai sau: a) √(3x - 9); b) √(5 - 2x); c) √(x² + 1).",
+      "prompt": "Tìm điều kiện xác định của mỗi căn thức bậc hai sau:\na) $\\sqrt{3x - 9}$;\nb) $\\sqrt{5 - 2x}$;\nc) $\\sqrt{x^2 + 1}$.",
+      "hint": "Biểu thức dưới dấu căn bậc hai phải lớn hơn hoặc bằng $0$.",
+      "solution": [
+        "- **a)** $\\sqrt{3x - 9}$ xác định khi $3x - 9 \\ge 0 \\Rightarrow 3x \\ge 9 \\Rightarrow x \\ge 3$.",
+        "- **b)** $\\sqrt{5 - 2x}$ xác định khi $5 - 2x \\ge 0 \\Rightarrow -2x \\ge -5 \\Rightarrow x \\le \\dfrac{5}{2}$.",
+        "- **c)** Vì $x^2 \\ge 0$ với mọi $x \\in \\mathbb{R}$ nên $x^2 + 1 \\ge 1 > 0$ với mọi $x \\in \\mathbb{R}$. Vậy $\\sqrt{x^2 + 1}$ **xác định với mọi giá trị thực của $x$**."
+      ]
+    }
+  ]
+}

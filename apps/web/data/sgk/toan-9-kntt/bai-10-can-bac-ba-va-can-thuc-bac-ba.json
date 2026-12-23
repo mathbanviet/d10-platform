@@ -1,0 +1,74 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-10-can-bac-ba-va-can-thuc-bac-ba",
+  "chapterId": "chuong-3",
+  "volume": 1,
+  "title": "Bài 10: Căn bậc ba và căn thức bậc ba",
+  "seoTitle": "Giải Toán 9 Bài 10: Căn bậc ba và căn thức bậc ba - Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm và lời giải chi tiết Bài 10 SGK Toán 9 Tập 1 Kết nối tri thức (trang 62): định nghĩa căn bậc ba, tính chất (∛a)³ = ∛(a³) = a và căn thức bậc ba.",
+  "updatedAt": "2026-12-23T15:26:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "theory": {
+    "slug": "ly-thuyet-bai-10-can-bac-ba-va-can-thuc-bac-ba",
+    "title": "Lý thuyết Bài 10: Căn bậc ba và căn thức bậc ba — Toán 9 Kết nối tri thức",
+    "summary": "1. Khái niệm căn bậc ba của mọi số thực (kể cả số âm) — 2. Căn thức bậc ba và tính chất (∛A)³ = ∛(A³) = A.",
+    "blocks": [
+      {
+        "heading": "1. Căn bậc ba của một số thực",
+        "subHeading": "Điểm khác biệt quan trọng so với căn bậc hai",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "- **Căn bậc ba** của số thực $a$ là số thực $x$ sao cho $x^3 = a$, ký hiệu là $\\sqrt[3]{a}$.",
+          "- **Mọi số thực $a$** (dương, âm hay $0$) đều có **duy nhất một căn bậc ba**.",
+          "- Tính chất: $(\\sqrt[3]{a})^3 = \\sqrt[3]{a^3} = a$ với mọi $a \\in \\mathbb{R}$."
+        ],
+        "example": [
+          "$\\sqrt[3]{27} = 3$ (vì $3^3 = 27$); $\\sqrt[3]{-8} = -2$ (vì $(-2)^3 = -8$)."
+        ],
+        "note": "Khác với căn bậc hai, **căn thức bậc ba $\\sqrt[3]{A}$ xác định với mọi giá trị của biến làm cho $A$ xác định** (không cần $A \\ge 0$!)."
+      }
+    ]
+  },
+  "quickQuizzes": [
+    {
+      "question": "Giá trị của biểu thức $\\sqrt[3]{-27} + \\sqrt[3]{64}$ là:",
+      "options": [
+        "$7$",
+        "$1$",
+        "$-1$",
+        "$-7$"
+      ],
+      "correctIndex": 1,
+      "explanation": "$\\sqrt[3]{-27} = -3$ và $\\sqrt[3]{64} = 4$, suy ra $-3 + 4 = 1$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-3-23-trang-62-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.23 trang 62 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 62,
+      "excerpt": "Tính: a) ∛(27); b) ∛(-64); c) ∛(0,125); d) ∛(-8/125).",
+      "prompt": "Tính:\na) $\\sqrt[3]{27}$;\nb) $\\sqrt[3]{-64}$;\nc) $\\sqrt[3]{0{,}125}$;\nd) $\\sqrt[3]{-\\dfrac{8}{125}}$.",
+      "hint": "Viết các số dưới dấu căn bậc ba dưới dạng lập phương của một số thực.",
+      "solution": [
+        "- **a)** $\\sqrt[3]{27} = \\sqrt[3]{3^3} = 3$.\n- **b)** $\\sqrt[3]{-64} = \\sqrt[3]{(-4)^3} = -4$.\n- **c)** $\\sqrt[3]{0{,}125} = \\sqrt[3]{(0{,}5)^3} = 0{,}5$.\n- **d)** $\\sqrt[3]{-\\dfrac{8}{125}} = \\sqrt[3]{\\left(-\\dfrac{2}{5}\\right)^3} = -\\dfrac{2}{5}$."
+      ]
+    },
+    {
+      "slug": "bai-3-24-trang-62-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.24 trang 62 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 62,
+      "excerpt": "Rút gọn biểu thức: a) ∛(8x³) - 3x; b) ∛((x - 1)³) + 1.",
+      "prompt": "Rút gọn các biểu thức sau:\na) $\\sqrt[3]{8x^3} - 3x$;\nb) $\\sqrt[3]{(x - 1)^3} + 1$.",
+      "hint": "Áp dụng hằng đẳng thức $\\sqrt[3]{A^3} = A$ với mọi $A \\in \\mathbb{R}$.",
+      "solution": [
+        "- **a)** $\\sqrt[3]{8x^3} - 3x = \\sqrt[3]{(2x)^3} - 3x = 2x - 3x = -x$.",
+        "- **b)** $\\sqrt[3]{(x - 1)^3} + 1 = (x - 1) + 1 = x$."
+      ]
+    }
+  ]
+}

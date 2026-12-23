@@ -1,0 +1,102 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-8-khai-can-bac-hai-voi-phep-nhan-va-phep-chia",
+  "chapterId": "chuong-3",
+  "volume": 1,
+  "title": "Bài 8: Khai căn bậc hai với phép nhân và phép chia",
+  "seoTitle": "Giải Toán 9 Bài 8: Khai căn bậc hai với phép nhân và phép chia - Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm và lời giải chi tiết Bài 8 SGK Toán 9 Tập 1 Kết nối tri thức (Bài 3.7, 3.8, 3.9 trang 51): khai căn một tích, khai căn một thương và rút gọn căn thức.",
+  "updatedAt": "2026-12-23T15:22:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "theory": {
+    "slug": "ly-thuyet-bai-8-khai-can-bac-hai-voi-phep-nhan-va-phep-chia",
+    "title": "Lý thuyết Bài 8: Khai căn bậc hai với phép nhân và phép chia — Toán 9 Kết nối tri thức",
+    "summary": "1. Khai căn bậc hai một tích √(A·B) = √A · √B — 2. Khai căn bậc hai một thương √(A/B) = √A / √B và điều kiện áp dụng.",
+    "blocks": [
+      {
+        "heading": "1. Khai căn bậc hai với phép nhân",
+        "subHeading": "Liên hệ giữa phép nhân và phép khai căn",
+        "boxTitle": "Công thức trọng tâm",
+        "boxContent": [
+          "Với hai biểu thức không âm $A \\ge 0$ và $B \\ge 0$, ta có:",
+          "$$\\sqrt{A \\cdot B} = \\sqrt{A} \\cdot \\sqrt{B}.$$"
+        ],
+        "example": [
+          "$\\sqrt{12} \\cdot \\sqrt{3} = \\sqrt{12 \\cdot 3} = \\sqrt{36} = 6$."
+        ]
+      },
+      {
+        "heading": "2. Khai căn bậc hai với phép chia",
+        "subHeading": "Liên hệ giữa phép chia và phép khai căn",
+        "boxTitle": "Công thức trọng tâm",
+        "boxContent": [
+          "Với hai biểu thức $A \\ge 0$ và $B > 0$, ta có:",
+          "$$\\sqrt{\\dfrac{A}{B}} = \\dfrac{\\sqrt{A}}{\\sqrt{B}}.$$"
+        ],
+        "example": [
+          "$\\sqrt{99} : \\sqrt{11} = \\sqrt{\\dfrac{99}{11}} = \\sqrt{9} = 3$."
+        ],
+        "note": "Công thức chỉ đúng cho **phép nhân và phép chia**, tuyệt đối **không** tách căn với phép cộng/trừ: $\\sqrt{A + B} \\neq \\sqrt{A} + \\sqrt{B}$!"
+      }
+    ]
+  },
+  "quickQuizzes": [
+    {
+      "question": "Giá trị của biểu thức $\\sqrt{8} \\cdot (\\sqrt{50} - \\sqrt{2})$ là:",
+      "options": [
+        "$12$",
+        "$16$",
+        "$18$",
+        "$20$"
+      ],
+      "correctIndex": 1,
+      "explanation": "$\\sqrt{8 \\cdot 50} - \\sqrt{8 \\cdot 2} = \\sqrt{400} - \\sqrt{16} = 20 - 4 = 16$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-3-7-trang-51-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.7 trang 51 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 51,
+      "excerpt": "Tính: a) √12 · (√12 + √3); b) √8 · (√50 - √2); c) (√3 + √2)² - 2√6.",
+      "prompt": "Tính:\na) $\\sqrt{12} \\cdot (\\sqrt{12} + \\sqrt{3})$;\nb) $\\sqrt{8} \\cdot (\\sqrt{50} - \\sqrt{2})$;\nc) $(\\sqrt{3} + \\sqrt{2})^2 - 2\\sqrt{6}$.",
+      "hint": "Nhân phân phối rồi gộp hai căn bậc hai bằng quy tắc $\\sqrt{a} \\cdot \\sqrt{b} = \\sqrt{ab}$.",
+      "solution": [
+        "- **a)** $\\sqrt{12} \\cdot (\\sqrt{12} + \\sqrt{3}) = (\\sqrt{12})^2 + \\sqrt{12 \\cdot 3} = 12 + \\sqrt{36} = 12 + 6 = 18$.",
+        "- **b)** $\\sqrt{8} \\cdot (\\sqrt{50} - \\sqrt{2}) = \\sqrt{8 \\cdot 50} - \\sqrt{8 \\cdot 2} = \\sqrt{400} - \\sqrt{16} = 20 - 4 = 16$.",
+        "- **c)** $(\\sqrt{3} + \\sqrt{2})^2 - 2\\sqrt{6} = 3 + 2\\sqrt{6} + 2 - 2\\sqrt{6} = 5$."
+      ]
+    },
+    {
+      "slug": "bai-3-8-trang-51-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.8 trang 51 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 51,
+      "excerpt": "Rút gọn biểu thức √(2(a² - b²) · (a + b)/2) với a ≥ b > 0.",
+      "prompt": "Rút gọn biểu thức $\\sqrt{2(a^2 - b^2) \\cdot \\dfrac{a + b}{2}}$ với $a \\ge b > 0$.",
+      "hint": "Rút gọn thừa số $2$ rồi phân tích $a^2 - b^2 = (a - b)(a + b)$.",
+      "solution": [
+        "Với $a \\ge b > 0$, ta có $a + b > 0$ và $a - b \\ge 0$. Biến đổi biểu thức dưới dấu căn:",
+        "$$\\begin{aligned} \\sqrt{2(a^2 - b^2) \\cdot \\dfrac{a + b}{2}} &= \\sqrt{(a - b)(a + b)(a + b)} \\\\[4pt] &= \\sqrt{(a + b)^2(a - b)} \\\\[4pt] &= |a + b|\\sqrt{a - b} \\\\[4pt] &= (a + b)\\sqrt{a - b}. \\end{aligned}$$"
+      ]
+    },
+    {
+      "slug": "bai-3-9-trang-51-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.9 trang 51 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 51,
+      "excerpt": "Tính: a) √99 : √11; b) √7,84; c) √1 815 : √15.",
+      "prompt": "Tính:\na) $\\sqrt{99} : \\sqrt{11}$;\nb) $\\sqrt{7{,}84}$;\nc) $\\sqrt{1\\,815} : \\sqrt{15}$.",
+      "hint": "Dùng công thức $\\sqrt{a} : \\sqrt{b} = \\sqrt{\\dfrac{a}{b}}$ và viết $7{,}84 = \\dfrac{784}{100}$.",
+      "solution": [
+        "- **a)** $\\sqrt{99} : \\sqrt{11} = \\sqrt{\\dfrac{99}{11}} = \\sqrt{9} = 3$.",
+        "- **b)** $\\sqrt{7{,}84} = \\sqrt{\\dfrac{784}{100}} = \\dfrac{\\sqrt{784}}{\\sqrt{100}} = \\dfrac{28}{10} = 2{,}8$.",
+        "- **c)** $\\sqrt{1\\,815} : \\sqrt{15} = \\sqrt{\\dfrac{1\\,815}{15}} = \\sqrt{121} = 11$."
+      ]
+    }
+  ]
+}
