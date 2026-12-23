@@ -4,52 +4,154 @@
   "chapterId": "chuong-3",
   "volume": 1,
   "title": "Bài tập cuối chương 3",
-  "seoTitle": "Giải Toán 9 Bài tập cuối chương 3 (trang 64, 65 Tập 1) - Kết nối tri thức",
-  "summary": "Lời giải chi tiết Bài tập cuối chương 3 SGK Toán 9 Tập 1 Kết nối tri thức: ôn tập tổng hợp căn bậc hai, rút gọn biểu thức chứa căn và căn bậc ba.",
-  "updatedAt": "2026-12-23T15:30:00+07:00",
+  "seoTitle": "Giải Toán 9 Bài tập cuối chương 3 (đủ 8 bài 3.32 – 3.39 trang 65 Tập 1) - Kết nối tri thức",
+  "summary": "Lời giải chi tiết trọn bộ 8 bài tập cuối chương 3 SGK Toán 9 Tập 1 Kết nối tri thức (trang 65): Phần A. Trắc nghiệm (Bài 3.32 – 3.36) và Phần B. Tự luận (Bài 3.37 – 3.39).",
+  "updatedAt": "2026-12-23T15:32:00+07:00",
   "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
   "quickQuizzes": [
     {
-      "question": "Biểu thức $\\sqrt{4 - 2x}$ xác định khi và chỉ khi:",
+      "question": "Rút gọn biểu thức $\\sqrt[3]{(4 - \\sqrt{17})^3}$ ta được:",
       "options": [
-        "$x \\ge 2$",
-        "$x \\le 2$",
-        "$x > 2$",
-        "$x < -2$"
+        "$4 + \\sqrt{17}$",
+        "$4 - \\sqrt{17}$",
+        "$\\sqrt{17} - 4$",
+        "$-4 - \\sqrt{17}$"
       ],
       "correctIndex": 1,
-      "explanation": "$4 - 2x \\ge 0 \\Rightarrow -2x \\ge -4 \\Rightarrow x \\le 2$."
+      "explanation": "Với căn bậc ba, luôn có $\\sqrt[3]{A^3} = A$ với mọi $A \\in \\mathbb{R}$, nên $\\sqrt[3]{(4 - \\sqrt{17})^3} = 4 - \\sqrt{17}$."
+    },
+    {
+      "question": "Một vật rơi tự do từ độ cao $396{,}9\\text{ m}$ theo công thức $S = 4{,}9t^2$. Vật chạm đất sau:",
+      "options": [
+        "$8$ giây",
+        "$5$ giây",
+        "$11$ giây",
+        "$9$ giây"
+      ],
+      "correctIndex": 3,
+      "explanation": "$4{,}9t^2 = 396{,}9 \\Rightarrow t^2 = 81 \\Rightarrow t = 9$ giây."
     }
   ],
   "items": [
     {
-      "slug": "bai-3-32-trang-64-toan-9-tap-1",
+      "slug": "bai-3-32-trang-65-toan-9-tap-1",
       "kind": "bai-tap",
-      "label": "Bài 3.32 trang 64 Toán 9 Tập 1",
+      "label": "Bài 3.32 trang 65 Toán 9 Tập 1",
       "sectionTitle": "A. Trắc nghiệm",
-      "page": 64,
-      "excerpt": "Giá trị của biểu thức √(64) - ∛(-27) bằng: A. 5 — B. 11 — C. -11 — D. -5.",
-      "prompt": "Giá trị của biểu thức $\\sqrt{64} - \\sqrt[3]{-27}$ bằng:\n\nA. $5$\nB. $11$\nC. $-11$\nD. $-5$",
-      "hint": "Tính riêng $\\sqrt{64} = 8$ và $\\sqrt[3]{-27} = -3$ rồi trừ cẩn thận dấu âm.",
+      "page": 65,
+      "excerpt": "Căn bậc hai của 4 là: A. 2 — B. -2 — C. 2 và -2 — D. √2 và -√2.",
+      "prompt": "Căn bậc hai của $4$ là:\n\nA. $2$.\nB. $-2$.\nC. $2$ và $-2$.\nD. $\\sqrt{2}$ và $-\\sqrt{2}$.",
+      "hint": "Số dương có đúng hai căn bậc hai đối nhau.",
       "solution": [
-        "Ta có $\\sqrt{64} = 8$ và $\\sqrt[3]{-27} = -3$.",
-        "Do đó $\\sqrt{64} - \\sqrt[3]{-27} = 8 - (-3) = 8 + 3 = 11$.",
-        "**Chọn đáp án B.**"
+        "Vì $2^2 = 4$ và $(-2)^2 = 4$ nên căn bậc hai của $4$ là $2$ và $-2$. **Chọn đáp án C.**"
       ]
     },
     {
       "slug": "bai-3-33-trang-65-toan-9-tap-1",
       "kind": "bai-tap",
       "label": "Bài 3.33 trang 65 Toán 9 Tập 1",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 65,
+      "excerpt": "Căn bậc hai số học của 49 là: A. 7 — B. -7 — C. 7 và -7 — D. √7 và -√7.",
+      "prompt": "Căn bậc hai số học của $49$ là:\n\nA. $7$.\nB. $-7$.\nC. $7$ và $-7$.\nD. $\\sqrt{7}$ và $-\\sqrt{7}$.",
+      "hint": "Căn bậc hai **số học** của số dương là giá trị không âm duy nhất.",
+      "solution": [
+        "Căn bậc hai số học của $49$ là $\\sqrt{49} = 7$. **Chọn đáp án A.**"
+      ]
+    },
+    {
+      "slug": "bai-3-34-trang-65-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.34 trang 65 Toán 9 Tập 1",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 65,
+      "excerpt": "Rút gọn biểu thức ∛((4 - √17)³) ta được: A. 4 + √17 — B. 4 - √17 — C. √17 - 4 — D. -4 - √17.",
+      "prompt": "Rút gọn biểu thức $\\sqrt[3]{(4 - \\sqrt{17})^3}$ ta được:\n\nA. $4 + \\sqrt{17}$.\nB. $4 - \\sqrt{17}$.\nC. $\\sqrt{17} - 4$.\nD. $-4 - \\sqrt{17}$.",
+      "hint": "Nhớ $\\sqrt[3]{A^3} = A$ (không có dấu giá trị tuyệt đối như căn bậc hai!).",
+      "solution": [
+        "Áp dụng tính chất $\\sqrt[3]{A^3} = A$ với mọi $A \\in \\mathbb{R}$, ta có $\\sqrt[3]{(4 - \\sqrt{17})^3} = 4 - \\sqrt{17}$.",
+        "**Chọn đáp án B.**"
+      ]
+    },
+    {
+      "slug": "bai-3-35-trang-65-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.35 trang 65 Toán 9 Tập 1",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 65,
+      "excerpt": "Độ dài đường kính (mét) của hình tròn có diện tích 4 m² làm tròn đến chữ số thập phân thứ hai bằng: A. 2,26 — B. 2,50 — C. 1,13 — D. 1,12.",
+      "prompt": "Độ dài đường kính (mét) của hình tròn có diện tích $4\\text{ m}^2$ sau khi làm tròn kết quả đến chữ số thập phân thứ hai bằng:\n\nA. $2{,}26$.\nB. $2{,}50$.\nC. $1{,}13$.\nD. $1{,}12$.",
+      "hint": "Diện tích hình tròn $S = \\pi R^2 = 4 \\Rightarrow R = \\dfrac{2}{\\sqrt{\\pi}}$, đường kính $d = 2R = \\dfrac{4}{\\sqrt{\\pi}}$.",
+      "solution": [
+        "Ta có $S = \\pi R^2 = 4 \\Rightarrow R = \\sqrt{\\dfrac{4}{\\pi}} = \\dfrac{2}{\\sqrt{\\pi}}\\text{ (m)}$.",
+        "Độ dài đường kính hình tròn là $d = 2R = \\dfrac{4}{\\sqrt{\\pi}} \\approx 2{,}2567 \\approx 2{,}26\\text{ (m)}$.",
+        "**Chọn đáp án A.**"
+      ]
+    },
+    {
+      "slug": "bai-3-36-trang-65-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.36 trang 65 Toán 9 Tập 1",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 65,
+      "excerpt": "Một vật rơi tự do từ độ cao 396,9 m theo công thức S = 4,9t². Vật chạm đất sau: A. 8 giây — B. 5 giây — C. 11 giây — D. 9 giây.",
+      "prompt": "Một vật rơi tự do từ độ cao $396{,}9\\text{ m}$. Biết quãng đường chuyển động $S$ (mét) của vật phụ thuộc vào thời gian $t$ (giây) bởi công thức $S = 4{,}9t^2$. Vật chạm đất sau:\n\nA. $8$ giây.\nB. $5$ giây.\nC. $11$ giây.\nD. $9$ giây.",
+      "hint": "Thay $S = 396{,}9$ vào $S = 4{,}9t^2$ rồi giải tìm $t > 0$.",
+      "solution": [
+        "Khi vật chạm đất, $S = 396{,}9\\text{ m}$ nên:",
+        "$$4{,}9t^2 = 396{,}9 \\Rightarrow t^2 = \\dfrac{396{,}9}{4{,}9} = 81 \\Rightarrow t = 9\\text{ (giây)} \\quad (\\text{vì } t > 0).$$",
+        "**Chọn đáp án D.**"
+      ]
+    },
+    {
+      "slug": "bai-3-37-trang-65-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.37 trang 65 Toán 9 Tập 1",
       "sectionTitle": "B. Tự luận",
       "page": 65,
-      "excerpt": "Rút gọn biểu thức M = (√x/(√x + 2) + 2/(√x - 2)) : (x + 4)/(x - 4) với x ≥ 0, x ≠ 4.",
-      "prompt": "Rút gọn biểu thức:\n\n$$M = \\left(\\dfrac{\\sqrt{x}}{\\sqrt{x} + 2} + \\dfrac{2}{\\sqrt{x} - 2}\\right) : \\dfrac{x + 4}{x - 4} \\quad (\\text{với } x \\ge 0,\\, x \\neq 4).$$",
-      "hint": "Quy đồng trong ngoặc với mẫu chung $(\\sqrt{x} + 2)(\\sqrt{x} - 2) = x - 4$, sau đó nhân nghịch đảo.",
+      "excerpt": "Không sử dụng MTCT, tính giá trị của biểu thức A = √((√3 - 2)²) + √(4(2 + √3)²) - 1/(2 - √3).",
+      "prompt": "Không sử dụng MTCT, tính giá trị của biểu thức:\n\n$$A = \\sqrt{(\\sqrt{3} - 2)^2} + \\sqrt{4(2 + \\sqrt{3})^2} - \\dfrac{1}{2 - \\sqrt{3}}.$$",
+      "hint": "Dùng $\\sqrt{A^2} = |A|$ và trục căn thức $\\dfrac{1}{2 - \\sqrt{3}} = 2 + \\sqrt{3}$.",
       "solution": [
+        "Ta có:",
+        "$$\\begin{aligned} A &= |\\sqrt{3} - 2| + 2|2 + \\sqrt{3}| - \\dfrac{2 + \\sqrt{3}}{4 - 3} \\\\[4pt] &= (2 - \\sqrt{3}) + 2(2 + \\sqrt{3}) - (2 + \\sqrt{3}) \\\\[4pt] &= 2 - \\sqrt{3} + 4 + 2\\sqrt{3} - 2 - \\sqrt{3} \\\\[4pt] &= 4. \\end{aligned}$$",
+        "Vậy **$A = 4$**."
+      ]
+    },
+    {
+      "slug": "bai-3-38-trang-65-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.38 trang 65 Toán 9 Tập 1",
+      "sectionTitle": "B. Tự luận",
+      "page": 65,
+      "excerpt": "Cho biểu thức A = (√x + 2)/(√x - 2) - 4/(√x + 2) (x ≥ 0 và x ≠ 4). a) Rút gọn A; b) Tính giá trị của A tại x = 14.",
+      "prompt": "Cho biểu thức $A = \\dfrac{\\sqrt{x} + 2}{\\sqrt{x} - 2} - \\dfrac{4}{\\sqrt{x} + 2}$ ($x \\ge 0$ và $x \\neq 4$).\na) Rút gọn biểu thức $A$.\nb) Tính giá trị của $A$ tại $x = 14$.",
+      "hint": "Quy đồng với mẫu chung $(\\sqrt{x} - 2)(\\sqrt{x} + 2) = x - 4$.",
+      "solution": [
+        "#### a) Rút gọn biểu thức $\\boldsymbol{A}$",
         "Với $x \\ge 0$ và $x \\neq 4$, ta có:",
-        "$$\\begin{aligned} M &= \\dfrac{\\sqrt{x}(\\sqrt{x} - 2) + 2(\\sqrt{x} + 2)}{(\\sqrt{x} + 2)(\\sqrt{x} - 2)} \\cdot \\dfrac{x - 4}{x + 4} \\\\[6pt] &= \\dfrac{x - 2\\sqrt{x} + 2\\sqrt{x} + 4}{x - 4} \\cdot \\dfrac{x - 4}{x + 4} \\\\[6pt] &= \\dfrac{x + 4}{x - 4} \\cdot \\dfrac{x - 4}{x + 4} = 1. \\end{aligned}$$",
-        "Vậy **$M = 1$** với mọi $x \\ge 0, x \\neq 4$."
+        "$$\\begin{aligned} A &= \\dfrac{(\\sqrt{x} + 2)^2 - 4(\\sqrt{x} - 2)}{(\\sqrt{x} - 2)(\\sqrt{x} + 2)} \\\\[6pt] &= \\dfrac{x + 4\\sqrt{x} + 4 - 4\\sqrt{x} + 8}{x - 4} \\\\[6pt] &= \\dfrac{x + 12}{x - 4}. \\end{aligned}$$",
+        "#### b) Tính giá trị của $\\boldsymbol{A}$ tại $\\boldsymbol{x = 14}$",
+        "Thay $x = 14$ (thỏa mãn ĐKXĐ) vào biểu thức rút gọn, ta được:",
+        "$$A = \\dfrac{14 + 12}{14 - 4} = \\dfrac{26}{10} = \\dfrac{13}{5} = 2{,}6.$$"
+      ]
+    },
+    {
+      "slug": "bai-3-39-trang-65-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.39 trang 65 Toán 9 Tập 1",
+      "sectionTitle": "B. Tự luận",
+      "page": 65,
+      "excerpt": "Nhiệt lượng tỏa ra trên dây dẫn Q = I²Rt với R = 10 Ω trong 5 giây. a) Tính Q khi I = 1; 1,5; 2 A; b) Tính I khi Q = 800 J.",
+      "prompt": "Biết rằng nhiệt lượng tỏa ra trên dây dẫn được tính bởi công thức $Q = I^2Rt$, trong đó $Q$ tính bằng $\\text{J}$ (Joule), $R$ là điện trở ($\\Omega$), $I$ là cường độ dòng điện ($\\text{A}$), $t$ là thời gian (giây). Dòng điện chạy qua một dây dẫn có $R = 10\\,\\Omega$ trong thời gian $5$ giây.\na) Tính giá trị $Q\\text{ (J)}$ tương ứng khi $I = 1\\text{ A}$; $I = 1{,}5\\text{ A}$; $I = 2\\text{ A}$.\nb) Cường độ dòng điện là bao nhiêu Ampe để nhiệt lượng tỏa ra trên dây dẫn đạt $800\\text{ J}$?",
+      "hint": "Thay $R = 10, t = 5$ ta có công thức gọn $Q = 50I^2$.",
+      "solution": [
+        "Thay $R = 10\\,\\Omega$ và $t = 5\\text{ s}$ vào công thức, ta được $Q = 50I^2$.",
+        "#### a) Bảng giá trị $\\boldsymbol{Q}$",
+        "- Với $I = 1\\text{ A}$: $Q = 50 \\cdot 1^2 = 50\\text{ (J)}$.\n- Với $I = 1{,}5\\text{ A}$: $Q = 50 \\cdot (1{,}5)^2 = 112{,}5\\text{ (J)}$.\n- Với $I = 2\\text{ A}$: $Q = 50 \\cdot 2^2 = 200\\text{ (J)}$.",
+        "#### b) Tìm cường độ dòng điện $\\boldsymbol{I}$ khi $\\boldsymbol{Q = 800\\text{ J}}$",
+        "Ta có $50I^2 = 800 \\Rightarrow I^2 = 16 \\Rightarrow I = 4\\text{ (A)}$ (vì $I > 0$).",
+        "Vậy cường độ dòng điện cần là **$4\\text{ A}$**."
       ]
     }
   ]

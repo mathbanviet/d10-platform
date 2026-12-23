@@ -66,6 +66,27 @@
   ],
   "items": [
     {
+      "slug": "luyen-tap-2-trang-23-toan-9-tap-1",
+      "kind": "luyen-tap",
+      "label": "Luyện tập 2 trang 23 Toán 9 Tập 1",
+      "sectionTitle": "Luyện tập",
+      "page": 23,
+      "excerpt": "Nếu hai vòi nước cùng chảy vào một bể không có nước thì bể sẽ đầy trong 1 giờ 20 phút. Nếu mở riêng vòi 1 trong 10 phút và vòi 2 trong 12 phút thì được 2/15 bể...",
+      "prompt": "Nếu hai vòi nước cùng chảy vào một bể không có nước thì bể sẽ đầy trong $1$ giờ $20$ phút. Nếu mở riêng vòi thứ nhất trong $10$ phút và vòi thứ hai trong $12$ phút thì chỉ được $\\dfrac{2}{15}$ bể nước. Hỏi nếu mở riêng từng vòi thì thời gian để mỗi vòi chảy đầy bể nước là bao nhiêu phút?",
+      "hint": "Đổi $1$ giờ $20$ phút $= 80$ phút. Đặt ẩn phụ $u = \\dfrac{1}{x}, v = \\dfrac{1}{y}$ là phần bể mỗi vòi chảy được trong $1$ phút.",
+      "solution": [
+        "Đổi $1$ giờ $20$ phút $= 80$ phút.",
+        "Gọi $x, y$ (phút) lần lượt là thời gian vòi thứ nhất và vòi thứ hai chảy một mình đầy bể ($x > 80, y > 80$).",
+        "Trong $1$ phút, vòi thứ nhất chảy được $\\dfrac{1}{x}$ bể, vòi thứ hai chảy được $\\dfrac{1}{y}$ bể, cả hai vòi chảy được $\\dfrac{1}{80}$ bể. Ta có hệ:",
+        "$$\\begin{cases} \\dfrac{1}{x} + \\dfrac{1}{y} = \\dfrac{1}{80} \\\\[8pt] \\dfrac{10}{x} + \\dfrac{12}{y} = \\dfrac{2}{15}. \\end{cases}$$",
+        "Đặt $u = \\dfrac{1}{x}, v = \\dfrac{1}{y}$ ($u, v > 0$), hệ trở thành $\\begin{cases} u + v = \\dfrac{1}{80} \\\\ 10u + 12v = \\dfrac{2}{15}. \\end{cases}$",
+        "Nhân phương trình thứ nhất với $10$ được $10u + 10v = \\dfrac{1}{8}$. Trừ phương trình thứ hai cho phương trình này:",
+        "$$2v = \\dfrac{2}{15} - \\dfrac{1}{8} = \\dfrac{1}{120} \\Rightarrow v = \\dfrac{1}{240} \\Rightarrow y = 240.$$",
+        "Thay vào $u + v = \\dfrac{1}{80} \\Rightarrow u = \\dfrac{1}{80} - \\dfrac{1}{240} = \\dfrac{1}{120} \\Rightarrow x = 120$ (thỏa mãn điều kiện).",
+        "Vậy mở riêng từng vòi, **vòi thứ nhất chảy đầy bể trong $120$ phút ($2$ giờ)** và **vòi thứ hai trong $240$ phút ($4$ giờ)**."
+      ]
+    },
+    {
       "slug": "bai-1-15-trang-23-toan-9-tap-1",
       "kind": "bai-tap",
       "label": "Bài 1.15 trang 23 Toán 9 Tập 1",
@@ -115,21 +136,23 @@
       "label": "Bài 1.17 trang 23 Toán 9 Tập 1",
       "sectionTitle": "Bài tập SGK",
       "page": 23,
-      "excerpt": "Năm ngoái, hai đơn vị sản xuất nông nghiệp thu hoạch được 3 600 tấn thóc. Năm nay đơn vị 1 vượt 15%, đơn vị 2 vượt 12% nên thu được 4 050 tấn...",
-      "prompt": "Năm ngoái, hai đơn vị sản xuất nông nghiệp thu hoạch được $3\\,600$ tấn thóc. Năm nay, đơn vị thứ nhất làm vượt mức $15\\%$, đơn vị thứ hai làm vượt mức $12\\%$ so với năm ngoái, do đó cả hai đơn vị thu hoạch được $4\\,050$ tấn thóc. Hỏi năm ngoái, mỗi đơn vị thu hoạch được bao nhiêu tấn thóc?",
-      "hint": "Tổng số thóc vượt mức năm nay là $4\\,050 - 3\\,600 = 450$ tấn, bằng $0{,}15x + 0{,}12y$.",
+      "excerpt": "Năm ngoái, hai đơn vị sản xuất nông nghiệp thu hoạch được 3 600 tấn thóc. Năm nay hai đơn vị thu hoạch 4 095 tấn (đơn vị 1 vượt 15%, đơn vị 2 vượt 12%)...",
+      "prompt": "Năm ngoái, hai đơn vị sản xuất nông nghiệp thu hoạch được $3\\,600$ tấn thóc. Năm nay, hai đơn vị thu hoạch được $4\\,095$ tấn thóc. Hỏi năm nay, mỗi đơn vị thu hoạch được bao nhiêu tấn thóc, biết rằng năm nay, đơn vị thứ nhất làm vượt mức $15\\%$, đơn vị thứ hai làm vượt mức $12\\%$ so với năm ngoái? Hãy dùng máy tính cầm tay để kiểm tra lại kết quả thu được.",
+      "hint": "Gọi sản lượng năm ngoái của hai đơn vị là $x, y$. Tổng số thóc vượt mức năm nay là $4\\,095 - 3\\,600 = 495$ tấn. Nhớ tính lại sản lượng **năm nay** để trả lời câu hỏi!",
       "solution": [
-        "Gọi $x, y$ (tấn) lần lượt là số thóc đơn vị thứ nhất và đơn vị thứ hai thu hoạch được năm ngoái (điều kiện: $0 < x, y < 3\\,600$).",
+        "Gọi $x, y$ (tấn) lần lượt là số thóc đơn vị thứ nhất và đơn vị thứ hai thu hoạch được **năm ngoái** (điều kiện: $0 < x, y < 3\\,600$).",
         "- Năm ngoái cả hai đơn vị thu hoạch $3\\,600$ tấn nên: $x + y = 3\\,600$.",
-        "- Số thóc làm vượt mức năm nay của hai đơn vị là $4\\,050 - 3\\,600 = 450$ tấn, nên ta có phương trình: $0{,}15x + 0{,}12y = 450$.",
+        "- Năm nay tổng số thóc vượt mức là $4\\,095 - 3\\,600 = 495$ tấn, nên: $0{,}15x + 0{,}12y = 495$.",
         "Ta có hệ phương trình:",
-        "$$\\begin{cases} x + y = 3\\,600 \\\\[4pt] 0{,}15x + 0{,}12y = 450. \\end{cases}$$",
-        "Từ phương trình thứ nhất rút $y = 3\\,600 - x$, thế vào phương trình thứ hai:",
-        "$$\\begin{aligned} 0{,}15x + 0{,}12(3\\,600 - x) &= 450 \\\\[4pt] 0{,}03x + 432 &= 450 \\\\[4pt] 0{,}03x &= 18 \\\\[4pt] x &= 600. \\end{aligned}$$",
-        "Suy ra $y = 3\\,600 - 600 = 3\\,000$ (thỏa mãn điều kiện).",
-        "Vậy năm ngoái đơn vị thứ nhất thu hoạch **$600$ tấn thóc**, đơn vị thứ hai thu hoạch **$3\\,000$ tấn thóc**."
+        "$$\\begin{cases} x + y = 3\\,600 \\\\[4pt] 0{,}15x + 0{,}12y = 495. \\end{cases}$$",
+        "Rút $y = 3\\,600 - x$ thế vào phương trình thứ hai:",
+        "$$\\begin{aligned} 0{,}15x + 0{,}12(3\\,600 - x) &= 495 \\\\[4pt] 0{,}03x + 432 &= 495 \\\\[4pt] 0{,}03x &= 63 \\\\[4pt] x &= 2\\,100. \\end{aligned}$$",
+        "Suy ra $y = 3\\,600 - 2\\,100 = 1\\,500$ (thỏa mãn điều kiện).",
+        "Số thóc mỗi đơn vị thu hoạch được trong **năm nay** là:",
+        "- Đơn vị thứ nhất: $2\\,100 \\cdot 1{,}15 = 2\\,415$ (tấn).\n- Đơn vị thứ hai: $1\\,500 \\cdot 1{,}12 = 1\\,680$ (tấn).",
+        "Vậy năm nay, **đơn vị thứ nhất thu hoạch $2\\,415$ tấn thóc** và **đơn vị thứ hai thu hoạch $1\\,680$ tấn thóc**."
       ],
-      "huy990Tip": "Kiểm tra nhanh trên huy-990 PRO: $600 \\times 1{,}15 + 3000 \\times 1{,}12 = 690 + 3360 = 4050$ tấn — khớp tuyệt đối!"
+      "huy990Tip": "Kiểm tra nhanh trên huy-990 PRO: $2\\,415 + 1\\,680 = 4\\,095$ tấn — khớp tuyệt đối!"
     },
     {
       "slug": "bai-1-18-trang-23-toan-9-tap-1",

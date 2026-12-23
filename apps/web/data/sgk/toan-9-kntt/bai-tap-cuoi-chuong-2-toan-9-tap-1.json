@@ -4,21 +4,32 @@
   "chapterId": "chuong-2",
   "volume": 1,
   "title": "Bài tập cuối chương 2",
-  "seoTitle": "Giải Toán 9 Bài tập cuối chương 2 (trang 42, 43 Tập 1) - Kết nối tri thức",
-  "summary": "Lời giải chi tiết Bài tập cuối chương 2 SGK Toán 9 Tập 1 Kết nối tri thức: ôn tập tổng hợp phương trình tích, phương trình chứa ẩn ở mẫu, bất đẳng thức và bất phương trình bậc nhất một ẩn.",
-  "updatedAt": "2026-12-23T15:15:00+07:00",
+  "seoTitle": "Giải Toán 9 Bài tập cuối chương 2 (đủ 12 bài 2.21 – 2.32 trang 42, 43 Tập 1) - Kết nối tri thức",
+  "summary": "Lời giải chi tiết trọn bộ 12 bài tập cuối chương 2 SGK Toán 9 Tập 1 Kết nối tri thức (trang 42, 43): Phần A. Trắc nghiệm (Bài 2.21 – 2.25) và Phần B. Tự luận (Bài 2.26 – 2.32).",
+  "updatedAt": "2026-12-23T15:25:00+07:00",
   "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
   "quickQuizzes": [
     {
-      "question": "Bất phương trình nào sau đây là bất phương trình bậc nhất một ẩn?",
+      "question": "Nghiệm của bất phương trình $-2x + 1 < 0$ là:",
       "options": [
-        "$0x + 3 > 0$",
-        "$x^2 - 1 \\le 0$",
-        "$-3x + 5 \\ge 0$",
-        "$\\dfrac{1}{x} + 2 < 0$"
+        "$x < \\dfrac{1}{2}$",
+        "$x > \\dfrac{1}{2}$",
+        "$x \\le \\dfrac{1}{2}$",
+        "$x \\ge \\dfrac{1}{2}$"
+      ],
+      "correctIndex": 1,
+      "explanation": "$-2x + 1 < 0 \\Rightarrow -2x < -1 \\Rightarrow x > \\dfrac{1}{2}$ (chia cho $-2 < 0$ phải đổi chiều)."
+    },
+    {
+      "question": "Nghiệm của bất phương trình $1 - 2x \\ge 2 - x$ là:",
+      "options": [
+        "$x > \\dfrac{1}{2}$",
+        "$x < \\dfrac{1}{2}$",
+        "$x \\le -1$",
+        "$x \\ge -1$"
       ],
       "correctIndex": 2,
-      "explanation": "Bất phương trình bậc nhất một ẩn có dạng $ax + b \\ge 0$ với $a \\neq 0$. Phương án $-3x + 5 \\ge 0$ có $a = -3 \\neq 0$ thỏa mãn."
+      "explanation": "$-2x + x \\ge 2 - 1 \\Rightarrow -x \\ge 1 \\Rightarrow x \\le -1$."
     }
   ],
   "items": [
@@ -28,12 +39,11 @@
       "label": "Bài 2.21 trang 42 Toán 9 Tập 1",
       "sectionTitle": "A. Trắc nghiệm",
       "page": 42,
-      "excerpt": "Nghiệm của phương trình (x - 3)(2x + 4) = 0 là: A. x = 3; x = 2 — B. x = 3; x = -2 — C. x = -3; x = 2 — D. x = -3; x = -2.",
-      "prompt": "Nghiệm của phương trình $(x - 3)(2x + 4) = 0$ là:\n\nA. $x = 3$ và $x = 2$\nB. $x = 3$ và $x = -2$\nC. $x = -3$ và $x = 2$\nD. $x = -3$ và $x = -2$",
-      "hint": "Giải từng nhân tử bằng $0$: $x - 3 = 0$ và $2x + 4 = 0$.",
+      "excerpt": "Nghiệm của bất phương trình -2x + 1 < 0 là: A. x < 1/2 — B. x > 1/2 — C. x ≤ 1/2 — D. x ≥ 1/2.",
+      "prompt": "Nghiệm của bất phương trình $-2x + 1 < 0$ là:\n\nA. $x < \\dfrac{1}{2}$.\nB. $x > \\dfrac{1}{2}$.\nC. $x \\le \\dfrac{1}{2}$.\nD. $x \\ge \\dfrac{1}{2}$.",
+      "hint": "Chuyển $+1$ sang vế phải rồi chia cả hai vế cho $-2 < 0$ (nhớ đổi chiều!).",
       "solution": [
-        "Ta có $(x - 3)(2x + 4) = 0$:",
-        "- $x - 3 = 0 \\Rightarrow x = 3$;\n- $2x + 4 = 0 \\Rightarrow x = -2$.",
+        "Ta có: $-2x + 1 < 0 \\Rightarrow -2x < -1 \\Rightarrow x > \\dfrac{1}{2}$.",
         "**Chọn đáp án B.**"
       ]
     },
@@ -41,36 +51,195 @@
       "slug": "bai-2-22-trang-42-toan-9-tap-1",
       "kind": "bai-tap",
       "label": "Bài 2.22 trang 42 Toán 9 Tập 1",
-      "sectionTitle": "B. Tự luận",
+      "sectionTitle": "A. Trắc nghiệm",
       "page": 42,
-      "excerpt": "Giải phương trình chứa ẩn ở mẫu: 3/(x - 2) + 2/(x + 1) = (2x + 5)/((x - 2)(x + 1)).",
-      "prompt": "Giải phương trình:\n\n$$\\dfrac{3}{x - 2} + \\dfrac{2}{x + 1} = \\dfrac{2x + 5}{(x - 2)(x + 1)}.$$",
-      "hint": "ĐKXĐ: $x \\neq 2$ và $x \\neq -1$. Quy đồng mẫu chung $(x - 2)(x + 1)$ rồi khử mẫu.",
+      "excerpt": "Điều kiện xác định của phương trình x/(2x + 1) + 3/(x - 5) = x/((2x + 1)(x - 5)) là...",
+      "prompt": "Điều kiện xác định của phương trình $\\dfrac{x}{2x + 1} + \\dfrac{3}{x - 5} = \\dfrac{x}{(2x + 1)(x - 5)}$ là:\n\nA. $x \\neq -\\dfrac{1}{2}$.\nB. $x \\neq -\\dfrac{1}{2}$ và $x \\neq -5$.\nC. $x \\neq 5$.\nD. $x \\neq -\\dfrac{1}{2}$ và $x \\neq 5$.",
+      "hint": "Đặt cả hai nhân tử ở mẫu $2x + 1 \\neq 0$ và $x - 5 \\neq 0$.",
       "solution": [
-        "Điều kiện xác định (ĐKXĐ): $x \\neq 2$ và $x \\neq -1$.",
-        "Quy đồng mẫu thức hai vế với mẫu chung $(x - 2)(x + 1)$ rồi khử mẫu, ta được:",
-        "$$\\begin{aligned} 3(x + 1) + 2(x - 2) &= 2x + 5 \\\\[4pt] 3x + 3 + 2x - 4 &= 2x + 5 \\\\[4pt] 5x - 1 &= 2x + 5 \\\\[4pt] 3x &= 6 \\\\[4pt] x &= 2. \\end{aligned}$$",
-        "Vì $x = 2$ **không thỏa mãn ĐKXĐ** ($x \\neq 2$) nên bị loại.",
-        "Vậy phương trình đã cho **vô nghiệm**."
+        "Phương trình xác định khi $2x + 1 \\neq 0$ và $x - 5 \\neq 0$, tức là $x \\neq -\\dfrac{1}{2}$ và $x \\neq 5$.",
+        "**Chọn đáp án D.**"
       ]
     },
     {
-      "slug": "bai-2-23-trang-43-toan-9-tap-1",
+      "slug": "bai-2-23-trang-42-toan-9-tap-1",
       "kind": "bai-tap",
-      "label": "Bài 2.23 trang 43 Toán 9 Tập 1",
+      "label": "Bài 2.23 trang 42 Toán 9 Tập 1",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 42,
+      "excerpt": "Phương trình x - 1 = m + 4 có nghiệm lớn hơn 1 với: A. m ≥ -4 — B. m ≤ 4 — C. m > -4 — D. m < -4.",
+      "prompt": "Phương trình $x - 1 = m + 4$ có nghiệm lớn hơn $1$ với:\n\nA. $m \\ge -4$.\nB. $m \\le 4$.\nC. $m > -4$.\nD. $m < -4$.",
+      "hint": "Rút $x = m + 5$ rồi giải bất phương trình $m + 5 > 1$.",
+      "solution": [
+        "Từ $x - 1 = m + 4$ suy ra nghiệm của phương trình là $x = m + 5$.",
+        "Để nghiệm lớn hơn $1$ thì $m + 5 > 1 \\Rightarrow m > -4$.",
+        "**Chọn đáp án C.**"
+      ]
+    },
+    {
+      "slug": "bai-2-24-trang-42-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.24 trang 42 Toán 9 Tập 1",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 42,
+      "excerpt": "Nghiệm của bất phương trình 1 - 2x ≥ 2 - x là: A. x > 1/2 — B. x < 1/2 — C. x ≤ -1 — D. x ≥ -1.",
+      "prompt": "Nghiệm của bất phương trình $1 - 2x \\ge 2 - x$ là:\n\nA. $x > \\dfrac{1}{2}$.\nB. $x < \\dfrac{1}{2}$.\nC. $x \\le -1$.\nD. $x \\ge -1$.",
+      "hint": "Chuyển $-x$ sang vế trái, chuyển $1$ sang vế phải rồi chia cho $-1 < 0$.",
+      "solution": [
+        "Ta có: $1 - 2x \\ge 2 - x \\Rightarrow -2x + x \\ge 2 - 1 \\Rightarrow -x \\ge 1 \\Rightarrow x \\le -1$.",
+        "**Chọn đáp án C.**"
+      ]
+    },
+    {
+      "slug": "bai-2-25-trang-42-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.25 trang 42 Toán 9 Tập 1",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 42,
+      "excerpt": "Cho a > b. Khi đó ta có: A. 2a > 3b — B. 2a > 2b + 1 — C. 5a + 1 > 5b + 1 — D. -3a < -3b - 3.",
+      "prompt": "Cho $a > b$. Khi đó ta có:\n\nA. $2a > 3b$.\nB. $2a > 2b + 1$.\nC. $5a + 1 > 5b + 1$.\nD. $-3a < -3b - 3$.",
+      "hint": "Nhân hai vế với số dương $5 > 0$ rồi cộng cả hai vế với $1$.",
+      "solution": [
+        "Vì $a > b$ và $5 > 0$ nên $5a > 5b$. Cộng cả hai vế với $1$ ta được $5a + 1 > 5b + 1$.",
+        "**Chọn đáp án C.**"
+      ]
+    },
+    {
+      "slug": "bai-2-26-trang-42-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.26 trang 42 Toán 9 Tập 1",
+      "sectionTitle": "B. Tự luận",
+      "page": 42,
+      "excerpt": "Giải các phương trình: a) (3x - 1)² - (x + 2)² = 0; b) x(x + 1) = 2(x² - 1).",
+      "prompt": "Giải các phương trình sau:\na) $(3x - 1)^2 - (x + 2)^2 = 0$;\nb) $x(x + 1) = 2(x^2 - 1)$.",
+      "hint": "Dùng hằng đẳng thức $A^2 - B^2 = (A - B)(A + B)$ và đặt nhân tử chung $(x + 1)$ để đưa về phương trình tích.",
+      "solution": [
+        "#### a) Giải phương trình $\\boldsymbol{(3x - 1)^2 - (x + 2)^2 = 0}$",
+        "$$\\begin{aligned} [(3x - 1) - (x + 2)][(3x - 1) + (x + 2)] &= 0 \\\\[4pt] (2x - 3)(4x + 1) &= 0. \\end{aligned}$$",
+        "- $2x - 3 = 0 \\Rightarrow x = \\dfrac{3}{2}$;\n- $4x + 1 = 0 \\Rightarrow x = -\\dfrac{1}{4}$.",
+        "Vậy phương trình có hai nghiệm là **$x = \\dfrac{3}{2}$** và **$x = -\\dfrac{1}{4}$**.",
+        "#### b) Giải phương trình $\\boldsymbol{x(x + 1) = 2(x^2 - 1)}$",
+        "$$\\begin{aligned} x(x + 1) - 2(x - 1)(x + 1) &= 0 \\\\[4pt] (x + 1)[x - 2(x - 1)] &= 0 \\\\[4pt] (x + 1)(2 - x) &= 0. \\end{aligned}$$",
+        "- $x + 1 = 0 \\Rightarrow x = -1$;\n- $2 - x = 0 \\Rightarrow x = 2$.",
+        "Vậy phương trình có hai nghiệm là **$x = -1$** và **$x = 2$**."
+      ]
+    },
+    {
+      "slug": "bai-2-27-trang-42-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.27 trang 42 Toán 9 Tập 1",
+      "sectionTitle": "B. Tự luận",
+      "page": 42,
+      "excerpt": "Giải các phương trình chứa ẩn ở mẫu: a) x/(x - 5) - 2/(x + 5) = x²/(x² - 25); b) 1/(x + 1) - x/(x² - x + 1) = 3/(x³ + 1).",
+      "prompt": "Giải các phương trình sau:\na) $\\dfrac{x}{x - 5} - \\dfrac{2}{x + 5} = \\dfrac{x^2}{x^2 - 25}$;\nb) $\\dfrac{1}{x + 1} - \\dfrac{x}{x^2 - x + 1} = \\dfrac{3}{x^3 + 1}$.",
+      "hint": "Luôn đặt ĐKXĐ và kiểm tra lại nghiệm tìm được sau khi khử mẫu!",
+      "solution": [
+        "#### a) Giải phương trình $\\boldsymbol{\\dfrac{x}{x - 5} - \\dfrac{2}{x + 5} = \\dfrac{x^2}{x^2 - 25}}$",
+        "ĐKXĐ: $x \\neq 5$ và $x \\neq -5$.",
+        "Quy đồng mẫu thức hai vế với mẫu chung $x^2 - 25 = (x - 5)(x + 5)$ rồi khử mẫu, ta được:",
+        "$$\\begin{aligned} x(x + 5) - 2(x - 5) &= x^2 \\\\[4pt] x^2 + 5x - 2x + 10 &= x^2 \\\\[4pt] 3x &= -10 \\\\[4pt] x &= -\\dfrac{10}{3}. \\end{aligned}$$",
+        "Giá trị $x = -\\dfrac{10}{3}$ thỏa mãn ĐKXĐ. Vậy nghiệm của phương trình là **$x = -\\dfrac{10}{3}$**.",
+        "#### b) Giải phương trình $\\boldsymbol{\\dfrac{1}{x + 1} - \\dfrac{x}{x^2 - x + 1} = \\dfrac{3}{x^3 + 1}}$",
+        "Vì $x^3 + 1 = (x + 1)(x^2 - x + 1)$ và $x^2 - x + 1 > 0$ với mọi $x \\in \\mathbb{R}$ nên ĐKXĐ là $x \\neq -1$.",
+        "Quy đồng mẫu thức chung $x^3 + 1$ rồi khử mẫu, ta được:",
+        "$$\\begin{aligned} (x^2 - x + 1) - x(x + 1) &= 3 \\\\[4pt] -2x + 1 &= 3 \\\\[4pt] -2x &= 2 \\\\[4pt] x &= -1. \\end{aligned}$$",
+        "Vì $x = -1$ **không thỏa mãn ĐKXĐ** ($x \\neq -1$) nên bị loại. Vậy phương trình đã cho **vô nghiệm**."
+      ]
+    },
+    {
+      "slug": "bai-2-28-trang-42-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.28 trang 42 Toán 9 Tập 1",
+      "sectionTitle": "B. Tự luận",
+      "page": 42,
+      "excerpt": "Cho a < b, hãy so sánh: a) a + b + 5 với 2b + 5; b) -2a - 3 với -(a + b) - 3.",
+      "prompt": "Cho $a < b$, hãy so sánh:\na) $a + b + 5$ với $2b + 5$;\nb) $-2a - 3$ với $-(a + b) - 3$.",
+      "hint": "Cộng cùng một biểu thức vào hai vế của bất đẳng thức $a < b$; câu b nhân thêm $-1 < 0$ nhớ đổi chiều.",
+      "solution": [
+        "#### a) So sánh $\\boldsymbol{a + b + 5}$ với $\\boldsymbol{2b + 5}$",
+        "Từ $a < b$, cộng cả hai vế với $b + 5$, ta được:",
+        "$$a + b + 5 < b + b + 5 \\Rightarrow a + b + 5 < 2b + 5.$$",
+        "#### b) So sánh $\\boldsymbol{-2a - 3}$ với $\\boldsymbol{-(a + b) - 3}$",
+        "Từ $a < b$, cộng cả hai vế với $a$, ta được: $2a < a + b$.",
+        "Nhân cả hai vế với $-1 < 0$ (đổi chiều): $-2a > -(a + b)$.",
+        "Cộng cả hai vế với $-3$, ta được: **$-2a - 3 > -(a + b) - 3$**."
+      ]
+    },
+    {
+      "slug": "bai-2-29-trang-42-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.29 trang 42 Toán 9 Tập 1",
+      "sectionTitle": "B. Tự luận",
+      "page": 42,
+      "excerpt": "Giải các bất phương trình: a) 2x + 3(x + 1) > 5x - (2x - 4); b) (x + 1)(2x - 1) < 2x² - 4x + 1.",
+      "prompt": "Giải các bất phương trình:\na) $2x + 3(x + 1) > 5x - (2x - 4)$;\nb) $(x + 1)(2x - 1) < 2x^2 - 4x + 1$.",
+      "hint": "Nhân phá ngoặc rồi chuyển các hạng tử chứa $x$ sang vế trái, hằng số sang vế phải.",
+      "solution": [
+        "#### a) $\\boldsymbol{2x + 3(x + 1) > 5x - (2x - 4)}$",
+        "$$\\begin{aligned} 2x + 3x + 3 &> 5x - 2x + 4 \\\\[4pt] 5x + 3 &> 3x + 4 \\\\[4pt] 2x &> 1 \\\\[4pt] x &> \\dfrac{1}{2}. \\end{aligned}$$",
+        "Vậy nghiệm của bất phương trình là **$x > \\dfrac{1}{2}$**.",
+        "#### b) $\\boldsymbol{(x + 1)(2x - 1) < 2x^2 - 4x + 1}$",
+        "$$\\begin{aligned} 2x^2 - x + 2x - 1 &< 2x^2 - 4x + 1 \\\\[4pt] x - 1 &< -4x + 1 \\\\[4pt] 5x &< 2 \\\\[4pt] x &< \\dfrac{2}{5}. \\end{aligned}$$",
+        "Vậy nghiệm của bất phương trình là **$x < \\dfrac{2}{5}$**."
+      ]
+    },
+    {
+      "slug": "bai-2-30-trang-42-43-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.30 trang 42, 43 Toán 9 Tập 1",
       "sectionTitle": "B. Tự luận",
       "page": 43,
-      "excerpt": "Giải các bất phương trình: a) 2(x - 3) + 5 > 3x - 4; b) (2x - 1)/3 ≤ (x + 2)/2.",
-      "prompt": "Giải các bất phương trình sau:\na) $2(x - 3) + 5 > 3x - 4$;\nb) $\\dfrac{2x - 1}{3} \\le \\dfrac{x + 2}{2}$.",
-      "hint": "Câu a nhân phá ngoặc rồi chuyển vế; câu b nhân cả hai vế với $6 > 0$ để khử mẫu.",
+      "pageLabel": "trang 42, 43",
+      "excerpt": "Một hãng viễn thông nước ngoài có hai gói cước A (32 USD, 45 phút miễn phí, 0,4 USD/phút thêm) và B (44 USD, 0,25 USD/phút)...",
+      "prompt": "Một hãng viễn thông nước ngoài có hai gói cước như sau:\n- **Gói cước A:** Cước thuê bao hằng tháng $32$ USD; $45$ phút miễn phí; $0{,}4$ USD cho mỗi phút thêm.\n- **Gói cước B:** Cước thuê bao hằng tháng $44$ USD; không có phút miễn phí; $0{,}25$ USD/phút.\n\na) Hãy viết một phương trình xác định thời gian gọi (phút) mà phí phải trả trong cùng một tháng của hai gói cước là như nhau và giải phương trình đó.\nb) Nếu khách hàng chỉ gọi tối đa là $180$ phút trong $1$ tháng thì nên dùng gói cước nào? Nếu khách hàng gọi $500$ phút trong $1$ tháng thì nên dùng gói cước nào?",
+      "hint": "Với số phút gọi $x > 45$, chi phí gói A là $32 + 0{,}4(x - 45)$, chi phí gói B là $44 + 0{,}25x$.",
       "solution": [
-        "#### a) $\\boldsymbol{2(x - 3) + 5 > 3x - 4}$",
-        "$$\\begin{aligned} 2x - 6 + 5 &> 3x - 4 \\\\[4pt] 2x - 3x &> -4 + 1 \\\\[4pt] -x &> -3 \\\\[4pt] x &< 3. \\end{aligned}$$",
-        "Vậy nghiệm của bất phương trình là **$x < 3$**.",
-        "#### b) $\\boldsymbol{\\dfrac{2x - 1}{3} \\le \\dfrac{x + 2}{2}}$",
-        "Nhân cả hai vế với $6 > 0$ (giữ nguyên chiều bất đẳng thức):",
-        "$$\\begin{aligned} 2(2x - 1) &\\le 3(x + 2) \\\\[4pt] 4x - 2 &\\le 3x + 6 \\\\[4pt] x &\\le 8. \\end{aligned}$$",
-        "Vậy nghiệm của bất phương trình là **$x \\le 8$**."
+        "#### a) Thời gian gọi để phí hai gói cước bằng nhau",
+        "Gọi $x$ (phút) là thời gian gọi trong $1$ tháng ($x > 45$).",
+        "- Phí phải trả ở Gói A: $32 + 0{,}4(x - 45)$ (USD).\n- Phí phải trả ở Gói B: $44 + 0{,}25x$ (USD).",
+        "Để phí hai gói cước như nhau, ta có phương trình:",
+        "$$\\begin{aligned} 32 + 0{,}4(x - 45) &= 44 + 0{,}25x \\\\[4pt] 14 + 0{,}4x &= 44 + 0{,}25x \\\\[4pt] 0{,}15x &= 30 \\\\[4pt] x &= 200. \\end{aligned}$$",
+        "Vậy khi gọi **$200$ phút/tháng** thì chi phí hai gói cước bằng nhau (cùng bằng $94$ USD).",
+        "#### b) Lựa chọn gói cước tiết kiệm hơn",
+        "- Khi gọi tối đa $180$ phút ($x \\le 180 < 200$): với $x = 180$, Gói A hết $32 + 0{,}4(180 - 45) = 86$ USD, Gói B hết $44 + 0{,}25 \\cdot 180 = 89$ USD. Do đó nên chọn **Gói cước A**.",
+        "- Khi gọi $500$ phút ($x = 500 > 200$): Gói A hết $32 + 0{,}4(500 - 45) = 214$ USD, Gói B hết $44 + 0{,}25 \\cdot 500 = 169$ USD. Do đó nên chọn **Gói cước B**."
+      ]
+    },
+    {
+      "slug": "bai-2-31-trang-43-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.31 trang 43 Toán 9 Tập 1",
+      "sectionTitle": "B. Tự luận",
+      "page": 43,
+      "excerpt": "Thanh tham dự kì kiểm tra tiếng Anh 4 bài (nghe, nói, đọc, viết). Điểm TB 3 bài đầu là 6,7. Bài viết cần bao nhiêu điểm để TB 4 bài từ 7,0 trở lên...",
+      "prompt": "Thanh tham dự một kì kiểm tra năng lực tiếng Anh gồm $4$ bài kiểm tra nghe, nói, đọc và viết. Mỗi bài kiểm tra có điểm là số nguyên từ $0$ đến $10$. Điểm trung bình của ba bài kiểm tra nghe, nói, đọc của Thanh là $6{,}7$. Hỏi bài kiểm tra viết của Thanh cần được bao nhiêu điểm để điểm trung bình cả $4$ bài kiểm tra được từ $7{,}0$ trở lên? Biết điểm trung bình được tính gần đúng đến chữ số thập phân thứ nhất.",
+      "hint": "Tổng điểm $3$ bài đầu là $3 \\cdot 6{,}7 = 20{,}1$. Lập bất phương trình $\\dfrac{20{,}1 + x}{4} \\ge 7{,}0$.",
+      "solution": [
+        "Gọi $x$ là điểm bài kiểm tra viết của Thanh ($x \\in \\mathbb{N};\\, 0 \\le x \\le 10$).",
+        "Tổng điểm ba bài nghe, nói, đọc là $3 \\cdot 6{,}7 = 20{,}1$ (điểm).",
+        "Để điểm trung bình cả $4$ bài kiểm tra được từ $7{,}0$ trở lên, ta có bất phương trình:",
+        "$$\\begin{aligned} \\dfrac{20{,}1 + x}{4} &\\ge 7{,}0 \\\\[4pt] 20{,}1 + x &\\ge 28 \\\\[4pt] x &\\ge 7{,}9. \\end{aligned}$$",
+        "Vì $x$ là số nguyên từ $0$ đến $10$ nên $x \\in \\{8;\\, 9;\\, 10\\}$.",
+        "*(Kiểm tra thêm với $x = 7$: điểm trung bình là $\\dfrac{27{,}1}{4} = 6{,}775 \\approx 6{,}8 < 7{,}0$, không đạt.)*",
+        "Vậy bài kiểm tra viết của Thanh cần đạt **ít nhất $8$ điểm** (tức là $8$, $9$ hoặc $10$ điểm)."
+      ]
+    },
+    {
+      "slug": "bai-2-32-trang-43-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.32 trang 43 Toán 9 Tập 1",
+      "sectionTitle": "B. Tự luận",
+      "page": 43,
+      "excerpt": "Mỗi bạn dự tuyển đội bóng rổ được ném 15 quả: vào +2 điểm, ra ngoài -1 điểm. Cần ném ít nhất bao nhiêu quả vào rổ để đạt từ 15 điểm trở lên...",
+      "prompt": "Để lập đội tuyển năng khiếu về bóng rổ của trường, thầy thể dục đưa ra quy định tuyển chọn như sau: mỗi bạn dự tuyển sẽ được ném $15$ quả bóng vào rổ, quả bóng vào rổ được cộng $2$ điểm; quả bóng ném ra ngoài bị trừ $1$ điểm. Nếu bạn nào có số điểm từ $15$ điểm trở lên thì sẽ được chọn vào đội tuyển. Hỏi một học sinh muốn được chọn vào đội tuyển thì phải ném ít nhất bao nhiêu quả vào rổ?",
+      "hint": "Gọi số quả ném vào rổ là $x$ ($0 \\le x \\le 15$), khi đó số quả ném ra ngoài là $15 - x$.",
+      "solution": [
+        "Gọi $x$ (quả) là số quả bóng học sinh ném vào rổ ($x \\in \\mathbb{N};\\, 0 \\le x \\le 15$).",
+        "Khi đó số quả bóng ném ra ngoài là $15 - x$ (quả).",
+        "Tổng số điểm học sinh đạt được là: $2x - 1 \\cdot (15 - x) = 3x - 15$ (điểm).",
+        "Để được chọn vào đội tuyển (từ $15$ điểm trở lên), ta có bất phương trình:",
+        "$$\\begin{aligned} 3x - 15 &\\ge 15 \\\\[4pt] 3x &\\ge 30 \\\\[4pt] x &\\ge 10. \\end{aligned}$$",
+        "Vậy một học sinh muốn được chọn vào đội tuyển phải ném **ít nhất $10$ quả vào rổ**."
       ]
     }
   ]
