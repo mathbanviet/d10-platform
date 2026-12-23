@@ -1,0 +1,294 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-2-giai-he-hai-phuong-trinh-bac-nhat-hai-an",
+  "chapterId": "chuong-1",
+  "volume": 1,
+  "title": "Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn",
+  "seoTitle": "Giải Toán 9 Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn - Kết nối tri thức",
+  "summary": "Lời giải chi tiết trọn bộ Mở đầu, Luyện tập 1–5, Thực hành máy tính cầm tay và Bài tập 1.6–1.9 (trang 11–16 SGK Toán 9 Tập 1 Kết nối tri thức) bằng phương pháp thế, cộng đại số và máy tính huy-990 PRO.",
+  "updatedAt": "2026-12-23T14:40:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "quickQuizzes": [
+    {
+      "question": "Nghiệm của hệ phương trình $\\begin{cases} 3x + 2y = 6 \\\\ 2x - 2y = 14 \\end{cases}$ là cặp số nào?",
+      "options": [
+        "$(4; -3)$",
+        "$(-4; 3)$",
+        "$(3; -4)$",
+        "$(4; 3)$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cộng từng vế hai phương trình ta được $5x = 20 \\Rightarrow x = 4$. Thay vào phương trình đầu: $12 + 2y = 6 \\Rightarrow y = -3$. Nghiệm là $(4; -3)$."
+    },
+    {
+      "question": "Hệ phương trình $\\begin{cases} -2x + y = 3 \\\\ 4x - 2y = -4 \\end{cases}$ có bao nhiêu nghiệm?",
+      "options": [
+        "Có nghiệm duy nhất",
+        "Có hai nghiệm phân biệt",
+        "Vô nghiệm",
+        "Vô số nghiệm"
+      ],
+      "correctIndex": 2,
+      "explanation": "Thế $y = 2x + 3$ vào phương trình thứ hai: $4x - 2(2x + 3) = -4 \\Rightarrow 0x = 2$ (vô lí), nên hệ phương trình vô nghiệm."
+    },
+    {
+      "question": "Khi giải hệ $\\begin{cases} x + 3y = -1 \\\\ 3x + 9y = -3 \\end{cases}$ bằng phương pháp thế, ta thu được kết luận nào?",
+      "options": [
+        "Hệ có nghiệm duy nhất $(-1; 0)$",
+        "Hệ vô nghiệm",
+        "Hệ có vô số nghiệm $(-1 - 3y; y)$ với $y \\in \\mathbb{R}$",
+        "Hệ có nghiệm duy nhất $(0; -\\frac{1}{3})$"
+      ],
+      "correctIndex": 2,
+      "explanation": "Thế $x = -1 - 3y$ vào phương trình thứ hai ta được $0y = 0$ (luôn đúng với mọi $y \\in \\mathbb{R}$), nên hệ có vô số nghiệm $(-1 - 3y; y)$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "mo-dau-trang-11-toan-9-tap-1",
+      "kind": "mo-dau",
+      "label": "Mở đầu trang 11 Toán 9 Tập 1",
+      "sectionTitle": "Tình huống mở đầu",
+      "page": 11,
+      "excerpt": "Làm thế nào để tìm được nghiệm của hệ hai phương trình bậc nhất hai ẩn như bài toán cổ Quýt, cam mười bảy quả tươi...",
+      "prompt": "Ở Bài 1, từ bài toán cổ *“Quýt, cam mười bảy quả tươi...”* ta đã lập được hệ phương trình:\n\n$$\\begin{cases} x + y = 17 \\\\[4pt] 10x + 3y = 100. \\end{cases}$$\n\nLàm thế nào để tìm được nghiệm $(x; y)$ của hệ phương trình trên bằng phép biến đổi đại số?",
+      "hint": "Rút một ẩn từ phương trình đơn giản hơn ($y = 17 - x$) rồi thế vào phương trình còn lại để đưa về phương trình bậc nhất một ẩn.",
+      "solution": [
+        "Từ phương trình thứ nhất, ta biểu diễn $y$ theo $x$: $y = 17 - x$.",
+        "Thế $y = 17 - x$ vào phương trình thứ hai, ta được phương trình một ẩn $x$:",
+        "$$\\begin{aligned} 10x + 3(17 - x) &= 100 \\\\[4pt] 10x + 51 - 3x &= 100 \\\\[4pt] 7x &= 49 \\\\[4pt] x &= 7. \\end{aligned}$$",
+        "Thay $x = 7$ vào $y = 17 - x$, ta được $y = 17 - 7 = 10$.",
+        "Vậy hệ phương trình có nghiệm duy nhất là **$(7; 10)$** (tức là có $7$ quả cam và $10$ quả quýt)."
+      ],
+      "huy990Tip": "Mở huy-990 PRO → Hệ phương trình 2 ẩn → nhập $(1, 1, 17)$ và $(10, 3, 100)$ để kiểm tra nhanh nghiệm $(7; 10)$."
+    },
+    {
+      "slug": "luyen-tap-1-trang-12-toan-9-tap-1",
+      "kind": "luyen-tap",
+      "label": "Luyện tập 1 trang 12 Toán 9 Tập 1",
+      "sectionTitle": "1. Giải hệ phương trình bằng phương pháp thế",
+      "page": 12,
+      "excerpt": "Giải các hệ phương trình sau bằng phương pháp thế: a) { x - 3y = 2; -2x + 5y = 1 }; b) { 4x + y = -1; 7x + 2y = 1 }.",
+      "prompt": "Giải các hệ phương trình sau bằng phương pháp thế:\n\na) $\\begin{cases} x - 3y = 2 \\\\[3pt] -2x + 5y = 1 \\end{cases}$ \n\nb) $\\begin{cases} 4x + y = -1 \\\\[3pt] 7x + 2y = 1. \\end{cases}$",
+      "hint": "Chọn ẩn có hệ số bằng $1$ (như $x$ ở câu a và $y$ ở câu b) để rút theo ẩn kia cho gọn.",
+      "solution": [
+        "#### a) Giải hệ $\\boldsymbol{\\begin{cases} x - 3y = 2 \\\\ -2x + 5y = 1 \\end{cases}}$",
+        "Từ phương trình thứ nhất, ta có $x = 2 + 3y$. Thế vào phương trình thứ hai, ta được:",
+        "$$\\begin{aligned} -2(2 + 3y) + 5y &= 1 \\\\[4pt] -4 - 6y + 5y &= 1 \\\\[4pt] -y &= 5 \\\\[4pt] y &= -5. \\end{aligned}$$",
+        "Với $y = -5$, ta tính được $x = 2 + 3 \\cdot (-5) = 2 - 15 = -13$.",
+        "Vậy hệ phương trình có nghiệm duy nhất là **$(-13; -5)$**.",
+        "#### b) Giải hệ $\\boldsymbol{\\begin{cases} 4x + y = -1 \\\\ 7x + 2y = 1 \\end{cases}}$",
+        "Từ phương trình thứ nhất, ta có $y = -1 - 4x$. Thế vào phương trình thứ hai, ta được:",
+        "$$\\begin{aligned} 7x + 2(-1 - 4x) &= 1 \\\\[4pt] 7x - 2 - 8x &= 1 \\\\[4pt] -x &= 3 \\\\[4pt] x &= -3. \\end{aligned}$$",
+        "Với $x = -3$, ta tính được $y = -1 - 4 \\cdot (-3) = -1 + 12 = 11$.",
+        "Vậy hệ phương trình có nghiệm duy nhất là **$(-3; 11)$**."
+      ]
+    },
+    {
+      "slug": "luyen-tap-2-trang-12-toan-9-tap-1",
+      "kind": "luyen-tap",
+      "label": "Luyện tập 2 trang 12 Toán 9 Tập 1",
+      "sectionTitle": "1. Giải hệ phương trình bằng phương pháp thế",
+      "page": 12,
+      "excerpt": "Giải hệ phương trình sau bằng phương pháp thế: { -2x + y = 3; 4x - 2y = -4 }.",
+      "prompt": "Giải hệ phương trình sau bằng phương pháp thế:\n\n$$\\begin{cases} -2x + y = 3 \\\\[4pt] 4x - 2y = -4. \\end{cases}$$",
+      "hint": "Rút $y = 2x + 3$ từ phương trình thứ nhất rồi thế vào phương trình thứ hai để xem hệ có nghiệm hay vô nghiệm.",
+      "solution": [
+        "Từ phương trình thứ nhất, ta biểu diễn $y$ theo $x$: $y = 2x + 3$.",
+        "Thế $y = 2x + 3$ vào phương trình thứ hai, ta được:",
+        "$$\\begin{aligned} 4x - 2(2x + 3) &= -4 \\\\[4pt] 4x - 4x - 6 &= -4 \\\\[4pt] 0x &= 2. \\end{aligned}$$",
+        "Phương trình $0x = 2$ vô nghiệm (không có giá trị nào của $x$ thỏa mãn).",
+        "Vậy hệ phương trình đã cho **vô nghiệm**."
+      ]
+    },
+    {
+      "slug": "luyen-tap-3-trang-12-toan-9-tap-1",
+      "kind": "luyen-tap",
+      "label": "Luyện tập 3 trang 12 Toán 9 Tập 1",
+      "sectionTitle": "1. Giải hệ phương trình bằng phương pháp thế",
+      "page": 12,
+      "excerpt": "Giải hệ phương trình sau bằng phương pháp thế: { x + 3y = -1; 3x + 9y = -3 }.",
+      "prompt": "Giải hệ phương trình sau bằng phương pháp thế:\n\n$$\\begin{cases} x + 3y = -1 \\\\[4pt] 3x + 9y = -3. \\end{cases}$$",
+      "hint": "Rút $x = -1 - 3y$ từ phương trình thứ nhất rồi thế vào phương trình thứ hai.",
+      "solution": [
+        "Từ phương trình thứ nhất, ta biểu diễn $x$ theo $y$: $x = -1 - 3y$.",
+        "Thế $x = -1 - 3y$ vào phương trình thứ hai, ta được:",
+        "$$\\begin{aligned} 3(-1 - 3y) + 9y &= -3 \\\\[4pt] -3 - 9y + 9y &= -3 \\\\[4pt] 0y &= 0. \\end{aligned}$$",
+        "Phương trình $0y = 0$ nghiệm đúng với mọi $y \\in \\mathbb{R}$.",
+        "Vậy hệ phương trình đã cho có **vô số nghiệm**. Các nghiệm của hệ được viết dưới dạng **$(-1 - 3y; y)$** với $y \\in \\mathbb{R}$ tùy ý."
+      ]
+    },
+    {
+      "slug": "luyen-tap-4-trang-14-toan-9-tap-1",
+      "kind": "luyen-tap",
+      "label": "Luyện tập 4 trang 14 Toán 9 Tập 1",
+      "sectionTitle": "2. Giải hệ phương trình bằng phương pháp cộng đại số",
+      "page": 14,
+      "excerpt": "Giải các hệ phương trình sau bằng phương pháp cộng đại số: a) { -4x + 3y = 0; 4x - 5y = -8 }; b) { 4x + 3y = 0; x + 3y = 9 }.",
+      "prompt": "Giải các hệ phương trình sau bằng phương pháp cộng đại số:\n\na) $\\begin{cases} -4x + 3y = 0 \\\\[3pt] 4x - 5y = -8 \\end{cases}$\n\nb) $\\begin{cases} 4x + 3y = 0 \\\\[3pt] x + 3y = 9. \\end{cases}$",
+      "hint": "Câu a có hệ số của $x$ đối nhau ($-4$ và $4$) nên cộng từng vế; câu b có hệ số của $y$ bằng nhau (cùng là $3$) nên trừ từng vế.",
+      "solution": [
+        "#### a) Giải hệ $\\boldsymbol{\\begin{cases} -4x + 3y = 0 \\\\ 4x - 5y = -8 \\end{cases}}$",
+        "Cộng từng vế hai phương trình của hệ, ta được:",
+        "$$\\begin{aligned} (-4x + 3y) + (4x - 5y) &= 0 + (-8) \\\\[4pt] -2y &= -8 \\\\[4pt] y &= 4. \\end{aligned}$$",
+        "Thay $y = 4$ vào phương trình thứ nhất, ta có:",
+        "$$-4x + 3 \\cdot 4 = 0 \\Rightarrow -4x = -12 \\Rightarrow x = 3.$$",
+        "Vậy hệ phương trình có nghiệm duy nhất là **$(3; 4)$**.",
+        "#### b) Giải hệ $\\boldsymbol{\\begin{cases} 4x + 3y = 0 \\\\ x + 3y = 9 \\end{cases}}$",
+        "Trừ từng vế phương trình thứ nhất cho phương trình thứ hai, ta được:",
+        "$$\\begin{aligned} (4x + 3y) - (x + 3y) &= 0 - 9 \\\\[4pt] 3x &= -9 \\\\[4pt] x &= -3. \\end{aligned}$$",
+        "Thay $x = -3$ vào phương trình thứ hai, ta có:",
+        "$$-3 + 3y = 9 \\Rightarrow 3y = 12 \\Rightarrow y = 4.$$",
+        "Vậy hệ phương trình có nghiệm duy nhất là **$(-3; 4)$**."
+      ]
+    },
+    {
+      "slug": "luyen-tap-5-trang-14-toan-9-tap-1",
+      "kind": "luyen-tap",
+      "label": "Luyện tập 5 trang 14 Toán 9 Tập 1",
+      "sectionTitle": "2. Giải hệ phương trình bằng phương pháp cộng đại số",
+      "page": 14,
+      "excerpt": "Giải hệ phương trình sau bằng phương pháp cộng đại số: { 4x + 3y = 6; -5x + 2y = 9 }.",
+      "prompt": "Giải hệ phương trình sau bằng phương pháp cộng đại số:\n\n$$\\begin{cases} 4x + 3y = 6 \\\\[4pt] -5x + 2y = 9. \\end{cases}$$",
+      "hint": "Nhân hai vế của phương trình thứ nhất với $2$ và phương trình thứ hai với $3$ để hệ số của $y$ cùng bằng $6$, rồi trừ từng vế.",
+      "solution": [
+        "Nhân hai vế của phương trình thứ nhất với $2$ và nhân hai vế của phương trình thứ hai với $3$, ta được hệ mới:",
+        "$$\\begin{cases} 8x + 6y = 12 \\\\[4pt] -15x + 6y = 27. \\end{cases}$$",
+        "Trừ từng vế phương trình thứ nhất cho phương trình thứ hai của hệ mới, ta được:",
+        "$$\\begin{aligned} (8x + 6y) - (-15x + 6y) &= 12 - 27 \\\\[4pt] 23x &= -15 \\\\[4pt] x &= -\\dfrac{15}{23}. \\end{aligned}$$",
+        "Thay $x = -\\dfrac{15}{23}$ vào phương trình $4x + 3y = 6$, ta được:",
+        "$$\\begin{aligned} 4 \\cdot \\left(-\\dfrac{15}{23}\\right) + 3y &= 6 \\\\[4pt] 3y &= 6 + \\dfrac{60}{23} = \\dfrac{198}{23} \\\\[4pt] y &= \\dfrac{66}{23}. \\end{aligned}$$",
+        "Vậy hệ phương trình có nghiệm duy nhất là **$\\left(-\\dfrac{15}{23};\\, \\dfrac{66}{23}\\right)$**."
+      ],
+      "huy990Tip": "Với hệ có nghiệm phân số như $\\left(-\\frac{15}{23}; \\frac{66}{23}\\right)$, bạn nên kiểm tra lại ngay trên huy-990 PRO (chế độ Hệ phương trình 2 ẩn) để tránh nhầm dấu."
+    },
+    {
+      "slug": "thuc-hanh-trang-15-toan-9-tap-1",
+      "kind": "hoat-dong",
+      "label": "Thực hành trang 15 Toán 9 Tập 1",
+      "sectionTitle": "3. Sử dụng máy tính cầm tay tìm nghiệm của hệ phương trình",
+      "page": 15,
+      "excerpt": "Sử dụng máy tính cầm tay để tìm nghiệm của hệ phương trình bậc nhất hai ẩn dạng chuẩn ax + by = c...",
+      "prompt": "Nêu quy trình bấm máy tính cầm tay (hoặc máy tính **huy-990 PRO**) để tìm nghiệm của hệ phương trình bậc nhất hai ẩn:\n\n$$\\begin{cases} a_1 x + b_1 y = c_1 \\\\[4pt] a_2 x + b_2 y = c_2. \\end{cases}$$",
+      "hint": "Đưa hệ phương trình về đúng dạng chuẩn $ax + by = c$ (hằng số $c$ nằm ở vế phải) trước khi nhập hệ số vào máy tính.",
+      "solution": [
+        "**Bước 1:** Biến đổi hai phương trình của hệ về đúng dạng chuẩn $ax + by = c$ (chuyển các hạng tử tự do sang vế phải).",
+        "**Bước 2:** Trên máy tính cầm tay (Casio fx-580VN X / fx-880BTG / **huy-990 PRO**):",
+        "- Chọn chế độ **Phương trình / Hệ phương trình** (`MENU` → `9` → `1` → chọn `2` ẩn).\n- Lần lượt nhập các hệ số $a_1, b_1, c_1$ của phương trình thứ nhất và $a_2, b_2, c_2$ của phương trình thứ hai (nhấn `=` sau mỗi hệ số).",
+        "**Bước 3:** Nhấn `=` để đọc kết quả:",
+        "- Máy hiện $x = x_0, y = y_0$: hệ có **nghiệm duy nhất** $(x_0; y_0)$.\n- Máy báo `No Solution`: hệ **vô nghiệm**.\n- Máy báo `Infinite Sol`: hệ có **vô số nghiệm**."
+      ],
+      "huy990Tip": "Bạn có thể bấm nút **Mở máy tính huy-990 PRO** ngay ở cột bên phải màn hình để thực hành giải hệ 2 ẩn trực tiếp!"
+    },
+    {
+      "slug": "bai-1-6-trang-16-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.6 trang 16 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 16,
+      "excerpt": "Giải các hệ phương trình sau bằng phương pháp thế: a) { x - y = 3; 3x - 4y = 2 }; b) { 7x - 3y = 13; 4x + y = 2 }; c) { 0,5x - 1,5y = 1; -x + 3y = 2 }.",
+      "prompt": "Giải các hệ phương trình sau bằng phương pháp thế:\n\na) $\\begin{cases} x - y = 3 \\\\[3pt] 3x - 4y = 2 \\end{cases}$\n\nb) $\\begin{cases} 7x - 3y = 13 \\\\[3pt] 4x + y = 2 \\end{cases}$\n\nc) $\\begin{cases} 0{,}5x - 1{,}5y = 1 \\\\[3pt] -x + 3y = 2. \\end{cases}$",
+      "hint": "Rút ẩn có hệ số bằng $1$ hoặc $-1$: câu a rút $x = y + 3$, câu b rút $y = 2 - 4x$, câu c rút $x = 3y - 2$.",
+      "solution": [
+        "#### a) Giải hệ $\\boldsymbol{\\begin{cases} x - y = 3 \\\\ 3x - 4y = 2 \\end{cases}}$",
+        "Từ phương trình thứ nhất, ta có $x = y + 3$. Thế vào phương trình thứ hai, ta được:",
+        "$$\\begin{aligned} 3(y + 3) - 4y &= 2 \\\\[4pt] 3y + 9 - 4y &= 2 \\\\[4pt] -y &= -7 \\\\[4pt] y &= 7. \\end{aligned}$$",
+        "Thay $y = 7$ vào $x = y + 3$, ta được $x = 7 + 3 = 10$.",
+        "Vậy hệ phương trình có nghiệm duy nhất là **$(10; 7)$**.",
+        "#### b) Giải hệ $\\boldsymbol{\\begin{cases} 7x - 3y = 13 \\\\ 4x + y = 2 \\end{cases}}$",
+        "Từ phương trình thứ hai, ta có $y = 2 - 4x$. Thế vào phương trình thứ nhất, ta được:",
+        "$$\\begin{aligned} 7x - 3(2 - 4x) &= 13 \\\\[4pt] 7x - 6 + 12x &= 13 \\\\[4pt] 19x &= 19 \\\\[4pt] x &= 1. \\end{aligned}$$",
+        "Thay $x = 1$ vào $y = 2 - 4x$, ta được $y = 2 - 4 \\cdot 1 = -2$.",
+        "Vậy hệ phương trình có nghiệm duy nhất là **$(1; -2)$**.",
+        "#### c) Giải hệ $\\boldsymbol{\\begin{cases} 0{,}5x - 1{,}5y = 1 \\\\ -x + 3y = 2 \\end{cases}}$",
+        "Từ phương trình thứ hai, ta có $x = 3y - 2$. Thế vào phương trình thứ nhất, ta được:",
+        "$$\\begin{aligned} 0{,}5(3y - 2) - 1{,}5y &= 1 \\\\[4pt] 1{,}5y - 1 - 1{,}5y &= 1 \\\\[4pt] 0y &= 2. \\end{aligned}$$",
+        "Phương trình $0y = 2$ vô nghiệm.",
+        "Vậy hệ phương trình đã cho **vô nghiệm**."
+      ]
+    },
+    {
+      "slug": "bai-1-7-trang-16-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.7 trang 16 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 16,
+      "excerpt": "Giải các hệ phương trình sau bằng phương pháp cộng đại số: a) { 3x + 2y = 6; 2x - 2y = 14 }; b) { 0,3x + 0,5y = 3; 1,5x - 2y = 1,5 }; c) { -2x + 6y = 8; 3x - 9y = -12 }.",
+      "prompt": "Giải các hệ phương trình sau bằng phương pháp cộng đại số:\n\na) $\\begin{cases} 3x + 2y = 6 \\\\[3pt] 2x - 2y = 14 \\end{cases}$\n\nb) $\\begin{cases} 0{,}3x + 0{,}5y = 3 \\\\[3pt] 1{,}5x - 2y = 1{,}5 \\end{cases}$\n\nc) $\\begin{cases} -2x + 6y = 8 \\\\[3pt] 3x - 9y = -12. \\end{cases}$",
+      "hint": "Câu a cộng trực tiếp hai vế; câu b nhân phương trình thứ nhất với $5$ để hệ số của $x$ cùng là $1{,}5$; câu c nhân pt1 với $3$ và pt2 với $2$.",
+      "solution": [
+        "#### a) Giải hệ $\\boldsymbol{\\begin{cases} 3x + 2y = 6 \\\\ 2x - 2y = 14 \\end{cases}}$",
+        "Cộng từng vế hai phương trình của hệ, ta được:",
+        "$$5x = 20 \\Rightarrow x = 4.$$",
+        "Thay $x = 4$ vào phương trình thứ nhất, ta có:",
+        "$$3 \\cdot 4 + 2y = 6 \\Rightarrow 2y = -6 \\Rightarrow y = -3.$$",
+        "Vậy hệ phương trình có nghiệm duy nhất là **$(4; -3)$**.",
+        "#### b) Giải hệ $\\boldsymbol{\\begin{cases} 0{,}3x + 0{,}5y = 3 \\\\ 1{,}5x - 2y = 1{,}5 \\end{cases}}$",
+        "Nhân hai vế của phương trình thứ nhất với $5$, ta được hệ mới:",
+        "$$\\begin{cases} 1{,}5x + 2{,}5y = 15 \\\\[4pt] 1{,}5x - 2y = 1{,}5. \\end{cases}$$",
+        "Trừ từng vế phương trình thứ nhất cho phương trình thứ hai, ta được:",
+        "$$4{,}5y = 13{,}5 \\Rightarrow y = 3.$$",
+        "Thay $y = 3$ vào phương trình $0{,}3x + 0{,}5y = 3$, ta có:",
+        "$$0{,}3x + 1{,}5 = 3 \\Rightarrow 0{,}3x = 1{,}5 \\Rightarrow x = 5.$$",
+        "Vậy hệ phương trình có nghiệm duy nhất là **$(5; 3)$**.",
+        "#### c) Giải hệ $\\boldsymbol{\\begin{cases} -2x + 6y = 8 \\\\ 3x - 9y = -12 \\end{cases}}$",
+        "Nhân hai vế của phương trình thứ nhất với $3$ và nhân hai vế của phương trình thứ hai với $2$, ta được:",
+        "$$\\begin{cases} -6x + 18y = 24 \\\\[4pt] 6x - 18y = -24. \\end{cases}$$",
+        "Cộng từng vế hai phương trình của hệ mới, ta được $0x + 0y = 0$ (luôn đúng với mọi $x, y \\in \\mathbb{R}$).",
+        "Từ phương trình đầu $-2x + 6y = 8$, chia hai vế cho $-2$ ta được $x - 3y = -4 \\Rightarrow x = 3y - 4$.",
+        "Vậy hệ phương trình có **vô số nghiệm** dạng **$(3y - 4; y)$** với $y \\in \\mathbb{R}$ tùy ý."
+      ]
+    },
+    {
+      "slug": "bai-1-8-trang-16-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.8 trang 16 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 16,
+      "excerpt": "Cho hệ phương trình { 2x - y = -3; -8x + my = 3 }. Giải hệ phương trình trong mỗi trường hợp: a) m = -2; b) m = -3; c) m = 3.",
+      "prompt": "Cho hệ phương trình (với $m$ là số đã cho):\n\n$$\\begin{cases} 2x - y = -3 \\\\[4pt] -8x + my = 3. \\end{cases}$$\n\nGiải hệ phương trình trong mỗi trường hợp sau:\na) $m = -2$;\nb) $m = -3$;\nc) $m = 3$.",
+      "hint": "Thay lần lượt từng giá trị của $m$ vào hệ, sau đó nhân phương trình thứ nhất với $4$ rồi cộng từng vế hai phương trình để khử ẩn $x$.",
+      "solution": [
+        "#### a) Trường hợp $\\boldsymbol{m = -2}$",
+        "Thay $m = -2$ vào hệ, ta được $\\begin{cases} 2x - y = -3 \\\\ -8x - 2y = 3. \\end{cases}$",
+        "Nhân phương trình thứ nhất với $4$, ta có $\\begin{cases} 8x - 4y = -12 \\\\ -8x - 2y = 3. \\end{cases}$",
+        "Cộng từng vế hai phương trình: $-6y = -9 \\Rightarrow y = \\dfrac{3}{2}$.",
+        "Thay $y = \\dfrac{3}{2}$ vào $2x - y = -3$: $2x = -3 + \\dfrac{3}{2} = -\\dfrac{3}{2} \\Rightarrow x = -\\dfrac{3}{4}$.",
+        "Vậy khi $m = -2$, hệ có nghiệm duy nhất là **$\\left(-\\dfrac{3}{4};\\, \\dfrac{3}{2}\\right)$**.",
+        "#### b) Trường hợp $\\boldsymbol{m = -3}$",
+        "Thay $m = -3$ vào hệ và nhân phương trình thứ nhất với $4$, ta được $\\begin{cases} 8x - 4y = -12 \\\\ -8x - 3y = 3. \\end{cases}$",
+        "Cộng từng vế hai phương trình: $-7y = -9 \\Rightarrow y = \\dfrac{9}{7}$.",
+        "Thay $y = \\dfrac{9}{7}$ vào $2x - y = -3$: $2x = -3 + \\dfrac{9}{7} = -\\dfrac{12}{7} \\Rightarrow x = -\\dfrac{6}{7}$.",
+        "Vậy khi $m = -3$, hệ có nghiệm duy nhất là **$\\left(-\\dfrac{6}{7};\\, \\dfrac{9}{7}\\right)$**.",
+        "#### c) Trường hợp $\\boldsymbol{m = 3}$",
+        "Thay $m = 3$ vào hệ và nhân phương trình thứ nhất với $4$, ta được $\\begin{cases} 8x - 4y = -12 \\\\ -8x + 3y = 3. \\end{cases}$",
+        "Cộng từng vế hai phương trình: $-y = -9 \\Rightarrow y = 9$.",
+        "Thay $y = 9$ vào $2x - y = -3$: $2x = 6 \\Rightarrow x = 3$.",
+        "Vậy khi $m = 3$, hệ có nghiệm duy nhất là **$(3; 9)$**."
+      ]
+    },
+    {
+      "slug": "bai-1-9-trang-16-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.9 trang 16 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 16,
+      "excerpt": "Dùng máy tính cầm tay thích hợp để tìm nghiệm của các hệ phương trình sau: a) { 12x - 5y + 24 = 0; -5x - 3y - 10 = 0 }...",
+      "prompt": "Dùng máy tính cầm tay thích hợp để tìm nghiệm của các hệ phương trình sau:\n\na) $\\begin{cases} 12x - 5y + 24 = 0 \\\\[3pt] -5x - 3y - 10 = 0 \\end{cases}$\n\nb) $\\begin{cases} \\dfrac{1}{3}x - y = 2 \\\\[5pt] \\dfrac{2}{3}x - 3y = 2 \\end{cases}$\n\nc) $\\begin{cases} 3x - 2y = 1 \\\\[4pt] -x + \\dfrac{2}{3}y = -\\dfrac{1}{3}. \\end{cases}$",
+      "hint": "Ở câu a nhớ chuyển các hạng tử tự do $+24$ và $-10$ sang vế phải thành $-24$ và $10$ trước khi bấm máy!",
+      "solution": [
+        "#### a) Hệ $\\boldsymbol{\\begin{cases} 12x - 5y + 24 = 0 \\\\ -5x - 3y - 10 = 0 \\end{cases}}$",
+        "Chuyển hằng số sang vế phải để đưa về dạng chuẩn:",
+        "$$\\begin{cases} 12x - 5y = -24 \\\\[4pt] -5x - 3y = 10. \\end{cases}$$",
+        "Nhập các hệ số $(12, -5, -24)$ và $(-5, -3, 10)$ vào máy tính cầm tay, ta thu được nghiệm duy nhất là **$(-2; 0)$**.",
+        "#### b) Hệ $\\boldsymbol{\\begin{cases} \\frac{1}{3}x - y = 2 \\\\ \\frac{2}{3}x - 3y = 2 \\end{cases}}$",
+        "Nhập các hệ số $\\left(\\dfrac{1}{3}, -1, 2\\right)$ và $\\left(\\dfrac{2}{3}, -3, 2\\right)$ vào máy tính cầm tay, ta thu được nghiệm duy nhất là **$(12; 2)$**.",
+        "#### c) Hệ $\\boldsymbol{\\begin{cases} 3x - 2y = 1 \\\\ -x + \\frac{2}{3}y = -\\frac{1}{3} \\end{cases}}$",
+        "Nhập các hệ số $(3, -2, 1)$ và $\\left(-1, \\dfrac{2}{3}, -\\dfrac{1}{3}\\right)$ vào máy tính cầm tay, máy báo **Infinite Sol** (vô số nghiệm).",
+        "Thật vậy, nhân hai vế của phương trình thứ hai với $-3$ ta thu được $3x - 2y = 1$ (trùng với phương trình thứ nhất).",
+        "Vậy hệ có **vô số nghiệm** dạng **$\\left(x;\\, \\dfrac{3x - 1}{2}\\right)$** với $x \\in \\mathbb{R}$ tùy ý."
+      ],
+      "huy990Tip": "Bạn có thể bấm trực tiếp cả 3 câu a, b, c trên máy tính huy-990 PRO ở cột bên phải để kiểm chứng kết quả tức thì!"
+    }
+  ]
+}
