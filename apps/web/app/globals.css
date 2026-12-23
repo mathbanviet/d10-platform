@@ -17,6 +17,14 @@ html[data-schooli-embed="true"] main {
   font-size: 0.9em;
 }
 
+/* Cân chỉnh tỷ lệ công thức KaTeX hài hòa với chữ tiếng Việt (mặc định KaTeX là 1.21em hơi to) */
+.katex {
+  font-size: 1.04em;
+}
+.katex-display > .katex {
+  font-size: 1.12em;
+}
+
 /* Tinh chỉnh số mũ (lũy thừa) và chỉ số dưới gọn gàng, nhỏ hơn cơ số chuẩn SGK */
 .katex .msupsub .sizing.reset-size6.size3,
 .katex .msupsub .katex-sizing.reset-size6.size3 {
