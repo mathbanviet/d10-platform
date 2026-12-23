@@ -1,0 +1,155 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-12-mot-so-he-thuc-giua-canh-goc-trong-tam-giac-vuong-va-ung-dung",
+  "chapterId": "chuong-4",
+  "volume": 1,
+  "title": "Bài 12: Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng",
+  "seoTitle": "Giải Toán 9 Bài 12: Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng (đủ 4.8 – 4.13) - Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm và lời giải chi tiết trọn bộ 6 bài tập Bài 12 SGK Toán 9 Tập 1 Kết nối tri thức (Bài 4.8 đến Bài 4.13 trang 78): hệ thức cạnh – góc, giải tam giác vuông và ứng dụng thực tế.",
+  "updatedAt": "2026-12-23T15:46:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "theory": {
+    "slug": "ly-thuyet-bai-12-mot-so-he-thuc-giua-canh-goc-trong-tam-giac-vuong-va-ung-dung",
+    "title": "Lý thuyết Bài 12: Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng — Toán 9 Kết nối tri thức",
+    "summary": "1. Hệ thức giữa cạnh huyền và cạnh góc vuông — 2. Hệ thức giữa hai cạnh góc vuông — 3. Bài toán Giải tam giác vuông.",
+    "blocks": [
+      {
+        "heading": "1. Hệ thức giữa cạnh và góc trong tam giác vuông",
+        "subHeading": "Định lí 1 và Định lí 2 (tam giác ABC vuông tại A)",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "Trong tam giác vuông $ABC$ vuông tại $A$ (cạnh huyền $a = BC$, hai cạnh góc vuông $b = AC, c = AB$):",
+          "- **Mỗi cạnh góc vuông** bằng cạnh huyền nhân với sin góc đối hoặc nhân với côsin góc kề:",
+          "$$b = a \\cdot \\sin B = a \\cdot \\cos C; \\qquad c = a \\cdot \\sin C = a \\cdot \\cos B.$$",
+          "- **Mỗi cạnh góc vuông** bằng cạnh góc vuông kia nhân với tang góc đối hoặc nhân với côtang góc kề:",
+          "$$b = c \\cdot \\tan B = c \\cdot \\cot C; \\qquad c = b \\cdot \\tan C = b \\cdot \\cot B.$$"
+        ]
+      },
+      {
+        "heading": "2. Giải tam giác vuông",
+        "subHeading": "Tìm tất cả các cạnh và góc còn lại",
+        "boxTitle": "Khái niệm",
+        "boxContent": [
+          "- Trong một tam giác vuông, nếu biết trước **hai cạnh** (hoặc **một góc nhọn và một cạnh**) thì ta tìm được tất cả các cạnh và các góc còn lại của tam giác vuông đó. Bài toán này gọi là **Giải tam giác vuông**."
+        ],
+        "note": "Khi bấm máy tính tìm góc $\\alpha$ từ $\\sin, \\cos, \\tan$, nhớ kiểm tra máy đang ở chế độ độ (**DEG**), không phải radian (**RAD**)."
+      }
+    ]
+  },
+  "quickQuizzes": [
+    {
+      "question": "Cho tam giác $ABC$ vuông tại $A$ có cạnh huyền $BC = 10$ và $\\widehat{B} = 30^\\circ$. Độ dài cạnh $AC$ bằng:",
+      "options": [
+        "$5$",
+        "$5\\sqrt{3}$",
+        "$10\\sqrt{3}$",
+        "$20$"
+      ],
+      "correctIndex": 0,
+      "explanation": "$AC = BC \\cdot \\sin B = 10 \\cdot \\sin 30^\\circ = 10 \\cdot \\dfrac{1}{2} = 5$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-4-8-trang-78-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.8 trang 78 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 78,
+      "excerpt": "Giải tam giác ABC vuông tại A có BC = a, AC = b, AB = c trong các trường hợp: a) a = 21, b = 18; b) b = 10, ∠C = 30°; c) c = 5, b = 3.",
+      "prompt": "Giải tam giác $ABC$ vuông tại $A$ có $BC = a$, $AC = b$, $AB = c$, trong các trường hợp (góc làm tròn đến độ, độ dài cạnh làm tròn đến chữ số hàng đơn vị):\na) $a = 21,\\, b = 18$;\nb) $b = 10,\\, \\widehat{C} = 30^\\circ$;\nc) $c = 5,\\, b = 3$.",
+      "hint": "Dùng định lí Pythagore tìm cạnh còn lại và dùng tỉ số lượng giác tìm góc nhọn.",
+      "solution": [
+        "#### a) $\\boldsymbol{a = 21,\\, b = 18}$",
+        "- $c = \\sqrt{a^2 - b^2} = \\sqrt{21^2 - 18^2} = \\sqrt{117} \\approx 11$;\n- $\\sin B = \\dfrac{b}{a} = \\dfrac{18}{21} = \\dfrac{6}{7} \\Rightarrow \\widehat{B} \\approx 59^\\circ$;\n- $\\widehat{C} = 90^\\circ - \\widehat{B} \\approx 31^\\circ$.",
+        "#### b) $\\boldsymbol{b = 10,\\, \\widehat{C} = 30^\\circ}$",
+        "- $\\widehat{B} = 90^\\circ - 30^\\circ = 60^\\circ$;\n- $c = b \\cdot \\tan 30^\\circ = \\dfrac{10}{\\sqrt{3}} \\approx 6$;\n- $a = \\dfrac{b}{\\cos 30^\\circ} = \\dfrac{20}{\\sqrt{3}} \\approx 12$.",
+        "#### c) $\\boldsymbol{c = 5,\\, b = 3}$",
+        "- $a = \\sqrt{b^2 + c^2} = \\sqrt{9 + 25} = \\sqrt{34} \\approx 6$;\n- $\\tan B = \\dfrac{b}{c} = \\dfrac{3}{5} = 0{,}6 \\Rightarrow \\widehat{B} \\approx 31^\\circ$;\n- $\\widehat{C} = 90^\\circ - \\widehat{B} \\approx 59^\\circ$."
+      ]
+    },
+    {
+      "slug": "bai-4-9-trang-78-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.9 trang 78 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 78,
+      "excerpt": "Tính góc nghiêng α của thùng xe chở rác trong Hình 4.22 (cạnh kề 4 m, cạnh huyền 5 m), làm tròn đến độ.",
+      "prompt": "Tính góc nghiêng $\\alpha$ của thùng xe chở rác trong Hình 4.22 (làm tròn đến độ), biết tam giác vuông tạo thành có cạnh kề góc $\\alpha$ dài $4\\text{ m}$ và cạnh huyền dài $5\\text{ m}$.",
+      "hint": "Dùng $\\cos \\alpha = \\dfrac{4}{5}$.",
+      "solution": [
+        "Trong tam giác vuông ở Hình 4.22, ta có:",
+        "$$\\cos \\alpha = \\dfrac{4}{5} = 0{,}8 \\Rightarrow \\alpha \\approx 37^\\circ.$$",
+        "Vậy góc nghiêng của thùng xe chở rác khoảng **$37^\\circ$**."
+      ]
+    },
+    {
+      "slug": "bai-4-10-trang-78-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.10 trang 78 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 78,
+      "excerpt": "Tìm góc nghiêng α và chiều rộng AB của mái nhà kho trong Hình 4.23 (hai cạnh góc vuông 0,9 m và 15 m).",
+      "prompt": "Tìm góc nghiêng $\\alpha$ và chiều rộng $AB$ của mái nhà kho trong Hình 4.23 (góc làm tròn đến độ, độ dài làm tròn đến $\\text{dm}$), biết hai cạnh góc vuông dài $0{,}9\\text{ m}$ và $15\\text{ m}$.",
+      "hint": "Dùng $\\tan \\alpha = \\dfrac{0{,}9}{15}$ và định lí Pythagore tính $AB$.",
+      "solution": [
+        "- Góc nghiêng $\\alpha$ thỏa mãn $\\tan \\alpha = \\dfrac{0{,}9}{15} = 0{,}06 \\Rightarrow \\alpha \\approx 3^\\circ$.",
+        "- Chiều rộng mái nhà kho $AB$ là:",
+        "$$AB = \\sqrt{15^2 + 0{,}9^2} = \\sqrt{225{,}81} \\approx 15{,}0\\text{ m} = 150\\text{ dm}.$$"
+      ]
+    },
+    {
+      "slug": "bai-4-11-trang-78-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.11 trang 78 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 78,
+      "excerpt": "Tính các góc của hình thoi có hai đường chéo dài 2√3 và 2.",
+      "prompt": "Tính các góc của hình thoi có hai đường chéo dài $2\\sqrt{3}$ và $2$.",
+      "hint": "Hai đường chéo hình thoi vuông góc và cắt nhau tại trung điểm mỗi đường, tạo thành $4$ tam giác vuông có hai cạnh góc vuông là $\\sqrt{3}$ và $1$.",
+      "solution": [
+        "Gọi $O$ là giao điểm hai đường chéo $AC = 2\\sqrt{3}$ và $BD = 2$ của hình thoi $ABCD$.",
+        "Khi đó $AC \\perp BD$ tại $O$, $OA = \\sqrt{3}$ và $OB = 1$.",
+        "Xét $\\triangle AOB$ vuông tại $O$: $\\tan \\widehat{OAB} = \\dfrac{OB}{OA} = \\dfrac{1}{\\sqrt{3}} \\Rightarrow \\widehat{OAB} = 30^\\circ$.",
+        "Vì $AC$ là tia phân giác của $\\widehat{DAB}$ nên $\\widehat{A} = \\widehat{C} = 2 \\cdot 30^\\circ = 60^\\circ$.",
+        "Suy ra $\\widehat{B} = \\widehat{D} = 180^\\circ - 60^\\circ = 120^\\circ$.",
+        "Vậy các góc của hình thoi là **$60^\\circ, 120^\\circ, 60^\\circ, 120^\\circ$**."
+      ]
+    },
+    {
+      "slug": "bai-4-12-trang-78-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.12 trang 78 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 78,
+      "excerpt": "Cho hình thang ABCD (AD // BC) có AD = 16 cm, BC = 4 cm và ∠A = ∠B = ∠ACD = 90°. a) Kẻ đường cao CE của ΔACD, chứng minh ∠ADC = ∠ACE, AC² = AE·AD và tính AC; b) Tính góc D.",
+      "prompt": "Cho hình thang $ABCD$ ($AD // BC$) có $AD = 16\\text{ cm}$, $BC = 4\\text{ cm}$ và $\\widehat{A} = \\widehat{B} = \\widehat{ACD} = 90^\\circ$.\na) Kẻ đường cao $CE$ của tam giác $ACD$. Chứng minh $\\widehat{ADC} = \\widehat{ACE}$. Tính $\\sin$ của các góc $\\widehat{ADC}$, $\\widehat{ACE}$ và suy ra $AC^2 = AE \\cdot AD$. Từ đó tính $AC$.\nb) Tính góc $D$ của hình thang.",
+      "hint": "Tứ giác $ABCE$ có $3$ góc vuông nên là hình chữ nhật, suy ra $AE = BC = 4\\text{ cm}$.",
+      "solution": [
+        "#### a) Chứng minh $\\boldsymbol{\\widehat{ADC} = \\widehat{ACE}}$, $\\boldsymbol{AC^2 = AE \\cdot AD}$ và tính $\\boldsymbol{AC}$",
+        "Tứ giác $ABCE$ có $\\widehat{A} = \\widehat{B} = \\widehat{AEC} = 90^\\circ$ nên là hình chữ nhật, suy ra $AE = BC = 4\\text{ cm}$.",
+        "Ta có $\\widehat{ADC} + \\widehat{CAD} = 90^\\circ$ (trong $\\triangle ACD$ vuông tại $C$) và $\\widehat{ACE} + \\widehat{CAD} = 90^\\circ$ (trong $\\triangle ACE$ vuông tại $E$), suy ra $\\widehat{ADC} = \\widehat{ACE}$.",
+        "Mặt khác: $\\sin \\widehat{ADC} = \\dfrac{AC}{AD}$ và $\\sin \\widehat{ACE} = \\dfrac{AE}{AC}$.",
+        "Do $\\widehat{ADC} = \\widehat{ACE}$ nên $\\dfrac{AC}{AD} = \\dfrac{AE}{AC} \\Rightarrow AC^2 = AE \\cdot AD = 4 \\cdot 16 = 64 \\Rightarrow AC = 8\\text{ (cm)}$.",
+        "#### b) Tính góc $\\boldsymbol{D}$ của hình thang",
+        "Trong $\\triangle ACD$ vuông tại $C$: $\\sin D = \\dfrac{AC}{AD} = \\dfrac{8}{16} = \\dfrac{1}{2} \\Rightarrow \\widehat{D} = 30^\\circ$."
+      ]
+    },
+    {
+      "slug": "bai-4-13-trang-78-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.13 trang 78 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 78,
+      "excerpt": "Người đứng tại A cách gương phẳng B là 1,2 m, nhìn thấy ngọn cây gốc tại C cách B là 4,8 m. Mắt người cao 1,65 m. Tính chiều cao của cây (Hình 4.24).",
+      "prompt": "Một người đứng tại điểm $A$, cách gương phẳng đặt nằm trên mặt đất tại điểm $B$ là $1{,}2\\text{ m}$, nhìn thấy hình phản chiếu qua gương $B$ của ngọn cây (cây mọc thẳng đứng, có gốc ở điểm $C$ cách $B$ là $4{,}8\\text{ m}$, $B$ nằm giữa $A$ và $C$). Biết khoảng cách từ mặt đất đến mắt người đó là $1{,}65\\text{ m}$. Tính chiều cao của cây (Hình 4.24).",
+      "hint": "Theo định luật phản xạ ánh sáng, góc tạo bởi tia tới và tia phản xạ với mặt đất bằng nhau, nên hai tam giác vuông có cùng tỉ số $\\tan$.",
+      "solution": [
+        "Gọi $h$ (m) là chiều cao của cây và $\\alpha$ là góc tạo bởi tia sáng với mặt đất tại gương $B$ (hai góc bằng nhau theo định luật phản xạ ánh sáng).",
+        "Áp dụng tỉ số lượng giác $\\tan \\alpha$ trong hai tam giác vuông ở Hình 4.24, ta có:",
+        "$$\\tan \\alpha = \\dfrac{1{,}65}{1{,}2} = \\dfrac{h}{4{,}8} \\Rightarrow h = 1{,}65 \\cdot \\dfrac{4{,}8}{1{,}2} = 1{,}65 \\cdot 4 = 6{,}6\\text{ (m)}.$$",
+        "Vậy chiều cao của cây là **$6{,}6\\text{ m}$**."
+      ]
+    }
+  ]
+}

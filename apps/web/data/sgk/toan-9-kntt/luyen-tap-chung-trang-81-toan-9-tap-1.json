@@ -1,0 +1,147 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "luyen-tap-chung-trang-81-toan-9-tap-1",
+  "chapterId": "chuong-4",
+  "volume": 1,
+  "title": "Luyện tập chung (trang 79, 80)",
+  "seoTitle": "Giải Toán 9 Luyện tập chung trang 79, 80 (đủ 7 bài 4.14 – 4.20 Tập 1) - Kết nối tri thức",
+  "summary": "Lời giải chi tiết trọn bộ 7 bài Luyện tập chung trang 80 SGK Toán 9 Tập 1 Kết nối tri thức (Bài 4.14 đến Bài 4.20): ứng dụng tỉ số lượng giác và hệ thức cạnh – góc trong tam giác vuông.",
+  "updatedAt": "2026-12-23T15:40:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "quickQuizzes": [
+    {
+      "question": "Một dòng sông rộng $d$, đường chéo đi qua sông tạo với bờ góc $40^\\circ$ và hình chiếu dọc bờ dài $50\\text{ m}$. Chiều rộng $d$ (làm tròn đến mét) là:",
+      "options": [
+        "$32\\text{ m}$",
+        "$38\\text{ m}$",
+        "$42\\text{ m}$",
+        "$60\\text{ m}$"
+      ],
+      "correctIndex": 2,
+      "explanation": "$d = 50 \\cdot \\tan 40^\\circ \\approx 41{,}95 \\approx 42\\text{ m}$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-4-14-trang-80-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.14 trang 80 Toán 9 Tập 1",
+      "sectionTitle": "Luyện tập chung",
+      "page": 80,
+      "excerpt": "Một cuốn sách khổ 17 × 24 cm. Gọi α là góc giữa đường chéo và cạnh 17 cm. Tính sin α, cos α (làm tròn đến chữ số thập phân thứ hai) và tính số đo α (làm tròn đến độ).",
+      "prompt": "Một cuốn sách khổ $17 \\times 24\\text{ cm}$, tức là chiều rộng $17\\text{ cm}$, chiều dài $24\\text{ cm}$. Gọi $\\alpha$ là góc giữa đường chéo và cạnh $17\\text{ cm}$. Tính $\\sin \\alpha$, $\\cos \\alpha$ (làm tròn đến chữ số thập phân thứ hai) và tính số đo $\\alpha$ (làm tròn đến độ).",
+      "hint": "Tính độ dài đường chéo bằng định lí Pythagore: $d = \\sqrt{17^2 + 24^2} = \\sqrt{865}$.",
+      "solution": [
+        "Độ dài đường chéo cuốn sách là $d = \\sqrt{17^2 + 24^2} = \\sqrt{865}\\text{ (cm)}$.",
+        "Trong tam giác vuông tạo bởi hai cạnh và đường chéo cuốn sách, cạnh đối của góc $\\alpha$ dài $24\\text{ cm}$, cạnh kề dài $17\\text{ cm}$:",
+        "- $\\sin \\alpha = \\dfrac{24}{\\sqrt{865}} \\approx 0{,}82$;\n- $\\cos \\alpha = \\dfrac{17}{\\sqrt{865}} \\approx 0{,}58$;\n- $\\tan \\alpha = \\dfrac{24}{17} \\Rightarrow \\alpha \\approx 55^\\circ$."
+      ]
+    },
+    {
+      "slug": "bai-4-15-trang-80-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.15 trang 80 Toán 9 Tập 1",
+      "sectionTitle": "Luyện tập chung",
+      "page": 80,
+      "excerpt": "Cho tam giác ABC có chân đường cao AH nằm giữa B và C. Biết HB = 3 cm, HC = 6 cm, ∠HAC = 60°. Tính độ dài các cạnh và số đo các góc của tam giác ABC.",
+      "prompt": "Cho tam giác $ABC$ có chân đường cao $AH$ nằm giữa $B$ và $C$. Biết $HB = 3\\text{ cm}$, $HC = 6\\text{ cm}$, $\\widehat{HAC} = 60^\\circ$. Hãy tính độ dài các cạnh (làm tròn đến cm), số đo các góc của tam giác $ABC$ (làm tròn đến độ).",
+      "hint": "Giải tam giác vuông $AHC$ trước để tìm $AH, AC, \\widehat{C}$, sau đó giải tam giác vuông $AHB$ để tìm $AB, \\widehat{B}$.",
+      "solution": [
+        "Ta có $BC = HB + HC = 3 + 6 = 9\\text{ (cm)}$.",
+        "Xét $\\triangle AHC$ vuông tại $H$ có $\\widehat{HAC} = 60^\\circ$:",
+        "- $\\widehat{C} = 90^\\circ - 60^\\circ = 30^\\circ$;\n- $AC = \\dfrac{HC}{\\sin 60^\\circ} = \\dfrac{6}{\\frac{\\sqrt{3}}{2}} = 4\\sqrt{3} \\approx 7\\text{ (cm)}$;\n- $AH = HC \\cdot \\cot 60^\\circ = \\dfrac{6}{\\sqrt{3}} = 2\\sqrt{3}\\text{ (cm)}$.",
+        "Xét $\\triangle AHB$ vuông tại $H$:",
+        "- $AB = \\sqrt{AH^2 + HB^2} = \\sqrt{12 + 9} = \\sqrt{21} \\approx 5\\text{ (cm)}$;\n- $\\tan B = \\dfrac{AH}{HB} = \\dfrac{2\\sqrt{3}}{3} \\Rightarrow \\widehat{B} \\approx 49^\\circ$.",
+        "Suy ra $\\widehat{BAC} = 180^\\circ - (\\widehat{B} + \\widehat{C}) \\approx 180^\\circ - 79^\\circ = 101^\\circ$.",
+        "Vậy $BC = 9\\text{ cm}$, $AC \\approx 7\\text{ cm}$, $AB \\approx 5\\text{ cm}$; $\\widehat{C} = 30^\\circ$, $\\widehat{B} \\approx 49^\\circ$, $\\widehat{A} \\approx 101^\\circ$."
+      ]
+    },
+    {
+      "slug": "bai-4-16-trang-80-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.16 trang 80 Toán 9 Tập 1",
+      "sectionTitle": "Luyện tập chung",
+      "page": 80,
+      "excerpt": "Tìm chiều rộng d của dòng sông trong Hình 4.27 (góc 40°, đoạn dọc bờ 50 m), làm tròn đến m.",
+      "prompt": "Tìm chiều rộng $d$ của dòng sông trong Hình 4.27 (làm tròn đến $\\text{m}$), biết góc tạo bởi đường chéo với bờ sông là $40^\\circ$ và hình chiếu dọc bờ dài $50\\text{ m}$.",
+      "hint": "Trong tam giác vuông, dùng $d = 50 \\cdot \\tan 40^\\circ$.",
+      "solution": [
+        "Áp dụng hệ thức giữa cạnh góc vuông và góc nhọn trong tam giác vuông, ta có:",
+        "$$d = 50 \\cdot \\tan 40^\\circ \\approx 41{,}95 \\approx 42\\text{ (m)}.$$",
+        "Vậy chiều rộng của dòng sông khoảng **$42\\text{ m}$**."
+      ]
+    },
+    {
+      "slug": "bai-4-17-trang-80-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.17 trang 80 Toán 9 Tập 1",
+      "sectionTitle": "Luyện tập chung",
+      "page": 80,
+      "excerpt": "Tính các số liệu còn thiếu (dấu '?') ở Hình 4.28 (góc làm tròn đến độ, độ dài làm tròn đến chữ số thập phân thứ nhất).",
+      "prompt": "Tính các số liệu còn thiếu (dấu “?”) ở Hình 4.28 (với góc làm tròn đến độ, độ dài làm tròn đến chữ số thập phân thứ nhất):\na) Tam giác vuông có góc nhọn $40^\\circ$, cạnh kề bằng $3$, tìm cạnh đối;\nb) Hình chữ nhật có đường chéo bằng $10$, một cạnh bằng $7$, tìm góc đối diện cạnh $7$;\nc) Tam giác vuông có hai cạnh góc vuông bằng $5$ và $7$, tìm góc nhọn đối diện cạnh $7$;\nd) Hai tam giác vuông đồng dạng cùng góc nhọn $35^\\circ$, cạnh huyền lần lượt là $3$ và $3 + 2 = 5$, tìm hai cạnh đối.",
+      "hint": "Xác định đúng cặp cạnh (đối, kề, huyền) để chọn $\\sin$, $\\cos$ hay $\\tan$.",
+      "solution": [
+        "- **a)** Cạnh đối cần tìm là: $3 \\cdot \\tan 40^\\circ \\approx 2{,}5$.",
+        "- **b)** Gọi góc cần tìm là $\\alpha$. Ta có $\\sin \\alpha = \\dfrac{7}{10} = 0{,}7 \\Rightarrow \\alpha \\approx 44^\\circ$.",
+        "- **c)** Gọi góc cần tìm là $\\beta$. Ta có $\\tan \\beta = \\dfrac{7}{5} = 1{,}4 \\Rightarrow \\beta \\approx 54^\\circ$.",
+        "- **d)** Hai cạnh đối cần tìm lần lượt là:\n  - Cạnh nhỏ: $3 \\cdot \\sin 35^\\circ \\approx 1{,}7$;\n  - Cạnh lớn: $(3 + 2) \\cdot \\sin 35^\\circ = 5 \\cdot \\sin 35^\\circ \\approx 2{,}9$."
+      ]
+    },
+    {
+      "slug": "bai-4-18-trang-80-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.18 trang 80 Toán 9 Tập 1",
+      "sectionTitle": "Luyện tập chung",
+      "page": 80,
+      "excerpt": "Tính khoảng cách AB giữa hai điểm ở hai bên hồ nước, biết CA = 90 m, CB = 150 m và ∠ACB = 120°.",
+      "prompt": "Một bạn muốn tính khoảng cách giữa hai địa điểm $A, B$ ở hai bên hồ nước. Biết rằng các khoảng cách từ một điểm $C$ đến $A$ và đến $B$ là $CA = 90\\text{ m}$, $CB = 150\\text{ m}$ và $\\widehat{ACB} = 120^\\circ$ (Hình 4.29). Hãy tính $AB$ giúp bạn.",
+      "hint": "Kẻ $AH \\perp BC$ (tại điểm $H$ trên tia đối tia $CB$). Khi đó $\\widehat{ACH} = 60^\\circ$, tính $CH, AH$ rồi áp dụng Pythagore trong $\\triangle AHB$.",
+      "solution": [
+        "Kẻ $AH \\perp BC$ tại $H$ (như Hình 4.29). Ta có $\\widehat{ACH} = 180^\\circ - 120^\\circ = 60^\\circ$.",
+        "Xét $\\triangle AHC$ vuông tại $H$:",
+        "- $CH = CA \\cdot \\cos 60^\\circ = 90 \\cdot \\dfrac{1}{2} = 45\\text{ (m)}$;\n- $AH = CA \\cdot \\sin 60^\\circ = 90 \\cdot \\dfrac{\\sqrt{3}}{2} = 45\\sqrt{3}\\text{ (m)}$.",
+        "Suy ra $BH = BC + CH = 150 + 45 = 195\\text{ (m)}$.",
+        "Áp dụng định lí Pythagore trong $\\triangle AHB$ vuông tại $H$:",
+        "$$AB = \\sqrt{BH^2 + AH^2} = \\sqrt{195^2 + (45\\sqrt{3})^2} = \\sqrt{38\\,025 + 6\\,075} = \\sqrt{44\\,100} = 210\\text{ (m)}.$$",
+        "Vậy khoảng cách giữa hai địa điểm $A$ và $B$ là **$210\\text{ m}$**."
+      ]
+    },
+    {
+      "slug": "bai-4-19-trang-80-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.19 trang 80 Toán 9 Tập 1",
+      "sectionTitle": "Luyện tập chung",
+      "page": 80,
+      "excerpt": "Mặt cắt ngang đập ngăn nước hình thang ABCD: mặt trên AB = 3 m, cao 3,5 m, tan D = 1,25, tan C = 1,5. Tính CD, AD, BC (làm tròn đến dm).",
+      "prompt": "Mặt cắt ngang của một đập ngăn nước có dạng hình thang $ABCD$ (Hình 4.30). Chiều rộng của mặt trên $AB$ của đập là $3\\text{ m}$. Độ dốc của sườn $AD$, tức là $\\tan D = 1{,}25$. Độ dốc của sườn $BC$, tức là $\\tan C = 1{,}5$. Chiều cao của đập là $3{,}5\\text{ m}$. Hãy tính chiều rộng $CD$ của chân đập, chiều dài của các sườn $AD$ và $BC$ (làm tròn đến $\\text{dm}$).",
+      "hint": "Kẻ hai đường cao $AE, BF \\perp CD$ ($AE = BF = 3{,}5\\text{ m}$, $EF = AB = 3\\text{ m}$). Lưu ý $1\\text{ dm} = 0{,}1\\text{ m}$.",
+      "solution": [
+        "Kẻ $AE \\perp CD$ và $BF \\perp CD$ ($E, F \\in CD$). Tứ giác $ABFE$ là hình chữ nhật nên $AE = BF = 3{,}5\\text{ m}$ và $EF = AB = 3\\text{ m}$.",
+        "- Xét $\\triangle ADE$ vuông tại $E$: $DE = \\dfrac{AE}{\\tan D} = \\dfrac{3{,}5}{1{,}25} = 2{,}8\\text{ (m)}$.\n  Suy ra $AD = \\sqrt{AE^2 + DE^2} = \\sqrt{3{,}5^2 + 2{,}8^2} = \\sqrt{20{,}09} \\approx 4{,}5\\text{ m} = 45\\text{ dm}$.",
+        "- Xét $\\triangle BCF$ vuông tại $F$: $CF = \\dfrac{BF}{\\tan C} = \\dfrac{3{,}5}{1{,}5} = \\dfrac{7}{3} \\approx 2{,}33\\text{ (m)}$.\n  Suy ra $BC = \\sqrt{BF^2 + CF^2} = \\sqrt{3{,}5^2 + \\left(\\dfrac{7}{3}\\right)^2} \\approx 4{,}2\\text{ m} = 42\\text{ dm}$.",
+        "- Chiều rộng chân đập là: $CD = DE + EF + CF = 2{,}8 + 3 + \\dfrac{7}{3} \\approx 8{,}1\\text{ m} = 81\\text{ dm}$."
+      ]
+    },
+    {
+      "slug": "bai-4-20-trang-80-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.20 trang 80 Toán 9 Tập 1",
+      "sectionTitle": "Luyện tập chung",
+      "page": 80,
+      "excerpt": "Tàu ngầm lặn theo đường thẳng tạo với mặt nước biển góc 21°. a) Đi 200 m ở độ sâu bao nhiêu? b) Với tốc độ 9 km/h, sau bao lâu đạt độ sâu 200 m?",
+      "prompt": "Trong một buổi tập trận, một tàu ngầm đang ở trên mặt biển bắt đầu di chuyển theo đường thẳng tạo với mặt nước biển một góc $21^\\circ$ để lặn xuống (Hình 4.31).\na) Khi tàu chuyển động theo hướng đó và đi được $200\\text{ m}$ thì tàu ở độ sâu bao nhiêu so với mặt nước biển (làm tròn đến $\\text{m}$)?\nb) Giả sử tốc độ của tàu là $9\\text{ km/h}$ thì sau bao lâu (tính từ lúc bắt đầu lặn) tàu ở độ sâu $200\\text{ m}$ (tức là cách mặt nước biển $200\\text{ m}$)?",
+      "hint": "Độ sâu là cạnh đối $BH$, quãng đường lặn là cạnh huyền $AH$: $BH = AH \\cdot \\sin 21^\\circ$. Đổi $9\\text{ km/h} = 150\\text{ m/phút}$.",
+      "solution": [
+        "#### a) Độ sâu khi tàu đi được $\\boldsymbol{200\\text{ m}}$",
+        "Xét $\\triangle ABH$ vuông tại $B$ có $AH = 200\\text{ m}$ và $\\widehat{BAH} = 21^\\circ$:",
+        "$$BH = AH \\cdot \\sin 21^\\circ = 200 \\cdot \\sin 21^\\circ \\approx 72\\text{ (m)}.$$",
+        "Vậy tàu ở độ sâu khoảng **$72\\text{ m}$**.",
+        "#### b) Thời gian để tàu đạt độ sâu $\\boldsymbol{200\\text{ m}}$",
+        "Khi độ sâu $BH = 200\\text{ m}$, quãng đường tàu phải đi là:",
+        "$$AH = \\dfrac{BH}{\\sin 21^\\circ} = \\dfrac{200}{\\sin 21^\\circ} \\approx 558{,}09\\text{ (m)}.$$",
+        "Đổi tốc độ $9\\text{ km/h} = \\dfrac{9\\,000}{60} = 150\\text{ m/phút}$. Thời gian tàu lặn là:",
+        "$$t = \\dfrac{558{,}09}{150} \\approx 3{,}72\\text{ phút} \\approx 3\\text{ phút } 43\\text{ giây}.$$"
+      ]
+    }
+  ]
+}

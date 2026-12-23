@@ -1,0 +1,186 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-tap-cuoi-chuong-4-toan-9-tap-1",
+  "chapterId": "chuong-4",
+  "volume": 1,
+  "title": "Bài tập cuối chương 4",
+  "seoTitle": "Giải Toán 9 Bài tập cuối chương 4 (đủ 10 bài 4.21 – 4.30 trang 81, 82 Tập 1) - Kết nối tri thức",
+  "summary": "Lời giải chi tiết trọn bộ 10 bài tập cuối chương 4 SGK Toán 9 Tập 1 Kết nối tri thức (trang 81, 82): Phần A. Trắc nghiệm (Bài 4.21 – 4.25) và Phần B. Tự luận (Bài 4.26 – 4.30).",
+  "updatedAt": "2026-12-23T15:42:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "quickQuizzes": [
+    {
+      "question": "Với mọi góc nhọn $\\alpha$, khẳng định nào sau đây đúng?",
+      "options": [
+        "$\\sin(90^\\circ - \\alpha) = \\cos \\alpha$",
+        "$\\tan(90^\\circ - \\alpha) = \\cos \\alpha$",
+        "$\\cot(90^\\circ - \\alpha) = 1 - \\tan \\alpha$",
+        "$\\cot(90^\\circ - \\alpha) = \\sin \\alpha$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hai góc phụ nhau có sin góc này bằng côsin góc kia: $\\sin(90^\\circ - \\alpha) = \\cos \\alpha$."
+    },
+    {
+      "question": "Giá trị $\\tan 30^\\circ$ bằng:",
+      "options": [
+        "$\\sqrt{3}$",
+        "$\\dfrac{\\sqrt{3}}{2}$",
+        "$\\dfrac{1}{\\sqrt{3}}$",
+        "$1$"
+      ],
+      "correctIndex": 2,
+      "explanation": "Theo bảng giá trị lượng giác đặc biệt: $\\tan 30^\\circ = \\dfrac{1}{\\sqrt{3}} = \\dfrac{\\sqrt{3}}{3}$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-4-21-trang-81-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.21 trang 81 Toán 9 Tập 1",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 81,
+      "excerpt": "Trong Hình 4.32 (tam giác vuông có cạnh kề 3, cạnh đối 4, cạnh huyền 5), cos α bằng: A. 5/3 — B. 3/4 — C. 3/5 — D. 4/5.",
+      "prompt": "Trong Hình 4.32 (tam giác vuông có cạnh huyền $5$, cạnh kề góc $\\alpha$ là $3$, cạnh đối góc $\\alpha$ là $4$), $\\cos \\alpha$ bằng:\n\nA. $\\dfrac{5}{3}$.\nB. $\\dfrac{3}{4}$.\nC. $\\dfrac{3}{5}$.\nD. $\\dfrac{4}{5}$.",
+      "hint": "$\\cos \\alpha = \\dfrac{\\text{cạnh kề}}{\\text{cạnh huyền}}$.",
+      "solution": [
+        "Ta có $\\cos \\alpha = \\dfrac{\\text{cạnh kề}}{\\text{cạnh huyền}} = \\dfrac{3}{5}$. **Chọn đáp án C.**"
+      ]
+    },
+    {
+      "slug": "bai-4-22-trang-81-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.22 trang 81 Toán 9 Tập 1",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 81,
+      "excerpt": "Trong tam giác MNP vuông tại M (Hình 4.33), sin ∠MNP bằng: A. PN/NM — B. MP/PN — C. MN/PN — D. MN/MP.",
+      "prompt": "Trong tam giác $MNP$ vuông tại $M$ (Hình 4.33), $\\sin \\widehat{MNP}$ bằng:\n\nA. $\\dfrac{PN}{NM}$.\nB. $\\dfrac{MP}{PN}$.\nC. $\\dfrac{MN}{PN}$.\nD. $\\dfrac{MN}{MP}$.",
+      "hint": "Cạnh đối của $\\widehat{MNP}$ là $MP$, cạnh huyền là $PN$.",
+      "solution": [
+        "Trong $\\triangle MNP$ vuông tại $M$, ta có $\\sin \\widehat{MNP} = \\dfrac{MP}{PN}$. **Chọn đáp án B.**"
+      ]
+    },
+    {
+      "slug": "bai-4-23-trang-81-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.23 trang 81 Toán 9 Tập 1",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 81,
+      "excerpt": "Trong tam giác ABC vuông tại A (Hình 4.34), tan B bằng: A. AB/AC — B. AC/AB — C. AB/BC — D. BC/AC.",
+      "prompt": "Trong tam giác $ABC$ vuông tại $A$ (Hình 4.34), $\\tan B$ bằng:\n\nA. $\\dfrac{AB}{AC}$.\nB. $\\dfrac{AC}{AB}$.\nC. $\\dfrac{AB}{BC}$.\nD. $\\dfrac{BC}{AC}$.",
+      "hint": "$\\tan B = \\dfrac{\\text{cạnh đối}}{\\text{cạnh kề}}$.",
+      "solution": [
+        "Trong $\\triangle ABC$ vuông tại $A$, ta có $\\tan B = \\dfrac{AC}{AB}$. **Chọn đáp án B.**"
+      ]
+    },
+    {
+      "slug": "bai-4-24-trang-81-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.24 trang 81 Toán 9 Tập 1",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 81,
+      "excerpt": "Với mọi góc nhọn α, ta có: A. sin(90° - α) = cos α — B. tan(90° - α) = cos α — C. cot(90° - α) = 1 - tan α — D. cot(90° - α) = sin α.",
+      "prompt": "Với mọi góc nhọn $\\alpha$, ta có:\n\nA. $\\sin(90^\\circ - \\alpha) = \\cos \\alpha$.\nB. $\\tan(90^\\circ - \\alpha) = \\cos \\alpha$.\nC. $\\cot(90^\\circ - \\alpha) = 1 - \\tan \\alpha$.\nD. $\\cot(90^\\circ - \\alpha) = \\sin \\alpha$.",
+      "hint": "Áp dụng tính chất tỉ số lượng giác của hai góc phụ nhau.",
+      "solution": [
+        "Vì $(90^\\circ - \\alpha)$ và $\\alpha$ là hai góc phụ nhau nên $\\sin(90^\\circ - \\alpha) = \\cos \\alpha$. **Chọn đáp án A.**"
+      ]
+    },
+    {
+      "slug": "bai-4-25-trang-81-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.25 trang 81 Toán 9 Tập 1",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 81,
+      "excerpt": "Giá trị tan 30° bằng: A. √3 — B. √3/2 — C. 1/√3 — D. 1.",
+      "prompt": "Giá trị $\\tan 30^\\circ$ bằng:\n\nA. $\\sqrt{3}$.\nB. $\\dfrac{\\sqrt{3}}{2}$.\nC. $\\dfrac{1}{\\sqrt{3}}$.\nD. $1$.",
+      "hint": "Nhớ bảng giá trị lượng giác các góc đặc biệt $30^\\circ, 45^\\circ, 60^\\circ$.",
+      "solution": [
+        "Ta có $\\tan 30^\\circ = \\dfrac{1}{\\sqrt{3}}$. **Chọn đáp án C.**"
+      ]
+    },
+    {
+      "slug": "bai-4-26-trang-81-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.26 trang 81 Toán 9 Tập 1",
+      "sectionTitle": "B. Tự luận",
+      "page": 81,
+      "excerpt": "Xét các tam giác vuông có một góc nhọn bằng hai lần góc nhọn còn lại. Các tam giác đó có đồng dạng không? Tính sin và côsin của góc nhọn lớn hơn.",
+      "prompt": "Xét các tam giác vuông có một góc nhọn bằng hai lần góc nhọn còn lại. Hỏi các tam giác đó có đồng dạng với nhau không? Tính sin và côsin của góc nhọn lớn hơn.",
+      "hint": "Tổng hai góc nhọn trong tam giác vuông bằng $90^\\circ$, lập phương trình $x + 2x = 90^\\circ$.",
+      "solution": [
+        "Gọi số đo góc nhọn nhỏ hơn là $x$ ($0^\\circ < x < 90^\\circ$), khi đó góc nhọn lớn hơn là $2x$.",
+        "Vì tổng hai góc nhọn trong tam giác vuông bằng $90^\\circ$ nên $x + 2x = 90^\\circ \\Rightarrow 3x = 90^\\circ \\Rightarrow x = 30^\\circ$, và góc lớn hơn là $60^\\circ$.",
+        "Vì các tam giác vuông này đều có các góc là $90^\\circ, 60^\\circ, 30^\\circ$ nên chúng **đều đồng dạng với nhau** (theo trường hợp g.g).",
+        "Sin và côsin của góc nhọn lớn hơn ($60^\\circ$) là: **$\\sin 60^\\circ = \\dfrac{\\sqrt{3}}{2}$** và **$\\cos 60^\\circ = \\dfrac{1}{2}$**."
+      ]
+    },
+    {
+      "slug": "bai-4-27-trang-81-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.27 trang 81 Toán 9 Tập 1",
+      "sectionTitle": "B. Tự luận",
+      "page": 81,
+      "excerpt": "Hình 4.35 là mô hình túp lều cân cao 1,8 m, đáy rộng 4,4 m. Tìm góc α giữa cạnh mái lều và mặt đất (làm tròn đến phút).",
+      "prompt": "Hình 4.35 là mô hình của một túp lều có mặt cắt dạng tam giác cân với chiều cao $1{,}8\\text{ m}$ và cạnh đáy $4{,}4\\text{ m}$. Tìm góc $\\alpha$ giữa cạnh mái lều và mặt đất (làm tròn kết quả đến phút).",
+      "hint": "Đường cao của tam giác cân chia cạnh đáy thành hai phần bằng nhau, mỗi phần dài $\\dfrac{4{,}4}{2} = 2{,}2\\text{ m}$.",
+      "solution": [
+        "Đường cao của tam giác cân đồng thời là đường trung tuyến nên chia cạnh đáy thành hai đoạn bằng nhau, mỗi đoạn dài $\\dfrac{4{,}4}{2} = 2{,}2\\text{ (m)}$.",
+        "Trong tam giác vuông có cạnh đối góc $\\alpha$ bằng $1{,}8\\text{ m}$ và cạnh kề bằng $2{,}2\\text{ m}$, ta có:",
+        "$$\\tan \\alpha = \\dfrac{1{,}8}{2{,}2} = \\dfrac{9}{11} \\Rightarrow \\alpha \\approx 39^\\circ 17'.$$",
+        "Vậy góc giữa cạnh mái lều và mặt đất khoảng **$39^\\circ 17'$**."
+      ]
+    },
+    {
+      "slug": "bai-4-28-trang-82-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.28 trang 82 Toán 9 Tập 1",
+      "sectionTitle": "B. Tự luận",
+      "page": 82,
+      "excerpt": "Một cây cao bị gãy đổ xuống mặt đất tạo thành tam giác vuông, góc với mặt đất 20° và chắn ngang lối đi 5 m. Hỏi trước khi gãy cây cao khoảng bao nhiêu mét?",
+      "prompt": "Một cây cao bị gãy, ngọn cây đổ xuống mặt đất. Ba điểm: gốc cây, điểm gãy, ngọn cây tạo thành một tam giác vuông. Đoạn cây gãy tạo với mặt đất góc $20^\\circ$ và chắn ngang lối đi một đoạn $5\\text{ m}$ (Hình 4.36). Hỏi trước khi bị gãy, cây cao khoảng bao nhiêu mét (làm tròn kết quả đến hàng phần mười)?",
+      "hint": "Chiều cao ban đầu của cây bằng tổng độ dài phần thân còn đứng ($5 \\cdot \\tan 20^\\circ$) và phần thân bị gãy ($\\dfrac{5}{\\cos 20^\\circ}$).",
+      "solution": [
+        "Xét tam giác vuông tạo bởi gốc cây, điểm gãy và ngọn cây:",
+        "- Chiều cao phần thân cây còn đứng là: $h_1 = 5 \\cdot \\tan 20^\\circ \\approx 1{,}820\\text{ (m)}$.\n- Độ dài phần thân cây bị gãy (cạnh huyền) là: $h_2 = \\dfrac{5}{\\cos 20^\\circ} \\approx 5{,}321\\text{ (m)}$.",
+        "Chiều cao của cây trước khi bị gãy là:",
+        "$$h = h_1 + h_2 \\approx 1{,}820 + 5{,}321 = 7{,}141 \\approx 7{,}1\\text{ (m)}.$$",
+        "Vậy trước khi bị gãy, cây cao khoảng **$7{,}1\\text{ m}$**."
+      ]
+    },
+    {
+      "slug": "bai-4-29-trang-82-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.29 trang 82 Toán 9 Tập 1",
+      "sectionTitle": "B. Tự luận",
+      "page": 82,
+      "excerpt": "Cho tam giác ABC vuông tại A, góc B = α. a) Viết sin α, cos α; b) Dùng định lí Pythagore chứng minh sin²α + cos²α = 1.",
+      "prompt": "Cho tam giác $ABC$ vuông tại $A$, có $\\widehat{B} = \\alpha$ (Hình 4.37).\na) Hãy viết các tỉ số lượng giác $\\sin \\alpha$, $\\cos \\alpha$.\nb) Sử dụng định lí Pythagore, chứng minh rằng $\\sin^2 \\alpha + \\cos^2 \\alpha = 1$.",
+      "hint": "Thay $\\sin \\alpha = \\dfrac{AC}{BC}$ và $\\cos \\alpha = \\dfrac{AB}{BC}$ vào $\\sin^2 \\alpha + \\cos^2 \\alpha$ rồi dùng $AB^2 + AC^2 = BC^2$.",
+      "solution": [
+        "#### a) Các tỉ số lượng giác $\\boldsymbol{\\sin \\alpha,\\, \\cos \\alpha}$",
+        "Trong $\\triangle ABC$ vuông tại $A$, ta có: $\\sin \\alpha = \\dfrac{AC}{BC}$ và $\\cos \\alpha = \\dfrac{AB}{BC}$.",
+        "#### b) Chứng minh $\\boldsymbol{\\sin^2 \\alpha + \\cos^2 \\alpha = 1}$",
+        "Áp dụng định lí Pythagore trong $\\triangle ABC$ vuông tại $A$, ta có $AB^2 + AC^2 = BC^2$. Khi đó:",
+        "$$\\sin^2 \\alpha + \\cos^2 \\alpha = \\left(\\dfrac{AC}{BC}\\right)^2 + \\left(\\dfrac{AB}{BC}\\right)^2 = \\dfrac{AC^2 + AB^2}{BC^2} = \\dfrac{BC^2}{BC^2} = 1 \\quad (\\text{đpcm}).$$"
+      ]
+    },
+    {
+      "slug": "bai-4-30-trang-82-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.30 trang 82 Toán 9 Tập 1",
+      "sectionTitle": "B. Tự luận (Đố vui)",
+      "page": 82,
+      "excerpt": "Đố vui Eratosthenes tính chu vi Trái Đất: Alexandria cách Syene 800 km, tháp cao 25 m có bóng dài 3,1 m vào trưa Hạ chí...",
+      "prompt": "**Đố vui — Chu vi Trái Đất bằng bao nhiêu?** Vào trưa ngày Hạ chí (21/6), tại thành phố Syene tia nắng chiếu thẳng đứng xuống đáy giếng; còn tại Alexandria cách Syene $800\\text{ km}$, một tháp cao $25\\text{ m}$ có bóng trên mặt đất dài $3{,}1\\text{ m}$ (Hình 4.38). Từ hai quan sát trên, hãy ước lượng chu vi Trái Đất.",
+      "hint": "Tính góc $\\widehat{AHB}$ tạo bởi tia nắng và tháp nhờ $\\tan \\widehat{AHB} = \\dfrac{3{,}1}{25}$; vì các tia nắng song song nên góc ở tâm $\\widehat{AOS} = \\widehat{AHB}$.",
+      "solution": [
+        "Xét $\\triangle AHB$ vuông tại $A$ (tháp $AH = 25\\text{ m}$ vuông góc mặt đất, bóng $AB = 3{,}1\\text{ m}$):",
+        "$$\\tan \\widehat{AHB} = \\dfrac{AB}{AH} = \\dfrac{3{,}1}{25} = 0{,}124 \\Rightarrow \\widehat{AHB} \\approx 7{,}068^\\circ.$$",
+        "Vì các tia sáng mặt trời coi như song song với nhau nên hai góc so le trong bằng nhau: $\\widehat{AOS} = \\widehat{AHB} \\approx 7{,}068^\\circ$.",
+        "Cung tròn $AS$ dài $800\\text{ km}$ ứng với góc ở tâm khoảng $7{,}068^\\circ$, do đó chu vi Trái Đất (ứng với $360^\\circ$) xấp xỉ là:",
+        "$$C \\approx 800 \\cdot \\dfrac{360}{7{,}068} \\approx 40\\,747\\text{ (km)}.$$",
+        "Vậy Eratosthenes ước lượng chu vi Trái Đất khoảng **$40\\,747\\text{ km}$** (rất sát với kết quả đo hiện đại khoảng $40\\,075\\text{ km}$)."
+      ]
+    }
+  ]
+}

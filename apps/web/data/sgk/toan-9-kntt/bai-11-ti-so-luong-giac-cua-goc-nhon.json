@@ -1,0 +1,160 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-11-ti-so-luong-giac-cua-goc-nhon",
+  "chapterId": "chuong-4",
+  "volume": 1,
+  "title": "Bài 11: Tỉ số lượng giác của góc nhọn",
+  "seoTitle": "Giải Toán 9 Bài 11: Tỉ số lượng giác của góc nhọn (đủ 4.1 – 4.7 trang 73) - Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm và lời giải chi tiết trọn bộ 7 bài tập Bài 11 SGK Toán 9 Tập 1 Kết nối tri thức (Bài 4.1 đến Bài 4.7 trang 73): định nghĩa sin, cos, tan, cot, bảng góc đặc biệt và hai góc phụ nhau.",
+  "updatedAt": "2026-12-23T15:50:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "theory": {
+    "slug": "ly-thuyet-bai-11-ti-so-luong-giac-cua-goc-nhon",
+    "title": "Lý thuyết Bài 11: Tỉ số lượng giác của góc nhọn — Toán 9 Kết nối tri thức",
+    "summary": "1. Định nghĩa sin, côsin, tang, côtang của góc nhọn — 2. Tỉ số lượng giác của hai góc phụ nhau và bảng giá trị các góc đặc biệt 30°, 45°, 60°.",
+    "blocks": [
+      {
+        "heading": "1. Khái niệm tỉ số lượng giác của một góc nhọn",
+        "subHeading": "Công thức ghi nhớ nhanh (Sin đi học – Cos không hư – Tan đoàn kết – Cot kết đoàn)",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "Cho góc nhọn $\\alpha$ trong một tam giác vuông:",
+          "- $\\sin \\alpha = \\dfrac{\\text{cạnh đối}}{\\text{cạnh huyền}}$; $\\qquad \\cos \\alpha = \\dfrac{\\text{cạnh kề}}{\\text{cạnh huyền}}$;",
+          "- $\\tan \\alpha = \\dfrac{\\text{cạnh đối}}{\\text{cạnh kề}}$; $\\qquad \\cot \\alpha = \\dfrac{\\text{cạnh kề}}{\\text{cạnh đối}} = \\dfrac{1}{\\tan \\alpha}$."
+        ]
+      },
+      {
+        "heading": "2. Tỉ số lượng giác của hai góc phụ nhau & góc đặc biệt",
+        "subHeading": "Khi α + β = 90°",
+        "boxTitle": "Định lí và bảng giá trị",
+        "boxContent": [
+          "- Nếu hai góc phụ nhau ($\\alpha + \\beta = 90^\\circ$) thì $\\sin \\alpha = \\cos \\beta$, $\\cos \\alpha = \\sin \\beta$, $\\tan \\alpha = \\cot \\beta$, $\\cot \\alpha = \\tan \\beta$.",
+          "- **Góc $30^\\circ$:** $\\sin 30^\\circ = \\dfrac{1}{2}$, $\\cos 30^\\circ = \\dfrac{\\sqrt{3}}{2}$, $\\tan 30^\\circ = \\dfrac{1}{\\sqrt{3}}$, $\\cot 30^\\circ = \\sqrt{3}$.",
+          "- **Góc $45^\\circ$:** $\\sin 45^\\circ = \\cos 45^\\circ = \\dfrac{\\sqrt{2}}{2}$, $\\tan 45^\\circ = \\cot 45^\\circ = 1$.",
+          "- **Góc $60^\\circ$:** $\\sin 60^\\circ = \\dfrac{\\sqrt{3}}{2}$, $\\cos 60^\\circ = \\dfrac{1}{2}$, $\\tan 60^\\circ = \\sqrt{3}$, $\\cot 60^\\circ = \\dfrac{1}{\\sqrt{3}}$."
+        ]
+      }
+    ]
+  },
+  "quickQuizzes": [
+    {
+      "question": "Giá trị của biểu thức $\\dfrac{\\tan 25^\\circ}{\\cot 65^\\circ}$ bằng:",
+      "options": [
+        "$0$",
+        "$1$",
+        "$\\dfrac{1}{2}$",
+        "$2$"
+      ],
+      "correctIndex": 1,
+      "explanation": "Vì $25^\\circ + 65^\\circ = 90^\\circ$ nên $\\cot 65^\\circ = \\tan 25^\\circ$, do đó tỉ số bằng $1$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-4-1-trang-73-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.1 trang 73 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 73,
+      "excerpt": "Cho tam giác ABC vuông tại A. Tính sin, côsin, tang, côtang của góc B và C khi: a) AB = 8 cm, BC = 17 cm; b) AC = 0,9 cm, AB = 1,2 cm.",
+      "prompt": "Cho tam giác $ABC$ vuông tại $A$. Tính các tỉ số lượng giác sin, côsin, tang, côtang của các góc nhọn $B$ và $C$ khi biết:\na) $AB = 8\\text{ cm},\\, BC = 17\\text{ cm}$;\nb) $AC = 0{,}9\\text{ cm},\\, AB = 1{,}2\\text{ cm}$.",
+      "hint": "Dùng định lí Pythagore tìm cạnh còn lại rồi áp dụng định nghĩa tỉ số lượng giác và tính chất hai góc phụ nhau ($\\widehat{B} + \\widehat{C} = 90^\\circ$).",
+      "solution": [
+        "#### a) $\\boldsymbol{AB = 8\\text{ cm},\\, BC = 17\\text{ cm}}$",
+        "Theo định lí Pythagore: $AC = \\sqrt{BC^2 - AB^2} = \\sqrt{17^2 - 8^2} = \\sqrt{225} = 15\\text{ (cm)}$.",
+        "- $\\sin B = \\cos C = \\dfrac{AC}{BC} = \\dfrac{15}{17}$;\n- $\\cos B = \\sin C = \\dfrac{AB}{BC} = \\dfrac{8}{17}$;\n- $\\tan B = \\cot C = \\dfrac{AC}{AB} = \\dfrac{15}{8}$;\n- $\\cot B = \\tan C = \\dfrac{AB}{AC} = \\dfrac{8}{15}$.",
+        "#### b) $\\boldsymbol{AC = 0{,}9\\text{ cm},\\, AB = 1{,}2\\text{ cm}}$",
+        "Theo định lí Pythagore: $BC = \\sqrt{AB^2 + AC^2} = \\sqrt{1{,}44 + 0{,}81} = \\sqrt{2{,}25} = 1{,}5\\text{ (cm)}$.",
+        "- $\\sin B = \\cos C = \\dfrac{0{,}9}{1{,}5} = \\dfrac{3}{5}$;\n- $\\cos B = \\sin C = \\dfrac{1{,}2}{1{,}5} = \\dfrac{4}{5}$;\n- $\\tan B = \\cot C = \\dfrac{0{,}9}{1{,}2} = \\dfrac{3}{4}$;\n- $\\cot B = \\tan C = \\dfrac{1{,}2}{0{,}9} = \\dfrac{4}{3}$."
+      ]
+    },
+    {
+      "slug": "bai-4-2-trang-73-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.2 trang 73 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 73,
+      "excerpt": "Cho tam giác vuông có một góc nhọn 60° và cạnh kề với góc 60° bằng 3 cm. Tính cạnh đối của góc này.",
+      "prompt": "Cho tam giác vuông có một góc nhọn $60^\\circ$ và cạnh kề với góc $60^\\circ$ bằng $3\\text{ cm}$. Hãy tính cạnh đối của góc này.",
+      "hint": "Cạnh đối $= \\text{cạnh kề} \\cdot \\tan 60^\\circ$.",
+      "solution": [
+        "Gọi $a$ là độ dài cạnh đối của góc $60^\\circ$. Ta có $\\tan 60^\\circ = \\dfrac{a}{3} \\Rightarrow a = 3 \\cdot \\tan 60^\\circ = 3\\sqrt{3}\\text{ (cm)}$.",
+        "Vậy cạnh đối của góc $60^\\circ$ dài **$3\\sqrt{3}\\text{ cm}$**."
+      ]
+    },
+    {
+      "slug": "bai-4-3-trang-73-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.3 trang 73 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 73,
+      "excerpt": "Cho tam giác vuông có một góc nhọn bằng 30° và cạnh đối với góc này bằng 5 cm. Tính độ dài cạnh huyền của tam giác.",
+      "prompt": "Cho tam giác vuông có một góc nhọn bằng $30^\\circ$ và cạnh đối với góc này bằng $5\\text{ cm}$. Tính độ dài cạnh huyền của tam giác.",
+      "hint": "Dùng $\\sin 30^\\circ = \\dfrac{\\text{cạnh đối}}{\\text{cạnh huyền}} = \\dfrac{1}{2}$.",
+      "solution": [
+        "Gọi $c$ là độ dài cạnh huyền của tam giác vuông. Ta có:",
+        "$$\\sin 30^\\circ = \\dfrac{5}{c} \\Rightarrow c = \\dfrac{5}{\\sin 30^\\circ} = \\dfrac{5}{\\frac{1}{2}} = 10\\text{ (cm)}.$$",
+        "Vậy độ dài cạnh huyền của tam giác là **$10\\text{ cm}$**."
+      ]
+    },
+    {
+      "slug": "bai-4-4-trang-73-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.4 trang 73 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 73,
+      "excerpt": "Cho hình chữ nhật có chiều dài 3 và chiều rộng √3. Tính góc giữa đường chéo và cạnh ngắn hơn của hình chữ nhật.",
+      "prompt": "Cho hình chữ nhật có chiều dài và chiều rộng lần lượt là $3$ và $\\sqrt{3}$. Tính góc giữa đường chéo và cạnh ngắn hơn của hình chữ nhật (sử dụng bảng giá trị lượng giác trang 69).",
+      "hint": "Gọi $\\alpha$ là góc giữa đường chéo và cạnh ngắn $\\sqrt{3}$, khi đó cạnh đối là $3$ và cạnh kề là $\\sqrt{3}$.",
+      "solution": [
+        "Gọi $\\alpha$ là góc giữa đường chéo và cạnh ngắn hơn (cạnh dài $\\sqrt{3}$) của hình chữ nhật.",
+        "Ta có $\\tan \\alpha = \\dfrac{3}{\\sqrt{3}} = \\sqrt{3}$.",
+        "Theo bảng giá trị lượng giác đặc biệt, suy ra **$\\alpha = 60^\\circ$**."
+      ]
+    },
+    {
+      "slug": "bai-4-5-trang-73-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.5 trang 73 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 73,
+      "excerpt": "a) Viết sin 55°, cos 62°, tan 57°, cot 64° thành tỉ số lượng giác của góc nhỏ hơn 45°; b) Tính tan 25° / cot 65° và tan 34° - cot 56°.",
+      "prompt": "a) Viết các tỉ số lượng giác sau thành tỉ số lượng giác của các góc nhỏ hơn $45^\\circ$: $\\sin 55^\\circ$, $\\cos 62^\\circ$, $\\tan 57^\\circ$, $\\cot 64^\\circ$.\nb) Tính $\\dfrac{\\tan 25^\\circ}{\\cot 65^\\circ}$, $\\tan 34^\\circ - \\cot 56^\\circ$.",
+      "hint": "Áp dụng tính chất hai góc phụ nhau ($\\alpha + \\beta = 90^\\circ$).",
+      "solution": [
+        "#### a) Đổi về góc nhỏ hơn $\\boldsymbol{45^\\circ}$",
+        "- $\\sin 55^\\circ = \\cos(90^\\circ - 55^\\circ) = \\cos 35^\\circ$;\n- $\\cos 62^\\circ = \\sin(90^\\circ - 62^\\circ) = \\sin 28^\\circ$;\n- $\\tan 57^\\circ = \\cot(90^\\circ - 57^\\circ) = \\cot 33^\\circ$;\n- $\\cot 64^\\circ = \\tan(90^\\circ - 64^\\circ) = \\tan 26^\\circ$.",
+        "#### b) Tính giá trị biểu thức",
+        "- Vì $25^\\circ + 65^\\circ = 90^\\circ$ nên $\\cot 65^\\circ = \\tan 25^\\circ \\Rightarrow \\dfrac{\\tan 25^\\circ}{\\cot 65^\\circ} = 1$.",
+        "- Vì $34^\\circ + 56^\\circ = 90^\\circ$ nên $\\cot 56^\\circ = \\tan 34^\\circ \\Rightarrow \\tan 34^\\circ - \\cot 56^\\circ = 0$."
+      ]
+    },
+    {
+      "slug": "bai-4-6-trang-73-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.6 trang 73 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 73,
+      "excerpt": "Dùng MTCT tính (làm tròn đến chữ số thập phân thứ ba): a) sin 40°12'; b) cos 52°54'; c) tan 63°36'; d) cot 35°20'.",
+      "prompt": "Dùng MTCT, tính (làm tròn đến chữ số thập phân thứ ba):\na) $\\sin 40^\\circ 12'$;\nb) $\\cos 52^\\circ 54'$;\nc) $\\tan 63^\\circ 36'$;\nd) $\\cot 35^\\circ 20'$.",
+      "hint": "Để tính $\\cot 35^\\circ 20'$ trên MTCT, bấm $\\dfrac{1}{\\tan 35^\\circ 20'}$.",
+      "solution": [
+        "- **a)** $\\sin 40^\\circ 12' \\approx 0{,}645$.\n- **b)** $\\cos 52^\\circ 54' \\approx 0{,}603$.\n- **c)** $\\tan 63^\\circ 36' \\approx 2{,}014$.\n- **d)** $\\cot 35^\\circ 20' = \\dfrac{1}{\\tan 35^\\circ 20'} \\approx 1{,}411$."
+      ],
+      "huy990Tip": "Bạn có thể mở máy tính huy-990 PRO ở cột bên phải, đặt chế độ **DEG** để kiểm tra nhanh cả 4 giá trị trên!"
+    },
+    {
+      "slug": "bai-4-7-trang-73-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.7 trang 73 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 73,
+      "excerpt": "Dùng MTCT tìm số đo góc nhọn x (làm tròn đến phút): a) sin x = 0,2368; b) cos x = 0,6224; c) tan x = 1,236; d) cot x = 2,154.",
+      "prompt": "Dùng MTCT, tìm số đo của góc nhọn $x$ (làm tròn đến phút), biết rằng:\na) $\\sin x = 0{,}2368$;\nb) $\\cos x = 0{,}6224$;\nc) $\\tan x = 1{,}236$;\nd) $\\cot x = 2{,}154$.",
+      "hint": "Dùng phím `SHIFT + sin/cos/tan` rồi bấm phím đổi độ-phút-giây (`° ' \"`); câu d nhớ $\\tan x = \\dfrac{1}{2{,}154}$.",
+      "solution": [
+        "- **a)** $\\sin x = 0{,}2368 \\Rightarrow x \\approx 13^\\circ 42'$.\n- **b)** $\\cos x = 0{,}6224 \\Rightarrow x \\approx 51^\\circ 30'$.\n- **c)** $\\tan x = 1{,}236 \\Rightarrow x \\approx 51^\\circ 1'$.\n- **d)** $\\cot x = 2{,}154 \\Rightarrow \\tan x = \\dfrac{1}{2{,}154} \\Rightarrow x \\approx 24^\\circ 54'$."
+      ]
+    }
+  ]
+}
