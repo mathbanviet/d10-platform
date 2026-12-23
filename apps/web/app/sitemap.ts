@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getAllPosts } from "../lib/posts";
 import { QUANTUM_MESH_NODES, SITE_BASE_URL } from "../lib/quantumMesh";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -7,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const corePages: MetadataRoute.Sitemap = [
     { url: `${SITE_BASE_URL}/`, lastModified: now, changeFrequency: "daily", priority: 1.0 },
     { url: `${SITE_BASE_URL}/tri-thuc`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
+    { url: `${SITE_BASE_URL}/tong-quan`, lastModified: now, changeFrequency: "daily", priority: 0.92 },
     { url: `${SITE_BASE_URL}/apps-new`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
     { url: `${SITE_BASE_URL}/ichat`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_BASE_URL}/calculator`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
@@ -32,5 +34,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: node.kind === "topic" ? 0.88 : 0.8,
   }));
 
-  return [...corePages, ...knowledgePages];
+  const postPages: MetadataRoute.Sitemap = getAllPosts().map((post) => ({
+    url: `${SITE_BASE_URL}/bai-viet/${post.slug}`,
+    lastModified: new Date(post.publishedAt),
+    changeFrequency: "weekly",
+    priority: post.type === "exam" ? 0.9 : 0.82,
+  }));
+
+  return [...corePages, ...postPages, ...knowledgePages];
 }

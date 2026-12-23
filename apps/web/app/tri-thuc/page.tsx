@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Calculator, MessageSquare } from "lucide-react";
 import PageBanner from "../../components/PageBanner";
+import { getAllPosts } from "../../lib/posts";
 import {
   QUANTUM_MESH_NODES,
   SITE_BASE_URL,
@@ -21,7 +22,25 @@ export const metadata: Metadata = {
 };
 
 export default function KnowledgeHubPage() {
-  const items: KnowledgeCardItem[] = QUANTUM_MESH_NODES.map((node) => {
+  const syncedExamItems: KnowledgeCardItem[] = getAllPosts()
+    .filter((post) => post.syncToKnowledgeHub)
+    .map((post) => ({
+      id: post.slug,
+      kind: "exam",
+      href: `/bai-viet/${post.slug}`,
+      subject: post.subject,
+      grades: post.grades.map(String),
+      title: post.title,
+      summary: post.sapo,
+      formulaCount: post.questions.length,
+      hasQuiz: false,
+      hasHuy990: true,
+      hasCasSample: false,
+      badges: post.badges,
+      ctaLabel: "Xem đề & lời giải chi tiết",
+    }));
+
+  const meshItems: KnowledgeCardItem[] = QUANTUM_MESH_NODES.map((node) => {
     const isTopic = node instanceof SubjectTopicNode;
     return {
       id: node.id,
@@ -37,6 +56,8 @@ export default function KnowledgeHubPage() {
     };
   });
 
+  const items: KnowledgeCardItem[] = [...syncedExamItems, ...meshItems];
+
   const collectionJsonLd = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -49,7 +70,7 @@ export default function KnowledgeHubPage() {
       itemListElement: items.map((item, idx) => ({
         "@type": "ListItem",
         position: idx + 1,
-        url: `${SITE_BASE_URL}/tri-thuc/${item.id}`,
+        url: `${SITE_BASE_URL}${item.href ?? `/tri-thuc/${item.id}`}`,
         name: item.title,
       })),
     },

@@ -115,6 +115,9 @@ export default function RootLayout({
                 <Link href="/tri-thuc" className="hover:text-[#0072bc] transition-colors">
                   Kho Tri Thức
                 </Link>
+                <Link href="/tong-quan" className="hover:text-[#0072bc] transition-colors">
+                  Kho đề &amp; Tin tức
+                </Link>
                 <Link href="/practice" className="hover:text-[#0072bc] transition-colors">
                   Phòng luyện
                 </Link>

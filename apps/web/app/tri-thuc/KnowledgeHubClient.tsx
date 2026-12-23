@@ -7,13 +7,15 @@ import {
   BookOpen,
   Calculator,
   CheckCircle2,
+  FileText,
   HelpCircle,
   Search,
 } from "lucide-react";
 
 export interface KnowledgeCardItem {
   id: string;
-  kind: "topic" | "course";
+  kind: "topic" | "course" | "exam";
+  href?: string;
   subject: string;
   grades: string[];
   title: string;
@@ -22,6 +24,8 @@ export interface KnowledgeCardItem {
   hasQuiz: boolean;
   hasHuy990: boolean;
   hasCasSample: boolean;
+  badges?: string[];
+  ctaLabel?: string;
 }
 
 interface KnowledgeHubClientProps {
@@ -154,15 +158,23 @@ export default function KnowledgeHubClient({ items }: KnowledgeHubClientProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filtered.map((item) => (
             <Link
-              key={item.id}
-              href={`/tri-thuc/${item.id}`}
+              key={`${item.kind}-${item.id}`}
+              href={item.href ?? `/tri-thuc/${item.id}`}
               className="group rounded-2xl bg-white border border-slate-200 hover:border-blue-400 hover:shadow-md p-5 flex flex-col justify-between gap-4 transition"
             >
               <div className="space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-full bg-blue-50 border border-blue-200 px-2.5 py-0.5 text-[11px] font-bold text-blue-700">
-                    {item.subject}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="rounded-full bg-blue-50 border border-blue-200 px-2.5 py-0.5 text-[11px] font-bold text-blue-700">
+                      {item.subject}
+                    </span>
+                    {item.kind === "exam" && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-300 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
+                        <FileText className="w-3 h-3" />
+                        <span>Đề thi + Lời giải</span>
+                      </span>
+                    )}
+                  </div>
                   <span className="text-[11px] font-semibold text-slate-500">
                     {item.grades.includes("all")
                       ? "THCS & THPT"
@@ -180,34 +192,47 @@ export default function KnowledgeHubClient({ items }: KnowledgeHubClientProps) {
 
               <div className="space-y-3 pt-3 border-t border-slate-100">
                 <div className="flex flex-wrap gap-1.5">
-                  {item.formulaCount > 0 && (
-                    <span className="inline-flex items-center gap-1 rounded bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-700">
-                      <BookOpen className="w-3 h-3 text-[#0072bc]" />
-                      <span>{item.formulaCount} công thức</span>
-                    </span>
-                  )}
-                  {item.hasCasSample && (
-                    <span className="inline-flex items-center gap-1 rounded bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
-                      <CheckCircle2 className="w-3 h-3" />
-                      <span>Thử CAS trực tiếp</span>
-                    </span>
-                  )}
-                  {item.hasHuy990 && (
-                    <span className="inline-flex items-center gap-1 rounded bg-sky-50 border border-sky-200 px-2 py-0.5 text-[10px] font-semibold text-[#005896]">
-                      <Calculator className="w-3 h-3" />
-                      <span>huy-990 PRO</span>
-                    </span>
-                  )}
-                  {item.hasQuiz && (
-                    <span className="inline-flex items-center gap-1 rounded bg-indigo-50 border border-indigo-200 px-2 py-0.5 text-[10px] font-semibold text-indigo-700">
-                      <HelpCircle className="w-3 h-3" />
-                      <span>Quiz tự chấm</span>
-                    </span>
+                  {item.kind === "exam" && item.badges?.length ? (
+                    item.badges.slice(0, 4).map((b) => (
+                      <span
+                        key={b}
+                        className="inline-flex items-center rounded bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-700"
+                      >
+                        {b}
+                      </span>
+                    ))
+                  ) : (
+                    <>
+                      {item.formulaCount > 0 && (
+                        <span className="inline-flex items-center gap-1 rounded bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-700">
+                          <BookOpen className="w-3 h-3 text-[#0072bc]" />
+                          <span>{item.formulaCount} công thức</span>
+                        </span>
+                      )}
+                      {item.hasCasSample && (
+                        <span className="inline-flex items-center gap-1 rounded bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                          <CheckCircle2 className="w-3 h-3" />
+                          <span>Thử CAS trực tiếp</span>
+                        </span>
+                      )}
+                      {item.hasHuy990 && (
+                        <span className="inline-flex items-center gap-1 rounded bg-sky-50 border border-sky-200 px-2 py-0.5 text-[10px] font-semibold text-[#005896]">
+                          <Calculator className="w-3 h-3" />
+                          <span>huy-990 PRO</span>
+                        </span>
+                      )}
+                      {item.hasQuiz && (
+                        <span className="inline-flex items-center gap-1 rounded bg-indigo-50 border border-indigo-200 px-2 py-0.5 text-[10px] font-semibold text-indigo-700">
+                          <HelpCircle className="w-3 h-3" />
+                          <span>Quiz tự chấm</span>
+                        </span>
+                      )}
+                    </>
                   )}
                 </div>
 
                 <div className="inline-flex items-center gap-1 text-xs font-bold text-[#0072bc] group-hover:translate-x-0.5 transition">
-                  <span>Xem bài mẫu &amp; thực hành</span>
+                  <span>{item.ctaLabel ?? "Xem bài mẫu & thực hành"}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </div>
               </div>
