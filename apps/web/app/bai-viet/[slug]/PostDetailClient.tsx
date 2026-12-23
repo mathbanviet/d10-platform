@@ -341,6 +341,10 @@ export default function PostDetailClient({
         .kntt-solution h4:first-child {
           margin-top: 0.25rem;
         }
+        .kntt-solution h4 .katex,
+        .kntt-solution strong .katex {
+          font-weight: 700;
+        }
         .kntt-solution p {
           margin-top: 0.35rem;
           margin-bottom: 0.35rem;
