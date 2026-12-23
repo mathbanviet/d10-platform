@@ -16,3 +16,27 @@ html[data-schooli-embed="true"] main {
   color: #b91c1c;
   font-size: 0.9em;
 }
+
+/* Tương thích ngược KaTeX 0.16 (rehype-katex) với CSS KaTeX 0.19+ (.inner/.fix vs .katex-inner/.katex-fix)
+   để các ký hiệu chồng nét như \neq (≠), \notin (∉) hiển thị chuẩn xác */
+.katex .clap > .inner,
+.katex .llap > .inner,
+.katex .rlap > .inner {
+  position: absolute;
+}
+.katex .clap > .fix,
+.katex .llap > .fix,
+.katex .rlap > .fix {
+  display: inline-block;
+}
+.katex .llap > .inner {
+  right: 0;
+}
+.katex .clap > .inner,
+.katex .rlap > .inner {
+  left: 0;
+}
+.katex .clap > .inner > .inner {
+  position: relative;
+  left: -50%;
+}
