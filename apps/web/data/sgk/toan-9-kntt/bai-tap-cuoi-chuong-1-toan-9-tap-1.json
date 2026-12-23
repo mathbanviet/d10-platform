@@ -1,0 +1,118 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-tap-cuoi-chuong-1-toan-9-tap-1",
+  "chapterId": "chuong-1",
+  "volume": 1,
+  "title": "Bài tập cuối chương 1",
+  "seoTitle": "Giải Toán 9 Bài tập cuối chương 1 (trang 24, 25 Tập 1) - Kết nối tri thức",
+  "summary": "Lời giải chi tiết Bài tập cuối chương 1 SGK Toán 9 Tập 1 Kết nối tri thức: ôn tập trắc nghiệm, giải hệ phương trình bằng cộng đại số/thế, bài toán tìm số và bài toán thực tế thuế VAT.",
+  "updatedAt": "2026-12-23T14:55:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "quickQuizzes": [
+    {
+      "question": "Cặp số nào sau đây là nghiệm của hệ phương trình $\\begin{cases} 5x + 7y = -1 \\\\ 3x + 2y = -5 \\end{cases}$?",
+      "options": [
+        "$(3; -2)$",
+        "$(-3; 2)$",
+        "$(-3; -2)$",
+        "$(3; 2)$"
+      ],
+      "correctIndex": 1,
+      "explanation": "Thay $x = -3, y = 2$ vào hệ: $5(-3) + 7(2) = -1$ và $3(-3) + 2(2) = -5$ (đều đúng)."
+    },
+    {
+      "question": "Nghiệm của hệ phương trình $\\begin{cases} 0{,}2x + 0{,}1y = 0{,}3 \\\\ 3x + y = 5 \\end{cases}$ là:",
+      "options": [
+        "$(2; -1)$",
+        "$(-2; 1)$",
+        "$(1; 2)$",
+        "$(0; 3)$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nhân phương trình đầu với $10$ được $2x + y = 3$. Trừ cho $3x + y = 5$ được $-x = -2 \\Rightarrow x = 2, y = -1$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-1-19-trang-24-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.19 trang 24 Toán 9 Tập 1",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 24,
+      "excerpt": "Cặp số nào sau đây là nghiệm của hệ phương trình { 5x + 7y = -1; 3x + 2y = -5 }? A. (3; -2) B. (-3; 2) C. (-3; -2) D. (3; 2).",
+      "prompt": "Cặp số nào sau đây là nghiệm của hệ phương trình $\\begin{cases} 5x + 7y = -1 \\\\[3pt] 3x + 2y = -5 \\end{cases}$ ?\n\nA. $(3; -2)$\nB. $(-3; 2)$\nC. $(-3; -2)$\nD. $(3; 2)$",
+      "hint": "Nhân phương trình thứ nhất với $3$ và phương trình thứ hai với $5$ rồi trừ từng vế để tìm $y$, hoặc bấm máy huy-990 PRO.",
+      "solution": [
+        "Nhân hai vế phương trình thứ nhất với $3$ và phương trình thứ hai với $5$, ta được:",
+        "$$\\begin{cases} 15x + 21y = -3 \\\\[4pt] 15x + 10y = -25. \\end{cases}$$",
+        "Trừ từng vế phương trình thứ nhất cho phương trình thứ hai:",
+        "$$11y = 22 \\Rightarrow y = 2.$$",
+        "Thay $y = 2$ vào phương trình $3x + 2y = -5$: $3x + 4 = -5 \\Rightarrow 3x = -9 \\Rightarrow x = -3$.",
+        "Vậy nghiệm của hệ là $(-3; 2)$. **Chọn đáp án B.**"
+      ]
+    },
+    {
+      "slug": "bai-1-20-trang-24-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.20 trang 24 Toán 9 Tập 1",
+      "sectionTitle": "B. Tự luận",
+      "page": 24,
+      "excerpt": "Giải các hệ phương trình sau: a) { 2x + 5y = 10; 3x - 2y = -4 }; b) { 0,2x + 0,1y = 0,3; 3x + y = 5 }.",
+      "prompt": "Giải các hệ phương trình sau:\n\na) $\\begin{cases} 2x + 5y = 10 \\\\[3pt] 3x - 2y = -4 \\end{cases}$\n\nb) $\\begin{cases} 0{,}2x + 0{,}1y = 0{,}3 \\\\[3pt] 3x + y = 5. \\end{cases}$",
+      "hint": "Câu a khử $y$ bằng cách nhân pt1 với $2$, pt2 với $5$; câu b nhân pt1 với $10$ để khử số thập phân.",
+      "solution": [
+        "#### a) Giải hệ $\\boldsymbol{\\begin{cases} 2x + 5y = 10 \\\\ 3x - 2y = -4 \\end{cases}}$",
+        "Nhân phương trình thứ nhất với $2$ và phương trình thứ hai với $5$, ta được:",
+        "$$\\begin{cases} 4x + 10y = 20 \\\\[4pt] 15x - 10y = -20. \\end{cases}$$",
+        "Cộng từng vế hai phương trình: $19x = 0 \\Rightarrow x = 0$.",
+        "Thay $x = 0$ vào $2x + 5y = 10$: $5y = 10 \\Rightarrow y = 2$.",
+        "Vậy hệ có nghiệm duy nhất là **$(0; 2)$**.",
+        "#### b) Giải hệ $\\boldsymbol{\\begin{cases} 0{,}2x + 0{,}1y = 0{,}3 \\\\ 3x + y = 5 \\end{cases}}$",
+        "Nhân phương trình thứ nhất với $10$, ta được hệ mới:",
+        "$$\\begin{cases} 2x + y = 3 \\\\[4pt] 3x + y = 5. \\end{cases}$$",
+        "Trừ từng vế phương trình thứ hai cho phương trình thứ nhất: $x = 2$.",
+        "Thay $x = 2$ vào $2x + y = 3$: $4 + y = 3 \\Rightarrow y = -1$.",
+        "Vậy hệ có nghiệm duy nhất là **$(2; -1)$**."
+      ]
+    },
+    {
+      "slug": "bai-1-21-trang-25-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.21 trang 25 Toán 9 Tập 1",
+      "sectionTitle": "B. Tự luận",
+      "page": 25,
+      "excerpt": "Tìm số tự nhiên có hai chữ số biết tổng hai chữ số bằng 10, nếu đổi chỗ hai chữ số thì được số mới nhỏ hơn số ban đầu 18 đơn vị...",
+      "prompt": "Tìm số tự nhiên có hai chữ số biết tổng hai chữ số của nó bằng $10$. Nếu đổi chỗ hai chữ số cho nhau thì được số mới nhỏ hơn số ban đầu $18$ đơn vị.",
+      "hint": "Lập hệ $x + y = 10$ và $(10x + y) - (10y + x) = 18$.",
+      "solution": [
+        "Gọi $x, y$ lần lượt là chữ số hàng chục và chữ số hàng đơn vị của số cần tìm ($x, y \\in \\mathbb{N}; 1 \\le x \\le 9; 0 \\le y \\le 9$).",
+        "- Tổng hai chữ số bằng $10$: $x + y = 10$.",
+        "- Đổi chỗ hai chữ số được số mới $10y + x$ nhỏ hơn số ban đầu $10x + y$ là $18$ đơn vị:",
+        "$$(10x + y) - (10y + x) = 18 \\Rightarrow 9x - 9y = 18 \\Rightarrow x - y = 2.$$",
+        "Giải hệ $\\begin{cases} x + y = 10 \\\\ x - y = 2 \\end{cases}$, cộng từng vế ta được $2x = 12 \\Rightarrow x = 6$, suy ra $y = 4$ (thỏa mãn).",
+        "Vậy số tự nhiên cần tìm là **$64$**."
+      ]
+    },
+    {
+      "slug": "bai-1-22-trang-25-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.22 trang 25 Toán 9 Tập 1",
+      "sectionTitle": "B. Tự luận",
+      "page": 25,
+      "excerpt": "Bài toán thực tế mua hai loại hàng có thuế VAT 10% và 8%: tổng giá chưa thuế là 2 triệu đồng, tổng tiền trả kể cả thuế là 2,17 triệu đồng...",
+      "prompt": "Một người mua hai loại hàng và phải trả tổng cộng $2{,}17$ triệu đồng, kể cả thuế giá trị gia tăng (VAT) với mức $10\\%$ đối với loại hàng thứ nhất và $8\\%$ đối với loại hàng thứ hai. Biết rằng nếu không kể thuế VAT thì tổng số tiền hai loại hàng là $2$ triệu đồng. Hỏi giá mỗi loại hàng khi chưa kể thuế VAT là bao nhiêu?",
+      "hint": "Tổng số tiền thuế VAT phải trả là $2{,}17 - 2 = 0{,}17$ triệu đồng, bằng $0{,}1x + 0{,}08y$.",
+      "solution": [
+        "Gọi $x, y$ (triệu đồng) lần lượt là giá chưa kể thuế VAT của loại hàng thứ nhất và loại hàng thứ hai ($0 < x, y < 2$).",
+        "- Tổng giá chưa kể thuế của hai loại hàng là $2$ triệu đồng: $x + y = 2$.",
+        "- Tổng tiền thuế VAT là $2{,}17 - 2 = 0{,}17$ triệu đồng, nên: $0{,}1x + 0{,}08y = 0{,}17$.",
+        "Ta có hệ phương trình:",
+        "$$\\begin{cases} x + y = 2 \\\\[4pt] 0{,}1x + 0{,}08y = 0{,}17. \\end{cases}$$",
+        "Từ phương trình thứ nhất rút $y = 2 - x$, thế vào phương trình thứ hai:",
+        "$$\\begin{aligned} 0{,}1x + 0{,}08(2 - x) &= 0{,}17 \\\\[4pt] 0{,}02x + 0{,}16 &= 0{,}17 \\\\[4pt] 0{,}02x &= 0{,}01 \\\\[4pt] x &= 0{,}5. \\end{aligned}$$",
+        "Suy ra $y = 2 - 0{,}5 = 1{,}5$ (thỏa mãn điều kiện).",
+        "Vậy khi chưa kể thuế VAT, **loại hàng thứ nhất có giá $0{,}5$ triệu đồng ($500\\,000$ đồng)** và **loại hàng thứ hai có giá $1{,}5$ triệu đồng ($1\\,500\\,000$ đồng)**."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "luyen-tap-chung-trang-19-20-toan-9-tap-1",
+  "chapterId": "chuong-1",
+  "volume": 1,
+  "title": "Luyện tập chung (trang 19, 20)",
+  "seoTitle": "Giải Toán 9 Luyện tập chung trang 19, 20 (Tập 1) - Kết nối tri thức",
+  "summary": "Lời giải chi tiết trọn bộ Luyện tập chung trang 19, 20 SGK Toán 9 Tập 1 Kết nối tri thức (Bài 1.10 đến Bài 1.14): kiểm tra nghiệm, phương pháp thế, cộng đại số, đặt ẩn phụ và tìm hệ số đường thẳng.",
+  "updatedAt": "2026-12-23T14:50:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "quickQuizzes": [
+    {
+      "question": "Nghiệm của hệ phương trình $\\begin{cases} 2x + y = 3 \\\\ x - y = 6 \\end{cases}$ là:",
+      "options": [
+        "$(3; -3)$",
+        "$(-3; 3)$",
+        "$(3; 3)$",
+        "$(2; -1)$"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cộng từng vế hai phương trình được $3x = 9 \\Rightarrow x = 3$. Thay vào $x - y = 6$ được $y = -3$."
+    },
+    {
+      "question": "Đường thẳng $y = ax + b$ đi qua hai điểm $M(1; 3)$ và $N(-2; -3)$ có hệ số $(a; b)$ là:",
+      "options": [
+        "$(1; 2)$",
+        "$(2; 1)$",
+        "$(-2; 5)$",
+        "$(3; 0)$"
+      ],
+      "correctIndex": 1,
+      "explanation": "Thay tọa độ $M, N$ vào $y = ax + b$ ta được hệ $a + b = 3$ và $-2a + b = -3 \\Rightarrow a = 2, b = 1$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-1-10-trang-20-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.10 trang 20 Toán 9 Tập 1",
+      "sectionTitle": "Luyện tập chung",
+      "page": 20,
+      "excerpt": "Cho hai phương trình -2x + 5y = 7 (1) và 4x - 3y = 7 (2). Kiểm tra các cặp số đã cho...",
+      "prompt": "Cho hai phương trình:\n\n$$-2x + 5y = 7 \\quad (1) \\qquad \\text{và} \\qquad 4x - 3y = 7 \\quad (2).$$\n\nTrong các cặp số $(2; 0)$, $(1; -1)$, $(-1; 1)$, $(-1; 6)$, $(4; 3)$ và $(-2; -5)$, cặp số nào là:\na) Nghiệm của phương trình $(1)$?\nb) Nghiệm của phương trình $(2)$?\nc) Nghiệm chung của cả hai phương trình $(1)$ và $(2)$?",
+      "hint": "Thay lần lượt từng cặp số $(x; y)$ vào vế trái của $(1)$ và $(2)$ xem giá trị nào bằng $7$.",
+      "solution": [
+        "#### a) Nghiệm của phương trình $\\boldsymbol{(1): -2x + 5y = 7}$",
+        "- Với $(2; 0)$: $-2(2) + 5(0) = -4 \\neq 7$ (không thỏa mãn).\n- Với $(1; -1)$: $-2(1) + 5(-1) = -7 \\neq 7$ (không thỏa mãn).\n- Với $(-1; 1)$: $-2(-1) + 5(1) = 2 + 5 = 7$ (**thỏa mãn**).\n- Với $(-1; 6)$: $-2(-1) + 5(6) = 32 \\neq 7$ (không thỏa mãn).\n- Với $(4; 3)$: $-2(4) + 5(3) = -8 + 15 = 7$ (**thỏa mãn**).\n- Với $(-2; -5)$: $-2(-2) + 5(-5) = -21 \\neq 7$ (không thỏa mãn).",
+        "Vậy các nghiệm của phương trình $(1)$ là: **$(-1; 1)$** và **$(4; 3)$**.",
+        "#### b) Nghiệm của phương trình $\\boldsymbol{(2): 4x - 3y = 7}$",
+        "- Với $(2; 0)$: $4(2) - 3(0) = 8 \\neq 7$.\n- Với $(1; -1)$: $4(1) - 3(-1) = 4 + 3 = 7$ (**thỏa mãn**).\n- Với $(-1; 1)$: $4(-1) - 3(1) = -7 \\neq 7$.\n- Với $(-1; 6)$: $4(-1) - 3(6) = -22 \\neq 7$.\n- Với $(4; 3)$: $4(4) - 3(3) = 16 - 9 = 7$ (**thỏa mãn**).\n- Với $(-2; -5)$: $4(-2) - 3(-5) = -8 + 15 = 7$ (**thỏa mãn**).",
+        "Vậy các nghiệm của phương trình $(2)$ là: **$(1; -1)$**, **$(4; 3)$** và **$(-2; -5)$**.",
+        "#### c) Nghiệm chung của hai phương trình",
+        "Cặp số vừa là nghiệm của $(1)$ vừa là nghiệm của $(2)$ là **$(4; 3)$**."
+      ]
+    },
+    {
+      "slug": "bai-1-11-trang-20-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.11 trang 20 Toán 9 Tập 1",
+      "sectionTitle": "Luyện tập chung",
+      "page": 20,
+      "excerpt": "Giải các hệ phương trình sau bằng phương pháp thế: a) { x = -3y - 2; 5x - 4y = 28 }; b) { 2x - 3y = 1; -4x + 6y = 2 }.",
+      "prompt": "Giải các hệ phương trình sau bằng phương pháp thế:\n\na) $\\begin{cases} x = -3y - 2 \\\\[3pt] 5x - 4y = 28 \\end{cases}$\n\nb) $\\begin{cases} 2x - 3y = 1 \\\\[3pt] -4x + 6y = 2. \\end{cases}$",
+      "hint": "Câu a đã rút sẵn $x$ theo $y$, chỉ cần thế thẳng vào phương trình thứ hai.",
+      "solution": [
+        "#### a) Giải hệ $\\boldsymbol{\\begin{cases} x = -3y - 2 \\\\ 5x - 4y = 28 \\end{cases}}$",
+        "Thế $x = -3y - 2$ vào phương trình thứ hai, ta được:",
+        "$$\\begin{aligned} 5(-3y - 2) - 4y &= 28 \\\\[4pt] -15y - 10 - 4y &= 28 \\\\[4pt] -19y &= 38 \\\\[4pt] y &= -2. \\end{aligned}$$",
+        "Với $y = -2$, ta tính được $x = -3(-2) - 2 = 6 - 2 = 4$.",
+        "Vậy hệ phương trình có nghiệm duy nhất là **$(4; -2)$**.",
+        "#### b) Giải hệ $\\boldsymbol{\\begin{cases} 2x - 3y = 1 \\\\ -4x + 6y = 2 \\end{cases}}$",
+        "Từ phương trình thứ nhất, rút $x = \\dfrac{3y + 1}{2}$. Thế vào phương trình thứ hai, ta được:",
+        "$$\\begin{aligned} -4 \\cdot \\dfrac{3y + 1}{2} + 6y &= 2 \\\\[4pt] -2(3y + 1) + 6y &= 2 \\\\[4pt] -6y - 2 + 6y &= 2 \\\\[4pt] 0y &= 4. \\end{aligned}$$",
+        "Phương trình $0y = 4$ vô nghiệm.",
+        "Vậy hệ phương trình đã cho **vô nghiệm**."
+      ]
+    },
+    {
+      "slug": "bai-1-12-trang-20-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.12 trang 20 Toán 9 Tập 1",
+      "sectionTitle": "Luyện tập chung",
+      "page": 20,
+      "excerpt": "Giải các hệ phương trình sau bằng phương pháp cộng đại số: a) { 2x + y = 3; x - y = 6 }; b) { 3x + 2y = 7; 2x - 3y = -4 }.",
+      "prompt": "Giải các hệ phương trình sau bằng phương pháp cộng đại số:\n\na) $\\begin{cases} 2x + y = 3 \\\\[3pt] x - y = 6 \\end{cases}$\n\nb) $\\begin{cases} 3x + 2y = 7 \\\\[3pt] 2x - 3y = -4. \\end{cases}$",
+      "hint": "Câu a cộng trực tiếp hai vế để khử $y$; câu b nhân phương trình 1 với $3$ và phương trình 2 với $2$ để hệ số của $y$ đối nhau ($6$ và $-6$).",
+      "solution": [
+        "#### a) Giải hệ $\\boldsymbol{\\begin{cases} 2x + y = 3 \\\\ x - y = 6 \\end{cases}}$",
+        "Cộng từng vế hai phương trình, ta được:",
+        "$$3x = 9 \\Rightarrow x = 3.$$",
+        "Thay $x = 3$ vào $x - y = 6$: $3 - y = 6 \\Rightarrow y = -3$.",
+        "Vậy hệ phương trình có nghiệm duy nhất là **$(3; -3)$**.",
+        "#### b) Giải hệ $\\boldsymbol{\\begin{cases} 3x + 2y = 7 \\\\ 2x - 3y = -4 \\end{cases}}$",
+        "Nhân hai vế phương trình thứ nhất với $3$ và phương trình thứ hai với $2$, ta được:",
+        "$$\\begin{cases} 9x + 6y = 21 \\\\[4pt] 4x - 6y = -8. \\end{cases}$$",
+        "Cộng từng vế hai phương trình của hệ mới: $13x = 13 \\Rightarrow x = 1$.",
+        "Thay $x = 1$ vào $3x + 2y = 7$: $3(1) + 2y = 7 \\Rightarrow 2y = 4 \\Rightarrow y = 2$.",
+        "Vậy hệ phương trình có nghiệm duy nhất là **$(1; 2)$**."
+      ]
+    },
+    {
+      "slug": "bai-1-13-trang-20-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.13 trang 20 Toán 9 Tập 1",
+      "sectionTitle": "Luyện tập chung",
+      "page": 20,
+      "excerpt": "Giải hệ phương trình bằng cách đặt ẩn phụ: { 2(x + y) + 3(x - y) = 4; (x + y) - 2(x - y) = 5 }.",
+      "prompt": "Giải hệ phương trình sau (bằng cách đặt ẩn phụ):\n\n$$\\begin{cases} 2(x + y) + 3(x - y) = 4 \\\\[4pt] (x + y) - 2(x - y) = 5. \\end{cases}$$",
+      "hint": "Đặt $u = x + y$ và $v = x - y$ để đưa về hệ bậc nhất hai ẩn đơn giản theo $u, v$.",
+      "solution": [
+        "Đặt $u = x + y$ và $v = x - y$. Hệ phương trình đã cho trở thành:",
+        "$$\\begin{cases} 2u + 3v = 4 \\\\[4pt] u - 2v = 5. \\end{cases}$$",
+        "Từ phương trình thứ hai ta có $u = 2v + 5$. Thế vào phương trình thứ nhất:",
+        "$$\\begin{aligned} 2(2v + 5) + 3v &= 4 \\\\[4pt] 7v + 10 &= 4 \\\\[4pt] v &= -\\dfrac{6}{7}. \\end{aligned}$$",
+        "Suy ra $u = 2 \\cdot \\left(-\\dfrac{6}{7}\\right) + 5 = \\dfrac{23}{7}$.",
+        "Trở lại ẩn $x, y$, ta có hệ:",
+        "$$\\begin{cases} x + y = \\dfrac{23}{7} \\\\[6pt] x - y = -\\dfrac{6}{7}. \\end{cases}$$",
+        "Cộng từng vế hai phương trình: $2x = \\dfrac{17}{7} \\Rightarrow x = \\dfrac{17}{14}$.",
+        "Suy ra $y = \\dfrac{23}{7} - \\dfrac{17}{14} = \\dfrac{29}{14}$.",
+        "Vậy nghiệm duy nhất của hệ phương trình là **$\\left(\\dfrac{17}{14};\\, \\dfrac{29}{14}\\right)$**."
+      ]
+    },
+    {
+      "slug": "bai-1-14-trang-20-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.14 trang 20 Toán 9 Tập 1",
+      "sectionTitle": "Luyện tập chung",
+      "page": 20,
+      "excerpt": "Tìm các hệ số a và b để đường thẳng y = ax + b đi qua hai điểm M(1; 3) và N(-2; -3).",
+      "prompt": "Tìm các hệ số $a$ và $b$ để đồ thị hàm số $y = ax + b$ đi qua hai điểm $M(1; 3)$ và $N(-2; -3)$.",
+      "hint": "Đồ thị đi qua $M(1; 3)$ nghĩa là khi $x = 1$ thì $y = 3$; tương tự với $N(-2; -3)$.",
+      "solution": [
+        "Vì đồ thị hàm số $y = ax + b$ đi qua $M(1; 3)$ nên ta có: $a \\cdot 1 + b = 3 \\Rightarrow a + b = 3$.",
+        "Vì đồ thị hàm số $y = ax + b$ đi qua $N(-2; -3)$ nên ta có: $a \\cdot (-2) + b = -3 \\Rightarrow -2a + b = -3$.",
+        "Ta có hệ phương trình bậc nhất hai ẩn $a, b$:",
+        "$$\\begin{cases} a + b = 3 \\\\[4pt] -2a + b = -3. \\end{cases}$$",
+        "Trừ từng vế phương trình thứ nhất cho phương trình thứ hai:",
+        "$$3a = 6 \\Rightarrow a = 2.$$",
+        "Thay $a = 2$ vào $a + b = 3$, ta được $b = 1$.",
+        "Vậy **$a = 2$** và **$b = 1$** (hàm số cần tìm là $y = 2x + 1$)."
+      ]
+    }
+  ]
+}

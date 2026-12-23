@@ -1,0 +1,125 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-3-giai-bai-toan-bang-cach-lap-he-phuong-trinh",
+  "chapterId": "chuong-1",
+  "volume": 1,
+  "title": "Bài 3: Giải bài toán bằng cách lập hệ phương trình",
+  "seoTitle": "Giải Toán 9 Bài 3: Giải bài toán bằng cách lập hệ phương trình - Kết nối tri thức",
+  "summary": "Lời giải chi tiết trọn bộ Bài 3 SGK Toán 9 Tập 1 Kết nối tri thức (Bài 1.15, 1.16, 1.17, 1.18 trang 23): dạng tìm số có hai chữ số, điểm trung bình, năng suất phần trăm và công việc làm chung.",
+  "updatedAt": "2026-12-23T14:52:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "quickQuizzes": [
+    {
+      "question": "Tìm số tự nhiên có hai chữ số biết tổng hai chữ số bằng $12$ và khi đổi chỗ hai chữ số thì được số mới lớn hơn số cũ $36$ đơn vị:",
+      "options": [
+        "$84$",
+        "$48$",
+        "$39$",
+        "$57$"
+      ],
+      "correctIndex": 1,
+      "explanation": "Số $48$ có $4 + 8 = 12$ và khi đổi chỗ được $84$, ta có $84 - 48 = 36$."
+    },
+    {
+      "question": "Nếu hai người thợ cùng làm một công việc trong $16$ giờ thì xong. Trong $1$ giờ, tổng phần công việc hai người làm được là:",
+      "options": [
+        "$16$ công việc",
+        "$\\dfrac{1}{8}$ công việc",
+        "$\\dfrac{1}{16}$ công việc",
+        "$\\dfrac{1}{32}$ công việc"
+      ],
+      "correctIndex": 2,
+      "explanation": "Năng suất làm chung trong $1$ giờ bằng $\\dfrac{1}{16}$ công việc."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-1-15-trang-23-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.15 trang 23 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 23,
+      "excerpt": "Tìm số tự nhiên n có hai chữ số, biết rằng tổng của hai chữ số bằng 12 và nếu viết ngược lại được số lớn hơn n là 36 đơn vị...",
+      "prompt": "Tìm số tự nhiên $n$ có hai chữ số, biết rằng tổng của hai chữ số bằng $12$. Nếu viết hai chữ số của $n$ theo thứ tự ngược lại thì được một số lớn hơn $n$ là $36$ đơn vị.",
+      "hint": "Gọi chữ số hàng chục là $x$, hàng đơn vị là $y$ ($x, y \\in \\mathbb{N}, 1 \\le x \\le 9, 0 \\le y \\le 9$). Số cần tìm là $10x + y$, số viết ngược lại là $10y + x$.",
+      "solution": [
+        "Gọi $x$ là chữ số hàng chục và $y$ là chữ số hàng đơn vị của số $n$ (điều kiện: $x, y \\in \\mathbb{N}$; $1 \\le x \\le 9$; $0 \\le y \\le 9$). Khi đó $n = 10x + y$.",
+        "- Vì tổng hai chữ số bằng $12$ nên ta có phương trình: $x + y = 12$.",
+        "- Số thu được khi viết hai chữ số theo thứ tự ngược lại là $10y + x$. Vì số mới lớn hơn $n$ là $36$ đơn vị nên ta có:",
+        "$$(10y + x) - (10x + y) = 36 \\Rightarrow -9x + 9y = 36 \\Rightarrow -x + y = 4.$$",
+        "Ta có hệ phương trình:",
+        "$$\\begin{cases} x + y = 12 \\\\[4pt] -x + y = 4. \\end{cases}$$",
+        "Cộng từng vế hai phương trình: $2y = 16 \\Rightarrow y = 8$.",
+        "Thay $y = 8$ vào $x + y = 12$: $x = 4$ (cả $x = 4$ và $y = 8$ đều thỏa mãn điều kiện).",
+        "Vậy số tự nhiên cần tìm là **$n = 48$**."
+      ]
+    },
+    {
+      "slug": "bai-1-16-trang-23-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.16 trang 23 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 23,
+      "excerpt": "Điểm số trung bình của một vận động viên bắn súng sau 100 lần bắn là 8,69 điểm. Hỏi số lần bắn được 8 điểm và 6 điểm...",
+      "prompt": "Điểm số trung bình của một vận động viên bắn súng sau $100$ lần bắn là $8{,}69$ điểm. Trong đó có $25$ lần được $10$ điểm, $42$ lần được $9$ điểm, $15$ lần được $7$ điểm, còn lại là các lần được $8$ điểm và $6$ điểm. Hỏi vận động viên đó đã bắn bao nhiêu lần được $8$ điểm và bao nhiêu lần được $6$ điểm?",
+      "hint": "Tổng số lần bắn bằng $100$, và tổng số điểm của $100$ lần bắn bằng $100 \\cdot 8{,}69 = 869$.",
+      "solution": [
+        "Gọi $x$ là số lần bắn được $8$ điểm và $y$ là số lần bắn được $6$ điểm (điều kiện: $x, y \\in \\mathbb{N}$).",
+        "- Vì tổng số lần bắn là $100$ nên ta có phương trình:",
+        "$$25 + 42 + x + 15 + y = 100 \\Rightarrow x + y = 18.$$",
+        "- Tổng số điểm sau $100$ lần bắn là $100 \\cdot 8{,}69 = 869$ điểm, nên ta có phương trình:",
+        "$$10 \\cdot 25 + 9 \\cdot 42 + 8x + 7 \\cdot 15 + 6y = 869 \\Rightarrow 8x + 6y = 136 \\Rightarrow 4x + 3y = 68.$$",
+        "Ta có hệ phương trình:",
+        "$$\\begin{cases} x + y = 18 \\\\[4pt] 4x + 3y = 68. \\end{cases}$$",
+        "Nhân phương trình thứ nhất với $3$ được $3x + 3y = 54$. Trừ từng vế phương trình thứ hai cho phương trình này:",
+        "$$x = 68 - 54 = 14.$$",
+        "Suy ra $y = 18 - 14 = 4$ (thỏa mãn $x, y \\in \\mathbb{N}$).",
+        "Vậy vận động viên đã bắn **$14$ lần được $8$ điểm** và **$4$ lần được $6$ điểm**."
+      ]
+    },
+    {
+      "slug": "bai-1-17-trang-23-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.17 trang 23 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 23,
+      "excerpt": "Năm ngoái, hai đơn vị sản xuất nông nghiệp thu hoạch được 3 600 tấn thóc. Năm nay đơn vị 1 vượt 15%, đơn vị 2 vượt 12% nên thu được 4 050 tấn...",
+      "prompt": "Năm ngoái, hai đơn vị sản xuất nông nghiệp thu hoạch được $3\\,600$ tấn thóc. Năm nay, đơn vị thứ nhất làm vượt mức $15\\%$, đơn vị thứ hai làm vượt mức $12\\%$ so với năm ngoái, do đó cả hai đơn vị thu hoạch được $4\\,050$ tấn thóc. Hỏi năm ngoái, mỗi đơn vị thu hoạch được bao nhiêu tấn thóc?",
+      "hint": "Tổng số thóc vượt mức năm nay là $4\\,050 - 3\\,600 = 450$ tấn, bằng $0{,}15x + 0{,}12y$.",
+      "solution": [
+        "Gọi $x, y$ (tấn) lần lượt là số thóc đơn vị thứ nhất và đơn vị thứ hai thu hoạch được năm ngoái (điều kiện: $0 < x, y < 3\\,600$).",
+        "- Năm ngoái cả hai đơn vị thu hoạch $3\\,600$ tấn nên: $x + y = 3\\,600$.",
+        "- Số thóc làm vượt mức năm nay của hai đơn vị là $4\\,050 - 3\\,600 = 450$ tấn, nên ta có phương trình: $0{,}15x + 0{,}12y = 450$.",
+        "Ta có hệ phương trình:",
+        "$$\\begin{cases} x + y = 3\\,600 \\\\[4pt] 0{,}15x + 0{,}12y = 450. \\end{cases}$$",
+        "Từ phương trình thứ nhất rút $y = 3\\,600 - x$, thế vào phương trình thứ hai:",
+        "$$\\begin{aligned} 0{,}15x + 0{,}12(3\\,600 - x) &= 450 \\\\[4pt] 0{,}03x + 432 &= 450 \\\\[4pt] 0{,}03x &= 18 \\\\[4pt] x &= 600. \\end{aligned}$$",
+        "Suy ra $y = 3\\,600 - 600 = 3\\,000$ (thỏa mãn điều kiện).",
+        "Vậy năm ngoái đơn vị thứ nhất thu hoạch **$600$ tấn thóc**, đơn vị thứ hai thu hoạch **$3\\,000$ tấn thóc**."
+      ],
+      "huy990Tip": "Kiểm tra nhanh trên huy-990 PRO: $600 \\times 1{,}15 + 3000 \\times 1{,}12 = 690 + 3360 = 4050$ tấn — khớp tuyệt đối!"
+    },
+    {
+      "slug": "bai-1-18-trang-23-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.18 trang 23 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 23,
+      "excerpt": "Hai người thợ cùng làm một công việc trong 16 giờ thì xong. Nếu người thứ nhất làm 3 giờ và người thứ hai làm 6 giờ thì được 25% công việc...",
+      "prompt": "Hai người thợ cùng làm một công việc trong $16$ giờ thì xong. Nếu người thứ nhất làm trong $3$ giờ và người thứ hai làm trong $6$ giờ thì chỉ hoàn thành được $25\\%$ công việc. Hỏi nếu làm một mình thì mỗi người phải mất bao lâu mới hoàn thành xong công việc đó?",
+      "hint": "Đặt ẩn phụ $u = \\dfrac{1}{x}, v = \\dfrac{1}{y}$ là phần công việc mỗi người làm được trong $1$ giờ; nhớ $25\\% = \\dfrac{1}{4}$.",
+      "solution": [
+        "Gọi $x, y$ (giờ) lần lượt là thời gian người thứ nhất và người thứ hai hoàn thành công việc khi làm một mình (điều kiện: $x > 16, y > 16$).",
+        "Trong $1$ giờ, người thứ nhất làm được $\\dfrac{1}{x}$ công việc, người thứ hai làm được $\\dfrac{1}{y}$ công việc, cả hai người làm được $\\dfrac{1}{16}$ công việc.",
+        "Theo đề bài ta có hệ phương trình:",
+        "$$\\begin{cases} \\dfrac{1}{x} + \\dfrac{1}{y} = \\dfrac{1}{16} \\\\[8pt] \\dfrac{3}{x} + \\dfrac{6}{y} = \\dfrac{1}{4}. \\end{cases}$$",
+        "Đặt $u = \\dfrac{1}{x}$ và $v = \\dfrac{1}{y}$ ($u, v > 0$), hệ trở thành:",
+        "$$\\begin{cases} u + v = \\dfrac{1}{16} \\\\[6pt] 3u + 6v = \\dfrac{1}{4} \\end{cases} \\Rightarrow \\begin{cases} u + v = \\dfrac{1}{16} \\\\[6pt] u + 2v = \\dfrac{1}{12}. \\end{cases}$$",
+        "Trừ từng vế phương trình thứ hai cho phương trình thứ nhất:",
+        "$$v = \\dfrac{1}{12} - \\dfrac{1}{16} = \\dfrac{1}{48} \\Rightarrow y = 48.$$",
+        "Thay $v = \\dfrac{1}{48}$ vào $u + v = \\dfrac{1}{16}$: $u = \\dfrac{1}{16} - \\dfrac{1}{48} = \\dfrac{1}{24} \\Rightarrow x = 24$ (thỏa mãn điều kiện).",
+        "Vậy nếu làm một mình, **người thứ nhất mất $24$ giờ** và **người thứ hai mất $48$ giờ**."
+      ]
+    }
+  ]
+}
