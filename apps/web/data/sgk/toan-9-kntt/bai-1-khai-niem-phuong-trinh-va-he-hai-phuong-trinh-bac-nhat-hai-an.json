@@ -1,0 +1,269 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-1-khai-niem-phuong-trinh-va-he-hai-phuong-trinh-bac-nhat-hai-an",
+  "chapterId": "chuong-1",
+  "volume": 1,
+  "title": "Bài 1: Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn",
+  "seoTitle": "Giải Toán 9 Bài 1: Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn - Kết nối tri thức",
+  "summary": "Lời giải chi tiết toàn bộ Mở đầu, Hoạt động, Luyện tập 1–3, Vận dụng và Bài tập 1.1–1.5 (trang 5–10 SGK Toán 9 Tập 1 Kết nối tri thức), kèm trắc nghiệm nhanh và hướng dẫn bấm máy huy-990 PRO.",
+  "updatedAt": "2026-12-23T14:25:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "quickQuizzes": [
+    {
+      "question": "Phương trình nào sau đây là phương trình bậc nhất hai ẩn?",
+      "options": [
+        "$2x^2 + y = 3$",
+        "$0x + 0y = 5$",
+        "$3x - 2y = 7$",
+        "$xy + x = 4$"
+      ],
+      "correctIndex": 2,
+      "explanation": "Phương trình bậc nhất hai ẩn có dạng $ax + by = c$ với $a \\neq 0$ hoặc $b \\neq 0$. Phương trình $3x - 2y = 7$ có $a = 3, b = -2, c = 7$ thỏa mãn."
+    },
+    {
+      "question": "Cặp số nào sau đây là nghiệm của hệ phương trình $\\begin{cases} x - 2y = 4 \\\\ 4x + 3y = 5 \\end{cases}$?",
+      "options": [
+        "$(0; -2)$",
+        "$(2; -1)$",
+        "$(-2; 1)$",
+        "$(4; 0)$"
+      ],
+      "correctIndex": 1,
+      "explanation": "Thay $x = 2, y = -1$ vào hệ: $2 - 2(-1) = 4$ và $4(2) + 3(-1) = 5$ (cả hai phương trình đều thỏa mãn)."
+    },
+    {
+      "question": "Biểu diễn hình học tất cả các nghiệm của phương trình $0x + 2y = 6$ là đường thẳng nào?",
+      "options": [
+        "Đường thẳng $x = 3$ song song trục tung",
+        "Đường thẳng $y = 3$ song song trục hoành",
+        "Đường thẳng $y = 2x + 6$",
+        "Đường thẳng đi qua gốc tọa độ $O(0; 0)$"
+      ],
+      "correctIndex": 1,
+      "explanation": "Từ $0x + 2y = 6 \\Rightarrow y = 3$ với mọi $x \\in \\mathbb{R}$, tập nghiệm là đường thẳng $y = 3$ song song với trục hoành $Ox$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "mo-dau-trang-5-toan-9-tap-1",
+      "kind": "mo-dau",
+      "label": "Mở đầu trang 5 Toán 9 Tập 1",
+      "sectionTitle": "Tình huống mở đầu",
+      "page": 5,
+      "excerpt": "Xét bài toán cổ sau: Quýt, cam mười bảy quả tươi / Đem chia cho một trăm người cùng vui...",
+      "prompt": "Xét bài toán cổ sau:\n\n*Quýt, cam mười bảy quả tươi*\n*Đem chia cho một trăm người cùng vui.*\n*Chia ba mỗi quả quýt rồi,* \n*Còn cam, mỗi quả chia mười vừa xinh.*\n*Trăm người, trăm miếng ngọt lành.*\n*Quýt, cam mỗi loại tính rành là bao?*\n\nGọi $x$ là số quả cam và $y$ là số quả quýt cần tính ($x, y \\in \\mathbb{N}^*$). Ta có thể biểu diễn các giả thiết trên bằng những phương trình nào?",
+      "hint": "Tổng số cam và quýt là $17$ quả; mỗi quả cam chia $10$ miếng, mỗi quả quýt chia $3$ miếng và tổng số miếng là $100$.",
+      "solution": [
+        "Gọi $x$ là số quả cam và $y$ là số quả quýt ($x, y \\in \\mathbb{N}^*$).",
+        "- Vì tổng số cam và quýt là $17$ quả nên ta có phương trình thứ nhất: $x + y = 17$.",
+        "- Mỗi quả cam chia thành $10$ miếng nên $x$ quả cam có $10x$ miếng; mỗi quả quýt chia thành $3$ miếng nên $y$ quả quýt có $3y$ miếng. Tổng số miếng là $100$ nên ta có phương trình thứ hai: $10x + 3y = 100$.",
+        "Như vậy, hai số $x, y$ đồng thời thỏa mãn hệ hai phương trình bậc nhất hai ẩn:",
+        "$$\\begin{cases} x + y = 17 \\\\[4pt] 10x + 3y = 100. \\end{cases}$$"
+      ],
+      "huy990Tip": "Mở huy-990 PRO → chọn chế độ Hệ phương trình (2 ẩn) → nhập $1, 1, 17$ và $10, 3, 100$ để kiểm tra nhanh đáp số $x = 7$ quả cam, $y = 10$ quả quýt."
+    },
+    {
+      "slug": "hd1-trang-6-toan-9-tap-1",
+      "kind": "hoat-dong",
+      "label": "HĐ1 trang 6 Toán 9 Tập 1",
+      "sectionTitle": "1. Phương trình bậc nhất hai ẩn",
+      "page": 6,
+      "excerpt": "Câu “Quýt, cam mười bảy quả tươi” có nghĩa là tổng số cam và số quýt là 17...",
+      "prompt": "Câu “Quýt, cam mười bảy quả tươi” có nghĩa là tổng số cam và số quýt là $17$. Hãy viết hệ thức với hai biến $x$ và $y$ biểu thị giả thiết này.",
+      "hint": "Tổng số cam là $x$ và số quýt là $y$ bằng $17$.",
+      "solution": [
+        "Gọi $x$ là số quả cam và $y$ là số quả quýt ($x, y \\in \\mathbb{N}^*$).",
+        "Vì tổng số cam và số quýt là $17$ nên hệ thức biểu thị giả thiết này là:",
+        "$$x + y = 17.$$"
+      ]
+    },
+    {
+      "slug": "hd2-trang-6-toan-9-tap-1",
+      "kind": "hoat-dong",
+      "label": "HĐ2 trang 6 Toán 9 Tập 1",
+      "sectionTitle": "1. Phương trình bậc nhất hai ẩn",
+      "page": 6,
+      "excerpt": "Tương tự, hãy viết hệ thức với hai biến x và y biểu thị giả thiết có 100 miếng cam và quýt...",
+      "prompt": "Tương tự, hãy viết hệ thức với hai biến $x$ và $y$ biểu thị giả thiết: mỗi quả cam chia $10$ miếng, mỗi quả quýt chia $3$ miếng và có tất cả $100$ miếng cam, quýt.",
+      "hint": "Số miếng cam là $10x$, số miếng quýt là $3y$.",
+      "solution": [
+        "Số miếng thu được từ $x$ quả cam là $10x$ (miếng).",
+        "Số miếng thu được từ $y$ quả quýt là $3y$ (miếng).",
+        "Vì có tất cả $100$ miếng nên hệ thức biểu thị giả thiết là:",
+        "$$10x + 3y = 100.$$"
+      ]
+    },
+    {
+      "slug": "luyen-tap-1-trang-6-toan-9-tap-1",
+      "kind": "luyen-tap",
+      "label": "Luyện tập 1 trang 6 Toán 9 Tập 1",
+      "sectionTitle": "1. Phương trình bậc nhất hai ẩn",
+      "page": 6,
+      "excerpt": "Hãy viết một phương trình bậc nhất hai ẩn và chỉ ra một nghiệm của nó...",
+      "prompt": "Hãy viết một phương trình bậc nhất hai ẩn và chỉ ra một nghiệm của nó.",
+      "hint": "Chọn hệ số $a, b, c$ đơn giản (sao cho $a, b$ không đồng thời bằng $0$), sau đó chọn một giá trị $x$ rồi tính $y$ tương ứng.",
+      "solution": [
+        "Xét phương trình bậc nhất hai ẩn: $2x + y = 5$ (có $a = 2, b = 1, c = 5$).",
+        "Thay $x = 1$ và $y = 3$ vào vế trái của phương trình, ta được:",
+        "$$2 \\cdot 1 + 3 = 2 + 3 = 5.$$",
+        "Vế trái bằng vế phải nên cặp số $(1; 3)$ là một nghiệm của phương trình $2x + y = 5$.",
+        "*(Lưu ý: Học sinh có thể lấy nhiều ví dụ khác tương tự, chẳng hạn $x - y = 1$ có nghiệm $(2; 1)$.)*"
+      ]
+    },
+    {
+      "slug": "luyen-tap-2-trang-8-toan-9-tap-1",
+      "kind": "luyen-tap",
+      "label": "Luyện tập 2 trang 8 Toán 9 Tập 1",
+      "sectionTitle": "1. Phương trình bậc nhất hai ẩn",
+      "page": 8,
+      "excerpt": "Viết nghiệm và biểu diễn hình học tất cả các nghiệm của mỗi phương trình bậc nhất hai ẩn sau...",
+      "prompt": "Viết nghiệm và biểu diễn hình học tất cả các nghiệm của mỗi phương trình bậc nhất hai ẩn sau:\na) $2x - y = 3$;\nb) $0x + 2y = -4$;\nc) $3x + 0y = 5$.",
+      "hint": "Biểu diễn $y$ theo $x$ (hoặc $x$ theo $y$), rồi xác định 2 điểm thuộc đường thẳng để vẽ trên mặt phẳng tọa độ $Oxy$.",
+      "solution": [
+        "#### a) Phương trình $\\boldsymbol{2x - y = 3}$",
+        "Ta có $2x - y = 3 \\Rightarrow y = 2x - 3$.",
+        "Vậy tất cả các nghiệm của phương trình được viết dưới dạng $(x; 2x - 3)$ với $x \\in \\mathbb{R}$ tùy ý.",
+        "Biểu diễn hình học: là đường thẳng $d_1: y = 2x - 3$ đi qua hai điểm $A(0; -3)$ và $B(1{,}5; 0)$.",
+        "#### b) Phương trình $\\boldsymbol{0x + 2y = -4}$",
+        "Ta có $0x + 2y = -4 \\Rightarrow 2y = -4 \\Rightarrow y = -2$ với mọi $x \\in \\mathbb{R}$.",
+        "Vậy tất cả các nghiệm của phương trình là $(x; -2)$ với $x \\in \\mathbb{R}$ tùy ý.",
+        "Biểu diễn hình học: là đường thẳng $d_2: y = -2$ song song với trục hoành $Ox$ và cắt trục tung $Oy$ tại điểm $(0; -2)$.",
+        "#### c) Phương trình $\\boldsymbol{3x + 0y = 5}$",
+        "Ta có $3x + 0y = 5 \\Rightarrow 3x = 5 \\Rightarrow x = \\dfrac{5}{3}$ với mọi $y \\in \\mathbb{R}$.",
+        "Vậy tất cả các nghiệm của phương trình là $\\left(\\dfrac{5}{3}; y\\right)$ với $y \\in \\mathbb{R}$ tùy ý.",
+        "Biểu diễn hình học: là đường thẳng $d_3: x = \\dfrac{5}{3}$ song song với trục tung $Oy$ và cắt trục hoành $Ox$ tại điểm $\\left(\\dfrac{5}{3}; 0\\right)$."
+      ],
+      "huy990Tip": "Bạn có thể mở chế độ Đồ thị 2D trên huy-990 PRO và nhập hàm $y = 2x - 3$ để quan sát ngay đường thẳng biểu diễn tập nghiệm."
+    },
+    {
+      "slug": "luyen-tap-3-trang-9-toan-9-tap-1",
+      "kind": "luyen-tap",
+      "label": "Luyện tập 3 trang 9 Toán 9 Tập 1",
+      "sectionTitle": "2. Hệ hai phương trình bậc nhất hai ẩn",
+      "page": 9,
+      "excerpt": "Trong hai cặp số (0; -2) và (2; -1), cặp số nào là nghiệm của hệ phương trình { x - 2y = 4; 4x + 3y = 5 }?",
+      "prompt": "Trong hai cặp số $(0; -2)$ và $(2; -1)$, cặp số nào là nghiệm của hệ phương trình:\n\n$$\\begin{cases} x - 2y = 4 \\\\[4pt] 4x + 3y = 5 \\end{cases} \\quad ?$$",
+      "hint": "Thay lần lượt từng cặp số $(x; y)$ vào cả hai phương trình của hệ. Cặp số nào làm cả hai phương trình đều đúng thì đó là nghiệm của hệ.",
+      "solution": [
+        "Xét hệ phương trình:",
+        "$$\\begin{cases} x - 2y = 4 \\\\[4pt] 4x + 3y = 5 \\end{cases}$$",
+        "#### Kiểm tra cặp số $\\boldsymbol{(0; -2)}$ (khi $\\boldsymbol{x = 0;\\, y = -2}$)",
+        "- Thay vào phương trình thứ nhất: $x - 2y = 0 - 2 \\cdot (-2) = 0 + 4 = 4$, nên $(0; -2)$ là nghiệm của phương trình thứ nhất.\n- Thay vào phương trình thứ hai: $4x + 3y = 4 \\cdot 0 + 3 \\cdot (-2) = 0 - 6 = -6 \\neq 5$, nên $(0; -2)$ không phải là nghiệm của phương trình thứ hai.",
+        "Do đó $(0; -2)$ không phải là nghiệm chung của hai phương trình, nghĩa là $(0; -2)$ **không phải** là nghiệm của hệ phương trình đã cho.",
+        "#### Kiểm tra cặp số $\\boldsymbol{(2; -1)}$ (khi $\\boldsymbol{x = 2;\\, y = -1}$)",
+        "- Thay vào phương trình thứ nhất: $x - 2y = 2 - 2 \\cdot (-1) = 2 + 2 = 4$, nên $(2; -1)$ là nghiệm của phương trình thứ nhất.\n- Thay vào phương trình thứ hai: $4x + 3y = 4 \\cdot 2 + 3 \\cdot (-1) = 8 - 3 = 5$, nên $(2; -1)$ là nghiệm của phương trình thứ hai.",
+        "Do đó $(2; -1)$ là nghiệm chung của hai phương trình, nghĩa là **$(2; -1)$ là một nghiệm của hệ phương trình đã cho**."
+      ],
+      "huy990Tip": "Mở huy-990 PRO → Hệ phương trình 2 ẩn → nhập hệ số $(1, -2, 4)$ và $(4, 3, 5)$ → nhận ngay nghiệm duy nhất $x = 2, y = -1$."
+    },
+    {
+      "slug": "van-dung-trang-9-10-toan-9-tap-1",
+      "kind": "van-dung",
+      "label": "Vận dụng trang 9, 10 Toán 9 Tập 1",
+      "sectionTitle": "2. Hệ hai phương trình bậc nhất hai ẩn",
+      "page": 9,
+      "pageLabel": "trang 9, 10",
+      "excerpt": "Xét bài toán cổ trong tình huống mở đầu: Hãy kiểm tra xem cặp số (7; 10) có phải là nghiệm của hệ phương trình lập được không...",
+      "prompt": "Xét bài toán cổ trong tình huống mở đầu với hệ phương trình:\n\n$$\\begin{cases} x + y = 17 \\\\[4pt] 10x + 3y = 100. \\end{cases}$$\n\nKiểm tra xem cặp số $(7; 10)$ có phải là nghiệm của hệ phương trình trên không, từ đó trả lời bài toán cổ.",
+      "hint": "Thay $x = 7$ và $y = 10$ vào cả hai phương trình của hệ rồi đối chiếu vế trái với vế phải.",
+      "solution": [
+        "Thay $x = 7$ và $y = 10$ vào từng phương trình của hệ, ta có:",
+        "- Phương trình thứ nhất: $x + y = 7 + 10 = 17$ (thỏa mãn).\n- Phương trình thứ hai: $10x + 3y = 10 \\cdot 7 + 3 \\cdot 10 = 70 + 30 = 100$ (thỏa mãn).",
+        "Suy ra cặp số $(7; 10)$ là một nghiệm của hệ phương trình đã cho (đồng thời thỏa mãn $x, y \\in \\mathbb{N}^*$).",
+        "Vậy theo bài toán cổ, có **$7$ quả cam** và **$10$ quả quýt**."
+      ]
+    },
+    {
+      "slug": "bai-1-1-trang-10-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.1 trang 10 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 10,
+      "excerpt": "Phương trình nào sau đây là phương trình bậc nhất hai ẩn, vì sao? a) 5x - 8y = 0; b) 4x + 0y = -2; c) 0x + 0y = 1; d) 0x - 3y = 9.",
+      "prompt": "Phương trình nào sau đây là phương trình bậc nhất hai ẩn, vì sao?\na) $5x - 8y = 0$;\nb) $4x + 0y = -2$;\nc) $0x + 0y = 1$;\nd) $0x - 3y = 9$.",
+      "hint": "Nhớ định nghĩa: $ax + by = c$ là phương trình bậc nhất hai ẩn khi $a$ và $b$ không đồng thời bằng $0$.",
+      "solution": [
+        "Nhắc lại: Phương trình bậc nhất hai ẩn $x, y$ có dạng $ax + by = c$, trong đó $a, b, c$ là các số đã biết và $a \\neq 0$ hoặc $b \\neq 0$.",
+        "- **a) $5x - 8y = 0$**: Là phương trình bậc nhất hai ẩn vì có $a = 5 \\neq 0$, $b = -8 \\neq 0$, $c = 0$.\n- **b) $4x + 0y = -2$**: Là phương trình bậc nhất hai ẩn vì có $a = 4 \\neq 0$, $b = 0$, $c = -2$.\n- **c) $0x + 0y = 1$**: **Không phải** phương trình bậc nhất hai ẩn vì $a = 0$ và $b = 0$ đồng thời bằng $0$.\n- **d) $0x - 3y = 9$**: Là phương trình bậc nhất hai ẩn vì có $a = 0$, $b = -3 \\neq 0$, $c = 9$."
+      ]
+    },
+    {
+      "slug": "bai-1-2-trang-10-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.2 trang 10 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 10,
+      "excerpt": "Tìm giá trị thích hợp thay cho dấu '?' trong bảng sau rồi cho biết 6 nghiệm của phương trình 2x - y = 1...",
+      "prompt": "Cho phương trình $2x - y = 1$. Tìm giá trị $y$ tương ứng khi $x \\in \\{-1;\\, 0;\\, 0{,}5;\\, 1;\\, 2;\\, 3\\}$, từ đó viết $6$ nghiệm của phương trình và công thức nghiệm tổng quát.",
+      "hint": "Rút $y = 2x - 1$ rồi lần lượt thay từng giá trị của $x$ vào để tính $y$.",
+      "solution": [
+        "Từ phương trình $2x - y = 1$, ta rút $y$ theo $x$: $y = 2x - 1$.",
+        "Lần lượt thay các giá trị của $x$, ta tính được $y$ tương ứng:",
+        "- Với $x = -1 \\Rightarrow y = 2(-1) - 1 = -3$;\n- Với $x = 0 \\Rightarrow y = 2(0) - 1 = -1$;\n- Với $x = 0{,}5 \\Rightarrow y = 2(0{,}5) - 1 = 0$;\n- Với $x = 1 \\Rightarrow y = 2(1) - 1 = 1$;\n- Với $x = 2 \\Rightarrow y = 2(2) - 1 = 3$;\n- Với $x = 3 \\Rightarrow y = 2(3) - 1 = 5$.",
+        "Vậy $6$ nghiệm của phương trình đã cho là: $(-1; -3)$, $(0; -1)$, $(0{,}5; 0)$, $(1; 1)$, $(2; 3)$, $(3; 5)$.",
+        "Công thức nghiệm tổng quát: $(x; 2x - 1)$ với $x \\in \\mathbb{R}$ tùy ý."
+      ]
+    },
+    {
+      "slug": "bai-1-3-trang-10-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.3 trang 10 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 10,
+      "excerpt": "Viết nghiệm và biểu diễn hình học tất cả các nghiệm của mỗi phương trình bậc nhất hai ẩn sau: a) x + 2y = 3; b) 0x + y = -2; c) 2x + 0y = 4.",
+      "prompt": "Viết nghiệm và biểu diễn hình học tất cả các nghiệm của mỗi phương trình bậc nhất hai ẩn sau:\na) $x + 2y = 3$;\nb) $0x + y = -2$;\nc) $2x + 0y = 4$.",
+      "hint": "Rút ẩn còn lại để đưa về dạng phương trình đường thẳng $y = ax + b$, $y = y_0$ hoặc $x = x_0$.",
+      "solution": [
+        "#### a) Phương trình $\\boldsymbol{x + 2y = 3}$",
+        "Ta có $x + 2y = 3 \\Rightarrow 2y = 3 - x \\Rightarrow y = -\\dfrac{1}{2}x + \\dfrac{3}{2}$.",
+        "Vậy nghiệm tổng quát là $\\left(x; -\\dfrac{1}{2}x + \\dfrac{3}{2}\\right)$ với $x \\in \\mathbb{R}$.",
+        "Biểu diễn hình học: đường thẳng $y = -\\dfrac{1}{2}x + \\dfrac{3}{2}$ đi qua hai điểm $(3; 0)$ và $(0; 1{,}5)$.",
+        "#### b) Phương trình $\\boldsymbol{0x + y = -2}$",
+        "Ta có $y = -2$ với mọi $x \\in \\mathbb{R}$. Nghiệm tổng quát là $(x; -2)$ với $x \\in \\mathbb{R}$.",
+        "Biểu diễn hình học: đường thẳng $y = -2$ song song với trục hoành $Ox$, cắt trục tung $Oy$ tại $(0; -2)$.",
+        "#### c) Phương trình $\\boldsymbol{2x + 0y = 4}$",
+        "Ta có $2x = 4 \\Rightarrow x = 2$ với mọi $y \\in \\mathbb{R}$. Nghiệm tổng quát là $(2; y)$ với $y \\in \\mathbb{R}$.",
+        "Biểu diễn hình học: đường thẳng $x = 2$ song song với trục tung $Oy$, cắt trục hoành $Ox$ tại $(2; 0)$."
+      ]
+    },
+    {
+      "slug": "bai-1-4-trang-10-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.4 trang 10 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 10,
+      "excerpt": "Cho hệ phương trình { 2x = -6; 5x + 4y = 1 }. Kiểm tra xem cặp số (-3; 4) có phải là nghiệm của hệ không...",
+      "prompt": "Cho hệ phương trình:\n\n$$\\begin{cases} 2x = -6 \\\\[4pt] 5x + 4y = 1. \\end{cases}$$\n\nTrong hai cặp số $(-3; 4)$ và $(3; -3{,}5)$, cặp số nào là nghiệm của hệ phương trình trên?",
+      "hint": "Thay lần lượt từng cặp số vào hai phương trình của hệ để kiểm tra.",
+      "solution": [
+        "#### Kiểm tra cặp số $\\boldsymbol{(-3; 4)}$",
+        "- Thay $x = -3$ vào phương trình thứ nhất: $2 \\cdot (-3) = -6$ (thỏa mãn).\n- Thay $x = -3, y = 4$ vào phương trình thứ hai: $5 \\cdot (-3) + 4 \\cdot 4 = -15 + 16 = 1$ (thỏa mãn).",
+        "Vậy $(-3; 4)$ là một nghiệm của hệ phương trình đã cho.",
+        "#### Kiểm tra cặp số $\\boldsymbol{(3; -3{,}5)}$",
+        "- Thay $x = 3$ vào phương trình thứ nhất: $2 \\cdot 3 = 6 \\neq -6$ (không thỏa mãn).",
+        "Vậy $(3; -3{,}5)$ không phải là nghiệm của hệ phương trình đã cho."
+      ]
+    },
+    {
+      "slug": "bai-1-5-trang-10-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.5 trang 10 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 10,
+      "excerpt": "Cho các cặp số (-2; 1), (0; 2), (1; 0), (1,5; 3), (4; -3) và hai phương trình 5x + 4y = 8, 3x + 5y = -3...",
+      "prompt": "Cho các cặp số $(-2; 1)$, $(0; 2)$, $(1; 0)$, $(1{,}5; 3)$, $(4; -3)$ và hai phương trình:\n\n$$5x + 4y = 8 \\quad (1) \\qquad \\text{và} \\qquad 3x + 5y = -3 \\quad (2).$$\n\na) Trong các cặp số đã cho, cặp số nào là nghiệm của phương trình $(1)$, cặp số nào là nghiệm của phương trình $(2)$?\nb) Cặp số nào là nghiệm của hệ gồm hai phương trình $(1)$ và $(2)$?",
+      "hint": "Thay từng cặp số vào vế trái của $(1)$ và $(2)$ để tìm nghiệm của mỗi phương trình, sau đó lấy giao của hai tập kết quả cho câu b.",
+      "solution": [
+        "#### a) Tìm nghiệm của từng phương trình",
+        "Kiểm tra với phương trình $(1): 5x + 4y = 8$:",
+        "- Với $(-2; 1)$: $5(-2) + 4(1) = -6 \\neq 8$ (không là nghiệm).\n- Với $(0; 2)$: $5(0) + 4(2) = 8$ (là nghiệm).\n- Với $(1; 0)$: $5(1) + 4(0) = 5 \\neq 8$ (không là nghiệm).\n- Với $(1{,}5; 3)$: $5(1{,}5) + 4(3) = 19{,}5 \\neq 8$ (không là nghiệm).\n- Với $(4; -3)$: $5(4) + 4(-3) = 20 - 12 = 8$ (là nghiệm).",
+        "Vậy các cặp số là nghiệm của phương trình $(1)$ là: **$(0; 2)$** và **$(4; -3)$**.",
+        "Kiểm tra với phương trình $(2): 3x + 5y = -3$:",
+        "- Với $(-2; 1)$: $3(-2) + 5(1) = -1 \\neq -3$ (không là nghiệm).\n- Với $(0; 2)$: $3(0) + 5(2) = 10 \\neq -3$ (không là nghiệm).\n- Với $(1; 0)$: $3(1) + 5(0) = 3 \\neq -3$ (không là nghiệm).\n- Với $(1{,}5; 3)$: $3(1{,}5) + 5(3) = 19{,}5 \\neq -3$ (không là nghiệm).\n- Với $(4; -3)$: $3(4) + 5(-3) = 12 - 15 = -3$ (là nghiệm).",
+        "Vậy cặp số là nghiệm của phương trình $(2)$ là: **$(4; -3)$**.",
+        "#### b) Nghiệm của hệ hai phương trình $(1)$ và $(2)$",
+        "Vì cặp số $(4; -3)$ là nghiệm chung của cả hai phương trình $(1)$ và $(2)$ nên **$(4; -3)$ là nghiệm của hệ phương trình** đã cho."
+      ]
+    }
+  ]
+}

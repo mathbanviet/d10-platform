@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "../lib/posts";
 import { QUANTUM_MESH_NODES, SITE_BASE_URL } from "../lib/quantumMesh";
+import { getAllSgkBooks, getAllSgkSubPaths } from "../lib/sgkStore";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -8,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const corePages: MetadataRoute.Sitemap = [
     { url: `${SITE_BASE_URL}/`, lastModified: now, changeFrequency: "daily", priority: 1.0 },
     { url: `${SITE_BASE_URL}/tri-thuc`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
+    { url: `${SITE_BASE_URL}/giai-sgk`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
     { url: `${SITE_BASE_URL}/tong-quan`, lastModified: now, changeFrequency: "daily", priority: 0.92 },
     { url: `${SITE_BASE_URL}/apps-new`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
     { url: `${SITE_BASE_URL}/ichat`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
@@ -41,5 +43,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: post.type === "exam" ? 0.9 : 0.82,
   }));
 
-  return [...corePages, ...postPages, ...knowledgePages];
+  const sgkBookPages: MetadataRoute.Sitemap = getAllSgkBooks().map((book) => ({
+    url: `${SITE_BASE_URL}/giai-sgk/${book.slug}`,
+    lastModified: new Date(book.updatedAt),
+    changeFrequency: "weekly",
+    priority: 0.94,
+  }));
+
+  const sgkSubPages: MetadataRoute.Sitemap = getAllSgkSubPaths().map((sub) => ({
+    url: `${SITE_BASE_URL}/giai-sgk/${sub.bookSlug}/${sub.slug}`,
+    lastModified: new Date(sub.updatedAt),
+    changeFrequency: "weekly",
+    priority: sub.kind === "item" ? 0.9 : 0.88,
+  }));
+
+  return [...corePages, ...sgkBookPages, ...sgkSubPages, ...postPages, ...knowledgePages];
 }

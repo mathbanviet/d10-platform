@@ -1,0 +1,274 @@
+{
+  "slug": "toan-9-kntt",
+  "subject": "Toán học",
+  "grade": 9,
+  "series": "Kết nối tri thức với cuộc sống",
+  "title": "Giải Toán 9 Kết nối tri thức (Tập 1 & Tập 2)",
+  "shortTitle": "Giải SGK Toán 9 Kết nối tri thức",
+  "description": "Hệ thống lời giải chi tiết từng hoạt động, luyện tập, vận dụng và bài tập SGK Toán 9 Kết nối tri thức (Tập 1 & Tập 2) chuẩn KaTeX, sạch quảng cáo, tích hợp máy tính CAS huy-990 PRO và Gia sư AI iChat.",
+  "updatedAt": "2026-12-23T14:20:00+07:00",
+  "chapters": [
+    {
+      "id": "chuong-1",
+      "volume": 1,
+      "title": "Chương 1: Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+      "lessons": [
+        {
+          "slug": "bai-1-khai-niem-phuong-trinh-va-he-hai-phuong-trinh-bac-nhat-hai-an",
+          "title": "Bài 1: Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn"
+        },
+        {
+          "slug": "bai-2-giai-he-hai-phuong-trinh-bac-nhat-hai-an",
+          "title": "Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn"
+        },
+        {
+          "slug": "luyen-tap-chung-trang-19-20-toan-9-tap-1",
+          "title": "Luyện tập chung (trang 19, 20)"
+        },
+        {
+          "slug": "bai-3-giai-bai-toan-bang-cach-lap-he-phuong-trinh",
+          "title": "Bài 3: Giải bài toán bằng cách lập hệ phương trình"
+        },
+        {
+          "slug": "bai-tap-cuoi-chuong-1-toan-9-tap-1",
+          "title": "Bài tập cuối chương 1"
+        }
+      ]
+    },
+    {
+      "id": "chuong-2",
+      "volume": 1,
+      "title": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+      "lessons": [
+        {
+          "slug": "bai-4-phuong-trinh-quy-ve-phuong-trinh-bac-nhat-mot-an",
+          "title": "Bài 4: Phương trình quy về phương trình bậc nhất một ẩn"
+        },
+        {
+          "slug": "bai-5-bat-dang-thuc-va-tinh-chat",
+          "title": "Bài 5: Bất đẳng thức và tính chất"
+        },
+        {
+          "slug": "luyen-tap-chung-trang-37-toan-9-tap-1",
+          "title": "Luyện tập chung (trang 37)"
+        },
+        {
+          "slug": "bai-6-bat-phuong-trinh-bac-nhat-mot-an",
+          "title": "Bài 6: Bất phương trình bậc nhất một ẩn"
+        },
+        {
+          "slug": "bai-tap-cuoi-chuong-2-toan-9-tap-1",
+          "title": "Bài tập cuối chương 2"
+        }
+      ]
+    },
+    {
+      "id": "chuong-3",
+      "volume": 1,
+      "title": "Chương 3: Căn bậc hai và căn bậc ba",
+      "lessons": [
+        {
+          "slug": "bai-7-can-bac-hai-va-can-thuc-bac-hai",
+          "title": "Bài 7: Căn bậc hai và căn thức bậc hai"
+        },
+        {
+          "slug": "bai-8-khai-can-bac-hai-voi-phep-nhan-va-phep-chia",
+          "title": "Bài 8: Khai căn bậc hai với phép nhân và phép chia"
+        },
+        {
+          "slug": "bai-9-bien-doi-don-gian-va-rut-gon-bieu-thuc-chua-can-thuc-bac-hai",
+          "title": "Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai"
+        },
+        {
+          "slug": "bai-10-can-bac-ba-va-can-thuc-bac-ba",
+          "title": "Bài 10: Căn bậc ba và căn thức bậc ba"
+        },
+        {
+          "slug": "luyen-tap-chung-trang-63-toan-9-tap-1",
+          "title": "Luyện tập chung (trang 63)"
+        },
+        {
+          "slug": "bai-tap-cuoi-chuong-3-toan-9-tap-1",
+          "title": "Bài tập cuối chương 3"
+        }
+      ]
+    },
+    {
+      "id": "chuong-4",
+      "volume": 1,
+      "title": "Chương 4: Hệ thức lượng trong tam giác vuông",
+      "lessons": [
+        {
+          "slug": "bai-11-ti-so-luong-giac-cua-goc-nhon",
+          "title": "Bài 11: Tỉ số lượng giác của góc nhọn"
+        },
+        {
+          "slug": "bai-12-mot-so-he-thuc-giua-canh-goc-trong-tam-giac-vuong-va-ung-dung",
+          "title": "Bài 12: Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng"
+        },
+        {
+          "slug": "luyen-tap-chung-trang-81-toan-9-tap-1",
+          "title": "Luyện tập chung (trang 81)"
+        },
+        {
+          "slug": "bai-tap-cuoi-chuong-4-toan-9-tap-1",
+          "title": "Bài tập cuối chương 4"
+        }
+      ]
+    },
+    {
+      "id": "chuong-5",
+      "volume": 1,
+      "title": "Chương 5: Đường tròn",
+      "lessons": [
+        {
+          "slug": "bai-13-mo-dau-ve-duong-tron",
+          "title": "Bài 13: Mở đầu về đường tròn"
+        },
+        {
+          "slug": "bai-14-cung-va-day-cua-mot-duong-tron",
+          "title": "Bài 14: Cung và dây của một đường tròn"
+        },
+        {
+          "slug": "bai-15-do-dai-cung-tron-dien-tich-hinh-quat-tron-va-hinh-vanh-khuyen",
+          "title": "Bài 15: Độ dài cung tròn, diện tích hình quạt tròn và hình vành khuyên"
+        },
+        {
+          "slug": "luyen-tap-chung-trang-96-toan-9-tap-1",
+          "title": "Luyện tập chung (trang 96)"
+        },
+        {
+          "slug": "bai-16-vi-tri-tuong-doi-cua-duong-thang-va-duong-tron",
+          "title": "Bài 16: Vị trí tương đối của đường thẳng và đường tròn"
+        },
+        {
+          "slug": "bai-17-vi-tri-tuong-doi-cua-hai-duong-tron",
+          "title": "Bài 17: Vị trí tương đối của hai đường tròn"
+        },
+        {
+          "slug": "bai-tap-cuoi-chuong-5-toan-9-tap-1",
+          "title": "Bài tập cuối chương 5"
+        }
+      ]
+    },
+    {
+      "id": "chuong-6",
+      "volume": 2,
+      "title": "Chương 6: Hàm số y = ax² (a ≠ 0). Phương trình bậc hai một ẩn",
+      "lessons": [
+        {
+          "slug": "bai-18-ham-so-y-ax2",
+          "title": "Bài 18: Hàm số y = ax² (a ≠ 0)"
+        },
+        {
+          "slug": "bai-19-phuong-trinh-bac-hai-mot-an",
+          "title": "Bài 19: Phương trình bậc hai một ẩn"
+        },
+        {
+          "slug": "luyen-tap-chung-trang-19-toan-9-tap-2",
+          "title": "Luyện tập chung (trang 19)"
+        },
+        {
+          "slug": "bai-20-dinh-li-viete-va-ung-dung",
+          "title": "Bài 20: Định lí Viète và ứng dụng"
+        },
+        {
+          "slug": "bai-21-giai-bai-toan-bang-cach-lap-phuong-trinh",
+          "title": "Bài 21: Giải bài toán bằng cách lập phương trình"
+        },
+        {
+          "slug": "bai-tap-cuoi-chuong-6-toan-9-tap-2",
+          "title": "Bài tập cuối chương 6"
+        }
+      ]
+    },
+    {
+      "id": "chuong-7",
+      "volume": 2,
+      "title": "Chương 7: Tần số và tần số tương đối",
+      "lessons": [
+        {
+          "slug": "bai-22-bang-tan-so-va-bieu-do-tan-so",
+          "title": "Bài 22: Bảng tần số và biểu đồ tần số"
+        },
+        {
+          "slug": "bai-23-bang-tan-so-tuong-doi-va-bieu-do-tan-so-tuong-doi",
+          "title": "Bài 23: Bảng tần số tương đối và biểu đồ tần số tương đối"
+        },
+        {
+          "slug": "bai-24-bang-tan-so-tan-so-tuong-doi-ghep-nhom-va-bieu-do",
+          "title": "Bài 24: Bảng tần số, tần số tương đối ghép nhóm và biểu đồ"
+        },
+        {
+          "slug": "bai-tap-cuoi-chuong-7-toan-9-tap-2",
+          "title": "Bài tập cuối chương 7"
+        }
+      ]
+    },
+    {
+      "id": "chuong-8",
+      "volume": 2,
+      "title": "Chương 8: Xác suất của biến cố trong một số mô hình xác suất đơn giản",
+      "lessons": [
+        {
+          "slug": "bai-25-phep-thu-ngau-nhien-va-khong-gian-mau",
+          "title": "Bài 25: Phép thử ngẫu nhiên và không gian mẫu"
+        },
+        {
+          "slug": "bai-26-xac-suat-cua-bien-co-lien-quan-toi-phep-thu",
+          "title": "Bài 26: Xác suất của biến cố liên quan tới phép thử"
+        },
+        {
+          "slug": "bai-tap-cuoi-chuong-8-toan-9-tap-2",
+          "title": "Bài tập cuối chương 8"
+        }
+      ]
+    },
+    {
+      "id": "chuong-9",
+      "volume": 2,
+      "title": "Chương 9: Đường tròn ngoại tiếp và đường tròn nội tiếp",
+      "lessons": [
+        {
+          "slug": "bai-27-goc-noi-tiep",
+          "title": "Bài 27: Góc nội tiếp"
+        },
+        {
+          "slug": "bai-28-duong-tron-ngoai-tiep-va-duong-tron-noi-tiep-cua-mot-tam-giac",
+          "title": "Bài 28: Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác"
+        },
+        {
+          "slug": "bai-29-tu-giac-noi-tiep",
+          "title": "Bài 29: Tứ giác nội tiếp"
+        },
+        {
+          "slug": "bai-30-da-giac-deu",
+          "title": "Bài 30: Đa giác đều"
+        },
+        {
+          "slug": "bai-tap-cuoi-chuong-9-toan-9-tap-2",
+          "title": "Bài tập cuối chương 9"
+        }
+      ]
+    },
+    {
+      "id": "chuong-10",
+      "volume": 2,
+      "title": "Chương 10: Một số hình khối trong thực tiễn",
+      "lessons": [
+        {
+          "slug": "bai-31-hinh-tru-va-hinh-non",
+          "title": "Bài 31: Hình trụ và hình nón"
+        },
+        {
+          "slug": "bai-32-hinh-cau",
+          "title": "Bài 32: Hình cầu"
+        },
+        {
+          "slug": "bai-tap-cuoi-chuong-10-toan-9-tap-2",
+          "title": "Bài tập cuối chương 10"
+        }
+      ]
+    }
+  ]
+}
