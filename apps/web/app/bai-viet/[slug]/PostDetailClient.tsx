@@ -328,8 +328,43 @@ export default function PostDetailClient({
 
   return (
     <div className="min-h-screen bg-[#f8fafc] pb-16 print:bg-white print:pb-0">
-      {/* Stylesheet in chuẩn PDF cỡ chữ 14pt khi người dùng bấm In / Xuất PDF */}
+      {/* Stylesheet chuẩn trình bày SGK Kết nối tri thức & bản in PDF 14pt */}
       <style jsx global>{`
+        .kntt-solution h4 {
+          margin-top: 1rem;
+          margin-bottom: 0.35rem;
+          font-size: 16px;
+          font-weight: 800;
+          color: #004d95;
+          line-height: 1.5;
+        }
+        .kntt-solution h4:first-child {
+          margin-top: 0.25rem;
+        }
+        .kntt-solution p {
+          margin-top: 0.35rem;
+          margin-bottom: 0.35rem;
+        }
+        .kntt-solution ul {
+          margin-top: 0.35rem;
+          margin-bottom: 0.45rem;
+          padding-left: 1.35rem;
+          list-style-type: disc;
+        }
+        .kntt-solution li {
+          margin-top: 0.25rem;
+          margin-bottom: 0.25rem;
+        }
+        .kntt-solution .katex-display {
+          text-align: left !important;
+          margin: 0.55rem 0 0.65rem 0 !important;
+          padding-left: 1.25rem;
+          overflow-x: auto;
+          overflow-y: hidden;
+        }
+        .kntt-solution .katex-display > .katex {
+          text-align: left !important;
+        }
         @media print {
           header,
           footer,
@@ -795,7 +830,7 @@ export default function PostDetailClient({
                               variant="solution"
                             />
                           )}
-                          <div className="space-y-2">
+                          <div className="kntt-solution space-y-1.5">
                             {q.solution.map((step, sIdx) => (
                               <MathText
                                 key={sIdx}
