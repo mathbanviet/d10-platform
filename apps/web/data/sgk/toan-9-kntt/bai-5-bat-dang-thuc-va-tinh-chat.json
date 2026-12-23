@@ -1,0 +1,149 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-5-bat-dang-thuc-va-tinh-chat",
+  "chapterId": "chuong-2",
+  "volume": 1,
+  "title": "Bài 5: Bất đẳng thức và tính chất",
+  "seoTitle": "Giải Toán 9 Bài 5: Bất đẳng thức và tính chất - Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm và lời giải chi tiết Bài 5 SGK Toán 9 Tập 1 Kết nối tri thức (Bài 2.6 đến Bài 2.10 trang 35): khái niệm bất đẳng thức, liên hệ giữa thứ tự với phép cộng và phép nhân.",
+  "updatedAt": "2026-12-23T15:08:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "theory": {
+    "slug": "ly-thuyet-bai-5-bat-dang-thuc-va-tinh-chat",
+    "title": "Lý thuyết Bài 5: Bất đẳng thức và tính chất — Toán 9 Kết nối tri thức",
+    "summary": "1. Khái niệm bất đẳng thức & tính chất bắc cầu — 2. Liên hệ giữa thứ tự và phép cộng — 3. Liên hệ giữa thứ tự và phép nhân (nhân số dương giữ chiều, nhân số âm đổi chiều).",
+    "blocks": [
+      {
+        "heading": "1. Khái niệm bất đẳng thức và tính chất bắc cầu",
+        "subHeading": "Ký hiệu bất đẳng thức",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "- Hệ thức dạng $a > b$ (hoặc $a < b$, $a \\ge b$, $a \\le b$) được gọi là **bất đẳng thức**, trong đó $a$ là vế trái, $b$ là vế phải.",
+          "- **Tính chất bắc cầu:** Nếu $a < b$ và $b < c$ thì $a < c$ (tương tự với $>, \\ge, \\le$)."
+        ]
+      },
+      {
+        "heading": "2. Liên hệ giữa thứ tự với phép cộng và phép nhân",
+        "subHeading": "Quy tắc biến đổi bất đẳng thức",
+        "boxTitle": "Tính chất cốt lõi",
+        "boxContent": [
+          "- **Phép cộng:** Khi cộng cùng một số $c$ vào cả hai vế của một bất đẳng thức, ta được bất đẳng thức mới **cùng chiều**: nếu $a < b$ thì $a + c < b + c$.",
+          "- **Phép nhân với số dương ($c > 0$):** Nhân cả hai vế với cùng một số dương được bất đẳng thức **cùng chiều**: nếu $a < b$ và $c > 0$ thì $ac < bc$.",
+          "- **Phép nhân với số âm ($c < 0$):** Nhân cả hai vế với cùng một số âm được bất đẳng thức **ngược chiều**: nếu $a < b$ và $c < 0$ thì $ac > bc$."
+        ],
+        "example": [
+          "Cho $a < b$, so sánh $-3a + 5$ và $-3b + 5$.",
+          "Vì $a < b$ và $-3 < 0$ nên $-3a > -3b$ (đổi chiều). Cộng cả hai vế với $5$ ta được $-3a + 5 > -3b + 5$."
+        ],
+        "note": "Lỗi hay sai nhất là **quên đổi chiều bất đẳng thức** khi nhân hoặc chia cả hai vế cho một số âm!"
+      }
+    ]
+  },
+  "quickQuizzes": [
+    {
+      "question": "Cho $a < b$. Khẳng định nào sau đây là **đúng**?",
+      "options": [
+        "$-2a < -2b$",
+        "$a + 5 > b + 5$",
+        "$-3a + 1 > -3b + 1$",
+        "$4a - 2 > 4b - 2$"
+      ],
+      "correctIndex": 2,
+      "explanation": "Nhân hai vế $a < b$ với $-3 < 0$ đổi chiều thành $-3a > -3b$, rồi cộng $1$ vào hai vế được $-3a + 1 > -3b + 1$."
+    },
+    {
+      "question": "Biểu diễn câu *“Xe buýt chở được tối đa $45$ người”* bằng bất đẳng thức với số người là $y$:",
+      "options": [
+        "$y < 45$",
+        "$y \\le 45$",
+        "$y \\ge 45$",
+        "$y > 45$"
+      ],
+      "correctIndex": 1,
+      "explanation": "“Tối đa $45$ người” nghĩa là không vượt quá $45$, tức là $y \\le 45$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-2-6-trang-35-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.6 trang 35 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 35,
+      "excerpt": "Dùng kí hiệu để viết bất đẳng thức tương ứng: a) x nhỏ hơn hoặc bằng -2; b) m là số âm; c) y là số dương; d) p lớn hơn hoặc bằng 2 024.",
+      "prompt": "Dùng kí hiệu để viết bất đẳng thức tương ứng với mỗi trường hợp sau:\na) $x$ nhỏ hơn hoặc bằng $-2$;\nb) $m$ là số âm;\nc) $y$ là số dương;\nd) $p$ lớn hơn hoặc bằng $2\\,024$.",
+      "hint": "Số âm nhỏ hơn $0$, số dương lớn hơn $0$.",
+      "solution": [
+        "- a) $x$ nhỏ hơn hoặc bằng $-2$: **$x \\le -2$**.\n- b) $m$ là số âm: **$m < 0$**.\n- c) $y$ là số dương: **$y > 0$**.\n- d) $p$ lớn hơn hoặc bằng $2\\,024$: **$p \\ge 2\\,024$**."
+      ]
+    },
+    {
+      "slug": "bai-2-7-trang-35-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.7 trang 35 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 35,
+      "excerpt": "Viết một bất đẳng thức phù hợp: a) ít nhất 18 tuổi mới được lái ô tô; b) xe buýt chở tối đa 45 người; c) mức lương tối thiểu 20 000 đồng/giờ.",
+      "prompt": "Viết một bất đẳng thức phù hợp trong mỗi trường hợp sau:\na) Bạn phải ít nhất $18$ tuổi mới được phép lái ô tô;\nb) Xe buýt chở được tối đa $45$ người;\nc) Mức lương tối thiểu cho một giờ làm việc của người lao động là $20\\,000$ đồng.",
+      "hint": "“Ít nhất / tối thiểu” dùng dấu $\\ge$; “tối đa / không quá” dùng dấu $\\le$.",
+      "solution": [
+        "- a) Gọi $x$ là số tuổi của bạn. Điều kiện “ít nhất $18$ tuổi” được viết là: **$x \\ge 18$**.\n- b) Gọi $y$ là số người trên xe buýt. Điều kiện “tối đa $45$ người” được viết là: **$y \\le 45$**.\n- c) Gọi $z$ (đồng) là mức lương cho một giờ làm việc. Điều kiện “tối thiểu $20\\,000$ đồng” được viết là: **$z \\ge 20\\,000$**."
+      ]
+    },
+    {
+      "slug": "bai-2-8-trang-35-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.8 trang 35 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 35,
+      "excerpt": "Không thực hiện phép tính, hãy chứng minh: a) 2·(-7) + 2 023 < 2·(-1) + 2 023; b) (-3)·(-8) + 1 975 > (-3)·(-7) + 1 975.",
+      "prompt": "Không thực hiện phép tính, hãy chứng minh:\na) $2 \\cdot (-7) + 2\\,023 < 2 \\cdot (-1) + 2\\,023$;\nb) $(-3) \\cdot (-8) + 1\\,975 > (-3) \\cdot (-7) + 1\\,975$.",
+      "hint": "Xuất phát từ so sánh hai số $-7 < -1$ (câu a) và $-8 < -7$ (câu b), rồi áp dụng tính chất nhân hai vế với số dương/âm và cộng hai vế.",
+      "solution": [
+        "#### a) Chứng minh $\\boldsymbol{2 \\cdot (-7) + 2\\,023 < 2 \\cdot (-1) + 2\\,023}$",
+        "Ta có $-7 < -1$.",
+        "Nhân cả hai vế với $2 > 0$ (giữ nguyên chiều): $2 \\cdot (-7) < 2 \\cdot (-1)$.",
+        "Cộng cả hai vế với $2\\,023$, ta được: $2 \\cdot (-7) + 2\\,023 < 2 \\cdot (-1) + 2\\,023$ (điều phải chứng minh).",
+        "#### b) Chứng minh $\\boldsymbol{(-3) \\cdot (-8) + 1\\,975 > (-3) \\cdot (-7) + 1\\,975}$",
+        "Ta có $-8 < -7$.",
+        "Nhân cả hai vế với $-3 < 0$ (đổi chiều bất đẳng thức): $(-3) \\cdot (-8) > (-3) \\cdot (-7)$.",
+        "Cộng cả hai vế với $1\\,975$, ta được: $(-3) \\cdot (-8) + 1\\,975 > (-3) \\cdot (-7) + 1\\,975$ (điều phải chứng minh)."
+      ]
+    },
+    {
+      "slug": "bai-2-9-trang-35-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.9 trang 35 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 35,
+      "excerpt": "Cho a < b, hãy so sánh 5a + 7 và 5b + 7.",
+      "prompt": "Cho $a < b$, hãy so sánh $5a + 7$ và $5b + 7$.",
+      "hint": "Nhân hai vế với $5 > 0$ rồi cộng hai vế với $7$.",
+      "solution": [
+        "Vì $a < b$ và $5 > 0$, nhân cả hai vế của bất đẳng thức với $5$, ta được: $5a < 5b$.",
+        "Cộng cả hai vế của bất đẳng thức trên với $7$, ta được: $5a + 7 < 5b + 7$.",
+        "Vậy **$5a + 7 < 5b + 7$**."
+      ]
+    },
+    {
+      "slug": "bai-2-10-trang-35-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.10 trang 35 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 35,
+      "excerpt": "So sánh hai số a và b nếu: a) a + 1 954 < b + 1 954; b) -3a > -3b.",
+      "prompt": "So sánh hai số $a$ và $b$, nếu:\na) $a + 1\\,954 < b + 1\\,954$;\nb) $-3a > -3b$.",
+      "hint": "Câu a cộng hai vế với $-1\\,954$; câu b nhân hai vế với $-\\dfrac{1}{3} < 0$ (nhớ đổi chiều!).",
+      "solution": [
+        "#### a) Từ $\\boldsymbol{a + 1\\,954 < b + 1\\,954}$",
+        "Cộng cả hai vế với $-1\\,954$, ta được:",
+        "$$a + 1\\,954 - 1\\,954 < b + 1\\,954 - 1\\,954 \\Rightarrow a < b.$$",
+        "Vậy **$a < b$**.",
+        "#### b) Từ $\\boldsymbol{-3a > -3b}$",
+        "Nhân cả hai vế với $-\\dfrac{1}{3} < 0$ (đổi chiều bất đẳng thức), ta được:",
+        "$$\\left(-\\dfrac{1}{3}\\right) \\cdot (-3a) < \\left(-\\dfrac{1}{3}\\right) \\cdot (-3b) \\Rightarrow a < b.$$",
+        "Vậy **$a < b$**."
+      ]
+    }
+  ]
+}

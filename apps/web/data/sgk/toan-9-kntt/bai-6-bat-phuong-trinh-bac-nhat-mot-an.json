@@ -1,0 +1,150 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-6-bat-phuong-trinh-bac-nhat-mot-an",
+  "chapterId": "chuong-2",
+  "volume": 1,
+  "title": "Bài 6: Bất phương trình bậc nhất một ẩn",
+  "seoTitle": "Giải Toán 9 Bài 6: Bất phương trình bậc nhất một ẩn - Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm và lời giải chi tiết Bài 6 SGK Toán 9 Tập 1 Kết nối tri thức (Bài 2.16 đến Bài 2.20 trang 41): giải bất phương trình bậc nhất một ẩn và ứng dụng thực tế.",
+  "updatedAt": "2026-12-23T15:12:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "theory": {
+    "slug": "ly-thuyet-bai-6-bat-phuong-trinh-bac-nhat-mot-an",
+    "title": "Lý thuyết Bài 6: Bất phương trình bậc nhất một ẩn — Toán 9 Kết nối tri thức",
+    "summary": "1. Khái niệm bất phương trình bậc nhất một ẩn — 2. Cách giải bất phương trình ax + b > 0 (a ≠ 0) với quy tắc chuyển vế đổi dấu và chia số âm đổi chiều.",
+    "blocks": [
+      {
+        "heading": "1. Khái niệm bất phương trình bậc nhất một ẩn",
+        "subHeading": "Định nghĩa và nghiệm",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "- Bất phương trình dạng $ax + b > 0$ (hoặc $ax + b < 0$, $ax + b \\ge 0$, $ax + b \\le 0$) với $a, b$ là hai số đã cho và **$a \\neq 0$** được gọi là **bất phương trình bậc nhất một ẩn** $x$.",
+          "- Số $x_0$ là một **nghiệm** của bất phương trình nếu khi thay $x = x_0$ vào bất phương trình ta được một khẳng định đúng."
+        ]
+      },
+      {
+        "heading": "2. Cách giải bất phương trình bậc nhất một ẩn",
+        "subHeading": "Hai bước giải nhanh gọn",
+        "boxTitle": "Quy tắc giải",
+        "boxContent": [
+          "Xét bất phương trình $ax + b > 0$ ($a \\neq 0$):",
+          "1. **Bước 1 (Chuyển vế đổi dấu):** Chuyển $b$ sang vế phải được $ax > -b$.",
+          "2. **Bước 2 (Chia hai vế cho $a$):**\n   - Nếu **$a > 0$** (giữ nguyên chiều): $x > -\\dfrac{b}{a}$.\n   - Nếu **$a < 0$** (**đổi chiều bất đẳng thức**): $x < -\\dfrac{b}{a}$."
+        ],
+        "example": [
+          "Giải bất phương trình $-2x - 6 > 0$.",
+          "Chuyển vế: $-2x > 6$. Chia cả hai vế cho $-2 < 0$ (đổi chiều): $x < -3$."
+        ],
+        "note": "Trong bài toán thực tế hỏi số lượng nguyên lớn nhất/nhỏ nhất (số thùng sữa, số sản phẩm...), sau khi giải ra $x \\le 60$ hoặc $x \\le 16{,}4$, cần chọn **số nguyên phù hợp** theo yêu cầu đề bài."
+      }
+    ]
+  },
+  "quickQuizzes": [
+    {
+      "question": "Nghiệm của bất phương trình $-2x - 6 > 0$ là:",
+      "options": [
+        "$x > -3$",
+        "$x < -3$",
+        "$x > 3$",
+        "$x < 3$"
+      ],
+      "correctIndex": 1,
+      "explanation": "$-2x - 6 > 0 \\Rightarrow -2x > 6 \\Rightarrow x < -3$ (chia cho $-2 < 0$ phải đổi chiều)."
+    },
+    {
+      "question": "Nghiệm của bất phương trình $5x + 4 < -3x - 2$ là:",
+      "options": [
+        "$x < -\\dfrac{3}{4}$",
+        "$x > -\\dfrac{3}{4}$",
+        "$x < \\dfrac{3}{4}$",
+        "$x < -\\dfrac{1}{4}$"
+      ],
+      "correctIndex": 0,
+      "explanation": "$5x + 3x < -2 - 4 \\Rightarrow 8x < -6 \\Rightarrow x < -\\dfrac{3}{4}$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-2-16-trang-41-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.16 trang 41 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 41,
+      "excerpt": "Giải các bất phương trình sau: a) x - 5 ≥ 0; b) x + 5 ≤ 0; c) -2x - 6 > 0; d) 4x - 12 < 0.",
+      "prompt": "Giải các bất phương trình sau:\na) $x - 5 \\ge 0$;\nb) $x + 5 \\le 0$;\nc) $-2x - 6 > 0$;\nd) $4x - 12 < 0$.",
+      "hint": "Chuyển hằng số sang vế phải, lưu ý câu c chia cả hai vế cho $-2 < 0$ phải đổi chiều.",
+      "solution": [
+        "- **a)** $x - 5 \\ge 0 \\Rightarrow x \\ge 5$. Vậy nghiệm của bất phương trình là **$x \\ge 5$**.\n- **b)** $x + 5 \\le 0 \\Rightarrow x \\le -5$. Vậy nghiệm của bất phương trình là **$x \\le -5$**.\n- **c)** $-2x - 6 > 0 \\Rightarrow -2x > 6 \\Rightarrow x < -3$ (chia hai vế cho $-2 < 0$, đổi chiều). Vậy nghiệm là **$x < -3$**.\n- **d)** $4x - 12 < 0 \\Rightarrow 4x < 12 \\Rightarrow x < 3$. Vậy nghiệm là **$x < 3$**."
+      ]
+    },
+    {
+      "slug": "bai-2-17-trang-41-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.17 trang 41 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 41,
+      "excerpt": "Giải các bất phương trình sau: a) 3x + 2 > 2x + 3; b) 5x + 4 < -3x - 2.",
+      "prompt": "Giải các bất phương trình sau:\na) $3x + 2 > 2x + 3$;\nb) $5x + 4 < -3x - 2$.",
+      "hint": "Chuyển các hạng tử chứa $x$ sang vế trái, các hằng số sang vế phải rồi thu gọn.",
+      "solution": [
+        "#### a) $\\boldsymbol{3x + 2 > 2x + 3}$",
+        "$$\\begin{aligned} 3x - 2x &> 3 - 2 \\\\[4pt] x &> 1. \\end{aligned}$$",
+        "Vậy nghiệm của bất phương trình là **$x > 1$**.",
+        "#### b) $\\boldsymbol{5x + 4 < -3x - 2}$",
+        "$$\\begin{aligned} 5x + 3x &< -2 - 4 \\\\[4pt] 8x &< -6 \\\\[4pt] x &< -\\dfrac{3}{4}. \\end{aligned}$$",
+        "Vậy nghiệm của bất phương trình là **$x < -\\dfrac{3}{4}$**."
+      ]
+    },
+    {
+      "slug": "bai-2-18-trang-41-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.18 trang 41 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 41,
+      "excerpt": "Một ngân hàng áp dụng lãi suất gửi tiết kiệm kì hạn 1 tháng là 0,4%/tháng. Cần gửi ít nhất bao nhiêu triệu đồng để lãi ít nhất 2 triệu đồng...",
+      "prompt": "Một ngân hàng đang áp dụng lãi suất gửi tiết kiệm kì hạn $1$ tháng là $0{,}4\\%$/tháng. Hỏi một người phải gửi tiết kiệm số tiền ít nhất là bao nhiêu triệu đồng để sau $1$ tháng thu được tiền lãi ít nhất là $2$ triệu đồng?",
+      "hint": "Tiền lãi sau $1$ tháng là $0{,}4\\% \\cdot x = 0{,}004x$ (triệu đồng), lập bất phương trình $0{,}004x \\ge 2$.",
+      "solution": [
+        "Gọi $x$ (triệu đồng) là số tiền gửi tiết kiệm ban đầu ($x > 0$).",
+        "Tiền lãi thu được sau $1$ tháng là: $0{,}4\\% \\cdot x = 0{,}004x$ (triệu đồng).",
+        "Để tiền lãi thu được ít nhất là $2$ triệu đồng, ta có bất phương trình:",
+        "$$\\begin{aligned} 0{,}004x &\\ge 2 \\\\[4pt] x &\\ge \\dfrac{2}{0{,}004} \\\\[4pt] x &\\ge 500. \\end{aligned}$$",
+        "Vậy người đó phải gửi số tiền ít nhất là **$500$ triệu đồng**."
+      ]
+    },
+    {
+      "slug": "bai-2-19-trang-41-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.19 trang 41 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 41,
+      "excerpt": "Một hãng taxi có giá mở cửa 15 nghìn đồng (cho km đầu) và 12 nghìn đồng mỗi km tiếp theo. Với không quá 200 nghìn đồng, Linh đi tối đa bao nhiêu km...",
+      "prompt": "Một hãng taxi có giá mở cửa là $15$ nghìn đồng (cho $1\\text{ km}$ đầu tiên) và giá $12$ nghìn đồng cho mỗi kilômét tiếp theo. Linh muốn đi taxi nhưng trong ví chỉ có không quá $200$ nghìn đồng. Hỏi Linh có thể đi được quãng đường tối đa là bao nhiêu kilômét (làm tròn kết quả đến hàng phần mười)?",
+      "hint": "Với quãng đường $x \\ge 1$ (km), tổng cước là $15 + 12(x - 1) \\le 200$.",
+      "solution": [
+        "Gọi $x$ (km) là quãng đường Linh có thể đi ($x \\ge 1$).",
+        "Tổng số tiền cước taxi phải trả là: $15 + 12(x - 1)$ (nghìn đồng).",
+        "Vì trong ví có không quá $200$ nghìn đồng nên ta có bất phương trình:",
+        "$$\\begin{aligned} 15 + 12(x - 1) &\\le 200 \\\\[4pt] 12x + 3 &\\le 200 \\\\[4pt] 12x &\\le 197 \\\\[4pt] x &\\le \\dfrac{197}{12} \\approx 16{,}416. \\end{aligned}$$",
+        "Vậy Linh có thể đi được quãng đường tối đa khoảng **$16{,}4\\text{ km}$**."
+      ]
+    },
+    {
+      "slug": "bai-2-20-trang-41-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.20 trang 41 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 41,
+      "excerpt": "Xe tải có trọng tải 5 tấn, vỏ xe nặng 3,5 tấn, mỗi thùng sữa nặng 25 kg. Hỏi xe chở tối đa bao nhiêu thùng sữa...",
+      "prompt": "Người ta dùng một loại xe tải để chở sữa tươi cho một nhà máy. Biết trọng tải tối đa của xe (cả xe và hàng) là $5$ tấn và khối lượng vỏ xe là $3{,}5$ tấn. Mỗi thùng sữa nặng $25\\text{ kg}$. Hỏi xe có thể chở tối đa bao nhiêu thùng sữa trong một chuyến?",
+      "hint": "Đổi $5\\text{ tấn} = 5\\,000\\text{ kg}$, $3{,}5\\text{ tấn} = 3\\,500\\text{ kg}$ rồi lập bất phương trình $3\\,500 + 25x \\le 5\\,000$.",
+      "solution": [
+        "Đổi đơn vị: $5\\text{ tấn} = 5\\,000\\text{ kg}$; $3{,}5\\text{ tấn} = 3\\,500\\text{ kg}$.",
+        "Gọi $x$ (thùng) là số thùng sữa xe chở trong một chuyến ($x \\in \\mathbb{N}^*$).",
+        "Tổng khối lượng của xe và $x$ thùng sữa là $3\\,500 + 25x$ (kg). Theo đề bài ta có bất phương trình:",
+        "$$\\begin{aligned} 3\\,500 + 25x &\\le 5\\,000 \\\\[4pt] 25x &\\le 1\\,500 \\\\[4pt] x &\\le 60. \\end{aligned}$$",
+        "Vậy xe có thể chở tối đa **$60$ thùng sữa** trong một chuyến."
+      ]
+    }
+  ]
+}
