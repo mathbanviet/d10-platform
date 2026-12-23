@@ -1,0 +1,120 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-13-mo-dau-ve-duong-tron",
+  "chapterId": "chuong-5",
+  "volume": 1,
+  "title": "Bài 13: Mở đầu về đường tròn",
+  "seoTitle": "Giải Toán 9 Bài 13: Mở đầu về đường tròn (đủ 5.1 – 5.4 trang 86) - Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm và lời giải chi tiết trọn bộ 4 bài tập Bài 13 SGK Toán 9 Tập 1 Kết nối tri thức (Bài 5.1 đến Bài 5.4 trang 86): vị trí tương đối của điểm và đường tròn, tính đối xứng của đường tròn.",
+  "updatedAt": "2026-12-23T16:35:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "theory": {
+    "slug": "ly-thuyet-bai-13-mo-dau-ve-duong-tron",
+    "title": "Lý thuyết Bài 13: Mở đầu về đường tròn — Toán 9 Kết nối tri thức",
+    "summary": "1. Đường tròn và vị trí tương đối của điểm với đường tròn — 2. Tâm đối xứng và trục đối xứng của đường tròn.",
+    "blocks": [
+      {
+        "heading": "1. Đường tròn và vị trí của một điểm đối với đường tròn",
+        "subHeading": "So sánh khoảng cách OM với bán kính R",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "Cho đường tròn $(O; R)$ và điểm $M$ bất kì:",
+          "- $OM = R \\Leftrightarrow$ điểm $M$ **nằm trên** (thuộc) đường tròn $(O; R)$.\n- $OM < R \\Leftrightarrow$ điểm $M$ **nằm trong** đường tròn $(O; R)$.\n- $OM > R \\Leftrightarrow$ điểm $M$ **nằm ngoài** đường tròn $(O; R)$."
+        ]
+      },
+      {
+        "heading": "2. Tính đối xứng của đường tròn",
+        "subHeading": "Tâm đối xứng và vô số trục đối xứng",
+        "boxTitle": "Tính chất trọng tâm",
+        "boxContent": [
+          "- Đường tròn là hình có **tâm đối xứng**; tâm của đường tròn là tâm đối xứng của đường tròn đó.",
+          "- Đường tròn là hình có **trục đối xứng**; bất kì đường thẳng nào đi qua tâm cũng là một trục đối xứng của đường tròn."
+        ]
+      }
+    ]
+  },
+  "quickQuizzes": [
+    {
+      "question": "Trong mặt phẳng tọa độ $Oxy$, điểm $P(2; -1)$ có vị trí như thế nào đối với đường tròn $(O; \\sqrt{5})$?",
+      "options": [
+        "Nằm trong đường tròn",
+        "Nằm trên đường tròn",
+        "Nằm ngoài đường tròn",
+        "Trùng với tâm $O$"
+      ],
+      "correctIndex": 1,
+      "explanation": "$OP = \\sqrt{2^2 + (-1)^2} = \\sqrt{5} = R$, nên điểm $P$ nằm trên đường tròn."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-5-1-trang-86-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.1 trang 86 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 86,
+      "excerpt": "Trong mặt phẳng tọa độ Oxy, cho M(0; 2), N(0; -3), P(2; -1). Điểm nào nằm trên, nằm trong, nằm ngoài đường tròn (O; √5)?",
+      "prompt": "Trong mặt phẳng tọa độ $Oxy$, cho các điểm $M(0; 2)$, $N(0; -3)$ và $P(2; -1)$. Vẽ hình và cho biết trong các điểm đã cho, điểm nào nằm trên, điểm nào nằm trong, điểm nào nằm ngoài đường tròn $(O; \\sqrt{5})$? Vì sao?",
+      "hint": "Tính khoảng cách $OM, ON, OP$ đến gốc tọa độ $O(0; 0)$ rồi so sánh với $R = \\sqrt{5}$.",
+      "solution": [
+        "Tính khoảng cách từ các điểm đến tâm $O(0; 0)$ và so sánh với $R = \\sqrt{5}$:",
+        "- $OM = \\sqrt{0^2 + 2^2} = 2 = \\sqrt{4} < \\sqrt{5} \\Rightarrow$ điểm **$M(0; 2)$ nằm trong** đường tròn $(O; \\sqrt{5})$.",
+        "- $ON = \\sqrt{0^2 + (-3)^2} = 3 = \\sqrt{9} > \\sqrt{5} \\Rightarrow$ điểm **$N(0; -3)$ nằm ngoài** đường tròn $(O; \\sqrt{5})$.",
+        "- $OP = \\sqrt{2^2 + (-1)^2} = \\sqrt{5} = R \\Rightarrow$ điểm **$P(2; -1)$ nằm trên** đường tròn $(O; \\sqrt{5})$."
+      ]
+    },
+    {
+      "slug": "bai-5-2-trang-86-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.2 trang 86 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 86,
+      "excerpt": "Cho tam giác ABC vuông tại A có AB = 3 cm, AC = 4 cm. Chứng minh A, B, C cùng thuộc một đường tròn và tính bán kính đường tròn đó.",
+      "prompt": "Cho tam giác $ABC$ vuông tại $A$ có $AB = 3\\text{ cm}$, $AC = 4\\text{ cm}$. Chứng minh rằng các điểm $A, B, C$ thuộc cùng một đường tròn. Tính bán kính của đường tròn đó.",
+      "hint": "Gọi $O$ là trung điểm cạnh huyền $BC$; đường trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền.",
+      "solution": [
+        "Gọi $O$ là trung điểm của cạnh huyền $BC$. Trong $\\triangle ABC$ vuông tại $A$, đường trung tuyến $OA$ ứng với cạnh huyền bằng nửa cạnh huyền nên:",
+        "$$OA = OB = OC = \\dfrac{BC}{2}.$$",
+        "Do đó ba điểm $A, B, C$ cùng thuộc đường tròn tâm $O$ bán kính $R = \\dfrac{BC}{2}$.",
+        "Theo định lí Pythagore: $BC = \\sqrt{AB^2 + AC^2} = \\sqrt{3^2 + 4^2} = 5\\text{ (cm)}$.",
+        "Vậy bán kính đường tròn đi qua $A, B, C$ là **$R = \\dfrac{5}{2} = 2{,}5\\text{ cm}$**."
+      ]
+    },
+    {
+      "slug": "bai-5-3-trang-86-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.3 trang 86 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 86,
+      "excerpt": "Cho (O), đường thẳng d qua O và điểm A ∈ (O), A ∉ d. B đối xứng A qua d; C, D đối xứng A, B qua O. a) B, C, D có thuộc (O)?; b) Chứng minh ABCD là hình chữ nhật; c) C và D đối xứng qua d.",
+      "prompt": "Cho đường tròn $(O)$, đường thẳng $d$ đi qua $O$ và điểm $A$ thuộc $(O)$ nhưng không thuộc $d$. Gọi $B$ là điểm đối xứng với $A$ qua $d$; $C$ và $D$ lần lượt là điểm đối xứng với $A$ và $B$ qua $O$.\na) Ba điểm $B, C$ và $D$ có thuộc $(O)$ không? Vì sao?\nb) Chứng minh tứ giác $ABCD$ là hình chữ nhật.\nc) Chứng minh rằng $C$ và $D$ đối xứng với nhau qua $d$.",
+      "hint": "Sử dụng tính đối xứng trục ($d$ qua $O$) và đối xứng tâm ($O$) của đường tròn.",
+      "solution": [
+        "#### a) Ba điểm $\\boldsymbol{B, C, D}$ đều thuộc $\\boldsymbol{(O)}$",
+        "Vì $d$ đi qua tâm $O$ nên $d$ là một trục đối xứng của $(O)$, mà $A \\in (O)$ nên điểm đối xứng $B$ cũng thuộc $(O)$. Tương tự, vì $O$ là tâm đối xứng của $(O)$ nên $C$ và $D$ (đối xứng với $A$ và $B$ qua $O$) đều thuộc $(O)$.",
+        "#### b) Chứng minh $\\boldsymbol{ABCD}$ là hình chữ nhật",
+        "Vì $C, D$ đối xứng với $A, B$ qua $O$ nên $O$ là trung điểm của cả hai đường chéo $AC$ và $BD$; hơn nữa $AC = BD = 2R$. Tứ giác có hai đường chéo bằng nhau và cắt nhau tại trung điểm mỗi đường nên **$ABCD$ là hình chữ nhật**.",
+        "#### c) Chứng minh $\\boldsymbol{C}$ và $\\boldsymbol{D}$ đối xứng nhau qua $\\boldsymbol{d}$",
+        "Vì $B$ đối xứng $A$ qua $d$ nên $d$ là đường trung trực của $AB$ ($d \\perp AB$ tại trung điểm $M$ của $AB$). Do $ABCD$ là hình chữ nhật nên $CD // AB$ và $O$ là tâm đối xứng; đường thẳng $d$ đi qua $O$ và vuông góc $AB$ nên cũng vuông góc $CD$ tại trung điểm của $CD$. Vậy **$C$ và $D$ đối xứng nhau qua $d$**."
+      ]
+    },
+    {
+      "slug": "bai-5-4-trang-86-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.4 trang 86 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 86,
+      "excerpt": "Cho hình vuông ABCD có E là giao hai đường chéo. a) Chứng minh có đường tròn qua A, B, C, D, chỉ ra tâm và 2 trục đối xứng; b) Tính bán kính khi cạnh bằng 3 cm.",
+      "prompt": "Cho hình vuông $ABCD$ có $E$ là giao điểm của hai đường chéo.\na) Chứng minh rằng có một đường tròn đi qua bốn điểm $A, B, C$ và $D$. Xác định tâm đối xứng và chỉ ra hai trục đối xứng của đường tròn đó.\nb) Tính bán kính của đường tròn ở câu a, biết rằng hình vuông có cạnh bằng $3\\text{ cm}$.",
+      "hint": "Hai đường chéo hình vuông bằng nhau và cắt nhau tại trung điểm $E$ của mỗi đường.",
+      "solution": [
+        "#### a) Đường tròn đi qua $\\boldsymbol{A, B, C, D}$",
+        "Trong hình vuông $ABCD$, hai đường chéo $AC$ và $BD$ bằng nhau và cắt nhau tại trung điểm $E$ của mỗi đường nên $EA = EB = EC = ED$. Do đó bốn điểm $A, B, C, D$ cùng thuộc đường tròn tâm $E$ bán kính $EA$.",
+        "Đường tròn này có **tâm đối xứng là $E$** và hai trục đối xứng (chẳng hạn) là **hai đường thẳng $AC$ và $BD$**.",
+        "#### b) Tính bán kính khi cạnh hình vuông bằng $\\boldsymbol{3\\text{ cm}}$",
+        "Độ dài đường chéo $AC = \\sqrt{3^2 + 3^2} = 3\\sqrt{2}\\text{ (cm)}$.",
+        "Vậy bán kính đường tròn là **$R = \\dfrac{AC}{2} = \\dfrac{3\\sqrt{2}}{2} \\approx 2{,}12\\text{ cm}$**."
+      ]
+    }
+  ]
+}

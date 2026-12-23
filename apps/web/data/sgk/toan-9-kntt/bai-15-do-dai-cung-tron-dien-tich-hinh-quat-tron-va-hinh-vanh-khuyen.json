@@ -1,0 +1,134 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-15-do-dai-cung-tron-dien-tich-hinh-quat-tron-va-hinh-vanh-khuyen",
+  "chapterId": "chuong-5",
+  "volume": 1,
+  "title": "Bài 15: Độ dài cung tròn, diện tích hình quạt tròn và hình vành khuyên",
+  "seoTitle": "Giải Toán 9 Bài 15: Độ dài cung tròn, diện tích hình quạt tròn và hình vành khuyên (đủ 5.9 – 5.13) - Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm và lời giải chi tiết trọn bộ 5 bài tập Bài 15 SGK Toán 9 Tập 1 Kết nối tri thức (Bài 5.9 đến Bài 5.13 trang 94, 95): công thức độ dài cung tròn, diện tích hình quạt tròn và hình vành khuyên.",
+  "updatedAt": "2026-12-23T16:30:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "theory": {
+    "slug": "ly-thuyet-bai-15-do-dai-cung-tron-dien-tich-hinh-quat-tron-va-hinh-vanh-khuyen",
+    "title": "Lý thuyết Bài 15: Độ dài cung tròn, diện tích hình quạt tròn và hình vành khuyên — Toán 9 Kết nối tri thức",
+    "summary": "Công thức tính độ dài cung tròn l = (n/180)πR, diện tích hình quạt tròn S = (n/360)πR² = lR/2 và diện tích hình vành khuyên S = π(R² - r²).",
+    "blocks": [
+      {
+        "heading": "1. Độ dài cung tròn",
+        "subHeading": "Cung có số đo n° trên đường tròn bán kính R",
+        "boxTitle": "Công thức trọng tâm",
+        "boxContent": [
+          "- Chu vi đường tròn bán kính $R$: $C = 2\\pi R$.",
+          "- Độ dài $l$ của cung có số đo $n^\\circ$ trên đường tròn bán kính $R$ là:",
+          "$$l = \\dfrac{n}{180}\\pi R.$$"
+        ]
+      },
+      {
+        "heading": "2. Diện tích hình quạt tròn và hình vành khuyên",
+        "subHeading": "Các công thức hay dùng trong bài toán thực tế",
+        "boxTitle": "Công thức trọng tâm",
+        "boxContent": [
+          "- **Diện tích hình quạt tròn** bán kính $R$, cung $n^\\circ$ (độ dài cung $l$):",
+          "$$S_{\\text{quạt}} = \\dfrac{n}{360}\\pi R^2 = \\dfrac{l \\cdot R}{2}.$$",
+          "- **Diện tích hình vành khuyên** nằm giữa hai đường tròn đồng tâm bán kính $R$ và $r$ ($R > r$):",
+          "$$S_{\\text{vành khuyên}} = \\pi(R^2 - r^2).$$"
+        ]
+      }
+    ]
+  },
+  "quickQuizzes": [
+    {
+      "question": "Diện tích hình vành khuyên giới hạn bởi hai đường tròn đồng tâm bán kính $6\\text{ cm}$ và $4\\text{ cm}$ là:",
+      "options": [
+        "$10\\pi\\text{ cm}^2$",
+        "$20\\pi\\text{ cm}^2$",
+        "$36\\pi\\text{ cm}^2$",
+        "$52\\pi\\text{ cm}^2$"
+      ],
+      "correctIndex": 1,
+      "explanation": "$S = \\pi(6^2 - 4^2) = \\pi(36 - 16) = 20\\pi\\text{ cm}^2$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-5-9-trang-94-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.9 trang 94 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 94,
+      "excerpt": "Cho đường tròn (O; 4 cm) và ba điểm A, B, C sao cho ΔABC cân tại A, sđ cung nhỏ BC = 70°. a) Giải thích hai cung nhỏ AB, AC bằng nhau; b) Tính độ dài các cung BC, AB, AC.",
+      "prompt": "Cho đường tròn $(O; 4\\text{ cm})$ và ba điểm $A, B, C$ trên đường tròn đó sao cho tam giác $ABC$ cân tại đỉnh $A$ và số đo của cung nhỏ $BC$ bằng $70^\\circ$.\na) Giải thích tại sao hai cung nhỏ $AB$ và $AC$ bằng nhau.\nb) Tính độ dài của các cung $BC$, $AB$ và $AC$ (làm tròn kết quả đến hàng phần mười).",
+      "hint": "Chứng minh $\\triangle OAB = \\triangle OAC$ (c.c.c) để suy ra $\\widehat{AOB} = \\widehat{AOC}$. Câu b xét hai vị trí của điểm $A$ (trên cung lớn $BC$ và trên cung nhỏ $BC$).",
+      "solution": [
+        "#### a) Giải thích hai cung nhỏ $\\boldsymbol{AB}$ và $\\boldsymbol{AC}$ bằng nhau",
+        "Xét $\\triangle OAB$ và $\\triangle OAC$ có: $OA$ chung, $OB = OC = 4\\text{ cm}$, $AB = AC$ (vì $\\triangle ABC$ cân tại $A$).",
+        "Suy ra $\\triangle OAB = \\triangle OAC$ (c.c.c), do đó $\\widehat{AOB} = \\widehat{AOC}$. Vậy hai cung nhỏ $AB$ và $AC$ có cùng số đo nên bằng nhau.",
+        "#### b) Tính độ dài các cung $\\boldsymbol{BC,\\, AB,\\, AC}$",
+        "- Độ dài cung nhỏ $BC$: $l_{BC} = \\dfrac{70}{180}\\pi \\cdot 4 = \\dfrac{14}{9}\\pi \\approx 4{,}9\\text{ (cm)}$.",
+        "- **Trường hợp 1** ($A$ nằm trên cung lớn $BC$): số đo mỗi cung nhỏ $AB, AC$ là $\\dfrac{360^\\circ - 70^\\circ}{2} = 145^\\circ$.",
+        "$$l_{AB} = l_{AC} = \\dfrac{145}{180}\\pi \\cdot 4 = \\dfrac{29}{9}\\pi \\approx 10{,}1\\text{ (cm)}.$$",
+        "- **Trường hợp 2** ($A$ nằm trên cung nhỏ $BC$): số đo mỗi cung nhỏ $AB, AC$ là $\\dfrac{70^\\circ}{2} = 35^\\circ$.",
+        "$$l_{AB} = l_{AC} = \\dfrac{35}{180}\\pi \\cdot 4 = \\dfrac{7}{9}\\pi \\approx 2{,}4\\text{ (cm)}.$$"
+      ]
+    },
+    {
+      "slug": "bai-5-10-trang-95-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.10 trang 95 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 95,
+      "excerpt": "Tính diện tích của hình quạt tròn bán kính 4 cm, ứng với cung 36°.",
+      "prompt": "Tính diện tích của hình quạt tròn bán kính $4\\text{ cm}$, ứng với cung $36^\\circ$.",
+      "hint": "Áp dụng công thức $S = \\dfrac{n}{360}\\pi R^2$.",
+      "solution": [
+        "Diện tích hình quạt tròn cần tìm là:",
+        "$$S = \\dfrac{36}{360}\\pi \\cdot 4^2 = \\dfrac{16\\pi}{10} = 1{,}6\\pi \\approx 5{,}03\\text{ (cm}^2\\text{)}.$$"
+      ]
+    },
+    {
+      "slug": "bai-5-11-trang-95-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.11 trang 95 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 95,
+      "excerpt": "Tính diện tích hình vành khuyên nằm giữa hai đường tròn đồng tâm có bán kính là 6 cm và 4 cm.",
+      "prompt": "Tính diện tích hình vành khuyên nằm giữa hai đường tròn đồng tâm có bán kính là $6\\text{ cm}$ và $4\\text{ cm}$.",
+      "hint": "Dùng công thức $S = \\pi(R^2 - r^2)$.",
+      "solution": [
+        "Diện tích hình vành khuyên là:",
+        "$$S = \\pi(6^2 - 4^2) = \\pi(36 - 16) = 20\\pi \\approx 62{,}83\\text{ (cm}^2\\text{)}.$$"
+      ]
+    },
+    {
+      "slug": "bai-5-12-trang-95-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.12 trang 95 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 95,
+      "excerpt": "So sánh diện tích miếng bánh pizza: chiếc thứ nhất đường kính 16 cm cắt 6 miếng đều; chiếc thứ hai đường kính 18 cm cắt 8 miếng đều.",
+      "prompt": "Có hai chiếc bánh pizza hình tròn (Hình 5.18). Chiếc bánh thứ nhất có đường kính $16\\text{ cm}$ được cắt thành $6$ miếng đều nhau có dạng hình quạt tròn. Chiếc bánh thứ hai có đường kính $18\\text{ cm}$ được cắt thành $8$ miếng đều nhau có dạng hình quạt tròn. Hãy so sánh diện tích bề mặt của hai miếng bánh cắt ra từ chiếc bánh thứ nhất và thứ hai.",
+      "hint": "Tính bán kính $R_1 = 8\\text{ cm}$, $R_2 = 9\\text{ cm}$ rồi chia diện tích mỗi hình tròn cho số miếng tương ứng.",
+      "solution": [
+        "- Chiếc bánh thứ nhất có bán kính $R_1 = 8\\text{ cm}$, diện tích mỗi miếng là: $S_1 = \\dfrac{\\pi \\cdot 8^2}{6} = \\dfrac{32}{3}\\pi = \\dfrac{256}{24}\\pi\\text{ (cm}^2\\text{)}$.",
+        "- Chiếc bánh thứ hai có bán kính $R_2 = 9\\text{ cm}$, diện tích mỗi miếng là: $S_2 = \\dfrac{\\pi \\cdot 9^2}{8} = \\dfrac{81}{8}\\pi = \\dfrac{243}{24}\\pi\\text{ (cm}^2\\text{)}$.",
+        "Vì $\\dfrac{256}{24}\\pi > \\dfrac{243}{24}\\pi$ nên **$S_1 > S_2$**, tức là miếng bánh cắt ra từ **chiếc bánh thứ nhất có diện tích bề mặt lớn hơn**."
+      ]
+    },
+    {
+      "slug": "bai-5-13-trang-95-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.13 trang 95 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 95,
+      "excerpt": "Chiếc quạt giấy khi xòe ra dạng nửa hình tròn bán kính 2,2 dm; khi gấp lại phần giấy dài 1,6 dm. Tính diện tích phần giấy (làm tròn đến hàng phần trăm của dm²).",
+      "prompt": "Một chiếc quạt giấy khi xòe ra có dạng nửa hình tròn bán kính $2{,}2\\text{ dm}$ như Hình 5.19. Tính diện tích phần giấy của chiếc quạt, biết rằng khi gấp lại, phần giấy có chiều dài khoảng $1{,}6\\text{ dm}$ (làm tròn kết quả đến hàng phần trăm của $\\text{dm}^2$).",
+      "hint": "Phần giấy có dạng nửa hình vành khuyên với bán kính ngoài $R = 2{,}2\\text{ dm}$ và bán kính trong $r = 2{,}2 - 1{,}6 = 0{,}6\\text{ dm}$.",
+      "solution": [
+        "Bán kính vòng ngoài là $R = 2{,}2\\text{ dm}$; bán kính vòng trong (phần nan quạt không dán giấy) là $r = 2{,}2 - 1{,}6 = 0{,}6\\text{ (dm)}$.",
+        "Phần giấy của chiếc quạt có dạng nửa hình vành khuyên nên diện tích là:",
+        "$$S = \\dfrac{1}{2}\\pi(R^2 - r^2) = \\dfrac{1}{2}\\pi(2{,}2^2 - 0{,}6^2) = \\dfrac{1}{2}\\pi(4{,}84 - 0{,}36) = 2{,}24\\pi \\approx 7{,}04\\text{ (dm}^2\\text{)}.$$",
+        "Vậy diện tích phần giấy của chiếc quạt khoảng **$7{,}04\\text{ dm}^2$**."
+      ]
+    }
+  ]
+}

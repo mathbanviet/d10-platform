@@ -1,0 +1,137 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "luyen-tap-chung-trang-96-toan-9-tap-1",
+  "chapterId": "chuong-5",
+  "volume": 1,
+  "title": "Luyện tập chung (trang 96, 97, 98)",
+  "seoTitle": "Giải Toán 9 Luyện tập chung trang 96, 97, 98 (đủ 6 bài 5.14 – 5.19 Tập 1) - Kết nối tri thức",
+  "summary": "Lời giải chi tiết trọn bộ 6 bài Luyện tập chung trang 97, 98 SGK Toán 9 Tập 1 Kết nối tri thức (Bài 5.14 đến Bài 5.19): tính đối xứng, dây và đường kính, guồng nước, xe đạp và diện tích hình viên phân.",
+  "updatedAt": "2026-12-23T16:45:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "quickQuizzes": [
+    {
+      "question": "Trong đường tròn $(O; 5\\text{ cm})$, dây $AB$ cách tâm $O$ một khoảng $2{,}5\\text{ cm}$. Số đo cung nhỏ $AB$ bằng:",
+      "options": [
+        "$60^\\circ$",
+        "$90^\\circ$",
+        "$120^\\circ$",
+        "$150^\\circ$"
+      ],
+      "correctIndex": 2,
+      "explanation": "$\\cos \\widehat{AOH} = \\dfrac{2{,}5}{5} = \\dfrac{1}{2} \\Rightarrow \\widehat{AOH} = 60^\\circ \\Rightarrow \\widehat{AOB} = 120^\\circ$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-5-14-trang-97-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.14 trang 97 Toán 9 Tập 1",
+      "sectionTitle": "Luyện tập chung",
+      "page": 97,
+      "excerpt": "Cho đường tròn (O) và dây AB không đi qua tâm. Gọi A', B' đối xứng A, B qua O. Chứng minh đường trung trực của A'B' là trục đối xứng của (O).",
+      "prompt": "Cho đường tròn $(O)$ và dây $AB$ không đi qua tâm. Gọi $A', B'$ lần lượt là hai điểm đối xứng với $A$ và $B$ qua tâm $O$. Chứng minh rằng đường trung trực của đoạn thẳng $A'B'$ là một trục đối xứng của đường tròn $(O)$.",
+      "hint": "Chứng minh $OA' = OB'$ để suy ra $O$ thuộc đường trung trực của $A'B'$.",
+      "solution": [
+        "Vì $A', B'$ lần lượt đối xứng với $A, B$ qua tâm $O$ nên $OA' = OA = R$ và $OB' = OB = R$, suy ra $OA' = OB'$.",
+        "Do đó tâm $O$ nằm trên đường trung trực của đoạn thẳng $A'B'$.",
+        "Vì mọi đường thẳng đi qua tâm $O$ đều là trục đối xứng của $(O)$, nên **đường trung trực của đoạn thẳng $A'B'$ là một trục đối xứng của $(O)$** (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-5-15-trang-97-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.15 trang 97 Toán 9 Tập 1",
+      "sectionTitle": "Luyện tập chung",
+      "page": 97,
+      "excerpt": "Cho tam giác ABC không vuông, đường cao BH, CK. a) Chứng minh H, K thuộc đường tròn đường kính BC; b) Chứng minh KH < BC.",
+      "prompt": "Cho tam giác $ABC$ không phải là tam giác vuông. Gọi $H$ và $K$ lần lượt là chân các đường cao hạ từ $B$ và $C$ của tam giác $ABC$.\na) Chứng minh rằng hai điểm $H$ và $K$ cùng thuộc đường tròn đường kính $BC$.\nb) Chứng minh rằng $KH < BC$.",
+      "hint": "Gọi $O$ là trung điểm $BC$, dùng tính chất trung tuyến ứng với cạnh huyền và tính chất đường kính là dây lớn nhất.",
+      "solution": [
+        "#### a) Chứng minh $\\boldsymbol{H, K}$ cùng thuộc đường tròn đường kính $\\boldsymbol{BC}$",
+        "Gọi $O$ là trung điểm của $BC$. Trong $\\triangle BHC$ vuông tại $H$ có trung tuyến $OH = \\dfrac{BC}{2}$; trong $\\triangle BKC$ vuông tại $K$ có trung tuyến $OK = \\dfrac{BC}{2}$.",
+        "Do đó $OH = OK = OB = OC = \\dfrac{BC}{2}$, suy ra **$H$ và $K$ cùng thuộc đường tròn đường kính $BC$**.",
+        "#### b) Chứng minh $\\boldsymbol{KH < BC}$",
+        "Trong đường tròn đường kính $BC$, $KH$ là một dây cung nên $KH \\le BC$. Dấu bằng chỉ xảy ra khi $KH$ là đường kính (khi đó $K, O, H$ thẳng hàng và tứ giác $BHCK$ là hình chữ nhật, dẫn đến $\\widehat{ABC} = 90^\\circ$ hoặc $\\widehat{ACB} = 90^\\circ$, trái với giả thiết $\\triangle ABC$ không vuông).",
+        "Vậy **$KH < BC$** (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-5-16-trang-97-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.16 trang 97 Toán 9 Tập 1",
+      "sectionTitle": "Luyện tập chung",
+      "page": 97,
+      "excerpt": "Guồng nước hình tròn có phần chìm dưới nước dây cung AB = 4 m, điểm thấp nhất C cách mặt nước HC = 0,5 m. Tính bán kính của guồng nước.",
+      "prompt": "Một chiếc guồng nước có dạng hình tròn bán kính $R$ (m); trục của nó đặt ở tâm $O$ (Hình 5.22). Phần bị chìm dưới mặt nước tạo thành dây cung $AB = 4\\text{ m}$, điểm thấp nhất $C$ trên vành guồng cách mặt nước $HC = 0{,}5\\text{ m}$ ($OC \\perp AB$ tại $H$). Tính bán kính $R$ của guồng nước.",
+      "hint": "Trong $\\triangle OHA$ vuông tại $H$, ta có $AH = 2\\text{ m}$, $OH = R - 0{,}5$ và $OA = R$, áp dụng định lí Pythagore.",
+      "solution": [
+        "Vì $OC \\perp AB$ tại $H$ nên $H$ là trung điểm của $AB$, suy ra $AH = \\dfrac{4}{2} = 2\\text{ (m)}$ và $OH = OC - HC = R - 0{,}5\\text{ (m)}$.",
+        "Áp dụng định lí Pythagore trong $\\triangle OHA$ vuông tại $H$:",
+        "$$\\begin{aligned} R^2 &= (R - 0{,}5)^2 + 2^2 \\\\[4pt] R^2 &= R^2 - R + 0{,}25 + 4 \\\\[4pt] R &= 4{,}25\\text{ (m)}. \\end{aligned}$$",
+        "Vậy bán kính của guồng nước là **$4{,}25\\text{ m}$**."
+      ]
+    },
+    {
+      "slug": "bai-5-17-trang-98-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.17 trang 98 Toán 9 Tập 1",
+      "sectionTitle": "Luyện tập chung",
+      "page": 98,
+      "excerpt": "Cho (O; 5 cm). a) Nêu cách vẽ dây AB cách O bằng 2,5 cm; b) Tính AB; c) Tính số đo và độ dài cung nhỏ AB; d) Tính diện tích hình quạt tròn ứng với cung nhỏ AB.",
+      "prompt": "Cho đường tròn $(O; 5\\text{ cm})$.\na) Hãy nêu cách vẽ dây $AB$ sao cho khoảng cách từ điểm $O$ đến dây $AB$ bằng $2{,}5\\text{ cm}$.\nb) Tính độ dài của dây $AB$ trong câu a (làm tròn đến hàng phần trăm).\nc) Tính số đo và độ dài của cung nhỏ $AB$.\nd) Tính diện tích hình quạt tròn ứng với cung nhỏ $AB$.",
+      "hint": "$OH = 2{,}5\\text{ cm} = \\dfrac{R}{2}$, suy ra $\\cos \\widehat{AOH} = \\dfrac{1}{2} \\Rightarrow \\widehat{AOH} = 60^\\circ$.",
+      "solution": [
+        "#### a) Cách vẽ dây $\\boldsymbol{AB}$",
+        "Vẽ bán kính $OM = 5\\text{ cm}$, lấy trung điểm $H$ của $OM$ (khi đó $OH = 2{,}5\\text{ cm}$). Qua $H$ kẻ đường thẳng vuông góc với $OM$, cắt $(O)$ tại hai điểm $A$ và $B$ thì dây $AB$ cách $O$ một khoảng bằng $2{,}5\\text{ cm}$.",
+        "#### b) Độ dài dây $\\boldsymbol{AB}$",
+        "Trong $\\triangle OHA$ vuông tại $H$: $AH = \\sqrt{OA^2 - OH^2} = \\sqrt{5^2 - 2{,}5^2} = \\dfrac{5\\sqrt{3}}{2}\\text{ (cm)}$.",
+        "Suy ra $AB = 2AH = 5\\sqrt{3} \\approx 8{,}66\\text{ (cm)}$.",
+        "#### c) Số đo và độ dài cung nhỏ $\\boldsymbol{AB}$",
+        "Ta có $\\cos \\widehat{AOH} = \\dfrac{2{,}5}{5} = \\dfrac{1}{2} \\Rightarrow \\widehat{AOH} = 60^\\circ \\Rightarrow \\widehat{AOB} = 120^\\circ$.",
+        "Vậy số đo cung nhỏ $AB$ là **$120^\\circ$** và độ dài cung nhỏ $AB$ là $l = \\dfrac{120}{180}\\pi \\cdot 5 = \\dfrac{10}{3}\\pi \\approx 10{,}47\\text{ (cm)}$.",
+        "#### d) Diện tích hình quạt tròn ứng với cung nhỏ $\\boldsymbol{AB}$",
+        "$$S = \\dfrac{120}{360}\\pi \\cdot 5^2 = \\dfrac{25}{3}\\pi \\approx 26{,}18\\text{ (cm}^2\\text{)}.$$"
+      ]
+    },
+    {
+      "slug": "bai-5-18-trang-98-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.18 trang 98 Toán 9 Tập 1",
+      "sectionTitle": "Luyện tập chung",
+      "page": 98,
+      "excerpt": "Xe đạp có giò đĩa bán kính 15 cm, líp bán kính 4 cm và bánh xe đường kính 65 cm. Đạp một vòng thì xe chạy được bao nhiêu mét?",
+      "prompt": "Ba bộ phận truyền chuyển động của một chiếc xe đạp gồm một giò đĩa (bánh răng gắn với bàn đạp), một chiếc líp (cũng có dạng bánh răng) gắn với bánh xe và bộ xích (Hình 5.23). Biết rằng giò đĩa có bán kính $15\\text{ cm}$, líp có bán kính $4\\text{ cm}$ và bánh xe có đường kính $65\\text{ cm}$. Hỏi khi người đi xe đạp một vòng thì xe chạy được quãng đường dài bao nhiêu mét (làm tròn đến hàng phần chục)?",
+      "hint": "Khi giò đĩa quay $1$ vòng, số vòng líp (cũng là số vòng bánh xe) quay được bằng tỉ số $\\dfrac{R_{\\text{đĩa}}}{R_{\\text{líp}}} = \\dfrac{15}{4}$.",
+      "solution": [
+        "Khi người đi xe đạp $1$ vòng giò đĩa, bộ xích di chuyển một đoạn bằng chu vi giò đĩa: $C_{\\text{đĩa}} = 2\\pi \\cdot 15 = 30\\pi\\text{ (cm)}$.",
+        "Số vòng chiếc líp (và cũng là bánh xe) quay được là: $\\dfrac{30\\pi}{2\\pi \\cdot 4} = \\dfrac{15}{4} = 3{,}75$ (vòng).",
+        "Chu vi bánh xe là $C_{\\text{bánh}} = 65\\pi\\text{ cm} = 0{,}65\\pi\\text{ (m)}$.",
+        "Quãng đường xe chạy được là:",
+        "$$s = 3{,}75 \\cdot 0{,}65\\pi = 2{,}4375\\pi \\approx 7{,}7\\text{ (m)}.$$",
+        "Vậy khi đạp một vòng, xe chạy được khoảng **$7{,}7\\text{ m}$**."
+      ]
+    },
+    {
+      "slug": "bai-5-19-trang-98-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.19 trang 98 Toán 9 Tập 1",
+      "sectionTitle": "Luyện tập chung",
+      "page": 98,
+      "excerpt": "Cho tam giác đều ABC cạnh 2√3 cm. Nửa đường tròn đường kính BC cắt AB, AC tại D, E. a) Chứng tỏ 3 cung nhỏ BD, DE, EC bằng nhau và tính số đo; b) Tính diện tích hình viên phân giới hạn bởi dây BD và cung nhỏ BD.",
+      "prompt": "Cho tam giác đều $ABC$ có $AB = 2\\sqrt{3}\\text{ cm}$. Nửa đường tròn đường kính $BC$ cắt hai cạnh $AB$ và $AC$ lần lượt tại $D$ và $E$ (khác $B$ và $C$) (Hình 5.24).\na) Chứng tỏ rằng ba cung nhỏ $BD$, $DE$ và $EC$ bằng nhau. Tính số đo mỗi cung ấy.\nb) Tính diện tích của hình viên phân giới hạn bởi dây $BD$ và cung nhỏ $BD$.",
+      "hint": "Gọi $O$ là trung điểm $BC$ (bán kính $R = \\sqrt{3}\\text{ cm}$). Chứng minh $\\triangle OBD$ và $\\triangle OCE$ là các tam giác đều.",
+      "solution": [
+        "#### a) Ba cung nhỏ $\\boldsymbol{BD,\\, DE,\\, EC}$ bằng nhau và đều có số đo $\\boldsymbol{60^\\circ}$",
+        "Gọi $O$ là trung điểm của $BC$, khi đó $O$ là tâm nửa đường tròn bán kính $R = \\dfrac{2\\sqrt{3}}{2} = \\sqrt{3}\\text{ cm}$.",
+        "Xét $\\triangle OBD$ có $OB = OD = R$ và $\\widehat{B} = 60^\\circ$ (do $\\triangle ABC$ đều) nên $\\triangle OBD$ là tam giác đều, suy ra $\\widehat{BOD} = 60^\\circ$.",
+        "Tương tự $\\triangle OCE$ là tam giác đều, suy ra $\\widehat{COE} = 60^\\circ$.",
+        "Do đó $\\widehat{DOE} = 180^\\circ - 60^\\circ - 60^\\circ = 60^\\circ$. Vậy ba cung nhỏ $BD, DE, EC$ đều có số đo **$60^\\circ$** nên bằng nhau.",
+        "#### b) Diện tích hình viên phân giới hạn bởi dây $\\boldsymbol{BD}$ và cung nhỏ $\\boldsymbol{BD}$",
+        "- Diện tích hình quạt tròn $OBD$: $S_{\\text{quạt}} = \\dfrac{60}{360}\\pi (\\sqrt{3})^2 = \\dfrac{\\pi}{2}\\text{ (cm}^2\\text{)}$.",
+        "- Diện tích tam giác đều $OBD$ cạnh $\\sqrt{3}\\text{ cm}$: $S_{\\triangle OBD} = \\dfrac{(\\sqrt{3})^2\\sqrt{3}}{4} = \\dfrac{3\\sqrt{3}}{4}\\text{ (cm}^2\\text{)}$.",
+        "- Diện tích hình viên phân là:",
+        "$$S = \\dfrac{\\pi}{2} - \\dfrac{3\\sqrt{3}}{4} \\approx 0{,}27\\text{ (cm}^2\\text{)}.$$"
+      ]
+    }
+  ]
+}

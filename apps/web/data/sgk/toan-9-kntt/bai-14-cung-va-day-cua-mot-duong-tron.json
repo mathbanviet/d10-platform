@@ -1,0 +1,122 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-14-cung-va-day-cua-mot-duong-tron",
+  "chapterId": "chuong-5",
+  "volume": 1,
+  "title": "Bài 14: Cung và dây của một đường tròn",
+  "seoTitle": "Giải Toán 9 Bài 14: Cung và dây của một đường tròn (đủ 5.5 – 5.8 trang 90) - Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm và lời giải chi tiết trọn bộ 4 bài tập Bài 14 SGK Toán 9 Tập 1 Kết nối tri thức (Bài 5.5 đến Bài 5.8 trang 90): dây và đường kính, góc ở tâm và số đo cung.",
+  "updatedAt": "2026-12-23T16:25:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "theory": {
+    "slug": "ly-thuyet-bai-14-cung-va-day-cua-mot-duong-tron",
+    "title": "Lý thuyết Bài 14: Cung và dây của một đường tròn — Toán 9 Kết nối tri thức",
+    "summary": "1. Dây và đường kính của đường tròn (đường kính là dây lớn nhất) — 2. Góc ở tâm, cung nhỏ, cung lớn và số đo cung.",
+    "blocks": [
+      {
+        "heading": "1. Dây và đường kính của đường tròn",
+        "subHeading": "So sánh độ dài dây với đường kính",
+        "boxTitle": "Định lí trọng tâm",
+        "boxContent": [
+          "- Đoạn thẳng nối hai điểm phân biệt thuộc đường tròn gọi là **dây** (hay dây cung). Dây đi qua tâm gọi là **đường kính**.",
+          "- Trong một đường tròn, **đường kính là dây lớn nhất** (độ dài mọi dây $AB$ bất kì đều thỏa mãn $AB \\le 2R$)."
+        ]
+      },
+      {
+        "heading": "2. Góc ở tâm, cung và số đo cung",
+        "subHeading": "Cách tính số đo cung nhỏ và cung lớn",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "- **Góc ở tâm** là góc có đỉnh trùng với tâm đường tròn.",
+          "- Số đo của **cung nhỏ** bằng số đo của góc ở tâm chắn cung đó.",
+          "- Số đo của **cung lớn** bằng hiệu giữa $360^\\circ$ và số đo của cung nhỏ có chung hai mút.",
+          "- Số đo của **nửa đường tròn** bằng $180^\\circ$."
+        ]
+      }
+    ]
+  },
+  "quickQuizzes": [
+    {
+      "question": "Trong đường tròn $(O; 5\\text{ cm})$, dây $AB = 6\\text{ cm}$ cách tâm $O$ một khoảng bằng:",
+      "options": [
+        "$3\\text{ cm}$",
+        "$4\\text{ cm}$",
+        "$5\\text{ cm}$",
+        "$2\\text{ cm}$"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kẻ $OH \\perp AB$ thì $AH = 3\\text{ cm}$, theo Pythagore $OH = \\sqrt{5^2 - 3^2} = 4\\text{ cm}$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-5-5-trang-90-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.5 trang 90 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 90,
+      "excerpt": "Cho nửa đường tròn đường kính AB và điểm M tùy ý thuộc nửa đường tròn đó. Chứng minh khoảng cách từ M đến AB không lớn hơn AB/2.",
+      "prompt": "Cho nửa đường tròn đường kính $AB$ và một điểm $M$ tùy ý thuộc nửa đường tròn đó. Chứng minh rằng khoảng cách từ $M$ đến $AB$ không lớn hơn $\\dfrac{AB}{2}$.",
+      "hint": "Gọi $O$ là trung điểm $AB$ (tâm nửa đường tròn) và kẻ $MH \\perp AB$ tại $H$, so sánh $MH$ với bán kính $OM$.",
+      "solution": [
+        "Gọi $O$ là trung điểm của đường kính $AB$, khi đó $O$ là tâm của nửa đường tròn và bán kính là $OM = \\dfrac{AB}{2}$.",
+        "Kẻ $MH \\perp AB$ tại $H$ ($MH$ là khoảng cách từ $M$ đến $AB$).",
+        "- Nếu $H \\equiv O$ thì $MH = MO = \\dfrac{AB}{2}$.\n- Nếu $H \\neq O$ thì $\\triangle MHO$ vuông tại $H$ nên cạnh góc vuông nhỏ hơn cạnh huyền: $MH < MO = \\dfrac{AB}{2}$.",
+        "Trong mọi trường hợp ta đều có **$MH \\le \\dfrac{AB}{2}$** (điều phải chứng minh)."
+      ]
+    },
+    {
+      "slug": "bai-5-6-trang-90-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.6 trang 90 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 90,
+      "excerpt": "Cho đường tròn (O; 5 cm) và dây AB = 6 cm. a) Tính khoảng cách từ O đến đường thẳng AB; b) Tính tan α nếu góc ở tâm chắn cung AB bằng 2α.",
+      "prompt": "Cho đường tròn $(O; 5\\text{ cm})$ và $AB$ là một dây bất kì của đường tròn đó. Biết $AB = 6\\text{ cm}$.\na) Tính khoảng cách từ $O$ đến đường thẳng $AB$.\nb) Tính $\\tan \\alpha$ nếu góc ở tâm chắn cung $AB$ bằng $2\\alpha$.",
+      "hint": "Kẻ $OH \\perp AB$ tại $H$. Vì $\\triangle OAB$ cân tại $O$ nên $OH$ vừa là đường cao, vừa là trung tuyến, vừa là phân giác của $\\widehat{AOB}$.",
+      "solution": [
+        "#### a) Khoảng cách từ $\\boldsymbol{O}$ đến đường thẳng $\\boldsymbol{AB}$",
+        "Kẻ $OH \\perp AB$ tại $H$. Vì $\\triangle OAB$ cân tại $O$ ($OA = OB = 5\\text{ cm}$) nên $H$ là trung điểm của $AB$, suy ra $AH = \\dfrac{AB}{2} = 3\\text{ cm}$.",
+        "Áp dụng định lí Pythagore trong $\\triangle OHA$ vuông tại $H$:",
+        "$$OH = \\sqrt{OA^2 - AH^2} = \\sqrt{5^2 - 3^2} = \\sqrt{16} = 4\\text{ (cm)}.$$",
+        "#### b) Tính $\\boldsymbol{\\tan \\alpha}$",
+        "Vì $OH$ cũng là tia phân giác của $\\widehat{AOB} = 2\\alpha$ nên $\\widehat{AOH} = \\alpha$.",
+        "Trong $\\triangle OHA$ vuông tại $H$: **$\\tan \\alpha = \\dfrac{AH}{OH} = \\dfrac{3}{4} = 0{,}75$**."
+      ]
+    },
+    {
+      "slug": "bai-5-7-trang-90-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.7 trang 90 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 90,
+      "excerpt": "Tâm O của một đường tròn cách dây AB một khoảng 3 cm. Tính bán kính đường tròn (O) biết cung nhỏ AB có số đo 100° (làm tròn đến hàng phần mười).",
+      "prompt": "Tâm $O$ của một đường tròn cách dây $AB$ của nó một khoảng $3\\text{ cm}$. Tính bán kính của đường tròn $(O)$, biết rằng cung nhỏ $AB$ có số đo bằng $100^\\circ$ (làm tròn kết quả đến hàng phần mười).",
+      "hint": "Kẻ $OH \\perp AB$ ($OH = 3\\text{ cm}$), $\\widehat{AOH} = \\dfrac{100^\\circ}{2} = 50^\\circ$, dùng $\\cos 50^\\circ = \\dfrac{OH}{R}$.",
+      "solution": [
+        "Kẻ $OH \\perp AB$ tại $H$, ta có $OH = 3\\text{ cm}$.",
+        "Vì cung nhỏ $AB$ có số đo $100^\\circ$ nên góc ở tâm $\\widehat{AOB} = 100^\\circ$.",
+        "Trong $\\triangle OAB$ cân tại $O$, đường cao $OH$ đồng thời là phân giác nên $\\widehat{AOH} = \\dfrac{100^\\circ}{2} = 50^\\circ$.",
+        "Xét $\\triangle OHA$ vuông tại $H$, ta có:",
+        "$$R = OA = \\dfrac{OH}{\\cos 50^\\circ} = \\dfrac{3}{\\cos 50^\\circ} \\approx 4{,}7\\text{ (cm)}.$$",
+        "Vậy bán kính của đường tròn $(O)$ khoảng **$4{,}7\\text{ cm}$**."
+      ]
+    },
+    {
+      "slug": "bai-5-8-trang-90-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.8 trang 90 Toán 9 Tập 1",
+      "sectionTitle": "Bài tập SGK",
+      "page": 90,
+      "excerpt": "Trên mặt đồng hồ (Hình 5.12), cứ sau mỗi khoảng thời gian 36 phút: a) Đầu kim phút vạch cung bao nhiêu độ? b) Đầu kim giờ vạch cung bao nhiêu độ?",
+      "prompt": "Trên mặt một chiếc đồng hồ có các vạch chia như Hình 5.12. Hỏi cứ sau mỗi khoảng thời gian $36$ phút:\na) Đầu kim phút vạch nên một cung có số đo bằng bao nhiêu độ?\nb) Đầu kim giờ vạch nên một cung có số đo bằng bao nhiêu độ?",
+      "hint": "Trong $60$ phút ($1$ giờ), kim phút quay $360^\\circ$ còn kim giờ quay $\\dfrac{360^\\circ}{12} = 30^\\circ$.",
+      "solution": [
+        "- **a)** Trong $60$ phút, kim phút quay hết $1$ vòng ($360^\\circ$). Do đó trong $36$ phút, đầu kim phút vạch nên một cung có số đo là:",
+        "$$\\dfrac{36}{60} \\cdot 360^\\circ = 216^\\circ.$$",
+        "- **b)** Trong $60$ phút ($1$ giờ), kim giờ quay hết $\\dfrac{1}{12}$ vòng tức là $30^\\circ$. Do đó trong $36$ phút, đầu kim giờ vạch nên một cung có số đo là:",
+        "$$\\dfrac{36}{60} \\cdot 30^\\circ = 18^\\circ.$$"
+      ]
+    }
+  ]
+}

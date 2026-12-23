@@ -1,0 +1,173 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-tap-cuoi-chuong-5-toan-9-tap-1",
+  "chapterId": "chuong-5",
+  "volume": 1,
+  "title": "Bài tập cuối chương 5",
+  "seoTitle": "Giải Toán 9 Bài tập cuối chương 5 (đủ 9 bài 5.32 – 5.40 trang 111 – 113 Tập 1) - Kết nối tri thức",
+  "summary": "Lời giải chi tiết trọn bộ 9 bài tập cuối chương 5 SGK Toán 9 Tập 1 Kết nối tri thức (Bài 5.32 đến Bài 5.40 trang 111 – 113): Phần A. Trắc nghiệm (5.32 – 5.35) và Phần B. Tự luận (5.36 – 5.40).",
+  "updatedAt": "2026-12-23T16:55:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "quickQuizzes": [
+    {
+      "question": "Diện tích hình quạt tròn bán kính $6\\text{ cm}$, cung có số đo $60^\\circ$ bằng:",
+      "options": [
+        "$3\\pi\\text{ cm}^2$",
+        "$6\\pi\\text{ cm}^2$",
+        "$12\\pi\\text{ cm}^2$",
+        "$36\\pi\\text{ cm}^2$"
+      ],
+      "correctIndex": 1,
+      "explanation": "$S = \\dfrac{60}{360}\\pi \\cdot 6^2 = 6\\pi\\text{ cm}^2$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-5-32-trang-111-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.32 trang 111 Toán 9 Tập 1",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 111,
+      "excerpt": "Cho đường tròn (O; 5 cm) và điểm M sao cho OM = 4 cm. Điểm M nằm: A. trong (O) — B. trên (O) — C. ngoài (O) — D. trùng O.",
+      "prompt": "Cho đường tròn $(O; 5\\text{ cm})$ và điểm $M$ sao cho $OM = 4\\text{ cm}$. Khi đó điểm $M$:\n\nA. nằm trong đường tròn $(O)$.\nB. nằm trên đường tròn $(O)$.\nC. nằm ngoài đường tròn $(O)$.\nD. trùng với tâm $O$.",
+      "hint": "So sánh $OM = 4\\text{ cm}$ với bán kính $R = 5\\text{ cm}$.",
+      "solution": [
+        "Vì $OM = 4\\text{ cm} < R = 5\\text{ cm}$ nên điểm $M$ nằm trong đường tròn $(O)$. **Chọn đáp án A.**"
+      ]
+    },
+    {
+      "slug": "bai-5-33-trang-111-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.33 trang 111 Toán 9 Tập 1",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 111,
+      "excerpt": "Cho (O; 5 cm), điểm M sao cho OM = 5 cm và đường thẳng d qua M vuông góc OM. Vị trí tương đối của d và (O) là...",
+      "prompt": "Cho đường tròn $(O; 5\\text{ cm})$, điểm $M$ sao cho $OM = 5\\text{ cm}$ và đường thẳng $d$ đi qua $M$ vuông góc với $OM$. Khi đó đường thẳng $d$ và đường tròn $(O)$:\n\nA. cắt nhau.\nB. tiếp xúc nhau.\nC. không giao nhau.\nD. trùng nhau.",
+      "hint": "Khoảng cách từ tâm $O$ đến $d$ bằng $OM = R = 5\\text{ cm}$.",
+      "solution": [
+        "Vì $M \\in (O)$ và $d \\perp OM$ tại $M$ nên $d$ là tiếp tuyến của $(O)$, tức là $d$ và $(O)$ tiếp xúc nhau. **Chọn đáp án B.**"
+      ]
+    },
+    {
+      "slug": "bai-5-34-trang-111-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.34 trang 111 Toán 9 Tập 1",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 111,
+      "excerpt": "Hai đường tròn (O; 4 cm) và (O'; 2 cm) có OO' = 6 cm thì: A. cắt nhau — B. tiếp xúc trong — C. tiếp xúc ngoài — D. ở ngoài nhau.",
+      "prompt": "Cho hai đường tròn $(O; 4\\text{ cm})$ và $(O'; 2\\text{ cm})$ có $OO' = 6\\text{ cm}$. Vị trí tương đối của hai đường tròn đó là:\n\nA. cắt nhau.\nB. tiếp xúc trong.\nC. tiếp xúc ngoài.\nD. ở ngoài nhau.",
+      "hint": "So sánh $OO' = 6$ với $R + R' = 4 + 2$.",
+      "solution": [
+        "Vì $OO' = 6 = 4 + 2 = R + R'$ nên hai đường tròn **tiếp xúc ngoài**. **Chọn đáp án C.**"
+      ]
+    },
+    {
+      "slug": "bai-5-35-trang-111-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.35 trang 111 Toán 9 Tập 1",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 111,
+      "excerpt": "Diện tích hình quạt tròn bán kính 6 cm, cung 60° bằng: A. 3π cm² — B. 6π cm² — C. 12π cm² — D. 36π cm².",
+      "prompt": "Diện tích của hình quạt tròn bán kính $6\\text{ cm}$, ứng với cung có số đo $60^\\circ$ bằng:\n\nA. $3\\pi\\text{ cm}^2$.\nB. $6\\pi\\text{ cm}^2$.\nC. $12\\pi\\text{ cm}^2$.\nD. $36\\pi\\text{ cm}^2$.",
+      "hint": "Dùng $S = \\dfrac{n}{360}\\pi R^2$.",
+      "solution": [
+        "$S = \\dfrac{60}{360}\\pi \\cdot 6^2 = 6\\pi\\text{ (cm}^2\\text{)}$. **Chọn đáp án B.**"
+      ]
+    },
+    {
+      "slug": "bai-5-36-trang-112-113-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.36 trang 112, 113 Toán 9 Tập 1",
+      "sectionTitle": "B. Tự luận",
+      "page": 113,
+      "pageLabel": "trang 112, 113",
+      "excerpt": "Cho đường tròn (O) đường kính BC, điểm A ∈ (O). a) Chứng minh ΔABC vuông tại A; b) Nếu A là giao của (B; BO) với (O), tính các góc ΔABC; c) Khi BC = 6 cm, tính độ dài cung AC và diện tích hình quạt OAC.",
+      "prompt": "Cho đường tròn $(O)$ đường kính $BC$ và điểm $A$ thuộc $(O)$ ($A$ khác $B, C$).\na) Chứng minh rằng tam giác $ABC$ vuông tại $A$.\nb) Giả sử $A$ là một trong hai giao điểm của đường tròn $(B; BO)$ với đường tròn $(O)$. Tính các góc của tam giác $ABC$.\nc) Với cùng giả thiết câu b, tính độ dài cung $AC$ và diện tích hình quạt nằm trong $(O)$ giới hạn bởi các bán kính $OA$ và $OC$, biết rằng $BC = 6\\text{ cm}$.",
+      "hint": "Câu b: $BA = BO = OA$ nên $\\triangle OAB$ đều, suy ra $\\widehat{B} = 60^\\circ$ và $\\widehat{AOC} = 120^\\circ$.",
+      "solution": [
+        "#### a) Chứng minh $\\boldsymbol{\\triangle ABC}$ vuông tại $\\boldsymbol{A}$",
+        "Xét $\\triangle ABC$ có $AO$ là đường trung tuyến ứng với cạnh $BC$ và $AO = \\dfrac{BC}{2}$ (cùng bằng bán kính của $(O)$), suy ra **$\\triangle ABC$ vuông tại $A$**.",
+        "#### b) Tính các góc của $\\boldsymbol{\\triangle ABC}$",
+        "Vì $A$ thuộc cả $(B; BO)$ và $(O)$ nên $BA = BO = OA$, suy ra $\\triangle OAB$ là tam giác đều, do đó $\\widehat{B} = 60^\\circ$.",
+        "Trong $\\triangle ABC$ vuông tại $A$: $\\widehat{A} = 90^\\circ$, $\\widehat{B} = 60^\\circ$, $\\widehat{C} = 90^\\circ - 60^\\circ = 30^\\circ$.",
+        "#### c) Độ dài cung nhỏ $\\boldsymbol{AC}$ và diện tích hình quạt $\\boldsymbol{OAC}$ khi $\\boldsymbol{BC = 6\\text{ cm}}$",
+        "Bán kính $R = \\dfrac{BC}{2} = 3\\text{ cm}$; góc ở tâm $\\widehat{AOC} = 180^\\circ - \\widehat{AOB} = 180^\\circ - 60^\\circ = 120^\\circ$.",
+        "- Độ dài cung nhỏ $AC$: $l = \\dfrac{120}{180}\\pi \\cdot 3 = 2\\pi\\text{ (cm)}$.\n- Diện tích hình quạt tròn $OAC$: $S = \\dfrac{120}{360}\\pi \\cdot 3^2 = 3\\pi\\text{ (cm}^2\\text{)}$."
+      ]
+    },
+    {
+      "slug": "bai-5-37-trang-113-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.37 trang 113 Toán 9 Tập 1",
+      "sectionTitle": "B. Tự luận",
+      "page": 113,
+      "excerpt": "Cho dây AB (không phải đường kính) của (O; 4 cm); C, D đối xứng A, B qua O. a) C, D có thuộc (O)?; b) Biết ABCD là hình vuông, tính độ dài cung lớn AB và diện tích hình quạt tạo bởi OA, OB.",
+      "prompt": "Cho $AB$ là một dây bất kì (không phải là đường kính) của đường tròn $(O; 4\\text{ cm})$. Gọi $C$ và $D$ lần lượt là các điểm đối xứng với $A$ và $B$ qua tâm $O$.\na) Hai điểm $C$ và $D$ có nằm trên đường tròn $(O)$ không? Vì sao?\nb) Biết rằng $ABCD$ là một hình vuông. Tính độ dài cung lớn $AB$ và diện tích hình quạt tròn tạo bởi hai bán kính $OA$ và $OB$.",
+      "hint": "Hình vuông $ABCD$ có hai đường chéo $AC \\perp BD$ tại $O$ nên $\\widehat{AOB} = 90^\\circ$, suy ra cung lớn $AB$ có số đo $270^\\circ$.",
+      "solution": [
+        "#### a) Hai điểm $\\boldsymbol{C}$ và $\\boldsymbol{D}$ đều thuộc $\\boldsymbol{(O)}$",
+        "Vì $O$ là tâm đối xứng của đường tròn $(O)$ mà $A, B \\in (O)$ nên các điểm đối xứng $C, D$ qua $O$ cũng nằm trên $(O)$ (hoặc giải thích $OC = OA = 4\\text{ cm}, OD = OB = 4\\text{ cm}$).",
+        "#### b) Độ dài cung lớn $\\boldsymbol{AB}$ và diện tích hình quạt tròn",
+        "Vì $ABCD$ là hình vuông nên hai đường chéo $AC$ và $BD$ vuông góc với nhau tại $O$, suy ra $\\widehat{AOB} = 90^\\circ$.",
+        "- Số đo cung nhỏ $AB$ là $90^\\circ$, số đo cung lớn $AB$ là $360^\\circ - 90^\\circ = 270^\\circ$.",
+        "- Độ dài cung lớn $AB$: $l = \\dfrac{270}{180}\\pi \\cdot 4 = 6\\pi\\text{ (cm)}$.",
+        "- Diện tích hình quạt tròn ứng với cung nhỏ $AB$ ($90^\\circ$): $S_1 = \\dfrac{90}{360}\\pi \\cdot 4^2 = 4\\pi\\text{ (cm}^2\\text{)}$ (và hình quạt tròn ứng với cung lớn $AB$ ($270^\\circ$) có diện tích $S_2 = 12\\pi\\text{ cm}^2$)."
+      ]
+    },
+    {
+      "slug": "bai-5-38-trang-113-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.38 trang 113 Toán 9 Tập 1",
+      "sectionTitle": "B. Tự luận",
+      "page": 113,
+      "excerpt": "Cho B nằm giữa A và C sao cho AB = 2 cm, BC = 1 cm. Xét vị trí tương đối giữa từng cặp trong 3 đường tròn (A; 1,5 cm), (B; 3 cm), (C; 2 cm).",
+      "prompt": "Cho điểm $B$ nằm giữa hai điểm $A$ và $C$, sao cho $AB = 2\\text{ cm}$ và $BC = 1\\text{ cm}$. Vẽ các đường tròn $(A; 1{,}5\\text{ cm})$, $(B; 3\\text{ cm})$ và $(C; 2\\text{ cm})$. Hãy xác định các cặp đường tròn:\na) Cắt nhau;\nb) Không giao nhau;\nc) Tiếp xúc với nhau.",
+      "hint": "Vì $B$ nằm giữa $A$ và $C$ nên $AC = AB + BC = 3\\text{ cm}$. So sánh khoảng cách tâm với tổng và hiệu hai bán kính cho cả $3$ cặp.",
+      "solution": [
+        "Vì $B$ nằm giữa $A$ và $C$ nên $AB = 2\\text{ cm}$, $BC = 1\\text{ cm}$ và $AC = AB + BC = 3\\text{ cm}$.",
+        "- Xét $(A; 1{,}5)$ và $(B; 3)$: $3 - 1{,}5 = 1{,}5 < AB = 2 < 3 + 1{,}5 = 4{,}5 \\Rightarrow$ **cắt nhau**.",
+        "- Xét $(A; 1{,}5)$ và $(C; 2)$: $2 - 1{,}5 = 0{,}5 < AC = 3 < 2 + 1{,}5 = 3{,}5 \\Rightarrow$ **cắt nhau**.",
+        "- Xét $(B; 3)$ và $(C; 2)$: $BC = 1 = 3 - 2 \\Rightarrow$ **tiếp xúc trong**.",
+        "Vậy:\n- **a) Các cặp đường tròn cắt nhau:** $(A; 1{,}5\\text{ cm})$ với $(B; 3\\text{ cm})$; $(A; 1{,}5\\text{ cm})$ với $(C; 2\\text{ cm})$.\n- **b) Không có cặp đường tròn nào không giao nhau.**\n- **c) Cặp đường tròn tiếp xúc nhau:** $(B; 3\\text{ cm})$ và $(C; 2\\text{ cm})$ (tiếp xúc trong)."
+      ]
+    },
+    {
+      "slug": "bai-5-39-trang-113-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.39 trang 113 Toán 9 Tập 1",
+      "sectionTitle": "B. Tự luận",
+      "page": 113,
+      "excerpt": "Cho tam giác ABC vuông tại A. Hai đường tròn (B; BA) và (C; CA) cắt nhau tại A và A'. Chứng minh: a) BA, BA' là hai tiếp tuyến của (C; CA); b) CA, CA' là hai tiếp tuyến của (B; BA).",
+      "prompt": "Cho tam giác vuông $ABC$ ($\\widehat{A}$ vuông). Vẽ hai đường tròn $(B; BA)$ và $(C; CA)$ cắt nhau tại $A$ và $A'$. Chứng minh rằng:\na) $BA$ và $BA'$ là hai tiếp tuyến cắt nhau của đường tròn $(C; CA)$;\nb) $CA$ và $CA'$ là hai tiếp tuyến cắt nhau của đường tròn $(B; BA)$.",
+      "hint": "Chứng minh $\\triangle ABC = \\triangle A'BC$ (c.c.c) để suy ra $\\widehat{BA'C} = \\widehat{BAC} = 90^\\circ$.",
+      "solution": [
+        "Vì $A'$ thuộc cả $(B; BA)$ và $(C; CA)$ nên $BA' = BA$ và $CA' = CA$.",
+        "Xét $\\triangle ABC$ và $\\triangle A'BC$ có: $BA = BA'$, $CA = CA'$, $BC$ chung $\\Rightarrow \\triangle ABC = \\triangle A'BC$ (c.c.c).",
+        "Suy ra $\\widehat{BA'C} = \\widehat{BAC} = 90^\\circ$, hay $BA' \\perp CA'$.",
+        "- **a)** Ta có $BA \\perp CA$ tại $A \\in (C; CA)$ và $BA' \\perp CA'$ tại $A' \\in (C; CA)$, nên **$BA$ và $BA'$ là hai tiếp tuyến cắt nhau của $(C; CA)$** (đpcm).",
+        "- **b)** Tương tự, $CA \\perp BA$ tại $A \\in (B; BA)$ và $CA' \\perp BA'$ tại $A' \\in (B; BA)$, nên **$CA$ và $CA'$ là hai tiếp tuyến cắt nhau của $(B; BA)$** (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-5-40-trang-113-toan-9-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.40 trang 113 Toán 9 Tập 1",
+      "sectionTitle": "B. Tự luận",
+      "page": 113,
+      "excerpt": "Cho (O) và (O') cắt nhau tại A, B. Đường thẳng d qua A cắt (O) tại E, cắt (O') tại F (A giữa E, F). I, K là trung điểm AE, AF. a) OO'KI là hình thang vuông; b) IK = (1/2)EF; c) Vị trí của d để OO'KI là hình chữ nhật.",
+      "prompt": "Cho hai đường tròn $(O)$ và $(O')$ cắt nhau tại $A$ và $B$. Một đường thẳng $d$ đi qua $A$ cắt $(O)$ tại $E$ và cắt $(O')$ tại $F$ ($E$ và $F$ khác $A$). Biết điểm $A$ nằm trong đoạn $EF$. Gọi $I$ và $K$ lần lượt là trung điểm của $AE$ và $AF$ (Hình 5.46).\na) Chứng minh rằng tứ giác $OO'KI$ là một hình thang vuông.\nb) Chứng minh rằng $IK = \\dfrac{1}{2}EF$.\nc) Khi $d$ ở vị trí nào ($d$ vẫn qua $A$) thì $OO'KI$ là một hình chữ nhật?",
+      "hint": "Trong các tam giác cân $\\triangle OAE$ và $\\triangle O'AF$, đường trung tuyến ứng với cạnh đáy cũng là đường cao ($OI \\perp d$, $O'K \\perp d$).",
+      "solution": [
+        "#### a) Chứng minh $\\boldsymbol{OO'KI}$ là hình thang vuông",
+        "Trong $\\triangle OAE$ cân tại $O$ ($OA = OE$), $I$ là trung điểm của $AE$ nên $OI \\perp AE$, hay $OI \\perp d$.",
+        "Tương tự trong $\\triangle O'AF$ cân tại $O'$, $K$ là trung điểm của $AF$ nên $O'K \\perp AF$, hay $O'K \\perp d$.",
+        "Suy ra $OI // O'K$ và $\\widehat{OIK} = \\widehat{O'KI} = 90^\\circ$, vậy **$OO'KI$ là một hình thang vuông** (đpcm).",
+        "#### b) Chứng minh $\\boldsymbol{IK = \\dfrac{1}{2}EF}$",
+        "Vì $A$ nằm giữa $E$ và $F$ nên $I$ (trung điểm $AE$) và $K$ (trung điểm $AF$) nằm về hai phía của $A$, tức $A$ nằm giữa $I$ và $K$. Do đó:",
+        "$$IK = IA + AK = \\dfrac{1}{2}AE + \\dfrac{1}{2}AF = \\dfrac{1}{2}(AE + AF) = \\dfrac{1}{2}EF \\quad (\\text{đpcm}).$$",
+        "#### c) Vị trí của $\\boldsymbol{d}$ để $\\boldsymbol{OO'KI}$ là hình chữ nhật",
+        "Hình thang vuông $OO'KI$ trở thành hình chữ nhật khi và chỉ khi $OO' // IK$, tức là đường thẳng **$d$ song song với đường nối tâm $OO'$** (tương đương **$d \\perp AB$** tại $A$, vì $OO' \\perp AB$)."
+      ]
+    }
+  ]
+}
