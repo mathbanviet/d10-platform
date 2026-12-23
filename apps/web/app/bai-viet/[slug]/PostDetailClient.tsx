@@ -358,12 +358,25 @@ export default function PostDetailClient({
         .kntt-solution .katex-display {
           text-align: left !important;
           margin: 0.55rem 0 0.65rem 0 !important;
-          padding-left: 1.25rem;
+          padding: 0.25rem 0 0.35rem 1rem;
+          max-width: 100%;
           overflow-x: auto;
           overflow-y: hidden;
+          -webkit-overflow-scrolling: touch;
         }
         .kntt-solution .katex-display > .katex {
+          display: inline-block !important;
           text-align: left !important;
+          white-space: nowrap !important;
+        }
+        .kntt-solution .katex-display > .katex > .katex-html {
+          white-space: nowrap !important;
+        }
+        @media (max-width: 640px) {
+          .kntt-solution .katex-display {
+            padding-left: 0.25rem;
+            font-size: 0.92em;
+          }
         }
         @media print {
           header,

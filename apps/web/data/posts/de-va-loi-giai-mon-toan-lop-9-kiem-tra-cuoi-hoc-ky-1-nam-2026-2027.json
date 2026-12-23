@@ -43,7 +43,8 @@
       "hint": "Đưa thừa số ra ngoài dấu căn, đưa thừa số vào trong dấu căn ở hạng tử thứ hai và áp dụng hằng đẳng thức $\\sqrt{a^2} = |a|$.",
       "solution": [
         "Áp dụng các phép biến đổi đơn giản biểu thức chứa căn thức bậc hai và hằng đẳng thức $\\sqrt{a^2} = |a|$, ta có:",
-        "$$\\begin{aligned} A &= \\sqrt{4 \\cdot 2} - \\sqrt{2^2 \\cdot \\dfrac{9}{2}} + |1 - \\sqrt{2}| \\\\[4pt] &= 2\\sqrt{2} - \\sqrt{18} + (\\sqrt{2} - 1) \\quad (\\text{vì } 1 < \\sqrt{2} \\text{ nên } 1 - \\sqrt{2} < 0) \\\\[4pt] &= 2\\sqrt{2} - 3\\sqrt{2} + \\sqrt{2} - 1 \\\\[4pt] &= (2 - 3 + 1)\\sqrt{2} - 1 = -1. \\end{aligned}$$",
+        "$$\\begin{aligned} A &= \\sqrt{4 \\cdot 2} - \\sqrt{2^2 \\cdot \\dfrac{9}{2}} + |1 - \\sqrt{2}| \\\\[6pt] &= 2\\sqrt{2} - \\sqrt{18} + (\\sqrt{2} - 1) \\\\[6pt] &= 2\\sqrt{2} - 3\\sqrt{2} + \\sqrt{2} - 1 \\\\[6pt] &= (2 - 3 + 1)\\sqrt{2} - 1 = -1. \\end{aligned}$$",
+        "*(Giải thích: vì $1 < \\sqrt{2}$ nên $1 - \\sqrt{2} < 0$, do đó $|1 - \\sqrt{2}| = \\sqrt{2} - 1$.)*",
         "Vậy $A = -1$."
       ]
     },
