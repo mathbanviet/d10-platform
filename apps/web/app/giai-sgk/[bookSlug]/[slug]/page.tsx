@@ -17,10 +17,12 @@ import {
   getSgkLessonsForBook,
   resolveSgkItem,
   resolveSgkLesson,
+  resolveSgkTheory,
   type SgkExerciseItem,
 } from "../../../../lib/sgkStore";
 import SgkShellLayout, { type SgkSidebarExamRef } from "../../SgkShellLayout";
 import SgkItemDetailClient from "./SgkItemDetailClient";
+import SgkTheoryDetailClient from "./SgkTheoryDetailClient";
 
 interface PageProps {
   params: Promise<{ bookSlug: string; slug: string }>;
@@ -32,6 +34,17 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { bookSlug, slug } = await params;
+
+  const theoryCtx = resolveSgkTheory(bookSlug, slug);
+  if (theoryCtx) {
+    return {
+      title: `${theoryCtx.theory.title} | ${theoryCtx.book.shortTitle} | Điểm 10⁺ Online`,
+      description: `${theoryCtx.theory.summary} — Tóm tắt đầy đủ khái niệm, định lí, quy tắc, ví dụ minh họa và trắc nghiệm củng cố chuẩn SGK Kết nối tri thức.`,
+      alternates: {
+        canonical: `${SITE_BASE_URL}/giai-sgk/${bookSlug}/${slug}`,
+      },
+    };
+  }
 
   const itemCtx = resolveSgkItem(bookSlug, slug);
   if (itemCtx) {
@@ -75,6 +88,82 @@ export default async function SgkSubPage({ params }: PageProps) {
       grades: p.grades,
       questionCount: p.questions.length,
     }));
+
+  // =========================================================================
+  // TRƯỜNG HỢP 0 (TẦNG 3 — LÝ THUYẾT): TRANG LÝ THUYẾT TRỌNG TÂM CỦA BÀI HỌC
+  // =========================================================================
+  const theoryCtx = resolveSgkTheory(bookSlug, slug);
+  if (theoryCtx) {
+    const { book, lesson, theory } = theoryCtx;
+    const readyLessonSlugs = getSgkLessonsForBook(book.slug).map(
+      (l) => l.lessonSlug
+    );
+    const flatLessons = getFlatLessonRefs(book);
+    const curLessonIdx = flatLessons.findIndex(
+      (l) => l.slug === lesson.lessonSlug
+    );
+    const nextLessons =
+      curLessonIdx >= 0
+        ? flatLessons.slice(curLessonIdx + 1, curLessonIdx + 5)
+        : [];
+
+    const breadcrumbJsonLd = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Trang chủ", item: SITE_BASE_URL },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: book.shortTitle,
+          item: `${SITE_BASE_URL}/giai-sgk/${book.slug}`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: lesson.title,
+          item: `${SITE_BASE_URL}/giai-sgk/${book.slug}/${lesson.lessonSlug}`,
+        },
+        {
+          "@type": "ListItem",
+          position: 4,
+          name: theory.title,
+          item: `${SITE_BASE_URL}/giai-sgk/${book.slug}/${theory.slug}`,
+        },
+      ],
+    });
+
+    return (
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd }}
+        />
+        <SgkShellLayout
+          book={book}
+          activeLessonSlug={lesson.lessonSlug}
+          readyLessonSlugs={readyLessonSlugs}
+          recentExams={recentExams}
+          breadcrumbs={[
+            { label: "Trang chủ", href: "/" },
+            { label: book.shortTitle, href: `/giai-sgk/${book.slug}` },
+            {
+              label: lesson.title,
+              href: `/giai-sgk/${book.slug}/${lesson.lessonSlug}`,
+            },
+            { label: "Lý thuyết" },
+          ]}
+        >
+          <SgkTheoryDetailClient
+            book={book}
+            lesson={lesson}
+            theory={theory}
+            nextLessons={nextLessons}
+          />
+        </SgkShellLayout>
+      </>
+    );
+  }
 
   // =========================================================================
   // TRƯỜNG HỢP 1 (TẦNG 3): TRANG CHI TIẾT TỪNG BÀI TẬP / HOẠT ĐỘNG SGK
@@ -324,6 +413,36 @@ export default async function SgkSubPage({ params }: PageProps) {
             </div>
           ) : (
             <div className="space-y-7">
+              {/* Thẻ Lý thuyết trọng tâm nổi bật ngay đầu trang Bài học (giống Loigiaihay) */}
+              {lesson.theory && (
+                <div className="rounded-xl border-2 border-[#0072bc]/35 bg-[#eaf3fb]/70 p-4 sm:p-5 space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <Link
+                      href={`/giai-sgk/${book.slug}/${lesson.theory.slug}`}
+                      className="inline-flex items-center gap-2 text-base font-extrabold text-[#004d95] hover:underline"
+                    >
+                      <BookOpen className="h-4 w-4 shrink-0" />
+                      <span>{lesson.theory.title}</span>
+                    </Link>
+                    <span className="rounded-full bg-[#004d95] px-2.5 py-0.5 text-[10px] font-bold text-white">
+                      Lý thuyết trọng tâm
+                    </span>
+                  </div>
+                  <p className="text-sm text-slate-700 leading-relaxed">
+                    {lesson.theory.summary}
+                  </p>
+                  <div className="flex justify-end">
+                    <Link
+                      href={`/giai-sgk/${book.slug}/${lesson.theory.slug}`}
+                      className="inline-flex items-center gap-1 text-xs font-bold italic text-[#004d95] hover:underline"
+                    >
+                      <span>Xem chi tiết lý thuyết</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              )}
+
               {groupedSections.map((sec) => (
                 <section key={sec.sectionTitle} className="space-y-4">
                   <h2 className="text-lg font-extrabold text-slate-900 border-b border-slate-100 pb-1.5">

@@ -8,6 +8,38 @@
   "summary": "Lời giải chi tiết trọn bộ Bài 3 SGK Toán 9 Tập 1 Kết nối tri thức (Bài 1.15, 1.16, 1.17, 1.18 trang 23): dạng tìm số có hai chữ số, điểm trung bình, năng suất phần trăm và công việc làm chung.",
   "updatedAt": "2026-12-23T14:52:00+07:00",
   "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "theory": {
+    "slug": "ly-thuyet-bai-3-giai-bai-toan-bang-cach-lap-he-phuong-trinh",
+    "title": "Lý thuyết Bài 3: Giải bài toán bằng cách lập hệ phương trình — Toán 9 Kết nối tri thức",
+    "summary": "Quy trình 3 bước giải bài toán bằng cách lập hệ phương trình cùng các dạng toán trọng tâm hay gặp trong đề kiểm tra học kỳ & thi vào 10.",
+    "blocks": [
+      {
+        "heading": "1. Quy trình 3 bước giải bài toán bằng cách lập hệ phương trình",
+        "subHeading": "Trình bày chuẩn điểm tối đa SGK Kết nối tri thức",
+        "boxTitle": "3 Bước bắt buộc",
+        "boxContent": [
+          "1. **Bước 1 (Lập hệ phương trình):** Chọn hai ẩn biểu thị hai đại lượng chưa biết và đặt **điều kiện thích hợp** (kèm đơn vị) cho ẩn. Biểu diễn các đại lượng chưa biết khác theo ẩn và các đại lượng đã biết. Lập hai phương trình biểu thị mối quan hệ giữa các đại lượng.",
+          "2. **Bước 2 (Giải hệ phương trình):** Giải hệ hai phương trình bậc nhất hai ẩn vừa lập bằng phương pháp thế, cộng đại số hoặc đặt ẩn phụ.",
+          "3. **Bước 3 (Trả lời):** Kiểm tra xem nghiệm tìm được có **thỏa mãn điều kiện** của ẩn hay không, rồi kết luận đúng câu hỏi của đề bài."
+        ],
+        "note": "Lỗi mất điểm phổ biến nhất khi đi thi là **quên đặt điều kiện cho ẩn** (VD: chữ số hàng chục $x \\in \\mathbb{N}, 1 \\le x \\le 9$; số người/số sản phẩm $x \\in \\mathbb{N}^*$; thời gian làm một mình lớn hơn thời gian làm chung) hoặc quên đối chiếu điều kiện trước khi kết luận."
+      },
+      {
+        "heading": "2. Bốn dạng bài toán thực tế trọng tâm",
+        "subHeading": "Công thức nhanh cần nhớ",
+        "boxTitle": "Bảng tóm tắt nhanh",
+        "boxContent": [
+          "- **Dạng tìm số tự nhiên có hai chữ số:** Số $\\overline{xy} = 10x + y$ ($1 \\le x \\le 9, 0 \\le y \\le 9$); đổi chỗ hai chữ số được $10y + x$.",
+          "- **Dạng năng suất / phần trăm tăng giảm:** Tăng $a\\%$ thì lượng mới là $(1 + \\dfrac{a}{100})x$; giảm $a\\%$ thì lượng mới là $(1 - \\dfrac{a}{100})x$.",
+          "- **Dạng làm chung công việc:** Nếu làm một mình hết $x$ giờ thì trong $1$ giờ làm được $\\dfrac{1}{x}$ công việc.",
+          "- **Dạng chuyển động:** $s = v \\cdot t$; đi xuôi dòng $v_{\\text{xuôi}} = v_{\\text{thực}} + v_{\\text{nước}}$, ngược dòng $v_{\\text{ngược}} = v_{\\text{thực}} - v_{\\text{nước}}$."
+        ],
+        "example": [
+          "Hai đơn vị thu hoạch năm ngoái $3\\,600$ tấn thóc; năm nay vượt mức lần lượt $15\\%$ và $12\\%$ nên tăng thêm $450$ tấn. Ta lập ngay hệ: $x + y = 3\\,600$ và $0{,}15x + 0{,}12y = 450$, giải ra $x = 600$ tấn và $y = 3\\,000$ tấn."
+        ]
+      }
+    ]
+  },
   "quickQuizzes": [
     {
       "question": "Tìm số tự nhiên có hai chữ số biết tổng hai chữ số bằng $12$ và khi đổi chỗ hai chữ số thì được số mới lớn hơn số cũ $36$ đơn vị:",

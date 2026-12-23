@@ -41,6 +41,22 @@ export interface SgkQuickQuiz {
   explanation: string;
 }
 
+export interface SgkTheoryBlock {
+  heading: string;
+  subHeading?: string;
+  boxTitle?: string;
+  boxContent: string[];
+  example?: string[];
+  note?: string;
+}
+
+export interface SgkLessonTheory {
+  slug: string;
+  title: string;
+  summary: string;
+  blocks: SgkTheoryBlock[];
+}
+
 export interface SgkExerciseItem {
   slug: string;
   kind: SgkItemKind;
@@ -67,8 +83,18 @@ export interface SgkLessonFile {
   summary: string;
   updatedAt: string;
   relatedExamSlug?: string;
+  theory?: SgkLessonTheory;
   quickQuizzes?: SgkQuickQuiz[];
   items: SgkExerciseItem[];
+}
+
+export interface ResolvedSgkTheoryContext {
+  book: SgkBookManifest;
+  lesson: SgkLessonFile;
+  chapter: SgkBookChapter | null;
+  theory: SgkLessonTheory;
+  prevLesson: SgkBookLessonRef | null;
+  nextLesson: SgkBookLessonRef | null;
 }
 
 export interface ResolvedSgkItemContext {
@@ -240,17 +266,48 @@ export function resolveSgkItem(
   return null;
 }
 
-/** Tập hợp toàn bộ slug hợp lệ (cả Bài học Tầng 2 lẫn từng Bài tập Tầng 3) cho generateStaticParams & sitemap. */
+/** Phân giải slug ở Tầng 3 (Trang Lý thuyết của Bài học). */
+export function resolveSgkTheory(
+  bookSlug: string,
+  theorySlug: string
+): ResolvedSgkTheoryContext | null {
+  const book = getSgkBookBySlug(bookSlug);
+  if (!book) return null;
+
+  const lessons = getSgkLessonsForBook(bookSlug);
+  for (const lesson of lessons) {
+    if (lesson.theory && lesson.theory.slug === theorySlug) {
+      const flat = getFlatLessonRefs(book);
+      const lessonIdx = flat.findIndex((ref) => ref.slug === lesson.lessonSlug);
+      const chapter =
+        book.chapters.find((ch) => ch.id === lesson.chapterId) ?? null;
+      return {
+        book,
+        lesson,
+        chapter,
+        theory: lesson.theory,
+        prevLesson: lessonIdx > 0 ? (flat[lessonIdx - 1] ?? null) : null,
+        nextLesson:
+          lessonIdx !== -1 && lessonIdx < flat.length - 1
+            ? (flat[lessonIdx + 1] ?? null)
+            : null,
+      };
+    }
+  }
+  return null;
+}
+
+/** Tập hợp toàn bộ slug hợp lệ (Bài học Tầng 2, Lý thuyết & từng Bài tập Tầng 3) cho generateStaticParams & sitemap. */
 export function getAllSgkSubPaths(): Array<{
   bookSlug: string;
   slug: string;
-  kind: "lesson" | "item";
+  kind: "lesson" | "theory" | "item";
   updatedAt: string;
 }> {
   const result: Array<{
     bookSlug: string;
     slug: string;
-    kind: "lesson" | "item";
+    kind: "lesson" | "theory" | "item";
     updatedAt: string;
   }> = [];
 
@@ -269,8 +326,16 @@ export function getAllSgkSubPaths(): Array<{
       });
     }
 
-    // Tầng 3: từng câu hỏi / hoạt động / luyện tập trong các bài đã biên soạn
+    // Tầng 3: Lý thuyết + từng câu hỏi / hoạt động / luyện tập trong các bài đã biên soạn
     for (const lesson of lessons) {
+      if (lesson.theory?.slug) {
+        result.push({
+          bookSlug: book.slug,
+          slug: lesson.theory.slug,
+          kind: "theory",
+          updatedAt: lesson.updatedAt,
+        });
+      }
       for (const item of lesson.items) {
         result.push({
           bookSlug: book.slug,

@@ -8,6 +8,41 @@
   "summary": "Lời giải chi tiết trọn bộ Mở đầu, Luyện tập 1–5, Thực hành máy tính cầm tay và Bài tập 1.6–1.9 (trang 11–16 SGK Toán 9 Tập 1 Kết nối tri thức) bằng phương pháp thế, cộng đại số và máy tính huy-990 PRO.",
   "updatedAt": "2026-12-23T14:40:00+07:00",
   "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "theory": {
+    "slug": "ly-thuyet-bai-2-giai-he-hai-phuong-trinh-bac-nhat-hai-an",
+    "title": "Lý thuyết Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn — Toán 9 Kết nối tri thức",
+    "summary": "1. Quy tắc giải hệ phương trình bằng phương pháp thế — 2. Quy tắc giải bằng phương pháp cộng đại số — 3. Nhận biết hệ vô nghiệm, vô số nghiệm và cách bấm máy tính.",
+    "blocks": [
+      {
+        "heading": "1. Giải hệ phương trình bằng phương pháp thế",
+        "subHeading": "Quy tắc thế (2 bước chuẩn SGK)",
+        "boxTitle": "Các bước thực hiện",
+        "boxContent": [
+          "1. **Bước 1:** Từ một phương trình của hệ, biểu diễn một ẩn theo ẩn kia rồi thế vào phương trình còn lại để được một phương trình mới chỉ còn một ẩn.",
+          "2. **Bước 2:** Giải phương trình một ẩn vừa thu được rồi suy ra nghiệm của hệ đã cho."
+        ],
+        "example": [
+          "Giải hệ $\\begin{cases} x - 3y = 2 \\\\ -2x + 5y = 1. \\end{cases}$",
+          "Rút $x = 2 + 3y$ từ phương trình đầu, thế vào phương trình hai: $-2(2 + 3y) + 5y = 1 \\Rightarrow -y = 5 \\Rightarrow y = -5$, suy ra $x = -13$. Nghiệm duy nhất là $(-13; -5)$."
+        ],
+        "note": "Nếu phương trình một ẩn thu được có dạng $0x = b$ với $b \\neq 0$ thì hệ **vô nghiệm**; nếu có dạng $0x = 0$ thì hệ có **vô số nghiệm**."
+      },
+      {
+        "heading": "2. Giải hệ phương trình bằng phương pháp cộng đại số",
+        "subHeading": "Quy tắc cộng đại số",
+        "boxTitle": "Các bước thực hiện",
+        "boxContent": [
+          "1. **Bước 1:** Nếu hệ số của cùng một ẩn trong hai phương trình bằng nhau hoặc đối nhau thì cộng (hoặc trừ) từng vế hai phương trình để khử ẩn đó. Nếu chưa bằng nhau/đối nhau, nhân hai vế của mỗi phương trình với một số thích hợp (khác $0$) sao cho hệ số của một ẩn bằng nhau hoặc đối nhau.",
+          "2. **Bước 2:** Giải phương trình một ẩn thu được, sau đó thế vào một trong hai phương trình ban đầu để tìm ẩn còn lại."
+        ],
+        "example": [
+          "Giải hệ $\\begin{cases} 3x + 2y = 6 \\\\ 2x - 2y = 14. \\end{cases}$",
+          "Hệ số của $y$ đối nhau ($2$ và $-2$), cộng từng vế hai phương trình: $5x = 20 \\Rightarrow x = 4$. Thay vào phương trình đầu tìm được $y = -3$. Nghiệm là $(4; -3)$."
+        ],
+        "note": "Ưu tiên chọn **phương pháp thế** khi có ẩn hệ số bằng $1$ hoặc $-1$, và chọn **phương pháp cộng đại số** khi hệ số đối nhau/bằng nhau hoặc cả hai phương trình có hệ số lớn."
+      }
+    ]
+  },
   "quickQuizzes": [
     {
       "question": "Nghiệm của hệ phương trình $\\begin{cases} 3x + 2y = 6 \\\\ 2x - 2y = 14 \\end{cases}$ là cặp số nào?",

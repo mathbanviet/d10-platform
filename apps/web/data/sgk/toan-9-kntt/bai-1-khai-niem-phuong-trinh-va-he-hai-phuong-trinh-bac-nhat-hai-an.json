@@ -8,6 +8,44 @@
   "summary": "Lời giải chi tiết toàn bộ Mở đầu, Hoạt động, Luyện tập 1–3, Vận dụng và Bài tập 1.1–1.5 (trang 5–10 SGK Toán 9 Tập 1 Kết nối tri thức), kèm trắc nghiệm nhanh và hướng dẫn bấm máy huy-990 PRO.",
   "updatedAt": "2026-12-23T14:25:00+07:00",
   "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "theory": {
+    "slug": "ly-thuyet-bai-1-khai-niem-phuong-trinh-va-he-hai-phuong-trinh-bac-nhat-hai-an",
+    "title": "Lý thuyết Bài 1: Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn — Toán 9 Kết nối tri thức",
+    "summary": "1. Khái niệm phương trình bậc nhất hai ẩn, nghiệm và biểu diễn hình học tập nghiệm — 2. Khái niệm hệ hai phương trình bậc nhất hai ẩn và nghiệm chung.",
+    "blocks": [
+      {
+        "heading": "1. Phương trình bậc nhất hai ẩn",
+        "subHeading": "Khái niệm phương trình bậc nhất hai ẩn và nghiệm",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "- **Phương trình bậc nhất hai ẩn** $x$ và $y$ là hệ thức dạng $ax + by = c$, trong đó $a, b, c$ là các số đã biết ($a \\neq 0$ hoặc $b \\neq 0$).",
+          "- Nếu giá trị của vế trái tại $x = x_0$ và $y = y_0$ bằng vế phải (tức là $ax_0 + by_0 = c$) thì cặp số $(x_0; y_0)$ được gọi là một **nghiệm** của phương trình $ax + by = c$.",
+          "- Trong mặt phẳng tọa độ $Oxy$, mỗi nghiệm $(x_0; y_0)$ của phương trình $ax + by = c$ được biểu diễn bởi điểm có tọa độ $(x_0; y_0)$. Tập hợp tất cả các nghiệm của phương trình bậc nhất hai ẩn luôn được biểu diễn bởi một **đường thẳng**."
+        ],
+        "example": [
+          "Xét phương trình bậc nhất hai ẩn $2x - y = 3$ (có $a = 2, b = -1, c = 3$).",
+          "- Cặp số $(2; 1)$ là một nghiệm vì $2 \\cdot 2 - 1 = 3$.",
+          "- Rút $y = 2x - 3$: công thức nghiệm tổng quát là $(x; 2x - 3)$ với $x \\in \\mathbb{R}$, biểu diễn hình học là đường thẳng $y = 2x - 3$."
+        ],
+        "note": "Phương trình $0x + 0y = c$ **không phải** là phương trình bậc nhất hai ẩn vì cả $a$ và $b$ đều bằng $0$. Ngoài ra, phương trình $0x + by = c$ ($b \\neq 0$) biểu diễn đường thẳng song song trục hoành $Ox$, còn $ax + 0y = c$ ($a \\neq 0$) biểu diễn đường thẳng song song trục tung $Oy$."
+      },
+      {
+        "heading": "2. Hệ hai phương trình bậc nhất hai ẩn",
+        "subHeading": "Khái niệm hệ phương trình và nghiệm của hệ",
+        "boxTitle": "Định nghĩa",
+        "boxContent": [
+          "- Một cặp gồm hai phương trình bậc nhất hai ẩn $ax + by = c$ và $a'x + b'y = c'$ được gọi là một **hệ hai phương trình bậc nhất hai ẩn**, ký hiệu:",
+          "$$\\begin{cases} ax + by = c \\\\[4pt] a'x + b'y = c'. \\end{cases}$$",
+          "- Mỗi cặp số $(x_0; y_0)$ được gọi là một **nghiệm của hệ phương trình** nếu nó đồng thời là nghiệm của cả hai phương trình trong hệ."
+        ],
+        "example": [
+          "Xét hệ phương trình $\\begin{cases} x - 2y = 4 \\\\ 4x + 3y = 5. \\end{cases}$",
+          "Thay $x = 2, y = -1$ vào cả hai phương trình: $2 - 2(-1) = 4$ và $4(2) + 3(-1) = 5$ (đều đúng). Vậy $(2; -1)$ là một nghiệm của hệ."
+        ],
+        "note": "Để kiểm tra một cặp số có là nghiệm của hệ hay không, bắt buộc phải thay vào **cả hai** phương trình. Nếu chỉ thỏa mãn phương trình thứ nhất mà sai ở phương trình thứ hai thì **không phải** nghiệm của hệ."
+      }
+    ]
+  },
   "quickQuizzes": [
     {
       "question": "Phương trình nào sau đây là phương trình bậc nhất hai ẩn?",

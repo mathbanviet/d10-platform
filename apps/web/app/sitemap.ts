@@ -54,7 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${SITE_BASE_URL}/giai-sgk/${sub.bookSlug}/${sub.slug}`,
     lastModified: new Date(sub.updatedAt),
     changeFrequency: "weekly",
-    priority: sub.kind === "item" ? 0.9 : 0.88,
+    priority: sub.kind === "theory" ? 0.92 : sub.kind === "item" ? 0.9 : 0.88,
   }));
 
   return [...corePages, ...sgkBookPages, ...sgkSubPages, ...postPages, ...knowledgePages];
