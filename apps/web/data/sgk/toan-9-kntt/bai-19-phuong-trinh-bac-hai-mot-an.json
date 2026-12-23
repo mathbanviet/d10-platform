@@ -1,0 +1,180 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-19-phuong-trinh-bac-hai-mot-an",
+  "chapterId": "chuong-6",
+  "volume": 2,
+  "title": "Bài 19: Phương trình bậc hai một ẩn",
+  "seoTitle": "Giải Toán 9 Bài 19: Phương trình bậc hai một ẩn (đủ 6.8 – 6.15 trang 16, 17 Tập 2) - Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm và lời giải chi tiết trọn bộ 8 bài tập Bài 19 SGK Toán 9 Tập 2 Kết nối tri thức (Bài 6.8 đến Bài 6.15 trang 16, 17): công thức nghiệm Δ, Δ', giải bằng MTCT và ứng dụng thực tế.",
+  "updatedAt": "2026-12-23T16:45:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "theory": {
+    "slug": "ly-thuyet-bai-19-phuong-trinh-bac-hai-mot-an",
+    "title": "Lý thuyết Bài 19: Phương trình bậc hai một ẩn — Toán 9 Kết nối tri thức",
+    "summary": "1. Định nghĩa phương trình bậc hai một ẩn ax² + bx + c = 0 (a ≠ 0) — 2. Công thức nghiệm theo biệt thức Δ = b² - 4ac và công thức nghiệm thu gọn Δ' = b'² - ac.",
+    "blocks": [
+      {
+        "heading": "1. Định nghĩa phương trình bậc hai một ẩn",
+        "subHeading": "Dạng chuẩn và hệ số a, b, c",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "**Phương trình bậc hai một ẩn** là phương trình có dạng $ax^2 + bx + c = 0$, trong đó $x$ là ẩn và $a, b, c$ là những số cho trước gọi là hệ số, với **$a \\neq 0$**."
+        ]
+      },
+      {
+        "heading": "2. Công thức nghiệm của phương trình bậc hai",
+        "subHeading": "Biệt thức Δ = b² - 4ac (và Δ' = b'² - ac khi b = 2b')",
+        "boxTitle": "Công thức bắt buộc nhớ",
+        "boxContent": [
+          "Xét phương trình $ax^2 + bx + c = 0$ ($a \\neq 0$) với $\\Delta = b^2 - 4ac$:",
+          "- Nếu **$\\Delta > 0$**: phương trình có **hai nghiệm phân biệt**: $x_1 = \\dfrac{-b + \\sqrt{\\Delta}}{2a}$, $x_2 = \\dfrac{-b - \\sqrt{\\Delta}}{2a}$.",
+          "- Nếu **$\\Delta = 0$**: phương trình có **nghiệm kép**: $x_1 = x_2 = -\\dfrac{b}{2a}$.",
+          "- Nếu **$\\Delta < 0$**: phương trình **vô nghiệm**."
+        ],
+        "note": "Khi $b = 2b'$ (b là số chẵn), nên dùng công thức nghiệm thu gọn $\\Delta' = b'^2 - ac$: khi $\\Delta' > 0$ thì $x_{1,2} = \\dfrac{-b' \\pm \\sqrt{\\Delta'}}{a}$ giúp tính nhanh và gọn hơn nhiều."
+      }
+    ]
+  },
+  "quickQuizzes": [
+    {
+      "question": "Số nghiệm của phương trình $9x^2 + 42x + 49 = 0$ là:",
+      "options": [
+        "Vô nghiệm",
+        "Nghiệm kép $x_1 = x_2 = -\\dfrac{7}{3}$",
+        "Hai nghiệm phân biệt",
+        "Nghiệm kép $x_1 = x_2 = \\dfrac{7}{3}$"
+      ],
+      "correctIndex": 1,
+      "explanation": "$\\Delta = 42^2 - 4 \\cdot 9 \\cdot 49 = 1\\,764 - 1\\,764 = 0$, phương trình có nghiệm kép $x = -\\dfrac{42}{18} = -\\dfrac{7}{3}$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-6-8-trang-16-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.8 trang 16 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 16,
+      "excerpt": "Đưa về dạng ax² + bx + c = 0 và xác định a, b, c: a) 3x² + 2x - 1 = x² - x; b) (2x + 1)² = x² + 1.",
+      "prompt": "Đưa các phương trình sau về dạng $ax^2 + bx + c = 0$ và xác định các hệ số $a, b, c$ của phương trình đó:\na) $3x^2 + 2x - 1 = x^2 - x$;\nb) $(2x + 1)^2 = x^2 + 1$.",
+      "hint": "Chuyển tất cả hạng tử sang vế trái và thu gọn các đơn thức đồng dạng.",
+      "solution": [
+        "- **a)** $3x^2 + 2x - 1 = x^2 - x \\Rightarrow 2x^2 + 3x - 1 = 0$. Hệ số: **$a = 2,\\, b = 3,\\, c = -1$**.",
+        "- **b)** $(2x + 1)^2 = x^2 + 1 \\Rightarrow 4x^2 + 4x + 1 - x^2 - 1 = 0 \\Rightarrow 3x^2 + 4x = 0$. Hệ số: **$a = 3,\\, b = 4,\\, c = 0$**."
+      ]
+    },
+    {
+      "slug": "bai-6-9-trang-16-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.9 trang 16 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 16,
+      "excerpt": "Giải các phương trình khuyết: a) 2x² + (1/3)x = 0; b) (3x + 2)² = 5.",
+      "prompt": "Giải các phương trình sau:\na) $2x^2 + \\dfrac{1}{3}x = 0$;\nb) $(3x + 2)^2 = 5$.",
+      "hint": "Câu a đặt nhân tử chung $x$; câu b lấy căn bậc hai hai vế: $3x + 2 = \\pm\\sqrt{5}$.",
+      "solution": [
+        "#### a) $\\boldsymbol{2x^2 + \\dfrac{1}{3}x = 0}$",
+        "Đặt $x$ làm nhân tử chung: $x\\left(2x + \\dfrac{1}{3}\\right) = 0 \\Rightarrow x = 0$ hoặc $x = -\\dfrac{1}{6}$.",
+        "#### b) $\\boldsymbol{(3x + 2)^2 = 5}$",
+        "Suy ra $3x + 2 = \\sqrt{5}$ hoặc $3x + 2 = -\\sqrt{5}$, do đó **$x_1 = \\dfrac{-2 + \\sqrt{5}}{3}$** và **$x_2 = \\dfrac{-2 - \\sqrt{5}}{3}$**."
+      ]
+    },
+    {
+      "slug": "bai-6-10-trang-16-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.10 trang 16 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 16,
+      "excerpt": "Không giải phương trình, xác định a, b, c, tính Δ và số nghiệm: a) 11x² + 13x - 1 = 0; b) 9x² + 42x + 49 = 0; c) x² - 2x + 3 = 0.",
+      "prompt": "Không cần giải phương trình, hãy xác định các hệ số $a, b, c$, tính biệt thức $\\Delta$ và xác định số nghiệm của mỗi phương trình sau:\na) $11x^2 + 13x - 1 = 0$;\nb) $9x^2 + 42x + 49 = 0$;\nc) $x^2 - 2x + 3 = 0$.",
+      "hint": "Tính $\\Delta = b^2 - 4ac$ rồi xét dấu của $\\Delta$.",
+      "solution": [
+        "- **a)** $a = 11, b = 13, c = -1$; $\\Delta = 13^2 - 4 \\cdot 11 \\cdot (-1) = 169 + 44 = 213 > 0 \\Rightarrow$ phương trình có **hai nghiệm phân biệt**.",
+        "- **b)** $a = 9, b = 42, c = 49$; $\\Delta = 42^2 - 4 \\cdot 9 \\cdot 49 = 1\\,764 - 1\\,764 = 0 \\Rightarrow$ phương trình có **nghiệm kép**.",
+        "- **c)** $a = 1, b = -2, c = 3$; $\\Delta = (-2)^2 - 4 \\cdot 1 \\cdot 3 = 4 - 12 = -8 < 0 \\Rightarrow$ phương trình **vô nghiệm**."
+      ]
+    },
+    {
+      "slug": "bai-6-11-trang-17-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.11 trang 17 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 17,
+      "excerpt": "Giải các phương trình bậc hai: a) x² - 2√5 x + 2 = 0; b) 4x² + 28x + 49 = 0; c) 3x² - 3√2 x + 1 = 0.",
+      "prompt": "Dùng công thức nghiệm của phương trình bậc hai để giải các phương trình sau:\na) $x^2 - 2\\sqrt{5}x + 2 = 0$;\nb) $4x^2 + 28x + 49 = 0$;\nc) $3x^2 - 3\\sqrt{2}x + 1 = 0$.",
+      "hint": "Câu a, b dùng $\\Delta'$ rất gọn; câu c tính $\\Delta = b^2 - 4ac$.",
+      "solution": [
+        "- **a)** $\\Delta' = (-\\sqrt{5})^2 - 1 \\cdot 2 = 3 > 0 \\Rightarrow$ phương trình có hai nghiệm phân biệt **$x_1 = \\sqrt{5} + \\sqrt{3}$** và **$x_2 = \\sqrt{5} - \\sqrt{3}$**.",
+        "- **b)** $\\Delta' = 14^2 - 4 \\cdot 49 = 196 - 196 = 0 \\Rightarrow$ phương trình có nghiệm kép **$x_1 = x_2 = -\\dfrac{14}{4} = -\\dfrac{7}{2}$**.",
+        "- **c)** $\\Delta = (-3\\sqrt{2})^2 - 4 \\cdot 3 \\cdot 1 = 18 - 12 = 6 > 0 \\Rightarrow$ phương trình có hai nghiệm phân biệt **$x_1 = \\dfrac{3\\sqrt{2} + \\sqrt{6}}{6}$** và **$x_2 = \\dfrac{3\\sqrt{2} - \\sqrt{6}}{6}$**."
+      ]
+    },
+    {
+      "slug": "bai-6-12-trang-17-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.12 trang 17 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 17,
+      "excerpt": "Dùng MTCT tìm nghiệm: a) 0,1x² + 2,5x - 0,2 = 0; b) 0,01x² - 0,05x + 0,0625 = 0; c) 1,2x² + 0,75x + 2,5 = 0.",
+      "prompt": "Sử dụng máy tính cầm tay, tìm nghiệm của các phương trình sau:\na) $0{,}1x^2 + 2{,}5x - 0{,}2 = 0$;\nb) $0{,}01x^2 - 0{,}05x + 0{,}0625 = 0$;\nc) $1{,}2x^2 + 0{,}75x + 2{,}5 = 0$.",
+      "hint": "Mở máy tính **huy-990 PRO** → chế độ Phương trình bậc 2 để nhập trực tiếp hệ số $a, b, c$.",
+      "solution": [
+        "- **a)** Phương trình có hai nghiệm phân biệt: **$x_1 = \\dfrac{-25 + \\sqrt{633}}{2} \\approx 0{,}08$** và **$x_2 = \\dfrac{-25 - \\sqrt{633}}{2} \\approx -25{,}08$**.",
+        "- **b)** Phương trình có nghiệm kép: **$x_1 = x_2 = 2{,}5$** (vì $(0{,}1x - 0{,}25)^2 = 0$).",
+        "- **c)** Máy báo nghiệm phức (vì $\\Delta = -11{,}4375 < 0$) $\\Rightarrow$ phương trình **vô nghiệm**."
+      ]
+    },
+    {
+      "slug": "bai-6-13-trang-17-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.13 trang 17 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 17,
+      "excerpt": "Vật được phóng thẳng đứng lên trên với tốc độ ban đầu 19,6 m/s có độ cao h = 19,6t - 4,9t². Sau bao lâu vật rơi trở lại mặt đất?",
+      "prompt": "Từ mặt đất, một vật được phóng thẳng đứng lên trên với tốc độ ban đầu $v_0 = 19{,}6\\text{ m/s}$. Bỏ qua sức cản của không khí, độ cao $h$ (mét) của vật sau $t$ giây được cho bởi công thức $h = 19{,}6t - 4{,}9t^2$. Hỏi sau bao lâu thì vật rơi trở lại mặt đất?",
+      "hint": "Khi vật ở mặt đất thì $h = 0$, giải phương trình $19{,}6t - 4{,}9t^2 = 0$ với $t > 0$.",
+      "solution": [
+        "Khi vật rơi trở lại mặt đất thì $h = 0$, ta có phương trình:",
+        "$$19{,}6t - 4{,}9t^2 = 0 \\Rightarrow 4{,}9t(4 - t) = 0 \\Rightarrow t = 0 \\text{ (lúc phóng) hoặc } t = 4.$$",
+        "Vậy sau **$4$ giây** thì vật rơi trở lại mặt đất."
+      ]
+    },
+    {
+      "slug": "bai-6-14-trang-17-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.14 trang 17 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 17,
+      "excerpt": "So sánh diện tích hai màn hình ti vi 37 inch: ti vi truyền thống tỉ lệ 4:3 và ti vi màn hình rộng tỉ lệ 16:9.",
+      "prompt": "Có hai loại màn hình ti vi có cùng kích cỡ đường chéo $37\\text{ in}$: ti vi truyền thống có tỉ lệ chiều rộng và chiều cao là $4 : 3$, còn ti vi màn hình rộng có tỉ lệ chiều rộng và chiều cao là $16 : 9$. Hỏi loại ti vi nào có diện tích màn hình lớn hơn?",
+      "hint": "Gọi kích thước màn hình 4:3 là $4k, 3k$ và màn hình 16:9 là $16m, 9m$, dùng định lí Pythagore tính $k^2, m^2$ rồi so sánh diện tích $12k^2$ và $144m^2$.",
+      "solution": [
+        "- **Ti vi truyền thống (tỉ lệ $4:3$):** Gọi hai cạnh là $4k$ và $3k$ ($k > 0$). Theo định lí Pythagore:",
+        "$$(4k)^2 + (3k)^2 = 37^2 \\Rightarrow 25k^2 = 1\\,369 \\Rightarrow k^2 = 54{,}76.$$",
+        "Diện tích màn hình là $S_1 = 4k \\cdot 3k = 12k^2 = 12 \\cdot 54{,}76 = 657{,}12\\text{ (in}^2\\text{)}$.",
+        "- **Ti vi màn hình rộng (tỉ lệ $16:9$):** Gọi hai cạnh là $16m$ và $9m$ ($m > 0$). Theo định lí Pythagore:",
+        "$$(16m)^2 + (9m)^2 = 37^2 \\Rightarrow 337m^2 = 1\\,369 \\Rightarrow m^2 = \\dfrac{1\\,369}{337}.$$",
+        "Diện tích màn hình là $S_2 = 16m \\cdot 9m = 144m^2 = \\dfrac{144 \\cdot 1\\,369}{337} \\approx 584{,}97\\text{ (in}^2\\text{)}$.",
+        "Vì $657{,}12 > 584{,}97$ nên **ti vi truyền thống (tỉ lệ $4:3$) có diện tích màn hình lớn hơn**."
+      ]
+    },
+    {
+      "slug": "bai-6-15-trang-17-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.15 trang 17 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 17,
+      "excerpt": "Mảnh đất hình chữ nhật diện tích 280 m², chiều dài hơn chiều rộng 6 m. Tính chiều dài và chiều rộng mảnh đất.",
+      "prompt": "Một mảnh đất hình chữ nhật có diện tích là $280\\text{ m}^2$. Biết rằng chiều dài hơn chiều rộng $6\\text{ m}$, hãy tính chiều dài và chiều rộng của mảnh đất đó.",
+      "hint": "Gọi chiều rộng là $x$ ($x > 0$), chiều dài là $x + 6$, lập phương trình $x(x + 6) = 280$.",
+      "solution": [
+        "Gọi $x$ (m) là chiều rộng của mảnh đất ($x > 0$), khi đó chiều dài là $x + 6$ (m).",
+        "Theo đề bài ta có phương trình:",
+        "$$x(x + 6) = 280 \\Rightarrow x^2 + 6x - 280 = 0.$$",
+        "Ta có $\\Delta' = 3^2 - 1 \\cdot (-280) = 9 + 280 = 289 > 0$, $\\sqrt{\\Delta'} = 17$.",
+        "Phương trình có hai nghiệm: $x_1 = -3 + 17 = 14$ (thỏa mãn $x > 0$) và $x_2 = -3 - 17 = -20$ (loại).",
+        "Vậy mảnh đất có **chiều rộng là $14\\text{ m}$** và **chiều dài là $14 + 6 = 20\\text{ m}$**."
+      ]
+    }
+  ]
+}

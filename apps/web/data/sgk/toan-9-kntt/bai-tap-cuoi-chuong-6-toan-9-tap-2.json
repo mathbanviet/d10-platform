@@ -1,0 +1,258 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-tap-cuoi-chuong-6-toan-9-tap-2",
+  "chapterId": "chuong-6",
+  "volume": 2,
+  "title": "Bài tập cuối chương 6",
+  "seoTitle": "Giải Toán 9 Bài tập cuối chương 6 Tập 2 (đủ 6.39 – 6.52 trang 30, 31) - Kết nối tri thức",
+  "summary": "Lời giải chi tiết trọn bộ 14 bài tập cuối chương 6 SGK Toán 9 Tập 2 Kết nối tri thức (Trắc nghiệm 6.39 – 6.44 và Tự luận 6.45 – 6.52 trang 30, 31): hàm số y = ax², phương trình bậc hai, định lí Viète và giải bài toán thực tế.",
+  "updatedAt": "2026-12-23T17:15:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "items": [
+    {
+      "slug": "bai-6-39-trang-30-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.39 trang 30 Toán 9 Tập 2",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 30,
+      "excerpt": "Điểm nào sau đây thuộc đồ thị của hàm số y = (1/2)x²?",
+      "prompt": "Điểm nào sau đây thuộc đồ thị của hàm số $y = \\dfrac{1}{2}x^2$?\nA. $(1; 2)$.\nB. $(2; 1)$.\nC. $(-1; 2)$.\nD. $\\left(1; \\dfrac{1}{2}\\right)$.",
+      "hint": "Thay hoành độ $x$ của từng điểm vào $y = \\dfrac{1}{2}x^2$ để kiểm tra tung độ.",
+      "solution": [
+        "**Đáp án đúng: D.**",
+        "Thay $x = 1$ vào $y = \\dfrac{1}{2}x^2$, ta được $y = \\dfrac{1}{2} \\cdot 1^2 = \\dfrac{1}{2}$. Do đó điểm $\\left(1; \\dfrac{1}{2}\\right)$ thuộc đồ thị hàm số."
+      ]
+    },
+    {
+      "slug": "bai-6-40-trang-30-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.40 trang 30 Toán 9 Tập 2",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 30,
+      "excerpt": "Hình 6.11 là hai đường parabol y = ax² và y = bx² trong mặt phẳng tọa độ Oxy. Khẳng định nào sau đây là đúng?",
+      "prompt": "Hình 6.11 là hai đường parabol $y = ax^2$ (nằm phía trên trục $Ox$) và $y = bx^2$ (nằm phía dưới trục $Ox$) trong mặt phẳng tọa độ $Oxy$. Khẳng định nào sau đây là đúng?\nA. $a < 0 < b$.\nB. $a < b < 0$.\nC. $a > b > 0$.\nD. $a > 0 > b$.",
+      "hint": "Đồ thị $y = kx^2$ nằm phía trên $Ox$ khi $k > 0$ và nằm phía dưới $Ox$ khi $k < 0$.",
+      "solution": [
+        "**Đáp án đúng: D.**",
+        "Từ Hình 6.11: parabol $y = ax^2$ nằm phía trên trục hoành $Ox$ nên $a > 0$; parabol $y = bx^2$ nằm phía dưới trục hoành $Ox$ nên $b < 0$. Suy ra $a > 0 > b$."
+      ]
+    },
+    {
+      "slug": "bai-6-41-trang-30-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.41 trang 30 Toán 9 Tập 2",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 30,
+      "excerpt": "Các nghiệm của phương trình x² + 7x + 12 = 0 là:",
+      "prompt": "Các nghiệm của phương trình $x^2 + 7x + 12 = 0$ là:\nA. $x_1 = 3;\\; x_2 = 4$.\nB. $x_1 = -3;\\; x_2 = -4$.\nC. $x_1 = 3;\\; x_2 = -4$.\nD. $x_1 = -3;\\; x_2 = 4$.",
+      "hint": "Tính $\\Delta = 7^2 - 4 \\cdot 12 = 1$ hoặc phân tích $(x + 3)(x + 4) = 0$.",
+      "solution": [
+        "**Đáp án đúng: B.**",
+        "Ta có $x^2 + 7x + 12 = (x + 3)(x + 4) = 0 \\Rightarrow x_1 = -3;\\; x_2 = -4$."
+      ]
+    },
+    {
+      "slug": "bai-6-42-trang-30-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.42 trang 30 Toán 9 Tập 2",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 30,
+      "excerpt": "Phương trình bậc hai có hai nghiệm x₁ = 13 và x₂ = 25 là:",
+      "prompt": "Phương trình bậc hai có hai nghiệm $x_1 = 13$ và $x_2 = 25$ là:\nA. $x^2 - 13x + 25 = 0$.\nB. $x^2 - 25x + 13 = 0$.\nC. $x^2 - 38x + 325 = 0$.\nD. $x^2 + 38x + 325 = 0$.",
+      "hint": "Hai số có tổng $S = x_1 + x_2$ và tích $P = x_1x_2$ là nghiệm của phương trình $x^2 - Sx + P = 0$.",
+      "solution": [
+        "**Đáp án đúng: C.**",
+        "Tổng hai nghiệm: $S = 13 + 25 = 38$. Tích hai nghiệm: $P = 13 \\cdot 25 = 325$.",
+        "Phương trình bậc hai cần tìm là $x^2 - 38x + 325 = 0$."
+      ]
+    },
+    {
+      "slug": "bai-6-43-trang-30-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.43 trang 30 Toán 9 Tập 2",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 30,
+      "excerpt": "Gọi x₁, x₂ là hai nghiệm của phương trình x² - 5x + 6 = 0. Giá trị biểu thức A = x₁² + x₂² là:",
+      "prompt": "Gọi $x_1, x_2$ là hai nghiệm của phương trình $x^2 - 5x + 6 = 0$. Khi đó, giá trị của biểu thức $A = x_1^2 + x_2^2$ là:\nA. $13$.\nB. $19$.\nC. $25$.\nD. $5$.",
+      "hint": "Theo định lí Viète: $x_1 + x_2 = 5$, $x_1x_2 = 6$, rồi dùng $x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2$.",
+      "solution": [
+        "**Đáp án đúng: A.**",
+        "Theo định lí Viète: $x_1 + x_2 = 5$ và $x_1x_2 = 6$.",
+        "Do đó $A = x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2 = 5^2 - 2 \\cdot 6 = 25 - 12 = 13$."
+      ]
+    },
+    {
+      "slug": "bai-6-44-trang-30-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.44 trang 30 Toán 9 Tập 2",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 30,
+      "excerpt": "Chiều dài và chiều rộng của hình chữ nhật có chu vi 20 cm và diện tích 24 cm² là:",
+      "prompt": "Chiều dài và chiều rộng của hình chữ nhật có chu vi $20\\text{ cm}$ và diện tích $24\\text{ cm}^2$ là:\nA. $5\\text{ cm}$ và $4\\text{ cm}$.\nB. $6\\text{ cm}$ và $4\\text{ cm}$.\nC. $8\\text{ cm}$ và $3\\text{ cm}$.\nD. $10\\text{ cm}$ và $2\\text{ cm}$.",
+      "hint": "Nửa chu vi bằng $20 : 2 = 10\\text{ cm}$, diện tích bằng $24\\text{ cm}^2$.",
+      "solution": [
+        "**Đáp án đúng: B.**",
+        "Chiều dài và chiều rộng có tổng bằng $20 : 2 = 10\\text{ cm}$ và tích bằng $24\\text{ cm}^2$, nên là nghiệm của $x^2 - 10x + 24 = 0 \\Rightarrow x_1 = 6,\\; x_2 = 4$. Vậy hai kích thước là $6\\text{ cm}$ và $4\\text{ cm}$."
+      ]
+    },
+    {
+      "slug": "bai-6-45-trang-30-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.45 trang 30 Toán 9 Tập 2",
+      "sectionTitle": "B. Tự luận",
+      "page": 30,
+      "excerpt": "Vẽ đồ thị của các hàm số y = (5/2)x² và y = -(5/2)x² trên cùng một mặt phẳng tọa độ.",
+      "prompt": "Vẽ đồ thị của các hàm số $y = \\dfrac{5}{2}x^2$ và $y = -\\dfrac{5}{2}x^2$ trên cùng một mặt phẳng tọa độ.",
+      "hint": "Lập bảng giá trị tại $x \\in \\{-2; -1; 0; 1; 2\\}$ cho mỗi hàm số; hai đồ thị đối xứng nhau qua trục hoành $Ox$.",
+      "solution": [
+        "Lập bảng giá trị của hai hàm số tại $5$ điểm đối xứng qua trục $Oy$:",
+        "- Với $y = \\dfrac{5}{2}x^2$: $x = -2 \\Rightarrow y = 10$; $x = -1 \\Rightarrow y = 2{,}5$; $x = 0 \\Rightarrow y = 0$; $x = 1 \\Rightarrow y = 2{,}5$; $x = 2 \\Rightarrow y = 10$.",
+        "- Với $y = -\\dfrac{5}{2}x^2$: $x = -2 \\Rightarrow y = -10$; $x = -1 \\Rightarrow y = -2{,}5$; $x = 0 \\Rightarrow y = 0$; $x = 1 \\Rightarrow y = -2{,}5$; $x = 2 \\Rightarrow y = -10$.",
+        "Trên cùng hệ trục tọa độ $Oxy$, vẽ parabol $y = \\dfrac{5}{2}x^2$ đi qua $5$ điểm trên (nằm phía trên trục $Ox$, đỉnh $O(0; 0)$) và parabol $y = -\\dfrac{5}{2}x^2$ đối xứng với nó qua trục hoành $Ox$ (nằm phía dưới trục $Ox$, đỉnh $O(0; 0)$)."
+      ]
+    },
+    {
+      "slug": "bai-6-46-trang-30-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.46 trang 30 Toán 9 Tập 2",
+      "sectionTitle": "B. Tự luận",
+      "page": 30,
+      "excerpt": "Cho hàm số y = ax². Xác định hệ số a, biết đồ thị hàm số đi qua điểm A(3; 3). Vẽ đồ thị hàm số trong trường hợp đó.",
+      "prompt": "Cho hàm số $y = ax^2$. Xác định hệ số $a$, biết đồ thị hàm số đi qua điểm $A(3; 3)$. Vẽ đồ thị của hàm số trong trường hợp đó.",
+      "hint": "Thay $x = 3,\\; y = 3$ vào $y = ax^2$ để tìm $a = \\dfrac{1}{3}$, sau đó lập bảng giá trị với $x \\in \\{-6; -3; 0; 3; 6\\}$ để vẽ.",
+      "solution": [
+        "Vì đồ thị hàm số $y = ax^2$ đi qua điểm $A(3; 3)$ nên thay $x = 3,\\; y = 3$ vào công thức hàm số ta được:",
+        "$$a \\cdot 3^2 = 3 \\Rightarrow 9a = 3 \\Rightarrow a = \\dfrac{1}{3}\\;(\\text{thỏa mãn } a \\neq 0).$$",
+        "Vậy hàm số là **$y = \\dfrac{1}{3}x^2$**.",
+        "Lập bảng giá trị để vẽ đồ thị:",
+        "- $x = -6 \\Rightarrow y = 12$; $x = -3 \\Rightarrow y = 3$; $x = 0 \\Rightarrow y = 0$; $x = 3 \\Rightarrow y = 3$; $x = 6 \\Rightarrow y = 12$.",
+        "Vẽ đường cong parabol đi qua $5$ điểm $(-6; 12)$, $(-3; 3)$, $(0; 0)$, $(3; 3)$, $(6; 12)$, nhận trục $Oy$ làm trục đối xứng và nằm phía trên trục hoành $Ox$."
+      ]
+    },
+    {
+      "slug": "bai-6-47-trang-30-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.47 trang 30 Toán 9 Tập 2",
+      "sectionTitle": "B. Tự luận",
+      "page": 30,
+      "excerpt": "Giải các phương trình sau: a) 5x² - 6√5x + 2 = 0; b) 2x² - 2√6x + 3 = 0.",
+      "prompt": "Giải các phương trình sau:\na) $5x^2 - 6\\sqrt{5}x + 2 = 0$;\nb) $2x^2 - 2\\sqrt{6}x + 3 = 0$.",
+      "hint": "Cả hai phương trình đều có hệ số $b$ chẵn, nên dùng công thức nghiệm thu gọn $\\Delta' = b'^2 - ac$.",
+      "solution": [
+        "#### a) $\\boldsymbol{5x^2 - 6\\sqrt{5}x + 2 = 0}$",
+        "Ta có $a = 5,\\; b' = -3\\sqrt{5},\\; c = 2$.",
+        "$$\\Delta' = (-3\\sqrt{5})^2 - 5 \\cdot 2 = 45 - 10 = 35 > 0.$$",
+        "Vậy phương trình có hai nghiệm phân biệt:",
+        "$$x_1 = \\dfrac{3\\sqrt{5} + \\sqrt{35}}{5}; \\qquad x_2 = \\dfrac{3\\sqrt{5} - \\sqrt{35}}{5}.$$",
+        "#### b) $\\boldsymbol{2x^2 - 2\\sqrt{6}x + 3 = 0}$",
+        "Ta có $a = 2,\\; b' = -\\sqrt{6},\\; c = 3$.",
+        "$$\\Delta' = (-\\sqrt{6})^2 - 2 \\cdot 3 = 6 - 6 = 0.$$",
+        "Vậy phương trình có nghiệm kép: **$x_1 = x_2 = \\dfrac{\\sqrt{6}}{2}$**."
+      ]
+    },
+    {
+      "slug": "bai-6-48-trang-31-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.48 trang 31 Toán 9 Tập 2",
+      "sectionTitle": "B. Tự luận",
+      "page": 31,
+      "excerpt": "Cho phương trình x² - 11x + 30 = 0 có hai nghiệm x₁, x₂. Không giải phương trình, hãy tính: a) x₁² + x₂²; b) x₁³ + x₂³.",
+      "prompt": "Cho phương trình $x^2 - 11x + 30 = 0$. Gọi $x_1, x_2$ là hai nghiệm của phương trình. Không giải phương trình, hãy tính:\na) $x_1^2 + x_2^2$;\nb) $x_1^3 + x_2^3$.",
+      "hint": "Áp dụng định lí Viète $x_1 + x_2 = 11,\\; x_1x_2 = 30$ và các hằng đẳng thức $x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2$, $x_1^3 + x_2^3 = (x_1 + x_2)^3 - 3x_1x_2(x_1 + x_2)$.",
+      "solution": [
+        "Phương trình $x^2 - 11x + 30 = 0$ có $\\Delta = (-11)^2 - 4 \\cdot 1 \\cdot 30 = 121 - 120 = 1 > 0$ nên có hai nghiệm phân biệt $x_1, x_2$.",
+        "Theo định lí Viète, ta có: $x_1 + x_2 = 11$ và $x_1x_2 = 30$.",
+        "#### a) Tính $\\boldsymbol{x_1^2 + x_2^2}$",
+        "$$x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2 = 11^2 - 2 \\cdot 30 = 121 - 60 = 61.$$",
+        "#### b) Tính $\\boldsymbol{x_1^3 + x_2^3}$",
+        "$$x_1^3 + x_2^3 = (x_1 + x_2)^3 - 3x_1x_2(x_1 + x_2) = 11^3 - 3 \\cdot 30 \\cdot 11 = 1\\,331 - 990 = 341.$$"
+      ]
+    },
+    {
+      "slug": "bai-6-49-trang-31-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.49 trang 31 Toán 9 Tập 2",
+      "sectionTitle": "B. Tự luận",
+      "page": 31,
+      "excerpt": "Tìm hai số u và v, biết: a) u + v = 13 và uv = 40; b) u - v = 4 và uv = 77.",
+      "prompt": "Tìm hai số $u$ và $v$, biết:\na) $u + v = 13$ và $uv = 40$;\nb) $u - v = 4$ và $uv = 77$.",
+      "hint": "Câu b đặt $v' = -v$ để chuyển về tổng $u + v' = 4$ và tích $u \\cdot v' = -77$.",
+      "solution": [
+        "#### a) $\\boldsymbol{u + v = 13}$ và $\\boldsymbol{uv = 40}$",
+        "Vì $13^2 - 4 \\cdot 40 = 9 > 0$ nên $u, v$ là hai nghiệm của phương trình:",
+        "$$x^2 - 13x + 40 = 0 \\Rightarrow (x - 5)(x - 8) = 0 \\Rightarrow x_1 = 5,\\; x_2 = 8.$$",
+        "Vậy $(u; v) = (5; 8)$ hoặc $(u; v) = (8; 5)$.",
+        "#### b) $\\boldsymbol{u - v = 4}$ và $\\boldsymbol{uv = 77}$",
+        "Đặt $v' = -v$. Ta có $u + v' = 4$ và $uv' = -77$.",
+        "Khi đó $u, v'$ là hai nghiệm của phương trình:",
+        "$$x^2 - 4x - 77 = 0 \\Rightarrow (x - 11)(x + 7) = 0 \\Rightarrow x_1 = 11,\\; x_2 = -7.$$",
+        "- Nếu $u = 11$ và $v' = -7$ thì $v = 7$, ta được **$(u; v) = (11; 7)$**.",
+        "- Nếu $u = -7$ và $v' = 11$ thì $v = -11$, ta được **$(u; v) = (-7; -11)$**."
+      ]
+    },
+    {
+      "slug": "bai-6-50-trang-31-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.50 trang 31 Toán 9 Tập 2",
+      "sectionTitle": "B. Tự luận",
+      "page": 31,
+      "excerpt": "Khoảng cách an toàn tối thiểu d = 0,05v² + 1,1v (feet). Giới hạn tốc độ 70 dặm/giờ. Xe dừng sau 300 feet có vượt giới hạn tốc độ không?",
+      "prompt": "Các kĩ sư đảm bảo an toàn của đường cao tốc thường sử dụng công thức $d = 0{,}05v^2 + 1{,}1v$ để ước tính khoảng cách an toàn tối thiểu $d$ (feet) (tức là độ dài quãng đường mà xe đi được kể từ khi đạp phanh đến khi xe dừng lại) đối với một phương tiện di chuyển với tốc độ $v$ (dặm/giờ). Giả sử giới hạn tốc độ trên một đường cao tốc nào đó là $70$ dặm/giờ. Nếu một ô tô có thể dừng lại sau $300$ feet kể từ khi đạp phanh thì ô tô đó có chạy nhanh hơn giới hạn tốc độ của đường cao tốc này không?",
+      "hint": "Thay $d = 300$ vào công thức $0{,}05v^2 + 1{,}1v = 300$, tìm $v > 0$ và so sánh với $70$ dặm/giờ.",
+      "solution": [
+        "Thay $d = 300$ vào công thức $d = 0{,}05v^2 + 1{,}1v$ (với $v > 0$), ta có phương trình:",
+        "$$\\begin{aligned}\n0{,}05v^2 + 1{,}1v &= 300 \\\\\nv^2 + 22v - 6\\,000 &= 0.\n\\end{aligned}$$",
+        "Ta có $\\Delta' = 11^2 - 1 \\cdot (-6\\,000) = 6\\,121 > 0$.",
+        "Phương trình có hai nghiệm:",
+        "$$v_1 = -11 + \\sqrt{6\\,121} \\approx 67{,}24\\;(\\text{thỏa mãn } v > 0); \\qquad v_2 = -11 - \\sqrt{6\\,121} < 0\\;(\\text{loại}).$$",
+        "Vì $67{,}24 < 70$ nên ô tô đó **không chạy nhanh hơn** giới hạn tốc độ của đường cao tốc ($70$ dặm/giờ)."
+      ]
+    },
+    {
+      "slug": "bai-6-51-trang-31-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.51 trang 31 Toán 9 Tập 2",
+      "sectionTitle": "B. Tự luận",
+      "page": 31,
+      "excerpt": "Bác Hương gửi 100 triệu kì hạn 12 tháng. Sau 1 năm gửi tiếp cả gốc lãi và gửi thêm 50 triệu. Sau 2 năm nhận 176 triệu. Tính lãi suất năm.",
+      "prompt": "Bác Hương gửi tiết kiệm ngân hàng $100$ triệu đồng với kì hạn $12$ tháng. Sau một năm, do chưa có nhu cầu sử dụng nên bác chưa rút sổ tiết kiệm này ra mà gửi tiếp và gửi thêm một sổ tiết kiệm mới với số tiền $50$ triệu đồng, cũng với kì hạn $12$ tháng. Sau hai năm (kể từ khi gửi lần đầu), bác Hương nhận được số tiền cả vốn lẫn lãi là $176$ triệu đồng. Tính lãi suất năm của hình thức gửi tiết kiệm này (giả sử lãi suất không đổi trong suốt quá trình gửi).",
+      "hint": "Gọi lãi suất năm là $x$ ($x > 0$). Tổng tiền sau 2 năm là $[100(1 + x) + 50](1 + x) = 176$. Đặt $t = 1 + x$ để giải.",
+      "solution": [
+        "Gọi lãi suất năm của hình thức gửi tiết kiệm là $x$ (điều kiện: $x > 0$).",
+        "- Sau năm thứ nhất, số tiền cả gốc và lãi của sổ $100$ triệu đồng là: $100(1 + x)$ (triệu đồng).",
+        "- Đầu năm thứ hai, bác Hương gửi tiếp sổ cũ và mở thêm sổ mới $50$ triệu đồng nên tổng số tiền sinh lãi trong năm thứ hai là: $100(1 + x) + 50$ (triệu đồng).",
+        "- Sau năm thứ hai, tổng số tiền bác Hương nhận được là $[100(1 + x) + 50](1 + x)$ (triệu đồng).",
+        "Theo đề bài, ta có phương trình:",
+        "$$\\left[100(1 + x) + 50\\right](1 + x) = 176.$$",
+        "Đặt $t = 1 + x$ ($t > 1$), phương trình trở thành:",
+        "$$\\begin{aligned}\n100t^2 + 50t - 176 &= 0 \\\\\n50t^2 + 25t - 88 &= 0.\n\\end{aligned}$$",
+        "Ta có $\\Delta = 25^2 - 4 \\cdot 50 \\cdot (-88) = 625 + 17\\,600 = 18\\,225 > 0$, $\\sqrt{\\Delta} = 135$.",
+        "Phương trình có hai nghiệm: $t_1 = \\dfrac{-25 + 135}{100} = 1{,}1$ (thỏa mãn $t > 1$) và $t_2 = \\dfrac{-25 - 135}{100} = -1{,}6$ (loại).",
+        "Suy ra $1 + x = 1{,}1 \\Rightarrow x = 0{,}1 = 10\\%$.",
+        "Vậy lãi suất năm của hình thức gửi tiết kiệm này là **$10\\%/\\text{năm}$**."
+      ]
+    },
+    {
+      "slug": "bai-6-52-trang-31-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.52 trang 31 Toán 9 Tập 2",
+      "sectionTitle": "B. Tự luận",
+      "page": 31,
+      "excerpt": "Khối 8 và khối 9 làm chung xong sau 1 giờ 12 phút. Làm riêng khối 9 nhanh hơn khối 8 là 1 giờ. Hỏi mỗi khối làm riêng mất bao lâu?",
+      "prompt": "Hai khối học sinh lớp $8$ và lớp $9$ của một trường trung học cơ sở tham gia lao động. Nếu làm chung thì sẽ hoàn thành công việc sau $1$ giờ $12$ phút. Nếu mỗi khối lớp làm riêng thì khối lớp $9$ làm xong nhanh hơn khối lớp $8$ là $1$ giờ. Hỏi nếu mỗi khối lớp làm riêng thì sau bao lâu sẽ hoàn thành công việc?",
+      "hint": "Đổi $1\\text{ giờ } 12\\text{ phút} = \\dfrac{6}{5}\\text{ giờ}$. Gọi thời gian khối $9$ làm riêng là $x$ ($x > 0$), khối $8$ là $x + 1$. Lập phương trình $\\dfrac{1}{x} + \\dfrac{1}{x + 1} = \\dfrac{5}{6}$.",
+      "solution": [
+        "Đổi $1\\text{ giờ } 12\\text{ phút} = 1 + \\dfrac{12}{60} = \\dfrac{6}{5}\\text{ (giờ)}$.",
+        "Gọi $x$ (giờ) là thời gian khối lớp $9$ làm riêng xong công việc (điều kiện: $x > 0$).",
+        "Khi đó thời gian khối lớp $8$ làm riêng xong công việc là $x + 1$ (giờ).",
+        "- Trong $1$ giờ, khối lớp $9$ làm được $\\dfrac{1}{x}$ công việc, khối lớp $8$ làm được $\\dfrac{1}{x + 1}$ công việc.",
+        "- Cả hai khối làm chung trong $1$ giờ được $1 : \\dfrac{6}{5} = \\dfrac{5}{6}$ công việc.",
+        "Ta có phương trình:",
+        "$$\\begin{aligned}\n\\dfrac{1}{x} + \\dfrac{1}{x + 1} &= \\dfrac{5}{6} \\\\\n6(x + 1) + 6x &= 5x(x + 1) \\\\\n12x + 6 &= 5x^2 + 5x \\\\\n5x^2 - 7x - 6 &= 0.\n\\end{aligned}$$",
+        "Ta có $\\Delta = (-7)^2 - 4 \\cdot 5 \\cdot (-6) = 49 + 120 = 169 > 0$, $\\sqrt{\\Delta} = 13$.",
+        "Phương trình có hai nghiệm: $x_1 = \\dfrac{7 + 13}{10} = 2$ (thỏa mãn) và $x_2 = \\dfrac{7 - 13}{10} = -\\dfrac{3}{5}$ (loại).",
+        "Vậy nếu làm riêng thì **khối lớp $9$ hoàn thành sau $2$ giờ** và **khối lớp $8$ hoàn thành sau $3$ giờ**."
+      ]
+    }
+  ]
+}

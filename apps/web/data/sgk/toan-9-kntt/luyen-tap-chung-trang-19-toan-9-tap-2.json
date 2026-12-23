@@ -1,0 +1,167 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "luyen-tap-chung-trang-19-toan-9-tap-2",
+  "chapterId": "chuong-6",
+  "volume": 2,
+  "title": "Luyện tập chung trang 19, 20",
+  "seoTitle": "Giải Toán 9 Luyện tập chung trang 19, 20 Tập 2 (đủ 6.16 – 6.22) - Kết nối tri thức",
+  "summary": "Lời giải chi tiết trọn bộ 7 bài tập Luyện tập chung trang 19, 20 SGK Toán 9 Tập 2 Kết nối tri thức (Bài 6.16 đến Bài 6.22): đồ thị hàm số y = ax², công thức nghiệm phương trình bậc hai và bài toán thực tiễn.",
+  "updatedAt": "2026-12-23T17:00:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "items": [
+    {
+      "slug": "bai-6-16-trang-19-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.16 trang 19 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập Luyện tập chung",
+      "page": 19,
+      "excerpt": "Biết đồ thị hàm số y = ax² (a ≠ 0) đi qua điểm A(2; 4√3): a) Tìm a và vẽ đồ thị; b) Tìm tung độ khi x = -1; c) Tìm điểm có tung độ 5√3.",
+      "prompt": "Biết rằng đồ thị của hàm số $y = ax^2$ ($a \\neq 0$) đi qua điểm $A(2; 4\\sqrt{3})$.\na) Tìm hệ số $a$ và vẽ đồ thị của hàm số đã cho.\nb) Tìm tung độ của điểm thuộc đồ thị có hoành độ bằng $-1$.\nc) Tìm các điểm thuộc đồ thị có tung độ bằng $5\\sqrt{3}$.",
+      "hint": "Thay $x = 2, y = 4\\sqrt{3}$ vào $y = ax^2$ để tìm $a$, sau đó lập bảng giá trị đối xứng qua trục $Oy$ để vẽ parabol.",
+      "solution": [
+        "#### a) Tìm hệ số $\\boldsymbol{a}$ và vẽ đồ thị",
+        "Vì đồ thị hàm số $y = ax^2$ đi qua điểm $A(2; 4\\sqrt{3})$ nên thay $x = 2,\\; y = 4\\sqrt{3}$ vào công thức hàm số ta được:",
+        "$$a \\cdot 2^2 = 4\\sqrt{3} \\Rightarrow 4a = 4\\sqrt{3} \\Rightarrow a = \\sqrt{3}\\;(\\text{thỏa mãn } a \\neq 0).$$",
+        "Vậy hàm số là **$y = \\sqrt{3}x^2$**. Lập bảng giá trị (với $\\sqrt{3} \\approx 1{,}73$):",
+        "- $x = -2 \\Rightarrow y = 4\\sqrt{3}$;\n- $x = -1 \\Rightarrow y = \\sqrt{3}$;\n- $x = 0 \\Rightarrow y = 0$;\n- $x = 1 \\Rightarrow y = \\sqrt{3}$;\n- $x = 2 \\Rightarrow y = 4\\sqrt{3}$.",
+        "Vẽ đường cong parabol đi qua $5$ điểm trên, nhận trục $Oy$ làm trục đối xứng và nằm phía trên trục hoành $Ox$.",
+        "#### b) Tìm tung độ điểm có hoành độ $\\boldsymbol{x = -1}$",
+        "Thay $x = -1$ vào $y = \\sqrt{3}x^2$, ta được $y = \\sqrt{3} \\cdot (-1)^2 = \\sqrt{3}$. Vậy tung độ cần tìm là **$\\sqrt{3}$**.",
+        "#### c) Tìm các điểm có tung độ $\\boldsymbol{y = 5\\sqrt{3}}$",
+        "Thay $y = 5\\sqrt{3}$ vào $y = \\sqrt{3}x^2$, ta có:",
+        "$$\\sqrt{3}x^2 = 5\\sqrt{3} \\Rightarrow x^2 = 5 \\Rightarrow x = \\sqrt{5} \\text{ hoặc } x = -\\sqrt{5}.$$",
+        "Vậy có hai điểm thuộc đồ thị thỏa mãn là **$\\left(\\sqrt{5};\\, 5\\sqrt{3}\\right)$** và **$\\left(-\\sqrt{5};\\, 5\\sqrt{3}\\right)$**."
+      ]
+    },
+    {
+      "slug": "bai-6-17-trang-20-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.17 trang 20 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập Luyện tập chung",
+      "page": 20,
+      "excerpt": "Động năng E = (1/2)mv² (J): a) Tính E khi m = 2 kg, v = 6 m/s; b) Tính tốc độ v khi m = 1,5 kg, E = 48 J.",
+      "prompt": "Động năng $E$ (tính bằng Jun, kí hiệu là J) của một vật có khối lượng $m$ (kg) chuyển động với tốc độ $v$ (m/s) được tính bởi công thức $E = \\dfrac{1}{2}mv^2$.\na) Tính động năng của một vật có khối lượng $2\\text{ kg}$ đang chuyển động với tốc độ $6\\text{ m/s}$.\nb) Một vật có khối lượng $1{,}5\\text{ kg}$ đang chuyển động và có động năng bằng $48\\text{ J}$. Tính tốc độ của vật đó.",
+      "hint": "Thay trực tiếp các giá trị đã cho vào công thức $E = \\dfrac{1}{2}mv^2$, lưu ý tốc độ $v > 0$.",
+      "solution": [
+        "#### a) Tính động năng $\\boldsymbol{E}$",
+        "Thay $m = 2\\text{ kg}$ và $v = 6\\text{ m/s}$ vào công thức $E = \\dfrac{1}{2}mv^2$, ta được:",
+        "$$E = \\dfrac{1}{2} \\cdot 2 \\cdot 6^2 = 36\\text{ (J)}.$$",
+        "#### b) Tính tốc độ $\\boldsymbol{v}$",
+        "Thay $m = 1{,}5\\text{ kg}$ và $E = 48\\text{ J}$ vào công thức, ta có:",
+        "$$\\begin{aligned}\n\\dfrac{1}{2} \\cdot 1{,}5 \\cdot v^2 &= 48 \\\\\n0{,}75 v^2 &= 48 \\\\\nv^2 &= 64.\n\\end{aligned}$$",
+        "Vì tốc độ $v > 0$ nên $v = \\sqrt{64} = 8\\text{ (m/s)}$. Vậy tốc độ của vật là **$8\\text{ m/s}$**."
+      ]
+    },
+    {
+      "slug": "bai-6-18-trang-20-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.18 trang 20 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập Luyện tập chung",
+      "page": 20,
+      "excerpt": "Hình chóp tam giác đều cạnh đáy a (cm), chiều cao 10 cm: a) Diện tích đáy S theo a; b) Thể tích V theo a và khi a = 4 cm; c) Cạnh đáy giảm 2 lần thì V giảm mấy lần?",
+      "prompt": "Một hình chóp tam giác đều có đáy là tam giác đều cạnh $a$ (cm) và chiều cao là $10\\text{ cm}$.\na) Tính diện tích đáy $S$ của hình chóp theo $a$.\nb) Tính thể tích $V$ của hình chóp theo $a$. Tính $V$ khi $a = 4\\text{ cm}$.\nc) Nếu cạnh đáy giảm đi $2$ lần thì thể tích của hình chóp giảm đi bao nhiêu lần?",
+      "hint": "Tam giác đều cạnh $a$ có chiều cao $\\dfrac{a\\sqrt{3}}{2}$, diện tích $S = \\dfrac{a^2\\sqrt{3}}{4}$ và thể tích hình chóp $V = \\dfrac{1}{3}Sh$.",
+      "solution": [
+        "#### a) Diện tích đáy $\\boldsymbol{S}$ theo $\\boldsymbol{a}$",
+        "Chiều cao của tam giác đều cạnh $a$ là $h_{\\text{đáy}} = \\sqrt{a^2 - \\left(\\dfrac{a}{2}\\right)^2} = \\dfrac{a\\sqrt{3}}{2}$ (cm).",
+        "Diện tích đáy hình chóp là:",
+        "$$S = \\dfrac{1}{2} \\cdot a \\cdot \\dfrac{a\\sqrt{3}}{2} = \\dfrac{a^2\\sqrt{3}}{4}\\;(\\text{cm}^2).$$",
+        "#### b) Thể tích $\\boldsymbol{V}$ theo $\\boldsymbol{a}$ và khi $\\boldsymbol{a = 4\\text{ cm}}$",
+        "Thể tích hình chóp có chiều cao $h = 10\\text{ cm}$ là:",
+        "$$V = \\dfrac{1}{3}Sh = \\dfrac{1}{3} \\cdot \\dfrac{a^2\\sqrt{3}}{4} \\cdot 10 = \\dfrac{5\\sqrt{3}}{6}a^2\\;(\\text{cm}^3).$$",
+        "Khi $a = 4\\text{ cm}$, ta có:",
+        "$$V = \\dfrac{5\\sqrt{3}}{6} \\cdot 4^2 = \\dfrac{80\\sqrt{3}}{6} = \\dfrac{40\\sqrt{3}}{3}\\;(\\text{cm}^3).$$",
+        "#### c) Khi cạnh đáy giảm $\\boldsymbol{2}$ lần",
+        "Cạnh đáy mới là $a' = \\dfrac{a}{2}$. Thể tích mới là:",
+        "$$V' = \\dfrac{5\\sqrt{3}}{6}\\left(\\dfrac{a}{2}\\right)^2 = \\dfrac{1}{4} \\cdot \\dfrac{5\\sqrt{3}}{6}a^2 = \\dfrac{V}{4}.$$",
+        "Vậy khi cạnh đáy giảm đi $2$ lần thì thể tích hình chóp giảm đi **$4$ lần**."
+      ]
+    },
+    {
+      "slug": "bai-6-19-trang-20-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.19 trang 20 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập Luyện tập chung",
+      "page": 20,
+      "excerpt": "Giải các phương trình bậc hai: a) x² - 2√5x + 1 = 0; b) 3x² - 9x + 3 = 0; c) 11x² - 13x + 5 = 0; d) 2x² + 2√6x + 3 = 0.",
+      "prompt": "Giải các phương trình sau:\na) $x^2 - 2\\sqrt{5}x + 1 = 0$;\nb) $3x^2 - 9x + 3 = 0$;\nc) $11x^2 - 13x + 5 = 0$;\nd) $2x^2 + 2\\sqrt{6}x + 3 = 0$.",
+      "hint": "Tính biệt thức $\\Delta = b^2 - 4ac$ hoặc $\\Delta' = b'^2 - ac$ (với các câu có $b$ chẵn như a, d) rồi áp dụng công thức nghiệm.",
+      "solution": [
+        "#### a) $\\boldsymbol{x^2 - 2\\sqrt{5}x + 1 = 0}$",
+        "Ta có $a = 1,\\; b' = -\\sqrt{5},\\; c = 1$.",
+        "$$\\Delta' = (-\\sqrt{5})^2 - 1 \\cdot 1 = 5 - 1 = 4 > 0,\\quad \\sqrt{\\Delta'} = 2.$$",
+        "Phương trình có hai nghiệm phân biệt: **$x_1 = \\sqrt{5} + 2$** và **$x_2 = \\sqrt{5} - 2$**.",
+        "#### b) $\\boldsymbol{3x^2 - 9x + 3 = 0}$",
+        "Chia hai vế cho $3$ ta được $x^2 - 3x + 1 = 0$, với $a = 1,\\; b = -3,\\; c = 1$.",
+        "$$\\Delta = (-3)^2 - 4 \\cdot 1 \\cdot 1 = 9 - 4 = 5 > 0.$$",
+        "Phương trình có hai nghiệm phân biệt: **$x_1 = \\dfrac{3 + \\sqrt{5}}{2}$** và **$x_2 = \\dfrac{3 - \\sqrt{5}}{2}$**.",
+        "#### c) $\\boldsymbol{11x^2 - 13x + 5 = 0}$",
+        "Ta có $a = 11,\\; b = -13,\\; c = 5$.",
+        "$$\\Delta = (-13)^2 - 4 \\cdot 11 \\cdot 5 = 169 - 220 = -51 < 0.$$",
+        "Vậy phương trình **vô nghiệm**.",
+        "#### d) $\\boldsymbol{2x^2 + 2\\sqrt{6}x + 3 = 0}$",
+        "Ta có $a = 2,\\; b' = \\sqrt{6},\\; c = 3$.",
+        "$$\\Delta' = (\\sqrt{6})^2 - 2 \\cdot 3 = 6 - 6 = 0.$$",
+        "Vậy phương trình có nghiệm kép: **$x_1 = x_2 = -\\dfrac{\\sqrt{6}}{2}$**."
+      ]
+    },
+    {
+      "slug": "bai-6-20-trang-20-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.20 trang 20 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập Luyện tập chung",
+      "page": 20,
+      "excerpt": "Dùng MTCT tìm nghiệm gần đúng (làm tròn đến chữ số thập phân thứ hai): a) √2x² - √5x - 1 = 0; b) x² - (√3 - 1)x - √7 = 0.",
+      "prompt": "Sử dụng máy tính cầm tay, tìm nghiệm gần đúng của các phương trình sau (làm tròn kết quả đến chữ số thập phân thứ hai):\na) $\\sqrt{2}x^2 - \\sqrt{5}x - 1 = 0$;\nb) $x^2 - (\\sqrt{3} - 1)x - \\sqrt{7} = 0$.",
+      "hint": "Vào chế độ giải phương trình bậc hai trên máy tính cầm tay (Mode Equation $\\to$ Polynomial Degree 2), nhập chính xác các hệ số chứa căn thức rồi làm tròn kết quả.",
+      "solution": [
+        "#### a) $\\boldsymbol{\\sqrt{2}x^2 - \\sqrt{5}x - 1 = 0}$",
+        "Nhập các hệ số $a = \\sqrt{2},\\; b = -\\sqrt{5},\\; c = -1$ vào chức năng giải phương trình bậc hai trên MTCT (hoặc tính $\\Delta = 5 + 4\\sqrt{2} \\approx 10{,}657 > 0$):",
+        "$$\\begin{aligned}\nx_1 &= \\dfrac{\\sqrt{5} + \\sqrt{5 + 4\\sqrt{2}}}{2\\sqrt{2}} \\approx 1{,}9447 \\approx 1{,}94, \\\\\nx_2 &= \\dfrac{\\sqrt{5} - \\sqrt{5 + 4\\sqrt{2}}}{2\\sqrt{2}} \\approx -0{,}3636 \\approx -0{,}36.\n\\end{aligned}$$",
+        "Vậy phương trình có hai nghiệm gần đúng là **$x_1 \\approx 1{,}94$** và **$x_2 \\approx -0{,}36$**.",
+        "#### b) $\\boldsymbol{x^2 - (\\sqrt{3} - 1)x - \\sqrt{7} = 0}$",
+        "Nhập các hệ số $a = 1,\\; b = -(\\sqrt{3} - 1) = 1 - \\sqrt{3},\\; c = -\\sqrt{7}$ vào MTCT (có $\\Delta = (\\sqrt{3} - 1)^2 + 4\\sqrt{7} \\approx 11{,}1189 > 0$):",
+        "$$\\begin{aligned}\nx_1 &= \\dfrac{\\sqrt{3} - 1 + \\sqrt{(\\sqrt{3} - 1)^2 + 4\\sqrt{7}}}{2} \\approx 2{,}0333 \\approx 2{,}03, \\\\\nx_2 &= \\dfrac{\\sqrt{3} - 1 - \\sqrt{(\\sqrt{3} - 1)^2 + 4\\sqrt{7}}}{2} \\approx -1{,}3012 \\approx -1{,}30.\n\\end{aligned}$$",
+        "Vậy phương trình có hai nghiệm gần đúng là **$x_1 \\approx 2{,}03$** và **$x_2 \\approx -1{,}30$**."
+      ]
+    },
+    {
+      "slug": "bai-6-21-trang-20-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.21 trang 20 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập Luyện tập chung",
+      "page": 20,
+      "excerpt": "Tấm tôn hình vuông cạnh x > 16 (cm) cắt 4 góc hình vuông cạnh 8 cm gập thành thùng không nắp thể tích 200 cm³. Tìm x.",
+      "prompt": "Từ một tấm tôn hình vuông có cạnh bằng $x$ (cm) với $x > 16$, người ta cắt bỏ ở bốn góc bốn hình vuông cùng có cạnh $8\\text{ cm}$, rồi gập lại thành một chiếc thùng hình hộp chữ nhật không nắp. Tìm $x$ để thể tích của chiếc thùng đó bằng $200\\text{ cm}^3$.",
+      "hint": "Đáy thùng là hình vuông cạnh $x - 2 \\cdot 8 = x - 16$ (cm), chiều cao thùng là $8\\text{ cm}$. Lập phương trình $V = 8(x - 16)^2 = 200$.",
+      "solution": [
+        "Sau khi cắt bỏ $4$ hình vuông cạnh $8\\text{ cm}$ ở $4$ góc và gập lên, chiếc thùng có:",
+        "- Đáy là hình vuông cạnh $x - 2 \\cdot 8 = x - 16$ (cm) (với $x > 16$);",
+        "- Chiều cao là $h = 8\\text{ cm}$.",
+        "Thể tích của chiếc thùng là $V = 8(x - 16)^2$ ($\\text{cm}^3$). Theo đề bài, $V = 200\\text{ cm}^3$ nên ta có phương trình:",
+        "$$\\begin{aligned}\n8(x - 16)^2 &= 200 \\\\\n(x - 16)^2 &= 25.\n\\end{aligned}$$",
+        "Suy ra $x - 16 = 5$ hoặc $x - 16 = -5$, tức là $x = 21$ (thỏa mãn $x > 16$) hoặc $x = 11$ (loại vì $11 < 16$).",
+        "Vậy độ dài cạnh tấm tôn hình vuông là **$x = 21\\text{ cm}$**."
+      ]
+    },
+    {
+      "slug": "bai-6-22-trang-20-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.22 trang 20 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập Luyện tập chung",
+      "page": 20,
+      "excerpt": "Doanh thu bán phở R(x) = x(220 - 4x) (nghìn đồng) với 30 ≤ x ≤ 50. Định giá x để doanh thu đạt 3 triệu đồng.",
+      "prompt": "Giả sử doanh thu (nghìn đồng) của một quán phở trong một ngày khi bán mỗi bát phở với giá $x$ (nghìn đồng) được tính theo công thức $R(x) = x(220 - 4x)$, với $30 \\le x \\le 50$. Quán phở phải bán mỗi bát phở với giá bao nhiêu nghìn đồng để doanh thu đạt $3$ triệu đồng?",
+      "hint": "Đổi $3$ triệu đồng $= 3\\,000$ nghìn đồng, giải phương trình $x(220 - 4x) = 3\\,000$ và đối chiếu điều kiện $30 \\le x \\le 50$.",
+      "solution": [
+        "Đổi $3$ triệu đồng $= 3\\,000$ nghìn đồng.",
+        "Để doanh thu đạt $3\\,000$ nghìn đồng, ta có phương trình:",
+        "$$\\begin{aligned}\nx(220 - 4x) &= 3\\,000 \\\\\n220x - 4x^2 &= 3\\,000 \\\\\n4x^2 - 220x + 3\\,000 &= 0 \\\\\nx^2 - 55x + 750 &= 0.\n\\end{aligned}$$",
+        "Tính biệt thức $\\Delta = (-55)^2 - 4 \\cdot 1 \\cdot 750 = 3\\,025 - 3\\,000 = 25 > 0$, $\\sqrt{\\Delta} = 5$.",
+        "Phương trình có hai nghiệm phân biệt:",
+        "$$x_1 = \\dfrac{55 + 5}{2} = 30\\;(\\text{thỏa mãn } 30 \\le x \\le 50); \\qquad x_2 = \\dfrac{55 - 5}{2} = 25\\;(\\text{loại}).$$",
+        "Vậy quán phở phải bán mỗi bát phở với giá **$30$ nghìn đồng**."
+      ]
+    }
+  ]
+}

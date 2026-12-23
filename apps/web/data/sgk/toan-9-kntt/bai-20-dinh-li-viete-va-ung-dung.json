@@ -1,0 +1,163 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-20-dinh-li-viete-va-ung-dung",
+  "chapterId": "chuong-6",
+  "volume": 2,
+  "title": "Bài 20: Định lí Viète và ứng dụng",
+  "seoTitle": "Giải Toán 9 Bài 20: Định lí Viète và ứng dụng (đủ 6.23 – 6.27 trang 24 Tập 2) - Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm và lời giải chi tiết trọn bộ 5 bài tập Bài 20 SGK Toán 9 Tập 2 Kết nối tri thức (Bài 6.23 đến Bài 6.27 trang 24): định lí Viète, nhẩm nghiệm, tìm hai số biết tổng và tích, phân tích tam thức bậc hai.",
+  "updatedAt": "2026-12-23T17:05:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "theory": {
+    "slug": "ly-thuyet-bai-20-dinh-li-viete-va-ung-dung",
+    "title": "Lý thuyết Bài 20: Định lí Viète và ứng dụng — Toán 9 Kết nối tri thức",
+    "summary": "1. Định lí Viète (x₁ + x₂ = -b/a, x₁x₂ = c/a) — 2. Nhẩm nghiệm đặc biệt (a + b + c = 0; a - b + c = 0) — 3. Tìm hai số khi biết tổng S và tích P.",
+    "blocks": [
+      {
+        "heading": "1. Định lí Viète",
+        "subHeading": "Hệ thức liên hệ giữa tổng, tích các nghiệm và hệ số",
+        "boxTitle": "Định lí Viète",
+        "boxContent": [
+          "Nếu $x_1, x_2$ là hai nghiệm của phương trình bậc hai $ax^2 + bx + c = 0$ ($a \\neq 0$) thì:",
+          "$$x_1 + x_2 = -\\dfrac{b}{a}, \\qquad x_1x_2 = \\dfrac{c}{a}.$$"
+        ],
+        "note": "Bắt buộc kiểm tra điều kiện tồn tại nghiệm $\\Delta \\ge 0$ (hoặc $ac < 0$) trước khi áp dụng định lí Viète!"
+      },
+      {
+        "heading": "2. Ứng dụng của định lí Viète",
+        "subHeading": "Tính nhẩm nghiệm và tìm hai số biết tổng – tích",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "- **Nhẩm nghiệm**: Với phương trình $ax^2 + bx + c = 0$ ($a \\neq 0$):",
+          "  + Nếu **$a + b + c = 0$** thì phương trình có nghiệm $x_1 = 1,\\; x_2 = \\dfrac{c}{a}$.",
+          "  + Nếu **$a - b + c = 0$** thì phương trình có nghiệm $x_1 = -1,\\; x_2 = -\\dfrac{c}{a}$.",
+          "- **Tìm hai số biết tổng và tích**: Nếu hai số $u, v$ có tổng $u + v = S$ và tích $uv = P$ (với điều kiện **$S^2 - 4P \\ge 0$**) thì $u, v$ là hai nghiệm của phương trình bậc hai:",
+          "$$x^2 - Sx + P = 0.$$"
+        ]
+      }
+    ]
+  },
+  "quickQuizzes": [
+    {
+      "question": "Không giải phương trình, tổng hai nghiệm của phương trình $2x^2 + 11x - 5 = 0$ bằng:",
+      "options": [
+        "$\\dfrac{11}{2}$",
+        "$-\\dfrac{11}{2}$",
+        "$-\\dfrac{5}{2}$",
+        "$\\dfrac{5}{2}$"
+      ],
+      "correctIndex": 1,
+      "explanation": "Vì $ac = 2 \\cdot (-5) = -10 < 0$ nên phương trình có hai nghiệm phân biệt, và $x_1 + x_2 = -\\dfrac{b}{a} = -\\dfrac{11}{2}$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-6-23-trang-24-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.23 trang 24 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 24,
+      "excerpt": "Không giải phương trình, tính tổng và tích các nghiệm (nếu có): a) x² - 12x + 8 = 0; b) 2x² + 11x - 5 = 0; c) 3x² - 10 = 0; d) x² - x + 3 = 0.",
+      "prompt": "Không giải phương trình, hãy tính tổng và tích các nghiệm (nếu có) của các phương trình sau:\na) $x^2 - 12x + 8 = 0$;\nb) $2x^2 + 11x - 5 = 0$;\nc) $3x^2 - 10 = 0$;\nd) $x^2 - x + 3 = 0$.",
+      "hint": "Luôn tính $\\Delta$ (hoặc $\\Delta'$) để kiểm tra phương trình có nghiệm hay không trước khi dùng $x_1 + x_2 = -\\dfrac{b}{a}$ và $x_1x_2 = \\dfrac{c}{a}$.",
+      "solution": [
+        "#### a) $\\boldsymbol{x^2 - 12x + 8 = 0}$",
+        "Ta có $\\Delta' = (-6)^2 - 1 \\cdot 8 = 28 > 0$ nên phương trình có hai nghiệm phân biệt $x_1, x_2$.",
+        "Theo định lí Viète: **$x_1 + x_2 = 12$** và **$x_1x_2 = 8$**.",
+        "#### b) $\\boldsymbol{2x^2 + 11x - 5 = 0}$",
+        "Ta có $\\Delta = 11^2 - 4 \\cdot 2 \\cdot (-5) = 121 + 40 = 161 > 0$ nên phương trình có hai nghiệm phân biệt $x_1, x_2$.",
+        "Theo định lí Viète: **$x_1 + x_2 = -\\dfrac{11}{2}$** và **$x_1x_2 = -\\dfrac{5}{2}$**.",
+        "#### c) $\\boldsymbol{3x^2 - 10 = 0}$",
+        "Ta có $a = 3,\\; b = 0,\\; c = -10$. Do $\\Delta = 0^2 - 4 \\cdot 3 \\cdot (-10) = 120 > 0$ nên phương trình có hai nghiệm phân biệt $x_1, x_2$.",
+        "Theo định lí Viète: **$x_1 + x_2 = 0$** và **$x_1x_2 = -\\dfrac{10}{3}$**.",
+        "#### d) $\\boldsymbol{x^2 - x + 3 = 0}$",
+        "Ta có $\\Delta = (-1)^2 - 4 \\cdot 1 \\cdot 3 = 1 - 12 = -11 < 0$.",
+        "Vậy phương trình **vô nghiệm** nên không tồn tại tổng và tích các nghiệm."
+      ]
+    },
+    {
+      "slug": "bai-6-24-trang-24-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.24 trang 24 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 24,
+      "excerpt": "Tính nhẩm nghiệm: a) 2x² - 9x + 7 = 0; b) 3x² + 11x + 8 = 0; c) 7x² - 15x + 2 = 0 biết một nghiệm x₁ = 2.",
+      "prompt": "Tính nhẩm nghiệm của các phương trình sau:\na) $2x^2 - 9x + 7 = 0$;\nb) $3x^2 + 11x + 8 = 0$;\nc) $7x^2 - 15x + 2 = 0$, biết phương trình có một nghiệm $x_1 = 2$.",
+      "hint": "Kiểm tra tổng $a + b + c = 0$ (câu a), $a - b + c = 0$ (câu b) và dùng tích $x_1x_2 = \\dfrac{c}{a}$ (câu c).",
+      "solution": [
+        "#### a) $\\boldsymbol{2x^2 - 9x + 7 = 0}$",
+        "Vì $a + b + c = 2 + (-9) + 7 = 0$ nên phương trình có hai nghiệm: **$x_1 = 1$** và **$x_2 = \\dfrac{c}{a} = \\dfrac{7}{2}$**.",
+        "#### b) $\\boldsymbol{3x^2 + 11x + 8 = 0}$",
+        "Vì $a - b + c = 3 - 11 + 8 = 0$ nên phương trình có hai nghiệm: **$x_1 = -1$** và **$x_2 = -\\dfrac{c}{a} = -\\dfrac{8}{3}$**.",
+        "#### c) $\\boldsymbol{7x^2 - 15x + 2 = 0}$ biết $\\boldsymbol{x_1 = 2}$",
+        "Theo định lí Viète, tích hai nghiệm là $x_1x_2 = \\dfrac{c}{a} = \\dfrac{2}{7}$.",
+        "Thay $x_1 = 2$, ta được $2x_2 = \\dfrac{2}{7} \\Rightarrow x_2 = \\dfrac{1}{7}$.",
+        "Vậy nghiệm còn lại của phương trình là **$x_2 = \\dfrac{1}{7}$**."
+      ]
+    },
+    {
+      "slug": "bai-6-25-trang-24-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.25 trang 24 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 24,
+      "excerpt": "Tìm hai số u và v, biết: a) u + v = 20, uv = 99; b) u + v = 2, uv = 15.",
+      "prompt": "Tìm hai số $u$ và $v$, biết:\na) $u + v = 20,\\; uv = 99$;\nb) $u + v = 2,\\; uv = 15$.",
+      "hint": "Kiểm tra điều kiện $S^2 - 4P \\ge 0$, rồi giải phương trình $x^2 - Sx + P = 0$.",
+      "solution": [
+        "#### a) $\\boldsymbol{u + v = 20,\\; uv = 99}$",
+        "Ta có $S = 20,\\; P = 99$ và $S^2 - 4P = 20^2 - 4 \\cdot 99 = 400 - 396 = 4 > 0$.",
+        "Hai số $u, v$ là hai nghiệm của phương trình:",
+        "$$x^2 - 20x + 99 = 0.$$",
+        "Ta có $\\Delta' = (-10)^2 - 99 = 1 \\Rightarrow x_1 = 10 + 1 = 11,\\; x_2 = 10 - 1 = 9$.",
+        "Vậy hai số cần tìm là **$u = 11,\\; v = 9$** hoặc **$u = 9,\\; v = 11$**.",
+        "#### b) $\\boldsymbol{u + v = 2,\\; uv = 15}$",
+        "Ta có $S = 2,\\; P = 15$ và $S^2 - 4P = 2^2 - 4 \\cdot 15 = 4 - 60 = -56 < 0$.",
+        "Vậy **không tồn tại** hai số $u$ và $v$ thỏa mãn điều kiện đề bài."
+      ]
+    },
+    {
+      "slug": "bai-6-26-trang-24-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.26 trang 24 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 24,
+      "excerpt": "Chứng tỏ ax² + bx + c = a(x - x₁)(x - x₂). Áp dụng phân tích thành nhân tử: a) x² + 11x + 18; b) 3x² + 5x - 2.",
+      "prompt": "Chứng tỏ rằng nếu phương trình bậc hai $ax^2 + bx + c = 0$ có hai nghiệm là $x_1$ và $x_2$ thì đa thức $ax^2 + bx + c$ phân tích được thành nhân tử như sau:\n$$ax^2 + bx + c = a(x - x_1)(x - x_2).$$\nÁp dụng: Phân tích các đa thức sau thành nhân tử:\na) $x^2 + 11x + 18$;\nb) $3x^2 + 5x - 2$.",
+      "hint": "Từ định lí Viète suy ra $b = -a(x_1 + x_2)$ và $c = ax_1x_2$, thay vào $ax^2 + bx + c$ rồi đặt nhân tử chung.",
+      "solution": [
+        "#### Chứng minh công thức phân tích",
+        "Vì $x_1, x_2$ là hai nghiệm của phương trình $ax^2 + bx + c = 0$ ($a \\neq 0$) nên theo định lí Viète:",
+        "$$x_1 + x_2 = -\\dfrac{b}{a} \\Rightarrow b = -a(x_1 + x_2); \\qquad x_1x_2 = \\dfrac{c}{a} \\Rightarrow c = ax_1x_2.$$",
+        "Thay vào đa thức $ax^2 + bx + c$, ta được:",
+        "$$\\begin{aligned}\nax^2 + bx + c &= ax^2 - a(x_1 + x_2)x + ax_1x_2 \\\\\n&= a\\left(x^2 - x_1x - x_2x + x_1x_2\\right) \\\\\n&= a\\left[x(x - x_1) - x_2(x - x_1)\\right] \\\\\n&= a(x - x_1)(x - x_2)\\;(\\text{đpcm}).\n\\end{aligned}$$",
+        "#### Áp dụng a) $\\boldsymbol{x^2 + 11x + 18}$",
+        "Phương trình $x^2 + 11x + 18 = 0$ có $\\Delta = 121 - 72 = 49 \\Rightarrow x_1 = -2,\\; x_2 = -9$.",
+        "Do đó: **$x^2 + 11x + 18 = (x + 2)(x + 9)$**.",
+        "#### Áp dụng b) $\\boldsymbol{3x^2 + 5x - 2}$",
+        "Phương trình $3x^2 + 5x - 2 = 0$ có $\\Delta = 25 - 4 \\cdot 3 \\cdot (-2) = 49 \\Rightarrow x_1 = \\dfrac{-5 + 7}{6} = \\dfrac{1}{3},\\; x_2 = \\dfrac{-5 - 7}{6} = -2$.",
+        "Do đó: **$3x^2 + 5x - 2 = 3\\left(x - \\dfrac{1}{3}\\right)(x + 2) = (3x - 1)(x + 2)$**."
+      ]
+    },
+    {
+      "slug": "bai-6-27-trang-24-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.27 trang 24 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 24,
+      "excerpt": "Một bể bơi hình chữ nhật có diện tích 300 m² và chu vi là 74 m. Tính các kích thước của bể bơi này.",
+      "prompt": "Một bể bơi hình chữ nhật có diện tích $300\\text{ m}^2$ và chu vi là $74\\text{ m}$. Tính các kích thước của bể bơi này.",
+      "hint": "Nửa chu vi là tổng chiều dài và chiều rộng ($74 : 2 = 37\\text{ m}$), diện tích là tích ($300\\text{ m}^2$). Lập phương trình $x^2 - 37x + 300 = 0$.",
+      "solution": [
+        "Nửa chu vi của bể bơi hình chữ nhật là $74 : 2 = 37\\text{ (m)}$.",
+        "Suy ra tổng chiều dài và chiều rộng bằng $37\\text{ m}$, tích chiều dài và chiều rộng (diện tích) bằng $300\\text{ m}^2$.",
+        "Chiều dài và chiều rộng của bể bơi là hai nghiệm của phương trình:",
+        "$$x^2 - 37x + 300 = 0.$$",
+        "Ta có $\\Delta = (-37)^2 - 4 \\cdot 1 \\cdot 300 = 1\\,369 - 1\\,200 = 169 > 0$, $\\sqrt{\\Delta} = 13$.",
+        "Phương trình có hai nghiệm phân biệt:",
+        "$$x_1 = \\dfrac{37 + 13}{2} = 25; \\qquad x_2 = \\dfrac{37 - 13}{2} = 12.$$",
+        "Vậy bể bơi có chiều dài là **$25\\text{ m}$** và chiều rộng là **$12\\text{ m}$**."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-21-giai-bai-toan-bang-cach-lap-phuong-trinh",
+  "chapterId": "chuong-6",
+  "volume": 2,
+  "title": "Bài 21: Giải bài toán bằng cách lập phương trình",
+  "seoTitle": "Giải Toán 9 Bài 21: Giải bài toán bằng cách lập phương trình (đủ 6.28 – 6.33 trang 27 Tập 2) - Kết nối tri thức",
+  "summary": "Lý thuyết 3 bước giải bài toán bằng cách lập phương trình bậc hai và lời giải chi tiết trọn bộ Luyện tập + 6 bài tập SGK Toán 9 Tập 2 Kết nối tri thức (Bài 6.28 đến Bài 6.33 trang 27).",
+  "updatedAt": "2026-12-23T17:10:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "theory": {
+    "slug": "ly-thuyet-bai-21-giai-bai-toan-bang-cach-lap-phuong-trinh",
+    "title": "Lý thuyết Bài 21: Giải bài toán bằng cách lập phương trình — Toán 9 Kết nối tri thức",
+    "summary": "Quy trình 3 bước giải bài toán bằng cách lập phương trình bậc hai và các dạng toán thực tế thường gặp (hình học, chuyển động, năng suất, lãi suất – tăng trưởng).",
+    "blocks": [
+      {
+        "heading": "1. Ba bước giải bài toán bằng cách lập phương trình",
+        "subHeading": "Quy trình chuẩn trình bày tự luận thi vào 10",
+        "boxTitle": "Các bước giải",
+        "boxContent": [
+          "- **Bước 1 (Lập phương trình)**: Chọn ẩn số và đặt điều kiện thích hợp cho ẩn ($x > 0$, $x \\in \\mathbb{N}^*$, ...); biểu diễn các đại lượng chưa biết theo ẩn và các đại lượng đã biết; lập phương trình biểu thị mối quan hệ giữa các đại lượng.",
+          "- **Bước 2 (Giải phương trình)**: Biến đổi về phương trình bậc hai $ax^2 + bx + c = 0$ rồi giải bằng công thức nghiệm ($\\Delta$ hoặc $\\Delta'$).",
+          "- **Bước 3 (Kiểm tra và kết luận)**: Đối chiếu từng nghiệm tìm được với điều kiện của ẩn ở Bước 1, loại nghiệm không phù hợp rồi kết luận đầy đủ đơn vị."
+        ],
+        "note": "Trong các bài toán chuyển động hoặc năng suất, cần đổi thống nhất đơn vị thời gian (phút $\\to$ giờ) và đặt điều kiện mẫu số khác $0$ trước khi quy đồng khử mẫu."
+      }
+    ]
+  },
+  "quickQuizzes": [
+    {
+      "question": "Một mảnh đất hình chữ nhật có diện tích $360\\text{ m}^2$. Nếu gọi chiều rộng là $x$ (m) với $x > 0$ thì chiều dài của mảnh đất là:",
+      "options": [
+        "$360 - x$ (m)",
+        "$\\dfrac{360}{x}$ (m)",
+        "$360x$ (m)",
+        "$\\dfrac{180}{x}$ (m)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Vì diện tích bằng chiều dài nhân chiều rộng nên chiều dài bằng $\\dfrac{360}{x}$ (m)."
+    }
+  ],
+  "items": [
+    {
+      "slug": "luyen-tap-trang-27-toan-9-tap-2",
+      "kind": "luyen-tap",
+      "label": "Luyện tập trang 27 Toán 9 Tập 2",
+      "sectionTitle": "Luyện tập trong bài",
+      "page": 27,
+      "excerpt": "Một đội xe chở 120 tấn hàng. Khi làm việc có 2 xe điều đi nơi khác nên mỗi xe phải chở thêm 3 tấn. Hỏi đội xe có bao nhiêu chiếc?",
+      "prompt": "Một đội xe gồm các xe tải cùng loại, cần phải chở $120$ tấn hàng. Tuy nhiên khi làm việc, có hai xe phải điều chuyển đi nơi khác nên mỗi xe phải chở thêm $3$ tấn hàng. Hỏi đội xe đó có bao nhiêu chiếc xe tải?",
+      "hint": "Gọi số xe ban đầu là $x$ ($x \\in \\mathbb{N}^*,\\; x > 2$). Lập phương trình $\\dfrac{120}{x - 2} - \\dfrac{120}{x} = 3$.",
+      "solution": [
+        "Gọi $x$ (chiếc) là số xe tải ban đầu của đội xe (điều kiện: $x \\in \\mathbb{N}^*,\\; x > 2$).",
+        "- Theo dự định, mỗi xe chở $\\dfrac{120}{x}$ (tấn hàng).",
+        "- Thực tế chỉ còn $x - 2$ xe nên mỗi xe chở $\\dfrac{120}{x - 2}$ (tấn hàng).",
+        "Vì mỗi xe phải chở thêm $3$ tấn hàng nên ta có phương trình:",
+        "$$\\begin{aligned}\n\\dfrac{120}{x - 2} - \\dfrac{120}{x} &= 3 \\\\\n\\dfrac{120x - 120(x - 2)}{x(x - 2)} &= 3 \\\\\n\\dfrac{240}{x^2 - 2x} &= 3 \\\\\nx^2 - 2x &= 80 \\\\\nx^2 - 2x - 80 &= 0.\n\\end{aligned}$$",
+        "Ta có $\\Delta' = (-1)^2 - 1 \\cdot (-80) = 81 > 0$, $\\sqrt{\\Delta'} = 9$.",
+        "Phương trình có hai nghiệm: $x_1 = 1 + 9 = 10$ (thỏa mãn điều kiện) và $x_2 = 1 - 9 = -8$ (loại).",
+        "Vậy đội xe đó có **$10$ chiếc xe tải**."
+      ]
+    },
+    {
+      "slug": "bai-6-28-trang-27-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.28 trang 27 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 27,
+      "excerpt": "Mảnh đất hình chữ nhật diện tích 360 m². Tăng rộng 3 m, giảm dài 4 m thì diện tích không đổi. Tìm kích thước mảnh đất.",
+      "prompt": "Một mảnh đất hình chữ nhật có diện tích $360\\text{ m}^2$. Nếu tăng chiều rộng $3\\text{ m}$ và giảm chiều dài $4\\text{ m}$ thì diện tích mảnh đất không đổi. Tìm các kích thước của mảnh đất đó.",
+      "hint": "Gọi chiều rộng là $x$ ($x > 0$), chiều dài là $\\dfrac{360}{x}$. Lập phương trình $(x + 3)\\left(\\dfrac{360}{x} - 4\\right) = 360$.",
+      "solution": [
+        "Gọi chiều rộng của mảnh đất là $x$ (m) (điều kiện: $x > 0$).",
+        "Chiều dài của mảnh đất là $\\dfrac{360}{x}$ (m) (điều kiện $\\dfrac{360}{x} > 4 \\Leftrightarrow x < 90$).",
+        "Sau khi tăng chiều rộng $3\\text{ m}$ và giảm chiều dài $4\\text{ m}$, diện tích mảnh đất không đổi nên ta có phương trình:",
+        "$$\\begin{aligned}\n(x + 3)\\left(\\dfrac{360}{x} - 4\\right) &= 360 \\\\\n360 - 4x + \\dfrac{1\\,080}{x} - 12 &= 360 \\\\\n-4x^2 - 12x + 1\\,080 &= 0 \\\\\nx^2 + 3x - 270 &= 0.\n\\end{aligned}$$",
+        "Ta có $\\Delta = 3^2 - 4 \\cdot 1 \\cdot (-270) = 9 + 1\\,080 = 1\\,089 > 0$, $\\sqrt{\\Delta} = 33$.",
+        "Phương trình có hai nghiệm: $x_1 = \\dfrac{-3 + 33}{2} = 15$ (thỏa mãn) và $x_2 = \\dfrac{-3 - 33}{2} = -18$ (loại).",
+        "Chiều dài mảnh đất là $\\dfrac{360}{15} = 24\\text{ (m)}$.",
+        "Vậy mảnh đất có chiều rộng là **$15\\text{ m}$** và chiều dài là **$24\\text{ m}$**."
+      ]
+    },
+    {
+      "slug": "bai-6-29-trang-27-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.29 trang 27 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 27,
+      "excerpt": "Sau hai năm, số dân thành phố tăng từ 1 200 000 người lên 1 452 000 người. Hỏi trung bình mỗi năm dân số tăng bao nhiêu phần trăm?",
+      "prompt": "Sau hai năm, số dân của một thành phố tăng từ $1\\,200\\,000$ người lên $1\\,452\\,000$ người. Hỏi trung bình mỗi năm dân số của thành phố đó tăng bao nhiêu phần trăm?",
+      "hint": "Gọi tỉ lệ tăng dân số trung bình mỗi năm là $x\\%$ ($x > 0$). Sau hai năm, dân số là $1\\,200\\,000\\left(1 + \\dfrac{x}{100}\\right)^2$.",
+      "solution": [
+        "Gọi tỉ lệ tăng dân số trung bình mỗi năm của thành phố là $x\\%$ (điều kiện: $x > 0$).",
+        "- Sau năm thứ nhất, số dân là: $1\\,200\\,000\\left(1 + \\dfrac{x}{100}\\right)$ (người).",
+        "- Sau năm thứ hai, số dân là: $1\\,200\\,000\\left(1 + \\dfrac{x}{100}\\right)^2$ (người).",
+        "Theo đề bài, ta có phương trình:",
+        "$$\\begin{aligned}\n1\\,200\\,000\\left(1 + \\dfrac{x}{100}\\right)^2 &= 1\\,452\\,000 \\\\\n\\left(1 + \\dfrac{x}{100}\\right)^2 &= \\dfrac{1\\,452\\,000}{1\\,200\\,000} = 1{,}21.\n\\end{aligned}$$",
+        "Vì $1 + \\dfrac{x}{100} > 0$ nên $1 + \\dfrac{x}{100} = \\sqrt{1{,}21} = 1{,}1 \\Rightarrow \\dfrac{x}{100} = 0{,}1 \\Rightarrow x = 10$ (thỏa mãn).",
+        "Vậy trung bình mỗi năm dân số của thành phố đó tăng **$10\\%$**."
+      ]
+    },
+    {
+      "slug": "bai-6-30-trang-27-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.30 trang 27 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 27,
+      "excerpt": "Thanh sô cô la 12×7×3 cm giảm 10% thể tích, giữ nguyên độ dày 3 cm, giảm dài và rộng cùng một số cm. Tìm kích thước mới (làm tròn hàng phần trăm).",
+      "prompt": "Một thanh sô cô la có dạng hình hộp chữ nhật với chiều dài $12\\text{ cm}$, chiều rộng $7\\text{ cm}$ và độ dày $3\\text{ cm}$. Do giá nguyên liệu ca cao tăng nhưng vẫn muốn giữ nguyên giá bán nên nhà sản xuất quyết định giảm $10\\%$ thể tích của mỗi thanh sô cô la. Để thực hiện việc này, nhà sản xuất dự định làm thanh sô cô la mới có cùng độ dày $3\\text{ cm}$ như thanh cũ, nhưng chiều dài và chiều rộng sẽ giảm đi cùng một số centimét. Hỏi kích thước của thanh sô cô la mới là bao nhiêu (làm tròn kết quả đến hàng phần trăm của cm)?",
+      "hint": "Gọi phần giảm đi là $x$ (cm) ($0 < x < 7$). Vì độ dày giữ nguyên nên diện tích mặt đáy mới bằng $90\\%$ diện tích cũ: $(12 - x)(7 - x) = 0{,}9 \\cdot 12 \\cdot 7$.",
+      "solution": [
+        "Gọi $x$ (cm) là độ dài giảm đi của chiều dài và chiều rộng thanh sô cô la mới (điều kiện: $0 < x < 7$).",
+        "Khi đó, thanh sô cô la mới có chiều dài $12 - x$ (cm), chiều rộng $7 - x$ (cm) và độ dày $3\\text{ cm}$.",
+        "Vì thể tích giảm $10\\%$ (tức là còn $90\\%$) và độ dày giữ nguyên bằng $3\\text{ cm}$ nên ta có phương trình:",
+        "$$\\begin{aligned}\n3(12 - x)(7 - x) &= 0{,}9 \\cdot (3 \\cdot 12 \\cdot 7) \\\\\n(12 - x)(7 - x) &= 75{,}6 \\\\\nx^2 - 19x + 84 &= 75{,}6 \\\\\nx^2 - 19x + 8{,}4 &= 0.\n\\end{aligned}$$",
+        "Ta có $\\Delta = (-19)^2 - 4 \\cdot 1 \\cdot 8{,}4 = 361 - 33{,}6 = 327{,}4 > 0$.",
+        "Phương trình có hai nghiệm:",
+        "$$x_1 = \\dfrac{19 + \\sqrt{327{,}4}}{2} \\approx 18{,}55\\;(\\text{loại vì } x < 7); \\qquad x_2 = \\dfrac{19 - \\sqrt{327{,}4}}{2} \\approx 0{,}4529\\;(\\text{thỏa mãn}).$$",
+        "Khi đó kích thước thanh sô cô la mới là:",
+        "- Chiều dài: $12 - 0{,}4529 \\approx \\mathbf{11{,}55\\text{ cm}}$;",
+        "- Chiều rộng: $7 - 0{,}4529 \\approx \\mathbf{6{,}55\\text{ cm}}$;",
+        "- Độ dày: **$\\mathbf{3\\text{ cm}}$**."
+      ]
+    },
+    {
+      "slug": "bai-6-31-trang-27-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.31 trang 27 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 27,
+      "excerpt": "Máy bay bay Hà Nội – TP.HCM (1 200 km), nghỉ 96 phút rồi bay về với vận tốc lớn hơn lúc đi 100 km/h. Tổng thời gian 6 giờ. Tính vận tốc lúc đi.",
+      "prompt": "Một máy bay khởi hành từ Hà Nội vào Thành phố Hồ Chí Minh, sau đó nghỉ $96$ phút và tiếp tục bay về Hà Nội với vận tốc lớn hơn vận tốc lúc đi là $100\\text{ km/h}$. Tổng thời gian của cả hành trình, kể từ khi xuất phát từ Hà Nội đến khi quay về Hà Nội là $6$ giờ. Tính vận tốc của máy bay lúc đi, biết quãng đường bay Hà Nội – Thành phố Hồ Chí Minh dài khoảng $1\\,200\\text{ km}$.",
+      "hint": "Đổi $96\\text{ phút} = 1{,}6\\text{ giờ}$. Tổng thời gian bay đi và về là $6 - 1{,}6 = 4{,}4\\text{ giờ}$. Lập phương trình $\\dfrac{1\\,200}{x} + \\dfrac{1\\,200}{x + 100} = 4{,}4$.",
+      "solution": [
+        "Đổi $96\\text{ phút} = \\dfrac{96}{60} = 1{,}6\\text{ (giờ)}$.",
+        "Tổng thời gian máy bay thực tế bay cả đi lẫn về là: $6 - 1{,}6 = 4{,}4 = \\dfrac{22}{5}\\text{ (giờ)}$.",
+        "Gọi $x$ (km/h) là vận tốc của máy bay lúc đi (điều kiện: $x > 0$). Khi đó vận tốc lúc về là $x + 100$ (km/h).",
+        "- Thời gian bay lúc đi: $\\dfrac{1\\,200}{x}$ (giờ);",
+        "- Thời gian bay lúc về: $\\dfrac{1\\,200}{x + 100}$ (giờ).",
+        "Theo đề bài, ta có phương trình:",
+        "$$\\begin{aligned}\n\\dfrac{1\\,200}{x} + \\dfrac{1\\,200}{x + 100} &= \\dfrac{22}{5} \\\\\n\\dfrac{600}{x} + \\dfrac{600}{x + 100} &= \\dfrac{11}{5} \\\\\n3\\,000(2x + 100) &= 11x(x + 100) \\\\\n11x^2 - 4\\,900x - 300\\,000 &= 0.\n\\end{aligned}$$",
+        "Ta có $\\Delta' = (-2\\,450)^2 - 11 \\cdot (-300\\,000) = 6\\,002\\,500 + 3\\,300\\,000 = 9\\,302\\,500 > 0$, $\\sqrt{\\Delta'} = 3\\,050$.",
+        "Phương trình có hai nghiệm:",
+        "$$x_1 = \\dfrac{2\\,450 + 3\\,050}{11} = \\dfrac{5\\,500}{11} = 500\\;(\\text{thỏa mãn}); \\qquad x_2 = \\dfrac{2\\,450 - 3\\,050}{11} = -\\dfrac{600}{11}\\;(\\text{loại}).$$",
+        "Vậy vận tốc của máy bay lúc đi là **$500\\text{ km/h}$**."
+      ]
+    },
+    {
+      "slug": "bai-6-32-trang-27-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.32 trang 27 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 27,
+      "excerpt": "Ô tô khách đi Hà Nội – Hải Phòng (120 km). Sau 30 phút, ô tô con đi cùng tuyến, nhanh hơn 20 km/h và đến cùng lúc. Tính vận tốc mỗi xe.",
+      "prompt": "Một ô tô khách khởi hành từ Hà Nội đi Hải Phòng. Sau đó $30$ phút, một ô tô con xuất phát từ cùng địa điểm ở Hà Nội và cũng đi Hải Phòng trên cùng tuyến đường, với vận tốc lớn hơn vận tốc của ô tô khách là $20\\text{ km/h}$. Hai xe đến cùng một địa điểm ở Hải Phòng tại cùng một thời điểm. Hãy tính vận tốc của mỗi ô tô, biết rằng quãng đường Hà Nội – Hải Phòng dài khoảng $120\\text{ km}$.",
+      "hint": "Đổi $30\\text{ phút} = \\dfrac{1}{2}\\text{ giờ}$. Thời gian đi của ô tô khách nhiều hơn ô tô con là $\\dfrac{1}{2}\\text{ giờ}$: $\\dfrac{120}{x} - \\dfrac{120}{x + 20} = \\dfrac{1}{2}$.",
+      "solution": [
+        "Đổi $30\\text{ phút} = \\dfrac{1}{2}\\text{ (giờ)}$.",
+        "Gọi $x$ (km/h) là vận tốc của ô tô khách (điều kiện: $x > 0$). Vận tốc của ô tô con là $x + 20$ (km/h).",
+        "- Thời gian đi hết $120\\text{ km}$ của ô tô khách là $\\dfrac{120}{x}$ (giờ).",
+        "- Thời gian đi hết $120\\text{ km}$ của ô tô con là $\\dfrac{120}{x + 20}$ (giờ).",
+        "Vì ô tô con xuất phát sau $30$ phút nhưng hai xe đến Hải Phòng cùng lúc nên ta có phương trình:",
+        "$$\\begin{aligned}\n\\dfrac{120}{x} - \\dfrac{120}{x + 20} &= \\dfrac{1}{2} \\\\\n\\dfrac{2\\,400}{x(x + 20)} &= \\dfrac{1}{2} \\\\\nx^2 + 20x - 4\\,800 &= 0.\n\\end{aligned}$$",
+        "Ta có $\\Delta' = 10^2 - 1 \\cdot (-4\\,800) = 4\\,900 > 0$, $\\sqrt{\\Delta'} = 70$.",
+        "Phương trình có hai nghiệm: $x_1 = -10 + 70 = 60$ (thỏa mãn) và $x_2 = -10 - 70 = -80$ (loại).",
+        "Vậy vận tốc của ô tô khách là **$60\\text{ km/h}$** và vận tốc của ô tô con là $60 + 20 =$ **$80\\text{ km/h}$**."
+      ]
+    },
+    {
+      "slug": "bai-6-33-trang-27-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.33 trang 27 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 27,
+      "excerpt": "Xưởng may 1 500 áo theo kế hoạch. Mỗi ngày may thêm 10 áo nên trước thời hạn 3 ngày đã may được 1 320 áo. Tính số áo kế hoạch mỗi ngày.",
+      "prompt": "Một xưởng may phải may $1\\,500$ chiếc áo trong thời gian quy định. Để hoàn thành sớm kế hoạch, mỗi ngày xưởng đã may được nhiều hơn $10$ chiếc áo so với số áo phải may trong một ngày theo kế hoạch. Do đó, ba ngày trước khi hết thời hạn, xưởng đã may được $1\\,320$ áo. Hỏi theo kế hoạch, mỗi ngày xưởng đó phải may xong bao nhiêu chiếc áo?",
+      "hint": "Gọi số áo mỗi ngày theo kế hoạch là $x$ ($x \\in \\mathbb{N}^*$). Thời gian may $1\\,320$ áo với năng suất $x + 10$ ít hơn thời gian quy định là $3$ ngày: $\\dfrac{1\\,500}{x} - \\dfrac{1\\,320}{x + 10} = 3$.",
+      "solution": [
+        "Gọi $x$ (chiếc áo) là số áo xưởng phải may mỗi ngày theo kế hoạch (điều kiện: $x \\in \\mathbb{N}^*$).",
+        "- Thời gian quy định theo kế hoạch là $\\dfrac{1\\,500}{x}$ (ngày).",
+        "- Thực tế mỗi ngày xưởng may được $x + 10$ (chiếc áo), nên thời gian để may xong $1\\,320$ chiếc áo là $\\dfrac{1\\,320}{x + 10}$ (ngày).",
+        "Vì số ngày thực tế này ít hơn thời gian quy định là $3$ ngày nên ta có phương trình:",
+        "$$\\begin{aligned}\n\\dfrac{1\\,500}{x} - \\dfrac{1\\,320}{x + 10} &= 3 \\\\\n\\dfrac{500}{x} - \\dfrac{440}{x + 10} &= 1 \\\\\n500(x + 10) - 440x &= x(x + 10) \\\\\n60x + 5\\,000 &= x^2 + 10x \\\\\nx^2 - 50x - 5\\,000 &= 0.\n\\end{aligned}$$",
+        "Ta có $\\Delta' = (-25)^2 - 1 \\cdot (-5\\,000) = 625 + 5\\,000 = 5\\,625 > 0$, $\\sqrt{\\Delta'} = 75$.",
+        "Phương trình có hai nghiệm: $x_1 = 25 + 75 = 100$ (thỏa mãn) và $x_2 = 25 - 75 = -50$ (loại).",
+        "Vậy theo kế hoạch, mỗi ngày xưởng đó phải may xong **$100$ chiếc áo**."
+      ]
+    }
+  ]
+}
