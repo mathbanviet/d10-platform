@@ -1,0 +1,130 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-23-bang-tan-so-tuong-doi-va-bieu-do-tan-so-tuong-doi",
+  "chapterId": "chuong-7",
+  "volume": 2,
+  "title": "Bài 23: Bảng tần số tương đối và biểu đồ tần số tương đối",
+  "seoTitle": "Giải Toán 9 Bài 23: Bảng tần số tương đối và biểu đồ tần số tương đối (đủ 7.6 – 7.10 trang 42 Tập 2) - Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm và lời giải chi tiết trọn bộ 5 bài tập Bài 23 SGK Toán 9 Tập 2 Kết nối tri thức (Bài 7.6 đến Bài 7.10 trang 42) kèm biểu đồ hình quạt tròn và biểu đồ cột SVG.",
+  "updatedAt": "2026-12-24T11:30:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "theory": {
+    "slug": "ly-thuyet-bai-23-bang-tan-so-tuong-doi-va-bieu-do-tan-so-tuong-doi",
+    "title": "Lý thuyết Bài 23: Bảng tần số tương đối và biểu đồ tần số tương đối — Toán 9 Kết nối tri thức",
+    "summary": "1. Công thức tính tần số tương đối f_i = (m_i / n) · 100% — 2. Biểu đồ tần số tương đối dạng cột và biểu đồ hình quạt tròn (số đo cung 360° · f_i).",
+    "blocks": [
+      {
+        "heading": "1. Bảng tần số tương đối và biểu đồ hình quạt tròn",
+        "subHeading": "Công thức tính tần số tương đối và số đo góc hình quạt",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "- **Tần số tương đối** $f_i$ của giá trị $x_i$ là tỉ số phần trăm giữa tần số $m_i$ của giá trị đó và cỡ mẫu $n$:",
+          "$$f_i = \\dfrac{m_i}{n} \\cdot 100\\%.$$",
+          "- Tổng các tần số tương đối của tất cả các giá trị luôn bằng **$100\\%$**.",
+          "- Khi vẽ **biểu đồ hình quạt tròn**, hình quạt ứng với tần số tương đối $f_i$ có số đo cung bằng **$360^\\circ \\cdot f_i$**."
+        ],
+        "diagramId": "ch7-b23-quat-tron-theory"
+      }
+    ]
+  },
+  "quickQuizzes": [
+    {
+      "question": "Trong một lớp có $40$ học sinh, có $13$ bạn mặc áo cỡ S. Tần số tương đối của cỡ áo S là:",
+      "options": [
+        "$25\\%$",
+        "$30\\%$",
+        "$32{,}5\\%$",
+        "$35\\%$"
+      ],
+      "correctIndex": 2,
+      "explanation": "$f = \\dfrac{13}{40} \\cdot 100\\% = 32{,}5\\%$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-7-6-trang-42-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.6 trang 42 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 42,
+      "excerpt": "Lớp 9A có 40 bạn: 20 bạn cỡ M, 13 bạn cỡ S, 7 bạn cỡ L. Lập bảng tần số tương đối.",
+      "prompt": "Lớp $9A$ có $40$ bạn, trong đó $20$ bạn mặc áo cỡ M, $13$ bạn mặc áo cỡ S, $7$ bạn mặc áo cỡ L. Hãy lập bảng tần số tương đối cho dữ liệu này.",
+      "hint": "Chia số bạn của mỗi cỡ áo cho tổng số $40$ bạn rồi nhân với $100\\%$.",
+      "solution": [
+        "Tính tần số tương đối của từng cỡ áo (cỡ mẫu $n = 40$):",
+        "- **Cỡ M:** $\\dfrac{20}{40} \\cdot 100\\% = 50\\%$;\n- **Cỡ S:** $\\dfrac{13}{40} \\cdot 100\\% = 32{,}5\\%$;\n- **Cỡ L:** $\\dfrac{7}{40} \\cdot 100\\% = 17{,}5\\%$.",
+        "*(Kiểm tra tổng: $50\\% + 32{,}5\\% + 17{,}5\\% = 100\\%$.)*"
+      ]
+    },
+    {
+      "slug": "bai-7-7-trang-42-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.7 trang 42 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 42,
+      "excerpt": "Biểu đồ tranh bình chọn phần mềm học trực tuyến (mỗi biểu tượng = 2 HS): Skype (3), Zoom (11), Google Meet (6). Lập bảng tần số tương đối.",
+      "prompt": "Biểu đồ tranh biểu diễn số lượng học sinh lớp $9B$ bình chọn phần mềm học trực tuyến được yêu thích nhất: Skype ($3$ biểu tượng), Zoom ($11$ biểu tượng), Google Meet ($6$ biểu tượng), với mỗi biểu tượng biểu diễn cho $2$ học sinh. Lập bảng tần số tương đối cho dữ liệu được biểu diễn trong biểu đồ tranh trên.",
+      "hint": "Nhân số biểu tượng với $2$ để ra tần số ($6, 22, 12$; tổng $40$ học sinh) rồi tính tần số tương đối.",
+      "solution": [
+        "Số học sinh bình chọn từng phần mềm là: Skype: $3 \\cdot 2 = 6$ HS; Zoom: $11 \\cdot 2 = 22$ HS; Google Meet: $6 \\cdot 2 = 12$ HS. Tổng số học sinh: $n = 6 + 22 + 12 = 40$ HS.",
+        "Bảng tần số tương đối:",
+        "- **Skype:** $\\dfrac{6}{40} \\cdot 100\\% = 15\\%$;\n- **Zoom:** $\\dfrac{22}{40} \\cdot 100\\% = 55\\%$;\n- **Google Meet:** $\\dfrac{12}{40} \\cdot 100\\% = 30\\%$."
+      ]
+    },
+    {
+      "slug": "bai-7-8-trang-42-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.8 trang 42 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 42,
+      "excerpt": "Quay 150 lần tấm bìa 4 màu: Xanh (60), Đỏ (30), Tím (40), Vàng (20). a) Lập bảng tần số tương đối; b) Ước lượng xác suất màu xanh, màu vàng; c) Vẽ biểu đồ hình quạt tròn.",
+      "prompt": "Quay $150$ lần một tấm bìa hình tròn được chia thành bốn hình quạt với các màu xanh, đỏ, tím, vàng. Kết quả thu được: Xanh ($60$), Đỏ ($30$), Tím ($40$), Vàng ($20$).\na) Lập bảng tần số tương đối cho dữ liệu trên.\nb) Ước lượng các xác suất mũi tên chỉ vào hình quạt màu xanh, màu vàng.\nc) Vẽ biểu đồ hình quạt tròn biểu diễn bảng tần số tương đối thu được ở câu a.",
+      "hint": "Tần số tương đối của từng màu chính là xác suất thực nghiệm ước lượng cho màu đó. Số đo góc quạt bằng $360^\\circ \\cdot f_i$.",
+      "solutionDiagramId": "ch7-b23-7-8-sol",
+      "solution": [
+        "#### a) Bảng tần số tương đối ($n = 150$)",
+        "- **Xanh:** $\\dfrac{60}{150} \\cdot 100\\% = 40\\%$;\n- **Đỏ:** $\\dfrac{30}{150} \\cdot 100\\% = 20\\%$;\n- **Tím:** $\\dfrac{40}{150} \\cdot 100\\% \\approx 26{,}7\\%$;\n- **Vàng:** $\\dfrac{20}{150} \\cdot 100\\% \\approx 13{,}3\\%$.",
+        "#### b) Ước lượng xác suất",
+        "- Xác suất mũi tên chỉ vào hình quạt màu xanh khoảng **$40\\%$** ($= 0{,}4$).\n- Xác suất mũi tên chỉ vào hình quạt màu vàng khoảng **$13{,}3\\%$** ($\\approx 0{,}133$).",
+        "#### c) Vẽ biểu đồ hình quạt tròn",
+        "Số đo góc ở tâm của các hình quạt lần lượt là: Xanh $144^\\circ$, Đỏ $72^\\circ$, Tím $96^\\circ$, Vàng $48^\\circ$ (như hình vẽ trên)."
+      ]
+    },
+    {
+      "slug": "bai-7-9-trang-42-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.9 trang 42 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 42,
+      "excerpt": "Năm 2021 có 50,5 triệu lao động: Nông-lâm-thủy sản 13,9 triệu; Công nghiệp-XD 16,9 triệu; Dịch vụ 19,7 triệu. a) Lập bảng tần số tương đối; b) Vẽ biểu đồ hình quạt tròn; c) Tỉ lệ lao động không làm nông-lâm-thủy sản.",
+      "prompt": "Theo Tổng cục Thống kê, vào năm $2021$ trong số $50{,}5$ triệu lao động Việt Nam từ $15$ tuổi trở lên có $13{,}9$ triệu lao động đang làm việc trong lĩnh vực nông nghiệp, lâm nghiệp và thuỷ sản; $16{,}9$ triệu lao động đang làm việc trong lĩnh vực công nghiệp và xây dựng; $19{,}7$ triệu lao động đang làm việc trong lĩnh vực dịch vụ.\na) Lập bảng tần số tương đối cho dữ liệu trên.\nb) Vẽ biểu đồ hình quạt tròn biểu diễn bảng tần số tương đối thu được ở câu a.\nc) Tính tỉ lệ lao động không làm việc trong lĩnh vực nông nghiệp, lâm nghiệp và thuỷ sản.",
+      "hint": "Chia số lao động từng ngành cho $50{,}5$ rồi nhân $100\\%$ (làm tròn đến chữ số thập phân thứ nhất).",
+      "solutionDiagramId": "ch7-b23-7-9-sol",
+      "solution": [
+        "#### a) Bảng tần số tương đối (tổng $50{,}5$ triệu lao động)",
+        "- **Nông nghiệp, lâm nghiệp và thuỷ sản:** $\\dfrac{13{,}9}{50{,}5} \\cdot 100\\% \\approx 27{,}5\\%$;\n- **Công nghiệp và xây dựng:** $\\dfrac{16{,}9}{50{,}5} \\cdot 100\\% \\approx 33{,}5\\%$;\n- **Dịch vụ:** $\\dfrac{19{,}7}{50{,}5} \\cdot 100\\% \\approx 39{,}0\\%$.",
+        "#### b) Biểu đồ hình quạt tròn",
+        "Số đo góc của $3$ hình quạt lần lượt là $99^\\circ$, $120{,}5^\\circ$ và $140{,}5^\\circ$ (minh họa ở hình trên).",
+        "#### c) Tỉ lệ lao động không làm việc trong nông nghiệp, lâm nghiệp và thuỷ sản",
+        "Tỉ lệ cần tìm là: **$100\\% - 27{,}5\\% = 72{,}5\\%$** (hay $33{,}5\\% + 39{,}0\\% = 72{,}5\\%$)."
+      ]
+    },
+    {
+      "slug": "bai-7-10-trang-42-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.10 trang 42 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 42,
+      "excerpt": "Tỉ lệ tăng trưởng GDP 2022: Nông-lâm-thủy sản 3,36%; Công nghiệp-XD 7,78%; Dịch vụ 9,99%. a) Có phải bảng tần số tương đối không? b) Chọn và vẽ biểu đồ thích hợp.",
+      "prompt": "Bảng thống kê sau cho biết tỉ lệ tăng trưởng GDP năm $2022$ theo khu vực kinh tế: Nông nghiệp, lâm nghiệp và thuỷ sản ($3{,}36\\%$); Công nghiệp và xây dựng ($7{,}78\\%$); Dịch vụ ($9{,}99\\%$).\na) Bảng thống kê trên có là bảng tần số tương đối hay không?\nb) Lựa chọn loại biểu đồ thích hợp và biểu diễn bảng thống kê trên bằng loại biểu đồ đó.",
+      "hint": "Kiểm tra tổng các số phần trăm có bằng $100\\%$ hay không; nếu không phải tỉ lệ cơ cấu thì dùng biểu đồ cột thay vì hình quạt tròn.",
+      "solutionDiagramId": "ch7-b23-7-10-sol",
+      "solution": [
+        "#### a) Kiểm tra bảng tần số tương đối",
+        "Bảng thống kê trên **không phải là bảng tần số tương đối**, vì các số phần trăm biểu thị tốc độ tăng trưởng của từng khu vực so với năm trước (tổng $3{,}36\\% + 7{,}78\\% + 9{,}99\\% = 21{,}13\\% \\neq 100\\%$), không phải tỉ lệ phân bổ bộ phận trên tổng thể.",
+        "#### b) Chọn và vẽ biểu đồ thích hợp",
+        "Loại biểu đồ thích hợp nhất là **biểu đồ cột** (minh họa ở hình trên với $3$ cột có chiều cao $3{,}36\\%$, $7{,}78\\%$ và $9{,}99\\%$)."
+      ]
+    }
+  ]
+}

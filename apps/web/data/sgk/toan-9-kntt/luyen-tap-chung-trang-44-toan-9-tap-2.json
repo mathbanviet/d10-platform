@@ -1,0 +1,106 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "luyen-tap-chung-trang-44-toan-9-tap-2",
+  "chapterId": "chuong-7",
+  "volume": 2,
+  "title": "Luyện tập chung trang 44, 45",
+  "seoTitle": "Giải Toán 9 Luyện tập chung trang 44, 45 Tập 2 (đủ 7.11 – 7.16) - Kết nối tri thức",
+  "summary": "Lời giải chi tiết trọn bộ 6 bài tập Luyện tập chung trang 44, 45 SGK Toán 9 Tập 2 Kết nối tri thức (Bài 7.11 đến Bài 7.16) kèm biểu đồ cột, đoạn thẳng và hình quạt tròn SVG.",
+  "updatedAt": "2026-12-24T11:35:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "items": [
+    {
+      "slug": "bai-7-11-trang-44-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.11 trang 44 Toán 9 Tập 2",
+      "sectionTitle": "Luyện tập chung",
+      "page": 44,
+      "excerpt": "Số học sinh lớp 9B theo mức độ cận thị: Không cận thị (10), Cận thị nhẹ (13), Cận thị vừa (12), Cận thị nặng (5). a) Lập bảng tần số tương đối; b) Đa số học sinh cận thị hay không cận thị?",
+      "prompt": "Bảng thống kê sau cho biết số lượng học sinh của lớp $9B$ theo mức độ cận thị: Không cận thị ($10$), Cận thị nhẹ ($13$), Cận thị vừa ($12$), Cận thị nặng ($5$).\na) Lập bảng tần số tương đối cho bảng thống kê trên.\nb) Đa số học sinh của lớp $9B$ cận thị hay không cận thị?",
+      "hint": "Tổng số học sinh lớp $9B$ là $10 + 13 + 12 + 5 = 40$.",
+      "solution": [
+        "#### a) Bảng tần số tương đối ($n = 40$)",
+        "- **Không cận thị:** $\\dfrac{10}{40} \\cdot 100\\% = 25\\%$;\n- **Cận thị nhẹ:** $\\dfrac{13}{40} \\cdot 100\\% = 32{,}5\\%$;\n- **Cận thị vừa:** $\\dfrac{12}{40} \\cdot 100\\% = 30\\%$;\n- **Cận thị nặng:** $\\dfrac{5}{40} \\cdot 100\\% = 12{,}5\\%$.",
+        "#### b) Nhận xét",
+        "Tổng tỉ lệ học sinh bị cận thị (nhẹ, vừa, nặng) là $32{,}5\\% + 30\\% + 12{,}5\\% = 75\\% > 50\\%$. Vậy **đa số học sinh lớp $9B$ bị cận thị**."
+      ]
+    },
+    {
+      "slug": "bai-7-12-trang-45-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.12 trang 45 Toán 9 Tập 2",
+      "sectionTitle": "Luyện tập chung",
+      "page": 45,
+      "excerpt": "Tỉ lệ bình chọn văn nghệ khối 9 (300 học sinh): 9A (35%), 9B (25%), 9C (30%), 9D (10%). Lập bảng tần số.",
+      "prompt": "Tỉ lệ bình chọn các tiết mục văn nghệ của các lớp $9A, 9B, 9C, 9D$ tham gia hội diễn văn nghệ khối lớp $9$ như sau: $9A$ ($35\\%$), $9B$ ($25\\%$), $9C$ ($30\\%$), $9D$ ($10\\%$). Biết rằng có $300$ học sinh tham gia bình chọn. Lập bảng tần số biểu diễn số học sinh bình chọn cho tiết mục văn nghệ của mỗi lớp.",
+      "hint": "Tần số mỗi lớp bằng $300 \\cdot f_i$.",
+      "solution": [
+        "Số học sinh bình chọn cho từng lớp là:",
+        "- **Lớp $9A$:** $300 \\cdot 35\\% = 105$ (học sinh);\n- **Lớp $9B$:** $300 \\cdot 25\\% = 75$ (học sinh);\n- **Lớp $9C$:** $300 \\cdot 30\\% = 90$ (học sinh);\n- **Lớp $9D$:** $300 \\cdot 10\\% = 30$ (học sinh).",
+        "*(Kiểm tra tổng: $105 + 75 + 90 + 30 = 300$ học sinh.)*"
+      ]
+    },
+    {
+      "slug": "bai-7-13-trang-45-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.13 trang 45 Toán 9 Tập 2",
+      "sectionTitle": "Luyện tập chung",
+      "page": 45,
+      "excerpt": "Khảo sát căng tin: A, B, C, B, A, A, B, A, B, A (A: Tốt, B: Trung bình, C: Kém). Lập bảng tần số và bảng tần số tương đối.",
+      "prompt": "Bạn Hoàng khảo sát ý kiến của các bạn trong tổ về chất lượng phục vụ của căng tin trường thu được kết quả sau: $A, B, C, B, A, A, B, A, B, A$, trong đó $A$ là mức Tốt, $B$ là mức Trung bình, $C$ là mức Kém. Hãy lập bảng tần số và bảng tần số tương đối biểu diễn kết quả bạn Hoàng thu được.",
+      "hint": "Đếm số lần xuất hiện của $A, B, C$ trong tổng cộng $10$ ý kiến.",
+      "solution": [
+        "Tổng số ý kiến khảo sát là $n = 10$. Bảng tần số và tần số tương đối:",
+        "- **Tốt ($A$):** tần số **$5$**, tần số tương đối $\\dfrac{5}{10} \\cdot 100\\% = \\mathbf{50\\%}$;\n- **Trung bình ($B$):** tần số **$4$**, tần số tương đối $\\dfrac{4}{10} \\cdot 100\\% = \\mathbf{40\\%}$;\n- **Kém ($C$):** tần số **$1$**, tần số tương đối $\\dfrac{1}{10} \\cdot 100\\% = \\mathbf{10\\%}$."
+      ]
+    },
+    {
+      "slug": "bai-7-14-trang-45-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.14 trang 45 Toán 9 Tập 2",
+      "sectionTitle": "Luyện tập chung",
+      "page": 45,
+      "excerpt": "Biểu đồ cột Hình 7.16 cỡ giày nam khối 9: 36 (28), 37 (37), 38 (30), 39 (10), 40 (15). Lập bảng tần số và bảng tần số tương đối.",
+      "prompt": "Biểu đồ cột Hình 7.16 cho biết cỡ giày của các bạn nam khối lớp $9$ trong trường. Lập bảng tần số và bảng tần số tương đối cho dữ liệu được biểu diễn trên biểu đồ.",
+      "diagramId": "ch7-ltc-7-14-prompt",
+      "diagramCaption": "Hình 7.16",
+      "hint": "Tổng số học sinh nam là $28 + 37 + 30 + 10 + 15 = 120$.",
+      "solution": [
+        "Từ Hình 7.16, tổng số học sinh nam là $n = 28 + 37 + 30 + 10 + 15 = 120$. Bảng tần số và tần số tương đối (làm tròn đến chữ số thập phân thứ nhất):",
+        "- **Cỡ $36$:** tần số $28$, tần số tương đối $\\approx 23{,}3\\%$;\n- **Cỡ $37$:** tần số $37$, tần số tương đối $\\approx 30{,}8\\%$;\n- **Cỡ $38$:** tần số $30$, tần số tương đối $= 25{,}0\\%$;\n- **Cỡ $39$:** tần số $10$, tần số tương đối $\\approx 8{,}3\\%$;\n- **Cỡ $40$:** tần số $15$, tần số tương đối $= 12{,}5\\%$."
+      ]
+    },
+    {
+      "slug": "bai-7-15-trang-45-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.15 trang 45 Toán 9 Tập 2",
+      "sectionTitle": "Luyện tập chung",
+      "page": 45,
+      "excerpt": "Bảng tần số điểm thi Toán: 6 (5), 7 (8), 8 (12), 9 (10), 10 (4). Vẽ biểu đồ tần số dạng đoạn thẳng.",
+      "prompt": "Cho bảng tần số điểm thi môn Toán: điểm $6$ ($5$ HS), điểm $7$ ($8$ HS), điểm $8$ ($12$ HS), điểm $9$ ($10$ HS), điểm $10$ ($4$ HS). Vẽ biểu đồ tần số dạng đoạn thẳng cho bảng tần số trên.",
+      "hint": "Vẽ trục ngang ghi các mức điểm $6, 7, 8, 9, 10$; trục đứng ghi số học sinh từ $0$ đến $12$ rồi nối các điểm tương ứng.",
+      "solutionDiagramId": "ch7-ltc-7-15-sol",
+      "solution": [
+        "Đánh dấu $5$ điểm $(6; 5)$, $(7; 8)$, $(8; 12)$, $(9; 10)$, $(10; 4)$ trên mặt phẳng tọa độ rồi nối liên tiếp các điểm bằng các đoạn thẳng ta thu được biểu đồ tần số dạng đoạn thẳng như hình trên."
+      ]
+    },
+    {
+      "slug": "bai-7-16-trang-45-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.16 trang 45 Toán 9 Tập 2",
+      "sectionTitle": "Luyện tập chung",
+      "page": 45,
+      "excerpt": "Theo dõi thời tiết 30 ngày: Không mưa (10), Mưa nhỏ (8), Mưa to (12). a) Lập bảng tần số tương đối & vẽ biểu đồ hình quạt tròn; b) Ước lượng xác suất một ngày trời có mưa.",
+      "prompt": "Theo dõi thời tiết tại một điểm du lịch trong $30$ ngày người ta thu được bảng sau: Không mưa ($10$ ngày), Mưa nhỏ ($8$ ngày), Mưa to ($12$ ngày).\na) Lập bảng tần số tương đối và vẽ biểu đồ hình quạt tròn biểu diễn bảng tần số tương đối thu được.\nb) Ước lượng xác suất để một ngày trời có mưa ở điểm du lịch này.",
+      "hint": "Trời có mưa gồm cả hai trường hợp mưa nhỏ và mưa to ($8 + 12 = 20$ ngày).",
+      "solutionDiagramId": "ch7-ltc-7-16-sol",
+      "solution": [
+        "#### a) Bảng tần số tương đối & biểu đồ hình quạt tròn ($n = 30$)",
+        "- **Không mưa:** $\\dfrac{10}{30} \\cdot 100\\% \\approx 33{,}3\\%$ (góc ở tâm $120^\\circ$);\n- **Mưa nhỏ:** $\\dfrac{8}{30} \\cdot 100\\% \\approx 26{,}7\\%$ (góc ở tâm $96^\\circ$);\n- **Mưa to:** $\\dfrac{12}{30} \\cdot 100\\% = 40\\%$ (góc ở tâm $144^\\circ$).",
+        "Biểu đồ hình quạt tròn minh họa ở hình trên.",
+        "#### b) Ước lượng xác suất trời có mưa",
+        "Số ngày trời có mưa là $8 + 12 = 20$ (ngày). Xác suất để một ngày trời có mưa ước lượng khoảng **$\\dfrac{20}{30} = \\dfrac{2}{3} \\approx 66{,}7\\%$**."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-tap-cuoi-chuong-7-toan-9-tap-2",
+  "chapterId": "chuong-7",
+  "volume": 2,
+  "title": "Bài tập cuối chương 7",
+  "seoTitle": "Giải Toán 9 Bài tập cuối chương 7 Tập 2 (đủ 7.22 – 7.30 trang 54, 55) - Kết nối tri thức",
+  "summary": "Lời giải chi tiết trọn bộ 9 bài tập cuối chương 7 SGK Toán 9 Tập 2 Kết nối tri thức (Trắc nghiệm 7.22 – 7.25 và Tự luận 7.26 – 7.30 trang 54, 55) kèm đầy đủ 5 biểu đồ SVG chuẩn nét.",
+  "updatedAt": "2026-12-24T11:45:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "items": [
+    {
+      "slug": "bai-7-22-trang-54-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.22 trang 54 Toán 9 Tập 2",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 54,
+      "excerpt": "Gieo xúc xắc 50 lần: mặt 1 (8), mặt 2 (7), mặt 3 (?), mặt 4 (8), mặt 5 (6), mặt 6 (11). Tần số mặt 3 chấm là:",
+      "prompt": "Gieo một con xúc xắc $50$ lần cho kết quả tần số: mặt $1$ chấm ($8$), mặt $2$ chấm ($7$), mặt $3$ chấm ($?$), mặt $4$ chấm ($8$), mặt $5$ chấm ($6$), mặt $6$ chấm ($11$). Tần số xuất hiện của mặt $3$ chấm là:\n\nA. $9$.\nB. $10$.\nC. $11$.\nD. $12$.",
+      "hint": "Tổng các tần số bằng $50$.",
+      "solution": [
+        "**Đáp án đúng: B.**",
+        "Tần số xuất hiện mặt $3$ chấm là $50 - (8 + 7 + 8 + 6 + 11) = 50 - 40 = 10$."
+      ]
+    },
+    {
+      "slug": "bai-7-23-trang-54-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.23 trang 54 Toán 9 Tập 2",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 54,
+      "excerpt": "Từ bảng gieo xúc xắc 50 lần ở Bài 7.22, tần số tương đối xuất hiện của mặt 5 chấm là:",
+      "prompt": "Từ bảng gieo con xúc xắc $50$ lần (mặt $5$ chấm xuất hiện $6$ lần), tần số tương đối xuất hiện của mặt $5$ chấm là:\n\nA. $6\\%$.\nB. $8\\%$.\nC. $12\\%$.\nD. $14\\%$.",
+      "hint": "Tính $\\dfrac{6}{50} \\cdot 100\\%$.",
+      "solution": [
+        "**Đáp án đúng: C.**",
+        "Tần số tương đối của mặt $5$ chấm là $\\dfrac{6}{50} \\cdot 100\\% = 12\\%$."
+      ]
+    },
+    {
+      "slug": "bai-7-24-trang-54-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.24 trang 54 Toán 9 Tập 2",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 54,
+      "excerpt": "Để biểu diễn bảng thống kê gieo xúc xắc trên, không thể dùng loại biểu đồ nào sau đây?",
+      "prompt": "Để biểu diễn bảng thống kê tần số gieo xúc xắc trên, **không thể** dùng loại biểu đồ nào sau đây?\n\nA. Biểu đồ tranh.\nB. Biểu đồ tần số dạng cột.\nC. Biểu đồ tần số dạng đoạn thẳng.\nD. Biểu đồ cột kép.",
+      "hint": "Biểu đồ cột kép dùng để so sánh $2$ bộ dữ liệu cùng loại.",
+      "solution": [
+        "**Đáp án đúng: D.**",
+        "Bảng thống kê chỉ có $1$ dãy số liệu (tần số của $6$ mặt xúc xắc) nên không dùng biểu đồ cột kép."
+      ]
+    },
+    {
+      "slug": "bai-7-25-trang-54-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.25 trang 54 Toán 9 Tập 2",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 54,
+      "excerpt": "Để vẽ biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng, ta dùng giá trị nào đại diện cho nhóm [10; 20)?",
+      "prompt": "Cho bảng tần số tương đối ghép nhóm về thời gian đi từ nhà đến trường của học sinh lớp $9A$: $[0; 10)$ ($20\\%$), $[10; 20)$ ($55\\%$), $[20; 30)$ ($25\\%$). Để vẽ biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng, ta dùng giá trị nào đại diện cho nhóm số liệu $[10; 20)$?\n\nA. $10$.\nB. $15$.\nC. $20$.\nD. $30$.",
+      "hint": "Giá trị đại diện bằng trung bình cộng hai đầu mút $\\dfrac{10 + 20}{2}$.",
+      "solution": [
+        "**Đáp án đúng: B.**",
+        "Giá trị đại diện của nhóm $[10; 20)$ là $\\dfrac{10 + 20}{2} = 15$."
+      ]
+    },
+    {
+      "slug": "bai-7-26-trang-54-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.26 trang 54 Toán 9 Tập 2",
+      "sectionTitle": "B. Tự luận",
+      "page": 54,
+      "excerpt": "Biểu đồ Hình 7.22 tỉ lệ chiều cao cây keo trồng trong nhà kính: [0;10) 10%, [10;20) 20%, [20;30) 40%, [30;40) 30%. Lập bảng tần số tương đối ghép nhóm.",
+      "prompt": "Biểu đồ tần số tương đối ghép nhóm Hình 7.22 cho biết tỉ lệ chiều cao của các cây keo giống do một kĩ sư lâm nghiệp đã trồng trong nhà kính. Lập bảng tần số tương đối ghép nhóm cho dữ liệu được biểu diễn trên biểu đồ.",
+      "diagramId": "ch7-end-7-26-prompt",
+      "diagramCaption": "Hình 7.22",
+      "hint": "Đọc tỉ lệ phần trăm trên đỉnh mỗi cột ứng với $4$ nhóm chiều cao từ $[0; 10)$ đến $[30; 40)$.",
+      "solution": [
+        "Từ biểu đồ Hình 7.22, ta lập được bảng tần số tương đối ghép nhóm cho chiều cao các cây keo trồng trong nhà kính:",
+        "- **$[0; 10)$ cm:** $10\\%$;\n- **$[10; 20)$ cm:** $20\\%$;\n- **$[20; 30)$ cm:** $40\\%$;\n- **$[30; 40)$ cm:** $30\\%$."
+      ]
+    },
+    {
+      "slug": "bai-7-27-trang-55-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.27 trang 55 Toán 9 Tập 2",
+      "sectionTitle": "B. Tự luận",
+      "page": 55,
+      "excerpt": "Cây keo trồng ngoài trời: [0;10) 5, [10;20) 9, [20;30) 4, [30;40) 2. a) Vẽ biểu đồ tần số tương đối ghép nhóm dạng cột; b) So sánh với cây trồng trong nhà kính ở Bài 7.26.",
+      "prompt": "Kĩ sư lâm nghiệp trên cũng trồng một số cây keo giống khác ngoài trời và thu được kết quả chiều cao (cm): $[0; 10)$ ($5$ cây), $[10; 20)$ ($9$ cây), $[20; 30)$ ($4$ cây), $[30; 40)$ ($2$ cây).\na) Vẽ biểu đồ tần số tương đối ghép nhóm dạng cột cho bảng thống kê trên.\nb) Từ biểu đồ vừa vẽ và biểu đồ cho trong bài tập $7.26$, hãy so sánh chiều cao của các cây keo giống được trồng trong nhà kính và trồng ngoài trời.",
+      "hint": "Tổng số cây trồng ngoài trời là $20$ cây; tính tỉ lệ từng nhóm rồi so sánh tỉ lệ cây cao từ $20\\text{ cm}$ trở lên giữa hai môi trường.",
+      "solutionDiagramId": "ch7-end-7-27-sol",
+      "solution": [
+        "#### a) Bảng và biểu đồ tần số tương đối ghép nhóm ($n = 20$)",
+        "- $[0; 10)$: $25\\%$;\n- $[10; 20)$: $45\\%$;\n- $[20; 30)$: $20\\%$;\n- $[30; 40)$: $10\\%$.",
+        "Biểu đồ cột ghép nhóm minh họa ở hình trên.",
+        "#### b) So sánh cây trồng trong nhà kính và trồng ngoài trời",
+        "- Trong nhà kính: tỉ lệ cây cao từ $20\\text{ cm}$ trở lên là $40\\% + 30\\% = \\mathbf{70\\%}$ (cây thấp dưới $20\\text{ cm}$ chỉ chiếm $30\\%$).",
+        "- Ngoài trời: tỉ lệ cây cao từ $20\\text{ cm}$ trở lên chỉ có $20\\% + 10\\% = \\mathbf{30\\%}$ (cây thấp dưới $20\\text{ cm}$ chiếm tới $70\\%$).",
+        "Vậy các cây keo giống **trồng trong nhà kính phát triển cao hơn rõ rệt** so với cây trồng ngoài trời."
+      ]
+    },
+    {
+      "slug": "bai-7-28-trang-55-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.28 trang 55 Toán 9 Tập 2",
+      "sectionTitle": "B. Tự luận",
+      "page": 55,
+      "excerpt": "Bình chọn cầu thủ xuất sắc (500 HS): Huy 30%, Minh 25%, An 10%, Thảo 35%. a) Vẽ biểu đồ hình quạt tròn; b) Lập bảng tần số.",
+      "prompt": "Tỉ lệ học sinh bình chọn cho danh hiệu cầu thủ xuất sắc nhất trong giải bóng đá của trường: Huy ($30\\%$), Minh ($25\\%$), An ($10\\%$), Thảo ($35\\%$). Biết rằng có $500$ học sinh tham gia bình chọn.\na) Vẽ biểu đồ hình quạt tròn biểu diễn bảng tần số tương đối trên.\nb) Lập bảng tần số biểu diễn số học sinh bình chọn cho danh hiệu cầu thủ xuất sắc nhất trong giải bóng đá của trường.",
+      "hint": "Số đo góc quạt lần lượt là $108^\\circ, 90^\\circ, 36^\\circ, 126^\\circ$; tần số bằng $500 \\cdot f_i$.",
+      "solutionDiagramId": "ch7-end-7-28-sol",
+      "solution": [
+        "#### a) Biểu đồ hình quạt tròn",
+        "Số đo góc ở tâm của $4$ hình quạt lần lượt là: Huy $108^\\circ$, Minh $90^\\circ$, An $36^\\circ$, Thảo $126^\\circ$ (minh họa ở hình trên).",
+        "#### b) Bảng tần số ($n = 500$)",
+        "- **Huy:** $500 \\cdot 30\\% = \\mathbf{150}$ học sinh;\n- **Minh:** $500 \\cdot 25\\% = \\mathbf{125}$ học sinh;\n- **An:** $500 \\cdot 10\\% = \\mathbf{50}$ học sinh;\n- **Thảo:** $500 \\cdot 35\\% = \\mathbf{175}$ học sinh."
+      ]
+    },
+    {
+      "slug": "bai-7-29-trang-55-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.29 trang 55 Toán 9 Tập 2",
+      "sectionTitle": "B. Tự luận",
+      "page": 55,
+      "excerpt": "Lớp 9A có 20 HS cận thị: 10 nhẹ [0,25; 3,25), 8 vừa [3,25; 6,25), 2 nặng [6,25; 10,25). a) Lập bảng tần số & tần số tương đối ghép nhóm; b) Vẽ biểu đồ đoạn thẳng.",
+      "prompt": "Qua đợt khám mắt, lớp $9A$ có $20$ học sinh bị cận thị trong đó có $10$ học sinh cận thị nhẹ, $8$ học sinh cận thị vừa và $2$ học sinh cận thị nặng. Biết rằng cận thị có số đo từ $0{,}25$ đến dưới $3{,}25$ dioptre là cận thị nhẹ; từ $3{,}25$ đến dưới $6{,}25$ dioptre là cận thị vừa; từ $6{,}25$ đến dưới $10{,}25$ dioptre là cận thị nặng.\na) Lập bảng tần số và bảng tần số tương đối ghép nhóm theo độ cận thị của các học sinh này.\nb) Vẽ biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng cho bảng tần số tương đối ghép nhóm thu được ở câu a.",
+      "hint": "Giá trị đại diện của $3$ nhóm lần lượt là $1{,}75;\\; 4{,}75;\\; 8{,}25$ dioptre.",
+      "solutionDiagramId": "ch7-end-7-29-sol",
+      "solution": [
+        "#### a) Bảng tần số và bảng tần số tương đối ghép nhóm ($n = 20$)",
+        "- **$[0{,}25;\\, 3{,}25)$** (đại diện $1{,}75$): tần số **$10$**, tần số tương đối **$50\\%$**;\n- **$[3{,}25;\\, 6{,}25)$** (đại diện $4{,}75$): tần số **$8$**, tần số tương đối **$40\\%$**;\n- **$[6{,}25;\\, 10{,}25)$** (đại diện $8{,}25$): tần số **$2$**, tần số tương đối **$10\\%$**.",
+        "#### b) Biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng",
+        "Nối $3$ điểm $(1{,}75; 50\\%)$, $(4{,}75; 40\\%)$, $(8{,}25; 10\\%)$ như hình minh họa trên."
+      ]
+    },
+    {
+      "slug": "bai-7-30-trang-55-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.30 trang 55 Toán 9 Tập 2",
+      "sectionTitle": "B. Tự luận",
+      "page": 55,
+      "excerpt": "Lương 200 công nhân (triệu đồng): [5;7) 20, [7;9) 50, [9;11) 70, [11;13) 40, [13;15) 20. a) Nêu nhóm, tần số và giải thích ý nghĩa; b) Vẽ biểu đồ cột.",
+      "prompt": "Lương của các công nhân một nhà máy (triệu đồng): $[5; 7)$ ($20$), $[7; 9)$ ($50$), $[9; 11)$ ($70$), $[11; 13)$ ($40$), $[13; 15)$ ($20$).\na) Nêu các nhóm số liệu và tần số. Giải thích ý nghĩa cho một nhóm số liệu và tần số của nó.\nb) Vẽ biểu đồ tần số tương đối ghép nhóm dạng cột cho bảng thống kê trên.",
+      "hint": "Tổng số công nhân là $20 + 50 + 70 + 40 + 20 = 200$.",
+      "solutionDiagramId": "ch7-end-7-30-sol",
+      "solution": [
+        "#### a) Các nhóm số liệu, tần số và ý nghĩa",
+        "- Các nhóm và tần số tương ứng: $[5; 7)$ ($20$), $[7; 9)$ ($50$), $[9; 11)$ ($70$), $[11; 13)$ ($40$), $[13; 15)$ ($20$).",
+        "- *Ví dụ giải thích:* Nhóm $[9; 11)$ có tần số $70$ nghĩa là có $70$ công nhân có mức lương từ $9$ triệu đồng đến dưới $11$ triệu đồng.",
+        "#### b) Biểu đồ tần số tương đối ghép nhóm dạng cột ($n = 200$)",
+        "Tần số tương đối của $5$ nhóm lần lượt là: **$10\\%,\\; 25\\%,\\; 35\\%,\\; 20\\%,\\; 10\\%$**. Vẽ $5$ cột hình chữ nhật liền kề nhau tương ứng như hình trên."
+      ]
+    }
+  ]
+}

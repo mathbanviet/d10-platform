@@ -1,0 +1,125 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-24-bang-tan-so-tan-so-tuong-doi-ghep-nhom-va-bieu-do",
+  "chapterId": "chuong-7",
+  "volume": 2,
+  "title": "Bài 24: Bảng tần số, tần số tương đối ghép nhóm và biểu đồ",
+  "seoTitle": "Giải Toán 9 Bài 24: Bảng tần số, tần số tương đối ghép nhóm và biểu đồ (đủ 7.17 – 7.21 Tập 2) - Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm và lời giải chi tiết trọn bộ 5 bài tập Bài 24 SGK Toán 9 Tập 2 Kết nối tri thức (Bài 7.17 đến Bài 7.21 trang 52, 53) kèm biểu đồ tần số tương đối ghép nhóm dạng cột và dạng đoạn thẳng SVG.",
+  "updatedAt": "2026-12-24T11:40:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "theory": {
+    "slug": "ly-thuyet-bai-24-bang-tan-so-tan-so-tuong-doi-ghep-nhom-va-bieu-do",
+    "title": "Lý thuyết Bài 24: Bảng tần số, tần số tương đối ghép nhóm và biểu đồ — Toán 9 Kết nối tri thức",
+    "summary": "1. Bảng tần số và tần số tương đối ghép nhóm dạng [a; b) — 2. Giá trị đại diện c = (a + b)/2, biểu đồ cột liền kề và biểu đồ đoạn thẳng ghép nhóm.",
+    "blocks": [
+      {
+        "heading": "1. Bảng tần số, tần số tương đối ghép nhóm & Biểu đồ",
+        "subHeading": "Nhóm số liệu [a; b) và giá trị đại diện",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "- **Nhóm số liệu $[a; b)$** gồm các số liệu lớn hơn hoặc bằng $a$ và nhỏ hơn $b$ ($a$ là đầu mút trái, $b$ là đầu mút phải).",
+          "- **Giá trị đại diện** của nhóm $[a; b)$ là trung bình cộng hai đầu mút: $c = \\dfrac{a + b}{2}$.",
+          "- **Biểu đồ tần số tương đối ghép nhóm dạng cột** gồm các cột **liền kề nhau**, chiều cao cột biểu diễn tần số tương đối của nhóm (khi các nhóm có độ dài bằng nhau).",
+          "- **Biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng** nối các điểm có hoành độ là giá trị đại diện $c_i$ và tung độ là tần số tương đối $f_i$."
+        ],
+        "diagramId": "ch7-b24-ghep-nhom-theory"
+      }
+    ]
+  },
+  "quickQuizzes": [
+    {
+      "question": "Giá trị đại diện của nhóm số liệu $[15; 20)$ là:",
+      "options": [
+        "$15$",
+        "$17{,}5$",
+        "$18$",
+        "$20$"
+      ],
+      "correctIndex": 1,
+      "explanation": "Giá trị đại diện $c = \\dfrac{15 + 20}{2} = 17{,}5$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-7-17-trang-52-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.17 trang 52 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 52,
+      "excerpt": "Điều tra thời gian dùng Internet của học sinh lớp 9 (2 000 phiếu): [0;0,5) 15%; [0,5;1,0) 27%; [1,0;1,5) 23%; [1,5;2,0) 18%; [2,0;2,5) 17%. a) Đọc bảng; b) Lập bảng tần số ghép nhóm.",
+      "prompt": "Một cuộc điều tra về thời gian dùng mạng Internet trong ngày của học sinh lớp $9$ tại một thành phố cho kết quả: $[0; 0{,}5)$ ($15\\%$), $[0{,}5; 1{,}0)$ ($27\\%$), $[1{,}0; 1{,}5)$ ($23\\%$), $[1{,}5; 2{,}0)$ ($18\\%$), $[2{,}0; 2{,}5)$ ($17\\%$) (đơn vị: giờ).\na) Đọc và giải thích bảng thống kê trên.\nb) Để thu được bảng thống kê trên, người ta đã thu về tổng cộng $2\\,000$ phiếu trả lời. Lập bảng tần số ghép nhóm cho kết quả thu được.",
+      "hint": "Tần số mỗi nhóm bằng $2\\,000 \\cdot f_i$.",
+      "solution": [
+        "#### a) Đọc và giải thích bảng thống kê",
+        "Trong số các học sinh lớp $9$ được điều tra về thời gian dùng mạng Internet mỗi ngày:",
+        "- Có $15\\%$ dùng từ $0$ đến dưới $0{,}5$ giờ;\n- Có $27\\%$ dùng từ $0{,}5$ đến dưới $1{,}0$ giờ (chiếm tỉ lệ cao nhất);\n- Có $23\\%$ dùng từ $1{,}0$ đến dưới $1{,}5$ giờ;\n- Có $18\\%$ dùng từ $1{,}5$ đến dưới $2{,}0$ giờ;\n- Có $17\\%$ dùng từ $2{,}0$ đến dưới $2{,}5$ giờ.",
+        "#### b) Bảng tần số ghép nhóm ($n = 2\\,000$)",
+        "- $[0; 0{,}5)$: $2\\,000 \\cdot 15\\% = \\mathbf{300}$ học sinh;\n- $[0{,}5; 1{,}0)$: $2\\,000 \\cdot 27\\% = \\mathbf{540}$ học sinh;\n- $[1{,}0; 1{,}5)$: $2\\,000 \\cdot 23\\% = \\mathbf{460}$ học sinh;\n- $[1{,}5; 2{,}0)$: $2\\,000 \\cdot 18\\% = \\mathbf{360}$ học sinh;\n- $[2{,}0; 2{,}5)$: $2\\,000 \\cdot 17\\% = \\mathbf{340}$ học sinh."
+      ]
+    },
+    {
+      "slug": "bai-7-18-trang-53-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.18 trang 53 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 53,
+      "excerpt": "Cấp độ 19 trận động đất trong 10 năm: I, V, II, III, VI, V, IV, II, III, V, VI, VII, VIII, I, I, II, VI, VII, IV. Lập bảng tần số ghép nhóm theo thang Richter.",
+      "prompt": "Ghi lại cấp độ động đất của các trận động đất xảy ra tại một vùng trong $10$ năm người ta thu được kết quả sau: I, V, II, III, VI, V, IV, II, III, V, VI, VII, VIII, I, I, II, VI, VII, IV. Biết theo thang Richter: cấp I có độ lớn từ $1$ đến dưới $3$; cấp II và III từ $3$ đến dưới $4$; cấp IV và V từ $4$ đến dưới $5$; cấp VI và VII từ $5$ đến dưới $6$; cấp VIII từ $6$ đến dưới $6{,}9$. Lập bảng tần số ghép nhóm cho độ lớn các trận động đất xảy ra ở vùng này theo thang Richter.",
+      "hint": "Đếm tổng số lần xuất hiện của các cấp độ thuộc từng khoảng độ lớn (tổng cộng có $19$ trận động đất).",
+      "solution": [
+        "Đếm số trận động đất rơi vào từng nhóm độ lớn theo thang Richter (tổng cộng $19$ trận):",
+        "- **$[1; 3)$** (cấp I): **$3$** trận;\n- **$[3; 4)$** (cấp II, III): **$5$** trận;\n- **$[4; 5)$** (cấp IV, V): **$5$** trận;\n- **$[5; 6)$** (cấp VI, VII): **$5$** trận;\n- **$[6; 6{,}9)$** (cấp VIII): **$1$** trận.",
+        "*(Kiểm tra tổng tần số: $3 + 5 + 5 + 5 + 1 = 19$ trận.)*"
+      ]
+    },
+    {
+      "slug": "bai-7-19-trang-53-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.19 trang 53 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 53,
+      "excerpt": "Thời gian chạy 100 m lớp 9A: [13;15) 5 HS, [15;17) 20 HS, [17;19) 13 HS, [19;21) 2 HS. a) Nêu nhóm và tần số; b) Lập bảng tần số tương đối ghép nhóm.",
+      "prompt": "Giáo viên ghi lại thời gian chạy cự li $100$ mét của các học sinh lớp $9A$: $[13; 15)$ ($5$ HS), $[15; 17)$ ($20$ HS), $[17; 19)$ ($13$ HS), $[19; 21)$ ($2$ HS) (đơn vị: giây).\na) Nêu các nhóm số liệu và tần số tương ứng.\nb) Lập bảng tần số tương đối ghép nhóm.",
+      "hint": "Tổng số học sinh lớp $9A$ là $5 + 20 + 13 + 2 = 40$.",
+      "solution": [
+        "#### a) Các nhóm số liệu và tần số tương ứng",
+        "- Nhóm $[13; 15)$ có tần số $5$;\n- Nhóm $[15; 17)$ có tần số $20$;\n- Nhóm $[17; 19)$ có tần số $13$;\n- Nhóm $[19; 21)$ có tần số $2$.",
+        "#### b) Bảng tần số tương đối ghép nhóm ($n = 40$)",
+        "- $[13; 15)$: $\\dfrac{5}{40} \\cdot 100\\% = \\mathbf{12{,}5\\%}$;\n- $[15; 17)$: $\\dfrac{20}{40} \\cdot 100\\% = \\mathbf{50\\%}$;\n- $[17; 19)$: $\\dfrac{13}{40} \\cdot 100\\% = \\mathbf{32{,}5\\%}$;\n- $[19; 21)$: $\\dfrac{2}{40} \\cdot 100\\% = \\mathbf{5\\%}$."
+      ]
+    },
+    {
+      "slug": "bai-7-20-trang-53-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.20 trang 53 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 53,
+      "excerpt": "Chiều dài củ cà rốt (cm): [15;16) 8, [16;17) 17, [17;18) 30, [18;19) 28, [19;20) 12, [20;21) 5. Vẽ biểu đồ tần số tương đối ghép nhóm dạng cột.",
+      "prompt": "Người ta trồng cà rốt và thử nghiệm một loại phân bón mới. Khi thu hoạch đo chiều dài (cm) các củ cà rốt: $[15; 16)$ ($8$), $[16; 17)$ ($17$), $[17; 18)$ ($30$), $[18; 19)$ ($28$), $[19; 20)$ ($12$), $[20; 21)$ ($5$). Vẽ biểu đồ tần số tương đối ghép nhóm dạng cột cho bảng thống kê trên.",
+      "hint": "Tổng số củ cà rốt là $8 + 17 + 30 + 28 + 12 + 5 = 100$ nên tần số tương đối bằng chính tần số (theo đơn vị $\\%$).",
+      "solutionDiagramId": "ch7-b24-7-20-sol",
+      "solution": [
+        "Tổng số củ cà rốt là $n = 8 + 17 + 30 + 28 + 12 + 5 = 100$ (củ). Do đó tần số tương đối của $6$ nhóm lần lượt là: **$8\\%,\\; 17\\%,\\; 30\\%,\\; 28\\%,\\; 12\\%,\\; 5\\%$**.",
+        "Vẽ $6$ cột hình chữ nhật liền kề nhau trên trục ngang ứng với các nhóm từ $[15; 16)$ đến $[20; 21)$ và chiều cao lần lượt theo các tần số tương đối trên như hình minh họa."
+      ]
+    },
+    {
+      "slug": "bai-7-21-trang-53-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.21 trang 53 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 53,
+      "excerpt": "Thời gian chờ mua vé bóng đá (phút): [0;5) 15, [5;10) 38, [10;15) 50, [15;20) 27, [20;25) 20, [25;30) 10. a) Lập bảng tần số tương đối ghép nhóm; b) Vẽ biểu đồ đoạn thẳng.",
+      "prompt": "Thời gian chờ mua vé xem bóng đá (phút) của một số cổ động viên: $[0; 5)$ ($15$), $[5; 10)$ ($38$), $[10; 15)$ ($50$), $[15; 20)$ ($27$), $[20; 25)$ ($20$), $[25; 30)$ ($10$).\na) Lập bảng tần số tương đối ghép nhóm.\nb) Vẽ biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng cho bảng thống kê thu được ở câu a.",
+      "hint": "Tổng số cổ động viên là $160$. Giá trị đại diện của $6$ nhóm lần lượt là $2{,}5;\\; 7{,}5;\\; 12{,}5;\\; 17{,}5;\\; 22{,}5;\\; 27{,}5$.",
+      "solutionDiagramId": "ch7-b24-7-21-sol",
+      "solution": [
+        "#### a) Bảng tần số tương đối ghép nhóm ($n = 160$)",
+        "- $[0; 5)$ (đại diện $2{,}5$): $\\dfrac{15}{160} \\cdot 100\\% = 9{,}375\\% \\approx 9{,}4\\%$;\n- $[5; 10)$ (đại diện $7{,}5$): $\\dfrac{38}{160} \\cdot 100\\% = 23{,}75\\% \\approx 23{,}8\\%$;\n- $[10; 15)$ (đại diện $12{,}5$): $\\dfrac{50}{160} \\cdot 100\\% = 31{,}25\\% \\approx 31{,}3\\%$;\n- $[15; 20)$ (đại diện $17{,}5$): $\\dfrac{27}{160} \\cdot 100\\% = 16{,}875\\% \\approx 16{,}9\\%$;\n- $[20; 25)$ (đại diện $22{,}5$): $\\dfrac{20}{160} \\cdot 100\\% = 12{,}5\\%$;\n- $[25; 30)$ (đại diện $27{,}5$): $\\dfrac{10}{160} \\cdot 100\\% = 6{,}25\\% \\approx 6{,}3\\%$.",
+        "#### b) Biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng",
+        "Nối $6$ điểm ứng với các giá trị đại diện $2{,}5;\\; 7{,}5;\\; 12{,}5;\\; 17{,}5;\\; 22{,}5;\\; 27{,}5$ và các tần số tương đối tương ứng như hình minh họa trên."
+      ]
+    }
+  ]
+}

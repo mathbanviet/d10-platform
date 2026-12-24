@@ -92,6 +92,26 @@ function buildParabolaPath(
   return pts.join(" ");
 }
 
+/**
+ * Tạo path SVG cho một hình quạt tròn từ góc startDeg đến endDeg (0° hướng 12 giờ, chiều kim đồng hồ).
+ */
+function buildPieSlice(
+  cx: number,
+  cy: number,
+  r: number,
+  startDeg: number,
+  endDeg: number
+): string {
+  const sRad = ((startDeg - 90) * Math.PI) / 180;
+  const eRad = ((endDeg - 90) * Math.PI) / 180;
+  const x1 = cx + r * Math.cos(sRad);
+  const y1 = cy + r * Math.sin(sRad);
+  const x2 = cx + r * Math.cos(eRad);
+  const y2 = cy + r * Math.sin(eRad);
+  const largeArc = endDeg - startDeg > 180 ? 1 : 0;
+  return `M ${cx},${cy} L ${x1.toFixed(1)},${y1.toFixed(1)} A ${r},${r} 0 ${largeArc},1 ${x2.toFixed(1)},${y2.toFixed(1)} Z`;
+}
+
 function renderDiagramSvg(id: string): React.ReactNode | null {
   switch (id) {
     /* =====================================================================
@@ -4831,6 +4851,833 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
           <text x="209" y="182" fontSize="11.5" fill="#475569">3</text>
           <text x="128" y="94" fontSize="11.5" fill="#475569">3</text>
           <text x="128" y="182" fontSize="11.5" fontWeight="700" fill="#0f172a">O</text>
+        </svg>
+      );
+
+    /* =====================================================================
+       CHƯƠNG 7 (TOÁN 9 TẬP 2) — BẢNG & BIỂU ĐỒ TẦN SỐ, TẦN SỐ TƯƠNG ĐỐI
+    ===================================================================== */
+    case "ch7-b22-bieu-do-tan-so-theory":
+      return (
+        <svg
+          viewBox="0 0 360 175"
+          className="w-full max-w-[350px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa biểu đồ tần số dạng cột và dạng đoạn thẳng"
+        >
+          {/* Trái: Biểu đồ cột */}
+          <g transform="translate(8, 10)">
+            <line x1="24" y1="126" x2="162" y2="126" stroke="#334155" strokeWidth="1.5" />
+            <line x1="24" y1="126" x2="24" y2="18" stroke="#334155" strokeWidth="1.5" />
+            <rect x="40" y="68" width="24" height="58" fill="#0284c7" rx="2" />
+            <rect x="80" y="38" width="24" height="88" fill="#004d95" rx="2" />
+            <rect x="120" y="84" width="24" height="42" fill="#38bdf8" rx="2" />
+            <text x="52" y="63" fontSize="10.5" fontWeight="700" fill="#0f172a" textAnchor="middle">8</text>
+            <text x="92" y="33" fontSize="10.5" fontWeight="700" fill="#0f172a" textAnchor="middle">12</text>
+            <text x="132" y="79" fontSize="10.5" fontWeight="700" fill="#0f172a" textAnchor="middle">6</text>
+            <text x="92" y="152" fontSize="11.5" fontWeight="700" fill="#004d95" textAnchor="middle">
+              Biểu đồ cột
+            </text>
+          </g>
+
+          {/* Phải: Biểu đồ đoạn thẳng */}
+          <g transform="translate(188, 10)">
+            <line x1="24" y1="126" x2="162" y2="126" stroke="#334155" strokeWidth="1.5" />
+            <line x1="24" y1="126" x2="24" y2="18" stroke="#334155" strokeWidth="1.5" />
+            <polyline points="52,68 92,38 132,84" fill="none" stroke="#dc2626" strokeWidth="2.4" />
+            <circle cx="52" cy="68" r="3.5" fill="#dc2626" />
+            <circle cx="92" cy="38" r="3.5" fill="#dc2626" />
+            <circle cx="132" cy="84" r="3.5" fill="#dc2626" />
+            <text x="52" y="60" fontSize="10.5" fontWeight="700" fill="#0f172a" textAnchor="middle">8</text>
+            <text x="92" y="30" fontSize="10.5" fontWeight="700" fill="#0f172a" textAnchor="middle">12</text>
+            <text x="132" y="76" fontSize="10.5" fontWeight="700" fill="#0f172a" textAnchor="middle">6</text>
+            <text x="92" y="152" fontSize="11.5" fontWeight="700" fill="#dc2626" textAnchor="middle">
+              Biểu đồ đoạn thẳng
+            </text>
+          </g>
+        </svg>
+      );
+
+    case "ch7-b22-7-3-prompt":
+      return (
+        <svg
+          viewBox="0 0 360 205"
+          className="w-full max-w-[350px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 7.7: Biểu đồ cột phương tiện đến trường của bạn Mai trong tháng Chín"
+        >
+          <text x="185" y="18" fontSize="12.5" fontWeight="800" fill="#004d95" textAnchor="middle">
+            Phương tiện đến trường của Mai
+          </text>
+          {/* Lưới ngang y: 0 -> 12 (1 đơn vị = 10px, đáy y = 160) */}
+          {[0, 2, 4, 6, 8, 10, 12].map((v) => (
+            <g key={v}>
+              <line x1="48" y1={160 - v * 10} x2="332" y2={160 - v * 10} stroke="#e2e8f0" strokeWidth="1" />
+              <text x="41" y={164 - v * 10} fontSize="10.5" fill="#475569" textAnchor="end">
+                {v}
+              </text>
+            </g>
+          ))}
+          <line x1="48" y1="160" x2="335" y2="160" stroke="#334155" strokeWidth="1.5" />
+          <line x1="48" y1="160" x2="48" y2="32" stroke="#334155" strokeWidth="1.5" />
+
+          {/* 3 cột: Xe buýt (9), Xe máy (5), Xe đạp (8) */}
+          <rect x="78" y="70" width="44" height="90" fill="#0284c7" rx="2" />
+          <rect x="168" y="110" width="44" height="50" fill="#0284c7" rx="2" />
+          <rect x="258" y="80" width="44" height="80" fill="#0284c7" rx="2" />
+
+          <text x="100" y="64" fontSize="11.5" fontWeight="800" fill="#0f172a" textAnchor="middle">9</text>
+          <text x="190" y="104" fontSize="11.5" fontWeight="800" fill="#0f172a" textAnchor="middle">5</text>
+          <text x="280" y="74" fontSize="11.5" fontWeight="800" fill="#0f172a" textAnchor="middle">8</text>
+
+          <text x="100" y="178" fontSize="11.5" fontWeight="700" fill="#334155" textAnchor="middle">Xe buýt</text>
+          <text x="190" y="178" fontSize="11.5" fontWeight="700" fill="#334155" textAnchor="middle">Xe máy</text>
+          <text x="280" y="178" fontSize="11.5" fontWeight="700" fill="#334155" textAnchor="middle">Xe đạp</text>
+          <text x="16" y="102" fontSize="11" fontWeight="700" fill="#004d95" transform="rotate(-90 16 102)" textAnchor="middle">
+            Số ngày
+          </text>
+        </svg>
+      );
+
+    case "ch7-b22-7-4-prompt":
+      return (
+        <svg
+          viewBox="0 0 380 205"
+          className="w-full max-w-[370px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 7.8: Biểu đồ đoạn thẳng số lượng các loại ô tô qua trạm thu phí trong 1 giờ"
+        >
+          <text x="195" y="18" fontSize="12.5" fontWeight="800" fill="#004d95" textAnchor="middle">
+            Số lượng các loại ô tô
+          </text>
+          {/* Lưới ngang y: 0, 5, 10, 15 (1 đơn vị = 8px, đáy y = 156) */}
+          {[0, 5, 10, 15].map((v) => (
+            <g key={v}>
+              <line x1="48" y1={156 - v * 8} x2="352" y2={156 - v * 8} stroke="#e2e8f0" strokeWidth="1" />
+              <text x="41" y={160 - v * 8} fontSize="10.5" fill="#475569" textAnchor="end">
+                {v}
+              </text>
+            </g>
+          ))}
+          <line x1="48" y1="156" x2="355" y2="156" stroke="#334155" strokeWidth="1.5" />
+          <line x1="48" y1="156" x2="48" y2="30" stroke="#334155" strokeWidth="1.5" />
+
+          {/* Các điểm: (88, 9->84), (168, 14->44), (248, 5->116), (328, 3->132) */}
+          <polyline points="88,84 168,44 248,116 328,132" fill="none" stroke="#004d95" strokeWidth="2.6" />
+          <circle cx="88" cy="84" r="4" fill="#004d95" />
+          <circle cx="168" cy="44" r="4" fill="#004d95" />
+          <circle cx="248" cy="116" r="4" fill="#004d95" />
+          <circle cx="328" cy="132" r="4" fill="#004d95" />
+
+          <text x="98" y="82" fontSize="11.5" fontWeight="800" fill="#0f172a">9</text>
+          <text x="178" y="45" fontSize="11.5" fontWeight="800" fill="#dc2626">14</text>
+          <text x="258" y="114" fontSize="11.5" fontWeight="800" fill="#0f172a">5</text>
+          <text x="338" y="135" fontSize="11.5" fontWeight="800" fill="#0f172a">3</text>
+
+          <text x="88" y="174" fontSize="10.5" fontWeight="700" fill="#334155" textAnchor="middle">Xe 4 chỗ</text>
+          <text x="168" y="174" fontSize="10.5" fontWeight="700" fill="#334155" textAnchor="middle">Xe 7 chỗ</text>
+          <text x="248" y="174" fontSize="10.5" fontWeight="700" fill="#334155" textAnchor="middle">Xe 9 chỗ</text>
+          <text x="328" y="174" fontSize="10.5" fontWeight="700" fill="#334155" textAnchor="middle">Xe ≥16 chỗ</text>
+          <text x="16" y="96" fontSize="11" fontWeight="700" fill="#004d95" transform="rotate(-90 16 96)" textAnchor="middle">
+            Số xe
+          </text>
+        </svg>
+      );
+
+    case "ch7-b22-7-5-sol":
+      return (
+        <svg
+          viewBox="0 0 420 215"
+          className="w-full max-w-[410px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 7.5: Biểu đồ cột và đoạn thẳng số lượng các thiên tai tại Việt Nam 1990-2021"
+        >
+          <text x="215" y="18" fontSize="12" fontWeight="800" fill="#004d95" textAnchor="middle">
+            Số lượng các thiên tai tại Việt Nam (1990 – 2021)
+          </text>
+          {/* Lưới ngang y: 0, 20, 40, 60, 80, 100 (100 = 125px => 1 đơn vị = 1.25px, đáy y = 165) */}
+          {[0, 20, 40, 60, 80, 100].map((v) => (
+            <g key={v}>
+              <line x1="48" y1={165 - v * 1.25} x2="395" y2={165 - v * 1.25} stroke="#e2e8f0" strokeWidth="1" />
+              <text x="42" y={169 - v * 1.25} fontSize="10" fill="#475569" textAnchor="end">
+                {v}
+              </text>
+            </g>
+          ))}
+          <line x1="48" y1="165" x2="398" y2="165" stroke="#334155" strokeWidth="1.5" />
+          <line x1="48" y1="165" x2="48" y2="34" stroke="#334155" strokeWidth="1.5" />
+
+          {/* 5 cột: Hạn hán (6), Bệnh dịch (9), Lũ lụt (71), Sạt lở đất (6), Bão (94) */}
+          {[
+            { label: "Hạn hán", v: 6, x: 82 },
+            { label: "Bệnh dịch", v: 9, x: 152 },
+            { label: "Lũ lụt", v: 71, x: 222 },
+            { label: "Sạt lở đất", v: 6, x: 292 },
+            { label: "Bão", v: 94, x: 362 },
+          ].map((item) => {
+            const h = item.v * 1.25;
+            const y = 165 - h;
+            return (
+              <g key={item.label}>
+                <rect x={item.x - 18} y={y} width="36" height={h} fill="#38bdf8" fillOpacity="0.75" rx="2" />
+                <text x={item.x} y={y - 6} fontSize="11" fontWeight="800" fill="#0f172a" textAnchor="middle">
+                  {item.v}
+                </text>
+                <text x={item.x} y="183" fontSize="10.5" fontWeight="700" fill="#334155" textAnchor="middle">
+                  {item.label}
+                </text>
+              </g>
+            );
+          })}
+          {/* Đường gấp khúc đoạn thẳng chồng lên đỉnh cột để học sinh thấy cả 2 dạng biểu đồ */}
+          <polyline
+            points="82,157.5 152,153.75 222,76.25 292,157.5 362,47.5"
+            fill="none"
+            stroke="#dc2626"
+            strokeWidth="2.2"
+          />
+          {[
+            [82, 157.5],
+            [152, 153.75],
+            [222, 76.25],
+            [292, 157.5],
+            [362, 47.5],
+          ].map(([cx, cy], idx) => (
+            <circle key={idx} cx={cx} cy={cy} r="3.5" fill="#dc2626" />
+          ))}
+        </svg>
+      );
+
+    /* ---- BÀI 23: TẦN SỐ TƯƠNG ĐỐI & BIỂU ĐỒ HÌNH QUẠT TRÒN ---- */
+    case "ch7-b23-quat-tron-theory":
+      return (
+        <svg
+          viewBox="0 0 320 175"
+          className="w-full max-w-[310px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa biểu đồ hình quạt tròn biểu diễn bảng tần số tương đối"
+        >
+          {/* Quạt 50% (xanh dương), 37,5% (đỏ), 12,5% (xanh lá) chuẩn Hình 7.12 */}
+          <path d={buildPieSlice(95, 88, 68, 0, 180)} fill="#3b82f6" stroke="#ffffff" strokeWidth="1.5" />
+          <path d={buildPieSlice(95, 88, 68, 180, 315)} fill="#ef4444" stroke="#ffffff" strokeWidth="1.5" />
+          <path d={buildPieSlice(95, 88, 68, 315, 360)} fill="#22c55e" stroke="#ffffff" strokeWidth="1.5" />
+
+          <text x="128" y="92" fontSize="11.5" fontWeight="800" fill="#ffffff" textAnchor="middle">50%</text>
+          <text x="64" y="108" fontSize="11" fontWeight="800" fill="#ffffff" textAnchor="middle">37,5%</text>
+          <text x="80" y="45" fontSize="10.5" fontWeight="800" fill="#ffffff" textAnchor="middle">12,5%</text>
+
+          {/* Chú giải bên phải */}
+          <rect x="184" y="52" width="12" height="12" fill="#3b82f6" rx="2" />
+          <text x="202" y="62" fontSize="11.5" fontWeight="700" fill="#334155">50% (180°)</text>
+          <rect x="184" y="78" width="12" height="12" fill="#ef4444" rx="2" />
+          <text x="202" y="88" fontSize="11.5" fontWeight="700" fill="#334155">37,5% (135°)</text>
+          <rect x="184" y="104" width="12" height="12" fill="#22c55e" rx="2" />
+          <text x="202" y="114" fontSize="11.5" fontWeight="700" fill="#334155">12,5% (45°)</text>
+        </svg>
+      );
+
+    case "ch7-b23-7-8-sol":
+      return (
+        <svg
+          viewBox="0 0 340 190"
+          className="w-full max-w-[330px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 7.8: Biểu đồ hình quạt tròn tỉ lệ mũi tên chỉ vào các màu xanh, đỏ, tím, vàng"
+        >
+          <text x="170" y="16" fontSize="12" fontWeight="800" fill="#004d95" textAnchor="middle">
+            Tỉ lệ mũi tên chỉ vào từng màu (150 lần quay)
+          </text>
+          {/* Xanh 40% (0-144°), Đỏ 20% (144-216°), Tím 26.7% (216-312°), Vàng 13.3% (312-360°) */}
+          <path d={buildPieSlice(105, 102, 70, 0, 144)} fill="#22c55e" stroke="#ffffff" strokeWidth="1.5" />
+          <path d={buildPieSlice(105, 102, 70, 144, 216)} fill="#ef4444" stroke="#ffffff" strokeWidth="1.5" />
+          <path d={buildPieSlice(105, 102, 70, 216, 312)} fill="#8b5cf6" stroke="#ffffff" strokeWidth="1.5" />
+          <path d={buildPieSlice(105, 102, 70, 312, 360)} fill="#eab308" stroke="#ffffff" strokeWidth="1.5" />
+
+          <text x="144" y="92" fontSize="11" fontWeight="800" fill="#ffffff" textAnchor="middle">40%</text>
+          <text x="105" y="152" fontSize="11" fontWeight="800" fill="#ffffff" textAnchor="middle">20%</text>
+          <text x="64" y="96" fontSize="10.5" fontWeight="800" fill="#ffffff" textAnchor="middle">26,7%</text>
+          <text x="89" y="55" fontSize="10" fontWeight="800" fill="#0f172a" textAnchor="middle">13,3%</text>
+
+          <rect x="200" y="56" width="12" height="12" fill="#22c55e" rx="2" />
+          <text x="218" y="66" fontSize="11.5" fontWeight="700" fill="#334155">Xanh (40%)</text>
+          <rect x="200" y="82" width="12" height="12" fill="#ef4444" rx="2" />
+          <text x="218" y="92" fontSize="11.5" fontWeight="700" fill="#334155">Đỏ (20%)</text>
+          <rect x="200" y="108" width="12" height="12" fill="#8b5cf6" rx="2" />
+          <text x="218" y="118" fontSize="11.5" fontWeight="700" fill="#334155">Tím (26,7%)</text>
+          <rect x="200" y="134" width="12" height="12" fill="#eab308" rx="2" />
+          <text x="218" y="144" fontSize="11.5" fontWeight="700" fill="#334155">Vàng (13,3%)</text>
+        </svg>
+      );
+
+    case "ch7-b23-7-9-sol":
+      return (
+        <svg
+          viewBox="0 0 380 190"
+          className="w-full max-w-[370px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 7.9: Biểu đồ hình quạt tròn cơ cấu lao động Việt Nam năm 2021"
+        >
+          <text x="190" y="16" fontSize="12" fontWeight="800" fill="#004d95" textAnchor="middle">
+            Cơ cấu lao động Việt Nam năm 2021
+          </text>
+          {/* Nông-lâm-thủy sản 27.5% (0-99°), CN & XD 33.5% (99-219.6°), Dịch vụ 39.0% (219.6-360°) */}
+          <path d={buildPieSlice(96, 104, 68, 0, 99)} fill="#22c55e" stroke="#ffffff" strokeWidth="1.5" />
+          <path d={buildPieSlice(96, 104, 68, 99, 219.6)} fill="#f59e0b" stroke="#ffffff" strokeWidth="1.5" />
+          <path d={buildPieSlice(96, 104, 68, 219.6, 360)} fill="#0284c7" stroke="#ffffff" strokeWidth="1.5" />
+
+          <text x="128" y="84" fontSize="10.5" fontWeight="800" fill="#ffffff" textAnchor="middle">27,5%</text>
+          <text x="108" y="146" fontSize="10.5" fontWeight="800" fill="#ffffff" textAnchor="middle">33,5%</text>
+          <text x="58" y="96" fontSize="11" fontWeight="800" fill="#ffffff" textAnchor="middle">39%</text>
+
+          <rect x="184" y="64" width="12" height="12" fill="#22c55e" rx="2" />
+          <text x="202" y="74" fontSize="11" fontWeight="700" fill="#334155">Nông, lâm, thủy sản (27,5%)</text>
+          <rect x="184" y="94" width="12" height="12" fill="#f59e0b" rx="2" />
+          <text x="202" y="104" fontSize="11" fontWeight="700" fill="#334155">Công nghiệp &amp; XD (33,5%)</text>
+          <rect x="184" y="124" width="12" height="12" fill="#0284c7" rx="2" />
+          <text x="202" y="134" fontSize="11" fontWeight="700" fill="#334155">Dịch vụ (39,0%)</text>
+        </svg>
+      );
+
+    case "ch7-b23-7-10-sol":
+      return (
+        <svg
+          viewBox="0 0 380 205"
+          className="w-full max-w-[370px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 7.10: Biểu đồ cột tỉ lệ tăng trưởng GDP năm 2022 theo khu vực kinh tế"
+        >
+          <text x="195" y="18" fontSize="12" fontWeight="800" fill="#004d95" textAnchor="middle">
+            Tỉ lệ tăng trưởng GDP năm 2022 theo khu vực (%)
+          </text>
+          {[0, 2, 4, 6, 8, 10, 12].map((v) => (
+            <g key={v}>
+              <line x1="48" y1={160 - v * 10} x2="356" y2={160 - v * 10} stroke="#e2e8f0" strokeWidth="1" />
+              <text x="41" y={164 - v * 10} fontSize="10" fill="#475569" textAnchor="end">
+                {v}%
+              </text>
+            </g>
+          ))}
+          <line x1="48" y1="160" x2="358" y2="160" stroke="#334155" strokeWidth="1.5" />
+          <line x1="48" y1="160" x2="48" y2="34" stroke="#334155" strokeWidth="1.5" />
+
+          {/* 3 cột: 3,36%, 7,78%, 9,99% */}
+          <rect x="82" y="126.4" width="48" height="33.6" fill="#22c55e" rx="2" />
+          <rect x="182" y="82.2" width="48" height="77.8" fill="#f59e0b" rx="2" />
+          <rect x="282" y="60.1" width="48" height="99.9" fill="#0284c7" rx="2" />
+
+          <text x="106" y="120" fontSize="11" fontWeight="800" fill="#0f172a" textAnchor="middle">3,36%</text>
+          <text x="206" y="76" fontSize="11" fontWeight="800" fill="#0f172a" textAnchor="middle">7,78%</text>
+          <text x="306" y="54" fontSize="11" fontWeight="800" fill="#0f172a" textAnchor="middle">9,99%</text>
+
+          <text x="106" y="178" fontSize="10.5" fontWeight="700" fill="#334155" textAnchor="middle">Nông – lâm – TS</text>
+          <text x="206" y="178" fontSize="10.5" fontWeight="700" fill="#334155" textAnchor="middle">CN &amp; Xây dựng</text>
+          <text x="306" y="178" fontSize="10.5" fontWeight="700" fill="#334155" textAnchor="middle">Dịch vụ</text>
+        </svg>
+      );
+
+    /* ---- LUYỆN TẬP CHUNG CHƯƠNG 7 (TRANG 44, 45) ---- */
+    case "ch7-ltc-7-14-prompt":
+      return (
+        <svg
+          viewBox="0 0 380 205"
+          className="w-full max-w-[370px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 7.16: Biểu đồ cột cỡ giày của các bạn nam khối lớp 9"
+        >
+          <text x="195" y="18" fontSize="12.5" fontWeight="800" fill="#004d95" textAnchor="middle">
+            Cỡ giày của các bạn nam khối lớp 9
+          </text>
+          {[0, 10, 20, 30, 40].map((v) => (
+            <g key={v}>
+              <line x1="46" y1={160 - v * 3} x2="356" y2={160 - v * 3} stroke="#e2e8f0" strokeWidth="1" />
+              <text x="40" y={164 - v * 3} fontSize="10" fill="#475569" textAnchor="end">
+                {v}
+              </text>
+            </g>
+          ))}
+          <line x1="46" y1="160" x2="358" y2="160" stroke="#334155" strokeWidth="1.5" />
+          <line x1="46" y1="160" x2="46" y2="34" stroke="#334155" strokeWidth="1.5" />
+
+          {[
+            { size: "36", v: 28, x: 82 },
+            { size: "37", v: 37, x: 144 },
+            { size: "38", v: 30, x: 206 },
+            { size: "39", v: 10, x: 268 },
+            { size: "40", v: 15, x: 330 },
+          ].map((it) => {
+            const h = it.v * 3;
+            const y = 160 - h;
+            return (
+              <g key={it.size}>
+                <rect x={it.x - 16} y={y} width="32" height={h} fill="#3b82f6" rx="2" />
+                <text x={it.x} y={y - 5} fontSize="11" fontWeight="800" fill="#0f172a" textAnchor="middle">
+                  {it.v}
+                </text>
+                <text x={it.x} y="177" fontSize="11" fontWeight="700" fill="#334155" textAnchor="middle">
+                  {it.size}
+                </text>
+              </g>
+            );
+          })}
+          <text x="195" y="196" fontSize="11" fontWeight="700" fill="#004d95" textAnchor="middle">
+            Cỡ giày
+          </text>
+        </svg>
+      );
+
+    case "ch7-ltc-7-15-sol":
+      return (
+        <svg
+          viewBox="0 0 380 205"
+          className="w-full max-w-[370px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 7.15: Biểu đồ tần số dạng đoạn thẳng điểm thi môn Toán"
+        >
+          <text x="195" y="18" fontSize="12.5" fontWeight="800" fill="#004d95" textAnchor="middle">
+            Biểu đồ tần số điểm thi môn Toán
+          </text>
+          {[0, 3, 6, 9, 12].map((v) => (
+            <g key={v}>
+              <line x1="46" y1={160 - v * 10} x2="356" y2={160 - v * 10} stroke="#e2e8f0" strokeWidth="1" />
+              <text x="40" y={164 - v * 10} fontSize="10" fill="#475569" textAnchor="end">
+                {v}
+              </text>
+            </g>
+          ))}
+          <line x1="46" y1="160" x2="358" y2="160" stroke="#334155" strokeWidth="1.5" />
+          <line x1="46" y1="160" x2="46" y2="32" stroke="#334155" strokeWidth="1.5" />
+
+          {/* Điểm: 6->5 (110), 7->8 (80), 8->12 (40), 9->10 (60), 10->4 (120) */}
+          <polyline points="82,110 144,80 206,40 268,60 330,120" fill="none" stroke="#dc2626" strokeWidth="2.6" />
+          {[
+            { d: "6", v: 5, x: 82, y: 110 },
+            { d: "7", v: 8, x: 144, y: 80 },
+            { d: "8", v: 12, x: 206, y: 40 },
+            { d: "9", v: 10, x: 268, y: 60 },
+            { d: "10", v: 4, x: 330, y: 120 },
+          ].map((pt) => (
+            <g key={pt.d}>
+              <circle cx={pt.x} cy={pt.y} r="4" fill="#dc2626" />
+              <text x={pt.x} y={pt.y - 8} fontSize="11" fontWeight="800" fill="#0f172a" textAnchor="middle">
+                {pt.v}
+              </text>
+              <text x={pt.x} y="177" fontSize="11" fontWeight="700" fill="#334155" textAnchor="middle">
+                {pt.d}
+              </text>
+            </g>
+          ))}
+          <text x="195" y="196" fontSize="11" fontWeight="700" fill="#004d95" textAnchor="middle">
+            Điểm thi môn Toán
+          </text>
+        </svg>
+      );
+
+    case "ch7-ltc-7-16-sol":
+      return (
+        <svg
+          viewBox="0 0 340 190"
+          className="w-full max-w-[330px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 7.16: Biểu đồ hình quạt tròn thời tiết tại điểm du lịch trong 30 ngày"
+        >
+          <text x="170" y="16" fontSize="12" fontWeight="800" fill="#004d95" textAnchor="middle">
+            Tỉ lệ thời tiết trong 30 ngày
+          </text>
+          {/* Không mưa 33.3% (0-120°), Mưa nhỏ 26.7% (120-216°), Mưa to 40% (216-360°) */}
+          <path d={buildPieSlice(102, 102, 68, 0, 120)} fill="#fbbf24" stroke="#ffffff" strokeWidth="1.5" />
+          <path d={buildPieSlice(102, 102, 68, 120, 216)} fill="#38bdf8" stroke="#ffffff" strokeWidth="1.5" />
+          <path d={buildPieSlice(102, 102, 68, 216, 360)} fill="#004d95" stroke="#ffffff" strokeWidth="1.5" />
+
+          <text x="136" y="88" fontSize="10.5" fontWeight="800" fill="#0f172a" textAnchor="middle">33,3%</text>
+          <text x="108" y="148" fontSize="10.5" fontWeight="800" fill="#0f172a" textAnchor="middle">26,7%</text>
+          <text x="64" y="96" fontSize="11" fontWeight="800" fill="#ffffff" textAnchor="middle">40%</text>
+
+          <rect x="194" y="64" width="12" height="12" fill="#fbbf24" rx="2" />
+          <text x="212" y="74" fontSize="11" fontWeight="700" fill="#334155">Không mưa (33,3%)</text>
+          <rect x="194" y="94" width="12" height="12" fill="#38bdf8" rx="2" />
+          <text x="212" y="104" fontSize="11" fontWeight="700" fill="#334155">Mưa nhỏ (26,7%)</text>
+          <rect x="194" y="124" width="12" height="12" fill="#004d95" rx="2" />
+          <text x="212" y="134" fontSize="11" fontWeight="700" fill="#334155">Mưa to (40%)</text>
+        </svg>
+      );
+
+    /* ---- BÀI 24: BẢNG & BIỂU ĐỒ TẦN SỐ TƯƠNG ĐỐI GHÉP NHÓM ---- */
+    case "ch7-b24-ghep-nhom-theory":
+      return (
+        <svg
+          viewBox="0 0 360 185"
+          className="w-full max-w-[350px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa biểu đồ tần số tương đối ghép nhóm dạng cột liền kề và dạng đoạn thẳng"
+        >
+          <text x="185" y="16" fontSize="11.5" fontWeight="800" fill="#004d95" textAnchor="middle">
+            Biểu đồ ghép nhóm (cột liền kề &amp; đoạn thẳng)
+          </text>
+          {[0, 10, 20, 30].map((v) => (
+            <g key={v}>
+              <line x1="42" y1={148 - v * 3.5} x2="338" y2={148 - v * 3.5} stroke="#e2e8f0" strokeWidth="1" />
+              <text x="36" y={152 - v * 3.5} fontSize="10" fill="#475569" textAnchor="end">{v}%</text>
+            </g>
+          ))}
+          <line x1="42" y1="148" x2="342" y2="148" stroke="#334155" strokeWidth="1.5" />
+          <line x1="42" y1="148" x2="42" y2="30" stroke="#334155" strokeWidth="1.5" />
+
+          {/* 5 cột liền kề: 15%, 20%, 30%, 25%, 10% (chuẩn Hình 7.21) */}
+          {[
+            { g: "1,25", v: 15, x: 56 },
+            { g: "1,75", v: 20, x: 112 },
+            { g: "2,25", v: 30, x: 168 },
+            { g: "2,75", v: 25, x: 224 },
+            { g: "3,25", v: 10, x: 280 },
+          ].map((c) => {
+            const h = c.v * 3.5;
+            const y = 148 - h;
+            return (
+              <g key={c.g}>
+                <rect x={c.x} y={y} width="56" height={h} fill="#bae6fd" stroke="#004d95" strokeWidth="1.4" />
+                <text x={c.x + 28} y="164" fontSize="10" fontWeight="700" fill="#334155" textAnchor="middle">
+                  {c.g}
+                </text>
+              </g>
+            );
+          })}
+          {/* Đường đoạn thẳng nối giá trị đại diện */}
+          <polyline
+            points="84,95.5 140,78 196,43 252,60.5 308,113"
+            fill="none"
+            stroke="#dc2626"
+            strokeWidth="2.4"
+          />
+          {[
+            [84, 95.5, "15"],
+            [140, 78, "20"],
+            [196, 43, "30"],
+            [252, 60.5, "25"],
+            [308, 113, "10"],
+          ].map(([cx, cy, lbl], i) => (
+            <g key={i}>
+              <circle cx={Number(cx)} cy={Number(cy)} r="3.6" fill="#dc2626" />
+              <text x={Number(cx)} y={Number(cy) - 7} fontSize="10.5" fontWeight="800" fill="#dc2626" textAnchor="middle">
+                {lbl}%
+              </text>
+            </g>
+          ))}
+        </svg>
+      );
+
+    case "ch7-b24-7-20-sol":
+      return (
+        <svg
+          viewBox="0 0 420 205"
+          className="w-full max-w-[410px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 7.20: Biểu đồ tần số tương đối ghép nhóm dạng cột chiều dài củ cà rốt"
+        >
+          <text x="215" y="18" fontSize="12" fontWeight="800" fill="#004d95" textAnchor="middle">
+            Chiều dài các củ cà rốt thu hoạch (%)
+          </text>
+          {[0, 10, 20, 30].map((v) => (
+            <g key={v}>
+              <line x1="46" y1={160 - v * 4} x2="392" y2={160 - v * 4} stroke="#e2e8f0" strokeWidth="1" />
+              <text x="40" y={164 - v * 4} fontSize="10" fill="#475569" textAnchor="end">{v}%</text>
+            </g>
+          ))}
+          <line x1="46" y1="160" x2="395" y2="160" stroke="#334155" strokeWidth="1.5" />
+          <line x1="46" y1="160" x2="46" y2="30" stroke="#334155" strokeWidth="1.5" />
+
+          {/* 6 cột liền kề: 8%, 17%, 30%, 28%, 12%, 5% */}
+          {[
+            { g: "[15;16)", v: 8, x: 58 },
+            { g: "[16;17)", v: 17, x: 112 },
+            { g: "[17;18)", v: 30, x: 166 },
+            { g: "[18;19)", v: 28, x: 220 },
+            { g: "[19;20)", v: 12, x: 274 },
+            { g: "[20;21)", v: 5, x: 328 },
+          ].map((c) => {
+            const h = c.v * 4;
+            const y = 160 - h;
+            return (
+              <g key={c.g}>
+                <rect x={c.x} y={y} width="54" height={h} fill="#f97316" fillOpacity="0.82" stroke="#9a3412" strokeWidth="1.3" />
+                <text x={c.x + 27} y={y - 5} fontSize="10.5" fontWeight="800" fill="#0f172a" textAnchor="middle">
+                  {c.v}%
+                </text>
+                <text x={c.x + 27} y="177" fontSize="9.5" fontWeight="700" fill="#334155" textAnchor="middle">
+                  {c.g}
+                </text>
+              </g>
+            );
+          })}
+          <text x="220" y="196" fontSize="11" fontWeight="700" fill="#004d95" textAnchor="middle">
+            Chiều dài (cm)
+          </text>
+        </svg>
+      );
+
+    case "ch7-b24-7-21-sol":
+      return (
+        <svg
+          viewBox="0 0 420 205"
+          className="w-full max-w-[410px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 7.21: Biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng thời gian chờ mua vé bóng đá"
+        >
+          <text x="215" y="18" fontSize="12" fontWeight="800" fill="#004d95" textAnchor="middle">
+            Thời gian chờ mua vé xem bóng đá (%)
+          </text>
+          {[0, 10, 20, 30, 35].map((v) => (
+            <g key={v}>
+              <line x1="46" y1={160 - v * 3.5} x2="392" y2={160 - v * 3.5} stroke="#e2e8f0" strokeWidth="1" />
+              <text x="40" y={164 - v * 3.5} fontSize="10" fill="#475569" textAnchor="end">{v}%</text>
+            </g>
+          ))}
+          <line x1="46" y1="160" x2="395" y2="160" stroke="#334155" strokeWidth="1.5" />
+          <line x1="46" y1="160" x2="46" y2="30" stroke="#334155" strokeWidth="1.5" />
+
+          {/* Các điểm đại diện: 2,5 (9,375%); 7,5 (23,75%); 12,5 (31,25%); 17,5 (16,875%); 22,5 (12,5%); 27,5 (6,25%) */}
+          <polyline
+            points="78,127.2 134,76.9 190,50.6 246,100.9 302,116.3 358,138.1"
+            fill="none"
+            stroke="#dc2626"
+            strokeWidth="2.5"
+          />
+          {[
+            { rep: "2,5", lbl: "9,4%", x: 78, y: 127.2 },
+            { rep: "7,5", lbl: "23,8%", x: 134, y: 76.9 },
+            { rep: "12,5", lbl: "31,3%", x: 190, y: 50.6 },
+            { rep: "17,5", lbl: "16,9%", x: 246, y: 100.9 },
+            { rep: "22,5", lbl: "12,5%", x: 302, y: 116.3 },
+            { rep: "27,5", lbl: "6,3%", x: 358, y: 138.1 },
+          ].map((pt) => (
+            <g key={pt.rep}>
+              <circle cx={pt.x} cy={pt.y} r="3.8" fill="#dc2626" />
+              <text x={pt.x} y={pt.y - 8} fontSize="10" fontWeight="800" fill="#0f172a" textAnchor="middle">
+                {pt.lbl}
+              </text>
+              <text x={pt.x} y="177" fontSize="10.5" fontWeight="700" fill="#334155" textAnchor="middle">
+                {pt.rep}
+              </text>
+            </g>
+          ))}
+          <text x="218" y="196" fontSize="11" fontWeight="700" fill="#004d95" textAnchor="middle">
+            Thời gian chờ đại diện (phút)
+          </text>
+        </svg>
+      );
+
+    /* ---- BÀI TẬP CUỐI CHƯƠNG 7 (HÌNH 7.22 & 7.27 – 7.30) ---- */
+    case "ch7-end-7-26-prompt":
+      return (
+        <svg
+          viewBox="0 0 380 205"
+          className="w-full max-w-[370px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 7.22: Biểu đồ tần số tương đối ghép nhóm tỉ lệ chiều cao các cây keo trồng trong nhà kính"
+        >
+          <text x="195" y="18" fontSize="12" fontWeight="800" fill="#004d95" textAnchor="middle">
+            Tỉ lệ chiều cao các cây keo giống trồng trong nhà kính
+          </text>
+          {[0, 10, 20, 30, 40].map((v) => (
+            <g key={v}>
+              <line x1="48" y1={160 - v * 3} x2="352" y2={160 - v * 3} stroke="#e2e8f0" strokeWidth="1" />
+              <text x="42" y={164 - v * 3} fontSize="10" fill="#475569" textAnchor="end">{v}%</text>
+            </g>
+          ))}
+          <line x1="48" y1="160" x2="355" y2="160" stroke="#334155" strokeWidth="1.5" />
+          <line x1="48" y1="160" x2="48" y2="32" stroke="#334155" strokeWidth="1.5" />
+
+          {[
+            { g: "[0; 10)", v: 10, x: 64 },
+            { g: "[10; 20)", v: 20, x: 132 },
+            { g: "[20; 30)", v: 40, x: 200 },
+            { g: "[30; 40)", v: 30, x: 268 },
+          ].map((c) => {
+            const h = c.v * 3;
+            const y = 160 - h;
+            return (
+              <g key={c.g}>
+                <rect x={c.x} y={y} width="68" height={h} fill="#3b82f6" stroke="#1d4ed8" strokeWidth="1.3" />
+                <text x={c.x + 34} y={y - 5} fontSize="11" fontWeight="800" fill="#0f172a" textAnchor="middle">
+                  {c.v}%
+                </text>
+                <text x={c.x + 34} y="177" fontSize="10.5" fontWeight="700" fill="#334155" textAnchor="middle">
+                  {c.g}
+                </text>
+              </g>
+            );
+          })}
+          <text x="200" y="196" fontSize="11" fontWeight="700" fill="#004d95" textAnchor="middle">
+            Chiều cao (cm)
+          </text>
+        </svg>
+      );
+
+    case "ch7-end-7-27-sol":
+      return (
+        <svg
+          viewBox="0 0 380 205"
+          className="w-full max-w-[370px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 7.27: Biểu đồ tần số tương đối ghép nhóm tỉ lệ chiều cao các cây keo trồng ngoài trời"
+        >
+          <text x="195" y="18" fontSize="12" fontWeight="800" fill="#004d95" textAnchor="middle">
+            Tỉ lệ chiều cao các cây keo giống trồng ngoài trời
+          </text>
+          {[0, 15, 30, 45].map((v) => (
+            <g key={v}>
+              <line x1="48" y1={160 - v * 2.6} x2="352" y2={160 - v * 2.6} stroke="#e2e8f0" strokeWidth="1" />
+              <text x="42" y={164 - v * 2.6} fontSize="10" fill="#475569" textAnchor="end">{v}%</text>
+            </g>
+          ))}
+          <line x1="48" y1="160" x2="355" y2="160" stroke="#334155" strokeWidth="1.5" />
+          <line x1="48" y1="160" x2="48" y2="32" stroke="#334155" strokeWidth="1.5" />
+
+          {[
+            { g: "[0; 10)", v: 25, x: 64 },
+            { g: "[10; 20)", v: 45, x: 132 },
+            { g: "[20; 30)", v: 20, x: 200 },
+            { g: "[30; 40)", v: 10, x: 268 },
+          ].map((c) => {
+            const h = c.v * 2.6;
+            const y = 160 - h;
+            return (
+              <g key={c.g}>
+                <rect x={c.x} y={y} width="68" height={h} fill="#22c55e" stroke="#15803d" strokeWidth="1.3" />
+                <text x={c.x + 34} y={y - 5} fontSize="11" fontWeight="800" fill="#0f172a" textAnchor="middle">
+                  {c.v}%
+                </text>
+                <text x={c.x + 34} y="177" fontSize="10.5" fontWeight="700" fill="#334155" textAnchor="middle">
+                  {c.g}
+                </text>
+              </g>
+            );
+          })}
+          <text x="200" y="196" fontSize="11" fontWeight="700" fill="#004d95" textAnchor="middle">
+            Chiều cao (cm)
+          </text>
+        </svg>
+      );
+
+    case "ch7-end-7-28-sol":
+      return (
+        <svg
+          viewBox="0 0 340 190"
+          className="w-full max-w-[330px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 7.28: Biểu đồ hình quạt tròn tỉ lệ bình chọn cầu thủ xuất sắc nhất"
+        >
+          <text x="170" y="16" fontSize="12" fontWeight="800" fill="#004d95" textAnchor="middle">
+            Tỉ lệ bình chọn cầu thủ xuất sắc nhất
+          </text>
+          {/* Huy 30% (0-108°), Minh 25% (108-198°), An 10% (198-234°), Thảo 35% (234-360°) */}
+          <path d={buildPieSlice(105, 102, 68, 0, 108)} fill="#3b82f6" stroke="#ffffff" strokeWidth="1.5" />
+          <path d={buildPieSlice(105, 102, 68, 108, 198)} fill="#22c55e" stroke="#ffffff" strokeWidth="1.5" />
+          <path d={buildPieSlice(105, 102, 68, 198, 234)} fill="#f59e0b" stroke="#ffffff" strokeWidth="1.5" />
+          <path d={buildPieSlice(105, 102, 68, 234, 360)} fill="#ef4444" stroke="#ffffff" strokeWidth="1.5" />
+
+          <text x="140" y="84" fontSize="11" fontWeight="800" fill="#ffffff" textAnchor="middle">30%</text>
+          <text x="122" y="148" fontSize="11" fontWeight="800" fill="#ffffff" textAnchor="middle">25%</text>
+          <text x="74" y="142" fontSize="10" fontWeight="800" fill="#0f172a" textAnchor="middle">10%</text>
+          <text x="68" y="82" fontSize="11" fontWeight="800" fill="#ffffff" textAnchor="middle">35%</text>
+
+          <rect x="196" y="56" width="12" height="12" fill="#3b82f6" rx="2" />
+          <text x="214" y="66" fontSize="11.5" fontWeight="700" fill="#334155">Huy (30%)</text>
+          <rect x="196" y="82" width="12" height="12" fill="#22c55e" rx="2" />
+          <text x="214" y="92" fontSize="11.5" fontWeight="700" fill="#334155">Minh (25%)</text>
+          <rect x="196" y="108" width="12" height="12" fill="#f59e0b" rx="2" />
+          <text x="214" y="118" fontSize="11.5" fontWeight="700" fill="#334155">An (10%)</text>
+          <rect x="196" y="134" width="12" height="12" fill="#ef4444" rx="2" />
+          <text x="214" y="144" fontSize="11.5" fontWeight="700" fill="#334155">Thảo (35%)</text>
+        </svg>
+      );
+
+    case "ch7-end-7-29-sol":
+      return (
+        <svg
+          viewBox="0 0 360 205"
+          className="w-full max-w-[350px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 7.29: Biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng độ cận thị học sinh lớp 9A"
+        >
+          <text x="185" y="18" fontSize="12" fontWeight="800" fill="#004d95" textAnchor="middle">
+            Độ cận thị của 20 học sinh lớp 9A (%)
+          </text>
+          {[0, 10, 20, 30, 40, 50].map((v) => (
+            <g key={v}>
+              <line x1="48" y1={160 - v * 2.4} x2="332" y2={160 - v * 2.4} stroke="#e2e8f0" strokeWidth="1" />
+              <text x="42" y={164 - v * 2.4} fontSize="10" fill="#475569" textAnchor="end">{v}%</text>
+            </g>
+          ))}
+          <line x1="48" y1="160" x2="335" y2="160" stroke="#334155" strokeWidth="1.5" />
+          <line x1="48" y1="160" x2="48" y2="30" stroke="#334155" strokeWidth="1.5" />
+
+          {/* Đại diện: 1,75 (50% -> 40), 4,75 (40% -> 64), 8,25 (10% -> 136) */}
+          <polyline points="102,40 192,64 282,136" fill="none" stroke="#dc2626" strokeWidth="2.6" />
+          {[
+            { rep: "1,75", lbl: "50%", x: 102, y: 40 },
+            { rep: "4,75", lbl: "40%", x: 192, y: 64 },
+            { rep: "8,25", lbl: "10%", x: 282, y: 136 },
+          ].map((pt) => (
+            <g key={pt.rep}>
+              <circle cx={pt.x} cy={pt.y} r="4" fill="#dc2626" />
+              <text x={pt.x} y={pt.y - 8} fontSize="11" fontWeight="800" fill="#0f172a" textAnchor="middle">
+                {pt.lbl}
+              </text>
+              <text x={pt.x} y="177" fontSize="10.5" fontWeight="700" fill="#334155" textAnchor="middle">
+                {pt.rep}
+              </text>
+            </g>
+          ))}
+          <text x="192" y="196" fontSize="11" fontWeight="700" fill="#004d95" textAnchor="middle">
+            Độ cận thị đại diện (dioptre)
+          </text>
+        </svg>
+      );
+
+    case "ch7-end-7-30-sol":
+      return (
+        <svg
+          viewBox="0 0 400 205"
+          className="w-full max-w-[390px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 7.30: Biểu đồ tần số tương đối ghép nhóm dạng cột lương công nhân nhà máy"
+        >
+          <text x="205" y="18" fontSize="12" fontWeight="800" fill="#004d95" textAnchor="middle">
+            Lương của 200 công nhân nhà máy (%)
+          </text>
+          {[0, 10, 20, 30, 40].map((v) => (
+            <g key={v}>
+              <line x1="46" y1={160 - v * 3} x2="376" y2={160 - v * 3} stroke="#e2e8f0" strokeWidth="1" />
+              <text x="40" y={164 - v * 3} fontSize="10" fill="#475569" textAnchor="end">{v}%</text>
+            </g>
+          ))}
+          <line x1="46" y1="160" x2="378" y2="160" stroke="#334155" strokeWidth="1.5" />
+          <line x1="46" y1="160" x2="46" y2="30" stroke="#334155" strokeWidth="1.5" />
+
+          {[
+            { g: "[5; 7)", v: 10, x: 62 },
+            { g: "[7; 9)", v: 25, x: 122 },
+            { g: "[9; 11)", v: 35, x: 182 },
+            { g: "[11; 13)", v: 20, x: 242 },
+            { g: "[13; 15)", v: 10, x: 302 },
+          ].map((c) => {
+            const h = c.v * 3;
+            const y = 160 - h;
+            return (
+              <g key={c.g}>
+                <rect x={c.x} y={y} width="60" height={h} fill="#0284c7" stroke="#0369a1" strokeWidth="1.3" />
+                <text x={c.x + 30} y={y - 5} fontSize="10.5" fontWeight="800" fill="#0f172a" textAnchor="middle">
+                  {c.v}%
+                </text>
+                <text x={c.x + 30} y="177" fontSize="10" fontWeight="700" fill="#334155" textAnchor="middle">
+                  {c.g}
+                </text>
+              </g>
+            );
+          })}
+          <text x="212" y="196" fontSize="11" fontWeight="700" fill="#004d95" textAnchor="middle">
+            Lương (triệu đồng)
+          </text>
         </svg>
       );
 

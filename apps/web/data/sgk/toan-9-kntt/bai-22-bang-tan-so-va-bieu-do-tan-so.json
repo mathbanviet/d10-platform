@@ -1,0 +1,129 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-22-bang-tan-so-va-bieu-do-tan-so",
+  "chapterId": "chuong-7",
+  "volume": 2,
+  "title": "Bài 22: Bảng tần số và biểu đồ tần số",
+  "seoTitle": "Giải Toán 9 Bài 22: Bảng tần số và biểu đồ tần số (đủ 7.1 – 7.5 trang 36, 37 Tập 2) - Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm và lời giải chi tiết trọn bộ 5 bài tập Bài 22 SGK Toán 9 Tập 2 Kết nối tri thức (Bài 7.1 đến Bài 7.5 trang 36, 37) kèm đầy đủ biểu đồ cột và biểu đồ đoạn thẳng SVG.",
+  "updatedAt": "2026-12-24T11:25:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "theory": {
+    "slug": "ly-thuyet-bai-22-bang-tan-so-va-bieu-do-tan-so",
+    "title": "Lý thuyết Bài 22: Bảng tần số và biểu đồ tần số — Toán 9 Kết nối tri thức",
+    "summary": "1. Tần số và bảng tần số của mẫu dữ liệu — 2. Biểu đồ tần số dạng cột và biểu đồ tần số dạng đoạn thẳng.",
+    "blocks": [
+      {
+        "heading": "1. Bảng tần số và biểu đồ tần số",
+        "subHeading": "Cách lập bảng tần số và vẽ biểu đồ tần số",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "- **Tần số** của một giá trị là **số lần xuất hiện** của giá trị đó trong mẫu dữ liệu. Tổng các tần số bằng cỡ mẫu $n$.",
+          "- **Bảng tần số** biểu diễn tần số của từng giá trị trong mẫu dữ liệu (có thể trình bày dạng hàng ngang hoặc cột dọc).",
+          "- **Biểu đồ tần số** thường vẽ dưới hai dạng: **biểu đồ cột** (chiều cao cột bằng tần số) và **biểu đồ đoạn thẳng** (nối các điểm có tung độ bằng tần số)."
+        ],
+        "diagramId": "ch7-b22-bieu-do-tan-so-theory"
+      }
+    ]
+  },
+  "quickQuizzes": [
+    {
+      "question": "Trong bảng tần số sau: Giá trị $A$ ($6$), $B$ ($9$), $C$ ($5$). Cỡ mẫu $n$ của mẫu dữ liệu là:",
+      "options": [
+        "$15$",
+        "$18$",
+        "$20$",
+        "$25$"
+      ],
+      "correctIndex": 2,
+      "explanation": "Cỡ mẫu $n$ bằng tổng các tần số: $n = 6 + 9 + 5 = 20$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-7-1-trang-36-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.1 trang 36 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 36,
+      "excerpt": "Khảo sát ý thức giữ gìn vệ sinh công cộng với các mức Tốt, Khá, Trung bình, Kém (31 ý kiến). a) Lập bảng tần số; b) Mức nào chiếm ưu thế nhất?",
+      "prompt": "Một nhóm học sinh đã khảo sát ý kiến về ý thức giữ gìn vệ sinh công cộng của các bạn trong trường với các mức đánh giá Tốt, Khá, Trung bình, Kém và thu được kết quả như sau:\n\nTốt, Trung bình, Tốt, Trung bình, Khá, Tốt, Khá, Tốt, Tốt, Khá, Trung bình, Kém, Khá, Tốt, Khá, Tốt, Trung bình, Khá, Tốt, Tốt, Tốt, Khá, Kém, Trung bình, Tốt, Khá, Tốt, Khá, Tốt, Khá, Khá.\n\na) Lập bảng tần số cho dãy dữ liệu trên.\nb) Từ bảng tần số, hãy cho biết mức đánh giá nào chiếm ưu thế nhất. Vì sao?",
+      "hint": "Đếm cẩn thận số lần xuất hiện của từng mức (tổng cộng có $31$ lượt đánh giá).",
+      "solution": [
+        "#### a) Bảng tần số",
+        "Đếm số lần xuất hiện của từng mức đánh giá trong $31$ ý kiến thu được:",
+        "- **Tốt:** $13$;\n- **Khá:** $11$;\n- **Trung bình:** $5$;\n- **Kém:** $2$.",
+        "*(Kiểm tra tổng tần số: $13 + 11 + 5 + 2 = 31$.)*",
+        "#### b) Mức đánh giá chiếm ưu thế nhất",
+        "Mức đánh giá **Tốt** chiếm ưu thế nhất vì có tần số lớn nhất (**$13$** trên tổng số $31$ ý kiến)."
+      ]
+    },
+    {
+      "slug": "bai-7-2-trang-37-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.2 trang 37 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 37,
+      "excerpt": "Biểu đồ tranh số học sinh đăng kí CLB: Võ thuật (6), Tiếng Anh (9), Nghệ thuật (5). Lập bảng tần số.",
+      "prompt": "Cho biểu đồ tranh biểu diễn số lượng học sinh trong lớp đăng kí tham gia các câu lạc bộ của trường: Câu lạc bộ võ thuật có $6$ biểu tượng, Câu lạc bộ tiếng Anh có $9$ biểu tượng, Câu lạc bộ nghệ thuật có $5$ biểu tượng (mỗi biểu tượng biểu diễn cho $1$ học sinh). Lập bảng tần số cho dữ liệu được biểu diễn trong biểu đồ tranh trên.",
+      "hint": "Mỗi biểu tượng ứng với $1$ học sinh nên tần số bằng chính số biểu tượng đếm được ở mỗi câu lạc bộ.",
+      "solution": [
+        "Vì mỗi biểu tượng ứng với $1$ học sinh, ta có bảng tần số cho dữ liệu đăng kí câu lạc bộ của lớp:",
+        "- **Câu lạc bộ võ thuật:** $6$ học sinh;\n- **Câu lạc bộ tiếng Anh:** $9$ học sinh;\n- **Câu lạc bộ nghệ thuật:** $5$ học sinh.",
+        "*(Tổng số học sinh đăng kí: $6 + 9 + 5 = 20$ học sinh.)*"
+      ]
+    },
+    {
+      "slug": "bai-7-3-trang-37-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.3 trang 37 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 37,
+      "excerpt": "Biểu đồ Hình 7.7 cho biết số ngày sử dụng phương tiện đến trường của bạn Mai trong tháng Chín (Xe buýt 9, Xe máy 5, Xe đạp 8). Lập bảng tần số.",
+      "prompt": "Biểu đồ Hình 7.7 cho biết số ngày sử dụng phương tiện đến trường của bạn Mai trong tháng Chín. Lập bảng tần số cho dữ liệu được biểu diễn trên biểu đồ.",
+      "diagramId": "ch7-b22-7-3-prompt",
+      "diagramCaption": "Hình 7.7",
+      "hint": "Đọc chiều cao của từng cột trên Hình 7.7 để lấy tần số tương ứng.",
+      "solution": [
+        "Từ biểu đồ cột Hình 7.7, ta lập được bảng tần số số ngày sử dụng phương tiện đến trường của bạn Mai trong tháng Chín:",
+        "- **Xe buýt:** $9$ ngày;\n- **Xe máy:** $5$ ngày;\n- **Xe đạp:** $8$ ngày.",
+        "*(Tổng số ngày đến trường trong tháng Chín: $9 + 5 + 8 = 22$ ngày.)*"
+      ]
+    },
+    {
+      "slug": "bai-7-4-trang-37-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.4 trang 37 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 37,
+      "excerpt": "Thống kê các loại ô tô chạy qua trạm thu phí trong 1 giờ theo Hình 7.8 (4 chỗ: 9; 7 chỗ: 14; 9 chỗ: 5; ≥16 chỗ: 3). a) Lập bảng tần số; b) Loại xe nào đi qua nhiều nhất?",
+      "prompt": "Người ta thống kê các loại ô tô chạy qua một trạm thu phí trong $1$ giờ và vẽ được biểu đồ tần số như Hình 7.8.\na) Lập bảng tần số cho dữ liệu được biểu diễn trên biểu đồ.\nb) Từ bảng tần số, hãy cho biết loại xe nào đi qua trạm thu phí nhiều nhất.",
+      "diagramId": "ch7-b22-7-4-prompt",
+      "diagramCaption": "Hình 7.8",
+      "hint": "Đọc tung độ của $4$ điểm trên biểu đồ đoạn thẳng Hình 7.8.",
+      "solution": [
+        "#### a) Bảng tần số",
+        "Từ biểu đồ Hình 7.8, ta có bảng tần số các loại ô tô chạy qua trạm thu phí trong $1$ giờ:",
+        "- **Xe $4$ chỗ:** $9$ xe;\n- **Xe $7$ chỗ:** $14$ xe;\n- **Xe $9$ chỗ:** $5$ xe;\n- **Xe $16$ chỗ trở lên:** $3$ xe.",
+        "#### b) Loại xe đi qua nhiều nhất",
+        "Loại xe đi qua trạm thu phí nhiều nhất là **xe $7$ chỗ** (với $14$ xe)."
+      ]
+    },
+    {
+      "slug": "bai-7-5-trang-37-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.5 trang 37 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 37,
+      "excerpt": "Bảng thống kê thiên tai tại Việt Nam 1990 – 2021 (Hạn hán 6, Bệnh dịch 9, Lũ lụt 71, Sạt lở đất 6, Bão 94). Vẽ biểu đồ tần số dạng cột và dạng đoạn thẳng.",
+      "prompt": "Bảng thống kê sau cho biết số lượng các thiên tai xảy ra tại Việt Nam giai đoạn $1990 - 2021$: Hạn hán ($6$), Bệnh dịch ($9$), Lũ lụt ($71$), Sạt lở đất ($6$), Bão ($94$). Vẽ biểu đồ tần số dạng cột và biểu đồ tần số dạng đoạn thẳng biểu diễn bảng thống kê trên.",
+      "hint": "Vẽ trục ngang ghi $5$ loại thiên tai, trục đứng ghi số lượng (chia khoảng $0, 20, 40, 60, 80, 100$) rồi dựng các cột hoặc nối các điểm tương ứng.",
+      "solutionDiagramId": "ch7-b22-7-5-sol",
+      "solution": [
+        "Ta chọn trục ngang biểu diễn $5$ loại thiên tai (Hạn hán, Bệnh dịch, Lũ lụt, Sạt lở đất, Bão) và trục đứng biểu diễn số lượng (từ $0$ đến $100$):",
+        "- **Biểu đồ cột** (cột màu xanh): dựng $5$ hình chữ nhật có chiều rộng bằng nhau, chiều cao lần lượt là $6, 9, 71, 6, 94$.",
+        "- **Biểu đồ đoạn thẳng** (đường gấp khúc màu đỏ): đánh dấu $5$ điểm ứng với các tung độ $6, 9, 71, 6, 94$ rồi nối liên tiếp các điểm bằng các đoạn thẳng như hình minh họa trên."
+      ]
+    }
+  ]
+}
