@@ -2776,6 +2776,283 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    /* =====================================================================
+       CHƯƠNG 5 — BÀI 14: CUNG VÀ DÂY CỦA MỘT ĐƯỜNG TRÒN
+    ===================================================================== */
+    case "ch5-b14-day-duong-kinh":
+      return (
+        <svg
+          viewBox="0 0 300 205"
+          className="w-full max-w-[290px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa dây CD và đường kính AB của đường tròn (O)"
+        >
+          <circle cx="150" cy="105" r="76" fill="#f8fafc" stroke="#0f172a" strokeWidth="2.2" />
+          {/* Đường kính AB đi qua tâm O */}
+          <line x1="74" y1="105" x2="226" y2="105" stroke="#004d95" strokeWidth="2.4" />
+          {/* Dây cung CD không đi qua tâm */}
+          <line x1="86" y1="64" x2="188" y2="39" stroke="#dc2626" strokeWidth="2.4" />
+
+          <circle cx="150" cy="105" r="3.2" fill="#0f172a" />
+          <text x="145" y="124" fontSize="13.5" fontWeight="800" fill="#0f172a">
+            O
+          </text>
+          <text x="58" y="110" fontSize="14" fontWeight="800" fill="#004d95">
+            A
+          </text>
+          <text x="232" y="110" fontSize="14" fontWeight="800" fill="#004d95">
+            B
+          </text>
+          <text x="70" y="62" fontSize="14" fontWeight="800" fill="#dc2626">
+            C
+          </text>
+          <text x="193" y="34" fontSize="14" fontWeight="800" fill="#dc2626">
+            D
+          </text>
+          <text x="140" y="68" fontSize="11.5" fontWeight="700" fill="#dc2626">
+            Dây CD
+          </text>
+          <text x="180" y="122" fontSize="11.5" fontWeight="700" fill="#004d95">
+            Đường kính
+          </text>
+        </svg>
+      );
+
+    case "ch5-b14-goc-o-tam":
+      return (
+        <svg
+          viewBox="0 0 300 205"
+          className="w-full max-w-[290px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa góc ở tâm AOB, cung nhỏ AmB và cung lớn AnB"
+        >
+          {/* Cung lớn AnB màu xanh dương */}
+          <circle cx="150" cy="105" r="74" fill="#f8fafc" stroke="#004d95" strokeWidth="2.2" />
+          {/* A(102.4, 48.3) [góc -130°], B(206.7, 57.4) [góc -40°] => góc ở tâm 90° */}
+          {/* Cung nhỏ AmB tô nét liền đỏ nổi bật */}
+          <path d="M 102.4,48.3 A 74,74 0 0,1 206.7,57.4" fill="none" stroke="#dc2626" strokeWidth="3.2" />
+          <line x1="150" y1="105" x2="102.4" y2="48.3" stroke="#0f172a" strokeWidth="2" />
+          <line x1="150" y1="105" x2="206.7" y2="57.4" stroke="#0f172a" strokeWidth="2" />
+          {/* Cung góc ở tâm */}
+          <path d="M 134,86 A 25,25 0 0,1 169,89" fill="none" stroke="#dc2626" strokeWidth="2" />
+
+          <circle cx="150" cy="105" r="3.2" fill="#0f172a" />
+          <text x="145" y="123" fontSize="13.5" fontWeight="800" fill="#0f172a">
+            O
+          </text>
+          <text x="86" y="45" fontSize="14" fontWeight="800" fill="#0f172a">
+            A
+          </text>
+          <text x="213" y="54" fontSize="14" fontWeight="800" fill="#0f172a">
+            B
+          </text>
+          <text x="155" y="24" fontSize="12" fontWeight="700" fill="#dc2626" textAnchor="middle">
+            m (cung nhỏ)
+          </text>
+          <text x="150" y="196" fontSize="12" fontWeight="700" fill="#004d95" textAnchor="middle">
+            n (cung lớn)
+          </text>
+        </svg>
+      );
+
+    case "ch5-b14-5-5-sol":
+      return (
+        <svg
+          viewBox="0 0 340 185"
+          className="w-full max-w-[320px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 5.5: Nửa đường tròn đường kính AB, điểm M và khoảng cách MH vuông góc AB"
+        >
+          {/* Nửa đường tròn tâm O(170, 145), bán kính R = 105 */}
+          <path
+            d="M 65,145 A 105,105 0 0,1 275,145 Z"
+            fill="#f0f9ff"
+            stroke="#004d95"
+            strokeWidth="2.2"
+          />
+          {/* M(235, 62.6) trên nửa đường tròn, H(235, 145) */}
+          <line x1="170" y1="145" x2="235" y2="62.6" stroke="#0f172a" strokeWidth="2" />
+          <line x1="235" y1="62.6" x2="235" y2="145" stroke="#dc2626" strokeWidth="2.6" />
+          <polyline points="222,145 222,132 235,132" fill="none" stroke="#334155" strokeWidth="1.5" />
+
+          <circle cx="170" cy="145" r="3.2" fill="#0f172a" />
+          <circle cx="235" cy="62.6" r="3.5" fill="#0f172a" />
+          <text x="48" y="152" fontSize="14" fontWeight="800" fill="#0f172a">
+            A
+          </text>
+          <text x="281" y="152" fontSize="14" fontWeight="800" fill="#0f172a">
+            B
+          </text>
+          <text x="165" y="164" fontSize="13.5" fontWeight="800" fill="#0f172a">
+            O
+          </text>
+          <text x="230" y="164" fontSize="13.5" fontWeight="800" fill="#0f172a">
+            H
+          </text>
+          <text x="242" y="57" fontSize="14" fontWeight="800" fill="#0f172a">
+            M
+          </text>
+          <text x="190" y="96" fontSize="13" fontWeight="700" fontStyle="italic" fill="#004d95">
+            R
+          </text>
+        </svg>
+      );
+
+    case "ch5-b14-5-6-sol":
+      return (
+        <svg
+          viewBox="0 0 320 215"
+          className="w-full max-w-[300px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 5.6: Đường tròn (O; 5 cm), dây AB = 6 cm, khoảng cách OH vuông góc AB"
+        >
+          {/* Đường tròn tâm O(160, 108), R = 82 */}
+          <circle cx="160" cy="108" r="82" fill="#f8fafc" stroke="#004d95" strokeWidth="2.1" />
+          {/* Tỉ lệ 3-4-5: OH = 4/5 * 82 = 65.6, AH = 3/5 * 82 = 49.2 => H(160, 173.6), A(110.8, 173.6), B(209.2, 173.6) */}
+          <line x1="110.8" y1="173.6" x2="209.2" y2="173.6" stroke="#0f172a" strokeWidth="2.2" />
+          <line x1="160" y1="108" x2="110.8" y2="173.6" stroke="#0f172a" strokeWidth="2" />
+          <line x1="160" y1="108" x2="209.2" y2="173.6" stroke="#0f172a" strokeWidth="2" />
+          {/* Khoảng cách OH cần tính (nét liền đỏ) */}
+          <line x1="160" y1="108" x2="160" y2="173.6" stroke="#dc2626" strokeWidth="2.6" />
+          <polyline points="160,162 171,162 171,173.6" fill="none" stroke="#334155" strokeWidth="1.4" />
+
+          {/* Cung góc alpha = ∠AOH */}
+          <path d="M 145,128 A 25,25 0 0,0 160,133" fill="none" stroke="#0284c7" strokeWidth="2" />
+          <text x="145" y="146" fontSize="12.5" fontWeight="700" fontStyle="italic" fill="#0284c7">
+            α
+          </text>
+
+          <circle cx="160" cy="108" r="3.2" fill="#0f172a" />
+          <text x="155" y="98" fontSize="14" fontWeight="800" fill="#0f172a">
+            O
+          </text>
+          <text x="95" y="185" fontSize="14" fontWeight="800" fill="#0f172a">
+            A
+          </text>
+          <text x="215" y="185" fontSize="14" fontWeight="800" fill="#0f172a">
+            B
+          </text>
+          <text x="156" y="191" fontSize="13.5" fontWeight="800" fill="#0f172a">
+            H
+          </text>
+
+          <text x="115" y="135" fontSize="12.5" fontWeight="700" fill="#004d95" textAnchor="end">
+            5 cm
+          </text>
+          <text x="167" y="146" fontSize="14" fontWeight="800" fill="#dc2626">
+            ?
+          </text>
+          <text x="160" y="207" fontSize="12.5" fontWeight="700" fill="#004d95" textAnchor="middle">
+            AB = 6 cm
+          </text>
+        </svg>
+      );
+
+    case "ch5-b14-5-7-sol":
+      return (
+        <svg
+          viewBox="0 0 320 215"
+          className="w-full max-w-[300px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 5.7: Tâm O cách dây AB 3 cm, cung nhỏ AB bằng 100 độ, tính bán kính R"
+        >
+          {/* Tâm O(160, 108), R = 82; ∠AOB = 100° => nửa góc 50° => OH = 82*cos50° ≈ 52.7, AH = 82*sin50° ≈ 62.8 */}
+          <circle cx="160" cy="108" r="82" fill="#f8fafc" stroke="#004d95" strokeWidth="2.1" />
+          <line x1="97.2" y1="160.7" x2="222.8" y2="160.7" stroke="#0f172a" strokeWidth="2.2" />
+          {/* Bán kính OA = R = ? (nét liền đỏ) */}
+          <line x1="160" y1="108" x2="97.2" y2="160.7" stroke="#dc2626" strokeWidth="2.6" />
+          <line x1="160" y1="108" x2="222.8" y2="160.7" stroke="#0f172a" strokeWidth="2" />
+          {/* Khoảng cách OH = 3 cm */}
+          <line x1="160" y1="108" x2="160" y2="160.7" stroke="#004d95" strokeWidth="2" />
+          <polyline points="160,149 171,149 171,160.7" fill="none" stroke="#334155" strokeWidth="1.4" />
+
+          {/* Cung góc ở tâm 100° */}
+          <path d="M 140.8,124.1 A 25,25 0 0,0 179.2,124.1" fill="none" stroke="#0284c7" strokeWidth="2" />
+          <text x="160" y="96" fontSize="13.5" fontWeight="800" fill="#0f172a" textAnchor="middle">
+            O
+          </text>
+          <text x="82" y="172" fontSize="14" fontWeight="800" fill="#0f172a">
+            A
+          </text>
+          <text x="229" y="172" fontSize="14" fontWeight="800" fill="#0f172a">
+            B
+          </text>
+          <text x="155" y="177" fontSize="13.5" fontWeight="800" fill="#0f172a">
+            H
+          </text>
+
+          <text x="115" y="128" fontSize="13.5" fontWeight="800" fill="#dc2626" textAnchor="end">
+            R = ?
+          </text>
+          <text x="167" y="140" fontSize="12" fontWeight="700" fill="#004d95">
+            3 cm
+          </text>
+          <text x="160" y="206" fontSize="12.5" fontWeight="700" fill="#0284c7" textAnchor="middle">
+            sđ cung AB = 100°
+          </text>
+        </svg>
+      );
+
+    case "ch5-b14-5-8-prompt":
+      return (
+        <svg
+          viewBox="0 0 220 220"
+          className="w-full max-w-[210px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 5.12: Mặt đồng hồ tròn với 12 số và 60 vạch chia phút"
+        >
+          {/* Viền đồng hồ màu đỏ giống Hình 5.12 SGK */}
+          <circle cx="110" cy="110" r="96" fill="#dc2626" stroke="#991b1b" strokeWidth="3" />
+          <circle cx="110" cy="110" r="84" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.5" />
+
+          {/* 60 vạch chia phút */}
+          {Array.from({ length: 60 }).map((_, i) => {
+            const angle = (i * 6 - 90) * (Math.PI / 180);
+            const isHour = i % 5 === 0;
+            const r1 = isHour ? 73 : 76.5;
+            const r2 = 81;
+            return (
+              <line
+                key={i}
+                x1={110 + r1 * Math.cos(angle)}
+                y1={110 + r1 * Math.sin(angle)}
+                x2={110 + r2 * Math.cos(angle)}
+                y2={110 + r2 * Math.sin(angle)}
+                stroke="#0f172a"
+                strokeWidth={isHour ? 2.2 : 1}
+              />
+            );
+          })}
+
+          {/* 12 chữ số giờ */}
+          {[12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((num, idx) => {
+            const angle = (idx * 30 - 90) * (Math.PI / 180);
+            const r = 61;
+            return (
+              <text
+                key={num}
+                x={110 + r * Math.cos(angle)}
+                y={110 + r * Math.sin(angle) + 4.5}
+                fontSize="13"
+                fontWeight="700"
+                fill="#0f172a"
+                textAnchor="middle"
+              >
+                {num}
+              </text>
+            );
+          })}
+
+          {/* Kim giờ (hướng ~10h10) và kim phút (hướng số 2) giống Hình 5.12 */}
+          <line x1="110" y1="110" x2="72" y2="88" stroke="#0f172a" strokeWidth="4.2" strokeLinecap="round" />
+          <line x1="110" y1="110" x2="162" y2="80" stroke="#0f172a" strokeWidth="3" strokeLinecap="round" />
+          {/* Kim giây mỏng màu đỏ */}
+          <line x1="110" y1="110" x2="80" y2="156" stroke="#dc2626" strokeWidth="1.5" strokeLinecap="round" />
+          <circle cx="110" cy="110" r="5" fill="#0f172a" />
+          <circle cx="110" cy="110" r="2" fill="#ffffff" />
+        </svg>
+      );
+
     default:
       return null;
   }
