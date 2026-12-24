@@ -18,6 +18,7 @@
       "excerpt": "Biết đồ thị hàm số y = ax² (a ≠ 0) đi qua điểm A(2; 4√3): a) Tìm a và vẽ đồ thị; b) Tìm tung độ khi x = -1; c) Tìm điểm có tung độ 5√3.",
       "prompt": "Biết rằng đồ thị của hàm số $y = ax^2$ ($a \\neq 0$) đi qua điểm $A(2; 4\\sqrt{3})$.\na) Tìm hệ số $a$ và vẽ đồ thị của hàm số đã cho.\nb) Tìm tung độ của điểm thuộc đồ thị có hoành độ bằng $-1$.\nc) Tìm các điểm thuộc đồ thị có tung độ bằng $5\\sqrt{3}$.",
       "hint": "Thay $x = 2, y = 4\\sqrt{3}$ vào $y = ax^2$ để tìm $a$, sau đó lập bảng giá trị đối xứng qua trục $Oy$ để vẽ parabol.",
+      "solutionDiagramId": "ch6-ltc-6-16-sol",
       "solution": [
         "#### a) Tìm hệ số $\\boldsymbol{a}$ và vẽ đồ thị",
         "Vì đồ thị hàm số $y = ax^2$ đi qua điểm $A(2; 4\\sqrt{3})$ nên thay $x = 2,\\; y = 4\\sqrt{3}$ vào công thức hàm số ta được:",
@@ -134,6 +135,7 @@
       "excerpt": "Tấm tôn hình vuông cạnh x > 16 (cm) cắt 4 góc hình vuông cạnh 8 cm gập thành thùng không nắp thể tích 200 cm³. Tìm x.",
       "prompt": "Từ một tấm tôn hình vuông có cạnh bằng $x$ (cm) với $x > 16$, người ta cắt bỏ ở bốn góc bốn hình vuông cùng có cạnh $8\\text{ cm}$, rồi gập lại thành một chiếc thùng hình hộp chữ nhật không nắp. Tìm $x$ để thể tích của chiếc thùng đó bằng $200\\text{ cm}^3$.",
       "hint": "Đáy thùng là hình vuông cạnh $x - 2 \\cdot 8 = x - 16$ (cm), chiều cao thùng là $8\\text{ cm}$. Lập phương trình $V = 8(x - 16)^2 = 200$.",
+      "solutionDiagramId": "ch6-ltc-6-21-sol",
       "solution": [
         "Sau khi cắt bỏ $4$ hình vuông cạnh $8\\text{ cm}$ ở $4$ góc và gập lên, chiếc thùng có:",
         "- Đáy là hình vuông cạnh $x - 2 \\cdot 8 = x - 16$ (cm) (với $x > 16$);",

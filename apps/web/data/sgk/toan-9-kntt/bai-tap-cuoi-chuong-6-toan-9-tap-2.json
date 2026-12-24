@@ -31,6 +31,8 @@
       "page": 30,
       "excerpt": "Hình 6.11 là hai đường parabol y = ax² và y = bx² trong mặt phẳng tọa độ Oxy. Khẳng định nào sau đây là đúng?",
       "prompt": "Hình 6.11 là hai đường parabol $y = ax^2$ (nằm phía trên trục $Ox$) và $y = bx^2$ (nằm phía dưới trục $Ox$) trong mặt phẳng tọa độ $Oxy$. Khẳng định nào sau đây là đúng?\nA. $a < 0 < b$.\nB. $a < b < 0$.\nC. $a > b > 0$.\nD. $a > 0 > b$.",
+      "diagramId": "ch6-end-6-40-prompt",
+      "diagramCaption": "Hình 6.11",
       "hint": "Đồ thị $y = kx^2$ nằm phía trên $Ox$ khi $k > 0$ và nằm phía dưới $Ox$ khi $k < 0$.",
       "solution": [
         "**Đáp án đúng: D.**",
@@ -104,6 +106,7 @@
       "excerpt": "Vẽ đồ thị của các hàm số y = (5/2)x² và y = -(5/2)x² trên cùng một mặt phẳng tọa độ.",
       "prompt": "Vẽ đồ thị của các hàm số $y = \\dfrac{5}{2}x^2$ và $y = -\\dfrac{5}{2}x^2$ trên cùng một mặt phẳng tọa độ.",
       "hint": "Lập bảng giá trị tại $x \\in \\{-2; -1; 0; 1; 2\\}$ cho mỗi hàm số; hai đồ thị đối xứng nhau qua trục hoành $Ox$.",
+      "solutionDiagramId": "ch6-end-6-45-sol",
       "solution": [
         "Lập bảng giá trị của hai hàm số tại $5$ điểm đối xứng qua trục $Oy$:",
         "- Với $y = \\dfrac{5}{2}x^2$: $x = -2 \\Rightarrow y = 10$; $x = -1 \\Rightarrow y = 2{,}5$; $x = 0 \\Rightarrow y = 0$; $x = 1 \\Rightarrow y = 2{,}5$; $x = 2 \\Rightarrow y = 10$.",
@@ -120,6 +123,7 @@
       "excerpt": "Cho hàm số y = ax². Xác định hệ số a, biết đồ thị hàm số đi qua điểm A(3; 3). Vẽ đồ thị hàm số trong trường hợp đó.",
       "prompt": "Cho hàm số $y = ax^2$. Xác định hệ số $a$, biết đồ thị hàm số đi qua điểm $A(3; 3)$. Vẽ đồ thị của hàm số trong trường hợp đó.",
       "hint": "Thay $x = 3,\\; y = 3$ vào $y = ax^2$ để tìm $a = \\dfrac{1}{3}$, sau đó lập bảng giá trị với $x \\in \\{-6; -3; 0; 3; 6\\}$ để vẽ.",
+      "solutionDiagramId": "ch6-end-6-46-sol",
       "solution": [
         "Vì đồ thị hàm số $y = ax^2$ đi qua điểm $A(3; 3)$ nên thay $x = 3,\\; y = 3$ vào công thức hàm số ta được:",
         "$$a \\cdot 3^2 = 3 \\Rightarrow 9a = 3 \\Rightarrow a = \\dfrac{1}{3}\\;(\\text{thỏa mãn } a \\neq 0).$$",

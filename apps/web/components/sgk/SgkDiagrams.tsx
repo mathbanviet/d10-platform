@@ -68,6 +68,30 @@ function SvgSqrt({
   );
 }
 
+/**
+ * Sinh chuỗi điểm SVG polyline mượt cho đồ thị parabol y = a * x^2 trong hệ trục tọa độ Oxy.
+ */
+function buildParabolaPath(
+  a: number,
+  xMin: number,
+  xMax: number,
+  originX: number,
+  originY: number,
+  scaleX: number,
+  scaleY: number,
+  steps = 48
+): string {
+  const pts: string[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const x = xMin + ((xMax - xMin) * i) / steps;
+    const y = a * x * x;
+    const px = originX + x * scaleX;
+    const py = originY - y * scaleY;
+    pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+  }
+  return pts.join(" ");
+}
+
 function renderDiagramSvg(id: string): React.ReactNode | null {
   switch (id) {
     /* =====================================================================
@@ -4410,6 +4434,403 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
           <text x="137" y="59" fontSize="13" fontWeight="800" fill="#dc2626">I</text>
           <text x="236" y="70" fontSize="13" fontWeight="800" fill="#dc2626">K</text>
           <text x="306" y="81" fontSize="12.5" fontWeight="700" fontStyle="italic" fill="#0f172a">d</text>
+        </svg>
+      );
+
+    /* =====================================================================
+       CHƯƠNG 6 (TOÁN 9 TẬP 2) — ĐỒ THỊ PARABOL y = ax² & HÌNH MINH HỌA
+    ===================================================================== */
+    case "ch6-b18-parabol-theory":
+      return (
+        <svg
+          viewBox="0 0 380 185"
+          className="w-full max-w-[370px] h-auto mx-auto"
+          role="img"
+          aria-label="Đồ thị parabol y = ax² trong hai trường hợp a > 0 và a < 0"
+        >
+          {/* Trái: a > 0 */}
+          <g transform="translate(10, 8)">
+            <line x1="15" y1="130" x2="165" y2="130" stroke="#334155" strokeWidth="1.5" />
+            <line x1="90" y1="145" x2="90" y2="14" stroke="#334155" strokeWidth="1.5" />
+            <polygon points="165,130 158,126.5 158,133.5" fill="#334155" />
+            <polygon points="90,14 86.5,21 93.5,21" fill="#334155" />
+            <polyline
+              points={buildParabolaPath(0.6, -2.6, 2.6, 90, 130, 24, 24)}
+              fill="none"
+              stroke="#004d95"
+              strokeWidth="2.5"
+            />
+            <circle cx="90" cy="130" r="3" fill="#dc2626" />
+            <text x="159" y="123" fontSize="11.5" fontStyle="italic" fill="#334155">x</text>
+            <text x="96" y="22" fontSize="11.5" fontStyle="italic" fill="#334155">y</text>
+            <text x="77" y="143" fontSize="11.5" fontWeight="700" fill="#0f172a">O</text>
+            <text x="90" y="167" fontSize="12" fontWeight="700" fill="#004d95" textAnchor="middle">
+              a &gt; 0 (trên Ox)
+            </text>
+          </g>
+
+          {/* Phải: a < 0 */}
+          <g transform="translate(200, 8)">
+            <line x1="15" y1="36" x2="165" y2="36" stroke="#334155" strokeWidth="1.5" />
+            <line x1="90" y1="145" x2="90" y2="14" stroke="#334155" strokeWidth="1.5" />
+            <polygon points="165,36 158,32.5 158,39.5" fill="#334155" />
+            <polygon points="90,14 86.5,21 93.5,21" fill="#334155" />
+            <polyline
+              points={buildParabolaPath(-0.6, -2.6, 2.6, 90, 36, 24, 24)}
+              fill="none"
+              stroke="#dc2626"
+              strokeWidth="2.5"
+            />
+            <circle cx="90" cy="36" r="3" fill="#dc2626" />
+            <text x="159" y="29" fontSize="11.5" fontStyle="italic" fill="#334155">x</text>
+            <text x="96" y="22" fontSize="11.5" fontStyle="italic" fill="#334155">y</text>
+            <text x="77" y="31" fontSize="11.5" fontWeight="700" fill="#0f172a">O</text>
+            <text x="90" y="167" fontSize="12" fontWeight="700" fill="#dc2626" textAnchor="middle">
+              a &lt; 0 (dưới Ox)
+            </text>
+          </g>
+        </svg>
+      );
+
+    case "ch6-b18-6-4-sol":
+      return (
+        <svg
+          viewBox="0 0 420 195"
+          className="w-full max-w-[400px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 6.4: Đồ thị hàm số y = 3x² và y = -(1/3)x²"
+        >
+          {/* a) y = 3x² */}
+          <g transform="translate(10, 8)">
+            <line x1="18" y1="142" x2="182" y2="142" stroke="#334155" strokeWidth="1.5" />
+            <line x1="100" y1="158" x2="100" y2="12" stroke="#334155" strokeWidth="1.5" />
+            <polyline
+              points={buildParabolaPath(3, -1.75, 1.75, 100, 142, 34, 13)}
+              fill="none"
+              stroke="#004d95"
+              strokeWidth="2.4"
+            />
+            {/* Điểm (-1; 3) và (1; 3) */}
+            <line x1="66" y1="103" x2="134" y2="103" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 2" />
+            <line x1="66" y1="103" x2="66" y2="142" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 2" />
+            <line x1="134" y1="103" x2="134" y2="142" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 2" />
+            <circle cx="66" cy="103" r="3" fill="#004d95" />
+            <circle cx="134" cy="103" r="3" fill="#004d95" />
+            <circle cx="100" cy="142" r="2.8" fill="#0f172a" />
+            <text x="61" y="155" fontSize="10.5" fill="#475569">-1</text>
+            <text x="131" y="155" fontSize="10.5" fill="#475569">1</text>
+            <text x="104" y="100" fontSize="10.5" fill="#475569">3</text>
+            <text x="100" y="178" fontSize="12" fontWeight="700" fill="#004d95" textAnchor="middle">
+              a) y = 3x²
+            </text>
+          </g>
+
+          {/* b) y = -(1/3)x² */}
+          <g transform="translate(215, 8)">
+            <line x1="18" y1="36" x2="182" y2="36" stroke="#334155" strokeWidth="1.5" />
+            <line x1="100" y1="158" x2="100" y2="12" stroke="#334155" strokeWidth="1.5" />
+            <polyline
+              points={buildParabolaPath(-1 / 3, -3.5, 3.5, 100, 36, 20, 26)}
+              fill="none"
+              stroke="#dc2626"
+              strokeWidth="2.4"
+            />
+            {/* Điểm (-3; -3) và (3; -3) */}
+            <line x1="40" y1="114" x2="160" y2="114" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 2" />
+            <line x1="40" y1="36" x2="40" y2="114" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 2" />
+            <line x1="160" y1="36" x2="160" y2="114" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 2" />
+            <circle cx="40" cy="114" r="3" fill="#dc2626" />
+            <circle cx="160" cy="114" r="3" fill="#dc2626" />
+            <circle cx="100" cy="36" r="2.8" fill="#0f172a" />
+            <text x="34" y="30" fontSize="10.5" fill="#475569">-3</text>
+            <text x="157" y="30" fontSize="10.5" fill="#475569">3</text>
+            <text x="104" y="125" fontSize="10.5" fill="#475569">-3</text>
+            <text x="100" y="178" fontSize="12" fontWeight="700" fill="#dc2626" textAnchor="middle">
+              b) y = -(1/3)x²
+            </text>
+          </g>
+        </svg>
+      );
+
+    case "ch6-b18-6-5-prompt":
+      return (
+        <svg
+          viewBox="0 0 280 205"
+          className="w-full max-w-[260px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 6.6: Đồ thị parabol y = ax² đi qua điểm M(2; 2)"
+        >
+          {/* O(140, 165), 1 đơn vị = 28px => M(2; 2) = (196, 109) */}
+          <line x1="28" y1="165" x2="256" y2="165" stroke="#334155" strokeWidth="1.6" />
+          <line x1="140" y1="188" x2="140" y2="14" stroke="#334155" strokeWidth="1.6" />
+          <polygon points="256,165 248,161.5 248,168.5" fill="#334155" />
+          <polygon points="140,14 136.5,22 143.5,22" fill="#334155" />
+          <polyline
+            points={buildParabolaPath(0.5, -3.1, 3.1, 140, 165, 28, 28)}
+            fill="none"
+            stroke="#004d95"
+            strokeWidth="2.5"
+          />
+          <line x1="196" y1="109" x2="196" y2="165" stroke="#94a3b8" strokeWidth="1.2" strokeDasharray="3 2" />
+          <line x1="140" y1="109" x2="196" y2="109" stroke="#94a3b8" strokeWidth="1.2" strokeDasharray="3 2" />
+          <circle cx="196" cy="109" r="3.6" fill="#dc2626" />
+          <circle cx="140" cy="165" r="2.8" fill="#0f172a" />
+
+          <text x="203" y="106" fontSize="12.5" fontWeight="800" fill="#dc2626">M(2; 2)</text>
+          <text x="193" y="180" fontSize="11.5" fill="#475569">2</text>
+          <text x="128" y="113" fontSize="11.5" fill="#475569">2</text>
+          <text x="128" y="179" fontSize="11.5" fontWeight="700" fill="#0f172a">O</text>
+          <text x="249" y="157" fontSize="12" fontStyle="italic" fill="#334155">x</text>
+          <text x="147" y="23" fontSize="12" fontStyle="italic" fill="#334155">y</text>
+        </svg>
+      );
+
+    case "ch6-b18-6-6-prompt":
+      return (
+        <svg
+          viewBox="0 0 280 215"
+          className="w-full max-w-[260px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 6.7: Hai đường cong parabol y = x² màu cam nằm trên Ox và y = -3x² màu xanh lá nằm dưới Ox"
+        >
+          {/* O(140, 108), scaleX = 28, scaleY = 18 */}
+          <line x1="24" y1="108" x2="256" y2="108" stroke="#334155" strokeWidth="1.6" />
+          <line x1="140" y1="198" x2="140" y2="14" stroke="#334155" strokeWidth="1.6" />
+          <polygon points="256,108 248,104.5 248,111.5" fill="#334155" />
+          <polygon points="140,14 136.5,22 143.5,22" fill="#334155" />
+
+          {/* Parabol y = x² màu cam nằm trên Ox */}
+          <polyline
+            points={buildParabolaPath(1, -2.2, 2.2, 140, 108, 36, 18)}
+            fill="none"
+            stroke="#ea580c"
+            strokeWidth="2.6"
+          />
+          {/* Parabol y = -3x² màu xanh lá nằm dưới Ox */}
+          <polyline
+            points={buildParabolaPath(-3, -1.25, 1.25, 140, 108, 36, 18)}
+            fill="none"
+            stroke="#16a34a"
+            strokeWidth="2.6"
+          />
+          <circle cx="140" cy="108" r="2.8" fill="#0f172a" />
+          <text x="128" y="122" fontSize="11.5" fontWeight="700" fill="#0f172a">O</text>
+          <text x="249" y="100" fontSize="12" fontStyle="italic" fill="#334155">x</text>
+          <text x="147" y="23" fontSize="12" fontStyle="italic" fill="#334155">y</text>
+        </svg>
+      );
+
+    case "ch6-b18-6-7-prompt":
+      return (
+        <svg
+          viewBox="0 0 360 215"
+          className="w-full max-w-[340px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 6.8: Cổng vòm parabol y = ax² rộng AB = 6 m, cao OI = 4,5 m, điểm H cách I 2 m"
+        >
+          {/* O(180, 42), scaleX = 36 (3m = 108px), scaleY = 28 (4.5m = 126px)
+              A(-3; -4.5) = (72, 168), B(3; -4.5) = (288, 168), I(0; -4.5) = (180, 168)
+              H(2; -4.5) = (252, 168), K(2; -2) = (252, 98) */}
+          {/* Nền cổng vòm tô nhạt */}
+          <line x1="36" y1="42" x2="324" y2="42" stroke="#334155" strokeWidth="1.5" />
+          <line x1="180" y1="186" x2="180" y2="14" stroke="#334155" strokeWidth="1.5" />
+          <polygon points="324,42 316,38.5 316,45.5" fill="#334155" />
+          <polygon points="180,14 176.5,22 183.5,22" fill="#334155" />
+
+          {/* Vòm parabol y = -0,5x² */}
+          <polyline
+            points={buildParabolaPath(-0.5, -3, 3, 180, 42, 36, 28)}
+            fill="none"
+            stroke="#004d95"
+            strokeWidth="2.8"
+          />
+          {/* Mặt đất AB */}
+          <line x1="50" y1="168" x2="310" y2="168" stroke="#78350f" strokeWidth="2.2" />
+          {/* Đoạn HK cần tính (nét liền đỏ) */}
+          <line x1="252" y1="98" x2="252" y2="168" stroke="#dc2626" strokeWidth="2.8" />
+          <polyline points="242,168 242,158 252,158" fill="none" stroke="#334155" strokeWidth="1.4" />
+
+          <circle cx="180" cy="42" r="2.8" fill="#0f172a" />
+          <circle cx="252" cy="98" r="3" fill="#dc2626" />
+
+          <text x="166" y="36" fontSize="13" fontWeight="800" fill="#0f172a">O</text>
+          <text x="64" y="185" fontSize="13.5" fontWeight="800" fill="#0f172a">A</text>
+          <text x="284" y="185" fontSize="13.5" fontWeight="800" fill="#0f172a">B</text>
+          <text x="176" y="185" fontSize="13" fontWeight="800" fill="#0f172a">I</text>
+          <text x="248" y="185" fontSize="13" fontWeight="800" fill="#dc2626">H</text>
+          <text x="259" y="96" fontSize="13" fontWeight="800" fill="#dc2626">K</text>
+
+          <text x="173" y="112" fontSize="12" fontWeight="700" fill="#004d95" textAnchor="end">4,5 m</text>
+          <text x="216" y="183" fontSize="11.5" fontWeight="700" fill="#004d95" textAnchor="middle">2 m</text>
+          <text x="261" y="138" fontSize="14.5" fontWeight="800" fill="#dc2626">?</text>
+          <text x="180" y="206" fontSize="12" fontWeight="700" fill="#475569" textAnchor="middle">
+            AB = 6 m
+          </text>
+        </svg>
+      );
+
+    case "ch6-ltc-6-16-sol":
+      return (
+        <svg
+          viewBox="0 0 280 205"
+          className="w-full max-w-[260px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 6.16: Đồ thị hàm số y = √3 x² đi qua điểm A(2; 4√3)"
+        >
+          {/* O(140, 168), scaleX = 32, scaleY = 18 => A(2; 4√3 ≈ 6.93) = (204, 43.3) */}
+          <line x1="26" y1="168" x2="256" y2="168" stroke="#334155" strokeWidth="1.5" />
+          <line x1="140" y1="188" x2="140" y2="14" stroke="#334155" strokeWidth="1.5" />
+          <polygon points="256,168 248,164.5 248,171.5" fill="#334155" />
+          <polygon points="140,14 136.5,22 143.5,22" fill="#334155" />
+          <polyline
+            points={buildParabolaPath(Math.sqrt(3), -2.15, 2.15, 140, 168, 32, 18)}
+            fill="none"
+            stroke="#004d95"
+            strokeWidth="2.5"
+          />
+          <line x1="204" y1="43.3" x2="204" y2="168" stroke="#94a3b8" strokeWidth="1.1" strokeDasharray="3 2" />
+          <line x1="140" y1="43.3" x2="204" y2="43.3" stroke="#94a3b8" strokeWidth="1.1" strokeDasharray="3 2" />
+          <circle cx="204" cy="43.3" r="3.4" fill="#dc2626" />
+          <circle cx="140" cy="168" r="2.8" fill="#0f172a" />
+
+          <text x="201" y="182" fontSize="11.5" fill="#475569">2</text>
+          <text x="128" y="182" fontSize="11.5" fontWeight="700" fill="#0f172a">O</text>
+          <text x="210" y="42" fontSize="12" fontWeight="800" fill="#dc2626">A</text>
+          <SvgSqrt x={100} y={48} prefix="4" radicand="3" color="#004d95" fontSize={12.5} />
+        </svg>
+      );
+
+    case "ch6-ltc-6-21-sol":
+      return (
+        <svg
+          viewBox="0 0 260 205"
+          className="w-full max-w-[240px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 6.21: Tấm tôn hình vuông cạnh x cắt bỏ 4 góc vuông cạnh 8 cm"
+        >
+          {/* Hình vuông ngoài 150x150 tại (55, 25), cắt 4 góc vuông 34x34 */}
+          <rect x="55" y="25" width="150" height="150" fill="#e0f2fe" stroke="#0f172a" strokeWidth="2" />
+          {/* 4 góc bị cắt tô xám gạch */}
+          <rect x="55" y="25" width="34" height="34" fill="#fca5a5" fillOpacity="0.65" stroke="#dc2626" strokeWidth="1.6" />
+          <rect x="171" y="25" width="34" height="34" fill="#fca5a5" fillOpacity="0.65" stroke="#dc2626" strokeWidth="1.6" />
+          <rect x="55" y="141" width="34" height="34" fill="#fca5a5" fillOpacity="0.65" stroke="#dc2626" strokeWidth="1.6" />
+          <rect x="171" y="141" width="34" height="34" fill="#fca5a5" fillOpacity="0.65" stroke="#dc2626" strokeWidth="1.6" />
+          {/* Đáy hộp hình vuông ở giữa */}
+          <rect x="89" y="59" width="82" height="82" fill="#ffffff" stroke="#004d95" strokeWidth="1.8" strokeDasharray="4 3" />
+
+          <text x="130" y="104" fontSize="12.5" fontWeight="700" fill="#004d95" textAnchor="middle">
+            x - 16
+          </text>
+          <text x="72" y="46" fontSize="11.5" fontWeight="800" fill="#b91c1c" textAnchor="middle">
+            8
+          </text>
+          <text x="130" y="195" fontSize="13.5" fontWeight="800" fill="#dc2626" textAnchor="middle">
+            x = ?
+          </text>
+        </svg>
+      );
+
+    case "ch6-end-6-40-prompt":
+      return (
+        <svg
+          viewBox="0 0 280 215"
+          className="w-full max-w-[260px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 6.11: Hai đường parabol y = ax² nằm trên Ox và y = bx² nằm dưới Ox"
+        >
+          <line x1="24" y1="108" x2="256" y2="108" stroke="#334155" strokeWidth="1.6" />
+          <line x1="140" y1="198" x2="140" y2="14" stroke="#334155" strokeWidth="1.6" />
+          <polygon points="256,108 248,104.5 248,111.5" fill="#334155" />
+          <polygon points="140,14 136.5,22 143.5,22" fill="#334155" />
+
+          {/* y = ax² nằm trên Ox */}
+          <polyline
+            points={buildParabolaPath(0.7, -2.5, 2.5, 140, 108, 32, 19)}
+            fill="none"
+            stroke="#004d95"
+            strokeWidth="2.5"
+          />
+          {/* y = bx² nằm dưới Ox */}
+          <polyline
+            points={buildParabolaPath(-0.7, -2.5, 2.5, 140, 108, 32, 19)}
+            fill="none"
+            stroke="#dc2626"
+            strokeWidth="2.5"
+          />
+          <circle cx="140" cy="108" r="2.8" fill="#0f172a" />
+          <text x="200" y="42" fontSize="12.5" fontWeight="700" fontStyle="italic" fill="#004d95">
+            y = ax²
+          </text>
+          <text x="200" y="178" fontSize="12.5" fontWeight="700" fontStyle="italic" fill="#dc2626">
+            y = bx²
+          </text>
+          <text x="128" y="122" fontSize="11.5" fontWeight="700" fill="#0f172a">O</text>
+          <text x="249" y="100" fontSize="12" fontStyle="italic" fill="#334155">x</text>
+          <text x="147" y="23" fontSize="12" fontStyle="italic" fill="#334155">y</text>
+        </svg>
+      );
+
+    case "ch6-end-6-45-sol":
+      return (
+        <svg
+          viewBox="0 0 280 215"
+          className="w-full max-w-[260px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 6.45: Hai đồ thị đối xứng y = (5/2)x² và y = -(5/2)x² trên cùng mặt phẳng tọa độ"
+        >
+          <line x1="24" y1="108" x2="256" y2="108" stroke="#334155" strokeWidth="1.6" />
+          <line x1="140" y1="198" x2="140" y2="14" stroke="#334155" strokeWidth="1.6" />
+          <polygon points="256,108 248,104.5 248,111.5" fill="#334155" />
+          <polygon points="140,14 136.5,22 143.5,22" fill="#334155" />
+
+          <polyline
+            points={buildParabolaPath(2.5, -1.8, 1.8, 140, 108, 34, 10)}
+            fill="none"
+            stroke="#004d95"
+            strokeWidth="2.5"
+          />
+          <polyline
+            points={buildParabolaPath(-2.5, -1.8, 1.8, 140, 108, 34, 10)}
+            fill="none"
+            stroke="#dc2626"
+            strokeWidth="2.5"
+          />
+          <circle cx="140" cy="108" r="2.8" fill="#0f172a" />
+          <text x="196" y="42" fontSize="12" fontWeight="700" fill="#004d95">y = (5/2)x²</text>
+          <text x="194" y="178" fontSize="12" fontWeight="700" fill="#dc2626">y = -(5/2)x²</text>
+          <text x="128" y="122" fontSize="11.5" fontWeight="700" fill="#0f172a">O</text>
+        </svg>
+      );
+
+    case "ch6-end-6-46-sol":
+      return (
+        <svg
+          viewBox="0 0 280 205"
+          className="w-full max-w-[260px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 6.46: Đồ thị parabol y = (1/3)x² đi qua điểm A(3; 3)"
+        >
+          {/* O(140, 168), scaleX = 24, scaleY = 26 => A(3; 3) = (212, 90) */}
+          <line x1="24" y1="168" x2="256" y2="168" stroke="#334155" strokeWidth="1.5" />
+          <line x1="140" y1="188" x2="140" y2="14" stroke="#334155" strokeWidth="1.5" />
+          <polygon points="256,168 248,164.5 248,171.5" fill="#334155" />
+          <polygon points="140,14 136.5,22 143.5,22" fill="#334155" />
+
+          <polyline
+            points={buildParabolaPath(1 / 3, -3.9, 3.9, 140, 168, 24, 26)}
+            fill="none"
+            stroke="#004d95"
+            strokeWidth="2.5"
+          />
+          <line x1="212" y1="90" x2="212" y2="168" stroke="#94a3b8" strokeWidth="1.1" strokeDasharray="3 2" />
+          <line x1="140" y1="90" x2="212" y2="90" stroke="#94a3b8" strokeWidth="1.1" strokeDasharray="3 2" />
+          <circle cx="212" cy="90" r="3.4" fill="#dc2626" />
+          <circle cx="140" cy="168" r="2.8" fill="#0f172a" />
+
+          <text x="218" y="88" fontSize="12.5" fontWeight="800" fill="#dc2626">A(3; 3)</text>
+          <text x="209" y="182" fontSize="11.5" fill="#475569">3</text>
+          <text x="128" y="94" fontSize="11.5" fill="#475569">3</text>
+          <text x="128" y="182" fontSize="11.5" fontWeight="700" fill="#0f172a">O</text>
         </svg>
       );
 
