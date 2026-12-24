@@ -493,8 +493,7 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
               x2="45"
               y2="165"
               stroke="#dc2626"
-              strokeWidth="2.6"
-              strokeDasharray="5 3"
+              strokeWidth="2.8"
             />
             <text x="28" y="176" fontSize="14" fontWeight="800" fill="#0f172a">
               A
@@ -566,8 +565,7 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
               x2="185"
               y2="165"
               stroke="#dc2626"
-              strokeWidth="2.6"
-              strokeDasharray="5 3"
+              strokeWidth="2.8"
             />
             <text x="28" y="176" fontSize="14" fontWeight="800" fill="#0f172a">
               A
@@ -649,7 +647,6 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
             y2="175"
             stroke="#dc2626"
             strokeWidth="2.8"
-            strokeDasharray="5 3"
           />
           {/* Cung góc 60° tại B(215,175) */}
           <path
@@ -721,7 +718,6 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
             y2="165"
             stroke="#dc2626"
             strokeWidth="2.8"
-            strokeDasharray="5 3"
           />
           {/* Cung góc 30° tại B(290,165) */}
           <path
