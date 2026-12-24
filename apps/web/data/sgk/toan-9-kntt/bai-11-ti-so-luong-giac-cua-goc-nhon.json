@@ -22,8 +22,7 @@
           "- $\\sin \\alpha = \\dfrac{\\text{cạnh đối}}{\\text{cạnh huyền}}$; $\\qquad \\cos \\alpha = \\dfrac{\\text{cạnh kề}}{\\text{cạnh huyền}}$;",
           "- $\\tan \\alpha = \\dfrac{\\text{cạnh đối}}{\\text{cạnh kề}}$; $\\qquad \\cot \\alpha = \\dfrac{\\text{cạnh kề}}{\\text{cạnh đối}} = \\dfrac{1}{\\tan \\alpha}$."
         ],
-        "diagramId": "ch4-b11-tslg-dinh-nghia",
-        "diagramCaption": "Hình minh họa cạnh đối (đỏ), cạnh kề (xanh dương) và cạnh huyền (xanh lá) của góc nhọn α trong tam giác vuông ABC."
+        "diagramId": "ch4-b11-tslg-dinh-nghia"
       },
       {
         "heading": "2. Tỉ số lượng giác của hai góc phụ nhau & góc đặc biệt",
@@ -35,8 +34,7 @@
           "- **Góc $45^\\circ$:** $\\sin 45^\\circ = \\cos 45^\\circ = \\dfrac{\\sqrt{2}}{2}$, $\\tan 45^\\circ = \\cot 45^\\circ = 1$.",
           "- **Góc $60^\\circ$:** $\\sin 60^\\circ = \\dfrac{\\sqrt{3}}{2}$, $\\cos 60^\\circ = \\dfrac{1}{2}$, $\\tan 60^\\circ = \\sqrt{3}$, $\\cot 60^\\circ = \\dfrac{1}{\\sqrt{3}}$."
         ],
-        "diagramId": "ch4-b11-hai-goc-phu-nhau",
-        "diagramCaption": "Hai tam giác vuông chuẩn (45°–45°–90° và 30°–60°–90°) giúp suy nhanh mọi giá trị lượng giác đặc biệt."
+        "diagramId": "ch4-b11-hai-goc-phu-nhau"
       }
     ]
   },
@@ -64,7 +62,6 @@
       "prompt": "Cho tam giác $ABC$ vuông tại $A$. Tính các tỉ số lượng giác sin, côsin, tang, côtang của các góc nhọn $B$ và $C$ khi biết:\na) $AB = 8\\text{ cm},\\, BC = 17\\text{ cm}$;\nb) $AC = 0{,}9\\text{ cm},\\, AB = 1{,}2\\text{ cm}$.",
       "hint": "Dùng định lí Pythagore tìm cạnh còn lại rồi áp dụng định nghĩa tỉ số lượng giác và tính chất hai góc phụ nhau ($\\widehat{B} + \\widehat{C} = 90^\\circ$).",
       "solutionDiagramId": "ch4-b11-4-1-sol",
-      "solutionDiagramCaption": "Minh họa tam giác ABC vuông tại A trong câu a (AC = 15 cm) và câu b (BC = 1,5 cm).",
       "solution": [
         "#### a) $\\boldsymbol{AB = 8\\text{ cm},\\, BC = 17\\text{ cm}}$",
         "Theo định lí Pythagore: $AC = \\sqrt{BC^2 - AB^2} = \\sqrt{17^2 - 8^2} = \\sqrt{225} = 15\\text{ (cm)}$.",
@@ -84,7 +81,6 @@
       "prompt": "Cho tam giác vuông có một góc nhọn $60^\\circ$ và cạnh kề với góc $60^\\circ$ bằng $3\\text{ cm}$. Hãy tính cạnh đối của góc này.",
       "hint": "Cạnh đối $= \\text{cạnh kề} \\cdot \\tan 60^\\circ$.",
       "solutionDiagramId": "ch4-b11-4-2-sol",
-      "solutionDiagramCaption": "Tam giác vuông ABC có góc B = 60°, cạnh kề AB = 3 cm và cạnh đối AC = 3√3 cm.",
       "solution": [
         "Gọi $a$ là độ dài cạnh đối của góc $60^\\circ$. Ta có $\\tan 60^\\circ = \\dfrac{a}{3} \\Rightarrow a = 3 \\cdot \\tan 60^\\circ = 3\\sqrt{3}\\text{ (cm)}$.",
         "Vậy cạnh đối của góc $60^\\circ$ dài **$3\\sqrt{3}\\text{ cm}$**."
@@ -100,7 +96,6 @@
       "prompt": "Cho tam giác vuông có một góc nhọn bằng $30^\\circ$ và cạnh đối với góc này bằng $5\\text{ cm}$. Tính độ dài cạnh huyền của tam giác.",
       "hint": "Dùng $\\sin 30^\\circ = \\dfrac{\\text{cạnh đối}}{\\text{cạnh huyền}} = \\dfrac{1}{2}$.",
       "solutionDiagramId": "ch4-b11-4-3-sol",
-      "solutionDiagramCaption": "Tam giác vuông ABC có góc B = 30°, cạnh đối AC = 5 cm và cạnh huyền BC = 10 cm.",
       "solution": [
         "Gọi $c$ là độ dài cạnh huyền của tam giác vuông. Ta có:",
         "$$\\sin 30^\\circ = \\dfrac{5}{c} \\Rightarrow c = \\dfrac{5}{\\sin 30^\\circ} = \\dfrac{5}{\\frac{1}{2}} = 10\\text{ (cm)}.$$",
@@ -117,7 +112,6 @@
       "prompt": "Cho hình chữ nhật có chiều dài và chiều rộng lần lượt là $3$ và $\\sqrt{3}$. Tính góc giữa đường chéo và cạnh ngắn hơn của hình chữ nhật (sử dụng bảng giá trị lượng giác trang 69).",
       "hint": "Gọi $\\alpha$ là góc giữa đường chéo và cạnh ngắn $\\sqrt{3}$, khi đó cạnh đối là $3$ và cạnh kề là $\\sqrt{3}$.",
       "solutionDiagramId": "ch4-b11-4-4-sol",
-      "solutionDiagramCaption": "Hình chữ nhật ABCD (AB = 3, AD = √3) với góc α = ∠ADB = 60° tạo bởi đường chéo BD và cạnh ngắn AD.",
       "solution": [
         "Gọi $\\alpha$ là góc giữa đường chéo và cạnh ngắn hơn (cạnh dài $\\sqrt{3}$) của hình chữ nhật.",
         "Ta có $\\tan \\alpha = \\dfrac{3}{\\sqrt{3}} = \\sqrt{3}$.",

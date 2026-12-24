@@ -228,28 +228,47 @@ export default function SgkTheoryDetailClient({
                 </h3>
               )}
 
-              {/* Khung hộp xanh nhạt chuẩn SGK & Loigiaihay */}
-              <div className="rounded-xl border-l-4 border-[#004d95] bg-[#eaf3fb] p-4 sm:p-5 space-y-2">
-                {block.boxTitle && (
-                  <div className="text-xs font-extrabold uppercase tracking-wider text-[#004d95]">
-                    {block.boxTitle}
+              {/* Khung hộp xanh nhạt chuẩn SGK + hình vẽ đặt bên phải khi có */}
+              {block.diagramId ? (
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                  <div className="md:col-span-7 rounded-xl border-l-4 border-[#004d95] bg-[#eaf3fb] p-4 sm:p-5 space-y-2">
+                    {block.boxTitle && (
+                      <div className="text-xs font-extrabold uppercase tracking-wider text-[#004d95]">
+                        {block.boxTitle}
+                      </div>
+                    )}
+                    {block.boxContent.map((line, lIdx) => (
+                      <MathBlock
+                        key={lIdx}
+                        text={line}
+                        className="text-[15.5px] leading-[1.8] text-slate-900"
+                      />
+                    ))}
                   </div>
-                )}
-                {block.boxContent.map((line, lIdx) => (
-                  <MathBlock
-                    key={lIdx}
-                    text={line}
-                    className="text-[15.5px] leading-[1.8] text-slate-900"
-                  />
-                ))}
-              </div>
-
-              {block.diagramId && (
-                <SgkDiagramBox
-                  diagramId={block.diagramId}
-                  caption={block.diagramCaption}
-                  variant="theory"
-                />
+                  <div className="md:col-span-5">
+                    <SgkDiagramBox
+                      diagramId={block.diagramId}
+                      caption={block.diagramCaption}
+                      variant="theory"
+                      compact
+                    />
+                  </div>
+                </div>
+              ) : (
+                <div className="rounded-xl border-l-4 border-[#004d95] bg-[#eaf3fb] p-4 sm:p-5 space-y-2">
+                  {block.boxTitle && (
+                    <div className="text-xs font-extrabold uppercase tracking-wider text-[#004d95]">
+                      {block.boxTitle}
+                    </div>
+                  )}
+                  {block.boxContent.map((line, lIdx) => (
+                    <MathBlock
+                      key={lIdx}
+                      text={line}
+                      className="text-[15.5px] leading-[1.8] text-slate-900"
+                    />
+                  ))}
+                </div>
               )}
 
               {/* Ví dụ minh họa ngay bên dưới khung */}

@@ -68,6 +68,7 @@
       "page": 64,
       "excerpt": "Lực F của gió thổi vuông góc cánh buồm tỉ lệ thuận với bình phương tốc độ gió, hệ số tỉ lệ 30 (F = 30v²). Tính F khi v = 10 m/s và tốc độ gió tối đa khi F ≤ 12 000 N.",
       "prompt": "Giả sử lực $F$ của gió khi thổi theo phương vuông góc với bề mặt cánh buồm của một con thuyền tỉ lệ thuận với bình phương tốc độ của gió, hệ số tỉ lệ là $30$. Trong đó, lực $F$ được tính bằng $\\text{N}$ (Newton) và tốc độ $v$ được tính bằng $\\text{m/s}$.\na) Khi tốc độ của gió là $10\\text{ m/s}$ thì lực $F$ là bao nhiêu Newton?\nb) Nếu cánh buồm chỉ có thể chịu được một áp lực tối đa là $12\\,000\\text{ N}$ thì con thuyền đó có thể đi được trong gió với tốc độ gió tối đa là bao nhiêu?",
+      "diagramId": "ch3-3-30-prompt",
       "hint": "Công thức liên hệ là $F = 30v^2$ ($v \\ge 0$).",
       "solution": [
         "Công thức biểu diễn lực $F$ theo tốc độ gió $v$ ($v \\ge 0$) là $F = 30v^2$.",
