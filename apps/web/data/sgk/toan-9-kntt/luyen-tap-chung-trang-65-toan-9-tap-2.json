@@ -1,0 +1,64 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "luyen-tap-chung-trang-65-toan-9-tap-2",
+  "chapterId": "chuong-8",
+  "volume": 2,
+  "title": "Luyện tập chung trang 65",
+  "seoTitle": "Giải Toán 9 Luyện tập chung trang 65 Tập 2 (đủ 8.9 – 8.11) - Kết nối tri thức",
+  "summary": "Lời giải chi tiết trọn bộ 3 bài tập Luyện tập chung trang 65 SGK Toán 9 Tập 2 Kết nối tri thức (Bài 8.9 đến Bài 8.11): tính xác suất các biến cố liên quan tới rút thẻ, gieo xúc xắc và chọn ngẫu nhiên.",
+  "updatedAt": "2026-12-24T13:55:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "items": [
+    {
+      "slug": "bai-8-9-trang-65-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 8.9 trang 65 Toán 9 Tập 2",
+      "sectionTitle": "Luyện tập chung",
+      "page": 65,
+      "excerpt": "Túi I đựng 4 thẻ TT, TH, HT, HH; túi II đựng 2 thẻ T, H. Rút mỗi túi 1 thẻ ghép thành 3 chữ cái. Tính P(E: hai chữ H, một chữ T) và P(F: nhiều nhất hai chữ T).",
+      "prompt": "Có hai túi đựng các tấm thẻ. Túi I đựng $4$ tấm thẻ ghi các chữ cái TT, TH, HT và HH. Túi II đựng $2$ tấm thẻ ghi các chữ cái T và H. Từ mỗi túi rút ngẫu nhiên ra một tấm thẻ rồi ghép hai thẻ lại với nhau để được ba chữ cái, trong đó thẻ hai chữ cái đặt trước (chẳng hạn tấm thẻ TT ghép với tấm thẻ H được ba chữ cái TTH). Tính xác suất của các biến cố sau:\na) $E$: “Trong ba chữ cái, có hai chữ H và một chữ T”;\nb) $F$: “Trong ba chữ cái, có nhiều nhất hai chữ T”.",
+      "hint": "Không gian mẫu có $4 \\cdot 2 = 8$ bộ ba chữ cái đồng khả năng.",
+      "solution": [
+        "Không gian mẫu gồm $n(\\Omega) = 8$ kết quả đồng khả năng:",
+        "$$\\Omega = \\{\\text{TTT};\\; \\text{TTH};\\; \\text{THT};\\; \\text{THH};\\; \\text{HTT};\\; \\text{HTH};\\; \\text{HHT};\\; \\text{HHH}\\}.$$",
+        "- **a) Biến cố $E$:** Có $3$ kết quả thuận lợi là $\\text{THH};\\; \\text{HTH};\\; \\text{HHT}$. Vậy **$P(E) = \\dfrac{3}{8}$**.",
+        "- **b) Biến cố $F$:** Ngoại trừ kết quả $\\text{TTT}$ có $3$ chữ T, cả $7$ kết quả còn lại đều có nhiều nhất $2$ chữ T. Vậy **$P(F) = \\dfrac{7}{8}$**."
+      ]
+    },
+    {
+      "slug": "bai-8-10-trang-65-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 8.10 trang 65 Toán 9 Tập 2",
+      "sectionTitle": "Luyện tập chung",
+      "page": 65,
+      "excerpt": "Gieo đồng thời hai con xúc xắc cân đối I và II. Tính xác suất: G (không có mặt 6 chấm), H (con I lẻ và con II > 4), K (cả hai con > 2).",
+      "prompt": "Gieo đồng thời hai con xúc xắc cân đối và đồng chất I và II. Tính xác suất của các biến cố sau:\n- $G$: “Không có con xúc xắc nào xuất hiện mặt $6$ chấm”;\n- $H$: “Số chấm xuất hiện trên con xúc xắc I là số lẻ và số chấm xuất hiện trên con xúc xắc II lớn hơn $4$”;\n- $K$: “Số chấm xuất hiện trên cả hai con xúc xắc lớn hơn $2$”.",
+      "hint": "Không gian mẫu có $36$ cặp $(i, j)$ đồng khả năng ($1 \\le i, j \\le 6$).",
+      "solution": [
+        "Không gian mẫu $\\Omega = \\{(i, j) \\mid 1 \\le i, j \\le 6\\}$ gồm $n(\\Omega) = 36$ kết quả đồng khả năng.",
+        "- **Biến cố $G$:** Cả $i, j \\in \\{1; 2; 3; 4; 5\\}$ nên có $5 \\cdot 5 = 25$ kết quả thuận lợi. Vậy **$P(G) = \\dfrac{25}{36}$**.",
+        "- **Biến cố $H$:** $i \\in \\{1; 3; 5\\}$ và $j \\in \\{5; 6\\}$, gồm $3 \\cdot 2 = 6$ kết quả thuận lợi: $(1,5); (1,6); (3,5); (3,6); (5,5); (5,6)$. Vậy **$P(H) = \\dfrac{6}{36} = \\dfrac{1}{6}$**.",
+        "- **Biến cố $K$:** Cả $i, j \\in \\{3; 4; 5; 6\\}$ nên có $4 \\cdot 4 = 16$ kết quả thuận lợi. Vậy **$P(K) = \\dfrac{16}{36} = \\dfrac{4}{9}$**."
+      ]
+    },
+    {
+      "slug": "bai-8-11-trang-65-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 8.11 trang 65 Toán 9 Tập 2",
+      "sectionTitle": "Luyện tập chung",
+      "page": 65,
+      "excerpt": "Có ba quán ăn A, B, C. Hai bạn Văn và Hải mỗi người chọn ngẫu nhiên 1 quán. a) Mô tả không gian mẫu; b) Tính P(E: cùng 1 quán), P(F: cả hai không chọn C), P(G: ít nhất 1 bạn chọn B).",
+      "prompt": "Trên một dãy phố có ba quán ăn A, B, C. Hai bạn Văn và Hải mỗi người chọn ngẫu nhiên một quán ăn để ăn trưa.\na) Mô tả không gian mẫu của phép thử.\nb) Tính xác suất của các biến cố sau:\n- $E$: “Hai bạn cùng vào một quán”;\n- $F$: “Cả hai bạn không chọn quán C”;\n- $G$: “Có ít nhất một bạn chọn quán B”.",
+      "hint": "Kết quả là cặp $(\\text{quán Văn chọn},\\, \\text{quán Hải chọn})$, có $3 \\cdot 3 = 9$ kết quả đồng khả năng.",
+      "solution": [
+        "#### a) Không gian mẫu của phép thử",
+        "$$\\Omega = \\{(\\text{A},\\text{A});\\, (\\text{A},\\text{B});\\, (\\text{A},\\text{C});\\, (\\text{B},\\text{A});\\, (\\text{B},\\text{B});\\, (\\text{B},\\text{C});\\, (\\text{C},\\text{A});\\, (\\text{C},\\text{B});\\, (\\text{C},\\text{C})\\}.$$",
+        "Không gian mẫu có $n(\\Omega) = 9$ kết quả đồng khả năng.",
+        "#### b) Xác suất các biến cố",
+        "- **Biến cố $E$:** Có $3$ kết quả thuận lợi: $(\\text{A},\\text{A});\\, (\\text{B},\\text{B});\\, (\\text{C},\\text{C}) \\Rightarrow \\mathbf{P(E) = \\dfrac{3}{9} = \\dfrac{1}{3}}$.",
+        "- **Biến cố $F$:** Có $4$ kết quả thuận lợi: $(\\text{A},\\text{A});\\, (\\text{A},\\text{B});\\, (\\text{B},\\text{A});\\, (\\text{B},\\text{B}) \\Rightarrow \\mathbf{P(F) = \\dfrac{4}{9}}$.",
+        "- **Biến cố $G$:** Có $5$ kết quả thuận lợi: $(\\text{A},\\text{B});\\, (\\text{B},\\text{A});\\, (\\text{B},\\text{B});\\, (\\text{B},\\text{C});\\, (\\text{C},\\text{B}) \\Rightarrow \\mathbf{P(G) = \\dfrac{5}{9}}$."
+      ]
+    }
+  ]
+}

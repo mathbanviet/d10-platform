@@ -1,0 +1,115 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-25-phep-thu-ngau-nhien-va-khong-gian-mau",
+  "chapterId": "chuong-8",
+  "volume": 2,
+  "title": "Bài 25: Phép thử ngẫu nhiên và không gian mẫu",
+  "seoTitle": "Giải Toán 9 Bài 25: Phép thử ngẫu nhiên và không gian mẫu (đủ 8.1 – 8.4 trang 59 Tập 2) - Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm và lời giải chi tiết trọn bộ 4 bài tập Bài 25 SGK Toán 9 Tập 2 Kết nối tri thức (Bài 8.1 đến Bài 8.4 trang 59): phép thử ngẫu nhiên, kết quả và cách mô tả không gian mẫu Ω.",
+  "updatedAt": "2026-12-24T13:45:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "theory": {
+    "slug": "ly-thuyet-bai-25-phep-thu-ngau-nhien-va-khong-gian-mau",
+    "title": "Lý thuyết Bài 25: Phép thử ngẫu nhiên và không gian mẫu — Toán 9 Kết nối tri thức",
+    "summary": "1. Phép thử ngẫu nhiên và kết quả của phép thử — 2. Không gian mẫu Ω và cách liệt kê bằng bảng hoặc sơ đồ hình cây.",
+    "blocks": [
+      {
+        "heading": "1. Phép thử ngẫu nhiên và không gian mẫu",
+        "subHeading": "Khái niệm cơ bản về xác suất",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "- Một hoặc một số hành động, thực nghiệm được tiến hành liên tiếp hay đồng thời mà kết quả của chúng **không thể biết trước được** khi thực hiện nhưng có thể liệt kê được tất cả các kết quả có thể xảy ra gọi là một **phép thử ngẫu nhiên** (gọi tắt là phép thử).",
+          "- Tập hợp tất cả các kết quả có thể xảy ra của phép thử gọi là **không gian mẫu**, kí hiệu là **$\\Omega$**."
+        ],
+        "note": "Khi liệt kê không gian mẫu $\\Omega$, cần chú ý phép thử có **thứ tự** (ví dụ: rút lần lượt không hoàn lại $(1, 2) \\neq (2, 1)$) hay **không có thứ tự** (lấy đồng thời cùng lúc)."
+      }
+    ]
+  },
+  "quickQuizzes": [
+    {
+      "question": "Rút ngẫu nhiên lần lượt hai tấm thẻ (không hoàn lại) từ hộp đựng $5$ tấm thẻ đánh số $1, 2, 3, 4, 5$. Số phần tử của không gian mẫu $\\Omega$ là:",
+      "options": [
+        "$10$",
+        "$15$",
+        "$20$",
+        "$25$"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lần thứ nhất có $5$ cách rút, lần thứ hai có $4$ cách rút (không hoàn lại), nên $n(\\Omega) = 5 \\cdot 4 = 20$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-8-1-trang-59-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 8.1 trang 59 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 59,
+      "excerpt": "Chọn ngẫu nhiên một gia đình có hai con và quan sát giới tính hai người con. a) Phép thử và kết quả là gì? b) Mô tả không gian mẫu.",
+      "prompt": "Chọn ngẫu nhiên một gia đình có hai con và quan sát giới tính của hai người con đó.\na) Phép thử và kết quả của phép thử là gì?\nb) Mô tả không gian mẫu của phép thử.",
+      "hint": "Kí hiệu T là con trai, G là con gái; xét theo thứ tự (con đầu, con thứ hai).",
+      "solution": [
+        "#### a) Phép thử và kết quả của phép thử",
+        "- **Phép thử:** Chọn ngẫu nhiên một gia đình có hai con và quan sát giới tính của hai người con đó.",
+        "- **Kết quả của phép thử:** Cặp giới tính $(a, b)$ của người con thứ nhất và người con thứ hai (với $a, b \\in \\{\\text{T},\\, \\text{G}\\}$, trong đó T là con trai, G là con gái).",
+        "#### b) Không gian mẫu của phép thử",
+        "$$\\Omega = \\{(\\text{T},\\, \\text{T});\\; (\\text{T},\\, \\text{G});\\; (\\text{G},\\, \\text{T});\\; (\\text{G},\\, \\text{G})\\}.$$",
+        "Không gian mẫu có **$4$ phần tử**."
+      ]
+    },
+    {
+      "slug": "bai-8-2-trang-59-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 8.2 trang 59 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 59,
+      "excerpt": "Hộp đựng 5 tấm thẻ 1; 2; 3; 4; 5. Rút lần lượt 2 tấm thẻ không hoàn lại. a) Phép thử và kết quả; b) Mô tả không gian mẫu và số phần tử.",
+      "prompt": "Một hộp đựng $5$ tấm thẻ ghi các số $1;\\, 2;\\, 3;\\, 4;\\, 5$. Rút ngẫu nhiên lần lượt hai tấm thẻ từ hộp, tấm thẻ rút ra lần đầu không trả lại vào hộp.\na) Phép thử và kết quả của phép thử là gì?\nb) Mô tả không gian mẫu của phép thử. Không gian mẫu có bao nhiêu phần tử?",
+      "hint": "Vì rút lần lượt và không hoàn lại nên kết quả là cặp $(i, j)$ với $i, j \\in \\{1, 2, 3, 4, 5\\}$ và $i \\neq j$.",
+      "solution": [
+        "#### a) Phép thử và kết quả của phép thử",
+        "- **Phép thử:** Rút ngẫu nhiên lần lượt hai tấm thẻ từ hộp (không trả lại thẻ đầu tiên).",
+        "- **Kết quả của phép thử:** Cặp số $(i, j)$ trong đó $i$ là số trên thẻ rút lần đầu, $j$ là số trên thẻ rút lần hai ($i \\neq j$).",
+        "#### b) Không gian mẫu và số phần tử",
+        "$$\\begin{aligned}\n\\Omega = \\{&(1, 2);\\, (1, 3);\\, (1, 4);\\, (1, 5);\\, (2, 1);\\, (2, 3);\\, (2, 4);\\, (2, 5);\\, (3, 1);\\, (3, 2); \\\\\n&(3, 4);\\, (3, 5);\\, (4, 1);\\, (4, 2);\\, (4, 3);\\, (4, 5);\\, (5, 1);\\, (5, 2);\\, (5, 3);\\, (5, 4)\\}.\n\\end{aligned}$$",
+        "Không gian mẫu có **$20$ phần tử**."
+      ]
+    },
+    {
+      "slug": "bai-8-3-trang-59-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 8.3 trang 59 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 59,
+      "excerpt": "Nhóm I có 3 nam (Huy, Sơn, Tùng); nhóm II có 3 nữ (Hồng, Phương, Linh). Chọn ngẫu nhiên 1 học sinh từ mỗi nhóm. Mô tả không gian mẫu.",
+      "prompt": "Có hai nhóm học sinh: Nhóm I có ba học sinh nam là Huy, Sơn, Tùng; nhóm II có ba học sinh nữ là Hồng, Phương, Linh. Giáo viên chọn ngẫu nhiên một học sinh từ mỗi nhóm.\na) Phép thử và kết quả của phép thử là gì?\nb) Mô tả không gian mẫu của phép thử. Không gian mẫu có bao nhiêu phần tử?",
+      "hint": "Kết quả là cặp $(\\text{bạn nhóm I},\\, \\text{bạn nhóm II})$, tổng số phần tử bằng $3 \\cdot 3 = 9$.",
+      "solution": [
+        "#### a) Phép thử và kết quả của phép thử",
+        "- **Phép thử:** Chọn ngẫu nhiên một học sinh từ Nhóm I và một học sinh từ Nhóm II.",
+        "- **Kết quả của phép thử:** Một cặp tên $(a, b)$ với $a \\in \\{\\text{Huy},\\, \\text{Sơn},\\, \\text{Tùng}\\}$ và $b \\in \\{\\text{Hồng},\\, \\text{Phương},\\, \\text{Linh}\\}$.",
+        "#### b) Không gian mẫu và số phần tử",
+        "$$\\begin{aligned}\n\\Omega = \\{&(\\text{Huy}, \\text{Hồng});\\; (\\text{Huy}, \\text{Phương});\\; (\\text{Huy}, \\text{Linh}); \\\\\n&(\\text{Sơn}, \\text{Hồng});\\; (\\text{Sơn}, \\text{Phương});\\; (\\text{Sơn}, \\text{Linh}); \\\\\n&(\\text{Tùng}, \\text{Hồng});\\; (\\text{Tùng}, \\text{Phương});\\; (\\text{Tùng}, \\text{Linh})\\}.\n\\end{aligned}$$",
+        "Không gian mẫu có **$9$ phần tử**."
+      ]
+    },
+    {
+      "slug": "bai-8-4-trang-59-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 8.4 trang 59 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 59,
+      "excerpt": "Xếp ngẫu nhiên ba bạn Mai, Việt, Lan trên một chiếc ghế dài. a) Phép thử và kết quả; b) Mô tả không gian mẫu và số phần tử.",
+      "prompt": "Xếp ngẫu nhiên ba bạn Mai, Việt, Lan trên một chiếc ghế dài.\na) Phép thử và kết quả của phép thử là gì?\nb) Mô tả không gian mẫu của phép thử. Không gian mẫu có bao nhiêu phần tử?",
+      "hint": "Kí hiệu M (Mai), V (Việt), L (Lan) và liệt kê tất cả các cách sắp xếp thứ tự từ trái sang phải.",
+      "solution": [
+        "#### a) Phép thử và kết quả của phép thử",
+        "- **Phép thử:** Xếp ngẫu nhiên ba bạn Mai, Việt, Lan ngồi trên một chiếc ghế dài.",
+        "- **Kết quả của phép thử:** Một thứ tự ngồi từ trái sang phải của ba bạn (kí hiệu M: Mai, V: Việt, L: Lan).",
+        "#### b) Không gian mẫu và số phần tử",
+        "$$\\Omega = \\{\\text{MVL};\\; \\text{MLV};\\; \\text{VML};\\; \\text{VLM};\\; \\text{LMV};\\; \\text{LVM}\\}.$$",
+        "Không gian mẫu có **$6$ phần tử**."
+      ]
+    }
+  ]
+}

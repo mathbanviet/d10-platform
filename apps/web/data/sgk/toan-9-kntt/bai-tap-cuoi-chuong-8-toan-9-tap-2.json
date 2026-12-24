@@ -1,0 +1,107 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-tap-cuoi-chuong-8-toan-9-tap-2",
+  "chapterId": "chuong-8",
+  "volume": 2,
+  "title": "Bài tập cuối chương 8",
+  "seoTitle": "Giải Toán 9 Bài tập cuối chương 8 Tập 2 (đủ 8.12 – 8.17 trang 66) - Kết nối tri thức",
+  "summary": "Lời giải chi tiết trọn bộ 6 bài tập cuối chương 8 SGK Toán 9 Tập 2 Kết nối tri thức (Trắc nghiệm 8.12 – 8.14 và Tự luận 8.15 – 8.17 trang 66).",
+  "updatedAt": "2026-12-24T14:00:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "items": [
+    {
+      "slug": "bai-8-12-trang-66-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 8.12 trang 66 Toán 9 Tập 2",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 66,
+      "excerpt": "Gieo đồng thời hai con xúc xắc cân đối. Xác suất để tổng số chấm lớn hơn hoặc bằng 10 là:",
+      "prompt": "Gieo đồng thời hai con xúc xắc cân đối, đồng chất. Xác suất để “Tổng số chấm xuất hiện trên hai con xúc xắc lớn hơn hoặc bằng $10$” là:\n\nA. $\\dfrac{7}{36}$.\nB. $\\dfrac{2}{9}$.\nC. $\\dfrac{1}{6}$.\nD. $\\dfrac{5}{36}$.",
+      "hint": "Liệt kê các cặp $(i, j)$ có $i + j \\in \\{10; 11; 12\\}$.",
+      "solution": [
+        "**Đáp án đúng: C.**",
+        "Không gian mẫu có $36$ kết quả đồng khả năng. Có $6$ kết quả thuận lợi: $(4,6); (5,5); (6,4); (5,6); (6,5); (6,6)$. Suy ra $P = \\dfrac{6}{36} = \\dfrac{1}{6}$."
+      ]
+    },
+    {
+      "slug": "bai-8-13-trang-66-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 8.13 trang 66 Toán 9 Tập 2",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 66,
+      "excerpt": "Túi I chứa thẻ 1; 2; 3; 4; túi II chứa thẻ 1; 2; 3; 4; 5. Rút mỗi túi 1 thẻ. Xác suất để cả hai thẻ đều ghi số chẵn là:",
+      "prompt": "Có hai túi I và II. Túi I chứa $4$ tấm thẻ, đánh số $1;\\, 2;\\, 3;\\, 4$. Túi II chứa $5$ tấm thẻ, đánh số $1;\\, 2;\\, 3;\\, 4;\\, 5$. Rút ngẫu nhiên một tấm thẻ từ mỗi túi I và II. Xác suất để cả hai tấm thẻ rút ra đều ghi số chẵn là:\n\nA. $\\dfrac{1}{5}$.\nB. $\\dfrac{3}{20}$.\nC. $\\dfrac{1}{4}$.\nD. $\\dfrac{4}{21}$.",
+      "hint": "Tổng số kết quả là $4 \\cdot 5 = 20$; số cặp cùng chẵn là $2 \\cdot 2 = 4$.",
+      "solution": [
+        "**Đáp án đúng: A.**",
+        "Không gian mẫu có $4 \\cdot 5 = 20$ kết quả đồng khả năng. Có $4$ cặp cùng chẵn là $(2,2); (2,4); (4,2); (4,4)$, nên $P = \\dfrac{4}{20} = \\dfrac{1}{5}$."
+      ]
+    },
+    {
+      "slug": "bai-8-14-trang-66-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 8.14 trang 66 Toán 9 Tập 2",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 66,
+      "excerpt": "Túi đựng 4 viên bi đánh số 1; 2; 3; 4. Lấy ngẫu nhiên hai viên bi. Xác suất để tích hai số lớn hơn 3 là:",
+      "prompt": "Một túi đựng $4$ viên bi có cùng khối lượng và kích thước, được đánh số $1;\\, 2;\\, 3;\\, 4$. Lấy ngẫu nhiên hai viên bi từ trong túi. Xác suất để tích hai số ghi trên hai viên bi lớn hơn $3$ là:\n\nA. $\\dfrac{5}{7}$.\nB. $\\dfrac{2}{3}$.\nC. $\\dfrac{3}{4}$.\nD. $\\dfrac{5}{6}$.",
+      "hint": "Có $6$ cặp $2$ viên bi lấy đồng thời: $\\{1,2\\}; \\{1,3\\}; \\{1,4\\}; \\{2,3\\}; \\{2,4\\}; \\{3,4\\}$.",
+      "solution": [
+        "**Đáp án đúng: B.**",
+        "Không gian mẫu gồm $6$ kết quả đồng khả năng. Có $4$ kết quả có tích lớn hơn $3$ là $\\{1, 4\\}; \\{2, 3\\}; \\{2, 4\\}; \\{3, 4\\}$. Vậy $P = \\dfrac{4}{6} = \\dfrac{2}{3}$."
+      ]
+    },
+    {
+      "slug": "bai-8-15-trang-66-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 8.15 trang 66 Toán 9 Tập 2",
+      "sectionTitle": "B. Tự luận",
+      "page": 66,
+      "excerpt": "Túi I chứa thẻ 2; 3; 4; túi II chứa thẻ 5; 6. Rút mỗi túi 1 thẻ. Tính xác suất các biến cố A (chênh 2), B (chênh > 2), C (tích chẵn), D (tổng nguyên tố).",
+      "prompt": "Có hai túi I và II. Túi I chứa $3$ tấm thẻ, đánh số $2;\\, 3;\\, 4$. Túi II chứa $2$ tấm thẻ, đánh số $5;\\, 6$. Từ mỗi túi I và II, rút ngẫu nhiên một tấm thẻ. Tính xác suất của các biến cố sau:\n- $A$: “Hai số ghi trên hai tấm thẻ chênh nhau $2$ đơn vị”;\n- $B$: “Hai số ghi trên hai tấm thẻ chênh nhau lớn hơn $2$ đơn vị”;\n- $C$: “Tích hai số ghi trên hai tấm thẻ là một số chẵn”;\n- $D$: “Tổng hai số ghi trên hai tấm thẻ là một số nguyên tố”.",
+      "hint": "Không gian mẫu có $3 \\cdot 2 = 6$ cặp: $(2,5); (2,6); (3,5); (3,6); (4,5); (4,6)$.",
+      "solution": [
+        "Không gian mẫu $\\Omega = \\{(2,5);\\, (2,6);\\, (3,5);\\, (3,6);\\, (4,5);\\, (4,6)\\}$ gồm $n(\\Omega) = 6$ kết quả đồng khả năng.",
+        "- **Biến cố $A$:** Có $2$ kết quả thuận lợi là $(3,5); (4,6) \\Rightarrow \\mathbf{P(A) = \\dfrac{2}{6} = \\dfrac{1}{3}}$.",
+        "- **Biến cố $B$:** Có $3$ kết quả thuận lợi là $(2,5); (2,6); (3,6)$ (chênh nhau $3, 4, 3$ đơn vị) $\\Rightarrow \\mathbf{P(B) = \\dfrac{3}{6} = \\dfrac{1}{2}}$.",
+        "- **Biến cố $C$:** Ngoại trừ $(3, 5)$ có tích lẻ, $5$ kết quả còn lại đều có tích chẵn $\\Rightarrow \\mathbf{P(C) = \\dfrac{5}{6}}$.",
+        "- **Biến cố $D$:** Tính tổng các cặp lần lượt là $7, 8, 8, 9, 9, 10$; chỉ có $1$ kết quả thuận lợi là $(2, 5)$ (tổng bằng $7$ là số nguyên tố) $\\Rightarrow \\mathbf{P(D) = \\dfrac{1}{6}}$."
+      ]
+    },
+    {
+      "slug": "bai-8-16-trang-66-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 8.16 trang 66 Toán 9 Tập 2",
+      "sectionTitle": "B. Tự luận",
+      "page": 66,
+      "excerpt": "Gieo đồng thời hai con xúc xắc cân đối I và II. Tính xác suất: E (tổng bằng 11), F (tổng bằng 8 hoặc 9), G (tổng nhỏ hơn 6).",
+      "prompt": "Gieo đồng thời hai con xúc xắc cân đối, đồng chất I và II. Tính xác suất của các biến cố sau:\n- $E$: “Tổng số chấm xuất hiện trên hai con xúc xắc bằng $11$”;\n- $F$: “Tổng số chấm xuất hiện trên hai con xúc xắc bằng $8$ hoặc $9$”;\n- $G$: “Tổng số chấm xuất hiện trên hai con xúc xắc nhỏ hơn $6$”.",
+      "hint": "Không gian mẫu gồm $36$ cặp $(i, j)$ đồng khả năng.",
+      "solution": [
+        "Không gian mẫu $\\Omega = \\{(i, j) \\mid 1 \\le i, j \\le 6\\}$ gồm $n(\\Omega) = 36$ kết quả đồng khả năng.",
+        "- **Biến cố $E$:** Có $2$ kết quả thuận lợi là $(5,6); (6,5) \\Rightarrow \\mathbf{P(E) = \\dfrac{2}{36} = \\dfrac{1}{18}}$.",
+        "- **Biến cố $F$:** Gồm $5$ cặp có tổng bằng $8$: $(2,6); (3,5); (4,4); (5,3); (6,2)$ và $4$ cặp có tổng bằng $9$: $(3,6); (4,5); (5,4); (6,3)$, tổng cộng $9$ kết quả $\\Rightarrow \\mathbf{P(F) = \\dfrac{9}{36} = \\dfrac{1}{4}}$.",
+        "- **Biến cố $G$:** Các cặp có tổng bằng $2, 3, 4, 5$ gồm $(1,1); (1,2); (2,1); (1,3); (2,2); (3,1); (1,4); (2,3); (3,2); (4,1)$ ($10$ kết quả) $\\Rightarrow \\mathbf{P(G) = \\dfrac{10}{36} = \\dfrac{5}{18}}$."
+      ]
+    },
+    {
+      "slug": "bai-8-17-trang-66-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 8.17 trang 66 Toán 9 Tập 2",
+      "sectionTitle": "B. Tự luận",
+      "page": 66,
+      "excerpt": "Minh chọn 1 số trong {5; 6; 7; 8; 9; 10}; Huy chọn 1 số trong {4; 5; 7; 8; 9; 11}. Ai lớn hơn thì thắng. Tính xác suất Minh thắng (A) và Huy thắng (B).",
+      "prompt": "Hai bạn Minh và Huy chơi một trò chơi như sau: Minh chọn ngẫu nhiên một số trong tập hợp $\\{5;\\, 6;\\, 7;\\, 8;\\, 9;\\, 10\\}$; Huy chọn ngẫu nhiên một số trong tập hợp $\\{4;\\, 5;\\, 7;\\, 8;\\, 9;\\, 11\\}$. Bạn nào chọn được số lớn hơn sẽ là người thắng cuộc. Nếu hai số chọn được bằng nhau thì kết quả là hoà. Tính xác suất của các biến cố sau:\na) $A$: “Bạn Minh thắng”;\nb) $B$: “Bạn Huy thắng”.",
+      "hint": "Không gian mẫu có $6 \\cdot 6 = 36$ cặp $(m, h)$ đồng khả năng; đếm số cặp $m > h$ và số cặp $m < h$ theo từng giá trị của $m$.",
+      "solution": [
+        "Không gian mẫu gồm $n(\\Omega) = 6 \\cdot 6 = 36$ cặp số $(m, h)$ đồng khả năng ($m$ của Minh, $h$ của Huy).",
+        "#### a) Biến cố $\\boldsymbol{A}$: “Bạn Minh thắng” ($\\boldsymbol{m > h}$)",
+        "Xét từng giá trị của $m$:",
+        "- $m = 5$: thắng $h \\in \\{4\\}$ ($1$ cặp);\n- $m = 6$: thắng $h \\in \\{4; 5\\}$ ($2$ cặp);\n- $m = 7$: thắng $h \\in \\{4; 5\\}$ ($2$ cặp);\n- $m = 8$: thắng $h \\in \\{4; 5; 7\\}$ ($3$ cặp);\n- $m = 9$: thắng $h \\in \\{4; 5; 7; 8\\}$ ($4$ cặp);\n- $m = 10$: thắng $h \\in \\{4; 5; 7; 8; 9\\}$ ($5$ cặp).",
+        "Tổng số kết quả thuận lợi cho $A$ là $1 + 2 + 2 + 3 + 4 + 5 = 17$. Vậy **$P(A) = \\dfrac{17}{36}$**.",
+        "#### b) Biến cố $\\boldsymbol{B}$: “Bạn Huy thắng” ($\\boldsymbol{m < h}$)",
+        "Có $4$ kết quả hoà là $(5,5); (7,7); (8,8); (9,9)$. Do đó số kết quả thuận lợi cho $B$ là $36 - 17 - 4 = 15$. Vậy **$P(B) = \\dfrac{15}{36} = \\dfrac{5}{12}$**."
+      ]
+    }
+  ]
+}
