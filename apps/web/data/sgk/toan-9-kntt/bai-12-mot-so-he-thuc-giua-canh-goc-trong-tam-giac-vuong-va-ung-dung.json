@@ -23,7 +23,8 @@
           "$$b = a \\cdot \\sin B = a \\cdot \\cos C; \\qquad c = a \\cdot \\sin C = a \\cdot \\cos B.$$",
           "- **Mỗi cạnh góc vuông** bằng cạnh góc vuông kia nhân với tang góc đối hoặc nhân với côtang góc kề:",
           "$$b = c \\cdot \\tan B = c \\cdot \\cot C; \\qquad c = b \\cdot \\tan C = b \\cdot \\cot B.$$"
-        ]
+        ],
+        "diagramId": "ch4-b12-he-thuc"
       },
       {
         "heading": "2. Giải tam giác vuông",
@@ -59,6 +60,7 @@
       "excerpt": "Giải tam giác ABC vuông tại A có BC = a, AC = b, AB = c trong các trường hợp: a) a = 21, b = 18; b) b = 10, ∠C = 30°; c) c = 5, b = 3.",
       "prompt": "Giải tam giác $ABC$ vuông tại $A$ có $BC = a$, $AC = b$, $AB = c$, trong các trường hợp (góc làm tròn đến độ, độ dài cạnh làm tròn đến chữ số hàng đơn vị):\na) $a = 21,\\, b = 18$;\nb) $b = 10,\\, \\widehat{C} = 30^\\circ$;\nc) $c = 5,\\, b = 3$.",
       "hint": "Dùng định lí Pythagore tìm cạnh còn lại và dùng tỉ số lượng giác tìm góc nhọn.",
+      "solutionDiagramId": "ch4-b12-4-8-sol",
       "solution": [
         "#### a) $\\boldsymbol{a = 21,\\, b = 18}$",
         "- $c = \\sqrt{a^2 - b^2} = \\sqrt{21^2 - 18^2} = \\sqrt{117} \\approx 11$;\n- $\\sin B = \\dfrac{b}{a} = \\dfrac{18}{21} = \\dfrac{6}{7} \\Rightarrow \\widehat{B} \\approx 59^\\circ$;\n- $\\widehat{C} = 90^\\circ - \\widehat{B} \\approx 31^\\circ$.",
@@ -76,6 +78,8 @@
       "page": 78,
       "excerpt": "Tính góc nghiêng α của thùng xe chở rác trong Hình 4.22 (cạnh kề 4 m, cạnh huyền 5 m), làm tròn đến độ.",
       "prompt": "Tính góc nghiêng $\\alpha$ của thùng xe chở rác trong Hình 4.22 (làm tròn đến độ), biết tam giác vuông tạo thành có cạnh kề góc $\\alpha$ dài $4\\text{ m}$ và cạnh huyền dài $5\\text{ m}$.",
+      "diagramId": "ch4-b12-4-9-prompt",
+      "diagramCaption": "Hình 4.22",
       "hint": "Dùng $\\cos \\alpha = \\dfrac{4}{5}$.",
       "solution": [
         "Trong tam giác vuông ở Hình 4.22, ta có:",
@@ -91,6 +95,8 @@
       "page": 78,
       "excerpt": "Tìm góc nghiêng α và chiều rộng AB của mái nhà kho trong Hình 4.23 (hai cạnh góc vuông 0,9 m và 15 m).",
       "prompt": "Tìm góc nghiêng $\\alpha$ và chiều rộng $AB$ của mái nhà kho trong Hình 4.23 (góc làm tròn đến độ, độ dài làm tròn đến $\\text{dm}$), biết hai cạnh góc vuông dài $0{,}9\\text{ m}$ và $15\\text{ m}$.",
+      "diagramId": "ch4-b12-4-10-prompt",
+      "diagramCaption": "Hình 4.23",
       "hint": "Dùng $\\tan \\alpha = \\dfrac{0{,}9}{15}$ và định lí Pythagore tính $AB$.",
       "solution": [
         "- Góc nghiêng $\\alpha$ thỏa mãn $\\tan \\alpha = \\dfrac{0{,}9}{15} = 0{,}06 \\Rightarrow \\alpha \\approx 3^\\circ$.",
@@ -107,6 +113,7 @@
       "excerpt": "Tính các góc của hình thoi có hai đường chéo dài 2√3 và 2.",
       "prompt": "Tính các góc của hình thoi có hai đường chéo dài $2\\sqrt{3}$ và $2$.",
       "hint": "Hai đường chéo hình thoi vuông góc và cắt nhau tại trung điểm mỗi đường, tạo thành $4$ tam giác vuông có hai cạnh góc vuông là $\\sqrt{3}$ và $1$.",
+      "solutionDiagramId": "ch4-b12-4-11-sol",
       "solution": [
         "Gọi $O$ là giao điểm hai đường chéo $AC = 2\\sqrt{3}$ và $BD = 2$ của hình thoi $ABCD$.",
         "Khi đó $AC \\perp BD$ tại $O$, $OA = \\sqrt{3}$ và $OB = 1$.",
@@ -125,6 +132,7 @@
       "excerpt": "Cho hình thang ABCD (AD // BC) có AD = 16 cm, BC = 4 cm và ∠A = ∠B = ∠ACD = 90°. a) Kẻ đường cao CE của ΔACD, chứng minh ∠ADC = ∠ACE, AC² = AE·AD và tính AC; b) Tính góc D.",
       "prompt": "Cho hình thang $ABCD$ ($AD // BC$) có $AD = 16\\text{ cm}$, $BC = 4\\text{ cm}$ và $\\widehat{A} = \\widehat{B} = \\widehat{ACD} = 90^\\circ$.\na) Kẻ đường cao $CE$ của tam giác $ACD$. Chứng minh $\\widehat{ADC} = \\widehat{ACE}$. Tính $\\sin$ của các góc $\\widehat{ADC}$, $\\widehat{ACE}$ và suy ra $AC^2 = AE \\cdot AD$. Từ đó tính $AC$.\nb) Tính góc $D$ của hình thang.",
       "hint": "Tứ giác $ABCE$ có $3$ góc vuông nên là hình chữ nhật, suy ra $AE = BC = 4\\text{ cm}$.",
+      "solutionDiagramId": "ch4-b12-4-12-sol",
       "solution": [
         "#### a) Chứng minh $\\boldsymbol{\\widehat{ADC} = \\widehat{ACE}}$, $\\boldsymbol{AC^2 = AE \\cdot AD}$ và tính $\\boldsymbol{AC}$",
         "Tứ giác $ABCE$ có $\\widehat{A} = \\widehat{B} = \\widehat{AEC} = 90^\\circ$ nên là hình chữ nhật, suy ra $AE = BC = 4\\text{ cm}$.",
@@ -143,6 +151,8 @@
       "page": 78,
       "excerpt": "Người đứng tại A cách gương phẳng B là 1,2 m, nhìn thấy ngọn cây gốc tại C cách B là 4,8 m. Mắt người cao 1,65 m. Tính chiều cao của cây (Hình 4.24).",
       "prompt": "Một người đứng tại điểm $A$, cách gương phẳng đặt nằm trên mặt đất tại điểm $B$ là $1{,}2\\text{ m}$, nhìn thấy hình phản chiếu qua gương $B$ của ngọn cây (cây mọc thẳng đứng, có gốc ở điểm $C$ cách $B$ là $4{,}8\\text{ m}$, $B$ nằm giữa $A$ và $C$). Biết khoảng cách từ mặt đất đến mắt người đó là $1{,}65\\text{ m}$. Tính chiều cao của cây (Hình 4.24).",
+      "diagramId": "ch4-b12-4-13-prompt",
+      "diagramCaption": "Hình 4.24",
       "hint": "Theo định luật phản xạ ánh sáng, góc tạo bởi tia tới và tia phản xạ với mặt đất bằng nhau, nên hai tam giác vuông có cùng tỉ số $\\tan$.",
       "solution": [
         "Gọi $h$ (m) là chiều cao của cây và $\\alpha$ là góc tạo bởi tia sáng với mặt đất tại gương $B$ (hai góc bằng nhau theo định luật phản xạ ánh sáng).",

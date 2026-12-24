@@ -835,6 +835,837 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    /* =====================================================================
+       CHƯƠNG 4 — BÀI 12: HỆ THỨC CẠNH – GÓC TRONG TAM GIÁC VUÔNG
+    ===================================================================== */
+    case "ch4-b12-he-thuc":
+      return (
+        <svg
+          viewBox="0 0 340 215"
+          className="w-full max-w-[330px] h-auto mx-auto"
+          role="img"
+          aria-label="Tam giác ABC vuông tại A với các cạnh a, b, c"
+        >
+          <polygon
+            points="65,175 275,175 65,42"
+            fill="#f0f9ff"
+            stroke="#0f172a"
+            strokeWidth="2.2"
+          />
+          <polyline
+            points="65,158 82,158 82,175"
+            fill="none"
+            stroke="#334155"
+            strokeWidth="1.7"
+          />
+          {/* Cung góc B và C */}
+          <path
+            d="M 240,175 A 35,35 0 0,1 245.5,156.2"
+            fill="none"
+            stroke="#0284c7"
+            strokeWidth="2"
+          />
+          <path
+            d="M 65,76 A 34,34 0 0,0 93.8,60.2"
+            fill="none"
+            stroke="#dc2626"
+            strokeWidth="2"
+          />
+          <text x="48" y="188" fontSize="15" fontWeight="800" fill="#0f172a">
+            A
+          </text>
+          <text x="283" y="188" fontSize="15" fontWeight="800" fill="#0284c7">
+            B
+          </text>
+          <text x="53" y="34" fontSize="15" fontWeight="800" fill="#dc2626">
+            C
+          </text>
+          <text
+            x="52"
+            y="112"
+            fontSize="15"
+            fontWeight="700"
+            fontStyle="italic"
+            fill="#dc2626"
+            textAnchor="end"
+          >
+            b
+          </text>
+          <text
+            x="170"
+            y="197"
+            fontSize="15"
+            fontWeight="700"
+            fontStyle="italic"
+            fill="#004d95"
+            textAnchor="middle"
+          >
+            c
+          </text>
+          <text
+            x="184"
+            y="99"
+            fontSize="15"
+            fontWeight="700"
+            fontStyle="italic"
+            fill="#059669"
+          >
+            a
+          </text>
+        </svg>
+      );
+
+    case "ch4-b12-4-8-sol":
+      return (
+        <svg
+          viewBox="0 0 510 190"
+          className="w-full max-w-[510px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 4.8 câu a, b, c: Giải tam giác ABC vuông tại A"
+        >
+          {/* Câu a: a = 21, b = 18, c = ?, B = ?, C = ? */}
+          <g transform="translate(8, 8)">
+            <polygon
+              points="35,140 135,140 35,32"
+              fill="#f8fafc"
+              stroke="#0f172a"
+              strokeWidth="2"
+            />
+            <polyline
+              points="35,128 47,128 47,140"
+              fill="none"
+              stroke="#334155"
+              strokeWidth="1.5"
+            />
+            {/* Cạnh c cần tìm nét liền đỏ */}
+            <line
+              x1="35"
+              y1="140"
+              x2="135"
+              y2="140"
+              stroke="#dc2626"
+              strokeWidth="2.6"
+            />
+            <path
+              d="M 111,140 A 24,24 0 0,1 118.7,122.4"
+              fill="none"
+              stroke="#dc2626"
+              strokeWidth="1.8"
+            />
+            <path
+              d="M 35,58 A 26,26 0 0,0 52.6,51.1"
+              fill="none"
+              stroke="#dc2626"
+              strokeWidth="1.8"
+            />
+            <text x="20" y="151" fontSize="13" fontWeight="800" fill="#0f172a">
+              A
+            </text>
+            <text x="140" y="151" fontSize="13" fontWeight="800" fill="#0f172a">
+              B
+            </text>
+            <text x="25" y="25" fontSize="13" fontWeight="800" fill="#0f172a">
+              C
+            </text>
+            <text
+              x="29"
+              y="90"
+              fontSize="12"
+              fontWeight="700"
+              fill="#004d95"
+              textAnchor="end"
+            >
+              18
+            </text>
+            <text x="95" y="79" fontSize="12" fontWeight="700" fill="#004d95">
+              21
+            </text>
+            <text
+              x="85"
+              y="156"
+              fontSize="13"
+              fontWeight="800"
+              fill="#dc2626"
+              textAnchor="middle"
+            >
+              c = ?
+            </text>
+            <text x="99" y="133" fontSize="11.5" fontWeight="800" fill="#dc2626">
+              ?
+            </text>
+            <text x="41" y="70" fontSize="11.5" fontWeight="800" fill="#dc2626">
+              ?
+            </text>
+            <text
+              x="85"
+              y="174"
+              fontSize="11.5"
+              fontWeight="700"
+              fill="#475569"
+              textAnchor="middle"
+            >
+              Câu a)
+            </text>
+          </g>
+
+          {/* Câu b: b = 10, C = 30°, a = ?, c = ?, B = ? */}
+          <g transform="translate(178, 8)">
+            <polygon
+              points="35,140 135,140 35,40"
+              fill="#f8fafc"
+              stroke="#0f172a"
+              strokeWidth="2"
+            />
+            <polyline
+              points="35,128 47,128 47,140"
+              fill="none"
+              stroke="#334155"
+              strokeWidth="1.5"
+            />
+            {/* Cạnh a và c cần tìm nét liền đỏ */}
+            <line
+              x1="35"
+              y1="140"
+              x2="135"
+              y2="140"
+              stroke="#dc2626"
+              strokeWidth="2.6"
+            />
+            <line
+              x1="35"
+              y1="40"
+              x2="135"
+              y2="140"
+              stroke="#dc2626"
+              strokeWidth="2.6"
+            />
+            <path
+              d="M 35,68 A 28,28 0 0,0 54.8,59.8"
+              fill="none"
+              stroke="#0284c7"
+              strokeWidth="1.8"
+            />
+            <path
+              d="M 111,140 A 24,24 0 0,1 118,123"
+              fill="none"
+              stroke="#dc2626"
+              strokeWidth="1.8"
+            />
+            <text x="20" y="151" fontSize="13" fontWeight="800" fill="#0f172a">
+              A
+            </text>
+            <text x="140" y="151" fontSize="13" fontWeight="800" fill="#0f172a">
+              B
+            </text>
+            <text x="25" y="33" fontSize="13" fontWeight="800" fill="#0f172a">
+              C
+            </text>
+            <text
+              x="29"
+              y="95"
+              fontSize="12"
+              fontWeight="700"
+              fill="#004d95"
+              textAnchor="end"
+            >
+              10
+            </text>
+            <text x="41" y="80" fontSize="11" fontWeight="700" fill="#0284c7">
+              30°
+            </text>
+            <text x="98" y="133" fontSize="11.5" fontWeight="800" fill="#dc2626">
+              ?
+            </text>
+            <text x="93" y="82" fontSize="13" fontWeight="800" fill="#dc2626">
+              a = ?
+            </text>
+            <text
+              x="85"
+              y="156"
+              fontSize="13"
+              fontWeight="800"
+              fill="#dc2626"
+              textAnchor="middle"
+            >
+              c = ?
+            </text>
+            <text
+              x="85"
+              y="174"
+              fontSize="11.5"
+              fontWeight="700"
+              fill="#475569"
+              textAnchor="middle"
+            >
+              Câu b)
+            </text>
+          </g>
+
+          {/* Câu c: b = 3, c = 5, a = ?, B = ?, C = ? */}
+          <g transform="translate(348, 8)">
+            <polygon
+              points="35,140 145,140 35,74"
+              fill="#f8fafc"
+              stroke="#0f172a"
+              strokeWidth="2"
+            />
+            <polyline
+              points="35,128 47,128 47,140"
+              fill="none"
+              stroke="#334155"
+              strokeWidth="1.5"
+            />
+            {/* Cạnh huyền a cần tìm nét liền đỏ */}
+            <line
+              x1="35"
+              y1="74"
+              x2="145"
+              y2="140"
+              stroke="#dc2626"
+              strokeWidth="2.6"
+            />
+            <path
+              d="M 118,140 A 27,27 0 0,1 121.8,126.1"
+              fill="none"
+              stroke="#dc2626"
+              strokeWidth="1.8"
+            />
+            <path
+              d="M 35,98 A 24,24 0 0,0 55.6,86.3"
+              fill="none"
+              stroke="#dc2626"
+              strokeWidth="1.8"
+            />
+            <text x="20" y="151" fontSize="13" fontWeight="800" fill="#0f172a">
+              A
+            </text>
+            <text x="150" y="151" fontSize="13" fontWeight="800" fill="#0f172a">
+              B
+            </text>
+            <text x="25" y="66" fontSize="13" fontWeight="800" fill="#0f172a">
+              C
+            </text>
+            <text
+              x="29"
+              y="112"
+              fontSize="12"
+              fontWeight="700"
+              fill="#004d95"
+              textAnchor="end"
+            >
+              3
+            </text>
+            <text
+              x="90"
+              y="156"
+              fontSize="12"
+              fontWeight="700"
+              fill="#004d95"
+              textAnchor="middle"
+            >
+              5
+            </text>
+            <text x="95" y="97" fontSize="13" fontWeight="800" fill="#dc2626">
+              a = ?
+            </text>
+            <text x="106" y="133" fontSize="11.5" fontWeight="800" fill="#dc2626">
+              ?
+            </text>
+            <text x="45" y="106" fontSize="11.5" fontWeight="800" fill="#dc2626">
+              ?
+            </text>
+            <text
+              x="90"
+              y="174"
+              fontSize="11.5"
+              fontWeight="700"
+              fill="#475569"
+              textAnchor="middle"
+            >
+              Câu c)
+            </text>
+          </g>
+        </svg>
+      );
+
+    case "ch4-b12-4-9-prompt":
+      return (
+        <svg
+          viewBox="0 0 380 215"
+          className="w-full max-w-[360px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 4.22: Thùng xe chở rác nâng nghiêng góc alpha, cạnh kề 4 m, cạnh huyền 5 m"
+        >
+          {/* Khung xe + cabin tối giản chuẩn SGK */}
+          <rect
+            x="80"
+            y="150"
+            width="195"
+            height="12"
+            rx="3"
+            fill="#64748b"
+          />
+          {/* Cabin xe bên phải */}
+          <path
+            d="M 275,162 L 330,162 L 330,126 L 318,98 L 275,98 Z"
+            fill="#65a30d"
+            stroke="#365314"
+            strokeWidth="1.8"
+          />
+          <polygon
+            points="296,104 314,104 322,124 296,124"
+            fill="#e0f2fe"
+            stroke="#365314"
+            strokeWidth="1.2"
+          />
+          {/* Bánh xe */}
+          <circle cx="115" cy="168" r="16" fill="#1e293b" />
+          <circle cx="115" cy="168" r="7" fill="#cbd5e1" />
+          <circle cx="154" cy="168" r="16" fill="#1e293b" />
+          <circle cx="154" cy="168" r="7" fill="#cbd5e1" />
+          <circle cx="300" cy="168" r="16" fill="#1e293b" />
+          <circle cx="300" cy="168" r="7" fill="#cbd5e1" />
+
+          {/* Thùng xe nghiêng 36.87° (tỉ lệ 4:3:5 chuẩn) */}
+          {/* Đỉnh A(85,150), đỉnh góc vuông H(187.4, 73.2), đỉnh khung B(245, 150) */}
+          <polygon
+            points="85,150 187.4,73.2 156,31.3 53.6,108.1"
+            fill="#84cc16"
+            stroke="#365314"
+            strokeWidth="2"
+          />
+          {/* Tam giác vuông minh họa kích thước 4 m – 5 m */}
+          <line
+            x1="85"
+            y1="150"
+            x2="187.4"
+            y2="73.2"
+            stroke="#004d95"
+            strokeWidth="2.4"
+          />
+          <line
+            x1="187.4"
+            y1="73.2"
+            x2="245"
+            y2="150"
+            stroke="#0f172a"
+            strokeWidth="2.2"
+          />
+          <line
+            x1="85"
+            y1="150"
+            x2="245"
+            y2="150"
+            stroke="#004d95"
+            strokeWidth="2.4"
+          />
+
+          {/* Ký hiệu góc vuông tại H(187.4, 73.2) */}
+          <polyline
+            points="177.8,80.4 185,90 194.6,82.8"
+            fill="none"
+            stroke="#0f172a"
+            strokeWidth="1.6"
+          />
+
+          {/* Cung góc alpha cần tìm (nét liền đỏ) tại A(85,150) */}
+          <path
+            d="M 122,150 A 37,37 0 0,0 114.6,127.8"
+            fill="none"
+            stroke="#dc2626"
+            strokeWidth="2.4"
+          />
+          <text x="126" y="142" fontSize="14" fontWeight="800" fill="#dc2626">
+            α = ?
+          </text>
+
+          {/* Nhãn 4 m và 5 m */}
+          <text
+            x="150"
+            y="122"
+            fontSize="13"
+            fontWeight="700"
+            fill="#004d95"
+            transform="rotate(-36.9 150 122)"
+            textAnchor="middle"
+          >
+            4 m
+          </text>
+          <line
+            x1="85"
+            y1="195"
+            x2="245"
+            y2="195"
+            stroke="#475569"
+            strokeWidth="1.3"
+          />
+          <line x1="85" y1="190" x2="85" y2="200" stroke="#475569" strokeWidth="1.3" />
+          <line x1="245" y1="190" x2="245" y2="200" stroke="#475569" strokeWidth="1.3" />
+          <text
+            x="165"
+            y="211"
+            fontSize="13"
+            fontWeight="700"
+            fill="#004d95"
+            textAnchor="middle"
+          >
+            5 m
+          </text>
+        </svg>
+      );
+
+    case "ch4-b12-4-10-prompt":
+      return (
+        <svg
+          viewBox="0 0 400 205"
+          className="w-full max-w-[380px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 4.23: Mái nhà kho cao 0,9 m, rộng ngang 15 m, cần tìm chiều rộng mái AB và góc nghiêng alpha"
+        >
+          {/* Phần tường nhà kho */}
+          <rect
+            x="70"
+            y="88"
+            width="235"
+            height="92"
+            fill="#fef3c7"
+            stroke="#78350f"
+            strokeWidth="1.8"
+          />
+          {/* Hông phải phối cảnh nhẹ */}
+          <polygon
+            points="305,88 355,60 355,150 305,180"
+            fill="#fde68a"
+            stroke="#78350f"
+            strokeWidth="1.8"
+          />
+          {/* Mái tôn phía trên */}
+          <polygon
+            points="70,56 125,30 355,60 305,88"
+            fill="#bbf7d0"
+            stroke="#166534"
+            strokeWidth="1.8"
+          />
+          {/* Tam giác vuông mặt cắt mái: A(70,56), H(70,88), B(305,88) */}
+          <polygon
+            points="70,56 70,88 305,88"
+            fill="#e0f2fe"
+            fillOpacity="0.85"
+            stroke="#0f172a"
+            strokeWidth="1.8"
+          />
+          {/* Cạnh mái AB cần tính (nét liền đỏ) */}
+          <line
+            x1="70"
+            y1="56"
+            x2="305"
+            y2="88"
+            stroke="#dc2626"
+            strokeWidth="2.8"
+          />
+          {/* Góc vuông tại chân tường */}
+          <polyline
+            points="70,78 80,78 80,88"
+            fill="none"
+            stroke="#334155"
+            strokeWidth="1.5"
+          />
+          {/* Cung góc alpha cần tính tại B(305,88) */}
+          <path
+            d="M 248,88 A 57,57 0 0,1 248.6,80.3"
+            fill="none"
+            stroke="#dc2626"
+            strokeWidth="2.2"
+          />
+          <text x="225" y="106" fontSize="13.5" fontWeight="800" fill="#dc2626">
+            α = ?
+          </text>
+
+          {/* Đỉnh A, B */}
+          <text x="55" y="54" fontSize="14" fontWeight="800" fill="#0f172a">
+            A
+          </text>
+          <text x="311" y="102" fontSize="14" fontWeight="800" fill="#0f172a">
+            B
+          </text>
+
+          {/* Số liệu */}
+          <text
+            x="62"
+            y="78"
+            fontSize="13"
+            fontWeight="700"
+            fill="#004d95"
+            textAnchor="end"
+          >
+            0,9 m
+          </text>
+          <text
+            x="190"
+            y="62"
+            fontSize="13.5"
+            fontWeight="800"
+            fill="#dc2626"
+            textAnchor="middle"
+          >
+            AB = ?
+          </text>
+          <text
+            x="187"
+            y="170"
+            fontSize="13.5"
+            fontWeight="700"
+            fill="#004d95"
+            textAnchor="middle"
+          >
+            15 m
+          </text>
+        </svg>
+      );
+
+    case "ch4-b12-4-11-sol":
+      return (
+        <svg
+          viewBox="0 0 380 215"
+          className="w-full max-w-[360px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 4.11: Hình thoi ABCD có hai đường chéo 2 căn 3 và 2"
+        >
+          {/* Hình thoi ABCD: A(45,108), B(190,34), C(335,108), D(190,182), O(190,108) */}
+          <polygon
+            points="45,108 190,34 335,108 190,182"
+            fill="#f8fafc"
+            stroke="#0f172a"
+            strokeWidth="2.2"
+          />
+          {/* Tam giác vuông AOB tô nhạt */}
+          <polygon
+            points="45,108 190,34 190,108"
+            fill="#e0f2fe"
+            fillOpacity="0.7"
+          />
+          {/* Hai đường chéo AC, BD */}
+          <line x1="45" y1="108" x2="335" y2="108" stroke="#004d95" strokeWidth="1.9" />
+          <line x1="190" y1="34" x2="190" y2="182" stroke="#004d95" strokeWidth="1.9" />
+          {/* Góc vuông tại O */}
+          <polyline
+            points="178,108 178,96 190,96"
+            fill="none"
+            stroke="#334155"
+            strokeWidth="1.6"
+          />
+          {/* Cung góc A và B cần tìm (nét liền đỏ) */}
+          <path
+            d="M 76,92.2 A 35,35 0 0,1 76,123.8"
+            fill="none"
+            stroke="#dc2626"
+            strokeWidth="2.2"
+          />
+          <text x="82" y="102" fontSize="13" fontWeight="800" fill="#dc2626">
+            ?
+          </text>
+          <path
+            d="M 167.8,45.3 A 25,25 0 0,0 212.2,45.3"
+            fill="none"
+            stroke="#dc2626"
+            strokeWidth="2.2"
+          />
+          <text x="186" y="69" fontSize="13" fontWeight="800" fill="#dc2626">
+            ?
+          </text>
+
+          {/* Đỉnh */}
+          <text x="27" y="113" fontSize="14" fontWeight="800" fill="#0f172a">
+            A
+          </text>
+          <text x="185" y="24" fontSize="14" fontWeight="800" fill="#0f172a">
+            B
+          </text>
+          <text x="342" y="113" fontSize="14" fontWeight="800" fill="#0f172a">
+            C
+          </text>
+          <text x="185" y="201" fontSize="14" fontWeight="800" fill="#0f172a">
+            D
+          </text>
+          <text x="196" y="124" fontSize="13" fontWeight="800" fill="#0f172a">
+            O
+          </text>
+
+          {/* Độ dài OA = √3 (dấu căn chuẩn SGK) và OB = 1 */}
+          <SvgSqrt x={112} y={128} radicand="3" color="#004d95" fontSize={14} />
+          <text x="197" y="79" fontSize="13.5" fontWeight="700" fill="#004d95">
+            1
+          </text>
+        </svg>
+      );
+
+    case "ch4-b12-4-12-sol":
+      return (
+        <svg
+          viewBox="0 0 400 205"
+          className="w-full max-w-[380px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 4.12: Hình thang vuông ABCD có AD = 16 cm, BC = 4 cm, góc ACD = 90 độ, đường cao CE"
+        >
+          {/* Tọa độ chuẩn tỉ lệ: A(45,165), D(365,165) [AD=320 => 16cm], E(125,165) [AE=80 => 4cm],
+              B(45,45), C(125,45) [AB=CE=120 => 4√3≈6.93cm -> vẽ tỉ lệ đẹp 115px] */}
+          {/* Kiểm tra góc ACD = 90°: vec(CA)=(-80,120), vec(CD)=(240,120) -> dot=-19200+14400.
+              Để ∠ACD = 90° CHÍNH XÁC 100%: CE = √(AE·ED) = √(80·240) = √19200 ≈ 138.6px!
+              Đặt A(45,172), D(365,172), E(125,172), B(45,33.4), C(125,33.4)! */}
+          <polygon
+            points="45,172 365,172 125,33.4 45,33.4"
+            fill="#f8fafc"
+            stroke="#0f172a"
+            strokeWidth="2.2"
+          />
+          {/* Đường cao CE */}
+          <line
+            x1="125"
+            y1="33.4"
+            x2="125"
+            y2="172"
+            stroke="#004d95"
+            strokeWidth="2"
+          />
+          {/* Đường chéo AC cần tính (nét liền đỏ) */}
+          <line
+            x1="45"
+            y1="172"
+            x2="125"
+            y2="33.4"
+            stroke="#dc2626"
+            strokeWidth="2.8"
+          />
+
+          {/* Các góc vuông tại A, B, E và C (∠ACD = 90°) */}
+          <polyline points="45,158 59,158 59,172" fill="none" stroke="#334155" strokeWidth="1.5" />
+          <polyline points="45,47.4 59,47.4 59,33.4" fill="none" stroke="#334155" strokeWidth="1.5" />
+          <polyline points="125,158 139,158 139,172" fill="none" stroke="#334155" strokeWidth="1.5" />
+          {/* Góc vuông chính xác tại C giữa CA (hướng -0.5, +0.866) và CD (hướng +0.866, +0.5) */}
+          <polyline
+            points="118.5,44.7 129.8,51.2 136.3,39.9"
+            fill="none"
+            stroke="#334155"
+            strokeWidth="1.5"
+          />
+
+          {/* Cung góc D cần tính (nét liền đỏ) */}
+          <path
+            d="M 328,172 A 37,37 0 0,1 333,153.5"
+            fill="none"
+            stroke="#dc2626"
+            strokeWidth="2.2"
+          />
+          <text x="310" y="166" fontSize="13.5" fontWeight="800" fill="#dc2626">
+            ?
+          </text>
+
+          {/* Đỉnh */}
+          <text x="30" y="182" fontSize="14" fontWeight="800" fill="#0f172a">
+            A
+          </text>
+          <text x="30" y="34" fontSize="14" fontWeight="800" fill="#0f172a">
+            B
+          </text>
+          <text x="128" y="26" fontSize="14" fontWeight="800" fill="#0f172a">
+            C
+          </text>
+          <text x="372" y="182" fontSize="14" fontWeight="800" fill="#0f172a">
+            D
+          </text>
+          <text x="120" y="189" fontSize="13.5" fontWeight="800" fill="#0f172a">
+            E
+          </text>
+
+          {/* Số liệu */}
+          <text
+            x="85"
+            y="24"
+            fontSize="12.5"
+            fontWeight="700"
+            fill="#004d95"
+            textAnchor="middle"
+          >
+            4 cm
+          </text>
+          <text x="68" y="102" fontSize="14.5" fontWeight="800" fill="#dc2626">
+            ?
+          </text>
+          <text
+            x="235"
+            y="194"
+            fontSize="12.5"
+            fontWeight="700"
+            fill="#004d95"
+            textAnchor="middle"
+          >
+            AD = 16 cm
+          </text>
+        </svg>
+      );
+
+    case "ch4-b12-4-13-prompt":
+      return (
+        <svg
+          viewBox="0 0 420 215"
+          className="w-full max-w-[400px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 4.24: Người đứng tại A cách gương B 1,2 m nhìn thấy ngọn cây tại C cách B 4,8 m"
+        >
+          {/* Mặt đất */}
+          <line x1="25" y1="175" x2="395" y2="175" stroke="#78350f" strokeWidth="2.5" />
+
+          {/* Người đứng tại A(75,175), mắt tại M(75,122) */}
+          <line x1="75" y1="175" x2="75" y2="122" stroke="#004d95" strokeWidth="2.6" />
+          <circle cx="75" cy="117" r="6" fill="#0f172a" />
+
+          {/* Gương phẳng đặt tại B(140,175) */}
+          <line x1="128" y1="175" x2="152" y2="175" stroke="#dc2626" strokeWidth="4" />
+
+          {/* Cây thẳng đứng tại C(345,175), ngọn cây N(345,25) */}
+          <line x1="345" y1="175" x2="345" y2="95" stroke="#78350f" strokeWidth="7" />
+          <ellipse cx="345" cy="70" rx="34" ry="42" fill="#86efac" stroke="#15803d" strokeWidth="1.8" />
+          {/* Đường đo chiều cao cây cần tính (nét liền đỏ) */}
+          <line x1="345" y1="28" x2="345" y2="175" stroke="#dc2626" strokeWidth="2.6" />
+
+          {/* Tia sáng phản xạ M -> B -> N */}
+          <line x1="75" y1="122" x2="140" y2="175" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="140" y1="175" x2="345" y2="28" stroke="#0f172a" strokeWidth="1.8" />
+
+          {/* Ký hiệu hai góc bằng nhau tại gương B */}
+          <path d="M 116,175 A 24,24 0 0,1 121.4,159.8" fill="none" stroke="#0284c7" strokeWidth="2" />
+          <path d="M 164,175 A 24,24 0 0,0 159.5,161" fill="none" stroke="#0284c7" strokeWidth="2" />
+
+          {/* Góc vuông tại A và C */}
+          <polyline points="75,164 86,164 86,175" fill="none" stroke="#334155" strokeWidth="1.4" />
+          <polyline points="334,175 334,164 345,164" fill="none" stroke="#334155" strokeWidth="1.4" />
+
+          {/* Nhãn điểm và số đo */}
+          <text x="68" y="195" fontSize="13.5" fontWeight="800" fill="#0f172a">
+            A
+          </text>
+          <text x="135" y="195" fontSize="13.5" fontWeight="800" fill="#0f172a">
+            B
+          </text>
+          <text x="340" y="195" fontSize="13.5" fontWeight="800" fill="#0f172a">
+            C
+          </text>
+
+          <text x="66" y="152" fontSize="12.5" fontWeight="700" fill="#004d95" textAnchor="end">
+            1,65 m
+          </text>
+          <text x="107" y="192" fontSize="12.5" fontWeight="700" fill="#004d95" textAnchor="middle">
+            1,2 m
+          </text>
+          <text x="242" y="192" fontSize="12.5" fontWeight="700" fill="#004d95" textAnchor="middle">
+            4,8 m
+          </text>
+          <text x="357" y="106" fontSize="16" fontWeight="800" fill="#dc2626">
+            ?
+          </text>
+        </svg>
+      );
+
     default:
       return null;
   }
