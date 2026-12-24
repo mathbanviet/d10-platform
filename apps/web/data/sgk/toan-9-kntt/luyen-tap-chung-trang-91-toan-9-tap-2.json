@@ -1,0 +1,149 @@
+{
+  "slug": "luyen-tap-chung-trang-91-toan-9-tap-2",
+  "bookSlug": "toan-9-kntt",
+  "chapterId": "chuong-9",
+  "title": "Luyện tập chung (trang 91)",
+  "shortTitle": "Luyện tập chung (tr.91)",
+  "volume": 2,
+  "pages": "90-91",
+  "summary": "Lời giải chi tiết đầy đủ 6/6 bài tập Luyện tập chung trang 91 (9.31 – 9.36) SGK Toán 9 Tập 2 Kết nối tri thức về tứ giác nội tiếp, đa giác đều và phép quay.",
+  "items": [
+    {
+      "slug": "bai-9-31-trang-91-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.31 trang 91",
+      "page": 91,
+      "title": "Bài 9.31 trang 91 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Cho tam giác $ABC$ có các đường cao $AD, BE, CF$. Chứng minh rằng $BCEF, CAFD, ABDE$ là những tứ giác nội tiếp."
+      ],
+      "solution": [
+        "Vì $AD, BE, CF$ là các đường cao của tam giác $ABC$ nên $AD \\perp BC$, $BE \\perp AC$, $CF \\perp AB$.",
+        "- Xét tứ giác $BCEF$: ta có $\\widehat{BEC} = 90^\\circ$ và $\\widehat{BFC} = 90^\\circ$, nên hai tam giác vuông $BEC$ và $BFC$ cùng có cạnh huyền $BC$. Suy ra hai đỉnh $E, F$ cùng thuộc đường tròn đường kính $BC$. Vậy tứ giác $BCEF$ nội tiếp đường tròn đường kính $BC$.",
+        "- Xét tứ giác $CAFD$: ta có $\\widehat{ADC} = 90^\\circ$ và $\\widehat{AFC} = 90^\\circ$, nên hai điểm $D, F$ cùng thuộc đường tròn đường kính $AC$. Vậy tứ giác $CAFD$ nội tiếp đường tròn đường kính $AC$.",
+        "- Xét tứ giác $ABDE$: ta có $\\widehat{ADB} = 90^\\circ$ và $\\widehat{AEB} = 90^\\circ$, nên hai điểm $D, E$ cùng thuộc đường tròn đường kính $AB$. Vậy tứ giác $ABDE$ nội tiếp đường tròn đường kính $AB$."
+      ]
+    },
+    {
+      "slug": "bai-9-32-trang-91-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.32 trang 91",
+      "page": 91,
+      "title": "Bài 9.32 trang 91 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Cho tứ giác $ABCD$ nội tiếp đường tròn $(O)$, $AB$ cắt $CD$ tại $E$, $AD$ cắt $BC$ tại $F$ như Hình 9.58. Biết $\\widehat{BEC} = 40^\\circ$ và $\\widehat{DFC} = 20^\\circ$, tính số đo các góc của tứ giác $ABCD$."
+      ],
+      "diagramId": "ch9-ltc91-9-32-prompt",
+      "diagramCaption": "Hình 9.58",
+      "solution": [
+        "Xét $\\triangle ADE$, ta có tổng ba góc trong tam giác bằng $180^\\circ$:",
+        "$$\\widehat{A} + \\widehat{D} + \\widehat{E} = 180^\\circ \\Rightarrow \\widehat{A} + \\widehat{D} = 180^\\circ - 40^\\circ = 140^\\circ \\quad (1).$$",
+        "Xét $\\triangle ABF$, ta có:",
+        "$$\\widehat{A} + \\widehat{B} + \\widehat{F} = 180^\\circ \\Rightarrow \\widehat{A} + \\widehat{B} = 180^\\circ - 20^\\circ = 160^\\circ \\quad (2).$$",
+        "Mặt khác, tứ giác $ABCD$ nội tiếp đường tròn $(O)$ nên tổng hai góc đối bằng $180^\\circ$:",
+        "$$\\widehat{B} + \\widehat{D} = 180^\\circ \\quad (3).$$",
+        "Cộng vế theo vế của $(1)$ và $(2)$ rồi thay $(3)$ vào, ta được:",
+        "$$2\\widehat{A} + (\\widehat{B} + \\widehat{D}) = 140^\\circ + 160^\\circ = 300^\\circ$$",
+        "$$2\\widehat{A} + 180^\\circ = 300^\\circ \\Rightarrow 2\\widehat{A} = 120^\\circ \\Rightarrow \\widehat{A} = 60^\\circ.$$",
+        "Từ đó suy ra:",
+        "- $\\widehat{C} = 180^\\circ - \\widehat{A} = 180^\\circ - 60^\\circ = 120^\\circ$.",
+        "- $\\widehat{D} = 140^\\circ - \\widehat{A} = 140^\\circ - 60^\\circ = 80^\\circ$.",
+        "- $\\widehat{B} = 160^\\circ - \\widehat{A} = 160^\\circ - 60^\\circ = 100^\\circ$.",
+        "Vậy các góc của tứ giác $ABCD$ là $\\widehat{A} = 60^\\circ$, $\\widehat{B} = 100^\\circ$, $\\widehat{C} = 120^\\circ$, $\\widehat{D} = 80^\\circ$."
+      ]
+    },
+    {
+      "slug": "bai-9-33-trang-91-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.33 trang 91",
+      "page": 91,
+      "title": "Bài 9.33 trang 91 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Cho hình vuông $ABCD$ có cạnh bằng $4\\text{ cm}$. Tính chu vi, diện tích của các đường tròn nội tiếp và ngoại tiếp hình vuông $ABCD$."
+      ],
+      "solution": [
+        "Hình vuông $ABCD$ có cạnh $a = 4\\text{ cm}$.",
+        "**1. Đường tròn nội tiếp hình vuông $ABCD$:**",
+        "Bán kính đường tròn nội tiếp là $r = \\dfrac{a}{2} = \\dfrac{4}{2} = 2\\text{ cm}$.",
+        "- Chu vi: $C_1 = 2\\pi r = 2\\pi \\cdot 2 = 4\\pi\\text{ cm}$.",
+        "- Diện tích: $S_1 = \\pi r^2 = \\pi \\cdot 2^2 = 4\\pi\\text{ cm}^2$.",
+        "**2. Đường tròn ngoại tiếp hình vuông $ABCD$:**",
+        "Bán kính đường tròn ngoại tiếp là $R = \\dfrac{a\\sqrt{2}}{2} = \\dfrac{4\\sqrt{2}}{2} = 2\\sqrt{2}\\text{ cm}$.",
+        "- Chu vi: $C_2 = 2\\pi R = 2\\pi \\cdot 2\\sqrt{2} = 4\\sqrt{2}\\pi\\text{ cm}$.",
+        "- Diện tích: $S_2 = \\pi R^2 = \\pi \\cdot (2\\sqrt{2})^2 = 8\\pi\\text{ cm}^2$."
+      ]
+    },
+    {
+      "slug": "bai-9-34-trang-91-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.34 trang 91",
+      "page": 91,
+      "title": "Bài 9.34 trang 91 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Biết rằng bốn đỉnh $A, B, C, D$ của một hình vuông cùng nằm trên một đường tròn $(O)$ theo thứ tự ngược chiều quay của kim đồng hồ. Phép quay thuận chiều $45^\\circ$ biến các điểm $A, B, C, D$ lần lượt thành các điểm $E, F, G, H$.",
+        "a) Vẽ đa giác $EAFBGCHD$.",
+        "b) Đa giác $EAFBGCHD$ có phải là một bát giác đều hay không? Vì sao?"
+      ],
+      "solution": [
+        "**a) Cách vẽ đa giác $EAFBGCHD$:**",
+        "- Vẽ đường tròn $(O)$ và hình vuông $ABCD$ nội tiếp $(O)$ với các đỉnh $A, B, C, D$ xếp theo thứ tự ngược chiều kim đồng hồ (các cung nhỏ $AB, BC, CD, DA$ đều có số đo $90^\\circ$).",
+        "- Lấy $E, F, G, H$ lần lượt là điểm chính giữa của các cung nhỏ $DA, AB, BC, CD$ (vì quay thuận chiều $45^\\circ$ từ $A$ đến $E$, từ $B$ đến $F$, từ $C$ đến $G$, từ $D$ đến $H$).",
+        "- Nối lần lượt các đỉnh $E, A, F, B, G, C, H, D, E$ ta được đa giác $EAFBGCHD$.",
+        "**b) Chứng minh $EAFBGCHD$ là bát giác đều:**",
+        "8 đỉnh $E, A, F, B, G, C, H, D$ cùng thuộc đường tròn $(O; R)$ và chia đường tròn thành $8$ cung bằng nhau, mỗi cung có số đo $45^\\circ$.",
+        "8 tam giác $\\triangle OEA, \\triangle OAF, \\triangle OFB, \\triangle OBG, \\triangle OGC, \\triangle OCH, \\triangle OHD, \\triangle ODE$ đều cân tại $O$ (có hai cạnh bên bằng $R$) và có góc ở đỉnh bằng $45^\\circ$ nên chúng bằng nhau (c.g.c).",
+        "Suy ra:",
+        "- 8 cạnh của đa giác bằng nhau: $EA = AF = FB = BG = GC = CH = HD = DE$.",
+        "- Mỗi góc ở đáy của 8 tam giác cân trên bằng $\\dfrac{180^\\circ - 45^\\circ}{2} = 67{,}5^\\circ$, nên 8 góc của đa giác đều bằng $2 \\cdot 67{,}5^\\circ = 135^\\circ$.",
+        "Vậy đa giác $EAFBGCHD$ là một bát giác đều."
+      ]
+    },
+    {
+      "slug": "bai-9-35-trang-91-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.35 trang 91",
+      "page": 91,
+      "title": "Bài 9.35 trang 91 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Cho ngũ giác đều $ABCDE$ nội tiếp đường tròn $(O)$ như Hình 9.59.",
+        "a) Hãy tìm một phép quay thuận chiều tâm $O$ biến điểm $A$ thành điểm $C$.",
+        "b) Phép quay trên sẽ biến các điểm $B, C, D, E$ lần lượt thành những điểm nào? Phép quay này có giữ nguyên ngũ giác đều $ABCDE$ không?"
+      ],
+      "diagramId": "ch9-ltc91-9-35-prompt",
+      "diagramCaption": "Hình 9.59",
+      "solution": [
+        "Ngũ giác đều $ABCDE$ nội tiếp $(O)$ nên $5$ đỉnh chia đường tròn $(O)$ thành $5$ cung bằng nhau, mỗi cung có số đo $\\dfrac{360^\\circ}{5} = 72^\\circ$.",
+        "**a)** Quan sát Hình 9.59, đi từ điểm $A$ đến điểm $C$ theo chiều thuận kim đồng hồ ($A \\to E \\to D \\to C$) trải qua $3$ cung nhỏ bằng nhau.",
+        "Vậy phép quay thuận chiều tâm $O$ biến điểm $A$ thành điểm $C$ là phép quay thuận chiều $3 \\cdot 72^\\circ = 216^\\circ$ tâm $O$.",
+        "**b)** Thực hiện phép quay thuận chiều $216^\\circ$ tâm $O$ (di chuyển qua $3$ cạnh theo chiều thuận kim đồng hồ):",
+        "- Điểm $B$ biến thành điểm $D$.",
+        "- Điểm $C$ biến thành điểm $E$.",
+        "- Điểm $D$ biến thành điểm $A$.",
+        "- Điểm $E$ biến thành điểm $B$.",
+        "Vì phép quay này biến các đỉnh của ngũ giác đều $ABCDE$ thành các đỉnh của chính nó nên phép quay này **giữ nguyên** ngũ giác đều $ABCDE$."
+      ]
+    },
+    {
+      "slug": "bai-9-36-trang-91-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.36 trang 91",
+      "page": 91,
+      "title": "Bài 9.36 trang 91 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Người ta muốn làm một khay đựng bánh kẹo hình lục giác đều có cạnh $10\\text{ cm}$ và chia thành $7$ ngăn gồm một lục giác đều nhỏ và $6$ hình thang cân như Hình 9.60. Hỏi lục giác đều nhỏ phải có cạnh bằng bao nhiêu để nó có diện tích bằng hai lần diện tích mỗi hình thang?"
+      ],
+      "diagramId": "ch9-ltc91-9-36-prompt",
+      "diagramCaption": "Hình 9.60",
+      "solution": [
+        "Gọi $x$ (cm, $0 < x < 10$) là độ dài cạnh của lục giác đều nhỏ.",
+        "Gọi $S_0$ là diện tích lục giác đều nhỏ và $S_{\\text{thang}}$ là diện tích mỗi hình thang cân.",
+        "Theo đề bài, $S_0 = 2 S_{\\text{thang}} \\Rightarrow S_{\\text{thang}} = \\dfrac{1}{2} S_0$.",
+        "Diện tích lục giác đều lớn bằng tổng diện tích lục giác đều nhỏ và $6$ hình thang cân:",
+        "$$S_{\\text{lớn}} = S_0 + 6 S_{\\text{thang}} = S_0 + 6 \\cdot \\dfrac{1}{2} S_0 = 4 S_0.$$",
+        "Mặt khác, diện tích của lục giác đều cạnh $a$ là $S = 6 \\cdot \\dfrac{a^2\\sqrt{3}}{4} = \\dfrac{3\\sqrt{3}}{2} a^2$, nên tỉ số diện tích bằng bình phương tỉ số cạnh:",
+        "$$\\dfrac{S_{\\text{lớn}}}{S_0} = \\left(\\dfrac{10}{x}\\right)^2 = 4 \\Rightarrow \\dfrac{10}{x} = 2 \\Rightarrow x = 5\\text{ (cm)}.$$",
+        "Vậy lục giác đều nhỏ phải có cạnh bằng $5\\text{ cm}$."
+      ]
+    }
+  ]
+}

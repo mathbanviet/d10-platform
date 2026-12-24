@@ -1,0 +1,196 @@
+{
+  "slug": "bai-tap-cuoi-chuong-9-toan-9-tap-2",
+  "bookSlug": "toan-9-kntt",
+  "chapterId": "chuong-9",
+  "title": "Bài tập cuối chương 9",
+  "shortTitle": "Cuối chương 9",
+  "volume": 2,
+  "pages": "92",
+  "summary": "Lời giải chi tiết đầy đủ 8/8 bài tập cuối Chương 9 (3 câu trắc nghiệm 9.37 – 9.39 và 5 bài tự luận 9.40 – 9.44) trang 92 SGK Toán 9 Tập 2 Kết nối tri thức.",
+  "items": [
+    {
+      "slug": "bai-9-37-trang-92-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.37 trang 92",
+      "page": 92,
+      "title": "Bài 9.37 trang 92 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "**A. TRẮC NGHIỆM**",
+        "Khẳng định nào sau đây là đúng?",
+        "A. Góc nội tiếp có số đo bằng số đo cung bị chắn.",
+        "B. Góc có hai cạnh chứa các dây cung của đường tròn là góc nội tiếp đường tròn đó.",
+        "C. Góc nội tiếp có số đo bằng một nửa số đo cung bị chắn.",
+        "D. Góc có đỉnh nằm trên đường tròn là góc nội tiếp đường tròn đó."
+      ],
+      "solution": [
+        "Theo định lí về số đo góc nội tiếp: trong một đường tròn, số đo của góc nội tiếp bằng một nửa số đo của cung bị chắn.",
+        "- Phương án A sai (phải là một nửa số đo cung bị chắn).",
+        "- Phương án B và D sai vì thiếu điều kiện: góc nội tiếp phải đồng thời có đỉnh nằm trên đường tròn và hai cạnh chứa hai dây cung của đường tròn đó.",
+        "**Chọn đáp án C.**"
+      ]
+    },
+    {
+      "slug": "bai-9-38-trang-92-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.38 trang 92",
+      "page": 92,
+      "title": "Bài 9.38 trang 92 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Cho tứ giác $ABCD$ nội tiếp một đường tròn có $\\widehat{A} - \\widehat{C} = 100^\\circ$. Khẳng định nào sau đây là đúng?",
+        "A. $\\widehat{A} = 80^\\circ$.",
+        "B. $\\widehat{C} = 80^\\circ$.",
+        "C. $\\widehat{B} + \\widehat{D} = 100^\\circ$.",
+        "D. $\\widehat{A} = 140^\\circ$."
+      ],
+      "solution": [
+        "Vì tứ giác $ABCD$ nội tiếp một đường tròn nên tổng hai góc đối nhau bằng $180^\\circ$:",
+        "$$\\widehat{A} + \\widehat{C} = 180^\\circ.$$",
+        "Kết hợp với giả thiết $\\widehat{A} - \\widehat{C} = 100^\\circ$, cộng vế theo vế ta được:",
+        "$$2\\widehat{A} = 280^\\circ \\Rightarrow \\widehat{A} = 140^\\circ.$$",
+        "**Chọn đáp án D.**"
+      ]
+    },
+    {
+      "slug": "bai-9-39-trang-92-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.39 trang 92",
+      "page": 92,
+      "title": "Bài 9.39 trang 92 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Đa giác nào dưới đây **không** nội tiếp một đường tròn?",
+        "A. Đa giác đều.",
+        "B. Hình chữ nhật.",
+        "C. Hình bình hành.",
+        "D. Tam giác."
+      ],
+      "solution": [
+        "- Mọi đa giác đều, mọi hình chữ nhật và mọi tam giác đều luôn nội tiếp được một đường tròn.",
+        "- Hình bình hành nói chung có hai góc đối bằng nhau nhưng chưa chắc bằng $90^\\circ$ (tổng hai góc đối có thể khác $180^\\circ$) nên không nội tiếp đường tròn (trừ trường hợp đặc biệt là hình chữ nhật).",
+        "**Chọn đáp án C.**"
+      ]
+    },
+    {
+      "slug": "bai-9-40-trang-92-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.40 trang 92",
+      "page": 92,
+      "title": "Bài 9.40 trang 92 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "**B. TỰ LUẬN**",
+        "Cho tam giác $ABC$ có các đường cao $BE, CF$ cắt nhau tại $H$. Gọi $M$ là trung điểm của $BC$ và $I$ là trung điểm của $AH$. Chứng minh rằng:",
+        "a) Tứ giác $AEHF$ nội tiếp một đường tròn tâm $I$;",
+        "b) $ME, MF$ tiếp xúc với đường tròn ngoại tiếp tứ giác $AEHF$."
+      ],
+      "solutionDiagramId": "ch9-c9-9-40-sol",
+      "solution": [
+        "**a) Chứng minh tứ giác $AEHF$ nội tiếp đường tròn tâm $I$:**",
+        "Xét $\\triangle AEH$ vuông tại $E$ có $I$ là trung điểm cạnh huyền $AH$ nên $IE = IA = IH = \\dfrac{AH}{2}$.",
+        "Xét $\\triangle AFH$ vuông tại $F$ có $I$ là trung điểm cạnh huyền $AH$ nên $IF = IA = IH = \\dfrac{AH}{2}$.",
+        "Suy ra $IA = IE = IH = IF$, tức bốn điểm $A, E, H, F$ cùng nằm trên đường tròn tâm $I$, bán kính $\\dfrac{AH}{2}$.",
+        "Vậy tứ giác $AEHF$ nội tiếp đường tròn tâm $I$ đường kính $AH$.",
+        "**b) Chứng minh $ME, MF$ là tiếp tuyến của đường tròn $(I)$:**",
+        "Xét $\\triangle BEC$ vuông tại $E$ có $M$ là trung điểm cạnh huyền $BC$ nên $ME = MB = MC = \\dfrac{BC}{2}$.",
+        "Suy ra $\\triangle MEB$ cân tại $M$, do đó $\\widehat{MEB} = \\widehat{MBE}$ (hay $\\widehat{MEH} = \\widehat{EBC}$).",
+        "Mặt khác, $\\triangle IEH$ cân tại $I$ ($IE = IH$) nên $\\widehat{IEH} = \\widehat{IHE}$.",
+        "Gọi $D$ là giao điểm của $AH$ và $BC$ (vì $H$ là trực tâm $\\triangle ABC$ nên $AD \\perp BC$).",
+        "Trong $\\triangle BHD$ vuông tại $D$, ta có $\\widehat{HBD} + \\widehat{BHD} = 90^\\circ$.",
+        "Mà $\\widehat{BHD} = \\widehat{IHE}$ (đối đỉnh) nên $\\widehat{EBC} + \\widehat{IHE} = 90^\\circ$.",
+        "Do đó:",
+        "$$\\widehat{IEM} = \\widehat{IEH} + \\widehat{MEH} = \\widehat{IHE} + \\widehat{EBC} = 90^\\circ.$$",
+        "Suy ra $ME \\perp IE$ tại điểm $E$ thuộc đường tròn $(I)$, nên $ME$ tiếp xúc với đường tròn ngoại tiếp tứ giác $AEHF$.",
+        "Chứng minh hoàn toàn tương tự với điểm $F$, ta có $MF \\perp IF$ tại $F \\in (I)$, nên $MF$ cũng tiếp xúc với đường tròn ngoại tiếp tứ giác $AEHF$."
+      ]
+    },
+    {
+      "slug": "bai-9-41-trang-92-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.41 trang 92",
+      "page": 92,
+      "title": "Bài 9.41 trang 92 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Cho tam giác $ABC$ nội tiếp đường tròn $(O)$. Gọi $M, N, P$ lần lượt là trung điểm của các cạnh $BC, CA, AB$. Chứng minh rằng các tứ giác $ANOP, BPOM, CMON$ là các tứ giác nội tiếp."
+      ],
+      "solution": [
+        "Trong đường tròn $(O)$, các cạnh $BC, CA, AB$ là các dây cung có trung điểm lần lượt là $M, N, P$.",
+        "Vì đường kính đi qua trung điểm của một dây không đi qua tâm thì vuông góc với dây đó nên:",
+        "$$OM \\perp BC,\\quad ON \\perp CA,\\quad OP \\perp AB.$$",
+        "- Xét tứ giác $ANOP$: có $\\widehat{ANO} = 90^\\circ$ và $\\widehat{APO} = 90^\\circ$, nên $\\widehat{ANO} + \\widehat{APO} = 180^\\circ$. Suy ra $ANOP$ là tứ giác nội tiếp (đường tròn đường kính $AO$).",
+        "- Xét tứ giác $BPOM$: có $\\widehat{BPO} = 90^\\circ$ và $\\widehat{BMO} = 90^\\circ$, nên $\\widehat{BPO} + \\widehat{BMO} = 180^\\circ$. Suy ra $BPOM$ là tứ giác nội tiếp (đường tròn đường kính $BO$).",
+        "- Xét tứ giác $CMON$: có $\\widehat{CMO} = 90^\\circ$ và $\\widehat{CNO} = 90^\\circ$, nên $\\widehat{CMO} + \\widehat{CNO} = 180^\\circ$. Suy ra $CMON$ là tứ giác nội tiếp (đường tròn đường kính $CO$)."
+      ]
+    },
+    {
+      "slug": "bai-9-42-trang-92-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.42 trang 92",
+      "page": 92,
+      "title": "Bài 9.42 trang 92 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Cho một hình lục giác đều và một hình vuông cùng nội tiếp một đường tròn. Biết rằng hình vuông có cạnh bằng $3\\text{ cm}$. Tính chu vi và diện tích của hình lục giác đều đã cho."
+      ],
+      "solution": [
+        "Bán kính $R$ của đường tròn ngoại tiếp hình vuông cạnh $3\\text{ cm}$ là:",
+        "$$R = \\dfrac{3\\sqrt{2}}{2}\\text{ (cm)}.$$",
+        "Vì hình lục giác đều cũng nội tiếp đường tròn bán kính $R$ nên độ dài cạnh của hình lục giác đều bằng bán kính đường tròn ngoại tiếp:",
+        "$$a = R = \\dfrac{3\\sqrt{2}}{2}\\text{ (cm)}.$$",
+        "- Chu vi của hình lục giác đều là:",
+        "$$P = 6a = 6 \\cdot \\dfrac{3\\sqrt{2}}{2} = 9\\sqrt{2}\\text{ (cm)}.$$",
+        "- Hình lục giác đều được chia thành $6$ tam giác đều có cạnh bằng $a$, nên diện tích của hình lục giác đều là:",
+        "$$S = 6 \\cdot \\dfrac{a^2\\sqrt{3}}{4} = \\dfrac{3\\sqrt{3}}{2} \\cdot \\left(\\dfrac{3\\sqrt{2}}{2}\\right)^2 = \\dfrac{3\\sqrt{3}}{2} \\cdot \\dfrac{9}{2} = \\dfrac{27\\sqrt{3}}{4}\\text{ (cm}^2\\text{)}.$$",
+        "Vậy chu vi hình lục giác đều là $9\\sqrt{2}\\text{ cm}$ và diện tích là $\\dfrac{27\\sqrt{3}}{4}\\text{ cm}^2$."
+      ]
+    },
+    {
+      "slug": "bai-9-43-trang-92-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.43 trang 92",
+      "page": 92,
+      "title": "Bài 9.43 trang 92 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "a) Cho hình vuông $ABCD$ nội tiếp đường tròn tâm $O$ (H.9.61). Phép quay thuận chiều $45^\\circ$ tâm $O$ biến các điểm $A, B, C, D$ lần lượt thành các điểm $A', B', C', D'$. Hãy vẽ tứ giác $A'B'C'D'$.",
+        "b) Phép quay trong câu a biến các điểm $A', B', C', D'$ thành những điểm nào?"
+      ],
+      "diagramId": "ch9-c9-9-43-prompt",
+      "diagramCaption": "Hình 9.61",
+      "solution": [
+        "**a) Vẽ tứ giác $A'B'C'D'$:**",
+        "Trên Hình 9.61, hai đường lưới ngang và dọc đi qua tâm $O$ cắt đường tròn $(O)$ tại $4$ điểm chính giữa của $4$ cung nhỏ $DA, AB, BC, CD$.",
+        "Khi quay thuận chiều $45^\\circ$ tâm $O$:",
+        "- $A'$ là điểm chính giữa cung nhỏ $AD$ (điểm cao nhất của đường tròn).",
+        "- $B'$ là điểm chính giữa cung nhỏ $BA$ (điểm ngoài cùng bên trái của đường tròn).",
+        "- $C'$ là điểm chính giữa cung nhỏ $CB$ (điểm thấp nhất của đường tròn).",
+        "- $D'$ là điểm chính giữa cung nhỏ $DC$ (điểm ngoài cùng bên phải của đường tròn).",
+        "Nối bốn điểm $A', B', C', D'$ ta được hình vuông $A'B'C'D'$ nội tiếp đường tròn $(O)$.",
+        "**b)** Tiếp tục thực hiện phép quay thuận chiều $45^\\circ$ tâm $O$ đối với các điểm $A', B', C', D'$:",
+        "- Điểm $A'$ biến thành điểm $D$.",
+        "- Điểm $B'$ biến thành điểm $A$.",
+        "- Điểm $C'$ biến thành điểm $B$.",
+        "- Điểm $D'$ biến thành điểm $C$."
+      ]
+    },
+    {
+      "slug": "bai-9-44-trang-92-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.44 trang 92",
+      "page": 92,
+      "title": "Bài 9.44 trang 92 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Bạn Lan muốn cắt hình ngôi sao có dạng như Hình 9.62 (trong đó $ABCDE$ là một ngũ giác đều). Lan gấp đôi tờ giấy, vẽ một nửa ngôi sao và cắt theo nét vẽ. Hỏi góc tạo bởi lưỡi kéo và nếp gấp lúc đầu bằng bao nhiêu độ?"
+      ],
+      "diagramId": "ch9-c9-9-44-prompt",
+      "diagramCaption": "Hình 9.62",
+      "solution": [
+        "Vì $ABCDE$ là ngũ giác đều nên mỗi góc trong của ngũ giác đều có số đo:",
+        "$$\\dfrac{(5 - 2) \\cdot 180^\\circ}{5} = 108^\\circ.$$",
+        "Xét tam giác cân $SAB$ tạo thành một cánh sao trên cạnh $AB$ của ngũ giác đều:",
+        "Hai góc ở đáy $\\widehat{SAB}$ và $\\widehat{SBA}$ lần lượt kề bù với hai góc trong của ngũ giác đều nên:",
+        "$$\\widehat{SAB} = \\widehat{SBA} = 180^\\circ - 108^\\circ = 72^\\circ.$$",
+        "Do đó góc ở đỉnh cánh sao là:",
+        "$$\\widehat{ASB} = 180^\\circ - 2 \\cdot 72^\\circ = 36^\\circ.$$",
+        "Khi bạn Lan gấp đôi tờ giấy theo trục đối xứng của hình ngôi sao, nếp gấp chính là tia phân giác của góc ở đỉnh $\\widehat{ASB}$.",
+        "Vậy góc tạo bởi lưỡi kéo và nếp gấp lúc đầu bằng:",
+        "$$\\dfrac{36^\\circ}{2} = 18^\\circ.$$"
+      ]
+    }
+  ]
+}

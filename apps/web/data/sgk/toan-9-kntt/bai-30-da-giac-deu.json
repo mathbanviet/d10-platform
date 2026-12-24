@@ -1,0 +1,188 @@
+{
+  "slug": "bai-30-da-giac-deu",
+  "bookSlug": "toan-9-kntt",
+  "chapterId": "chuong-9",
+  "title": "Bài 30: Đa giác đều",
+  "shortTitle": "Bài 30",
+  "volume": 2,
+  "pages": "84-89",
+  "summary": "Lý thuyết và lời giải chi tiết đầy đủ 7/7 bài tập Bài 30 (9.24 – 9.30) trang 89 SGK Toán 9 Tập 2 Kết nối tri thức về đa giác đều, phép quay và phép quay giữ nguyên đa giác đều.",
+  "theory": {
+    "title": "Lý thuyết Bài 30: Đa giác đều",
+    "summary": "Nắm vững khái niệm đa giác lồi, đa giác đều, định nghĩa phép quay tâm O và cách tìm các phép quay giữ nguyên một đa giác đều.",
+    "sections": [
+      {
+        "heading": "1. Đa giác đều",
+        "keyBox": [
+          "Đa giác lồi là đa giác luôn nằm về một phía của bất kì đường thẳng nào chứa một cạnh của đa giác đó.",
+          "Đa giác đều là một đa giác lồi có các cạnh bằng nhau và các góc bằng nhau.",
+          "Mỗi đa giác đều luôn nội tiếp một đường tròn (gọi là đường tròn ngoại tiếp đa giác đều); tâm đường tròn đó gọi là tâm của đa giác đều.",
+          "Mỗi góc của một đa giác đều $n$ cạnh bằng $\\dfrac{(n-2)\\cdot 180^\\circ}{n}$; góc ở tâm chắn mỗi cạnh bằng $\\dfrac{360^\\circ}{n}$."
+        ],
+        "diagramId": "ch9-b30-da-giac-deu-theory",
+        "examples": [
+          {
+            "title": "Ví dụ",
+            "content": "Tam giác đều ($n = 3$) có mỗi góc bằng $60^\\circ$; hình vuông ($n = 4$) có mỗi góc bằng $90^\\circ$; ngũ giác đều ($n = 5$) có mỗi góc bằng $108^\\circ$; lục giác đều ($n = 6$) có mỗi góc bằng $120^\\circ$ và có độ dài cạnh bằng bán kính đường tròn ngoại tiếp $R$."
+          }
+        ]
+      },
+      {
+        "heading": "2. Phép quay và phép quay giữ nguyên đa giác đều",
+        "keyBox": [
+          "Phép quay thuận chiều (hoặc ngược chiều) $\\alpha^\\circ$ ($0^\\circ < \\alpha^\\circ < 360^\\circ$) tâm $O$ giữ nguyên điểm $O$, biến điểm $A \\neq O$ thành điểm $A'$ thuộc đường tròn $(O; OA)$ sao cho tia $OA$ quay thuận chiều (hoặc ngược chiều) kim đồng hồ đến tia $OA'$ một góc $\\alpha^\\circ$.",
+          "Phép quay $360^\\circ$ (hoặc $0^\\circ$) tâm $O$ biến mọi điểm thành chính nó.",
+          "Một phép quay được gọi là giữ nguyên một đa giác đều $\\mathcal{H}$ nếu phép quay đó biến mỗi đỉnh của $\\mathcal{H}$ thành một đỉnh của $\\mathcal{H}$.",
+          "Đa giác đều $n$ cạnh nội tiếp đường tròn $(O)$ có đúng $n$ phép quay thuận chiều (hoặc $n$ phép quay ngược chiều) tâm $O$ giữ nguyên nó, với các góc quay là bội của $\\dfrac{360^\\circ}{n}$ (từ $\\dfrac{360^\\circ}{n}$ đến $360^\\circ$)."
+        ],
+        "examples": [
+          {
+            "title": "Ví dụ",
+            "content": "Với tam giác đều $ABC$ nội tiếp $(O)$, ba phép quay ngược chiều tâm $O$ giữ nguyên tam giác đều $ABC$ là các phép quay với góc quay $120^\\circ$, $240^\\circ$ và $360^\\circ$."
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-9-24-trang-89-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.24 trang 89",
+      "page": 89,
+      "title": "Bài 9.24 trang 89 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Trong các hình phẳng sau (H.9.52), hình nào là hình phẳng có dạng đa giác đều?"
+      ],
+      "diagramId": "ch9-b30-9-24-prompt",
+      "diagramCaption": "Hình 9.52",
+      "solution": [
+        "Đa giác đều là đa giác lồi có tất cả các cạnh bằng nhau và tất cả các góc bằng nhau.",
+        "- Hình a) (ngôi sao 6 cánh), hình c) (hình chữ thập) và hình e) (ngôi sao 5 cánh) đều không phải là đa giác lồi nên không phải là đa giác đều.",
+        "- Hình b) (hình vuông) và hình d) (lục giác đều) là các đa giác lồi có các cạnh bằng nhau và các góc bằng nhau nên đều là đa giác đều.",
+        "Vậy các hình phẳng có dạng đa giác đều là hình b) và hình d)."
+      ]
+    },
+    {
+      "slug": "bai-9-25-trang-89-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.25 trang 89",
+      "page": 89,
+      "title": "Bài 9.25 trang 89 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Trong các hình dưới đây (H.9.53), hình nào vẽ hai điểm $M$ và $N$ thoả mãn phép quay thuận chiều $60^\\circ$ tâm $O$ biến điểm $M$ thành điểm $N$?"
+      ],
+      "diagramId": "ch9-b30-9-25-prompt",
+      "diagramCaption": "Hình 9.53",
+      "solution": [
+        "Phép quay thuận chiều $60^\\circ$ tâm $O$ biến điểm $M$ thành điểm $N$ khi và chỉ khi $OM = ON$, $\\widehat{MON} = 60^\\circ$ và chiều quay từ tia $OM$ đến tia $ON$ là thuận chiều kim đồng hồ.",
+        "- Hình a): $OM \\neq ON$ và chiều quay từ $OM$ đến $ON$ là ngược chiều kim đồng hồ (loại).",
+        "- Hình b): $OM = ON$ và $\\widehat{MON} = 60^\\circ$, nhưng chiều quay từ $OM$ đến $ON$ là ngược chiều kim đồng hồ (loại).",
+        "- Hình c): Góc quay là $50^\\circ \\neq 60^\\circ$ (loại).",
+        "- Hình d): $OM = ON$, $\\widehat{MON} = 60^\\circ$ và tia $OM$ quay thuận chiều kim đồng hồ một góc $60^\\circ$ đến tia $ON$ (thoả mãn).",
+        "Vậy hình thoả mãn yêu cầu đề bài là hình d)."
+      ]
+    },
+    {
+      "slug": "bai-9-26-trang-89-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.26 trang 89",
+      "page": 89,
+      "title": "Bài 9.26 trang 89 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Cho tam giác đều $ABC$ nội tiếp đường tròn $(O)$ bán kính $2\\text{ cm}$. Tính độ dài các cạnh của tam giác $ABC$."
+      ],
+      "solution": [
+        "Gọi $a$ là độ dài cạnh của tam giác đều $ABC$.",
+        "Bán kính đường tròn ngoại tiếp tam giác đều cạnh $a$ là $R = \\dfrac{a\\sqrt{3}}{3}$.",
+        "Theo đề bài $R = 2\\text{ cm}$, suy ra:",
+        "$$a = R\\sqrt{3} = 2\\sqrt{3}\\text{ (cm)}.$$",
+        "Vậy độ dài các cạnh của tam giác đều $ABC$ là $AB = BC = CA = 2\\sqrt{3}\\text{ cm}$."
+      ]
+    },
+    {
+      "slug": "bai-9-27-trang-89-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.27 trang 89",
+      "page": 89,
+      "title": "Bài 9.27 trang 89 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Cho hình thoi $ABCD$ có $\\widehat{A} = 60^\\circ$. Gọi $M, N, P, Q$ lần lượt là trung điểm của $AB, BC, CD, DA$. Chứng minh rằng $MBNPDQ$ là lục giác đều."
+      ],
+      "solution": [
+        "Đặt độ dài cạnh hình thoi $ABCD$ là $a$. Vì $ABCD$ là hình thoi có $\\widehat{A} = 60^\\circ$ nên $\\widehat{C} = 60^\\circ$ và $\\widehat{B} = \\widehat{D} = 180^\\circ - 60^\\circ = 120^\\circ$.",
+        "Suy ra hai tam giác $ABD$ và $CBD$ đều là tam giác đều cạnh $a$, nên $BD = a$.",
+        "**Bước 1: Chứng minh 6 cạnh bằng nhau**",
+        "Vì $M, N, P, Q$ lần lượt là trung điểm của $AB, BC, CD, DA$ nên:",
+        "$$MB = BN = PD = DQ = \\dfrac{a}{2}.$$",
+        "Trong $\\triangle ABD$, $MQ$ là đường trung bình nên $MQ = \\dfrac{BD}{2} = \\dfrac{a}{2}$.",
+        "Trong $\\triangle CBD$, $NP$ là đường trung bình nên $NP = \\dfrac{BD}{2} = \\dfrac{a}{2}$.",
+        "Do đó $MB = BN = NP = PD = DQ = QM = \\dfrac{a}{2}$.",
+        "**Bước 2: Chứng minh 6 góc bằng nhau**",
+        "Xét $\\triangle AMQ$ có $AM = AQ = \\dfrac{a}{2}$ và $\\widehat{A} = 60^\\circ$ nên $\\triangle AMQ$ đều, suy ra $\\widehat{AMQ} = \\widehat{AQM} = 60^\\circ$.",
+        "Suy ra $\\widehat{BMQ} = 180^\\circ - 60^\\circ = 120^\\circ$ và $\\widehat{DQM} = 180^\\circ - 60^\\circ = 120^\\circ$.",
+        "Tương tự, $\\triangle CNP$ đều nên $\\widehat{BNP} = \\widehat{DPN} = 120^\\circ$.",
+        "Mà $\\widehat{B} = \\widehat{D} = 120^\\circ$, nên lục giác $MBNPDQ$ có 6 cạnh bằng nhau và 6 góc đều bằng $120^\\circ$.",
+        "Vậy $MBNPDQ$ là lục giác đều."
+      ]
+    },
+    {
+      "slug": "bai-9-28-trang-89-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.28 trang 89",
+      "page": 89,
+      "title": "Bài 9.28 trang 89 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Cho tam giác đều $ABC$ nội tiếp đường tròn $(O)$ như Hình 9.54. Phép quay ngược chiều $60^\\circ$ tâm $O$ biến các điểm $A, B, C$ lần lượt thành các điểm $D, E, F$. Chứng minh rằng $ADBECF$ là một lục giác đều."
+      ],
+      "diagramId": "ch9-b30-9-28-prompt",
+      "diagramCaption": "Hình 9.54",
+      "solution": [
+        "Vì tam giác đều $ABC$ nội tiếp đường tròn $(O; R)$ nên $OA = OB = OC = R$ và $\\widehat{AOB} = \\widehat{BOC} = \\widehat{COA} = 120^\\circ$.",
+        "Phép quay ngược chiều $60^\\circ$ tâm $O$ biến $A, B, C$ thành $D, E, F$ nên $OD = OE = OF = R$ (cả 6 đỉnh cùng nằm trên đường tròn $(O; R)$) và các tia $OD, OE, OF$ lần lượt nằm giữa các cặp tia $(OA, OB)$, $(OB, OC)$, $(OC, OA)$ sao cho:",
+        "$$\\widehat{AOD} = \\widehat{DOB} = \\widehat{BOE} = \\widehat{EOC} = \\widehat{COF} = \\widehat{FOA} = 60^\\circ.$$",
+        "Xét 6 tam giác $\\triangle OAD, \\triangle ODB, \\triangle OBE, \\triangle OEC, \\triangle OCF, \\triangle OFA$: mỗi tam giác đều cân tại $O$ (có hai cạnh bằng $R$) và có góc ở đỉnh bằng $60^\\circ$ nên cả 6 tam giác đều là tam giác đều cạnh $R$.",
+        "Suy ra:",
+        "- 6 cạnh của lục giác bằng nhau: $AD = DB = BE = EC = CF = FA = R$.",
+        "- 6 góc của lục giác đều bằng tổng hai góc $60^\\circ$ của hai tam giác đều kề nhau, tức đều bằng $60^\\circ + 60^\\circ = 120^\\circ$.",
+        "Vậy $ADBECF$ là một lục giác đều."
+      ]
+    },
+    {
+      "slug": "bai-9-29-trang-89-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.29 trang 89",
+      "page": 89,
+      "title": "Bài 9.29 trang 89 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Liệt kê năm phép quay giữ nguyên một ngũ giác đều nội tiếp một đường tròn tâm $O$."
+      ],
+      "solution": [
+        "Ngũ giác đều có $5$ đỉnh chia đường tròn ngoại tiếp tâm $O$ thành $5$ cung bằng nhau, mỗi cung có số đo:",
+        "$$\\dfrac{360^\\circ}{5} = 72^\\circ.$$",
+        "Do đó, năm phép quay thuận chiều (hoặc ngược chiều) tâm $O$ giữ nguyên ngũ giác đều đó là các phép quay với góc quay lần lượt là:",
+        "$$72^\\circ,\\; 144^\\circ,\\; 216^\\circ,\\; 288^\\circ,\\; 360^\\circ.$$"
+      ]
+    },
+    {
+      "slug": "bai-9-30-trang-89-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.30 trang 89",
+      "page": 89,
+      "title": "Bài 9.30 trang 89 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Cho vòng quay mặt trời gồm tám cabin như Hình 9.55. Hỏi để cabin $A$ di chuyển đến vị trí cao nhất thì vòng quay phải quay thuận chiều quay của kim đồng hồ quanh tâm bao nhiêu độ?"
+      ],
+      "diagramId": "ch9-b30-9-30-prompt",
+      "diagramCaption": "Hình 9.55",
+      "solution": [
+        "Vòng quay mặt trời gồm $8$ cabin được bố trí cách đều nhau trên đường tròn nên $8$ vị trí cabin là các đỉnh của một bát giác đều.",
+        "Góc ở tâm ứng với hai cabin liên tiếp là:",
+        "$$\\dfrac{360^\\circ}{8} = 45^\\circ.$$",
+        "Quan sát Hình 9.55, để cabin $A$ di chuyển theo chiều thuận kim đồng hồ lên đến vị trí cao nhất, vòng quay cần quay đi $3$ khoảng giữa các cabin liên tiếp.",
+        "Vậy góc quay cần tìm là:",
+        "$$3 \\cdot 45^\\circ = 135^\\circ.$$"
+      ]
+    }
+  ]
+}
