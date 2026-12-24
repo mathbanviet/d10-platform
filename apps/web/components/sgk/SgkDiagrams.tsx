@@ -1666,6 +1666,456 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    /* =====================================================================
+       CHƯƠNG 4 — LUYỆN TẬP CHUNG TRANG 80 (BÀI 4.14 – 4.20)
+    ===================================================================== */
+    case "ch4-ltc-4-14-sol":
+      return (
+        <svg
+          viewBox="0 0 360 215"
+          className="w-full max-w-[340px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 4.14: Cuốn sách hình chữ nhật 17 x 24 cm, góc alpha giữa đường chéo và cạnh 17 cm"
+        >
+          {/* Hình chữ nhật sách: rộng 17 (cao 128px), dài 24 (ngang 180px) */}
+          <rect
+            x="90"
+            y="42"
+            width="180"
+            height="128"
+            fill="#f8fafc"
+            stroke="#0f172a"
+            strokeWidth="2.2"
+          />
+          <polygon points="90,42 270,42 90,170" fill="#e0f2fe" fillOpacity="0.65" />
+          {/* Đường chéo */}
+          <line x1="270" y1="42" x2="90" y2="170" stroke="#004d95" strokeWidth="2.4" />
+          {/* Góc vuông tại A */}
+          <polyline points="90,56 104,56 104,42" fill="none" stroke="#334155" strokeWidth="1.5" />
+          {/* Cung góc alpha cần tính giữa cạnh 17 cm (AD) và đường chéo (BD) */}
+          <path
+            d="M 90,136 A 34,34 0 0,1 117.7,150.3"
+            fill="none"
+            stroke="#dc2626"
+            strokeWidth="2.3"
+          />
+          <text x="104" y="133" fontSize="14" fontWeight="800" fill="#dc2626">
+            α = ?
+          </text>
+
+          <text x="74" y="38" fontSize="13.5" fontWeight="800" fill="#0f172a">
+            A
+          </text>
+          <text x="276" y="38" fontSize="13.5" fontWeight="800" fill="#0f172a">
+            B
+          </text>
+          <text x="276" y="182" fontSize="13.5" fontWeight="800" fill="#0f172a">
+            C
+          </text>
+          <text x="74" y="182" fontSize="13.5" fontWeight="800" fill="#0f172a">
+            D
+          </text>
+
+          <text x="180" y="33" fontSize="13" fontWeight="700" fill="#004d95" textAnchor="middle">
+            24 cm
+          </text>
+          <text x="80" y="110" fontSize="13" fontWeight="700" fill="#004d95" textAnchor="end">
+            17 cm
+          </text>
+        </svg>
+      );
+
+    case "ch4-ltc-4-15-sol":
+      return (
+        <svg
+          viewBox="0 0 380 215"
+          className="w-full max-w-[360px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 4.15: Tam giác ABC có đường cao AH, HB = 3 cm, HC = 6 cm, góc HAC = 60 độ"
+        >
+          {/* Tỉ lệ chính xác: B(45,172), H(145,172) [HB=100 => 3cm], C(345,172) [HC=200 => 6cm],
+              AH = 2√3 cm => 115.5px => A(145, 56.5) */}
+          <polygon
+            points="145,56.5 45,172 345,172"
+            fill="#f8fafc"
+            stroke="#0f172a"
+            strokeWidth="2.2"
+          />
+          {/* Hai cạnh AB, AC cần tính (nét liền đỏ) */}
+          <line x1="145" y1="56.5" x2="45" y2="172" stroke="#dc2626" strokeWidth="2.6" />
+          <line x1="145" y1="56.5" x2="345" y2="172" stroke="#dc2626" strokeWidth="2.6" />
+          {/* Đường cao AH */}
+          <line x1="145" y1="56.5" x2="145" y2="172" stroke="#004d95" strokeWidth="2" />
+          {/* Góc vuông tại H */}
+          <polyline points="145,158 159,158 159,172" fill="none" stroke="#334155" strokeWidth="1.5" />
+
+          {/* Góc HAC = 60° */}
+          <path d="M 145,90 A 33.5,33.5 0 0,0 174,73.3" fill="none" stroke="#0284c7" strokeWidth="2" />
+          <text x="155" y="102" fontSize="12.5" fontWeight="700" fill="#0284c7">
+            60°
+          </text>
+
+          {/* Góc B và C cần tính (nét liền đỏ) */}
+          <path d="M 75,172 A 30,30 0 0,0 64.6,149.4" fill="none" stroke="#dc2626" strokeWidth="2" />
+          <text x="78" y="164" fontSize="12.5" fontWeight="800" fill="#dc2626">
+            ?
+          </text>
+          <path d="M 308,172 A 37,37 0 0,1 313,153.5" fill="none" stroke="#dc2626" strokeWidth="2" />
+          <text x="294" y="166" fontSize="12.5" fontWeight="800" fill="#dc2626">
+            ?
+          </text>
+
+          <text x="140" y="47" fontSize="14" fontWeight="800" fill="#0f172a">
+            A
+          </text>
+          <text x="29" y="182" fontSize="14" fontWeight="800" fill="#0f172a">
+            B
+          </text>
+          <text x="140" y="191" fontSize="13.5" fontWeight="800" fill="#0f172a">
+            H
+          </text>
+          <text x="352" y="182" fontSize="14" fontWeight="800" fill="#0f172a">
+            C
+          </text>
+
+          <text x="95" y="191" fontSize="12.5" fontWeight="700" fill="#004d95" textAnchor="middle">
+            3 cm
+          </text>
+          <text x="245" y="191" fontSize="12.5" fontWeight="700" fill="#004d95" textAnchor="middle">
+            6 cm
+          </text>
+          <text x="80" y="108" fontSize="14.5" fontWeight="800" fill="#dc2626">
+            ?
+          </text>
+          <text x="255" y="105" fontSize="14.5" fontWeight="800" fill="#dc2626">
+            ?
+          </text>
+        </svg>
+      );
+
+    case "ch4-ltc-4-16-prompt":
+      return (
+        <svg
+          viewBox="0 0 380 200"
+          className="w-full max-w-[360px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 4.27: Tìm chiều rộng d của dòng sông với góc 40 độ và đoạn dọc bờ 50 m"
+        >
+          {/* Hai bờ cỏ xanh và lòng sông xanh dương */}
+          <rect x="20" y="20" width="340" height="18" fill="#86efac" rx="3" />
+          <rect x="20" y="38" width="340" height="114" fill="#7dd3fc" />
+          <rect x="20" y="152" width="340" height="18" fill="#86efac" rx="3" />
+          <line x1="20" y1="38" x2="360" y2="38" stroke="#0369a1" strokeWidth="1.8" />
+          <line x1="20" y1="152" x2="360" y2="152" stroke="#0369a1" strokeWidth="1.8" />
+
+          {/* Tam giác vuông: A(95,152), B(260,152) [50 m], C(260,38) [chiều rộng d = ?] */}
+          <line x1="95" y1="152" x2="260" y2="38" stroke="#0f172a" strokeWidth="2.2" />
+          {/* Chiều rộng d cần tính (nét liền đỏ) */}
+          <line x1="260" y1="38" x2="260" y2="152" stroke="#dc2626" strokeWidth="2.8" />
+          {/* Góc vuông tại chân bờ dưới */}
+          <polyline points="246,152 246,138 260,138" fill="none" stroke="#0f172a" strokeWidth="1.5" />
+
+          {/* Hai góc so le trong 40° */}
+          <path d="M 131,152 A 36,36 0 0,0 124.6,131.5" fill="none" stroke="#004d95" strokeWidth="2" />
+          <text x="136" y="144" fontSize="13" fontWeight="700" fill="#004d95">
+            40°
+          </text>
+          <path d="M 224,38 A 36,36 0 0,0 230.4,58.5" fill="none" stroke="#004d95" strokeWidth="2" />
+          <text x="195" y="54" fontSize="13" fontWeight="700" fill="#004d95">
+            40°
+          </text>
+
+          {/* Nhãn d = ? và 50 m */}
+          <text x="272" y="100" fontSize="15" fontWeight="800" fill="#dc2626">
+            d = ?
+          </text>
+          <line x1="95" y1="180" x2="260" y2="180" stroke="#475569" strokeWidth="1.3" />
+          <line x1="95" y1="175" x2="95" y2="185" stroke="#475569" strokeWidth="1.3" />
+          <line x1="260" y1="175" x2="260" y2="185" stroke="#475569" strokeWidth="1.3" />
+          <text x="177" y="196" fontSize="13" fontWeight="700" fill="#004d95" textAnchor="middle">
+            50 m
+          </text>
+        </svg>
+      );
+
+    case "ch4-ltc-4-17-prompt":
+      return (
+        <svg
+          viewBox="0 0 560 175"
+          className="w-full max-w-[560px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 4.28: Bốn hình a, b, c, d tìm các số liệu còn thiếu dấu chấm hỏi"
+        >
+          {/* Hình a): góc 40°, cạnh kề 3, cạnh đối ? */}
+          <g transform="translate(10, 12)">
+            <polygon points="10,122 105,122 105,42" fill="#f8fafc" stroke="#0f172a" strokeWidth="2" />
+            <line x1="105" y1="42" x2="105" y2="122" stroke="#dc2626" strokeWidth="2.6" />
+            <polyline points="94,122 94,111 105,111" fill="none" stroke="#334155" strokeWidth="1.4" />
+            <path d="M 38,122 A 28,28 0 0,0 31.4,104" fill="none" stroke="#0284c7" strokeWidth="1.8" />
+            <text x="41" y="114" fontSize="11.5" fontWeight="700" fill="#0284c7">
+              40°
+            </text>
+            <text x="58" y="139" fontSize="12.5" fontWeight="700" fill="#004d95" textAnchor="middle">
+              3
+            </text>
+            <text x="113" y="86" fontSize="15" fontWeight="800" fill="#dc2626">
+              ?
+            </text>
+            <text x="58" y="157" fontSize="12" fontWeight="700" fill="#475569" textAnchor="middle">
+              a)
+            </text>
+          </g>
+
+          {/* Hình b): hình chữ nhật đường chéo 10, cạnh đứng 7, góc ? */}
+          <g transform="translate(150, 12)">
+            <rect x="10" y="34" width="88" height="88" fill="#f8fafc" stroke="#0f172a" strokeWidth="2" />
+            <line x1="10" y1="34" x2="98" y2="122" stroke="#0f172a" strokeWidth="2" />
+            <polyline points="10,111 21,111 21,122" fill="none" stroke="#334155" strokeWidth="1.4" />
+            <polyline points="87,34 87,45 98,45" fill="none" stroke="#334155" strokeWidth="1.4" />
+            <path d="M 73,122 A 25,25 0 0,1 80.3,104.3" fill="none" stroke="#dc2626" strokeWidth="2.2" />
+            <text x="59" y="116" fontSize="13.5" fontWeight="800" fill="#dc2626">
+              ?
+            </text>
+            <text x="38" y="86" fontSize="12.5" fontWeight="700" fill="#004d95">
+              10
+            </text>
+            <text x="106" y="82" fontSize="12.5" fontWeight="700" fill="#004d95">
+              7
+            </text>
+            <text x="54" y="157" fontSize="12" fontWeight="700" fill="#475569" textAnchor="middle">
+              b)
+            </text>
+          </g>
+
+          {/* Hình c): tam giác vuông cạnh góc vuông 5 và 7, góc ? đối diện cạnh 7 */}
+          <g transform="translate(278, 12)">
+            {/* Đỉnh vuông ở trên C(38,44), A(10,122) [CA≈83 -> 5], B(126,122) [CB≈117 -> 7] */}
+            <polygon points="10,122 126,122 38,54" fill="#f8fafc" stroke="#0f172a" strokeWidth="2" />
+            {/* Góc vuông tại (38,54) */}
+            <polyline points="34.2,63.2 43.4,67 47.2,57.8" fill="none" stroke="#334155" strokeWidth="1.4" />
+            {/* Góc ? tại đỉnh trái dưới */}
+            <path d="M 35,122 A 25,25 0 0,0 19.5,98.9" fill="none" stroke="#dc2626" strokeWidth="2.2" />
+            <text x="36" y="112" fontSize="13.5" fontWeight="800" fill="#dc2626">
+              ?
+            </text>
+            <text x="10" y="84" fontSize="12.5" fontWeight="700" fill="#004d95">
+              5
+            </text>
+            <text x="86" y="82" fontSize="12.5" fontWeight="700" fill="#004d95">
+              7
+            </text>
+            <text x="68" y="157" fontSize="12" fontWeight="700" fill="#475569" textAnchor="middle">
+              c)
+            </text>
+          </g>
+
+          {/* Hình d): hai tam giác vuông chung góc 35°, cạnh huyền 3 và 2, hai cạnh đối ? */}
+          <g transform="translate(422, 12)">
+            <polygon points="6,122 118,122 118,42" fill="#f8fafc" stroke="#0f172a" strokeWidth="2" />
+            {/* Hai cạnh đối cần tính nét liền đỏ */}
+            <line x1="73" y1="74" x2="73" y2="122" stroke="#dc2626" strokeWidth="2.5" />
+            <line x1="118" y1="42" x2="118" y2="122" stroke="#dc2626" strokeWidth="2.5" />
+            <polyline points="64,122 64,113 73,113" fill="none" stroke="#334155" strokeWidth="1.3" />
+            <polyline points="109,122 109,113 118,113" fill="none" stroke="#334155" strokeWidth="1.3" />
+            <path d="M 34,122 A 28,28 0 0,0 28.8,105.7" fill="none" stroke="#0284c7" strokeWidth="1.8" />
+            <text x="36" y="116" fontSize="11" fontWeight="700" fill="#0284c7">
+              35°
+            </text>
+            <text x="33" y="92" fontSize="12" fontWeight="700" fill="#004d95">
+              3
+            </text>
+            <text x="90" y="52" fontSize="12" fontWeight="700" fill="#004d95">
+              2
+            </text>
+            <text x="79" y="103" fontSize="14" fontWeight="800" fill="#dc2626">
+              ?
+            </text>
+            <text x="124" y="88" fontSize="14" fontWeight="800" fill="#dc2626">
+              ?
+            </text>
+            <text x="64" y="157" fontSize="12" fontWeight="700" fill="#475569" textAnchor="middle">
+              d)
+            </text>
+          </g>
+        </svg>
+      );
+
+    case "ch4-ltc-4-18-prompt":
+      return (
+        <svg
+          viewBox="0 0 400 205"
+          className="w-full max-w-[380px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 4.29: Khoảng cách AB qua hồ nước với CB = 150 m, CA = 90 m, góc ACB = 120 độ"
+        >
+          {/* Hồ nước ở giữa đoạn AB */}
+          <ellipse cx="185" cy="115" rx="95" ry="38" fill="#bae6fd" stroke="#0284c7" strokeWidth="1.5" />
+
+          {/* Tam giác ABC và đường cao AH: B(55,158), C(250,158) [150m], H(308.5,158) [45m], A(308.5,56.7) [45√3m] */}
+          {/* Cạnh AB cần tính (nét liền đỏ) */}
+          <line x1="55" y1="158" x2="308.5" y2="56.7" stroke="#dc2626" strokeWidth="2.8" />
+          <line x1="55" y1="158" x2="250" y2="158" stroke="#0f172a" strokeWidth="2.2" />
+          <line x1="250" y1="158" x2="308.5" y2="56.7" stroke="#0f172a" strokeWidth="2.2" />
+
+          {/* Đường kéo dài CH và đường cao AH */}
+          <line x1="250" y1="158" x2="308.5" y2="158" stroke="#64748b" strokeWidth="1.6" strokeDasharray="4 3" />
+          <line x1="308.5" y1="56.7" x2="308.5" y2="158" stroke="#64748b" strokeWidth="1.6" strokeDasharray="4 3" />
+          <polyline points="296.5,158 296.5,146 308.5,146" fill="none" stroke="#334155" strokeWidth="1.5" />
+
+          {/* Cung góc 120° tại C */}
+          <path d="M 222,158 A 28,28 0 0,1 264,133.8" fill="none" stroke="#0284c7" strokeWidth="2" />
+          <text x="218" y="139" fontSize="12" fontWeight="700" fill="#0284c7">
+            120°
+          </text>
+
+          {/* Đỉnh */}
+          <text x="312" y="50" fontSize="14" fontWeight="800" fill="#0f172a">
+            A
+          </text>
+          <text x="38" y="166" fontSize="14" fontWeight="800" fill="#0f172a">
+            B
+          </text>
+          <text x="245" y="177" fontSize="14" fontWeight="800" fill="#0f172a">
+            C
+          </text>
+          <text x="310" y="177" fontSize="14" fontWeight="800" fill="#0f172a">
+            H
+          </text>
+
+          {/* Số đo */}
+          <text x="152" y="177" fontSize="13" fontWeight="700" fill="#004d95" textAnchor="middle">
+            150 m
+          </text>
+          <text
+            x="291"
+            y="112"
+            fontSize="12.5"
+            fontWeight="700"
+            fill="#004d95"
+            transform="rotate(-60 291 112)"
+            textAnchor="middle"
+          >
+            90 m
+          </text>
+          <text x="168" y="96" fontSize="14.5" fontWeight="800" fill="#dc2626">
+            AB = ?
+          </text>
+        </svg>
+      );
+
+    case "ch4-ltc-4-19-prompt":
+      return (
+        <svg
+          viewBox="0 0 400 205"
+          className="w-full max-w-[380px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 4.30: Mặt cắt ngang đập ngăn nước hình thang ABCD, AB = 3 m, cao 3,5 m"
+        >
+          {/* Hình thang ABCD: A(142,46), B(247,46) [3m=105px], D(44,168) [DE=2.8m=98px], C(329,168) [CF=2.33m=82px], h=3.5m=122px */}
+          <polygon
+            points="142,46 247,46 329,168 44,168"
+            fill="#f8fafc"
+            stroke="#0f172a"
+            strokeWidth="2"
+          />
+          {/* Các cạnh cần tính AD, BC, CD (nét liền đỏ) */}
+          <line x1="142" y1="46" x2="44" y2="168" stroke="#dc2626" strokeWidth="2.6" />
+          <line x1="247" y1="46" x2="329" y2="168" stroke="#dc2626" strokeWidth="2.6" />
+          <line x1="44" y1="168" x2="329" y2="168" stroke="#dc2626" strokeWidth="2.6" />
+
+          {/* Đường cao AE và BF */}
+          <line x1="142" y1="46" x2="142" y2="168" stroke="#004d95" strokeWidth="2" />
+          <line x1="247" y1="46" x2="247" y2="168" stroke="#64748b" strokeWidth="1.5" strokeDasharray="4 3" />
+          <polyline points="142,155 155,155 155,168" fill="none" stroke="#334155" strokeWidth="1.5" />
+          <polyline points="234,168 234,155 247,155" fill="none" stroke="#334155" strokeWidth="1.5" />
+
+          {/* Đỉnh */}
+          <text x="132" y="38" fontSize="14" fontWeight="800" fill="#0f172a">
+            A
+          </text>
+          <text x="250" y="38" fontSize="14" fontWeight="800" fill="#0f172a">
+            B
+          </text>
+          <text x="336" y="176" fontSize="14" fontWeight="800" fill="#0f172a">
+            C
+          </text>
+          <text x="27" y="176" fontSize="14" fontWeight="800" fill="#0f172a">
+            D
+          </text>
+          <text x="137" y="185" fontSize="13" fontWeight="700" fill="#475569">
+            E
+          </text>
+          <text x="242" y="185" fontSize="13" fontWeight="700" fill="#475569">
+            F
+          </text>
+
+          {/* Số đo */}
+          <text x="195" y="37" fontSize="13" fontWeight="700" fill="#004d95" textAnchor="middle">
+            3 m
+          </text>
+          <text x="150" y="112" fontSize="13" fontWeight="700" fill="#004d95">
+            3,5 m
+          </text>
+          <text x="76" y="102" fontSize="14" fontWeight="800" fill="#dc2626">
+            ?
+          </text>
+          <text x="296" y="102" fontSize="14" fontWeight="800" fill="#dc2626">
+            ?
+          </text>
+          <text x="195" y="196" fontSize="13.5" fontWeight="800" fill="#dc2626" textAnchor="middle">
+            CD = ?
+          </text>
+        </svg>
+      );
+
+    case "ch4-ltc-4-20-prompt":
+      return (
+        <svg
+          viewBox="0 0 400 195"
+          className="w-full max-w-[380px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 4.31: Tàu ngầm lặn xuống tạo góc 21 độ với mặt biển AB"
+        >
+          {/* Nền bầu trời và nước biển */}
+          <rect x="18" y="18" width="364" height="36" fill="#f0f9ff" rx="6" />
+          <rect x="18" y="54" width="364" height="122" fill="#bae6fd" rx="4" />
+          <line x1="18" y1="54" x2="382" y2="54" stroke="#0284c7" strokeWidth="2.2" />
+
+          {/* Tam giác vuông ABH: A(58,54), B(320,54), H(320,154) */}
+          <line x1="58" y1="54" x2="320" y2="154" stroke="#0f172a" strokeWidth="2.2" />
+          {/* Độ sâu BH cần tính (nét liền đỏ) */}
+          <line x1="320" y1="54" x2="320" y2="154" stroke="#dc2626" strokeWidth="2.8" />
+          <polyline points="306,54 306,68 320,68" fill="none" stroke="#334155" strokeWidth="1.5" />
+
+          {/* Cung góc 21° tại A */}
+          <path d="M 110,54 A 52,52 0 0,1 106.5,72.6" fill="none" stroke="#004d95" strokeWidth="2" />
+          <text x="116" y="74" fontSize="13" fontWeight="700" fill="#004d95">
+            21°
+          </text>
+
+          {/* Biểu tượng tàu ngầm nhỏ tại H */}
+          <ellipse cx="320" cy="154" rx="22" ry="9" fill="#475569" stroke="#1e293b" strokeWidth="1.5" />
+          <rect x="315" y="140" width="9" height="8" rx="2" fill="#475569" />
+
+          {/* Nhãn */}
+          <text x="43" y="47" fontSize="14" fontWeight="800" fill="#0f172a">
+            A
+          </text>
+          <text x="325" y="47" fontSize="14" fontWeight="800" fill="#0f172a">
+            B
+          </text>
+          <text x="348" y="160" fontSize="14" fontWeight="800" fill="#0f172a">
+            H
+          </text>
+          <text x="195" y="44" fontSize="12.5" fontWeight="700" fill="#0369a1" textAnchor="middle">
+            Mặt biển
+          </text>
+          <text x="331" y="108" fontSize="15" fontWeight="800" fill="#dc2626">
+            ?
+          </text>
+        </svg>
+      );
+
     default:
       return null;
   }

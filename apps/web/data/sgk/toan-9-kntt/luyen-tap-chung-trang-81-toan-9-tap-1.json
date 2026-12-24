@@ -31,6 +31,7 @@
       "excerpt": "Một cuốn sách khổ 17 × 24 cm. Gọi α là góc giữa đường chéo và cạnh 17 cm. Tính sin α, cos α (làm tròn đến chữ số thập phân thứ hai) và tính số đo α (làm tròn đến độ).",
       "prompt": "Một cuốn sách khổ $17 \\times 24\\text{ cm}$, tức là chiều rộng $17\\text{ cm}$, chiều dài $24\\text{ cm}$. Gọi $\\alpha$ là góc giữa đường chéo và cạnh $17\\text{ cm}$. Tính $\\sin \\alpha$, $\\cos \\alpha$ (làm tròn đến chữ số thập phân thứ hai) và tính số đo $\\alpha$ (làm tròn đến độ).",
       "hint": "Tính độ dài đường chéo bằng định lí Pythagore: $d = \\sqrt{17^2 + 24^2} = \\sqrt{865}$.",
+      "solutionDiagramId": "ch4-ltc-4-14-sol",
       "solution": [
         "Độ dài đường chéo cuốn sách là $d = \\sqrt{17^2 + 24^2} = \\sqrt{865}\\text{ (cm)}$.",
         "Trong tam giác vuông tạo bởi hai cạnh và đường chéo cuốn sách, cạnh đối của góc $\\alpha$ dài $24\\text{ cm}$, cạnh kề dài $17\\text{ cm}$:",
@@ -46,6 +47,7 @@
       "excerpt": "Cho tam giác ABC có chân đường cao AH nằm giữa B và C. Biết HB = 3 cm, HC = 6 cm, ∠HAC = 60°. Tính độ dài các cạnh và số đo các góc của tam giác ABC.",
       "prompt": "Cho tam giác $ABC$ có chân đường cao $AH$ nằm giữa $B$ và $C$. Biết $HB = 3\\text{ cm}$, $HC = 6\\text{ cm}$, $\\widehat{HAC} = 60^\\circ$. Hãy tính độ dài các cạnh (làm tròn đến cm), số đo các góc của tam giác $ABC$ (làm tròn đến độ).",
       "hint": "Giải tam giác vuông $AHC$ trước để tìm $AH, AC, \\widehat{C}$, sau đó giải tam giác vuông $AHB$ để tìm $AB, \\widehat{B}$.",
+      "solutionDiagramId": "ch4-ltc-4-15-sol",
       "solution": [
         "Ta có $BC = HB + HC = 3 + 6 = 9\\text{ (cm)}$.",
         "Xét $\\triangle AHC$ vuông tại $H$ có $\\widehat{HAC} = 60^\\circ$:",
@@ -64,6 +66,8 @@
       "page": 80,
       "excerpt": "Tìm chiều rộng d của dòng sông trong Hình 4.27 (góc 40°, đoạn dọc bờ 50 m), làm tròn đến m.",
       "prompt": "Tìm chiều rộng $d$ của dòng sông trong Hình 4.27 (làm tròn đến $\\text{m}$), biết góc tạo bởi đường chéo với bờ sông là $40^\\circ$ và hình chiếu dọc bờ dài $50\\text{ m}$.",
+      "diagramId": "ch4-ltc-4-16-prompt",
+      "diagramCaption": "Hình 4.27",
       "hint": "Trong tam giác vuông, dùng $d = 50 \\cdot \\tan 40^\\circ$.",
       "solution": [
         "Áp dụng hệ thức giữa cạnh góc vuông và góc nhọn trong tam giác vuông, ta có:",
@@ -79,6 +83,8 @@
       "page": 80,
       "excerpt": "Tính các số liệu còn thiếu (dấu '?') ở Hình 4.28 (góc làm tròn đến độ, độ dài làm tròn đến chữ số thập phân thứ nhất).",
       "prompt": "Tính các số liệu còn thiếu (dấu “?”) ở Hình 4.28 (với góc làm tròn đến độ, độ dài làm tròn đến chữ số thập phân thứ nhất):\na) Tam giác vuông có góc nhọn $40^\\circ$, cạnh kề bằng $3$, tìm cạnh đối;\nb) Hình chữ nhật có đường chéo bằng $10$, một cạnh bằng $7$, tìm góc đối diện cạnh $7$;\nc) Tam giác vuông có hai cạnh góc vuông bằng $5$ và $7$, tìm góc nhọn đối diện cạnh $7$;\nd) Hai tam giác vuông đồng dạng cùng góc nhọn $35^\\circ$, cạnh huyền lần lượt là $3$ và $3 + 2 = 5$, tìm hai cạnh đối.",
+      "diagramId": "ch4-ltc-4-17-prompt",
+      "diagramCaption": "Hình 4.28",
       "hint": "Xác định đúng cặp cạnh (đối, kề, huyền) để chọn $\\sin$, $\\cos$ hay $\\tan$.",
       "solution": [
         "- **a)** Cạnh đối cần tìm là: $3 \\cdot \\tan 40^\\circ \\approx 2{,}5$.",
@@ -95,6 +101,8 @@
       "page": 80,
       "excerpt": "Tính khoảng cách AB giữa hai điểm ở hai bên hồ nước, biết CA = 90 m, CB = 150 m và ∠ACB = 120°.",
       "prompt": "Một bạn muốn tính khoảng cách giữa hai địa điểm $A, B$ ở hai bên hồ nước. Biết rằng các khoảng cách từ một điểm $C$ đến $A$ và đến $B$ là $CA = 90\\text{ m}$, $CB = 150\\text{ m}$ và $\\widehat{ACB} = 120^\\circ$ (Hình 4.29). Hãy tính $AB$ giúp bạn.",
+      "diagramId": "ch4-ltc-4-18-prompt",
+      "diagramCaption": "Hình 4.29",
       "hint": "Kẻ $AH \\perp BC$ (tại điểm $H$ trên tia đối tia $CB$). Khi đó $\\widehat{ACH} = 60^\\circ$, tính $CH, AH$ rồi áp dụng Pythagore trong $\\triangle AHB$.",
       "solution": [
         "Kẻ $AH \\perp BC$ tại $H$ (như Hình 4.29). Ta có $\\widehat{ACH} = 180^\\circ - 120^\\circ = 60^\\circ$.",
@@ -114,6 +122,8 @@
       "page": 80,
       "excerpt": "Mặt cắt ngang đập ngăn nước hình thang ABCD: mặt trên AB = 3 m, cao 3,5 m, tan D = 1,25, tan C = 1,5. Tính CD, AD, BC (làm tròn đến dm).",
       "prompt": "Mặt cắt ngang của một đập ngăn nước có dạng hình thang $ABCD$ (Hình 4.30). Chiều rộng của mặt trên $AB$ của đập là $3\\text{ m}$. Độ dốc của sườn $AD$, tức là $\\tan D = 1{,}25$. Độ dốc của sườn $BC$, tức là $\\tan C = 1{,}5$. Chiều cao của đập là $3{,}5\\text{ m}$. Hãy tính chiều rộng $CD$ của chân đập, chiều dài của các sườn $AD$ và $BC$ (làm tròn đến $\\text{dm}$).",
+      "diagramId": "ch4-ltc-4-19-prompt",
+      "diagramCaption": "Hình 4.30",
       "hint": "Kẻ hai đường cao $AE, BF \\perp CD$ ($AE = BF = 3{,}5\\text{ m}$, $EF = AB = 3\\text{ m}$). Lưu ý $1\\text{ dm} = 0{,}1\\text{ m}$.",
       "solution": [
         "Kẻ $AE \\perp CD$ và $BF \\perp CD$ ($E, F \\in CD$). Tứ giác $ABFE$ là hình chữ nhật nên $AE = BF = 3{,}5\\text{ m}$ và $EF = AB = 3\\text{ m}$.",
@@ -130,6 +140,8 @@
       "page": 80,
       "excerpt": "Tàu ngầm lặn theo đường thẳng tạo với mặt nước biển góc 21°. a) Đi 200 m ở độ sâu bao nhiêu? b) Với tốc độ 9 km/h, sau bao lâu đạt độ sâu 200 m?",
       "prompt": "Trong một buổi tập trận, một tàu ngầm đang ở trên mặt biển bắt đầu di chuyển theo đường thẳng tạo với mặt nước biển một góc $21^\\circ$ để lặn xuống (Hình 4.31).\na) Khi tàu chuyển động theo hướng đó và đi được $200\\text{ m}$ thì tàu ở độ sâu bao nhiêu so với mặt nước biển (làm tròn đến $\\text{m}$)?\nb) Giả sử tốc độ của tàu là $9\\text{ km/h}$ thì sau bao lâu (tính từ lúc bắt đầu lặn) tàu ở độ sâu $200\\text{ m}$ (tức là cách mặt nước biển $200\\text{ m}$)?",
+      "diagramId": "ch4-ltc-4-20-prompt",
+      "diagramCaption": "Hình 4.31",
       "hint": "Độ sâu là cạnh đối $BH$, quãng đường lặn là cạnh huyền $AH$: $BH = AH \\cdot \\sin 21^\\circ$. Đổi $9\\text{ km/h} = 150\\text{ m/phút}$.",
       "solution": [
         "#### a) Độ sâu khi tàu đi được $\\boldsymbol{200\\text{ m}}$",
