@@ -2415,6 +2415,367 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    /* =====================================================================
+       CHƯƠNG 5 — BÀI 13: MỞ ĐẦU VỀ ĐƯỜNG TRÒN
+    ===================================================================== */
+    case "ch5-b13-vi-tri-diem":
+      return (
+        <svg
+          viewBox="0 0 320 205"
+          className="w-full max-w-[310px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa vị trí tương đối của điểm và đường tròn (O; R)"
+        >
+          {/* Đường tròn (O; R) tâm O(135, 105), R = 70 */}
+          <circle
+            cx="135"
+            cy="105"
+            r="70"
+            fill="#f0f9ff"
+            stroke="#004d95"
+            strokeWidth="2.3"
+          />
+          <circle cx="135" cy="105" r="3.2" fill="#0f172a" />
+          <text x="122" y="121" fontSize="13.5" fontWeight="800" fill="#0f172a">
+            O
+          </text>
+
+          {/* Bán kính R */}
+          <line x1="135" y1="105" x2="184.5" y2="55.5" stroke="#004d95" strokeWidth="1.8" />
+          <text x="150" y="76" fontSize="12.5" fontWeight="700" fontStyle="italic" fill="#004d95">
+            R
+          </text>
+
+          {/* M1 nằm trong (OM1 < R) */}
+          <circle cx="96" cy="86" r="3.5" fill="#059669" />
+          <text x="72" y="81" fontSize="12.5" fontWeight="800" fill="#059669">
+            M₁ (trong)
+          </text>
+
+          {/* M2 nằm trên (OM2 = R) */}
+          <circle cx="184.5" cy="55.5" r="3.8" fill="#004d95" />
+          <text x="192" y="52" fontSize="12.5" fontWeight="800" fill="#004d95">
+            M₂ (trên)
+          </text>
+
+          {/* M3 nằm ngoài (OM3 > R) */}
+          <circle cx="242" cy="128" r="3.8" fill="#dc2626" />
+          <text x="234" y="148" fontSize="12.5" fontWeight="800" fill="#dc2626" textAnchor="middle">
+            M₃ (ngoài)
+          </text>
+        </svg>
+      );
+
+    case "ch5-b13-doi-xung":
+      return (
+        <svg
+          viewBox="0 0 320 205"
+          className="w-full max-w-[310px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa tâm đối xứng O và trục đối xứng d của đường tròn"
+        >
+          {/* Đường tròn (O) tâm O(160, 102), R = 72 */}
+          <circle
+            cx="160"
+            cy="102"
+            r="72"
+            fill="#f8fafc"
+            stroke="#0f172a"
+            strokeWidth="2.2"
+          />
+          {/* Trục đối xứng d đi qua tâm O */}
+          <line x1="48" y1="102" x2="274" y2="102" stroke="#004d95" strokeWidth="2" />
+          <text x="266" y="94" fontSize="13.5" fontWeight="800" fontStyle="italic" fill="#004d95">
+            d
+          </text>
+
+          {/* M(211, 51) [góc -45°], N đối xứng qua O -> (109, 153), P đối xứng qua d -> (211, 153), H(211, 102) */}
+          <line x1="109" y1="153" x2="211" y2="51" stroke="#dc2626" strokeWidth="1.9" />
+          <line x1="211" y1="51" x2="211" y2="153" stroke="#059669" strokeWidth="1.9" />
+          <polyline points="200,102 200,91 211,91" fill="none" stroke="#334155" strokeWidth="1.4" />
+
+          {/* Các điểm */}
+          <circle cx="160" cy="102" r="3.2" fill="#0f172a" />
+          <circle cx="211" cy="51" r="3.5" fill="#0f172a" />
+          <circle cx="109" cy="153" r="3.5" fill="#dc2626" />
+          <circle cx="211" cy="153" r="3.5" fill="#059669" />
+
+          <text x="148" y="96" fontSize="13.5" fontWeight="800" fill="#0f172a">
+            O
+          </text>
+          <text x="218" y="47" fontSize="13.5" fontWeight="800" fill="#0f172a">
+            M
+          </text>
+          <text x="92" y="164" fontSize="13.5" fontWeight="800" fill="#dc2626">
+            N
+          </text>
+          <text x="218" y="164" fontSize="13.5" fontWeight="800" fill="#059669">
+            P
+          </text>
+          <text x="218" y="116" fontSize="12.5" fontWeight="700" fill="#475569">
+            H
+          </text>
+        </svg>
+      );
+
+    case "ch5-b13-5-1-sol":
+      return (
+        <svg
+          viewBox="0 0 320 275"
+          className="w-full max-w-[300px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 5.1: Đường tròn (O; căn 5) và các điểm M(0; 2), N(0; -3), P(2; -1) trên mặt phẳng Oxy"
+        >
+          {/* Gốc O(150, 125), 1 đơn vị = 34px => R = √5 ≈ 2.236 * 34 = 76px */}
+          {/* Lưới ô tọa độ */}
+          {[-3, -2, -1, 1, 2, 3].map((k) => (
+            <g key={k}>
+              <line
+                x1={150 + k * 34}
+                y1="20"
+                x2={150 + k * 34}
+                y2="255"
+                stroke="#e2e8f0"
+                strokeWidth="1"
+              />
+              <line
+                x1="36"
+                y1={125 - k * 34}
+                x2="275"
+                y2={125 - k * 34}
+                stroke="#e2e8f0"
+                strokeWidth="1"
+              />
+            </g>
+          ))}
+
+          {/* Trục Ox và Oy */}
+          <line x1="32" y1="125" x2="282" y2="125" stroke="#334155" strokeWidth="1.6" />
+          <line x1="150" y1="258" x2="150" y2="14" stroke="#334155" strokeWidth="1.6" />
+          <polygon points="282,125 274,121 274,129" fill="#334155" />
+          <polygon points="150,14 146,22 154,22" fill="#334155" />
+          <text x="276" y="117" fontSize="13" fontWeight="700" fontStyle="italic" fill="#334155">
+            x
+          </text>
+          <text x="158" y="23" fontSize="13" fontWeight="700" fontStyle="italic" fill="#334155">
+            y
+          </text>
+          <text x="137" y="140" fontSize="12.5" fontWeight="800" fill="#0f172a">
+            O
+          </text>
+
+          {/* Đường tròn (O; √5) */}
+          <circle
+            cx="150"
+            cy="125"
+            r="76"
+            fill="#e0f2fe"
+            fillOpacity="0.35"
+            stroke="#004d95"
+            strokeWidth="2.2"
+          />
+
+          {/* Đoạn OP = √5 */}
+          <line x1="150" y1="125" x2="218" y2="159" stroke="#004d95" strokeWidth="1.8" />
+          <SvgSqrt x={178} y={139} radicand="5" color="#004d95" fontSize={13} />
+
+          {/* Điểm M(0; 2) -> (150, 57) nằm trong */}
+          <circle cx="150" cy="57" r="4" fill="#059669" />
+          <text x="158" y="61" fontSize="12.5" fontWeight="800" fill="#059669">
+            M(0; 2)
+          </text>
+
+          {/* Điểm P(2; -1) -> (218, 159) nằm trên */}
+          <line x1="218" y1="125" x2="218" y2="159" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 2" />
+          <line x1="150" y1="159" x2="218" y2="159" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 2" />
+          <circle cx="218" cy="159" r="4.2" fill="#004d95" />
+          <text x="225" y="170" fontSize="12.5" fontWeight="800" fill="#004d95">
+            P(2; -1)
+          </text>
+
+          {/* Điểm N(0; -3) -> (150, 227) nằm ngoài */}
+          <circle cx="150" cy="227" r="4.2" fill="#dc2626" />
+          <text x="158" y="232" fontSize="12.5" fontWeight="800" fill="#dc2626">
+            N(0; -3)
+          </text>
+
+          {/* Nhãn số trên trục */}
+          <text x="215" y="119" fontSize="11" fill="#475569">2</text>
+          <text x="135" y="163" fontSize="11" fill="#475569">-1</text>
+        </svg>
+      );
+
+    case "ch5-b13-5-2-sol":
+      return (
+        <svg
+          viewBox="0 0 320 215"
+          className="w-full max-w-[300px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 5.2: Đường tròn tâm O ngoại tiếp tam giác ABC vuông tại A (AB = 3 cm, AC = 4 cm)"
+        >
+          {/* Đường tròn tâm O(160, 110), bán kính R = 80 (tỉ lệ 5cm = 160px => 1cm = 32px)
+              B(80, 110), C(240, 110), A(117.6, 42.2) [AB = 96px = 3cm, AC = 128px = 4cm] */}
+          <circle
+            cx="160"
+            cy="110"
+            r="80"
+            fill="#f0f9ff"
+            fillOpacity="0.4"
+            stroke="#004d95"
+            strokeWidth="2"
+          />
+          <polygon
+            points="117.6,42.2 80,110 240,110"
+            fill="#ffffff"
+            fillOpacity="0.7"
+            stroke="#0f172a"
+            strokeWidth="2.1"
+          />
+          {/* Góc vuông tại A(117.6, 42.2) */}
+          <polyline
+            points="111.7,52.8 122.3,58.7 128.2,48.1"
+            fill="none"
+            stroke="#334155"
+            strokeWidth="1.5"
+          />
+          {/* Bán kính OA = R = ? (nét liền đỏ) */}
+          <line x1="160" y1="110" x2="117.6" y2="42.2" stroke="#dc2626" strokeWidth="2.6" />
+          <circle cx="160" cy="110" r="3.2" fill="#0f172a" />
+
+          {/* Đỉnh */}
+          <text x="110" y="34" fontSize="14" fontWeight="800" fill="#0f172a">
+            A
+          </text>
+          <text x="63" y="115" fontSize="14" fontWeight="800" fill="#0f172a">
+            B
+          </text>
+          <text x="247" y="115" fontSize="14" fontWeight="800" fill="#0f172a">
+            C
+          </text>
+          <text x="156" y="128" fontSize="13.5" fontWeight="800" fill="#0f172a">
+            O
+          </text>
+
+          {/* Số liệu */}
+          <text x="64" y="74" fontSize="12.5" fontWeight="700" fill="#004d95">
+            3 cm
+          </text>
+          <text x="188" y="68" fontSize="12.5" fontWeight="700" fill="#004d95">
+            4 cm
+          </text>
+          <text x="142" y="84" fontSize="13.5" fontWeight="800" fill="#dc2626">
+            R = ?
+          </text>
+        </svg>
+      );
+
+    case "ch5-b13-5-3-sol":
+      return (
+        <svg
+          viewBox="0 0 340 215"
+          className="w-full max-w-[320px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 5.3: Hình chữ nhật ABCD nội tiếp đường tròn (O) đối xứng qua đường thẳng d"
+        >
+          {/* Đường tròn (O) tâm O(170, 108), R = 82 */}
+          <circle cx="170" cy="108" r="82" fill="#f8fafc" stroke="#004d95" strokeWidth="2.1" />
+          {/* Đường thẳng d đi qua tâm O nằm ngang */}
+          <line x1="48" y1="108" x2="294" y2="108" stroke="#0284c7" strokeWidth="1.9" />
+          <text x="286" y="100" fontSize="13.5" fontWeight="800" fontStyle="italic" fill="#0284c7">
+            d
+          </text>
+
+          {/* Hình chữ nhật ABCD: A(104, 59), B(104, 157), C(236, 157), D(236, 59) */}
+          <rect
+            x="104"
+            y="59"
+            width="132"
+            height="98"
+            fill="#e0f2fe"
+            fillOpacity="0.35"
+            stroke="#0f172a"
+            strokeWidth="2.1"
+          />
+          {/* Hai đường chéo AC, BD cắt nhau tại O */}
+          <line x1="104" y1="59" x2="236" y2="157" stroke="#64748b" strokeWidth="1.6" />
+          <line x1="104" y1="157" x2="236" y2="59" stroke="#64748b" strokeWidth="1.6" />
+
+          {/* Ký hiệu vuông góc của d với AB và CD */}
+          <polyline points="104,97 115,97 115,108" fill="none" stroke="#334155" strokeWidth="1.4" />
+          <polyline points="225,108 225,97 236,97" fill="none" stroke="#334155" strokeWidth="1.4" />
+
+          <circle cx="170" cy="108" r="3.2" fill="#0f172a" />
+          <text x="166" y="125" fontSize="13" fontWeight="800" fill="#0f172a">
+            O
+          </text>
+          <text x="88" y="54" fontSize="14" fontWeight="800" fill="#0f172a">
+            A
+          </text>
+          <text x="88" y="170" fontSize="14" fontWeight="800" fill="#0f172a">
+            B
+          </text>
+          <text x="242" y="170" fontSize="14" fontWeight="800" fill="#0f172a">
+            C
+          </text>
+          <text x="242" y="54" fontSize="14" fontWeight="800" fill="#0f172a">
+            D
+          </text>
+        </svg>
+      );
+
+    case "ch5-b13-5-4-sol":
+      return (
+        <svg
+          viewBox="0 0 320 220"
+          className="w-full max-w-[300px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 5.4: Đường tròn tâm E ngoại tiếp hình vuông ABCD cạnh 3 cm"
+        >
+          {/* Đường tròn tâm E(160, 110), R = 82 */}
+          <circle cx="160" cy="110" r="82" fill="#f0f9ff" fillOpacity="0.4" stroke="#004d95" strokeWidth="2.1" />
+          {/* Hình vuông ABCD nội tiếp: cạnh = 82*√2 ≈ 116 => nửa cạnh 58 */}
+          <rect
+            x="102"
+            y="52"
+            width="116"
+            height="116"
+            fill="#ffffff"
+            fillOpacity="0.65"
+            stroke="#0f172a"
+            strokeWidth="2.1"
+          />
+          {/* Hai đường chéo AC, BD */}
+          <line x1="102" y1="52" x2="218" y2="168" stroke="#64748b" strokeWidth="1.6" />
+          <line x1="218" y1="52" x2="102" y2="168" stroke="#64748b" strokeWidth="1.6" />
+          {/* Bán kính EA = R = ? (nét liền đỏ) */}
+          <line x1="160" y1="110" x2="102" y2="52" stroke="#dc2626" strokeWidth="2.6" />
+
+          <circle cx="160" cy="110" r="3.2" fill="#0f172a" />
+          <text x="155" y="127" fontSize="13.5" fontWeight="800" fill="#0f172a">
+            E
+          </text>
+          <text x="86" y="48" fontSize="14" fontWeight="800" fill="#0f172a">
+            A
+          </text>
+          <text x="223" y="48" fontSize="14" fontWeight="800" fill="#0f172a">
+            B
+          </text>
+          <text x="223" y="179" fontSize="14" fontWeight="800" fill="#0f172a">
+            C
+          </text>
+          <text x="86" y="179" fontSize="14" fontWeight="800" fill="#0f172a">
+            D
+          </text>
+
+          <text x="160" y="44" fontSize="12.5" fontWeight="700" fill="#004d95" textAnchor="middle">
+            3 cm
+          </text>
+          <text x="135" y="76" fontSize="13" fontWeight="800" fill="#dc2626">
+            R = ?
+          </text>
+        </svg>
+      );
+
     default:
       return null;
   }

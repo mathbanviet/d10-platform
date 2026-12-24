@@ -20,7 +20,8 @@
         "boxContent": [
           "Cho đường tròn $(O; R)$ và điểm $M$ bất kì:",
           "- $OM = R \\Leftrightarrow$ điểm $M$ **nằm trên** (thuộc) đường tròn $(O; R)$.\n- $OM < R \\Leftrightarrow$ điểm $M$ **nằm trong** đường tròn $(O; R)$.\n- $OM > R \\Leftrightarrow$ điểm $M$ **nằm ngoài** đường tròn $(O; R)$."
-        ]
+        ],
+        "diagramId": "ch5-b13-vi-tri-diem"
       },
       {
         "heading": "2. Tính đối xứng của đường tròn",
@@ -29,7 +30,8 @@
         "boxContent": [
           "- Đường tròn là hình có **tâm đối xứng**; tâm của đường tròn là tâm đối xứng của đường tròn đó.",
           "- Đường tròn là hình có **trục đối xứng**; bất kì đường thẳng nào đi qua tâm cũng là một trục đối xứng của đường tròn."
-        ]
+        ],
+        "diagramId": "ch5-b13-doi-xung"
       }
     ]
   },
@@ -56,6 +58,7 @@
       "excerpt": "Trong mặt phẳng tọa độ Oxy, cho M(0; 2), N(0; -3), P(2; -1). Điểm nào nằm trên, nằm trong, nằm ngoài đường tròn (O; √5)?",
       "prompt": "Trong mặt phẳng tọa độ $Oxy$, cho các điểm $M(0; 2)$, $N(0; -3)$ và $P(2; -1)$. Vẽ hình và cho biết trong các điểm đã cho, điểm nào nằm trên, điểm nào nằm trong, điểm nào nằm ngoài đường tròn $(O; \\sqrt{5})$? Vì sao?",
       "hint": "Tính khoảng cách $OM, ON, OP$ đến gốc tọa độ $O(0; 0)$ rồi so sánh với $R = \\sqrt{5}$.",
+      "solutionDiagramId": "ch5-b13-5-1-sol",
       "solution": [
         "Tính khoảng cách từ các điểm đến tâm $O(0; 0)$ và so sánh với $R = \\sqrt{5}$:",
         "- $OM = \\sqrt{0^2 + 2^2} = 2 = \\sqrt{4} < \\sqrt{5} \\Rightarrow$ điểm **$M(0; 2)$ nằm trong** đường tròn $(O; \\sqrt{5})$.",
@@ -72,6 +75,7 @@
       "excerpt": "Cho tam giác ABC vuông tại A có AB = 3 cm, AC = 4 cm. Chứng minh A, B, C cùng thuộc một đường tròn và tính bán kính đường tròn đó.",
       "prompt": "Cho tam giác $ABC$ vuông tại $A$ có $AB = 3\\text{ cm}$, $AC = 4\\text{ cm}$. Chứng minh rằng các điểm $A, B, C$ thuộc cùng một đường tròn. Tính bán kính của đường tròn đó.",
       "hint": "Gọi $O$ là trung điểm cạnh huyền $BC$; đường trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền.",
+      "solutionDiagramId": "ch5-b13-5-2-sol",
       "solution": [
         "Gọi $O$ là trung điểm của cạnh huyền $BC$. Trong $\\triangle ABC$ vuông tại $A$, đường trung tuyến $OA$ ứng với cạnh huyền bằng nửa cạnh huyền nên:",
         "$$OA = OB = OC = \\dfrac{BC}{2}.$$",
@@ -89,6 +93,7 @@
       "excerpt": "Cho (O), đường thẳng d qua O và điểm A ∈ (O), A ∉ d. B đối xứng A qua d; C, D đối xứng A, B qua O. a) B, C, D có thuộc (O)?; b) Chứng minh ABCD là hình chữ nhật; c) C và D đối xứng qua d.",
       "prompt": "Cho đường tròn $(O)$, đường thẳng $d$ đi qua $O$ và điểm $A$ thuộc $(O)$ nhưng không thuộc $d$. Gọi $B$ là điểm đối xứng với $A$ qua $d$; $C$ và $D$ lần lượt là điểm đối xứng với $A$ và $B$ qua $O$.\na) Ba điểm $B, C$ và $D$ có thuộc $(O)$ không? Vì sao?\nb) Chứng minh tứ giác $ABCD$ là hình chữ nhật.\nc) Chứng minh rằng $C$ và $D$ đối xứng với nhau qua $d$.",
       "hint": "Sử dụng tính đối xứng trục ($d$ qua $O$) và đối xứng tâm ($O$) của đường tròn.",
+      "solutionDiagramId": "ch5-b13-5-3-sol",
       "solution": [
         "#### a) Ba điểm $\\boldsymbol{B, C, D}$ đều thuộc $\\boldsymbol{(O)}$",
         "Vì $d$ đi qua tâm $O$ nên $d$ là một trục đối xứng của $(O)$, mà $A \\in (O)$ nên điểm đối xứng $B$ cũng thuộc $(O)$. Tương tự, vì $O$ là tâm đối xứng của $(O)$ nên $C$ và $D$ (đối xứng với $A$ và $B$ qua $O$) đều thuộc $(O)$.",
@@ -107,6 +112,7 @@
       "excerpt": "Cho hình vuông ABCD có E là giao hai đường chéo. a) Chứng minh có đường tròn qua A, B, C, D, chỉ ra tâm và 2 trục đối xứng; b) Tính bán kính khi cạnh bằng 3 cm.",
       "prompt": "Cho hình vuông $ABCD$ có $E$ là giao điểm của hai đường chéo.\na) Chứng minh rằng có một đường tròn đi qua bốn điểm $A, B, C$ và $D$. Xác định tâm đối xứng và chỉ ra hai trục đối xứng của đường tròn đó.\nb) Tính bán kính của đường tròn ở câu a, biết rằng hình vuông có cạnh bằng $3\\text{ cm}$.",
       "hint": "Hai đường chéo hình vuông bằng nhau và cắt nhau tại trung điểm $E$ của mỗi đường.",
+      "solutionDiagramId": "ch5-b13-5-4-sol",
       "solution": [
         "#### a) Đường tròn đi qua $\\boldsymbol{A, B, C, D}$",
         "Trong hình vuông $ABCD$, hai đường chéo $AC$ và $BD$ bằng nhau và cắt nhau tại trung điểm $E$ của mỗi đường nên $EA = EB = EC = ED$. Do đó bốn điểm $A, B, C, D$ cùng thuộc đường tròn tâm $E$ bán kính $EA$.",
