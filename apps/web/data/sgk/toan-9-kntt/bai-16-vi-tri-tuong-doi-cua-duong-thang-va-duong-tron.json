@@ -19,7 +19,8 @@
         "boxTitle": "Bảng tổng kết",
         "boxContent": [
           "- $d < R \\Leftrightarrow$ đường thẳng và đường tròn **cắt nhau** (có $2$ điểm chung).\n- $d = R \\Leftrightarrow$ đường thẳng và đường tròn **tiếp xúc nhau** (có $1$ điểm chung, đường thẳng gọi là **tiếp tuyến**).\n- $d > R \\Leftrightarrow$ đường thẳng và đường tròn **không giao nhau** (không có điểm chung)."
-        ]
+        ],
+        "diagramId": "ch5-b16-vi-tri-duong-thang"
       },
       {
         "heading": "2. Dấu hiệu nhận biết tiếp tuyến & Tính chất hai tiếp tuyến cắt nhau",
@@ -28,7 +29,8 @@
         "boxContent": [
           "- **Dấu hiệu nhận biết tiếp tuyến:** Nếu một đường thẳng đi qua một điểm nằm trên đường tròn và **vuông góc với bán kính** đi qua điểm đó thì đường thẳng ấy là một tiếp tuyến của đường tròn.",
           "- **Tính chất hai tiếp tuyến cắt nhau tại $M$ ($A, B$ là hai tiếp điểm):**\n  1. $MA = MB$;\n  2. $MO$ là tia phân giác của $\\widehat{AMB}$;\n  3. $OM$ là tia phân giác của $\\widehat{AOB}$."
-        ]
+        ],
+        "diagramId": "ch5-b16-hai-tiep-tuyen"
       }
     ]
   },
@@ -55,6 +57,7 @@
       "excerpt": "Bạn Thanh cắt 4 hình tròn bán kính 4 cm, 6 cm, 7 cm, 8 cm dán tâm trên đường thẳng b (song song và cách a là 6 cm). Hình tròn nào che khuất một phần đường thẳng a?",
       "prompt": "Bạn Thanh cắt $4$ hình tròn bằng giấy có bán kính lần lượt là $4\\text{ cm}$, $6\\text{ cm}$, $7\\text{ cm}$ và $8\\text{ cm}$ để dán trang trí trên một mảnh giấy, trên đó có vẽ trước hai đường thẳng $a$ và $b$. Biết rằng $a$ và $b$ là hai đường thẳng song song với nhau và cách nhau một khoảng $6\\text{ cm}$. Hỏi nếu bạn Thanh dán sao cho tâm của cả $4$ hình tròn đều nằm trên đường thẳng $b$ thì hình tròn nào sẽ che khuất một phần của đường thẳng $a$, hình tròn nào sẽ không che khuất một phần của đường thẳng $a$?",
       "hint": "Khoảng cách từ tâm hình tròn đến đường thẳng $a$ là $d = 6\\text{ cm}$. So sánh $d$ với bán kính $R$ của từng hình tròn.",
+      "solutionDiagramId": "ch5-b16-5-20-sol",
       "solution": [
         "Khoảng cách từ tâm của mỗi hình tròn (nằm trên $b$) đến đường thẳng $a$ đều bằng $d = 6\\text{ cm}$.",
         "- Hình tròn bán kính $R = 4\\text{ cm} < d$: đường tròn và đường thẳng $a$ không giao nhau → **không che khuất** đường thẳng $a$.",
@@ -71,6 +74,7 @@
       "excerpt": "Cho đường tròn (O) đi qua ba đỉnh A, B, C của một tam giác cân tại A. Chứng minh đường thẳng đi qua A và song song với BC là một tiếp tuyến của (O).",
       "prompt": "Cho đường tròn $(O)$ đi qua ba đỉnh $A, B$ và $C$ của một tam giác cân tại $A$. Chứng minh rằng đường thẳng đi qua $A$ và song song với $BC$ là một tiếp tuyến của $(O)$.",
       "hint": "Chứng minh $OA$ là đường trung trực của $BC$ (nên $OA \\perp BC$), từ đó đường thẳng $d$ qua $A$ và song song $BC$ sẽ vuông góc với bán kính $OA$ tại $A$.",
+      "solutionDiagramId": "ch5-b16-5-21-sol",
       "solution": [
         "Gọi $d$ là đường thẳng đi qua $A$ và song song với $BC$.",
         "Vì $\\triangle ABC$ cân tại $A$ nên $AB = AC$. Mặt khác $OB = OC$ (cùng là bán kính của $(O)$). Do đó $OA$ là đường trung trực của đoạn thẳng $BC$, suy ra $OA \\perp BC$.",
@@ -87,6 +91,7 @@
       "excerpt": "Cho góc xOy với tia phân giác Ot, A ∈ Ox, B ∈ Oy sao cho OA = OB. Đường thẳng qua A vuông góc Ox cắt Ot tại M. Chứng minh OA và OB là hai tiếp tuyến của (M; MA).",
       "prompt": "Cho góc $xOy$ với tia phân giác $Ot$ và điểm $A$ trên cạnh $Ox$, điểm $B$ trên cạnh $Oy$ sao cho $OA = OB$. Đường thẳng qua $A$ và vuông góc với $Ox$ cắt $Ot$ tại $M$. Chứng minh rằng $OA$ và $OB$ là hai tiếp tuyến cắt nhau của đường tròn $(M; MA)$.",
       "hint": "Chứng minh $\\triangle OAM = \\triangle OBM$ (c.g.c) để suy ra $MB = MA$ và $\\widehat{OBM} = \\widehat{OAM} = 90^\\circ$.",
+      "solutionDiagramId": "ch5-b16-5-22-sol",
       "solution": [
         "Xét $\\triangle OAM$ và $\\triangle OBM$ có: $OA = OB$ (giả thiết), $\\widehat{AOM} = \\widehat{BOM}$ ($Ot$ là tia phân giác), $OM$ chung.",
         "Suy ra $\\triangle OAM = \\triangle OBM$ (c.g.c), do đó $MB = MA$ và $\\widehat{OBM} = \\widehat{OAM} = 90^\\circ$.",
@@ -103,6 +108,7 @@
       "excerpt": "Cho SA, SB là hai tiếp tuyến của (O), M thuộc cung nhỏ AB. Tiếp tuyến tại M cắt SA, SB tại E, F. a) Chu vi ΔSEF bằng SA + SB; b) Nếu M là giao SO với (O) thì SE = SF.",
       "prompt": "Cho $SA$ và $SB$ là hai tiếp tuyến cắt nhau của đường tròn $(O)$ ($A$ và $B$ là hai tiếp điểm). Gọi $M$ là một điểm tuỳ ý trên cung nhỏ $AB$. Tiếp tuyến của $(O)$ tại $M$ cắt $SA$ tại $E$ và cắt $SB$ tại $F$.\na) Chứng minh rằng chu vi của tam giác $SEF$ bằng $SA + SB$.\nb) Giả sử $M$ là giao điểm của đoạn $SO$ với đường tròn $(O)$. Chứng minh rằng $SE = SF$.",
       "hint": "Dùng tính chất hai tiếp tuyến cắt nhau: $EM = EA$ và $FM = FB$. Câu b dùng $SO$ là tia phân giác $\\widehat{ASB}$ và $EF \\perp OM$ (tức $EF \\perp SM$).",
+      "solutionDiagramId": "ch5-b16-5-23-sol",
       "solution": [
         "#### a) Chứng minh chu vi $\\boldsymbol{\\triangle SEF}$ bằng $\\boldsymbol{SA + SB}$",
         "Theo tính chất hai tiếp tuyến cắt nhau, ta có $EM = EA$ và $FM = FB$.",
