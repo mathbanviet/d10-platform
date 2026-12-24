@@ -2116,6 +2116,305 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    /* =====================================================================
+       CHƯƠNG 4 — BÀI TẬP CUỐI CHƯƠNG 4 (HÌNH 4.32 – HÌNH 4.38)
+    ===================================================================== */
+    case "ch4-end-4-21-prompt":
+      return (
+        <svg
+          viewBox="0 0 320 175"
+          className="w-full max-w-[300px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 4.32: Tam giác vuông có cạnh 3, 4, 5 và góc nhọn alpha"
+        >
+          {/* Tỉ lệ 3:4:5 chuẩn: A(45,140), B(275,140) [5=230px], C(127.8,29.6) [AC=138=3, BC=184=4] */}
+          <polygon
+            points="45,140 275,140 127.8,29.6"
+            fill="#f8fafc"
+            stroke="#0f172a"
+            strokeWidth="2.2"
+          />
+          {/* Góc vuông tại C(127.8, 29.6) */}
+          <polyline
+            points="120.6,39.2 130.2,46.4 137.4,36.8"
+            fill="none"
+            stroke="#334155"
+            strokeWidth="1.5"
+          />
+          {/* Cung góc alpha tại đỉnh trái */}
+          <path
+            d="M 80,140 A 35,35 0 0,0 66,112"
+            fill="none"
+            stroke="#0284c7"
+            strokeWidth="2"
+          />
+          <text x="85" y="131" fontSize="14" fontWeight="700" fontStyle="italic" fill="#0284c7">
+            α
+          </text>
+          <text x="72" y="78" fontSize="13.5" fontWeight="700" fill="#004d95">
+            3
+          </text>
+          <text x="210" y="76" fontSize="13.5" fontWeight="700" fill="#004d95">
+            4
+          </text>
+          <text x="160" y="160" fontSize="13.5" fontWeight="700" fill="#004d95" textAnchor="middle">
+            5
+          </text>
+        </svg>
+      );
+
+    case "ch4-end-4-22-prompt":
+      return (
+        <svg
+          viewBox="0 0 300 175"
+          className="w-full max-w-[280px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 4.33: Tam giác MNP vuông tại M"
+        >
+          <polygon
+            points="60,140 250,140 60,38"
+            fill="#f8fafc"
+            stroke="#0f172a"
+            strokeWidth="2.2"
+          />
+          <polyline
+            points="60,126 74,126 74,140"
+            fill="none"
+            stroke="#334155"
+            strokeWidth="1.5"
+          />
+          <text x="44" y="153" fontSize="14.5" fontWeight="800" fill="#0f172a">
+            M
+          </text>
+          <text x="46" y="32" fontSize="14.5" fontWeight="800" fill="#0f172a">
+            N
+          </text>
+          <text x="256" y="153" fontSize="14.5" fontWeight="800" fill="#0f172a">
+            P
+          </text>
+        </svg>
+      );
+
+    case "ch4-end-4-23-prompt":
+      return (
+        <svg
+          viewBox="0 0 300 175"
+          className="w-full max-w-[280px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 4.34: Tam giác ABC vuông tại A"
+        >
+          <polygon
+            points="50,140 245,140 245,38"
+            fill="#f8fafc"
+            stroke="#0f172a"
+            strokeWidth="2.2"
+          />
+          <polyline
+            points="231,140 231,126 245,126"
+            fill="none"
+            stroke="#334155"
+            strokeWidth="1.5"
+          />
+          <text x="36" y="153" fontSize="14.5" fontWeight="800" fill="#0f172a">
+            B
+          </text>
+          <text x="251" y="153" fontSize="14.5" fontWeight="800" fill="#0f172a">
+            A
+          </text>
+          <text x="241" y="30" fontSize="14.5" fontWeight="800" fill="#0f172a">
+            C
+          </text>
+        </svg>
+      );
+
+    case "ch4-end-4-27-prompt":
+      return (
+        <svg
+          viewBox="0 0 360 190"
+          className="w-full max-w-[340px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 4.35: Mặt cắt túp lều hình tam giác cân cao 1,8 m, đáy rộng 4,4 m, góc alpha"
+        >
+          {/* Tam giác cân: Đỉnh (180,35), trái (48,150), phải (312,150) */}
+          <polygon
+            points="180,35 48,150 312,150"
+            fill="#dbeafe"
+            fillOpacity="0.65"
+            stroke="#0f172a"
+            strokeWidth="2.2"
+          />
+          {/* Đường cao 1,8 m */}
+          <line x1="180" y1="35" x2="180" y2="150" stroke="#004d95" strokeWidth="2" strokeDasharray="5 3" />
+          <polyline points="180,137 193,137 193,150" fill="none" stroke="#334155" strokeWidth="1.5" />
+
+          {/* Cung góc alpha cần tìm (nét liền đỏ) */}
+          <path d="M 272,150 A 40,40 0 0,1 281.8,123.7" fill="none" stroke="#dc2626" strokeWidth="2.3" />
+          <text x="245" y="143" fontSize="14" fontWeight="800" fill="#dc2626">
+            α = ?
+          </text>
+
+          {/* Số đo */}
+          <text x="188" y="98" fontSize="13" fontWeight="700" fill="#004d95">
+            1,8 m
+          </text>
+          <line x1="48" y1="168" x2="312" y2="168" stroke="#475569" strokeWidth="1.3" />
+          <line x1="48" y1="163" x2="48" y2="173" stroke="#475569" strokeWidth="1.3" />
+          <line x1="312" y1="163" x2="312" y2="173" stroke="#475569" strokeWidth="1.3" />
+          <text x="180" y="185" fontSize="13.5" fontWeight="700" fill="#004d95" textAnchor="middle">
+            4,4 m
+          </text>
+        </svg>
+      );
+
+    case "ch4-end-4-28-prompt":
+      return (
+        <svg
+          viewBox="0 0 400 190"
+          className="w-full max-w-[380px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 4.36: Cây bị gãy tạo với mặt đất góc 20 độ, chắn ngang lối đi 5 m"
+        >
+          {/* Mặt đất */}
+          <line x1="25" y1="150" x2="375" y2="150" stroke="#78350f" strokeWidth="3" />
+          {/* Tán lá xanh dọc đoạn thân gãy */}
+          <ellipse
+            cx="195"
+            cy="104"
+            rx="82"
+            ry="20"
+            fill="#86efac"
+            fillOpacity="0.6"
+            stroke="#15803d"
+            strokeWidth="1.2"
+            transform="rotate(-20 195 104)"
+          />
+          {/* Tam giác vuông: Ngọn chạm đất A(62,150), gốc cây B(325,150) [5m=263px], điểm gãy C(325,54.3) [5·tan20°≈95.7px] */}
+          {/* Thân cây đứng BC và thân gãy AC cần tính tổng chiều cao (nét liền đỏ) */}
+          <line x1="325" y1="150" x2="325" y2="54.3" stroke="#dc2626" strokeWidth="3.2" />
+          <line x1="62" y1="150" x2="325" y2="54.3" stroke="#dc2626" strokeWidth="3.2" />
+          <line x1="62" y1="150" x2="325" y2="150" stroke="#004d95" strokeWidth="2.2" />
+          <polyline points="312,150 312,137 325,137" fill="none" stroke="#334155" strokeWidth="1.5" />
+
+          {/* Cung góc 20° tại ngọn chạm đất */}
+          <path d="M 118,150 A 56,56 0 0,0 114.6,130.8" fill="none" stroke="#0284c7" strokeWidth="2" />
+          <text x="124" y="142" fontSize="13" fontWeight="700" fill="#0284c7">
+            20°
+          </text>
+
+          {/* Nhãn */}
+          <text x="336" y="106" fontSize="15" fontWeight="800" fill="#dc2626">
+            ?
+          </text>
+          <text x="190" y="84" fontSize="15" fontWeight="800" fill="#dc2626">
+            ?
+          </text>
+          <text x="193" y="172" fontSize="13.5" fontWeight="700" fill="#004d95" textAnchor="middle">
+            5 m
+          </text>
+        </svg>
+      );
+
+    case "ch4-end-4-29-prompt":
+      return (
+        <svg
+          viewBox="0 0 280 190"
+          className="w-full max-w-[260px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 4.37: Tam giác ABC vuông tại A, góc B bằng alpha"
+        >
+          <polygon
+            points="58,155 215,155 215,32"
+            fill="#f8fafc"
+            stroke="#0f172a"
+            strokeWidth="2.2"
+          />
+          <polyline
+            points="201,155 201,141 215,141"
+            fill="none"
+            stroke="#334155"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M 92,155 A 34,34 0 0,0 84.8,134"
+            fill="none"
+            stroke="#0284c7"
+            strokeWidth="2"
+          />
+          <text x="98" y="147" fontSize="14" fontWeight="700" fontStyle="italic" fill="#0284c7">
+            α
+          </text>
+          <text x="42" y="166" fontSize="14.5" fontWeight="800" fill="#0f172a">
+            B
+          </text>
+          <text x="222" y="166" fontSize="14.5" fontWeight="800" fill="#0f172a">
+            A
+          </text>
+          <text x="210" y="25" fontSize="14.5" fontWeight="800" fill="#0f172a">
+            C
+          </text>
+        </svg>
+      );
+
+    case "ch4-end-4-30-prompt":
+      return (
+        <svg
+          viewBox="0 0 380 220"
+          className="w-full max-w-[360px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 4.38: Mô hình Eratosthenes ước lượng chu vi Trái Đất từ Syene và Alexandria"
+        >
+          {/* Trái Đất tâm O(135, 130), bán kính R = 74 */}
+          <circle cx="135" cy="130" r="74" fill="#38bdf8" fillOpacity="0.28" stroke="#0284c7" strokeWidth="2.2" />
+          {/* Mặt Trời góc phải trên */}
+          <circle cx="332" cy="36" r="18" fill="#fbbf24" stroke="#f59e0b" strokeWidth="2" />
+
+          {/* Điểm S (Syene) trên đường tròn hướng về Mặt Trời: góc -30° => S(199.1, 93) */}
+          {/* Điểm A (Alexandria) trên đường tròn: góc -58° => A(174.2, 67.2), đỉnh tháp H(190.1, 41.8) */}
+          {/* Tia nắng 1 chiếu thẳng xuống đáy giếng tại S (đi qua tâm O) */}
+          <line x1="135" y1="130" x2="314" y2="44" stroke="#f59e0b" strokeWidth="2" />
+          {/* Tia nắng 2 song song đi qua đỉnh tháp H xuống bóng B trên tiếp tuyến tại A */}
+          <line x1="158" y1="57" x2="314" y2="22" stroke="#f59e0b" strokeWidth="2" />
+
+          {/* Bán kính OA kéo dài thành tháp AH */}
+          <line x1="135" y1="130" x2="190.1" y2="41.8" stroke="#0f172a" strokeWidth="2" />
+          {/* Tháp AH nổi bật màu đỏ */}
+          <line x1="174.2" y1="67.2" x2="190.1" y2="41.8" stroke="#dc2626" strokeWidth="3.2" />
+          {/* Bóng AB trên mặt đất */}
+          <line x1="174.2" y1="67.2" x2="158" y2="57" stroke="#004d95" strokeWidth="2.6" />
+
+          {/* Cung AS = 800 km màu đỏ */}
+          <path d="M 174.2,67.2 A 74,74 0 0,1 199.1,93" fill="none" stroke="#dc2626" strokeWidth="3" />
+
+          {/* Cung góc bằng nhau tại O và H */}
+          <path d="M 150,106 A 28,28 0 0,1 160.2,117.8" fill="none" stroke="#dc2626" strokeWidth="2" />
+
+          {/* Các điểm */}
+          <circle cx="135" cy="130" r="3" fill="#0f172a" />
+          <circle cx="199.1" cy="93" r="3" fill="#0f172a" />
+          <circle cx="174.2" cy="67.2" r="3" fill="#0f172a" />
+          <circle cx="190.1" cy="41.8" r="2.8" fill="#dc2626" />
+
+          <text x="120" y="146" fontSize="13.5" fontWeight="800" fill="#0f172a">
+            O
+          </text>
+          <text x="206" y="102" fontSize="13.5" fontWeight="800" fill="#0f172a">
+            S
+          </text>
+          <text x="179" y="75" fontSize="13" fontWeight="800" fill="#0f172a">
+            A
+          </text>
+          <text x="145" y="54" fontSize="13" fontWeight="800" fill="#004d95">
+            B
+          </text>
+          <text x="192" y="34" fontSize="13.5" fontWeight="800" fill="#dc2626">
+            H
+          </text>
+          <text x="202" y="72" fontSize="11.5" fontWeight="700" fill="#dc2626">
+            800 km
+          </text>
+        </svg>
+      );
+
     default:
       return null;
   }

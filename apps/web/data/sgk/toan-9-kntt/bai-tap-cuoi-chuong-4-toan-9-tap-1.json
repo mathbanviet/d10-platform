@@ -41,6 +41,8 @@
       "page": 81,
       "excerpt": "Trong Hình 4.32 (tam giác vuông có cạnh kề 3, cạnh đối 4, cạnh huyền 5), cos α bằng: A. 5/3 — B. 3/4 — C. 3/5 — D. 4/5.",
       "prompt": "Trong Hình 4.32 (tam giác vuông có cạnh huyền $5$, cạnh kề góc $\\alpha$ là $3$, cạnh đối góc $\\alpha$ là $4$), $\\cos \\alpha$ bằng:\n\nA. $\\dfrac{5}{3}$.\nB. $\\dfrac{3}{4}$.\nC. $\\dfrac{3}{5}$.\nD. $\\dfrac{4}{5}$.",
+      "diagramId": "ch4-end-4-21-prompt",
+      "diagramCaption": "Hình 4.32",
       "hint": "$\\cos \\alpha = \\dfrac{\\text{cạnh kề}}{\\text{cạnh huyền}}$.",
       "solution": [
         "Ta có $\\cos \\alpha = \\dfrac{\\text{cạnh kề}}{\\text{cạnh huyền}} = \\dfrac{3}{5}$. **Chọn đáp án C.**"
@@ -54,6 +56,8 @@
       "page": 81,
       "excerpt": "Trong tam giác MNP vuông tại M (Hình 4.33), sin ∠MNP bằng: A. PN/NM — B. MP/PN — C. MN/PN — D. MN/MP.",
       "prompt": "Trong tam giác $MNP$ vuông tại $M$ (Hình 4.33), $\\sin \\widehat{MNP}$ bằng:\n\nA. $\\dfrac{PN}{NM}$.\nB. $\\dfrac{MP}{PN}$.\nC. $\\dfrac{MN}{PN}$.\nD. $\\dfrac{MN}{MP}$.",
+      "diagramId": "ch4-end-4-22-prompt",
+      "diagramCaption": "Hình 4.33",
       "hint": "Cạnh đối của $\\widehat{MNP}$ là $MP$, cạnh huyền là $PN$.",
       "solution": [
         "Trong $\\triangle MNP$ vuông tại $M$, ta có $\\sin \\widehat{MNP} = \\dfrac{MP}{PN}$. **Chọn đáp án B.**"
@@ -67,6 +71,8 @@
       "page": 81,
       "excerpt": "Trong tam giác ABC vuông tại A (Hình 4.34), tan B bằng: A. AB/AC — B. AC/AB — C. AB/BC — D. BC/AC.",
       "prompt": "Trong tam giác $ABC$ vuông tại $A$ (Hình 4.34), $\\tan B$ bằng:\n\nA. $\\dfrac{AB}{AC}$.\nB. $\\dfrac{AC}{AB}$.\nC. $\\dfrac{AB}{BC}$.\nD. $\\dfrac{BC}{AC}$.",
+      "diagramId": "ch4-end-4-23-prompt",
+      "diagramCaption": "Hình 4.34",
       "hint": "$\\tan B = \\dfrac{\\text{cạnh đối}}{\\text{cạnh kề}}$.",
       "solution": [
         "Trong $\\triangle ABC$ vuông tại $A$, ta có $\\tan B = \\dfrac{AC}{AB}$. **Chọn đáp án B.**"
@@ -122,6 +128,8 @@
       "page": 81,
       "excerpt": "Hình 4.35 là mô hình túp lều cân cao 1,8 m, đáy rộng 4,4 m. Tìm góc α giữa cạnh mái lều và mặt đất (làm tròn đến phút).",
       "prompt": "Hình 4.35 là mô hình của một túp lều có mặt cắt dạng tam giác cân với chiều cao $1{,}8\\text{ m}$ và cạnh đáy $4{,}4\\text{ m}$. Tìm góc $\\alpha$ giữa cạnh mái lều và mặt đất (làm tròn kết quả đến phút).",
+      "diagramId": "ch4-end-4-27-prompt",
+      "diagramCaption": "Hình 4.35",
       "hint": "Đường cao của tam giác cân chia cạnh đáy thành hai phần bằng nhau, mỗi phần dài $\\dfrac{4{,}4}{2} = 2{,}2\\text{ m}$.",
       "solution": [
         "Đường cao của tam giác cân đồng thời là đường trung tuyến nên chia cạnh đáy thành hai đoạn bằng nhau, mỗi đoạn dài $\\dfrac{4{,}4}{2} = 2{,}2\\text{ (m)}$.",
@@ -138,6 +146,8 @@
       "page": 82,
       "excerpt": "Một cây cao bị gãy đổ xuống mặt đất tạo thành tam giác vuông, góc với mặt đất 20° và chắn ngang lối đi 5 m. Hỏi trước khi gãy cây cao khoảng bao nhiêu mét?",
       "prompt": "Một cây cao bị gãy, ngọn cây đổ xuống mặt đất. Ba điểm: gốc cây, điểm gãy, ngọn cây tạo thành một tam giác vuông. Đoạn cây gãy tạo với mặt đất góc $20^\\circ$ và chắn ngang lối đi một đoạn $5\\text{ m}$ (Hình 4.36). Hỏi trước khi bị gãy, cây cao khoảng bao nhiêu mét (làm tròn kết quả đến hàng phần mười)?",
+      "diagramId": "ch4-end-4-28-prompt",
+      "diagramCaption": "Hình 4.36",
       "hint": "Chiều cao ban đầu của cây bằng tổng độ dài phần thân còn đứng ($5 \\cdot \\tan 20^\\circ$) và phần thân bị gãy ($\\dfrac{5}{\\cos 20^\\circ}$).",
       "solution": [
         "Xét tam giác vuông tạo bởi gốc cây, điểm gãy và ngọn cây:",
@@ -155,6 +165,8 @@
       "page": 82,
       "excerpt": "Cho tam giác ABC vuông tại A, góc B = α. a) Viết sin α, cos α; b) Dùng định lí Pythagore chứng minh sin²α + cos²α = 1.",
       "prompt": "Cho tam giác $ABC$ vuông tại $A$, có $\\widehat{B} = \\alpha$ (Hình 4.37).\na) Hãy viết các tỉ số lượng giác $\\sin \\alpha$, $\\cos \\alpha$.\nb) Sử dụng định lí Pythagore, chứng minh rằng $\\sin^2 \\alpha + \\cos^2 \\alpha = 1$.",
+      "diagramId": "ch4-end-4-29-prompt",
+      "diagramCaption": "Hình 4.37",
       "hint": "Thay $\\sin \\alpha = \\dfrac{AC}{BC}$ và $\\cos \\alpha = \\dfrac{AB}{BC}$ vào $\\sin^2 \\alpha + \\cos^2 \\alpha$ rồi dùng $AB^2 + AC^2 = BC^2$.",
       "solution": [
         "#### a) Các tỉ số lượng giác $\\boldsymbol{\\sin \\alpha,\\, \\cos \\alpha}$",
@@ -172,6 +184,8 @@
       "page": 82,
       "excerpt": "Đố vui Eratosthenes tính chu vi Trái Đất: Alexandria cách Syene 800 km, tháp cao 25 m có bóng dài 3,1 m vào trưa Hạ chí...",
       "prompt": "**Đố vui — Chu vi Trái Đất bằng bao nhiêu?** Vào trưa ngày Hạ chí (21/6), tại thành phố Syene tia nắng chiếu thẳng đứng xuống đáy giếng; còn tại Alexandria cách Syene $800\\text{ km}$, một tháp cao $25\\text{ m}$ có bóng trên mặt đất dài $3{,}1\\text{ m}$ (Hình 4.38). Từ hai quan sát trên, hãy ước lượng chu vi Trái Đất.",
+      "diagramId": "ch4-end-4-30-prompt",
+      "diagramCaption": "Hình 4.38",
       "hint": "Tính góc $\\widehat{AHB}$ tạo bởi tia nắng và tháp nhờ $\\tan \\widehat{AHB} = \\dfrac{3{,}1}{25}$; vì các tia nắng song song nên góc ở tâm $\\widehat{AOS} = \\widehat{AHB}$.",
       "solution": [
         "Xét $\\triangle AHB$ vuông tại $A$ (tháp $AH = 25\\text{ m}$ vuông góc mặt đất, bóng $AB = 3{,}1\\text{ m}$):",
