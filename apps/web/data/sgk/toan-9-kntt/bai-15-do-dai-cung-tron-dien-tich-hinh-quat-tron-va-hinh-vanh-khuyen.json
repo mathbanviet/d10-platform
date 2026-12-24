@@ -21,7 +21,8 @@
           "- Chu vi đường tròn bán kính $R$: $C = 2\\pi R$.",
           "- Độ dài $l$ của cung có số đo $n^\\circ$ trên đường tròn bán kính $R$ là:",
           "$$l = \\dfrac{n}{180}\\pi R.$$"
-        ]
+        ],
+        "diagramId": "ch5-b15-do-dai-cung"
       },
       {
         "heading": "2. Diện tích hình quạt tròn và hình vành khuyên",
@@ -32,7 +33,8 @@
           "$$S_{\\text{quạt}} = \\dfrac{n}{360}\\pi R^2 = \\dfrac{l \\cdot R}{2}.$$",
           "- **Diện tích hình vành khuyên** nằm giữa hai đường tròn đồng tâm bán kính $R$ và $r$ ($R > r$):",
           "$$S_{\\text{vành khuyên}} = \\pi(R^2 - r^2).$$"
-        ]
+        ],
+        "diagramId": "ch5-b15-quat-vanh-khuyen"
       }
     ]
   },
@@ -59,6 +61,7 @@
       "excerpt": "Cho đường tròn (O; 4 cm) và ba điểm A, B, C sao cho ΔABC cân tại A, sđ cung nhỏ BC = 70°. a) Giải thích hai cung nhỏ AB, AC bằng nhau; b) Tính độ dài các cung BC, AB, AC.",
       "prompt": "Cho đường tròn $(O; 4\\text{ cm})$ và ba điểm $A, B, C$ trên đường tròn đó sao cho tam giác $ABC$ cân tại đỉnh $A$ và số đo của cung nhỏ $BC$ bằng $70^\\circ$.\na) Giải thích tại sao hai cung nhỏ $AB$ và $AC$ bằng nhau.\nb) Tính độ dài của các cung $BC$, $AB$ và $AC$ (làm tròn kết quả đến hàng phần mười).",
       "hint": "Chứng minh $\\triangle OAB = \\triangle OAC$ (c.c.c) để suy ra $\\widehat{AOB} = \\widehat{AOC}$. Câu b xét hai vị trí của điểm $A$ (trên cung lớn $BC$ và trên cung nhỏ $BC$).",
+      "solutionDiagramId": "ch5-b15-5-9-sol",
       "solution": [
         "#### a) Giải thích hai cung nhỏ $\\boldsymbol{AB}$ và $\\boldsymbol{AC}$ bằng nhau",
         "Xét $\\triangle OAB$ và $\\triangle OAC$ có: $OA$ chung, $OB = OC = 4\\text{ cm}$, $AB = AC$ (vì $\\triangle ABC$ cân tại $A$).",
@@ -80,6 +83,7 @@
       "excerpt": "Tính diện tích của hình quạt tròn bán kính 4 cm, ứng với cung 36°.",
       "prompt": "Tính diện tích của hình quạt tròn bán kính $4\\text{ cm}$, ứng với cung $36^\\circ$.",
       "hint": "Áp dụng công thức $S = \\dfrac{n}{360}\\pi R^2$.",
+      "solutionDiagramId": "ch5-b15-5-10-sol",
       "solution": [
         "Diện tích hình quạt tròn cần tìm là:",
         "$$S = \\dfrac{36}{360}\\pi \\cdot 4^2 = \\dfrac{16\\pi}{10} = 1{,}6\\pi \\approx 5{,}03\\text{ (cm}^2\\text{)}.$$"
@@ -94,6 +98,7 @@
       "excerpt": "Tính diện tích hình vành khuyên nằm giữa hai đường tròn đồng tâm có bán kính là 6 cm và 4 cm.",
       "prompt": "Tính diện tích hình vành khuyên nằm giữa hai đường tròn đồng tâm có bán kính là $6\\text{ cm}$ và $4\\text{ cm}$.",
       "hint": "Dùng công thức $S = \\pi(R^2 - r^2)$.",
+      "solutionDiagramId": "ch5-b15-5-11-sol",
       "solution": [
         "Diện tích hình vành khuyên là:",
         "$$S = \\pi(6^2 - 4^2) = \\pi(36 - 16) = 20\\pi \\approx 62{,}83\\text{ (cm}^2\\text{)}.$$"
@@ -107,6 +112,8 @@
       "page": 95,
       "excerpt": "So sánh diện tích miếng bánh pizza: chiếc thứ nhất đường kính 16 cm cắt 6 miếng đều; chiếc thứ hai đường kính 18 cm cắt 8 miếng đều.",
       "prompt": "Có hai chiếc bánh pizza hình tròn (Hình 5.18). Chiếc bánh thứ nhất có đường kính $16\\text{ cm}$ được cắt thành $6$ miếng đều nhau có dạng hình quạt tròn. Chiếc bánh thứ hai có đường kính $18\\text{ cm}$ được cắt thành $8$ miếng đều nhau có dạng hình quạt tròn. Hãy so sánh diện tích bề mặt của hai miếng bánh cắt ra từ chiếc bánh thứ nhất và thứ hai.",
+      "diagramId": "ch5-b15-5-12-prompt",
+      "diagramCaption": "Hình 5.18",
       "hint": "Tính bán kính $R_1 = 8\\text{ cm}$, $R_2 = 9\\text{ cm}$ rồi chia diện tích mỗi hình tròn cho số miếng tương ứng.",
       "solution": [
         "- Chiếc bánh thứ nhất có bán kính $R_1 = 8\\text{ cm}$, diện tích mỗi miếng là: $S_1 = \\dfrac{\\pi \\cdot 8^2}{6} = \\dfrac{32}{3}\\pi = \\dfrac{256}{24}\\pi\\text{ (cm}^2\\text{)}$.",
@@ -122,6 +129,8 @@
       "page": 95,
       "excerpt": "Chiếc quạt giấy khi xòe ra dạng nửa hình tròn bán kính 2,2 dm; khi gấp lại phần giấy dài 1,6 dm. Tính diện tích phần giấy (làm tròn đến hàng phần trăm của dm²).",
       "prompt": "Một chiếc quạt giấy khi xòe ra có dạng nửa hình tròn bán kính $2{,}2\\text{ dm}$ như Hình 5.19. Tính diện tích phần giấy của chiếc quạt, biết rằng khi gấp lại, phần giấy có chiều dài khoảng $1{,}6\\text{ dm}$ (làm tròn kết quả đến hàng phần trăm của $\\text{dm}^2$).",
+      "diagramId": "ch5-b15-5-13-prompt",
+      "diagramCaption": "Hình 5.19",
       "hint": "Phần giấy có dạng nửa hình vành khuyên với bán kính ngoài $R = 2{,}2\\text{ dm}$ và bán kính trong $r = 2{,}2 - 1{,}6 = 0{,}6\\text{ dm}$.",
       "solution": [
         "Bán kính vòng ngoài là $R = 2{,}2\\text{ dm}$; bán kính vòng trong (phần nan quạt không dán giấy) là $r = 2{,}2 - 1{,}6 = 0{,}6\\text{ (dm)}$.",

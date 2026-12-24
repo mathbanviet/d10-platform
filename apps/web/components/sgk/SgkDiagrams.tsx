@@ -3053,6 +3053,312 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    /* =====================================================================
+       CHƯƠNG 5 — BÀI 15: ĐỘ DÀI CUNG TRÒN, HÌNH QUẠT TRÒN & VÀNH KHUYÊN
+    ===================================================================== */
+    case "ch5-b15-do-dai-cung":
+      return (
+        <svg
+          viewBox="0 0 280 200"
+          className="w-full max-w-[270px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa độ dài l của cung tròn số đo n độ trên đường tròn (O; R)"
+        >
+          <circle cx="140" cy="105" r="74" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.8" />
+          {/* Cung n° từ góc -135° đến -45° */}
+          <path d="M 87.7,52.7 A 74,74 0 0,1 192.3,52.7" fill="none" stroke="#dc2626" strokeWidth="3.4" />
+          <line x1="140" y1="105" x2="87.7" y2="52.7" stroke="#004d95" strokeWidth="2" />
+          <line x1="140" y1="105" x2="192.3" y2="52.7" stroke="#004d95" strokeWidth="2" />
+          <path d="M 122.3,87.3 A 25,25 0 0,1 157.7,87.3" fill="none" stroke="#dc2626" strokeWidth="2" />
+
+          <circle cx="140" cy="105" r="3" fill="#0f172a" />
+          <text x="135" y="122" fontSize="13.5" fontWeight="800" fill="#0f172a">
+            O
+          </text>
+          <text x="140" y="74" fontSize="13" fontWeight="700" fill="#dc2626" textAnchor="middle">
+            n°
+          </text>
+          <text x="140" y="23" fontSize="14" fontWeight="800" fontStyle="italic" fill="#dc2626" textAnchor="middle">
+            l
+          </text>
+          <text x="172" y="88" fontSize="13.5" fontWeight="700" fontStyle="italic" fill="#004d95">
+            R
+          </text>
+        </svg>
+      );
+
+    case "ch5-b15-quat-vanh-khuyen":
+      return (
+        <svg
+          viewBox="0 0 400 190"
+          className="w-full max-w-[390px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa hình quạt tròn và hình vành khuyên"
+        >
+          {/* Trái: Hình quạt tròn */}
+          <g transform="translate(10, 8)">
+            <circle cx="90" cy="82" r="64" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.6" />
+            <path
+              d="M 90,82 L 44.7,36.7 A 64,64 0 0,1 135.3,36.7 Z"
+              fill="#bae6fd"
+              stroke="#004d95"
+              strokeWidth="2.2"
+            />
+            <circle cx="90" cy="82" r="2.8" fill="#0f172a" />
+            <text x="85" y="99" fontSize="12.5" fontWeight="800" fill="#0f172a">
+              O
+            </text>
+            <text x="90" y="53" fontSize="12" fontWeight="700" fill="#004d95" textAnchor="middle">
+              n°
+            </text>
+            <text x="119" y="69" fontSize="12.5" fontWeight="700" fontStyle="italic" fill="#004d95">
+              R
+            </text>
+            <text x="90" y="168" fontSize="12" fontWeight="700" fill="#475569" textAnchor="middle">
+              Hình quạt tròn
+            </text>
+          </g>
+
+          {/* Phải: Hình vành khuyên */}
+          <g transform="translate(210, 8)">
+            <circle cx="90" cy="82" r="64" fill="#a7f3d0" stroke="#059669" strokeWidth="2.2" />
+            <circle cx="90" cy="82" r="36" fill="#ffffff" stroke="#004d95" strokeWidth="2" />
+            <line x1="90" y1="82" x2="126" y2="82" stroke="#004d95" strokeWidth="1.8" />
+            <line x1="90" y1="82" x2="44.7" y2="36.7" stroke="#059669" strokeWidth="1.8" />
+            <circle cx="90" cy="82" r="2.8" fill="#0f172a" />
+            <text x="85" y="99" fontSize="12.5" fontWeight="800" fill="#0f172a">
+              O
+            </text>
+            <text x="108" y="76" fontSize="12.5" fontWeight="700" fontStyle="italic" fill="#004d95">
+              r
+            </text>
+            <text x="58" y="65" fontSize="12.5" fontWeight="700" fontStyle="italic" fill="#047857">
+              R
+            </text>
+            <text x="90" y="168" fontSize="12" fontWeight="700" fill="#475569" textAnchor="middle">
+              Hình vành khuyên
+            </text>
+          </g>
+        </svg>
+      );
+
+    case "ch5-b15-5-9-sol":
+      return (
+        <svg
+          viewBox="0 0 420 205"
+          className="w-full max-w-[400px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 5.9: Hai trường hợp tam giác ABC cân tại A nội tiếp đường tròn (O; 4 cm)"
+        >
+          {/* TH1: A nằm trên cung lớn BC */}
+          <g transform="translate(15, 8)">
+            <circle cx="95" cy="92" r="68" fill="#f8fafc" stroke="#004d95" strokeWidth="2" />
+            {/* Cung nhỏ BC = 70° ở đáy: B(56, 147.7), C(134, 147.7); A đỉnh trên (95, 24) */}
+            <polygon points="95,24 56,147.7 134,147.7" fill="#e0f2fe" fillOpacity="0.45" stroke="#0f172a" strokeWidth="2" />
+            <line x1="95" y1="92" x2="56" y2="147.7" stroke="#64748b" strokeWidth="1.5" />
+            <line x1="95" y1="92" x2="134" y2="147.7" stroke="#64748b" strokeWidth="1.5" />
+            <path d="M 81,112 A 24,24 0 0,0 109,112" fill="none" stroke="#0284c7" strokeWidth="1.8" />
+            <text x="95" y="128" fontSize="11.5" fontWeight="700" fill="#0284c7" textAnchor="middle">
+              70°
+            </text>
+            <circle cx="95" cy="92" r="2.8" fill="#0f172a" />
+            <text x="90" y="18" fontSize="13.5" fontWeight="800" fill="#0f172a">A</text>
+            <text x="41" y="158" fontSize="13.5" fontWeight="800" fill="#0f172a">B</text>
+            <text x="139" y="158" fontSize="13.5" fontWeight="800" fill="#0f172a">C</text>
+            <text x="102" y="92" fontSize="12.5" fontWeight="800" fill="#0f172a">O</text>
+            <text x="95" y="186" fontSize="11.5" fontWeight="700" fill="#475569" textAnchor="middle">
+              TH1: A trên cung lớn BC
+            </text>
+          </g>
+
+          {/* TH2: A nằm trên cung nhỏ BC */}
+          <g transform="translate(215, 8)">
+            <circle cx="95" cy="92" r="68" fill="#f8fafc" stroke="#004d95" strokeWidth="2" />
+            {/* Cung nhỏ BC = 70° ở đáy: B(56, 147.7), C(134, 147.7); A đỉnh đáy (95, 160) */}
+            <polygon points="95,160 56,147.7 134,147.7" fill="#fee2e2" fillOpacity="0.65" stroke="#0f172a" strokeWidth="2" />
+            <line x1="95" y1="92" x2="56" y2="147.7" stroke="#64748b" strokeWidth="1.5" />
+            <line x1="95" y1="92" x2="134" y2="147.7" stroke="#64748b" strokeWidth="1.5" />
+            <line x1="95" y1="92" x2="95" y2="160" stroke="#64748b" strokeWidth="1.5" />
+            <circle cx="95" cy="92" r="2.8" fill="#0f172a" />
+            <text x="90" y="173" fontSize="13.5" fontWeight="800" fill="#0f172a">A</text>
+            <text x="41" y="158" fontSize="13.5" fontWeight="800" fill="#0f172a">B</text>
+            <text x="139" y="158" fontSize="13.5" fontWeight="800" fill="#0f172a">C</text>
+            <text x="102" y="90" fontSize="12.5" fontWeight="800" fill="#0f172a">O</text>
+            <text x="95" y="186" fontSize="11.5" fontWeight="700" fill="#475569" textAnchor="middle">
+              TH2: A trên cung nhỏ BC
+            </text>
+          </g>
+        </svg>
+      );
+
+    case "ch5-b15-5-10-sol":
+      return (
+        <svg
+          viewBox="0 0 280 185"
+          className="w-full max-w-[260px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 5.10: Hình quạt tròn bán kính 4 cm, góc ở tâm 36 độ"
+        >
+          {/* Quạt tròn tâm O(55, 130), bán kính R = 165px, góc 36° (từ 0° lên -36°) */}
+          <path
+            d="M 55,130 L 220,130 A 165,165 0 0,0 188.5,33 Z"
+            fill="#fee2e2"
+            fillOpacity="0.6"
+            stroke="#dc2626"
+            strokeWidth="2.4"
+          />
+          <path d="M 95,130 A 40,40 0 0,0 87.4,106.5" fill="none" stroke="#004d95" strokeWidth="2" />
+          <circle cx="55" cy="130" r="3" fill="#0f172a" />
+          <text x="40" y="142" fontSize="13.5" fontWeight="800" fill="#0f172a">O</text>
+          <text x="100" y="122" fontSize="13" fontWeight="700" fill="#004d95">36°</text>
+          <text x="138" y="150" fontSize="13" fontWeight="700" fill="#004d95" textAnchor="middle">
+            4 cm
+          </text>
+          <text x="164" y="102" fontSize="14.5" fontWeight="800" fill="#dc2626">
+            S = ?
+          </text>
+        </svg>
+      );
+
+    case "ch5-b15-5-11-sol":
+      return (
+        <svg
+          viewBox="0 0 260 200"
+          className="w-full max-w-[240px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 5.11: Hình vành khuyên giữa hai đường tròn đồng tâm bán kính 6 cm và 4 cm"
+        >
+          <circle cx="130" cy="100" r="78" fill="#fee2e2" fillOpacity="0.65" stroke="#dc2626" strokeWidth="2.4" />
+          <circle cx="130" cy="100" r="52" fill="#ffffff" stroke="#004d95" strokeWidth="2" />
+          <line x1="130" y1="100" x2="182" y2="100" stroke="#004d95" strokeWidth="2" />
+          <line x1="130" y1="100" x2="74.8" y2="44.8" stroke="#dc2626" strokeWidth="2" />
+          <circle cx="130" cy="100" r="3" fill="#0f172a" />
+          <text x="125" y="116" fontSize="13" fontWeight="800" fill="#0f172a">O</text>
+          <text x="155" y="94" fontSize="12" fontWeight="700" fill="#004d95" textAnchor="middle">
+            4 cm
+          </text>
+          <text x="92" y="76" fontSize="12" fontWeight="700" fill="#dc2626">
+            6 cm
+          </text>
+          <text x="130" y="169" fontSize="13.5" fontWeight="800" fill="#dc2626" textAnchor="middle">
+            S = ?
+          </text>
+        </svg>
+      );
+
+    case "ch5-b15-5-12-prompt":
+      return (
+        <svg
+          viewBox="0 0 420 205"
+          className="w-full max-w-[400px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 5.18: Hai chiếc bánh pizza đường kính 16 cm chia 6 miếng và đường kính 18 cm chia 8 miếng"
+        >
+          {/* Pizza 1: đường kính 16 cm, chia 6 miếng */}
+          <g transform="translate(15, 8)">
+            <circle cx="88" cy="86" r="64" fill="#fde68a" stroke="#b45309" strokeWidth="4" />
+            {/* 1 miếng quạt nổi bật (60°) */}
+            <path d="M 88,86 L 152,86 A 64,64 0 0,0 120,30.6 Z" fill="#fca5a5" stroke="#dc2626" strokeWidth="2.2" />
+            {[0, 60, 120, 180, 240, 300].map((deg) => {
+              const rad = (deg * Math.PI) / 180;
+              return (
+                <line
+                  key={deg}
+                  x1="88"
+                  y1="86"
+                  x2={88 + 64 * Math.cos(rad)}
+                  y2={86 + 64 * Math.sin(rad)}
+                  stroke="#92400e"
+                  strokeWidth="1.5"
+                />
+              );
+            })}
+            <text x="118" y="74" fontSize="12.5" fontWeight="800" fill="#b91c1c">
+              S₁
+            </text>
+            <text x="88" y="172" fontSize="12" fontWeight="700" fill="#0f172a" textAnchor="middle">
+              d = 16 cm (6 miếng)
+            </text>
+          </g>
+
+          {/* Pizza 2: đường kính 18 cm, chia 8 miếng */}
+          <g transform="translate(215, 8)">
+            <circle cx="96" cy="86" r="72" fill="#fde68a" stroke="#b45309" strokeWidth="4" />
+            {/* 1 miếng quạt nổi bật (45°) */}
+            <path d="M 96,86 L 168,86 A 72,72 0 0,0 146.9,35.1 Z" fill="#fca5a5" stroke="#dc2626" strokeWidth="2.2" />
+            {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => {
+              const rad = (deg * Math.PI) / 180;
+              return (
+                <line
+                  key={deg}
+                  x1="96"
+                  y1="86"
+                  x2={96 + 72 * Math.cos(rad)}
+                  y2={86 + 72 * Math.sin(rad)}
+                  stroke="#92400e"
+                  strokeWidth="1.5"
+                />
+              );
+            })}
+            <text x="132" y="74" fontSize="12.5" fontWeight="800" fill="#b91c1c">
+              S₂
+            </text>
+            <text x="96" y="178" fontSize="12" fontWeight="700" fill="#0f172a" textAnchor="middle">
+              d = 18 cm (8 miếng)
+            </text>
+          </g>
+        </svg>
+      );
+
+    case "ch5-b15-5-13-prompt":
+      return (
+        <svg
+          viewBox="0 0 360 190"
+          className="w-full max-w-[340px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 5.19: Chiếc quạt giấy nửa hình tròn bán kính 2,2 dm, phần giấy dài 1,6 dm"
+        >
+          {/* Tâm quạt O(180, 155), R = 132 (2,2 dm), r = 36 (0,6 dm) */}
+          {/* Phần giấy nửa hình vành khuyên tô xanh giống Hình 5.19 SGK */}
+          <path
+            d="M 48,155 A 132,132 0 0,1 312,155 L 216,155 A 36,36 0 0,0 144,155 Z"
+            fill="#93c5fd"
+            fillOpacity="0.65"
+            stroke="#004d95"
+            strokeWidth="2.2"
+          />
+          {/* Các nan quạt tỏa từ tâm O */}
+          {Array.from({ length: 13 }).map((_, i) => {
+            const deg = 180 + i * 15;
+            const rad = (deg * Math.PI) / 180;
+            return (
+              <line
+                key={i}
+                x1="180"
+                y1="155"
+                x2={180 + 132 * Math.cos(rad)}
+                y2={155 + 132 * Math.sin(rad)}
+                stroke="#334155"
+                strokeWidth={i === 0 || i === 12 ? 2.2 : 1.1}
+              />
+            );
+          })}
+          {/* Đoạn phần giấy 1,6 dm nổi bật */}
+          <line x1="216" y1="155" x2="312" y2="155" stroke="#dc2626" strokeWidth="2.8" />
+          <circle cx="180" cy="155" r="4" fill="#1e293b" />
+
+          <text x="180" y="88" fontSize="15" fontWeight="800" fill="#dc2626" textAnchor="middle">
+            S = ?
+          </text>
+          <text x="264" y="175" fontSize="12.5" fontWeight="700" fill="#dc2626" textAnchor="middle">
+            1,6 dm
+          </text>
+          <text x="114" y="175" fontSize="12.5" fontWeight="700" fill="#004d95" textAnchor="middle">
+            R = 2,2 dm
+          </text>
+        </svg>
+      );
+
     default:
       return null;
   }
