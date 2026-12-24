@@ -6045,6 +6045,163 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    /* ---- BÀI 29: TỨ GIÁC NỘI TIẾP ---- */
+    case "ch9-b29-tu-giac-noi-tiep-theory":
+      return (
+        <svg
+          viewBox="0 0 260 205"
+          className="w-full max-w-[240px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa tứ giác ABCD nội tiếp đường tròn (O) có tổng hai góc đối bằng 180 độ"
+        >
+          {/* Tâm O(130, 102), R = 74; A(92, 39), B(57, 114), C(152, 173), D(202, 86) */}
+          <circle cx="130" cy="102" r="74" fill="#f8fafc" stroke="#004d95" strokeWidth="2" />
+          <polygon points="92,39 57,114 152,173 202,86" fill="#e0f2fe" fillOpacity="0.4" stroke="#0f172a" strokeWidth="2.1" />
+          <path d="M 83,59 A 22,22 0 0,0 111,48" fill="none" stroke="#dc2626" strokeWidth="2" />
+          <path d="M 163,154 A 22,22 0 0,0 133,161" fill="none" stroke="#dc2626" strokeWidth="2" />
+          <circle cx="130" cy="102" r="2.8" fill="#0f172a" />
+
+          <text x="79" y="33" fontSize="13.5" fontWeight="800" fill="#dc2626">A</text>
+          <text x="41" y="120" fontSize="13.5" fontWeight="800" fill="#0f172a">B</text>
+          <text x="152" y="191" fontSize="13.5" fontWeight="800" fill="#dc2626">C</text>
+          <text x="208" y="88" fontSize="13.5" fontWeight="800" fill="#0f172a">D</text>
+          <text x="135" y="106" fontSize="12.5" fontWeight="800" fill="#0f172a">O</text>
+        </svg>
+      );
+
+    case "ch9-b29-9-19-sol":
+      return (
+        <svg
+          viewBox="0 0 340 195"
+          className="w-full max-w-[320px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 9.19: Hai cát tuyến IAB và ICD cắt đường tròn (O), chứng minh IA·IB = IC·ID"
+        >
+          {/* O(225, 98), R = 70; I(38, 98)
+              Cát tuyến trên: A(164, 63), B(255, 35) -> kéo dài từ I(38,98) qua A(164,63) đến B(258,36)
+              Cát tuyến dưới: C(164, 133), D(258, 160) */}
+          <circle cx="225" cy="98" r="70" fill="#f8fafc" stroke="#004d95" strokeWidth="2" />
+          <line x1="38" y1="98" x2="258" y2="36" stroke="#0f172a" strokeWidth="2" />
+          <line x1="38" y1="98" x2="258" y2="160" stroke="#0f172a" strokeWidth="2" />
+          {/* Dây AC và BD nổi bật màu đỏ */}
+          <line x1="164" y1="63" x2="164" y2="133" stroke="#dc2626" strokeWidth="2" />
+          <line x1="258" y1="36" x2="258" y2="160" stroke="#dc2626" strokeWidth="2" />
+
+          <circle cx="225" cy="98" r="2.6" fill="#0f172a" />
+          <circle cx="38" cy="98" r="3" fill="#0f172a" />
+          <circle cx="164" cy="63" r="2.8" fill="#dc2626" />
+          <circle cx="164" cy="133" r="2.8" fill="#dc2626" />
+          <circle cx="258" cy="36" r="2.8" fill="#dc2626" />
+          <circle cx="258" cy="160" r="2.8" fill="#dc2626" />
+
+          <text x="23" y="103" fontSize="14" fontWeight="800" fill="#0f172a">I</text>
+          <text x="155" y="54" fontSize="13.5" fontWeight="800" fill="#0f172a">A</text>
+          <text x="262" y="33" fontSize="13.5" fontWeight="800" fill="#0f172a">B</text>
+          <text x="155" y="152" fontSize="13.5" fontWeight="800" fill="#0f172a">C</text>
+          <text x="262" y="172" fontSize="13.5" fontWeight="800" fill="#0f172a">D</text>
+          <text x="230" y="102" fontSize="12.5" fontWeight="800" fill="#0f172a">O</text>
+        </svg>
+      );
+
+    case "ch9-b29-9-21-sol":
+      return (
+        <svg
+          viewBox="0 0 260 205"
+          className="w-full max-w-[240px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 9.21: Hình thang ABCD nội tiếp đường tròn (O) là hình thang cân"
+        >
+          <circle cx="130" cy="102" r="74" fill="#f8fafc" stroke="#004d95" strokeWidth="2" />
+          {/* AB song song CD: A(86, 42.5), B(174, 42.5), C(200.5, 124.9), D(59.5, 124.9) */}
+          <polygon points="86,42.5 174,42.5 200.5,124.9 59.5,124.9" fill="#e0f2fe" fillOpacity="0.45" stroke="#0f172a" strokeWidth="2.1" />
+          <circle cx="130" cy="102" r="2.8" fill="#0f172a" />
+
+          <text x="72" y="39" fontSize="13.5" fontWeight="800" fill="#0f172a">A</text>
+          <text x="179" y="39" fontSize="13.5" fontWeight="800" fill="#0f172a">B</text>
+          <text x="206" y="132" fontSize="13.5" fontWeight="800" fill="#0f172a">C</text>
+          <text x="43" y="132" fontSize="13.5" fontWeight="800" fill="#0f172a">D</text>
+          <text x="135" y="106" fontSize="12.5" fontWeight="800" fill="#0f172a">O</text>
+        </svg>
+      );
+
+    case "ch9-b29-9-23-prompt":
+      return (
+        <svg
+          viewBox="0 0 340 190"
+          className="w-full max-w-[320px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 9.37: Khung cổng hình chữ nhật rộng 4 m, cao 3 m bọc bởi khung thép dạng nửa đường tròn"
+        >
+          {/* Tâm O(170, 162), 1 m = 34px => rộng 4m = 136px (x: 102..238), cao 3m = 102px (y: 60..162)
+              Bán kính R = √(2² + 3²) = √13 m ≈ 3.606 * 34 ≈ 122.6px */}
+          <path d="M 47.4,162 A 122.6,122.6 0 0,1 292.6,162" fill="#f0f9ff" fillOpacity="0.45" stroke="#dc2626" strokeWidth="2.8" />
+          <line x1="47.4" y1="162" x2="292.6" y2="162" stroke="#0f172a" strokeWidth="2" />
+          <rect x="102" y="60" width="136" height="102" fill="#ffffff" stroke="#004d95" strokeWidth="2.1" />
+          {/* Bán kính phụ từ O đến góc trên phải */}
+          <line x1="170" y1="162" x2="238" y2="60" stroke="#64748b" strokeWidth="1.5" strokeDasharray="4 3" />
+          <circle cx="170" cy="162" r="2.8" fill="#0f172a" />
+
+          <text x="170" y="76" fontSize="13" fontWeight="700" fill="#004d95" textAnchor="middle">4 m</text>
+          <text x="110" y="116" fontSize="13" fontWeight="700" fill="#004d95">3 m</text>
+          <text x="165" y="178" fontSize="12.5" fontWeight="800" fill="#0f172a">O</text>
+          <text x="278" y="88" fontSize="14" fontWeight="800" fill="#dc2626">l = ?</text>
+        </svg>
+      );
+
+    /* ---- LUYỆN TẬP CHUNG CHƯƠNG 9 (TRANG 79) ---- */
+    case "ch9-ltc-9-15-prompt":
+      return (
+        <svg
+          viewBox="0 0 260 205"
+          className="w-full max-w-[240px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 9.26: Tam giác đều ABC cạnh 3 cm nội tiếp đường tròn (O) và hình viên phân cung nhỏ BC"
+        >
+          {/* Tâm O(130, 104), R = 74; A(130, 30), B(65.9, 141), C(194.1, 141) */}
+          <circle cx="130" cy="104" r="74" fill="#f8fafc" stroke="#0f172a" strokeWidth="2" />
+          {/* Hình viên phân giới hạn bởi dây BC và cung nhỏ BC tô cam đỏ nhạt giống Hình 9.26 */}
+          <path d="M 65.9,141 A 74,74 0 0,0 194.1,141 Z" fill="#fb923c" fillOpacity="0.65" stroke="#dc2626" strokeWidth="2.1" />
+          <polygon points="130,30 65.9,141 194.1,141" fill="none" stroke="#0f172a" strokeWidth="2" />
+          <circle cx="130" cy="104" r="2.8" fill="#004d95" />
+
+          <text x="125" y="22" fontSize="13.5" fontWeight="800" fill="#004d95">A</text>
+          <text x="50" y="149" fontSize="13.5" fontWeight="800" fill="#004d95">B</text>
+          <text x="199" y="149" fontSize="13.5" fontWeight="800" fill="#004d95">C</text>
+          <text x="137" y="102" fontSize="13" fontWeight="800" fill="#004d95">O</text>
+          <text x="130" y="164" fontSize="13.5" fontWeight="800" fill="#b91c1c" textAnchor="middle">S = ?</text>
+        </svg>
+      );
+
+    case "ch9-ltc-9-17-prompt":
+      return (
+        <svg
+          viewBox="0 0 340 205"
+          className="w-full max-w-[320px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 9.27: Khu dân cư hình tam giác vuông cạnh 900 m, 1 200 m, 1 500 m và vị trí khách sạn cách đều ba con đường"
+        >
+          {/* Tỉ lệ 3-4-5 chuẩn: A(58, 170), B(58, 35) [900m=135px], C(238, 170) [1200m=180px], BC = 225px = 1500m
+              Tâm nội tiếp I = (58 + 45, 170 - 45) = (103, 125), r = 45px = 300m */}
+          <polygon points="58,170 58,35 238,170" fill="#f8fafc" stroke="#0f172a" strokeWidth="2.2" />
+          {/* Đường tròn nội tiếp minh họa khoảng cách r = ? */}
+          <circle cx="103" cy="125" r="45" fill="#e0f2fe" fillOpacity="0.35" stroke="#0284c7" strokeWidth="1.4" strokeDasharray="4 3" />
+          {/* 3 khoảng cách từ khách sạn I đến 3 con đường (nét liền đỏ) */}
+          <line x1="103" y1="125" x2="58" y2="125" stroke="#dc2626" strokeWidth="2.2" />
+          <line x1="103" y1="125" x2="103" y2="170" stroke="#dc2626" strokeWidth="2.2" />
+          <line x1="103" y1="125" x2="130" y2="89" stroke="#dc2626" strokeWidth="2.2" />
+          <polyline points="58,135 68,135 68,125" fill="none" stroke="#334155" strokeWidth="1.3" />
+          <polyline points="103,160 113,160 113,170" fill="none" stroke="#334155" strokeWidth="1.3" />
+
+          <circle cx="103" cy="125" r="4.2" fill="#dc2626" />
+          <text x="48" y="106" fontSize="12" fontWeight="700" fill="#004d95" textAnchor="end">900 m</text>
+          <text x="148" y="189" fontSize="12" fontWeight="700" fill="#004d95" textAnchor="middle">1 200 m</text>
+          <text x="166" y="96" fontSize="12" fontWeight="700" fill="#004d95" transform="rotate(36.9 166 96)">
+            1 500 m
+          </text>
+          <text x="112" y="128" fontSize="12.5" fontWeight="800" fill="#dc2626">I (r = ?)</text>
+        </svg>
+      );
+
     default:
       return null;
   }

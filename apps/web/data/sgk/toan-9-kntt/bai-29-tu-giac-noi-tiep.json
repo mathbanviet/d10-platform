@@ -1,0 +1,147 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-29-tu-giac-noi-tiep",
+  "chapterId": "chuong-9",
+  "volume": 2,
+  "title": "Bài 29: Tứ giác nội tiếp",
+  "seoTitle": "Giải Toán 9 Bài 29: Tứ giác nội tiếp (đủ 9.18 – 9.23 trang 83 Tập 2) - Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm và lời giải chi tiết trọn bộ 6 bài tập Bài 29 SGK Toán 9 Tập 2 Kết nối tri thức (Bài 9.18 đến Bài 9.23 trang 83) kèm 4 hình vẽ SVG chuẩn SGK (gồm Hình 9.37).",
+  "updatedAt": "2026-12-24T15:40:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "theory": {
+    "slug": "ly-thuyet-bai-29-tu-giac-noi-tiep",
+    "title": "Lý thuyết Bài 29: Tứ giác nội tiếp — Toán 9 Kết nối tri thức",
+    "summary": "1. Định nghĩa và định lí tổng hai góc đối của tứ giác nội tiếp bằng 180° — 2. Đường tròn ngoại tiếp hình chữ nhật và hình vuông.",
+    "blocks": [
+      {
+        "heading": "1. Tứ giác nội tiếp và đường tròn ngoại tiếp hình chữ nhật, hình vuông",
+        "subHeading": "Tính chất bắt buộc nhớ khi thi vào lớp 10",
+        "boxTitle": "Định lí trọng tâm",
+        "boxContent": [
+          "- **Tứ giác nội tiếp** đường tròn là tứ giác có cả bốn đỉnh đều nằm trên đường tròn đó.",
+          "- **Định lí:** Trong một tứ giác nội tiếp $ABCD$, tổng số đo hai góc đối nhau bằng **$180^\\circ$**:",
+          "$$\\widehat{A} + \\widehat{C} = 180^\\circ; \\qquad \\widehat{B} + \\widehat{D} = 180^\\circ.$$",
+          "- **Hình chữ nhật và hình vuông** là các tứ giác nội tiếp; đường tròn ngoại tiếp chúng có tâm là giao điểm hai đường chéo và bán kính bằng nửa độ dài đường chéo."
+        ],
+        "diagramId": "ch9-b29-tu-giac-noi-tiep-theory"
+      }
+    ]
+  },
+  "quickQuizzes": [
+    {
+      "question": "Cho tứ giác $ABCD$ nội tiếp đường tròn $(O)$ có $\\widehat{A} = 60^\\circ, \\widehat{B} = 80^\\circ$. Số đo $\\widehat{C}$ và $\\widehat{D}$ lần lượt là:",
+      "options": [
+        "$120^\\circ$ và $100^\\circ$",
+        "$100^\\circ$ và $120^\\circ$",
+        "$60^\\circ$ và $80^\\circ$",
+        "$110^\\circ$ và $90^\\circ$"
+      ],
+      "correctIndex": 0,
+      "explanation": "$\\widehat{C} = 180^\\circ - \\widehat{A} = 120^\\circ$ và $\\widehat{D} = 180^\\circ - \\widehat{B} = 100^\\circ$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-9-18-trang-83-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.18 trang 83 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 83,
+      "excerpt": "Cho ABCD là tứ giác nội tiếp. Tính các góc còn lại khi: a) A = 60°, B = 80°; b) B = 70°, C = 90°; c) C = 100°, D = 60°; d) D = 110°, A = 80°.",
+      "prompt": "Cho $ABCD$ là tứ giác nội tiếp. Tính số đo của các góc còn lại của tứ giác trong mỗi trường hợp sau:\na) $\\widehat{A} = 60^\\circ,\\; \\widehat{B} = 80^\\circ$;\nb) $\\widehat{B} = 70^\\circ,\\; \\widehat{C} = 90^\\circ$;\nc) $\\widehat{C} = 100^\\circ,\\; \\widehat{D} = 60^\\circ$;\nd) $\\widehat{D} = 110^\\circ,\\; \\widehat{A} = 80^\\circ$.",
+      "hint": "Áp dụng định lí $\\widehat{A} + \\widehat{C} = 180^\\circ$ và $\\widehat{B} + \\widehat{D} = 180^\\circ$.",
+      "solution": [
+        "Vì $ABCD$ là tứ giác nội tiếp nên $\\widehat{A} + \\widehat{C} = 180^\\circ$ và $\\widehat{B} + \\widehat{D} = 180^\\circ$. Do đó:",
+        "- **a)** $\\widehat{C} = 180^\\circ - 60^\\circ = \\mathbf{120^\\circ}$; $\\widehat{D} = 180^\\circ - 80^\\circ = \\mathbf{100^\\circ}$.",
+        "- **b)** $\\widehat{D} = 180^\\circ - 70^\\circ = \\mathbf{110^\\circ}$; $\\widehat{A} = 180^\\circ - 90^\\circ = \\mathbf{90^\\circ}$.",
+        "- **c)** $\\widehat{A} = 180^\\circ - 100^\\circ = \\mathbf{80^\\circ}$; $\\widehat{B} = 180^\\circ - 60^\\circ = \\mathbf{120^\\circ}$.",
+        "- **d)** $\\widehat{B} = 180^\\circ - 110^\\circ = \\mathbf{70^\\circ}$; $\\widehat{C} = 180^\\circ - 80^\\circ = \\mathbf{100^\\circ}$."
+      ]
+    },
+    {
+      "slug": "bai-9-19-trang-83-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.19 trang 83 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 83,
+      "excerpt": "Từ điểm I ngoài (O) kẻ hai cát tuyến IAB, ICD. Chứng minh ∠IBD = ∠ICA, ∠IAC = ∠IDB và IA·IB = IC·ID.",
+      "prompt": "Cho điểm $I$ nằm ngoài đường tròn $(O)$. Qua $I$ kẻ hai đường thẳng lần lượt cắt $(O)$ tại bốn điểm $A, B$ và $C, D$ sao cho $A$ nằm giữa $B$ và $I$, $C$ nằm giữa $D$ và $I$. Chứng minh rằng $\\widehat{IBD} = \\widehat{ICA}$, $\\widehat{IAC} = \\widehat{IDB}$ và $IA \\cdot IB = IC \\cdot ID$.",
+      "hint": "Tứ giác $ABDC$ nội tiếp nên $\\widehat{ABD} + \\widehat{ACD} = 180^\\circ$, kết hợp góc kề bù để suy ra $\\widehat{IBD} = \\widehat{ICA}$, sau đó chứng minh $\\triangle IAC \\sim \\triangle IDB$.",
+      "solutionDiagramId": "ch9-b29-9-19-sol",
+      "solution": [
+        "Vì bốn điểm $A, B, D, C$ cùng nằm trên $(O)$ nên tứ giác $ABDC$ nội tiếp, suy ra $\\widehat{ABD} + \\widehat{ACD} = 180^\\circ$.",
+        "Mặt khác $\\widehat{ICA} + \\widehat{ACD} = 180^\\circ$ (hai góc kề bù), do đó **$\\widehat{IBD} = \\widehat{ICA}$**.",
+        "Chứng minh tương tự (từ $\\widehat{CAB} + \\widehat{CDB} = 180^\\circ$ và $\\widehat{IAC} + \\widehat{CAB} = 180^\\circ$) ta được **$\\widehat{IAC} = \\widehat{IDB}$**.",
+        "Xét $\\triangle IAC$ và $\\triangle IDB$ có $\\widehat{I}$ chung và $\\widehat{IAC} = \\widehat{IDB}$, suy ra $\\triangle IAC \\sim \\triangle IDB$ (g.g).",
+        "Do đó $\\dfrac{IA}{ID} = \\dfrac{IC}{IB} \\Rightarrow \\mathbf{IA \\cdot IB = IC \\cdot ID}$ (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-9-20-trang-83-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.20 trang 83 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 83,
+      "excerpt": "Cho hình bình hành ABCD nội tiếp đường tròn (O). Chứng minh ABCD là hình chữ nhật.",
+      "prompt": "Cho hình bình hành $ABCD$ nội tiếp đường tròn $(O)$. Chứng minh rằng $ABCD$ là hình chữ nhật.",
+      "hint": "Hình bình hành có hai góc đối bằng nhau ($\\widehat{A} = \\widehat{C}$), tứ giác nội tiếp có tổng hai góc đối bằng $180^\\circ$.",
+      "solution": [
+        "Vì $ABCD$ là hình bình hành nên hai góc đối bằng nhau: $\\widehat{A} = \\widehat{C}$.",
+        "Mặt khác $ABCD$ là tứ giác nội tiếp $(O)$ nên $\\widehat{A} + \\widehat{C} = 180^\\circ$.",
+        "Suy ra $2\\widehat{A} = 180^\\circ \\Rightarrow \\widehat{A} = 90^\\circ$.",
+        "Hình bình hành $ABCD$ có một góc vuông nên **$ABCD$ là hình chữ nhật** (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-9-21-trang-83-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.21 trang 83 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 83,
+      "excerpt": "Cho hình thang ABCD (AB // CD) nội tiếp đường tròn (O). Chứng minh ABCD là hình thang cân.",
+      "prompt": "Cho hình thang $ABCD$ ($AB$ song song với $CD$) nội tiếp đường tròn $(O)$. Chứng minh rằng $ABCD$ là hình thang cân.",
+      "hint": "Dùng hai góc trong cùng phía $\\widehat{A} + \\widehat{D} = 180^\\circ$ và hai góc đối tứ giác nội tiếp $\\widehat{B} + \\widehat{D} = 180^\\circ$.",
+      "solutionDiagramId": "ch9-b29-9-21-sol",
+      "solution": [
+        "Vì $ABCD$ là hình thang có $AB // CD$ nên $\\widehat{A} + \\widehat{D} = 180^\\circ$ (hai góc trong cùng phía).",
+        "Vì $ABCD$ nội tiếp $(O)$ nên $\\widehat{B} + \\widehat{D} = 180^\\circ$ (hai góc đối nhau).",
+        "Từ hai đẳng thức trên suy ra $\\widehat{A} = \\widehat{B}$. Hình thang $ABCD$ có hai góc kề một đáy bằng nhau nên **$ABCD$ là hình thang cân** (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-9-22-trang-83-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.22 trang 83 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 83,
+      "excerpt": "Tính diện tích hình chữ nhật có chiều dài gấp hai lần chiều rộng và bán kính đường tròn ngoại tiếp bằng 2,5 cm.",
+      "prompt": "Tính diện tích của một hình chữ nhật, biết rằng hình chữ nhật đó có chiều dài gấp hai lần chiều rộng và bán kính đường tròn ngoại tiếp bằng $2{,}5\\text{ cm}$.",
+      "hint": "Độ dài đường chéo hình chữ nhật bằng $2R = 5\\text{ cm}$. Gọi chiều rộng là $x$, chiều dài là $2x$, áp dụng Pythagore.",
+      "solution": [
+        "Độ dài đường chéo của hình chữ nhật bằng đường kính đường tròn ngoại tiếp: $d = 2R = 2 \\cdot 2{,}5 = 5\\text{ (cm)}$.",
+        "Gọi chiều rộng của hình chữ nhật là $x$ (cm) ($x > 0$), khi đó chiều dài là $2x$ (cm). Theo định lí Pythagore:",
+        "$$x^2 + (2x)^2 = 5^2 \\Rightarrow 5x^2 = 25 \\Rightarrow x^2 = 5.$$",
+        "Diện tích của hình chữ nhật là $S = x \\cdot 2x = 2x^2 = 2 \\cdot 5 = \\mathbf{10\\text{ (cm}^2\\text{)}}$."
+      ]
+    },
+    {
+      "slug": "bai-9-23-trang-83-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.23 trang 83 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 83,
+      "excerpt": "Khung cổng hình chữ nhật rộng 4 m, cao 3 m bọc bởi khung thép dạng nửa đường tròn (Hình 9.37). Tính chiều dài đoạn thép làm khung nửa đường tròn.",
+      "prompt": "Người ta muốn dựng một khung cổng hình chữ nhật rộng $4\\text{ m}$ và cao $3\\text{ m}$, bên ngoài khung cổng được bao bởi một khung thép dạng nửa đường tròn như Hình 9.37. Tính chiều dài của đoạn thép làm khung nửa đường tròn đó.",
+      "diagramId": "ch9-b29-9-23-prompt",
+      "diagramCaption": "Hình 9.37",
+      "hint": "Tâm nửa đường tròn là trung điểm $O$ của cạnh đáy $4\\text{ m}$; bán kính $R = \\sqrt{2^2 + 3^2} = \\sqrt{13}\\text{ m}$.",
+      "solution": [
+        "Gọi $O$ là trung điểm cạnh đáy $4\\text{ m}$ của khung cổng hình chữ nhật, khi đó $O$ là tâm của nửa đường tròn bao quanh cổng.",
+        "Bán kính $R$ của nửa đường tròn là khoảng cách từ $O$ đến đỉnh trên của khung cổng (tạo thành tam giác vuông có hai cạnh góc vuông $2\\text{ m}$ và $3\\text{ m}$):",
+        "$$R = \\sqrt{2^2 + 3^2} = \\sqrt{13}\\text{ (m)}.$$",
+        "Chiều dài đoạn thép làm khung nửa đường tròn bằng nửa chu vi đường tròn bán kính $R$:",
+        "$$l = \\pi R = \\pi\\sqrt{13} \\approx 11{,}33\\text{ (m)}.$$"
+      ]
+    }
+  ]
+}
