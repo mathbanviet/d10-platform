@@ -23,6 +23,7 @@ import {
   XU_PER_VANG,
   formatD10Wallet,
 } from "../../../../lib/d10Currency";
+import SgkDiagramBox from "../../../../components/sgk/SgkDiagrams";
 import type {
   SgkBookLessonRef,
   SgkBookManifest,
@@ -242,6 +243,14 @@ export default function SgkTheoryDetailClient({
                   />
                 ))}
               </div>
+
+              {block.diagramId && (
+                <SgkDiagramBox
+                  diagramId={block.diagramId}
+                  caption={block.diagramCaption}
+                  variant="theory"
+                />
+              )}
 
               {/* Ví dụ minh họa ngay bên dưới khung */}
               {block.example && block.example.length > 0 && (

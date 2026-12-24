@@ -469,14 +469,21 @@ export default async function SgkSubPage({ params }: PageProps) {
                                 >
                                   {it.label}
                                 </Link>
-                                <span
-                                  className={
-                                    "rounded-full border px-2 py-0.5 text-[10px] font-bold " +
-                                    badge.className
-                                  }
-                                >
-                                  {badge.label}
-                                </span>
+                                <div className="flex items-center gap-1.5">
+                                  {(it.diagramId || it.solutionDiagramId) && (
+                                    <span className="rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[10px] font-bold text-[#004d95]">
+                                      Có hình vẽ
+                                    </span>
+                                  )}
+                                  <span
+                                    className={
+                                      "rounded-full border px-2 py-0.5 text-[10px] font-bold " +
+                                      badge.className
+                                    }
+                                  >
+                                    {badge.label}
+                                  </span>
+                                </div>
                               </div>
                               <p className="text-sm text-slate-600 leading-relaxed">
                                 {it.excerpt}

@@ -48,6 +48,8 @@ export interface SgkTheoryBlock {
   boxContent: string[];
   example?: string[];
   note?: string;
+  diagramId?: string;
+  diagramCaption?: string;
 }
 
 export interface SgkLessonTheory {
@@ -69,8 +71,11 @@ export interface SgkExerciseItem {
   hint?: string;
   solution: string[];
   huy990Tip?: string;
-  svgDiagram?: string;
+  diagramId?: string;
   diagramCaption?: string;
+  solutionDiagramId?: string;
+  solutionDiagramCaption?: string;
+  svgDiagram?: string;
 }
 
 export interface SgkLessonFile {

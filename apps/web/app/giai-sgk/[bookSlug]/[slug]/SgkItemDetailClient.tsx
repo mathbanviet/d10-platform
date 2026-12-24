@@ -25,6 +25,7 @@ import {
   XU_PER_VANG,
   formatD10Wallet,
 } from "../../../../lib/d10Currency";
+import SgkDiagramBox from "../../../../components/sgk/SgkDiagrams";
 import type {
   SgkBookLessonRef,
   SgkBookManifest,
@@ -253,6 +254,13 @@ export default function SgkItemDetailClient({
               text={item.prompt.replace(/\n/g, "  \n")}
               className="text-[16px] leading-[1.8] text-slate-900 font-medium"
             />
+            {item.diagramId && (
+              <SgkDiagramBox
+                diagramId={item.diagramId}
+                caption={item.diagramCaption}
+                variant="prompt"
+              />
+            )}
           </div>
         </div>
 
@@ -325,6 +333,13 @@ export default function SgkItemDetailClient({
             <div className="text-sm font-extrabold text-emerald-700">
               Lời giải chi tiết:
             </div>
+            {item.solutionDiagramId && (
+              <SgkDiagramBox
+                diagramId={item.solutionDiagramId}
+                caption={item.solutionDiagramCaption}
+                variant="solution"
+              />
+            )}
             <div className="kntt-solution space-y-1.5">
               {item.solution.map((step, idx) => (
                 <MathBlock
