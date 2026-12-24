@@ -3828,6 +3828,352 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    /* =====================================================================
+       CHƯƠNG 5 — BÀI 17: VỊ TRÍ TƯƠNG ĐỐI CỦA HAI ĐƯỜNG TRÒN
+    ===================================================================== */
+    case "ch5-b17-vi-tri-hai-duong-tron":
+      return (
+        <svg
+          viewBox="0 0 380 215"
+          className="w-full max-w-[370px] h-auto mx-auto"
+          role="img"
+          aria-label="Năm vị trí tương đối của hai đường tròn (O; R) và (O'; R')"
+        >
+          {/* Hàng 1: Cắt nhau | Tiếp xúc ngoài | Tiếp xúc trong */}
+          <g transform="translate(8, 8)">
+            <circle cx="42" cy="40" r="28" fill="#e0f2fe" fillOpacity="0.45" stroke="#004d95" strokeWidth="1.9" />
+            <circle cx="72" cy="40" r="20" fill="#fee2e2" fillOpacity="0.4" stroke="#dc2626" strokeWidth="1.9" />
+            <circle cx="42" cy="40" r="2" fill="#0f172a" />
+            <circle cx="72" cy="40" r="2" fill="#0f172a" />
+            <text x="57" y="84" fontSize="11" fontWeight="700" fill="#0f172a" textAnchor="middle">
+              Cắt nhau
+            </text>
+          </g>
+          <g transform="translate(132, 8)">
+            <circle cx="38" cy="40" r="28" fill="#e0f2fe" fillOpacity="0.45" stroke="#004d95" strokeWidth="1.9" />
+            <circle cx="86" cy="40" r="20" fill="#fee2e2" fillOpacity="0.4" stroke="#dc2626" strokeWidth="1.9" />
+            <circle cx="38" cy="40" r="2" fill="#0f172a" />
+            <circle cx="86" cy="40" r="2" fill="#0f172a" />
+            <circle cx="66" cy="40" r="2.6" fill="#059669" />
+            <text x="60" y="84" fontSize="11" fontWeight="700" fill="#0f172a" textAnchor="middle">
+              Tiếp xúc ngoài
+            </text>
+          </g>
+          <g transform="translate(262, 8)">
+            <circle cx="54" cy="40" r="30" fill="#e0f2fe" fillOpacity="0.45" stroke="#004d95" strokeWidth="1.9" />
+            <circle cx="66" cy="40" r="18" fill="#fee2e2" fillOpacity="0.45" stroke="#dc2626" strokeWidth="1.9" />
+            <circle cx="54" cy="40" r="2" fill="#0f172a" />
+            <circle cx="66" cy="40" r="2" fill="#0f172a" />
+            <circle cx="84" cy="40" r="2.6" fill="#059669" />
+            <text x="54" y="84" fontSize="11" fontWeight="700" fill="#0f172a" textAnchor="middle">
+              Tiếp xúc trong
+            </text>
+          </g>
+
+          {/* Hàng 2: Ở ngoài nhau | Đựng nhau */}
+          <g transform="translate(55, 112)">
+            <circle cx="36" cy="38" r="26" fill="#e0f2fe" fillOpacity="0.45" stroke="#004d95" strokeWidth="1.9" />
+            <circle cx="96" cy="38" r="19" fill="#fee2e2" fillOpacity="0.4" stroke="#dc2626" strokeWidth="1.9" />
+            <circle cx="36" cy="38" r="2" fill="#0f172a" />
+            <circle cx="96" cy="38" r="2" fill="#0f172a" />
+            <text x="64" y="82" fontSize="11" fontWeight="700" fill="#0f172a" textAnchor="middle">
+              Ở ngoài nhau
+            </text>
+          </g>
+          <g transform="translate(215, 112)">
+            <circle cx="56" cy="38" r="30" fill="#e0f2fe" fillOpacity="0.45" stroke="#004d95" strokeWidth="1.9" />
+            <circle cx="62" cy="38" r="15" fill="#fee2e2" fillOpacity="0.5" stroke="#dc2626" strokeWidth="1.9" />
+            <circle cx="56" cy="38" r="2" fill="#0f172a" />
+            <circle cx="62" cy="38" r="2" fill="#0f172a" />
+            <text x="56" y="82" fontSize="11" fontWeight="700" fill="#0f172a" textAnchor="middle">
+              Đựng nhau
+            </text>
+          </g>
+        </svg>
+      );
+
+    case "ch5-b17-5-24-prompt":
+      return (
+        <svg
+          viewBox="0 0 280 205"
+          className="w-full max-w-[260px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 5.37: Các sản phẩm mây tre đan dạng đường tròn được đánh số từ 1 đến 7"
+        >
+          {/* 7 đĩa tròn mây tre đan đánh số (1) -> (7) mô phỏng chuẩn Hình 5.37 */}
+          <circle cx="110" cy="46" r="28" fill="#fef3c7" stroke="#92400e" strokeWidth="2" />
+          <text x="110" y="51" fontSize="12" fontWeight="800" fill="#78350f" textAnchor="middle">(1)</text>
+
+          <circle cx="168" cy="64" r="25" fill="#fde68a" stroke="#92400e" strokeWidth="2" />
+          <text x="168" y="69" fontSize="12" fontWeight="800" fill="#78350f" textAnchor="middle">(2)</text>
+
+          <circle cx="80" cy="96" r="26" fill="#fed7aa" stroke="#9a3412" strokeWidth="2" />
+          <text x="80" y="101" fontSize="12" fontWeight="800" fill="#7c2d12" textAnchor="middle">(3)</text>
+
+          {/* Đĩa (4) cắt đĩa (3) và gần đĩa (5) */}
+          <circle cx="122" cy="112" r="27" fill="#fef9c3" fillOpacity="0.88" stroke="#854d0e" strokeWidth="2" />
+          <text x="122" y="117" fontSize="12" fontWeight="800" fill="#713f12" textAnchor="middle">(4)</text>
+
+          <circle cx="72" cy="158" r="22" fill="#e7e5e4" stroke="#57534e" strokeWidth="2" />
+          <text x="72" y="163" fontSize="12" fontWeight="800" fill="#292524" textAnchor="middle">(5)</text>
+
+          <circle cx="118" cy="166" r="24" fill="#d6d3d1" stroke="#44403c" strokeWidth="2" />
+          <text x="118" y="171" fontSize="12" fontWeight="800" fill="#1c1917" textAnchor="middle">(6)</text>
+
+          {/* Đĩa lớn (7) góc dưới phải cắt đĩa (4) */}
+          <circle cx="188" cy="142" r="44" fill="#a8a29e" fillOpacity="0.45" stroke="#1c1917" strokeWidth="2.4" />
+          <text x="188" y="147" fontSize="13" fontWeight="800" fill="#0f172a" textAnchor="middle">(7)</text>
+        </svg>
+      );
+
+    case "ch5-b17-5-25-sol":
+      return (
+        <svg
+          viewBox="0 0 460 155"
+          className="w-full max-w-[450px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 5.25 câu a, b, c: Vị trí tương đối của (O; 3 cm) và (O'; R') với OO' = 5 cm"
+        >
+          {/* Câu a: Cắt nhau (R=3, R'=3, OO'=5) */}
+          <g transform="translate(8, 10)">
+            <circle cx="42" cy="56" r="30" fill="#e0f2fe" fillOpacity="0.45" stroke="#004d95" strokeWidth="2" />
+            <circle cx="92" cy="56" r="30" fill="#fee2e2" fillOpacity="0.4" stroke="#dc2626" strokeWidth="2" />
+            <line x1="42" y1="56" x2="92" y2="56" stroke="#0f172a" strokeWidth="1.5" />
+            <circle cx="42" cy="56" r="2.3" fill="#0f172a" />
+            <circle cx="92" cy="56" r="2.3" fill="#0f172a" />
+            <text x="34" y="51" fontSize="11" fontWeight="800" fill="#0f172a">O</text>
+            <text x="95" y="51" fontSize="11" fontWeight="800" fill="#0f172a">O&apos;</text>
+            <text x="67" y="114" fontSize="11.5" fontWeight="700" fill="#0f172a" textAnchor="middle">
+              a) Cắt nhau
+            </text>
+          </g>
+
+          {/* Câu b: Ở ngoài nhau (R=3, R'=1, OO'=5) */}
+          <g transform="translate(158, 10)">
+            <circle cx="42" cy="56" r="30" fill="#e0f2fe" fillOpacity="0.45" stroke="#004d95" strokeWidth="2" />
+            <circle cx="92" cy="56" r="10" fill="#fee2e2" fillOpacity="0.5" stroke="#dc2626" strokeWidth="2" />
+            <line x1="42" y1="56" x2="92" y2="56" stroke="#0f172a" strokeWidth="1.5" />
+            <circle cx="42" cy="56" r="2.3" fill="#0f172a" />
+            <circle cx="92" cy="56" r="2.3" fill="#0f172a" />
+            <text x="34" y="51" fontSize="11" fontWeight="800" fill="#0f172a">O</text>
+            <text x="95" y="51" fontSize="11" fontWeight="800" fill="#0f172a">O&apos;</text>
+            <text x="67" y="114" fontSize="11.5" fontWeight="700" fill="#0f172a" textAnchor="middle">
+              b) Ở ngoài nhau
+            </text>
+          </g>
+
+          {/* Câu c: Tiếp xúc trong (R=3 -> 21px, R'=8 -> 56px, OO'=5 -> 35px) */}
+          <g transform="translate(310, 4)">
+            <circle cx="68" cy="62" r="56" fill="#fee2e2" fillOpacity="0.35" stroke="#dc2626" strokeWidth="2" />
+            <circle cx="33" cy="62" r="21" fill="#e0f2fe" fillOpacity="0.6" stroke="#004d95" strokeWidth="2" />
+            <line x1="33" y1="62" x2="68" y2="62" stroke="#0f172a" strokeWidth="1.5" />
+            <circle cx="33" cy="62" r="2.3" fill="#0f172a" />
+            <circle cx="68" cy="62" r="2.3" fill="#0f172a" />
+            <text x="27" y="56" fontSize="11" fontWeight="800" fill="#0f172a">O</text>
+            <text x="72" y="56" fontSize="11" fontWeight="800" fill="#0f172a">O&apos;</text>
+            <text x="68" y="138" fontSize="11.5" fontWeight="700" fill="#0f172a" textAnchor="middle">
+              c) Tiếp xúc trong
+            </text>
+          </g>
+        </svg>
+      );
+
+    case "ch5-b17-5-26-sol":
+      return (
+        <svg
+          viewBox="0 0 460 150"
+          className="w-full max-w-[450px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 5.26: Ba trường hợp vị trí của ba điểm thẳng hàng O, A, O'"
+        >
+          {/* a) A giữa O và O' -> tiếp xúc ngoài */}
+          <g transform="translate(10, 8)">
+            <circle cx="42" cy="54" r="30" fill="#e0f2fe" fillOpacity="0.45" stroke="#004d95" strokeWidth="1.9" />
+            <circle cx="94" cy="54" r="22" fill="#fee2e2" fillOpacity="0.4" stroke="#dc2626" strokeWidth="1.9" />
+            <line x1="42" y1="54" x2="94" y2="54" stroke="#0f172a" strokeWidth="1.4" />
+            <circle cx="42" cy="54" r="2.3" fill="#0f172a" />
+            <circle cx="72" cy="54" r="2.8" fill="#059669" />
+            <circle cx="94" cy="54" r="2.3" fill="#0f172a" />
+            <text x="34" y="48" fontSize="11" fontWeight="800" fill="#0f172a">O</text>
+            <text x="68" y="45" fontSize="11" fontWeight="800" fill="#059669">A</text>
+            <text x="97" y="48" fontSize="11" fontWeight="800" fill="#0f172a">O&apos;</text>
+            <text x="66" y="114" fontSize="11" fontWeight="700" fill="#0f172a" textAnchor="middle">
+              a) Tiếp xúc ngoài
+            </text>
+          </g>
+
+          {/* b) O giữa A và O' -> tiếp xúc trong ((O') chứa (O)) */}
+          <g transform="translate(168, 8)">
+            <circle cx="68" cy="54" r="44" fill="#fee2e2" fillOpacity="0.35" stroke="#dc2626" strokeWidth="1.9" />
+            <circle cx="46" cy="54" r="22" fill="#e0f2fe" fillOpacity="0.55" stroke="#004d95" strokeWidth="1.9" />
+            <line x1="24" y1="54" x2="68" y2="54" stroke="#0f172a" strokeWidth="1.4" />
+            <circle cx="24" cy="54" r="2.8" fill="#059669" />
+            <circle cx="46" cy="54" r="2.3" fill="#0f172a" />
+            <circle cx="68" cy="54" r="2.3" fill="#0f172a" />
+            <text x="11" y="58" fontSize="11" fontWeight="800" fill="#059669">A</text>
+            <text x="41" y="47" fontSize="11" fontWeight="800" fill="#0f172a">O</text>
+            <text x="72" y="47" fontSize="11" fontWeight="800" fill="#0f172a">O&apos;</text>
+            <text x="66" y="118" fontSize="11" fontWeight="700" fill="#0f172a" textAnchor="middle">
+              b) Tiếp xúc trong
+            </text>
+          </g>
+
+          {/* c) O' giữa A và O -> tiếp xúc trong ((O) chứa (O')) */}
+          <g transform="translate(320, 8)">
+            <circle cx="62" cy="54" r="44" fill="#e0f2fe" fillOpacity="0.4" stroke="#004d95" strokeWidth="1.9" />
+            <circle cx="40" cy="54" r="22" fill="#fee2e2" fillOpacity="0.5" stroke="#dc2626" strokeWidth="1.9" />
+            <line x1="18" y1="54" x2="62" y2="54" stroke="#0f172a" strokeWidth="1.4" />
+            <circle cx="18" cy="54" r="2.8" fill="#059669" />
+            <circle cx="40" cy="54" r="2.3" fill="#0f172a" />
+            <circle cx="62" cy="54" r="2.3" fill="#0f172a" />
+            <text x="5" y="58" fontSize="11" fontWeight="800" fill="#059669">A</text>
+            <text x="34" y="47" fontSize="11" fontWeight="800" fill="#0f172a">O&apos;</text>
+            <text x="66" y="47" fontSize="11" fontWeight="800" fill="#0f172a">O</text>
+            <text x="62" y="118" fontSize="11" fontWeight="700" fill="#0f172a" textAnchor="middle">
+              c) Tiếp xúc trong
+            </text>
+          </g>
+        </svg>
+      );
+
+    case "ch5-b17-5-27-sol":
+      return (
+        <svg
+          viewBox="0 0 360 205"
+          className="w-full max-w-[340px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 5.27: Hai đường tròn (O) và (O') tiếp xúc ngoài tại A, đường thẳng qua A cắt tại B và C, OB // O'C"
+        >
+          {/* (O; 68) tại O(118, 105); (O'; 48) tại O'(234, 105); tiếp điểm A(186, 105) */}
+          <circle cx="118" cy="105" r="68" fill="#f0f9ff" fillOpacity="0.45" stroke="#004d95" strokeWidth="2" />
+          <circle cx="234" cy="105" r="48" fill="#fef2f2" fillOpacity="0.45" stroke="#004d95" strokeWidth="2" />
+          {/* Đường nối tâm OO' qua A */}
+          <line x1="118" y1="105" x2="234" y2="105" stroke="#64748b" strokeWidth="1.6" />
+          {/* Đường thẳng qua A(186, 105) góc -35° cắt (O) tại B(94.6, 41) và (O') tại C(250.6, 150.2) */}
+          <line x1="80" y1="30.8" x2="265" y2="160.3" stroke="#0f172a" strokeWidth="2" />
+          {/* Hai bán kính song song OB // O'C nổi bật màu đỏ */}
+          <line x1="118" y1="105" x2="94.6" y2="41" stroke="#dc2626" strokeWidth="2.6" />
+          <line x1="234" y1="105" x2="250.6" y2="150.2" stroke="#dc2626" strokeWidth="2.6" />
+
+          <circle cx="118" cy="105" r="3" fill="#0f172a" />
+          <circle cx="234" cy="105" r="3" fill="#0f172a" />
+          <circle cx="186" cy="105" r="3.2" fill="#059669" />
+          <circle cx="94.6" cy="41" r="3" fill="#dc2626" />
+          <circle cx="250.6" cy="150.2" r="3" fill="#dc2626" />
+
+          <text x="103" y="120" fontSize="13.5" fontWeight="800" fill="#0f172a">O</text>
+          <text x="239" y="102" fontSize="13.5" fontWeight="800" fill="#0f172a">O&apos;</text>
+          <text x="182" y="95" fontSize="13.5" fontWeight="800" fill="#059669">A</text>
+          <text x="80" y="34" fontSize="13.5" fontWeight="800" fill="#dc2626">B</text>
+          <text x="256" y="165" fontSize="13.5" fontWeight="800" fill="#dc2626">C</text>
+        </svg>
+      );
+
+    case "ch5-b17-5-28-sol":
+      return (
+        <svg
+          viewBox="0 0 340 190"
+          className="w-full max-w-[320px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 5.28: Điểm O nằm giữa hai đường thẳng song song a và b, cách a 2 cm và cách b 3 cm"
+        >
+          {/* Đường thẳng a (y = 40), O(170, 92) [d_a = 52px = 2cm], đường thẳng b (y = 170) [d_b = 78px = 3cm] */}
+          <line x1="25" y1="40" x2="315" y2="40" stroke="#0f172a" strokeWidth="2.2" />
+          <line x1="25" y1="170" x2="315" y2="170" stroke="#0f172a" strokeWidth="2.2" />
+          {/* Đường tròn (O; 2 cm) tiếp xúc a và không giao b */}
+          <circle cx="170" cy="92" r="52" fill="#e0f2fe" fillOpacity="0.55" stroke="#004d95" strokeWidth="2.2" />
+          {/* Khoảng cách từ O đến a và b */}
+          <line x1="170" y1="40" x2="170" y2="170" stroke="#dc2626" strokeWidth="1.9" />
+          <polyline points="170,51 181,51 181,40" fill="none" stroke="#334155" strokeWidth="1.4" />
+          <polyline points="170,159 181,159 181,170" fill="none" stroke="#334155" strokeWidth="1.4" />
+
+          <circle cx="170" cy="92" r="3" fill="#0f172a" />
+          <text x="155" y="96" fontSize="13.5" fontWeight="800" fill="#0f172a">O</text>
+          <text x="304" y="32" fontSize="13.5" fontWeight="800" fontStyle="italic" fill="#0f172a">a</text>
+          <text x="304" y="162" fontSize="13.5" fontWeight="800" fontStyle="italic" fill="#0f172a">b</text>
+          <text x="178" y="72" fontSize="12.5" fontWeight="700" fill="#dc2626">2 cm</text>
+          <text x="178" y="136" fontSize="12.5" fontWeight="700" fill="#dc2626">3 cm</text>
+        </svg>
+      );
+
+    case "ch5-b17-5-30-sol":
+      return (
+        <svg
+          viewBox="0 0 360 225"
+          className="w-full max-w-[340px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 5.30: Hình thang vuông ABNM với đường tròn đường kính MN tiếp xúc AB tại O"
+        >
+          {/* Đường tròn (O; 62) tâm O(180, 152), đường kính AB ngang: A(118, 152), B(242, 152)
+              Tiếp tuyến xx' tại A (x = 118), yy' tại B (x = 242).
+              Tiếp điểm P(149, 98.3) [góc -120°] => tiếp tuyến MN cắt xx' tại M(118, 116.2) và yy' tại N(242, 44.6).
+              Trung điểm Q của MN là (180, 80.4), OQ = 71.6 = MN/2! */}
+          <circle cx="180" cy="152" r="62" fill="#f0f9ff" fillOpacity="0.4" stroke="#004d95" strokeWidth="2" />
+          {/* Đường tròn đường kính MN tâm Q(180, 80.4) bán kính 71.6 tiếp xúc AB tại O */}
+          <circle cx="180" cy="80.4" r="71.6" fill="none" stroke="#dc2626" strokeWidth="2" strokeDasharray="5 3" />
+
+          {/* Đường kính AB, hai tiếp tuyến đứng, tiếp tuyến MN và đường trung bình OQ */}
+          <line x1="118" y1="152" x2="242" y2="152" stroke="#0f172a" strokeWidth="2.2" />
+          <line x1="118" y1="30" x2="118" y2="195" stroke="#0f172a" strokeWidth="1.9" />
+          <line x1="242" y1="20" x2="242" y2="195" stroke="#0f172a" strokeWidth="1.9" />
+          <line x1="118" y1="116.2" x2="242" y2="44.6" stroke="#dc2626" strokeWidth="2.4" />
+          <line x1="180" y1="152" x2="180" y2="80.4" stroke="#059669" strokeWidth="2" />
+          <polyline points="180,141 191,141 191,152" fill="none" stroke="#334155" strokeWidth="1.4" />
+
+          <circle cx="180" cy="152" r="3" fill="#0f172a" />
+          <circle cx="180" cy="80.4" r="3" fill="#059669" />
+          <circle cx="149" cy="98.3" r="3" fill="#dc2626" />
+
+          <text x="103" y="158" fontSize="13.5" fontWeight="800" fill="#0f172a">A</text>
+          <text x="248" y="158" fontSize="13.5" fontWeight="800" fill="#0f172a">B</text>
+          <text x="176" y="169" fontSize="13.5" fontWeight="800" fill="#0f172a">O</text>
+          <text x="100" y="119" fontSize="13.5" fontWeight="800" fill="#dc2626">M</text>
+          <text x="248" y="47" fontSize="13.5" fontWeight="800" fill="#dc2626">N</text>
+          <text x="140" y="92" fontSize="13" fontWeight="800" fill="#dc2626">P</text>
+          <text x="184" y="74" fontSize="13" fontWeight="800" fill="#059669">Q</text>
+        </svg>
+      );
+
+    case "ch5-b17-5-31-sol":
+      return (
+        <svg
+          viewBox="0 0 360 205"
+          className="w-full max-w-[340px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 5.31: Hai đường tròn (O) và (O') tiếp xúc ngoài tại A, cùng tiếp xúc đường thẳng d tại B và C, tam giác ABC vuông tại A"
+        >
+          {/* Đặt d là đường ngang dưới y = 172:
+              (O; 64) tại O(110, 108) -> B(110, 172);
+              (O'; 36) tại O'(206, 136) -> C(206, 172);
+              Kiểm tra OO' = √(96² + 28²) = √(9216 + 784) = √10000 = 100 = 64 + 36 (CHÍNH XÁC 100%!)
+              Tiếp điểm A = O + 0.64*(96, 28) = (171.44, 125.92);
+              Trung điểm M của BC = (158, 172) [MA = MB = MC = 48!] */}
+          <circle cx="110" cy="108" r="64" fill="#f0f9ff" fillOpacity="0.45" stroke="#004d95" strokeWidth="2" />
+          <circle cx="206" cy="136" r="36" fill="#fef2f2" fillOpacity="0.45" stroke="#004d95" strokeWidth="2" />
+          {/* Tiếp tuyến chung ngoài d */}
+          <line x1="36" y1="172" x2="310" y2="172" stroke="#0f172a" strokeWidth="2.2" />
+          <text x="302" y="164" fontSize="13" fontWeight="800" fontStyle="italic" fill="#0f172a">d</text>
+          {/* Đường nối tâm OO' */}
+          <line x1="110" y1="108" x2="206" y2="136" stroke="#64748b" strokeWidth="1.6" />
+          {/* Tam giác ABC vuông tại A */}
+          <polygon points="171.4,125.9 110,172 206,172" fill="#fee2e2" fillOpacity="0.35" stroke="#dc2626" strokeWidth="2.2" />
+          {/* Tiếp tuyến chung trong MA */}
+          <line x1="158" y1="172" x2="171.4" y2="125.9" stroke="#059669" strokeWidth="2.2" />
+
+          <circle cx="110" cy="108" r="2.8" fill="#0f172a" />
+          <circle cx="206" cy="136" r="2.8" fill="#0f172a" />
+          <circle cx="171.4" cy="125.9" r="3.2" fill="#dc2626" />
+          <circle cx="158" cy="172" r="3" fill="#059669" />
+
+          <text x="95" y="106" fontSize="13.5" fontWeight="800" fill="#0f172a">O</text>
+          <text x="212" y="136" fontSize="13.5" fontWeight="800" fill="#0f172a">O&apos;</text>
+          <text x="173" y="118" fontSize="13.5" fontWeight="800" fill="#dc2626">A</text>
+          <text x="104" y="190" fontSize="13.5" fontWeight="800" fill="#0f172a">B</text>
+          <text x="202" y="190" fontSize="13.5" fontWeight="800" fill="#0f172a">C</text>
+          <text x="152" y="190" fontSize="13.5" fontWeight="800" fill="#059669">M</text>
+        </svg>
+      );
+
     default:
       return null;
   }

@@ -22,7 +22,8 @@
           "- **Hai đường tròn tiếp xúc nhau** ($1$ điểm chung):\n  - Tiếp xúc ngoài: $OO' = R + R'$;\n  - Tiếp xúc trong: $OO' = R - R' > 0$.",
           "- **Hai đường tròn không giao nhau** ($0$ điểm chung):\n  - Ở ngoài nhau: $OO' > R + R'$;\n  - $(O)$ đựng $(O')$: $OO' < R - R'$."
         ],
-        "note": "Nếu hai đường tròn tiếp xúc nhau thì **tiếp điểm nằm trên đường nối tâm $OO'$**."
+        "note": "Nếu hai đường tròn tiếp xúc nhau thì **tiếp điểm nằm trên đường nối tâm $OO'$**.",
+        "diagramId": "ch5-b17-vi-tri-hai-duong-tron"
       }
     ]
   },
@@ -48,6 +49,8 @@
       "page": 107,
       "excerpt": "Hình 5.37 trình bày các sản phẩm mây tre đan dạng đường tròn. Chỉ ra một vài cặp đường tròn cắt nhau và không giao nhau.",
       "prompt": "Hình 5.37 cho thấy hình ảnh của những đường tròn (là viền ngoài của các sản phẩm) qua cách trình bày một số sản phẩm mây tre đan. Bằng cách đánh số các đường tròn, em hãy chỉ ra một vài cặp đường tròn cắt nhau và vài cặp đường tròn không giao nhau.",
+      "diagramId": "ch5-b17-5-24-prompt",
+      "diagramCaption": "Hình 5.37",
       "hint": "Quan sát viền ngoài các đĩa mây tre đan: hai đĩa chồng lên nhau ứng với hai đường tròn cắt nhau; hai đĩa tách rời ứng với hai đường tròn không giao nhau.",
       "solution": [
         "Đánh số các sản phẩm tròn trong Hình 5.37 từ trái sang phải, từ trên xuống dưới (ví dụ $(1), (2), (3), (4), (5), (6), (7)$):",
@@ -64,6 +67,7 @@
       "excerpt": "Cho OO' = 5 cm và (O; 3 cm). Xét vị trí tương đối với: a) (O'; 3 cm); b) (O'; 1 cm); c) (O'; 8 cm).",
       "prompt": "Cho hai điểm $O$ và $O'$ cách nhau một khoảng $5\\text{ cm}$. Mỗi đường tròn sau đây có vị trí tương đối như thế nào đối với đường tròn $(O; 3\\text{ cm})$?\na) Đường tròn $(O'; 3\\text{ cm})$;\nb) Đường tròn $(O'; 1\\text{ cm})$;\nc) Đường tròn $(O'; 8\\text{ cm})$.",
       "hint": "So sánh $OO' = 5\\text{ cm}$ với tổng và hiệu hai bán kính $|R - R'|$ và $R + R'$.",
+      "solutionDiagramId": "ch5-b17-5-25-sol",
       "solution": [
         "- **a)** $R = 3, R' = 3$: ta có $3 - 3 = 0 < OO' = 5 < 3 + 3 = 6 \\Rightarrow$ hai đường tròn **cắt nhau**.",
         "- **b)** $R = 3, R' = 1$: ta có $OO' = 5 > 3 + 1 = 4 \\Rightarrow$ hai đường tròn **ở ngoài nhau** (không giao nhau).",
@@ -79,6 +83,7 @@
       "excerpt": "Cho ba điểm thẳng hàng O, A, O'. Xét vị trí tương đối của (O; OA) và (O'; O'A) khi: a) A giữa O và O'; b) O giữa A và O'; c) O' giữa A và O.",
       "prompt": "Cho ba điểm thẳng hàng $O, A$ và $O'$. Với mỗi trường hợp sau, hãy viết hệ thức giữa các độ dài $OO', OA$ và $O'A$ rồi xét xem hai đường tròn $(O; OA)$ và $(O'; O'A)$ tiếp xúc trong hay tiếp xúc ngoài với nhau:\na) Điểm $A$ nằm giữa hai điểm $O$ và $O'$;\nb) Điểm $O$ nằm giữa hai điểm $A$ và $O'$;\nc) Điểm $O'$ nằm giữa hai điểm $A$ và $O$.",
       "hint": "Viết hệ thức cộng đoạn thẳng khi một điểm nằm giữa hai điểm kia rồi so sánh với điều kiện tiếp xúc ngoài ($OO' = R + R'$) hay tiếp xúc trong ($OO' = |R - R'|$).",
+      "solutionDiagramId": "ch5-b17-5-26-sol",
       "solution": [
         "- **a)** $A$ nằm giữa $O$ và $O'$ $\\Rightarrow OO' = OA + O'A \\Rightarrow$ hai đường tròn **tiếp xúc ngoài** tại $A$.",
         "- **b)** $O$ nằm giữa $A$ và $O'$ $\\Rightarrow O'A = OO' + OA \\Rightarrow OO' = O'A - OA > 0 \\Rightarrow$ hai đường tròn **tiếp xúc trong** tại $A$ ($(O'; O'A)$ chứa $(O; OA)$).",
@@ -94,6 +99,7 @@
       "excerpt": "Cho hai đường tròn (O) và (O') tiếp xúc ngoài tại A. Một đường thẳng qua A cắt (O) tại B và cắt (O') tại C. Chứng minh OB // O'C.",
       "prompt": "Cho hai đường tròn $(O)$ và $(O')$ tiếp xúc ngoài với nhau tại $A$. Một đường thẳng qua $A$ cắt $(O)$ tại $B$ và cắt $(O')$ tại $C$. Chứng minh rằng $OB // O'C$.",
       "hint": "Dùng hai tam giác cân $\\triangle OAB$ (tại $O$) và $\\triangle O'AC$ (tại $O'$) cùng hai góc đối đỉnh tại $A$.",
+      "solutionDiagramId": "ch5-b17-5-27-sol",
       "solution": [
         "Vì $\\triangle OAB$ cân tại $O$ ($OA = OB$) nên $\\widehat{OBA} = \\widehat{OAB}$.",
         "Vì $\\triangle O'AC$ cân tại $O'$ ($O'A = O'C$) nên $\\widehat{O'CA} = \\widehat{O'AC}$.",
@@ -110,6 +116,7 @@
       "excerpt": "Cho hai đường thẳng song song a, b; O nằm giữa a và b, cách a bằng 2 cm và cách b bằng 3 cm. a) Điều kiện R để (O; R) cắt cả a và b; b) Nếu (O; R) tiếp xúc a thì vị trí với b thế nào?",
       "prompt": "Cho hai đường thẳng $a$ và $b$ song song với nhau, điểm $O$ nằm trong phần mặt phẳng ở giữa hai đường thẳng đó. Biết rằng khoảng cách từ $O$ đến $a$ và $b$ lần lượt bằng $2\\text{ cm}$ và $3\\text{ cm}$.\na) Hỏi bán kính $R$ của đường tròn $(O; R)$ phải thoả mãn điều kiện gì để $(O; R)$ cắt cả hai đường thẳng $a$ và $b$?\nb) Biết rằng đường tròn $(O; R)$ tiếp xúc với đường thẳng $a$. Hãy xác định vị trí tương đối của đường tròn $(O; R)$ và đường thẳng $b$.",
       "hint": "Khoảng cách từ $O$ đến $a$ là $d_a = 2\\text{ cm}$, đến $b$ là $d_b = 3\\text{ cm}$.",
+      "solutionDiagramId": "ch5-b17-5-28-sol",
       "solution": [
         "- **a)** Để $(O; R)$ cắt cả $a$ và $b$ thì $R > 2\\text{ cm}$ và $R > 3\\text{ cm}$, tức là **$R > 3\\text{ cm}$**.",
         "- **b)** Vì $(O; R)$ tiếp xúc với đường thẳng $a$ nên $R = d_a = 2\\text{ cm}$. Khi đó $R = 2\\text{ cm} < d_b = 3\\text{ cm}$ nên **đường tròn $(O; R)$ và đường thẳng $b$ không giao nhau**."
@@ -140,6 +147,7 @@
       "excerpt": "Cho (O) đường kính AB, tiếp tuyến xx' tại A, yy' tại B. Tiếp tuyến tại P cắt xx', yy' tại M, N. a) MN = MA + NB; b) Đường qua O vuông góc AB cắt MN tại Q là trung điểm MN; c) AB tiếp xúc đường tròn đường kính MN.",
       "prompt": "Cho đường tròn $(O)$ đường kính $AB$, tiếp tuyến $xx'$ tại $A$ và tiếp tuyến $yy'$ tại $B$ của $(O)$. Một tiếp tuyến thứ ba của $(O)$ tại điểm $P$ ($P$ khác $A$ và $B$) cắt $xx'$ tại $M$ và cắt $yy'$ tại $N$.\na) Chứng minh rằng $MN = MA + NB$.\nb) Đường thẳng đi qua $O$ và vuông góc với $AB$ cắt $NM$ tại $Q$. Chứng minh rằng $Q$ là trung điểm của đoạn $MN$.\nc) Chứng minh rằng $AB$ tiếp xúc với đường tròn đường kính $MN$.",
       "hint": "Câu a dùng tính chất hai tiếp tuyến cắt nhau; câu b dùng đường trung bình hình thang vuông $ABNM$; câu c chứng minh $QO = \\dfrac{MN}{2}$ và $QO \\perp AB$ tại $O$.",
+      "solutionDiagramId": "ch5-b17-5-30-sol",
       "solution": [
         "#### a) Chứng minh $\\boldsymbol{MN = MA + NB}$",
         "Theo tính chất hai tiếp tuyến cắt nhau tại $M$ và $N$, ta có $MP = MA$ và $NP = NB$.",
@@ -162,6 +170,7 @@
       "excerpt": "Cho (O) và (O') tiếp xúc ngoài tại A, cùng tiếp xúc đường thẳng d tại B và C. Tiếp tuyến của (O) tại A cắt BC tại M. a) MA tiếp xúc (O'); b) M là trung điểm BC và ΔABC vuông.",
       "prompt": "Cho hai đường tròn $(O)$ và $(O')$ tiếp xúc ngoài với nhau tại $A$ và cùng tiếp xúc với đường thẳng $d$ tại $B$ và $C$ (khác $A$), trong đó $B \\in (O)$ và $C \\in (O')$. Tiếp tuyến của $(O)$ tại $A$ cắt $BC$ tại $M$. Chứng minh rằng:\na) Đường thẳng $MA$ tiếp xúc với $(O')$;\nb) Điểm $M$ là trung điểm của đoạn thẳng $BC$ từ đó suy ra $ABC$ là tam giác vuông.",
       "hint": "Vì $(O)$ và $(O')$ tiếp xúc ngoài tại $A$ nên $O, A, O'$ thẳng hàng và $MA \\perp OA \\Rightarrow MA \\perp O'A$. Câu b dùng $MA = MB$ và $MA = MC$.",
+      "solutionDiagramId": "ch5-b17-5-31-sol",
       "solution": [
         "#### a) Chứng minh $\\boldsymbol{MA}$ tiếp xúc với $\\boldsymbol{(O')}$",
         "Vì $(O)$ và $(O')$ tiếp xúc ngoài tại $A$ nên ba điểm $O, A, O'$ thẳng hàng.",
