@@ -1,0 +1,148 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-28-duong-tron-ngoai-tiep-va-duong-tron-noi-tiep-cua-mot-tam-giac",
+  "chapterId": "chuong-9",
+  "volume": 2,
+  "title": "Bài 28: Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác",
+  "seoTitle": "Giải Toán 9 Bài 28: Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác (đủ 9.7 – 9.12 Tập 2) - Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm và lời giải chi tiết trọn bộ 6 bài tập Bài 28 SGK Toán 9 Tập 2 Kết nối tri thức (Bài 9.7 đến Bài 9.12 trang 76) kèm đầy đủ 6 hình vẽ SVG chuẩn SGK (gồm Hình 9.23).",
+  "updatedAt": "2026-12-24T14:15:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "theory": {
+    "slug": "ly-thuyet-bai-28-duong-tron-ngoai-tiep-va-duong-tron-noi-tiep-cua-mot-tam-giac",
+    "title": "Lý thuyết Bài 28: Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác — Toán 9 Kết nối tri thức",
+    "summary": "1. Đường tròn ngoại tiếp tam giác (tâm là giao 3 đường trung trực; tam giác vuông có tâm là trung điểm cạnh huyền) — 2. Đường tròn nội tiếp tam giác (tâm là giao 3 đường phân giác) — 3. Công thức R, r của tam giác đều cạnh a.",
+    "blocks": [
+      {
+        "heading": "1. Đường tròn ngoại tiếp và đường tròn nội tiếp tam giác",
+        "subHeading": "Cách xác định tâm và bán kính trong các trường hợp đặc biệt",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "- **Đường tròn ngoại tiếp tam giác** đi qua cả $3$ đỉnh; tâm $O$ là giao điểm của **ba đường trung trực**. Với tam giác vuông, tâm là trung điểm cạnh huyền và $R = \\dfrac{\\text{cạnh huyền}}{2}$.",
+          "- **Đường tròn nội tiếp tam giác** tiếp xúc với cả $3$ cạnh; tâm $I$ là giao điểm của **ba đường phân giác trong**.",
+          "- Với **tam giác đều cạnh $a$**: tâm ngoại tiếp trùng tâm nội tiếp (và trùng trọng tâm), với:",
+          "$$R = \\dfrac{a\\sqrt{3}}{3}, \\qquad r = \\dfrac{a\\sqrt{3}}{6} = \\dfrac{R}{2}.$$"
+        ],
+        "diagramId": "ch9-b28-ngoai-noi-tiep-theory"
+      }
+    ]
+  },
+  "quickQuizzes": [
+    {
+      "question": "Bán kính đường tròn ngoại tiếp tam giác đều cạnh $a = 6\\text{ cm}$ bằng:",
+      "options": [
+        "$\\sqrt{3}\\text{ cm}$",
+        "$2\\sqrt{3}\\text{ cm}$",
+        "$3\\sqrt{3}\\text{ cm}$",
+        "$6\\text{ cm}$"
+      ],
+      "correctIndex": 1,
+      "explanation": "$R = \\dfrac{a\\sqrt{3}}{3} = \\dfrac{6\\sqrt{3}}{3} = 2\\sqrt{3}\\text{ cm}$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-9-7-trang-76-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.7 trang 76 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 76,
+      "excerpt": "Tính bán kính đường tròn (O) ngoại tiếp tam giác ABC vuông cân tại A có độ dài cạnh bên bằng 2√2 cm.",
+      "prompt": "Cho đường tròn $(O)$ ngoại tiếp tam giác $ABC$. Tính bán kính của $(O)$, biết rằng $ABC$ là tam giác vuông cân tại $A$ và có độ dài cạnh bên bằng $2\\sqrt{2}\\text{ cm}$.",
+      "hint": "Tính cạnh huyền $BC$ bằng định lí Pythagore, bán kính đường tròn ngoại tiếp tam giác vuông bằng $\\dfrac{BC}{2}$.",
+      "solutionDiagramId": "ch9-b28-9-7-sol",
+      "solution": [
+        "Vì $\\triangle ABC$ vuông cân tại $A$ có $AB = AC = 2\\sqrt{2}\\text{ cm}$ nên độ dài cạnh huyền $BC$ là:",
+        "$$BC = \\sqrt{AB^2 + AC^2} = \\sqrt{(2\\sqrt{2})^2 + (2\\sqrt{2})^2} = \\sqrt{8 + 8} = 4\\text{ (cm)}.$$",
+        "Đường tròn ngoại tiếp tam giác vuông có đường kính là cạnh huyền $BC$, do đó bán kính của $(O)$ là:",
+        "$$R = \\dfrac{BC}{2} = \\dfrac{4}{2} = 2\\text{ (cm)}.$$"
+      ]
+    },
+    {
+      "slug": "bai-9-8-trang-76-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.8 trang 76 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 76,
+      "excerpt": "Tam giác đều ABC nội tiếp đường tròn (O) bán kính 3 cm. Tính diện tích tam giác ABC.",
+      "prompt": "Cho tam giác đều $ABC$ nội tiếp đường tròn $(O)$. Biết rằng đường tròn $(O)$ có bán kính bằng $3\\text{ cm}$. Tính diện tích tam giác $ABC$.",
+      "hint": "Từ công thức $R = \\dfrac{a\\sqrt{3}}{3}$ suy ra cạnh $a = R\\sqrt{3} = 3\\sqrt{3}\\text{ cm}$, rồi tính diện tích $S = \\dfrac{a^2\\sqrt{3}}{4}$.",
+      "solutionDiagramId": "ch9-b28-9-8-sol",
+      "solution": [
+        "Gọi $a$ là độ dài cạnh của tam giác đều $ABC$. Vì bán kính đường tròn ngoại tiếp là $R = \\dfrac{a\\sqrt{3}}{3} = 3\\text{ cm}$ nên:",
+        "$$a = 3\\sqrt{3}\\text{ (cm)}.$$",
+        "Chiều cao của tam giác đều $ABC$ là $h = \\dfrac{a\\sqrt{3}}{2} = \\dfrac{3\\sqrt{3} \\cdot \\sqrt{3}}{2} = \\dfrac{9}{2}\\text{ (cm)}$.",
+        "Diện tích tam giác $ABC$ là:",
+        "$$S = \\dfrac{1}{2}ah = \\dfrac{1}{2} \\cdot 3\\sqrt{3} \\cdot \\dfrac{9}{2} = \\dfrac{27\\sqrt{3}}{4} \\approx 11{,}69\\text{ (cm}^2\\text{)}.$$"
+      ]
+    },
+    {
+      "slug": "bai-9-9-trang-76-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.9 trang 76 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 76,
+      "excerpt": "Cho tam giác ABC nội tiếp (O), H là trực tâm của tam giác ABC. Chứng minh ∠BAH = ∠OAC.",
+      "prompt": "Cho tam giác $ABC$ nội tiếp đường tròn $(O)$. Gọi $H$ là trực tâm của tam giác $ABC$. Chứng minh rằng $\\widehat{BAH} = \\widehat{OAC}$.",
+      "hint": "Kẻ đường kính $AD$ của $(O)$. Chứng minh $\\widehat{BAH} = 90^\\circ - \\widehat{ABC}$ và $\\widehat{OAC} = 90^\\circ - \\widehat{ADC}$, rồi dùng $\\widehat{ABC} = \\widehat{ADC}$.",
+      "solutionDiagramId": "ch9-b28-9-9-sol",
+      "solution": [
+        "Kẻ đường kính $AD$ của đường tròn $(O)$ và gọi $E$ là giao điểm của $AH$ với $BC$ ($AE \\perp BC$ vì $H$ là trực tâm).",
+        "- Xét $\\triangle ABE$ vuông tại $E$: $\\widehat{BAH} = 90^\\circ - \\widehat{ABC}$.",
+        "- Vì $AD$ là đường kính của $(O)$ nên $\\widehat{ACD} = 90^\\circ$ (góc nội tiếp chắn nửa đường tròn). Xét $\\triangle ACD$ vuông tại $C$: $\\widehat{OAC} = \\widehat{DAC} = 90^\\circ - \\widehat{ADC}$.",
+        "- Mặt khác, $\\widehat{ABC}$ và $\\widehat{ADC}$ là hai góc nội tiếp cùng chắn cung nhỏ $AC$ nên $\\widehat{ABC} = \\widehat{ADC}$.",
+        "Từ các điều trên suy ra **$\\widehat{BAH} = \\widehat{OAC}$** (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-9-10-trang-76-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.10 trang 76 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 76,
+      "excerpt": "Cho đường tròn (I) nội tiếp tam giác ABC với các tiếp điểm E, F trên AB, AC. Chứng minh ∠EIF + ∠BAC = 180°.",
+      "prompt": "Cho đường tròn $(I)$ nội tiếp tam giác $ABC$ với các tiếp điểm trên các cạnh $AB, AC$ lần lượt là $E, F$. Chứng minh rằng $\\widehat{EIF} + \\widehat{BAC} = 180^\\circ$.",
+      "hint": "Vì $AB, AC$ là tiếp tuyến của $(I)$ tại $E, F$ nên $\\widehat{AEI} = \\widehat{AFI} = 90^\\circ$. Áp dụng tổng $4$ góc trong tứ giác $AEIF$.",
+      "solutionDiagramId": "ch9-b28-9-10-sol",
+      "solution": [
+        "Vì đường tròn $(I)$ tiếp xúc với các cạnh $AB, AC$ lần lượt tại $E, F$ nên $IE \\perp AB$ và $IF \\perp AC$, suy ra $\\widehat{AEI} = 90^\\circ$ và $\\widehat{AFI} = 90^\\circ$.",
+        "Tổng bốn góc trong tứ giác $AEIF$ bằng $360^\\circ$ nên:",
+        "$$\\widehat{EIF} + \\widehat{BAC} = 360^\\circ - (\\widehat{AEI} + \\widehat{AFI}) = 360^\\circ - 180^\\circ = 180^\\circ \\quad (\\text{đpcm}).$$"
+      ]
+    },
+    {
+      "slug": "bai-9-11-trang-76-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.11 trang 76 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 76,
+      "excerpt": "Cho tam giác đều ABC ngoại tiếp đường tròn (I) bán kính 1 cm. Tính độ dài các cạnh của tam giác ABC.",
+      "prompt": "Cho tam giác đều $ABC$ ngoại tiếp đường tròn $(I)$. Tính độ dài các cạnh của tam giác $ABC$ biết rằng bán kính của $(I)$ bằng $1\\text{ cm}$.",
+      "hint": "Áp dụng công thức bán kính đường tròn nội tiếp tam giác đều cạnh $a$: $r = \\dfrac{a\\sqrt{3}}{6}$.",
+      "solution": [
+        "Gọi $a$ (cm) là độ dài cạnh của tam giác đều $ABC$.",
+        "Bán kính đường tròn nội tiếp tam giác đều cạnh $a$ là $r = \\dfrac{a\\sqrt{3}}{6}$.",
+        "Thay $r = 1\\text{ cm}$, ta được: $\\dfrac{a\\sqrt{3}}{6} = 1 \\Rightarrow a = \\dfrac{6}{\\sqrt{3}} = 2\\sqrt{3}\\text{ (cm)}$.",
+        "Vậy mỗi cạnh của tam giác đều $ABC$ dài **$2\\sqrt{3}\\text{ cm}$**."
+      ]
+    },
+    {
+      "slug": "bai-9-12-trang-76-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.12 trang 76 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 76,
+      "excerpt": "Khung gỗ tam giác đều đặt vừa khít đồng hồ tròn đường kính 30 cm (Hình 9.23). Tính độ dài các cạnh phía bên trong khung gỗ.",
+      "prompt": "Người ta muốn làm một khung gỗ hình tam giác đều để đặt vừa khít một chiếc đồng hồ hình tròn có đường kính $30\\text{ cm}$ (Hình 9.23). Hỏi độ dài các cạnh (phía bên trong) của khung gỗ phải bằng bao nhiêu?",
+      "diagramId": "ch9-b28-9-12-prompt",
+      "diagramCaption": "Hình 9.23",
+      "hint": "Đồng hồ là đường tròn nội tiếp tam giác đều với bán kính $r = \\dfrac{30}{2} = 15\\text{ cm}$, dùng $r = \\dfrac{a\\sqrt{3}}{6}$.",
+      "solution": [
+        "Chiếc đồng hồ đặt vừa khít bên trong khung gỗ tam giác đều chính là đường tròn nội tiếp tam giác đều đó, với bán kính $r = \\dfrac{30}{2} = 15\\text{ (cm)}$.",
+        "Gọi $a$ (cm) là độ dài mỗi cạnh phía bên trong khung gỗ. Áp dụng công thức $r = \\dfrac{a\\sqrt{3}}{6}$, ta có:",
+        "$$a = \\dfrac{6r}{\\sqrt{3}} = 2\\sqrt{3}r = 2\\sqrt{3} \\cdot 15 = 30\\sqrt{3} \\approx 51{,}96\\text{ (cm)}.$$",
+        "Vậy độ dài mỗi cạnh phía bên trong của khung gỗ là **$30\\sqrt{3}\\text{ cm}$** (xấp xỉ $52\\text{ cm}$)."
+      ]
+    }
+  ]
+}

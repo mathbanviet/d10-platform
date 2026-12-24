@@ -1,0 +1,156 @@
+{
+  "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-27-goc-noi-tiep",
+  "chapterId": "chuong-9",
+  "volume": 2,
+  "title": "Bài 27: Góc nội tiếp",
+  "seoTitle": "Giải Toán 9 Bài 27: Góc nội tiếp (đủ 9.1 – 9.6 trang 70, 71 Tập 2) - Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm và lời giải chi tiết trọn bộ 6 bài tập Bài 27 SGK Toán 9 Tập 2 Kết nối tri thức (Bài 9.1 đến Bài 9.6 trang 70, 71) kèm đầy đủ 6 hình vẽ SVG chuẩn SGK (Hình 9.7 – 9.11).",
+  "updatedAt": "2026-12-24T14:05:00+07:00",
+  "relatedExamSlug": "de-va-loi-giai-mon-toan-lop-9-kiem-tra-cuoi-hoc-ky-1-nam-2026-2027",
+  "theory": {
+    "slug": "ly-thuyet-bai-27-goc-noi-tiep",
+    "title": "Lý thuyết Bài 27: Góc nội tiếp — Toán 9 Kết nối tri thức",
+    "summary": "1. Định nghĩa góc nội tiếp và cung bị chắn — 2. Định lí số đo góc nội tiếp bằng nửa số đo cung bị chắn (và bằng nửa góc ở tâm cùng chắn một cung) — 3. Các hệ quả quan trọng.",
+    "blocks": [
+      {
+        "heading": "1. Định nghĩa và định lí về góc nội tiếp",
+        "subHeading": "Mối liên hệ giữa góc nội tiếp, cung bị chắn và góc ở tâm",
+        "boxTitle": "Định lí trọng tâm",
+        "boxContent": [
+          "- **Góc nội tiếp** là góc có đỉnh nằm trên đường tròn và hai cạnh chứa hai dây cung của đường tròn đó.",
+          "- **Định lí:** Trong một đường tròn, số đo của góc nội tiếp bằng **nửa số đo của cung bị chắn** (và bằng nửa số đo của góc ở tâm cùng chắn cung đó): $\\widehat{BAC} = \\dfrac{1}{2}\\widehat{BOC} = \\dfrac{1}{2}\\text{sđ}\\;\\overset{\\frown}{BC}$.",
+          "- **Hệ quả:** Các góc nội tiếp cùng chắn một cung (hoặc chắn hai cung bằng nhau) thì **bằng nhau**; góc nội tiếp chắn nửa đường tròn là **góc vuông ($90^\\circ$)**."
+        ],
+        "diagramId": "ch9-b27-goc-noi-tiep-theory"
+      }
+    ]
+  },
+  "quickQuizzes": [
+    {
+      "question": "Trong đường tròn $(O)$, góc ở tâm $\\widehat{BOC} = 80^\\circ$. Góc nội tiếp $\\widehat{BAC}$ cùng chắn cung nhỏ $BC$ có số đo bằng:",
+      "options": [
+        "$20^\\circ$",
+        "$40^\\circ$",
+        "$80^\\circ$",
+        "$160^\\circ$"
+      ],
+      "correctIndex": 1,
+      "explanation": "Góc nội tiếp bằng nửa góc ở tâm cùng chắn một cung: $\\widehat{BAC} = \\dfrac{1}{2}\\widehat{BOC} = 40^\\circ$."
+    }
+  ],
+  "items": [
+    {
+      "slug": "bai-9-1-trang-70-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.1 trang 70 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 70,
+      "excerpt": "Những khẳng định nào sau đây là đúng về góc nội tiếp (a, b, c, d)?",
+      "prompt": "Những khẳng định nào sau đây là đúng?\na) Hai góc nội tiếp bằng nhau thì chắn cùng một cung.\nb) Góc nội tiếp nhỏ hơn $90^\\circ$ có số đo bằng nửa số đo của góc ở tâm chắn cùng một cung.\nc) Góc nội tiếp chắn cung nhỏ có số đo bằng số đo của góc ở tâm chắn cùng một cung.\nd) Hai góc nội tiếp bằng nhau thì chắn hai cung bằng nhau.",
+      "hint": "Đối chiếu từng câu với định lí và hệ quả góc nội tiếp trong một đường tròn.",
+      "solution": [
+        "- **a) Sai:** Hai góc nội tiếp bằng nhau có thể chắn hai cung bằng nhau khác nhau (không nhất thiết cùng một cung).",
+        "- **b) Đúng.**",
+        "- **c) Sai:** Số đo góc nội tiếp chỉ bằng **nửa** số đo góc ở tâm chắn cùng một cung.",
+        "- **d) Đúng** (trong cùng một đường tròn hoặc hai đường tròn bằng nhau).",
+        "Vậy các khẳng định đúng là **b)** và **d)**."
+      ]
+    },
+    {
+      "slug": "bai-9-2-trang-71-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.2 trang 71 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 71,
+      "excerpt": "Cho các điểm như Hình 9.7. Tính số đo các góc của tam giác ABC, biết ∠AOB = 120°, ∠BOC = 80°.",
+      "prompt": "Cho các điểm như Hình 9.7. Tính số đo các góc của tam giác $ABC$, biết rằng $\\widehat{AOB} = 120^\\circ$, $\\widehat{BOC} = 80^\\circ$.",
+      "diagramId": "ch9-b27-9-2-prompt",
+      "diagramCaption": "Hình 9.7",
+      "hint": "Dùng hệ thức góc nội tiếp bằng nửa góc ở tâm cùng chắn một cung và tổng $3$ góc trong tam giác bằng $180^\\circ$.",
+      "solution": [
+        "Trong đường tròn $(O)$:",
+        "- Góc nội tiếp $\\widehat{ACB}$ và góc ở tâm $\\widehat{AOB}$ cùng chắn cung nhỏ $AB$ nên $\\widehat{ACB} = \\dfrac{1}{2}\\widehat{AOB} = \\dfrac{120^\\circ}{2} = \\mathbf{60^\\circ}$.",
+        "- Góc nội tiếp $\\widehat{BAC}$ và góc ở tâm $\\widehat{BOC}$ cùng chắn cung nhỏ $BC$ nên $\\widehat{BAC} = \\dfrac{1}{2}\\widehat{BOC} = \\dfrac{80^\\circ}{2} = \\mathbf{40^\\circ}$.",
+        "- Tổng ba góc trong $\\triangle ABC$ bằng $180^\\circ$ nên $\\widehat{ABC} = 180^\\circ - (60^\\circ + 40^\\circ) = \\mathbf{80^\\circ}$."
+      ]
+    },
+    {
+      "slug": "bai-9-3-trang-71-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.3 trang 71 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 71,
+      "excerpt": "Cho (O) và hai dây cung AC, BD cắt nhau tại X (Hình 9.8). Tính số đo góc AXB biết ∠ADB = 30° và ∠DBC = 50°.",
+      "prompt": "Cho đường tròn $(O)$ và hai dây cung $AC, BD$ cắt nhau tại $X$ (Hình 9.8). Tính số đo góc $AXB$ biết rằng $\\widehat{ADB} = 30^\\circ$ và $\\widehat{DBC} = 50^\\circ$.",
+      "diagramId": "ch9-b27-9-3-prompt",
+      "diagramCaption": "Hình 9.8",
+      "hint": "Chứng minh $\\widehat{ACB} = \\widehat{ADB} = 30^\\circ$ (cùng chắn cung nhỏ $AB$), rồi dùng tính chất góc ngoài tại $X$ của $\\triangle BXC$.",
+      "solution": [
+        "Trong đường tròn $(O)$, hai góc nội tiếp $\\widehat{ACB}$ và $\\widehat{ADB}$ cùng chắn cung nhỏ $AB$ nên:",
+        "$$\\widehat{ACB} = \\widehat{ADB} = 30^\\circ.$$",
+        "Xét $\\triangle BXC$ có $\\widehat{AXB}$ là góc ngoài tại đỉnh $X$, do đó:",
+        "$$\\widehat{AXB} = \\widehat{XBC} + \\widehat{XCB} = 50^\\circ + 30^\\circ = 80^\\circ.$$",
+        "Vậy **$\\widehat{AXB} = 80^\\circ$**."
+      ]
+    },
+    {
+      "slug": "bai-9-4-trang-71-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.4 trang 71 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 71,
+      "excerpt": "Hai dây AB, CD của (O) cắt nhau tại I (Hình 9.9). a) Biết ∠AOC = 60°, ∠BOD = 80°, tính ∠AID; b) Chứng minh IA·IB = IC·ID.",
+      "prompt": "Cho đường tròn $(O)$ và hai dây cung $AB, CD$ cắt nhau tại điểm $I$ nằm trong $(O)$ (Hình 9.9).\na) Biết rằng $\\widehat{AOC} = 60^\\circ$, $\\widehat{BOD} = 80^\\circ$. Tính số đo của góc $AID$.\nb) Chứng minh rằng $IA \\cdot IB = IC \\cdot ID$.",
+      "diagramId": "ch9-b27-9-4-prompt",
+      "diagramCaption": "Hình 9.9",
+      "hint": "Câu a tính $\\widehat{ADC} = \\dfrac{1}{2}\\widehat{AOC}$ và $\\widehat{BAD} = \\dfrac{1}{2}\\widehat{BOD}$; câu b chứng minh $\\triangle IAC \\sim \\triangle IDB$ (g.g).",
+      "solution": [
+        "#### a) Tính số đo góc $\\boldsymbol{AID}$",
+        "Trong đường tròn $(O)$: $\\widehat{ADC} = \\dfrac{1}{2}\\widehat{AOC} = 30^\\circ$ (cùng chắn cung nhỏ $AC$) và $\\widehat{BAD} = \\dfrac{1}{2}\\widehat{BOD} = 40^\\circ$ (cùng chắn cung nhỏ $BD$).",
+        "Trong $\\triangle AID$: $\\widehat{AID} = 180^\\circ - (\\widehat{IAD} + \\widehat{IDA}) = 180^\\circ - (40^\\circ + 30^\\circ) = \\mathbf{110^\\circ}$.",
+        "#### b) Chứng minh $\\boldsymbol{IA \\cdot IB = IC \\cdot ID}$",
+        "Xét $\\triangle IAC$ và $\\triangle IDB$ có:",
+        "- $\\widehat{AIC} = \\widehat{DIB}$ (hai góc đối đỉnh);\n- $\\widehat{ICA} = \\widehat{IBD}$ (hai góc nội tiếp cùng chắn cung nhỏ $AD$).",
+        "Suy ra $\\triangle IAC \\sim \\triangle IDB$ (g.g), do đó $\\dfrac{IA}{ID} = \\dfrac{IC}{IB} \\Rightarrow \\mathbf{IA \\cdot IB = IC \\cdot ID}$ (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-9-5-trang-71-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.5 trang 71 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 71,
+      "excerpt": "Cho (O) đường kính AB, S ngoài (O); SA, SB cắt (O) tại M, N; P = BM ∩ AN (Hình 9.10). Chứng minh SP ⊥ AB.",
+      "prompt": "Cho đường tròn $(O)$, đường kính $AB$ và điểm $S$ nằm ngoài $(O)$. Cho hai đường thẳng $SA, SB$ lần lượt cắt $(O)$ tại $M$ (khác $A$) và $N$ (khác $B$). Gọi $P$ là giao điểm của $BM$ và $AN$ (Hình 9.10). Chứng minh rằng $SP$ vuông góc với $AB$.",
+      "diagramId": "ch9-b27-9-5-prompt",
+      "diagramCaption": "Hình 9.10",
+      "hint": "Dùng góc nội tiếp chắn nửa đường tròn bằng $90^\\circ$ để chứng minh $BM, AN$ là hai đường cao của $\\triangle SAB$, suy ra $P$ là trực tâm.",
+      "solution": [
+        "Vì $AB$ là đường kính của $(O)$ nên các góc nội tiếp chắn nửa đường tròn đều là góc vuông:",
+        "- $\\widehat{AMB} = 90^\\circ \\Rightarrow BM \\perp SA$;\n- $\\widehat{ANB} = 90^\\circ \\Rightarrow AN \\perp SB$.",
+        "Xét $\\triangle SAB$ có hai đường cao $BM$ và $AN$ cắt nhau tại $P$, nên $P$ là **trực tâm** của $\\triangle SAB$.",
+        "Do đó $SP$ là đường cao thứ ba của $\\triangle SAB$, suy ra **$SP \\perp AB$** (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-9-6-trang-71-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 9.6 trang 71 Toán 9 Tập 2",
+      "sectionTitle": "Bài tập SGK",
+      "page": 71,
+      "excerpt": "Trên sân bóng, quả bóng tại điểm phạt đền có góc sút 36° và cách mỗi cọc gôn 11,6 m (Hình 9.11). Đặt bóng cách điểm phạt đền 11,6 m thì góc sút bằng bao nhiêu?",
+      "prompt": "Trên sân bóng, khi quả bóng được đặt tại điểm phạt đền thì có góc sút bằng $36^\\circ$ và quả bóng cách mỗi cọc gôn $11{,}6\\text{ m}$ (Hình 9.11). Hỏi khi quả bóng đặt ở vị trí cách điểm phạt đền $11{,}6\\text{ m}$ thì góc sút bằng bao nhiêu?",
+      "diagramId": "ch9-b27-9-6-prompt",
+      "diagramCaption": "Hình 9.11",
+      "hint": "Hai cọc gôn $A, B$ và vị trí đặt bóng $C$ đều cách điểm phạt đền $O$ đúng $11{,}6\\text{ m}$ nên cùng thuộc đường tròn $(O; 11{,}6\\text{ m})$.",
+      "solution": [
+        "Gọi $O$ là điểm phạt đền, $A$ và $B$ là hai cọc gôn, $C$ là vị trí đặt quả bóng mới.",
+        "Vì $OA = OB = OC = 11{,}6\\text{ m}$ nên ba điểm $A, B, C$ cùng nằm trên đường tròn tâm $O$ bán kính $11{,}6\\text{ m}$.",
+        "Khi đó góc sút $\\widehat{ACB}$ là góc nội tiếp chắn cung nhỏ $AB$, còn $\\widehat{AOB} = 36^\\circ$ là góc ở tâm cùng chắn cung nhỏ $AB$.",
+        "Do đó **$\\widehat{ACB} = \\dfrac{1}{2}\\widehat{AOB} = \\dfrac{36^\\circ}{2} = 18^\\circ$**.",
+        "Vậy khi đặt bóng ở vị trí cách điểm phạt đền $11{,}6\\text{ m}$ thì góc sút bằng **$18^\\circ$**."
+      ]
+    }
+  ]
+}
