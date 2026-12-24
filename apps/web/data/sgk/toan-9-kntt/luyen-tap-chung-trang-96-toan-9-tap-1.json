@@ -31,6 +31,7 @@
       "excerpt": "Cho đường tròn (O) và dây AB không đi qua tâm. Gọi A', B' đối xứng A, B qua O. Chứng minh đường trung trực của A'B' là trục đối xứng của (O).",
       "prompt": "Cho đường tròn $(O)$ và dây $AB$ không đi qua tâm. Gọi $A', B'$ lần lượt là hai điểm đối xứng với $A$ và $B$ qua tâm $O$. Chứng minh rằng đường trung trực của đoạn thẳng $A'B'$ là một trục đối xứng của đường tròn $(O)$.",
       "hint": "Chứng minh $OA' = OB'$ để suy ra $O$ thuộc đường trung trực của $A'B'$.",
+      "solutionDiagramId": "ch5-ltc-5-14-sol",
       "solution": [
         "Vì $A', B'$ lần lượt đối xứng với $A, B$ qua tâm $O$ nên $OA' = OA = R$ và $OB' = OB = R$, suy ra $OA' = OB'$.",
         "Do đó tâm $O$ nằm trên đường trung trực của đoạn thẳng $A'B'$.",
@@ -46,6 +47,7 @@
       "excerpt": "Cho tam giác ABC không vuông, đường cao BH, CK. a) Chứng minh H, K thuộc đường tròn đường kính BC; b) Chứng minh KH < BC.",
       "prompt": "Cho tam giác $ABC$ không phải là tam giác vuông. Gọi $H$ và $K$ lần lượt là chân các đường cao hạ từ $B$ và $C$ của tam giác $ABC$.\na) Chứng minh rằng hai điểm $H$ và $K$ cùng thuộc đường tròn đường kính $BC$.\nb) Chứng minh rằng $KH < BC$.",
       "hint": "Gọi $O$ là trung điểm $BC$, dùng tính chất trung tuyến ứng với cạnh huyền và tính chất đường kính là dây lớn nhất.",
+      "solutionDiagramId": "ch5-ltc-5-15-sol",
       "solution": [
         "#### a) Chứng minh $\\boldsymbol{H, K}$ cùng thuộc đường tròn đường kính $\\boldsymbol{BC}$",
         "Gọi $O$ là trung điểm của $BC$. Trong $\\triangle BHC$ vuông tại $H$ có trung tuyến $OH = \\dfrac{BC}{2}$; trong $\\triangle BKC$ vuông tại $K$ có trung tuyến $OK = \\dfrac{BC}{2}$.",
@@ -63,6 +65,8 @@
       "page": 97,
       "excerpt": "Guồng nước hình tròn có phần chìm dưới nước dây cung AB = 4 m, điểm thấp nhất C cách mặt nước HC = 0,5 m. Tính bán kính của guồng nước.",
       "prompt": "Một chiếc guồng nước có dạng hình tròn bán kính $R$ (m); trục của nó đặt ở tâm $O$ (Hình 5.22). Phần bị chìm dưới mặt nước tạo thành dây cung $AB = 4\\text{ m}$, điểm thấp nhất $C$ trên vành guồng cách mặt nước $HC = 0{,}5\\text{ m}$ ($OC \\perp AB$ tại $H$). Tính bán kính $R$ của guồng nước.",
+      "diagramId": "ch5-ltc-5-16-prompt",
+      "diagramCaption": "Hình 5.22",
       "hint": "Trong $\\triangle OHA$ vuông tại $H$, ta có $AH = 2\\text{ m}$, $OH = R - 0{,}5$ và $OA = R$, áp dụng định lí Pythagore.",
       "solution": [
         "Vì $OC \\perp AB$ tại $H$ nên $H$ là trung điểm của $AB$, suy ra $AH = \\dfrac{4}{2} = 2\\text{ (m)}$ và $OH = OC - HC = R - 0{,}5\\text{ (m)}$.",
@@ -80,6 +84,7 @@
       "excerpt": "Cho (O; 5 cm). a) Nêu cách vẽ dây AB cách O bằng 2,5 cm; b) Tính AB; c) Tính số đo và độ dài cung nhỏ AB; d) Tính diện tích hình quạt tròn ứng với cung nhỏ AB.",
       "prompt": "Cho đường tròn $(O; 5\\text{ cm})$.\na) Hãy nêu cách vẽ dây $AB$ sao cho khoảng cách từ điểm $O$ đến dây $AB$ bằng $2{,}5\\text{ cm}$.\nb) Tính độ dài của dây $AB$ trong câu a (làm tròn đến hàng phần trăm).\nc) Tính số đo và độ dài của cung nhỏ $AB$.\nd) Tính diện tích hình quạt tròn ứng với cung nhỏ $AB$.",
       "hint": "$OH = 2{,}5\\text{ cm} = \\dfrac{R}{2}$, suy ra $\\cos \\widehat{AOH} = \\dfrac{1}{2} \\Rightarrow \\widehat{AOH} = 60^\\circ$.",
+      "solutionDiagramId": "ch5-ltc-5-17-sol",
       "solution": [
         "#### a) Cách vẽ dây $\\boldsymbol{AB}$",
         "Vẽ bán kính $OM = 5\\text{ cm}$, lấy trung điểm $H$ của $OM$ (khi đó $OH = 2{,}5\\text{ cm}$). Qua $H$ kẻ đường thẳng vuông góc với $OM$, cắt $(O)$ tại hai điểm $A$ và $B$ thì dây $AB$ cách $O$ một khoảng bằng $2{,}5\\text{ cm}$.",
@@ -101,6 +106,8 @@
       "page": 98,
       "excerpt": "Xe đạp có giò đĩa bán kính 15 cm, líp bán kính 4 cm và bánh xe đường kính 65 cm. Đạp một vòng thì xe chạy được bao nhiêu mét?",
       "prompt": "Ba bộ phận truyền chuyển động của một chiếc xe đạp gồm một giò đĩa (bánh răng gắn với bàn đạp), một chiếc líp (cũng có dạng bánh răng) gắn với bánh xe và bộ xích (Hình 5.23). Biết rằng giò đĩa có bán kính $15\\text{ cm}$, líp có bán kính $4\\text{ cm}$ và bánh xe có đường kính $65\\text{ cm}$. Hỏi khi người đi xe đạp một vòng thì xe chạy được quãng đường dài bao nhiêu mét (làm tròn đến hàng phần chục)?",
+      "diagramId": "ch5-ltc-5-18-prompt",
+      "diagramCaption": "Hình 5.23",
       "hint": "Khi giò đĩa quay $1$ vòng, số vòng líp (cũng là số vòng bánh xe) quay được bằng tỉ số $\\dfrac{R_{\\text{đĩa}}}{R_{\\text{líp}}} = \\dfrac{15}{4}$.",
       "solution": [
         "Khi người đi xe đạp $1$ vòng giò đĩa, bộ xích di chuyển một đoạn bằng chu vi giò đĩa: $C_{\\text{đĩa}} = 2\\pi \\cdot 15 = 30\\pi\\text{ (cm)}$.",
@@ -119,6 +126,8 @@
       "page": 98,
       "excerpt": "Cho tam giác đều ABC cạnh 2√3 cm. Nửa đường tròn đường kính BC cắt AB, AC tại D, E. a) Chứng tỏ 3 cung nhỏ BD, DE, EC bằng nhau và tính số đo; b) Tính diện tích hình viên phân giới hạn bởi dây BD và cung nhỏ BD.",
       "prompt": "Cho tam giác đều $ABC$ có $AB = 2\\sqrt{3}\\text{ cm}$. Nửa đường tròn đường kính $BC$ cắt hai cạnh $AB$ và $AC$ lần lượt tại $D$ và $E$ (khác $B$ và $C$) (Hình 5.24).\na) Chứng tỏ rằng ba cung nhỏ $BD$, $DE$ và $EC$ bằng nhau. Tính số đo mỗi cung ấy.\nb) Tính diện tích của hình viên phân giới hạn bởi dây $BD$ và cung nhỏ $BD$.",
+      "diagramId": "ch5-ltc-5-19-prompt",
+      "diagramCaption": "Hình 5.24",
       "hint": "Gọi $O$ là trung điểm $BC$ (bán kính $R = \\sqrt{3}\\text{ cm}$). Chứng minh $\\triangle OBD$ và $\\triangle OCE$ là các tam giác đều.",
       "solution": [
         "#### a) Ba cung nhỏ $\\boldsymbol{BD,\\, DE,\\, EC}$ bằng nhau và đều có số đo $\\boldsymbol{60^\\circ}$",
