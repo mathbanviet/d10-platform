@@ -1,0 +1,154 @@
+{
+  "bookSlug": "toan-12-kntt",
+  "lessonSlug": "bai-11-nguyen-ham",
+  "chapterId": "chuong-4",
+  "volume": 2,
+  "title": "Bài 11: Nguyên hàm",
+  "seoTitle": "Giải Bài 11: Nguyên hàm - Toán 12 Tập 2 Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm, bảng nguyên hàm các hàm số sơ cấp cơ bản và lời giải chi tiết đầy đủ 7/7 bài tập Bài 11 (4.1 – 4.7) trang 11 SGK Toán 12 Tập 2 Kết nối tri thức.",
+  "updatedAt": "2026-12-25",
+  "theory": {
+    "slug": "ly-thuyet-bai-11-nguyen-ham",
+    "title": "Lý thuyết Bài 11: Nguyên hàm",
+    "summary": "Nắm vững định nghĩa nguyên hàm, các tính chất cơ bản của nguyên hàm và bảng nguyên hàm của một số hàm số thường gặp.",
+    "blocks": [
+      {
+        "heading": "1. Khái niệm và tính chất cơ bản của nguyên hàm",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "Hàm số $F(x)$ gọi là **một nguyên hàm** của hàm số $f(x)$ trên khoảng $K$ nếu $F'(x) = f(x)$ với mọi $x \\in K$.",
+          "Họ tất cả các nguyên hàm của $f(x)$ trên $K$ là $\\int f(x)\\,dx = F(x) + C$ ($C \\in \\mathbb{R}$).",
+          "**Tính chất:** $\\int k f(x)\\,dx = k\\int f(x)\\,dx$ ($k \\neq 0$); $\\; \\int [f(x) \\pm g(x)]\\,dx = \\int f(x)\\,dx \\pm \\int g(x)\\,dx$."
+        ],
+        "diagramId": "t12-c4-b11-theory"
+      },
+      {
+        "heading": "2. Bảng nguyên hàm một số hàm số thường gặp",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "$\\int x^\\alpha\\,dx = \\dfrac{x^{\\alpha + 1}}{\\alpha + 1} + C$ ($\\alpha \\neq -1$); $\\; \\int \\dfrac{1}{x}\\,dx = \\ln|x| + C$.",
+          "$\\int e^x\\,dx = e^x + C$; $\\; \\int a^x\\,dx = \\dfrac{a^x}{\\ln a} + C$ ($0 < a \\neq 1$).",
+          "$\\int \\cos x\\,dx = \\sin x + C$; $\\; \\int \\sin x\\,dx = -\\cos x + C$.",
+          "$\\int \\dfrac{1}{\\cos^2 x}\\,dx = \\tan x + C$; $\\; \\int \\dfrac{1}{\\sin^2 x}\\,dx = -\\cot x + C$."
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-4-1-trang-11-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.1 trang 11",
+      "sectionTitle": "Bài tập",
+      "page": 11,
+      "excerpt": "Kiểm tra F(x) = x ln x và F(x) = e^(sin x) có là một nguyên hàm của f(x) tương ứng hay không.",
+      "prompt": "Trong mỗi trường hợp sau, hàm số $F(x)$ có là một nguyên hàm của hàm số $f(x)$ trên khoảng tương ứng không? Vì sao?\na) $F(x) = x\\ln x$ và $f(x) = 1 + \\ln x$ trên khoảng $(0; +\\infty)$;\nb) $F(x) = e^{\\sin x}$ và $f(x) = e^{\\cos x}$ trên $\\mathbb{R}$.",
+      "solution": [
+        "**a)** Trên khoảng $(0; +\\infty)$, đạo hàm của $F(x) = x\\ln x$ là:",
+        "$$F'(x) = 1 \\cdot \\ln x + x \\cdot \\dfrac{1}{x} = 1 + \\ln x = f(x).$$",
+        "Vậy $F(x)$ **là một nguyên hàm** của $f(x)$ trên $(0; +\\infty)$.",
+        "**b)** Trên $\\mathbb{R}$, đạo hàm của $F(x) = e^{\\sin x}$ là:",
+        "$$F'(x) = (\\sin x)' e^{\\sin x} = \\cos x \\cdot e^{\\sin x} \\neq e^{\\cos x} = f(x)$$ (chẳng hạn tại $x = 0$, $F'(0) = 1 \\neq e = f(0)$).",
+        "Vậy $F(x)$ **không phải là nguyên hàm** của $f(x)$ trên $\\mathbb{R}$."
+      ]
+    },
+    {
+      "slug": "bai-4-2-trang-11-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.2 trang 11",
+      "sectionTitle": "Bài tập",
+      "page": 11,
+      "excerpt": "Tìm nguyên hàm của các hàm số đa thức và phân thức đơn giản f(x) = 3x^2 + 2x - 1, x^3 - x, (2x + 1)^2, (2x - 1/x)^2.",
+      "prompt": "Tìm nguyên hàm của các hàm số sau:\na) $f(x) = 3x^2 + 2x - 1$;\nb) $f(x) = x^3 - x$;\nc) $f(x) = (2x + 1)^2$;\nd) $f(x) = \\left(2x - \\dfrac{1}{x}\\right)^2$.",
+      "solution": [
+        "**a)** $\\int (3x^2 + 2x - 1)\\,dx = x^3 + x^2 - x + C$.",
+        "**b)** $\\int (x^3 - x)\\,dx = \\dfrac{x^4}{4} - \\dfrac{x^2}{2} + C$.",
+        "**c)** $\\int (2x + 1)^2\\,dx = \\int (4x^2 + 4x + 1)\\,dx = \\dfrac{4}{3}x^3 + 2x^2 + x + C$.",
+        "**d)** $\\int \\left(2x - \\dfrac{1}{x}\\right)^2 dx = \\int \\left(4x^2 - 4 + \\dfrac{1}{x^2}\\right) dx = \\dfrac{4}{3}x^3 - 4x - \\dfrac{1}{x} + C$."
+      ]
+    },
+    {
+      "slug": "bai-4-3-trang-11-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.3 trang 11",
+      "sectionTitle": "Bài tập",
+      "page": 11,
+      "excerpt": "Tính bốn nguyên hàm chứa căn thức, phân thức và hàm số mũ 2^x.",
+      "prompt": "Tìm:\na) $\\int \\left(3\\sqrt{x} + \\dfrac{1}{\\sqrt[3]{x}}\\right) dx$;\nb) $\\int \\sqrt{x}(7x^2 - 3)\\,dx$ ($x > 0$);\nc) $\\int \\dfrac{(2x + 1)^2}{x^2}\\,dx$;\nd) $\\int \\left(2^x + \\dfrac{3}{x^2}\\right) dx$.",
+      "solution": [
+        "**a)** $\\int \\left(3x^{\\frac{1}{2}} + x^{-\\frac{1}{3}}\\right) dx = 3 \\cdot \\dfrac{2}{3}x^{\\frac{3}{2}} + \\dfrac{3}{2}x^{\\frac{2}{3}} + C = 2x\\sqrt{x} + \\dfrac{3}{2}\\sqrt[3]{x^2} + C$.",
+        "**b)** $\\int (7x^{\\frac{5}{2}} - 3x^{\\frac{1}{2}})\\,dx = 7 \\cdot \\dfrac{2}{7}x^{\\frac{7}{2}} - 3 \\cdot \\dfrac{2}{3}x^{\\frac{3}{2}} + C = 2x^3\\sqrt{x} - 2x\\sqrt{x} + C$.",
+        "**c)** $\\int \\dfrac{4x^2 + 4x + 1}{x^2}\\,dx = \\int \\left(4 + \\dfrac{4}{x} + \\dfrac{1}{x^2}\\right) dx = 4x + 4\\ln|x| - \\dfrac{1}{x} + C$.",
+        "**d)** $\\int \\left(2^x + 3x^{-2}\\right) dx = \\dfrac{2^x}{\\ln 2} - \\dfrac{3}{x} + C$."
+      ]
+    },
+    {
+      "slug": "bai-4-4-trang-11-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.4 trang 11",
+      "sectionTitle": "Bài tập",
+      "page": 11,
+      "excerpt": "Tìm bốn nguyên hàm chứa các hàm số lượng giác cơ bản và biến đổi hạ bậc, hằng đẳng thức.",
+      "prompt": "Tìm:\na) $\\int \\left(2\\cos x - \\dfrac{3}{\\sin^2 x}\\right) dx$;\nb) $\\int 4\\sin^2\\dfrac{x}{2}\\,dx$;\nc) $\\int \\left(\\sin\\dfrac{x}{2} - \\cos\\dfrac{x}{2}\\right)^2 dx$;\nd) $\\int (x + \\tan^2 x)\\,dx$.",
+      "solution": [
+        "**a)** $\\int \\left(2\\cos x - \\dfrac{3}{\\sin^2 x}\\right) dx = 2\\sin x + 3\\cot x + C$.",
+        "**b)** Dùng công thức hạ bậc $2\\sin^2\\dfrac{x}{2} = 1 - \\cos x$:",
+        "$$\\int 4\\sin^2\\dfrac{x}{2}\\,dx = \\int 2(1 - \\cos x)\\,dx = 2x - 2\\sin x + C.$$",
+        "**c)** Khai triển hằng đẳng thức: $\\left(\\sin\\dfrac{x}{2} - \\cos\\dfrac{x}{2}\\right)^2 = \\sin^2\\dfrac{x}{2} + \\cos^2\\dfrac{x}{2} - 2\\sin\\dfrac{x}{2}\\cos\\dfrac{x}{2} = 1 - \\sin x$:",
+        "$$\\int (1 - \\sin x)\\,dx = x + \\cos x + C.$$",
+        "**d)** Dùng hệ thức $\\tan^2 x = \\dfrac{1}{\\cos^2 x} - 1$:",
+        "$$\\int \\left(x + \\dfrac{1}{\\cos^2 x} - 1\\right) dx = \\dfrac{x^2}{2} + \\tan x - x + C.$$"
+      ]
+    },
+    {
+      "slug": "bai-4-5-trang-11-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.5 trang 11",
+      "sectionTitle": "Bài tập",
+      "page": 11,
+      "excerpt": "Cho f'(x) = 2x + 1/x^2 trên (0; +∞) và f(1) = 1. Tính giá trị f(4).",
+      "prompt": "Cho hàm số $y = f(x)$ xác định trên khoảng $(0; +\\infty)$. Biết rằng, $f'(x) = 2x + \\dfrac{1}{x^2}$ với mọi $x \\in (0; +\\infty)$ và $f(1) = 1$. Tính giá trị $f(4)$.",
+      "solution": [
+        "Trên $(0; +\\infty)$, ta có:",
+        "$$f(x) = \\int \\left(2x + \\dfrac{1}{x^2}\\right) dx = x^2 - \\dfrac{1}{x} + C.$$",
+        "Vì $f(1) = 1$ nên $1^2 - \\dfrac{1}{1} + C = 1 \\Leftrightarrow C = 1$.",
+        "Do đó $f(x) = x^2 - \\dfrac{1}{x} + 1$.",
+        "Vậy $f(4) = 4^2 - \\dfrac{1}{4} + 1 = \\dfrac{67}{4} = 16{,}75$."
+      ]
+    },
+    {
+      "slug": "bai-4-6-trang-11-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.6 trang 11",
+      "sectionTitle": "Bài tập",
+      "page": 11,
+      "excerpt": "Hệ số góc tiếp tuyến của đồ thị (C) tại M là k_M = (x - 1)^2 và M trùng gốc O khi nằm trên trục tung. Tìm f(x).",
+      "prompt": "Cho hàm số $y = f(x)$ có đồ thị là $(C)$. Xét điểm $M(x; f(x))$ thay đổi trên $(C)$. Biết rằng, hệ số góc của tiếp tuyến của đồ thị $(C)$ tại $M$ là $k_M = (x - 1)^2$ và điểm $M$ trùng với gốc toạ độ khi nó nằm trên trục tung. Tìm biểu thức $f(x)$.",
+      "solution": [
+        "Hệ số góc của tiếp tuyến tại $M(x; f(x))$ là $f'(x) = k_M = (x - 1)^2 = x^2 - 2x + 1$.",
+        "Suy ra $f(x) = \\int (x^2 - 2x + 1)\\,dx = \\dfrac{x^3}{3} - x^2 + x + C$.",
+        "Vì điểm $M$ trùng với gốc toạ độ $O(0; 0)$ khi nằm trên trục tung nên $f(0) = 0 \\Rightarrow C = 0$.",
+        "Vậy $f(x) = \\dfrac{1}{3}x^3 - x^2 + x$."
+      ]
+    },
+    {
+      "slug": "bai-4-7-trang-11-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.7 trang 11",
+      "sectionTitle": "Bài tập",
+      "page": 11,
+      "excerpt": "Viên đạn bắn thẳng đứng lên trên với vận tốc v(t) = 160 - 9,8t (m/s). Tìm độ cao sau 5 giây và độ cao lớn nhất.",
+      "prompt": "Một viên đạn được bắn thẳng đứng lên trên từ mặt đất. Giả sử tại thời điểm $t$ giây (coi $t = 0$ là thời điểm viên đạn được bắn lên), vận tốc của nó được cho bởi $v(t) = 160 - 9{,}8t\\text{ (m/s)}$. Tìm độ cao của viên đạn (tính từ mặt đất):\na) Sau $t = 5$ giây;\nb) Khi nó đạt độ cao lớn nhất (làm tròn kết quả đến chữ số thập phân thứ nhất của mét).",
+      "solution": [
+        "Gọi $h(t)$ (m) là độ cao của viên đạn tại thời điểm $t$ giây ($t \\ge 0$). Ta có:",
+        "$$h(t) = \\int v(t)\\,dt = \\int (160 - 9{,}8t)\\,dt = 160t - 4{,}9t^2 + C.$$",
+        "Vì viên đạn được bắn từ mặt đất tại $t = 0$ nên $h(0) = 0 \\Rightarrow C = 0$. Do đó $h(t) = 160t - 4{,}9t^2$.",
+        "**a)** Sau $t = 5$ giây, độ cao của viên đạn là:",
+        "$$h(5) = 160 \\cdot 5 - 4{,}9 \\cdot 5^2 = 800 - 122{,}5 = 677{,}5\\text{ (m)}.$$",
+        "**b)** Viên đạn đạt độ cao lớn nhất khi $h'(t) = v(t) = 0 \\Leftrightarrow 160 - 9{,}8t = 0 \\Leftrightarrow t = \\dfrac{800}{49}$ (giây).",
+        "Độ cao lớn nhất của viên đạn là:",
+        "$$h_{\\max} = h\\left(\\dfrac{800}{49}\\right) = 160 \\cdot \\dfrac{800}{49} - 4{,}9 \\cdot \\left(\\dfrac{800}{49}\\right)^2 = \\dfrac{64\\,000}{49} \\approx 1\\,306{,}1\\text{ (m)}.$$"
+      ]
+    }
+  ]
+}

@@ -8042,6 +8042,36 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    /* =====================================================================
+       TOÁN 12 KNTT (TẬP 2) — CHƯƠNG 4: NGUYÊN HÀM VÀ TÍCH PHÂN
+    ===================================================================== */
+    case "t12-c4-b11-theory":
+      return (
+        <svg
+          viewBox="0 0 280 180"
+          className="w-full max-w-[265px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa họ đường cong nguyên hàm F(x) + C tịnh tiến theo trục tung Oy"
+        >
+          <line x1="20" y1="138" x2="262" y2="138" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="265,138 258,134.5 258,141.5" fill="#334155" />
+          <line x1="120" y1="168" x2="120" y2="14" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="120,11 116.5,18 123.5,18" fill="#334155" />
+          <text x="256" y="152" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="108" y="21" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+          <text x="108" y="152" fontSize="11" fontStyle="italic" fontWeight="700" fill="#334155">O</text>
+
+          {/* 3 đường parabol F(x) + C tịnh tiến lên xuống */}
+          <path d="M 48,54 Q 120,152 192,54" fill="none" stroke="#93c5fd" strokeWidth="2" />
+          <path d="M 48,34 Q 120,132 192,34" fill="none" stroke="#004d95" strokeWidth="2.4" />
+          <path d="M 48,14 Q 120,112 192,14" fill="none" stroke="#dc2626" strokeWidth="2" />
+
+          <text x="196" y="24" fontSize="10.5" fontWeight="800" fill="#dc2626">F(x) + C₂</text>
+          <text x="196" y="44" fontSize="10.5" fontWeight="800" fill="#004d95">F(x)</text>
+          <text x="196" y="64" fontSize="10.5" fontWeight="800" fill="#3b82f6">F(x) + C₁</text>
+        </svg>
+      );
+
     default:
       return null;
   }
