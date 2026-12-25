@@ -1,0 +1,125 @@
+{
+  "slug": "bai-32-hinh-cau",
+  "bookSlug": "toan-9-kntt",
+  "chapterId": "chuong-10",
+  "title": "Bài 32: Hình cầu",
+  "shortTitle": "Bài 32",
+  "volume": 2,
+  "pages": "101-105",
+  "summary": "Lý thuyết và lời giải chi tiết đầy đủ 4/4 bài tập Bài 32 (10.7 – 10.10) trang 105 SGK Toán 9 Tập 2 Kết nối tri thức về mặt cầu, diện tích mặt cầu và thể tích hình cầu.",
+  "theory": {
+    "title": "Lý thuyết Bài 32: Hình cầu",
+    "summary": "Nắm vững khái niệm mặt cầu, hình cầu, phần chung của mặt phẳng và hình cầu, cùng công thức tính diện tích mặt cầu và thể tích hình cầu.",
+    "sections": [
+      {
+        "heading": "1. Mặt cầu và hình cầu",
+        "keyBox": [
+          "Khi quay **nửa đường tròn** quanh đường kính $AB$ cố định của nó, ta được một **mặt cầu**.",
+          "Khi quay **nửa hình tròn** quanh đường kính $AB$ cố định của nó, ta được một **hình cầu**.",
+          "Tâm $O$ và bán kính $R$ của nửa đường tròn (hình tròn) cũng là tâm và bán kính của mặt cầu (hình cầu).",
+          "Nếu cắt một hình cầu bởi một mặt phẳng đi qua tâm, phần chung là một hình tròn bán kính $R$ (đường tròn biên gọi là **đường tròn lớn**)."
+        ],
+        "diagramId": "ch10-b32-hinh-cau-theory",
+        "examples": [
+          {
+            "title": "Ví dụ",
+            "content": "Quả bóng đá, quả bóng rổ, viên bi là những hình ảnh quen thuộc của hình cầu trong thực tế."
+          }
+        ]
+      },
+      {
+        "heading": "2. Diện tích mặt cầu và thể tích hình cầu",
+        "keyBox": [
+          "**Diện tích mặt cầu** có bán kính $R$ (đường kính $d = 2R$): $S = 4\\pi R^2 = \\pi d^2$.",
+          "**Thể tích hình cầu** có bán kính $R$: $V = \\dfrac{4}{3}\\pi R^3$."
+        ],
+        "examples": [
+          {
+            "title": "Ví dụ",
+            "content": "Hình cầu bán kính $R = 3\\text{ cm}$ có diện tích mặt cầu $S = 4\\pi \\cdot 3^2 = 36\\pi\\text{ cm}^2$ và thể tích $V = \\dfrac{4}{3}\\pi \\cdot 3^3 = 36\\pi\\text{ cm}^3$."
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-10-7-trang-105-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 10.7 trang 105",
+      "page": 105,
+      "title": "Bài 10.7 trang 105 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Thay dấu \"?\" bằng giá trị thích hợp và hoàn thành bảng sau vào vở (hình cầu bán kính $R$):",
+        "- Dòng 1: $R = 3\\text{ cm}$, $S = \\text{?}$, $V = \\text{?}$",
+        "- Dòng 2: $R = \\text{?}$, $S = 100\\pi\\text{ cm}^2$, $V = \\text{?}$",
+        "- Dòng 3: $R = \\text{?}$, $S = \\text{?}$, $V = 972\\pi\\text{ cm}^3$"
+      ],
+      "diagramId": "ch10-b32-hinh-cau-theory",
+      "solution": [
+        "Áp dụng công thức diện tích mặt cầu $S = 4\\pi R^2$ và thể tích hình cầu $V = \\dfrac{4}{3}\\pi R^3$:",
+        "**- Dòng 1 ($R = 3\\text{ cm}$):**",
+        "$S = 4\\pi \\cdot 3^2 = 36\\pi\\text{ (cm}^2\\text{)}$; $\\; V = \\dfrac{4}{3}\\pi \\cdot 3^3 = 36\\pi\\text{ (cm}^3\\text{)}$.",
+        "**- Dòng 2 ($S = 100\\pi\\text{ cm}^2$):**",
+        "Từ $4\\pi R^2 = 100\\pi \\Rightarrow R^2 = 25 \\Rightarrow R = 5\\text{ (cm)}$.",
+        "$V = \\dfrac{4}{3}\\pi \\cdot 5^3 = \\dfrac{500}{3}\\pi\\text{ (cm}^3\\text{)}$.",
+        "**- Dòng 3 ($V = 972\\pi\\text{ cm}^3$):**",
+        "Từ $\\dfrac{4}{3}\\pi R^3 = 972\\pi \\Rightarrow R^3 = 729 \\Rightarrow R = 9\\text{ (cm)}$.",
+        "$S = 4\\pi \\cdot 9^2 = 324\\pi\\text{ (cm}^2\\text{)}$."
+      ]
+    },
+    {
+      "slug": "bai-10-8-trang-105-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 10.8 trang 105",
+      "page": 105,
+      "title": "Bài 10.8 trang 105 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Một cốc đựng ba viên kem có dạng hình cầu, mỗi viên đều có bán kính bằng $3\\text{ cm}$. Tính thể tích của kem đựng trong cốc (làm tròn kết quả đến hàng đơn vị của $\\text{cm}^3$)."
+      ],
+      "solution": [
+        "Thể tích của một viên kem hình cầu bán kính $R = 3\\text{ cm}$ là:",
+        "$$V_1 = \\dfrac{4}{3}\\pi R^3 = \\dfrac{4}{3}\\pi \\cdot 3^3 = 36\\pi\\text{ (cm}^3\\text{)}.$$",
+        "Thể tích của ba viên kem đựng trong cốc là:",
+        "$$V = 3 \\cdot 36\\pi = 108\\pi \\approx 339\\text{ (cm}^3\\text{)}.$$",
+        "Vậy thể tích của kem đựng trong cốc khoảng $339\\text{ cm}^3$."
+      ]
+    },
+    {
+      "slug": "bai-10-9-trang-105-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 10.9 trang 105",
+      "page": 105,
+      "title": "Bài 10.9 trang 105 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Một quả bóng đá có chu vi của đường tròn lớn bằng $68{,}5\\text{ cm}$. Quả bóng được ghép nối bởi các miếng da hình lục giác đều màu trắng và đen, mỗi miếng có diện tích bằng $49{,}83\\text{ cm}^2$. Hỏi cần ít nhất bao nhiêu miếng da để làm quả bóng trên? (Coi phần mép khâu không đáng kể)."
+      ],
+      "solution": [
+        "Bán kính của quả bóng đá là:",
+        "$$R = \\dfrac{C}{2\\pi} = \\dfrac{68{,}5}{2\\pi}\\text{ (cm)}.$$",
+        "Diện tích bề mặt quả bóng đá là:",
+        "$$S = 4\\pi R^2 = 4\\pi \\cdot \\left(\\dfrac{68{,}5}{2\\pi}\\right)^2 = \\dfrac{68{,}5^2}{\\pi} = \\dfrac{4\\,692{,}25}{\\pi} \\approx 1\\,493{,}59\\text{ (cm}^2\\text{)}.$$",
+        "Số miếng da cần dùng là:",
+        "$$\\dfrac{1\\,493{,}59}{49{,}83} \\approx 29{,}97.$$",
+        "Vì số miếng da phải là số nguyên để phủ kín quả bóng nên cần ít nhất $30$ miếng da để làm quả bóng trên."
+      ]
+    },
+    {
+      "slug": "bai-10-10-trang-105-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 10.10 trang 105",
+      "page": 105,
+      "title": "Bài 10.10 trang 105 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Hằng năm cứ dịp Tết đến Xuân về, dân làng Thuý Lĩnh, phường Lĩnh Nam, Hà Nội lại tổ chức lễ hội vật cầu truyền thống. Trong lễ hội có sử dụng một quả cầu được tiện bằng gỗ, đường kính khoảng $35\\text{ cm}$, sơn đỏ mặt ngoài. Tính diện tích mặt ngoài của quả cầu gỗ nói trên."
+      ],
+      "solution": [
+        "Bán kính của quả cầu gỗ là:",
+        "$$R = \\dfrac{35}{2} = 17{,}5\\text{ (cm)}.$$",
+        "Diện tích mặt ngoài của quả cầu gỗ là:",
+        "$$S = 4\\pi R^2 = 4\\pi \\cdot 17{,}5^2 = 1\\,225\\pi \\approx 3\\,848{,}45\\text{ (cm}^2\\text{)}.$$",
+        "Vậy diện tích mặt ngoài của quả cầu gỗ là $1\\,225\\pi\\text{ cm}^2$ (khoảng $3\\,848{,}45\\text{ cm}^2$)."
+      ]
+    }
+  ]
+}

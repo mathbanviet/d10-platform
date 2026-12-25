@@ -6666,6 +6666,221 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    /* =====================================================================
+       CHƯƠNG 10 — MỘT SỐ HÌNH KHỐI TRONG THỰC TIỄN
+    ===================================================================== */
+    case "ch10-b31-tru-non-theory":
+      return (
+        <svg
+          viewBox="0 0 320 190"
+          className="w-full max-w-[310px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa hình trụ (bán kính R, chiều cao h) và hình nón (bán kính r, chiều cao h, đường sinh l)"
+        >
+          {/* Trái: Hình trụ tâm trên (76, 40), tâm dưới (76, 145), rx=44, ry=13 */}
+          <ellipse cx="76" cy="40" rx="44" ry="13" fill="#dbeafe" fillOpacity="0.6" stroke="#004d95" strokeWidth="2" />
+          <line x1="32" y1="40" x2="32" y2="145" stroke="#004d95" strokeWidth="2" />
+          <line x1="120" y1="40" x2="120" y2="145" stroke="#004d95" strokeWidth="2" />
+          <path d="M 32,145 A 44,13 0 0,0 120,145" fill="none" stroke="#004d95" strokeWidth="2" />
+          <path d="M 32,145 A 44,13 0 0,1 120,145" fill="none" stroke="#004d95" strokeWidth="1.5" strokeDasharray="4 3" />
+          {/* Trục h và bán kính R */}
+          <line x1="76" y1="40" x2="76" y2="145" stroke="#0284c7" strokeWidth="1.6" strokeDasharray="4 3" />
+          <line x1="76" y1="145" x2="120" y2="145" stroke="#dc2626" strokeWidth="2" />
+          <circle cx="76" cy="40" r="2.2" fill="#0f172a" />
+          <circle cx="76" cy="145" r="2.2" fill="#0f172a" />
+          <text x="82" y="96" fontSize="13" fontStyle="italic" fontWeight="700" fill="#0284c7">h</text>
+          <text x="96" y="139" fontSize="13" fontStyle="italic" fontWeight="700" fill="#dc2626">R</text>
+          <text x="76" y="178" fontSize="12.5" fontWeight="800" fill="#0f172a" textAnchor="middle">Hình trụ</text>
+
+          {/* Phải: Hình nón đỉnh S(235, 28), tâm đáy O(235, 145), rx=48, ry=14 */}
+          <line x1="235" y1="28" x2="187" y2="145" stroke="#004d95" strokeWidth="2" />
+          <line x1="235" y1="28" x2="283" y2="145" stroke="#004d95" strokeWidth="2" />
+          <path d="M 187,145 A 48,14 0 0,0 283,145" fill="none" stroke="#004d95" strokeWidth="2" />
+          <path d="M 187,145 A 48,14 0 0,1 283,145" fill="none" stroke="#004d95" strokeWidth="1.5" strokeDasharray="4 3" />
+          <line x1="235" y1="28" x2="235" y2="145" stroke="#0284c7" strokeWidth="1.6" strokeDasharray="4 3" />
+          <line x1="235" y1="145" x2="283" y2="145" stroke="#dc2626" strokeWidth="2" />
+          <polyline points="235,134 246,134 246,145" fill="none" stroke="#334155" strokeWidth="1.3" />
+          <circle cx="235" cy="145" r="2.2" fill="#0f172a" />
+          <text x="232" y="21" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#0f172a">S</text>
+          <text x="223" y="96" fontSize="13" fontStyle="italic" fontWeight="700" fill="#0284c7">h</text>
+          <text x="256" y="139" fontSize="13" fontStyle="italic" fontWeight="700" fill="#dc2626">r</text>
+          <text x="267" y="84" fontSize="13" fontStyle="italic" fontWeight="700" fill="#059669">l</text>
+          <text x="235" y="178" fontSize="12.5" fontWeight="800" fill="#0f172a" textAnchor="middle">Hình nón</text>
+        </svg>
+      );
+
+    case "ch10-b31-10-1-prompt":
+      return (
+        <svg
+          viewBox="0 0 190 175"
+          className="w-full max-w-[175px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình trụ bán kính đáy R và chiều cao h"
+        >
+          <ellipse cx="95" cy="36" rx="50" ry="15" fill="#f0f9ff" stroke="#0f172a" strokeWidth="2" />
+          <line x1="45" y1="36" x2="45" y2="136" stroke="#0f172a" strokeWidth="2" />
+          <line x1="145" y1="36" x2="145" y2="136" stroke="#0f172a" strokeWidth="2" />
+          <path d="M 45,136 A 50,15 0 0,0 145,136" fill="none" stroke="#0f172a" strokeWidth="2" />
+          <path d="M 45,136 A 50,15 0 0,1 145,136" fill="none" stroke="#0f172a" strokeWidth="1.5" strokeDasharray="4 3" />
+          <line x1="95" y1="36" x2="95" y2="136" stroke="#004d95" strokeWidth="1.6" strokeDasharray="4 3" />
+          <line x1="95" y1="136" x2="145" y2="136" stroke="#004d95" strokeWidth="1.6" strokeDasharray="4 3" />
+          <circle cx="95" cy="36" r="2.2" fill="#0f172a" />
+          <circle cx="95" cy="136" r="2.2" fill="#0f172a" />
+          <text x="103" y="92" fontSize="13.5" fontStyle="italic" fontWeight="700" fill="#004d95">h</text>
+          <text x="116" y="131" fontSize="13.5" fontStyle="italic" fontWeight="700" fill="#004d95">R</text>
+        </svg>
+      );
+
+    case "ch10-b31-10-3-prompt":
+      return (
+        <svg
+          viewBox="0 0 240 205"
+          className="w-full max-w-[225px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 10.14: Hình nón đỉnh S, tâm đáy O, bán kính OA = 8 cm, đường sinh SA = 17 cm"
+        >
+          {/* Đỉnh S(120, 26), tâm đáy O(120, 152), A(48, 152), B(192, 152) */}
+          <line x1="120" y1="26" x2="48" y2="152" stroke="#0f172a" strokeWidth="2.1" />
+          <line x1="120" y1="26" x2="192" y2="152" stroke="#0f172a" strokeWidth="2.1" />
+          <path d="M 48,152 A 72,22 0 0,0 192,152" fill="none" stroke="#0f172a" strokeWidth="2.1" />
+          <path d="M 48,152 A 72,22 0 0,1 192,152" fill="none" stroke="#0f172a" strokeWidth="1.5" strokeDasharray="4 3" />
+          {/* Đường cao SO và đường kính AB */}
+          <line x1="120" y1="26" x2="120" y2="152" stroke="#0f172a" strokeWidth="1.6" strokeDasharray="4 3" />
+          <line x1="48" y1="152" x2="192" y2="152" stroke="#0f172a" strokeWidth="1.6" strokeDasharray="4 3" />
+          <polyline points="120,139 133,139 133,152" fill="none" stroke="#0f172a" strokeWidth="1.4" />
+
+          <circle cx="120" cy="152" r="2.5" fill="#0f172a" />
+          <text x="116" y="19" fontSize="13" fontStyle="italic" fontWeight="800" fill="#004d95">S</text>
+          <text x="34" y="159" fontSize="13" fontStyle="italic" fontWeight="800" fill="#004d95">A</text>
+          <text x="197" y="159" fontSize="13" fontStyle="italic" fontWeight="800" fill="#004d95">B</text>
+          <text x="115" y="170" fontSize="13" fontStyle="italic" fontWeight="800" fill="#004d95">O</text>
+          <text x="64" y="86" fontSize="12.5" fontWeight="700" fill="#004d95" transform="rotate(-60 64 86)">17 cm</text>
+          <text x="72" y="146" fontSize="12.5" fontWeight="700" fill="#004d95">8 cm</text>
+        </svg>
+      );
+
+    case "ch10-b31-10-4-prompt":
+      return (
+        <svg
+          viewBox="0 0 320 155"
+          className="w-full max-w-[300px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 10.15: Bóng đèn huỳnh quang hình trụ đặt khít trong hộp giấy hình hộp chữ nhật dài 0,6 m, đáy vuông cạnh 4 cm"
+        >
+          {/* Hộp chữ nhật nghiêng 3D */}
+          <polygon points="36,108 62,108 282,26 256,26" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.8" />
+          <polygon points="62,108 62,134 282,52 282,26" fill="#e2e8f0" fillOpacity="0.65" stroke="#0f172a" strokeWidth="1.8" />
+          <rect x="36" y="108" width="26" height="26" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+          {/* Đường khuất của hộp */}
+          <line x1="36" y1="134" x2="256" y2="52" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 3" />
+          <line x1="256" y1="26" x2="256" y2="52" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 3" />
+          <line x1="256" y1="52" x2="282" y2="52" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 3" />
+          {/* Bóng đèn hình trụ bên trong hộp */}
+          <circle cx="49" cy="121" r="12" fill="#e0f2fe" stroke="#004d95" strokeWidth="1.8" />
+          <circle cx="49" cy="121" r="4" fill="#004d95" />
+          <line x1="45" y1="110" x2="265" y2="28" stroke="#0284c7" strokeWidth="1.6" strokeDasharray="5 3" />
+          <line x1="53" y1="132" x2="273" y2="50" stroke="#0284c7" strokeWidth="1.6" strokeDasharray="5 3" />
+
+          <text x="165" y="114" fontSize="12.5" fontWeight="700" fill="#004d95" transform="rotate(-20.5 165 114)">0,6 m</text>
+          <text x="20" y="125" fontSize="11.5" fontWeight="700" fill="#004d95" textAnchor="end">4 cm</text>
+          <text x="49" y="149" fontSize="11.5" fontWeight="700" fill="#004d95" textAnchor="middle">4 cm</text>
+        </svg>
+      );
+
+    case "ch10-b31-10-5-prompt":
+      return (
+        <svg
+          viewBox="0 0 260 230"
+          className="w-full max-w-[240px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 10.16: Dụng cụ gồm hình nón cao 50 cm đặt trên hình trụ cao 100 cm, bán kính đáy 40 cm"
+        >
+          {/* Hình nón trên: đỉnh (155, 24), đáy tại y=76, rx=56, ry=18 */}
+          <line x1="155" y1="24" x2="99" y2="76" stroke="#0f172a" strokeWidth="2" />
+          <line x1="155" y1="24" x2="211" y2="76" stroke="#0f172a" strokeWidth="2" />
+          <path d="M 99,76 A 56,18 0 0,0 211,76" fill="none" stroke="#0f172a" strokeWidth="1.9" />
+          <path d="M 99,76 A 56,18 0 0,1 211,76" fill="none" stroke="#0f172a" strokeWidth="1.4" strokeDasharray="4 3" />
+          {/* Hình trụ dưới: từ y=76 đến y=184 */}
+          <line x1="99" y1="76" x2="99" y2="184" stroke="#0f172a" strokeWidth="2" />
+          <line x1="211" y1="76" x2="211" y2="184" stroke="#0f172a" strokeWidth="2" />
+          <path d="M 99,184 A 56,18 0 0,0 211,184" fill="none" stroke="#0f172a" strokeWidth="2" />
+          <path d="M 99,184 A 56,18 0 0,1 211,184" fill="none" stroke="#0f172a" strokeWidth="1.4" strokeDasharray="4 3" />
+          {/* Trục & bán kính */}
+          <line x1="155" y1="24" x2="155" y2="184" stroke="#0f172a" strokeWidth="1.4" strokeDasharray="4 3" />
+          <line x1="155" y1="184" x2="211" y2="184" stroke="#004d95" strokeWidth="1.7" strokeDasharray="4 3" />
+          <circle cx="155" cy="76" r="2.3" fill="#0f172a" />
+          <circle cx="155" cy="184" r="2.3" fill="#0f172a" />
+
+          {/* Thước đo bên trái: 50 cm và 100 cm */}
+          <line x1="36" y1="24" x2="155" y2="24" stroke="#64748b" strokeWidth="1.2" />
+          <line x1="36" y1="76" x2="99" y2="76" stroke="#64748b" strokeWidth="1.2" />
+          <line x1="36" y1="184" x2="99" y2="184" stroke="#64748b" strokeWidth="1.2" />
+          <line x1="46" y1="26" x2="46" y2="74" stroke="#004d95" strokeWidth="1.5" />
+          <line x1="46" y1="78" x2="46" y2="182" stroke="#004d95" strokeWidth="1.5" />
+
+          <text x="54" y="55" fontSize="12.5" fontWeight="700" fill="#004d95">50 cm</text>
+          <text x="54" y="135" fontSize="12.5" fontWeight="700" fill="#004d95">100 cm</text>
+          <text x="165" y="179" fontSize="12.5" fontWeight="700" fill="#004d95">40 cm</text>
+        </svg>
+      );
+
+    case "ch10-b31-10-6-prompt":
+      return (
+        <svg
+          viewBox="0 0 260 195"
+          className="w-full max-w-[245px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 10.17: Hình ABCD gồm hai tam giác vuông đối đỉnh quay quanh trục AD"
+        >
+          {/* A(110, 32), B(54, 32) [4cm=56px], O(110, 74) [3cm=42px], D(110, 158) [6cm=84px], C(222, 158) [8cm=112px] */}
+          <line x1="54" y1="32" x2="110" y2="32" stroke="#0f172a" strokeWidth="2.1" />
+          <line x1="110" y1="32" x2="110" y2="158" stroke="#0f172a" strokeWidth="2.1" />
+          <line x1="110" y1="158" x2="222" y2="158" stroke="#0f172a" strokeWidth="2.1" />
+          <line x1="54" y1="32" x2="222" y2="158" stroke="#0f172a" strokeWidth="2.1" />
+          {/* Ký hiệu góc vuông tại A và D */}
+          <polyline points="99,32 99,43 110,43" fill="none" stroke="#334155" strokeWidth="1.4" />
+          <polyline points="110,147 121,147 121,158" fill="none" stroke="#334155" strokeWidth="1.4" />
+
+          <text x="38" y="34" fontSize="13" fontStyle="italic" fontWeight="800" fill="#004d95">B</text>
+          <text x="116" y="34" fontSize="13" fontStyle="italic" fontWeight="800" fill="#004d95">A</text>
+          <text x="95" y="168" fontSize="13" fontStyle="italic" fontWeight="800" fill="#004d95">D</text>
+          <text x="228" y="165" fontSize="13" fontStyle="italic" fontWeight="800" fill="#004d95">C</text>
+
+          <text x="82" y="24" fontSize="12" fontWeight="700" fill="#004d95" textAnchor="middle">4 cm</text>
+          <text x="117" y="57" fontSize="12" fontWeight="700" fill="#004d95">3 cm</text>
+          <text x="74" y="118" fontSize="12" fontWeight="700" fill="#004d95">6 cm</text>
+          <text x="166" y="151" fontSize="12" fontWeight="700" fill="#004d95" textAnchor="middle">8 cm</text>
+        </svg>
+      );
+
+    case "ch10-b32-hinh-cau-theory":
+      return (
+        <svg
+          viewBox="0 0 230 195"
+          className="w-full max-w-[215px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa hình cầu tâm O, bán kính R, đường kính AB và đường tròn lớn"
+        >
+          {/* Hình cầu tâm O(115, 98), R = 72 */}
+          <circle cx="115" cy="98" r="72" fill="#e0f2fe" fillOpacity="0.45" stroke="#004d95" strokeWidth="2.2" />
+          {/* Đường tròn lớn (xích đạo) */}
+          <path d="M 43,98 A 72,22 0 0,0 187,98" fill="none" stroke="#004d95" strokeWidth="1.9" />
+          <path d="M 43,98 A 72,22 0 0,1 187,98" fill="none" stroke="#004d95" strokeWidth="1.4" strokeDasharray="4 3" />
+          {/* Đường kính AB */}
+          <line x1="115" y1="26" x2="115" y2="170" stroke="#64748b" strokeWidth="1.5" strokeDasharray="4 3" />
+          {/* Bán kính OM = R */}
+          <line x1="115" y1="98" x2="165.9" y2="47.1" stroke="#dc2626" strokeWidth="2.1" />
+          <circle cx="115" cy="98" r="3" fill="#0f172a" />
+          <circle cx="165.9" cy="47.1" r="2.8" fill="#dc2626" />
+
+          <text x="110" y="19" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#0f172a">A</text>
+          <text x="110" y="186" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#0f172a">B</text>
+          <text x="122" y="109" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#0f172a">O</text>
+          <text x="171" y="45" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#dc2626">M</text>
+          <text x="134" y="69" fontSize="13" fontStyle="italic" fontWeight="800" fill="#dc2626">R</text>
+        </svg>
+      );
+
     default:
       return null;
   }
