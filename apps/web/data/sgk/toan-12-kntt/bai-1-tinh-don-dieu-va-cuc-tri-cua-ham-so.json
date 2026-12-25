@@ -1,0 +1,242 @@
+{
+  "bookSlug": "toan-12-kntt",
+  "lessonSlug": "bai-1-tinh-don-dieu-va-cuc-tri-cua-ham-so",
+  "chapterId": "chuong-1",
+  "volume": 1,
+  "title": "Bài 1: Tính đơn điệu và cực trị của hàm số",
+  "seoTitle": "Giải Bài 1: Tính đơn điệu và cực trị của hàm số - Toán 12 Tập 1 Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm, hình vẽ đồ thị chuẩn SGK và lời giải chi tiết đầy đủ 9/9 bài tập Bài 1 (1.1 – 1.9) trang 13, 14 SGK Toán 12 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-25",
+  "theory": {
+    "slug": "ly-thuyet-bai-1-tinh-don-dieu-va-cuc-tri-cua-ham-so",
+    "title": "Lý thuyết Bài 1: Tính đơn điệu và cực trị của hàm số",
+    "summary": "Nắm vững định lí liên hệ giữa dấu đạo hàm và tính đồng biến, nghịch biến; quy tắc tìm khoảng đơn điệu và cực trị của hàm số bằng bảng biến thiên.",
+    "blocks": [
+      {
+        "heading": "1. Tính đơn điệu của hàm số",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "Cho hàm số $y = f(x)$ có đạo hàm trên khoảng $K$:",
+          "- Nếu $f'(x) > 0$ với mọi $x \\in K$ thì hàm số $f(x)$ **đồng biến** trên $K$.",
+          "- Nếu $f'(x) < 0$ với mọi $x \\in K$ thì hàm số $f(x)$ **nghịch biến** trên $K$.",
+          "- Nếu $f'(x) \\ge 0$ (hoặc $f'(x) \\le 0$) với mọi $x \\in K$ và $f'(x) = 0$ chỉ tại một số hữu hạn điểm thì hàm số vẫn đồng biến (hoặc nghịch biến) trên $K$."
+        ],
+        "diagramId": "t12-c1-b1-theory",
+        "example": [
+          "**Ví dụ:** Hàm số $y = x^3 - 3x$ có $y' = 3x^2 - 3 = 0 \\Leftrightarrow x = \\pm 1$. Do đó hàm số đồng biến trên $(-\\infty; -1)$ và $(1; +\\infty)$, nghịch biến trên $(-1; 1)$."
+        ]
+      },
+      {
+        "heading": "2. Cực trị của hàm số",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "Giả sử hàm số $y = f(x)$ liên tục trên khoảng $(a; b)$ chứa $x_0$ và có đạo hàm trên $(a; x_0) \\cup (x_0; b)$:",
+          "- Nếu $f'(x)$ đổi dấu từ **dương sang âm** khi $x$ đi qua $x_0$ thì $x_0$ là **điểm cực đại** của hàm số ($y_{\\text{CĐ}} = f(x_0)$ là giá trị cực đại).",
+          "- Nếu $f'(x)$ đổi dấu từ **âm sang dương** khi $x$ đi qua $x_0$ thì $x_0$ là **điểm cực tiểu** của hàm số ($y_{\\text{CT}} = f(x_0)$ là giá trị cực tiểu).",
+          "- Lưu ý: Hàm số vẫn có thể đạt cực trị tại điểm $x_0$ mà tại đó hàm số liên tục nhưng không có đạo hàm (ví dụ $y = |x|$ đạt cực tiểu tại $x = 0$)."
+        ],
+        "example": [
+          "**Các bước tìm cực trị:** Tìm tập xác định → Tính $f'(x)$ và tìm các điểm tại đó $f'(x) = 0$ hoặc không xác định → Lập bảng biến thiên → Kết luận các điểm cực đại, cực tiểu và giá trị cực trị."
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-1-1-trang-13-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.1 trang 13",
+      "sectionTitle": "Bài tập",
+      "page": 13,
+      "excerpt": "Tìm các khoảng đồng biến, khoảng nghịch biến của các hàm số có đồ thị như Hình 1.11 và Hình 1.12.",
+      "prompt": "Tìm các khoảng đồng biến, khoảng nghịch biến của các hàm số có đồ thị như sau:\na) Đồ thị hàm số $y = x^3 - \\dfrac{3}{2}x^2$ (H.1.11);\nb) Đồ thị hàm số $y = \\sqrt[3]{(x^2 - 4)^2}$ (H.1.12).",
+      "diagramId": "t12-c1-b1-1-1-prompt",
+      "diagramCaption": "Hình 1.11 và Hình 1.12",
+      "solution": [
+        "**a) Từ đồ thị Hình 1.11 ($y = x^3 - \\dfrac{3}{2}x^2$):**",
+        "- Đồ thị đi lên từ trái sang phải trên các khoảng $(-\\infty; 0)$ và $(1; +\\infty)$ nên hàm số **đồng biến** trên các khoảng $(-\\infty; 0)$ và $(1; +\\infty)$.",
+        "- Đồ thị đi xuống từ trái sang phải trên khoảng $(0; 1)$ nên hàm số **nghịch biến** trên khoảng $(0; 1)$.",
+        "**b) Từ đồ thị Hình 1.12 ($y = \\sqrt[3]{(x^2 - 4)^2}$):**",
+        "- Đồ thị đi lên từ trái sang phải trên các khoảng $(-2; 0)$ và $(2; +\\infty)$ nên hàm số **đồng biến** trên các khoảng $(-2; 0)$ và $(2; +\\infty)$.",
+        "- Đồ thị đi xuống từ trái sang phải trên các khoảng $(-\\infty; -2)$ và $(0; 2)$ nên hàm số **nghịch biến** trên các khoảng $(-\\infty; -2)$ và $(0; 2)$."
+      ]
+    },
+    {
+      "slug": "bai-1-2-trang-13-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.2 trang 13",
+      "sectionTitle": "Bài tập",
+      "page": 13,
+      "excerpt": "Xét sự đồng biến, nghịch biến của các hàm số bậc ba: y = 1/3 x^3 - 2x^2 + 3x + 1 và y = -x^3 + 2x^2 - 5x + 3.",
+      "prompt": "Xét sự đồng biến, nghịch biến của các hàm số sau:\na) $y = \\dfrac{1}{3}x^3 - 2x^2 + 3x + 1$;\nb) $y = -x^3 + 2x^2 - 5x + 3$.",
+      "solution": [
+        "**a) $y = \\dfrac{1}{3}x^3 - 2x^2 + 3x + 1$:**",
+        "- Tập xác định: $D = \\mathbb{R}$.",
+        "- Đạo hàm: $y' = x^2 - 4x + 3$.",
+        "- Giải phương trình $y' = 0 \\Leftrightarrow x^2 - 4x + 3 = 0 \\Leftrightarrow x = 1$ hoặc $x = 3$.",
+        "- Xét dấu $y'$: $y' > 0$ khi $x \\in (-\\infty; 1) \\cup (3; +\\infty)$ và $y' < 0$ khi $x \\in (1; 3)$.",
+        "- Kết luận: Hàm số đồng biến trên các khoảng $(-\\infty; 1)$ và $(3; +\\infty)$; nghịch biến trên khoảng $(1; 3)$.",
+        "**b) $y = -x^3 + 2x^2 - 5x + 3$:**",
+        "- Tập xác định: $D = \\mathbb{R}$.",
+        "- Đạo hàm: $y' = -3x^2 + 4x - 5$.",
+        "- Ta có $\\Delta' = 2^2 - (-3)(-5) = 4 - 15 = -11 < 0$ và hệ số $a = -3 < 0$, suy ra $y' < 0$ với mọi $x \\in \\mathbb{R}$.",
+        "- Kết luận: Hàm số nghịch biến trên $\\mathbb{R}$."
+      ]
+    },
+    {
+      "slug": "bai-1-3-trang-13-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.3 trang 13",
+      "sectionTitle": "Bài tập",
+      "page": 13,
+      "excerpt": "Tìm các khoảng đơn điệu của các hàm số phân thức y = (2x - 1)/(x + 2) và y = (x^2 + x + 4)/(x - 3).",
+      "prompt": "Tìm các khoảng đơn điệu của các hàm số sau:\na) $y = \\dfrac{2x - 1}{x + 2}$;\nb) $y = \\dfrac{x^2 + x + 4}{x - 3}$.",
+      "solution": [
+        "**a) $y = \\dfrac{2x - 1}{x + 2}$:**",
+        "- Tập xác định: $D = \\mathbb{R} \\setminus \\{-2\\}$.",
+        "- Đạo hàm: $y' = \\dfrac{2 \\cdot 2 - (-1) \\cdot 1}{(x + 2)^2} = \\dfrac{5}{(x + 2)^2} > 0$ với mọi $x \\neq -2$.",
+        "- Kết luận: Hàm số đồng biến trên các khoảng $(-\\infty; -2)$ và $(-2; +\\infty)$.",
+        "**b) $y = \\dfrac{x^2 + x + 4}{x - 3}$:**",
+        "- Tập xác định: $D = \\mathbb{R} \\setminus \\{3\\}$.",
+        "- Đạo hàm:",
+        "$$y' = \\dfrac{(2x + 1)(x - 3) - (x^2 + x + 4)}{(x - 3)^2} = \\dfrac{x^2 - 6x - 7}{(x - 3)^2}.$$",
+        "- Giải $y' = 0 \\Leftrightarrow x^2 - 6x - 7 = 0 \\Leftrightarrow x = -1$ hoặc $x = 7$.",
+        "- Xét dấu $y'$: $y' > 0$ trên $(-\\infty; -1)$ và $(7; +\\infty)$; $y' < 0$ trên $(-1; 3)$ và $(3; 7)$.",
+        "- Kết luận: Hàm số đồng biến trên các khoảng $(-\\infty; -1)$ và $(7; +\\infty)$; nghịch biến trên các khoảng $(-1; 3)$ và $(3; 7)$."
+      ]
+    },
+    {
+      "slug": "bai-1-4-trang-13-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.4 trang 13",
+      "sectionTitle": "Bài tập",
+      "page": 13,
+      "excerpt": "Xét chiều biến thiên của các hàm số y = căn(4 - x^2) và y = x/(x^2 + 1).",
+      "prompt": "Xét chiều biến thiên của các hàm số sau:\na) $y = \\sqrt{4 - x^2}$;\nb) $y = \\dfrac{x}{x^2 + 1}$.",
+      "solution": [
+        "**a) $y = \\sqrt{4 - x^2}$:**",
+        "- Tập xác định: $D = [-2; 2]$.",
+        "- Đạo hàm (với $x \\in (-2; 2)$): $y' = \\dfrac{-2x}{2\\sqrt{4 - x^2}} = \\dfrac{-x}{\\sqrt{4 - x^2}}$.",
+        "- Giải $y' = 0 \\Leftrightarrow x = 0$.",
+        "- Trên $(-2; 0)$ ta có $y' > 0$; trên $(0; 2)$ ta có $y' < 0$.",
+        "- Kết luận: Hàm số đồng biến trên khoảng $(-2; 0)$ và nghịch biến trên khoảng $(0; 2)$.",
+        "**b) $y = \\dfrac{x}{x^2 + 1}$:**",
+        "- Tập xác định: $D = \\mathbb{R}$.",
+        "- Đạo hàm: $y' = \\dfrac{1 \\cdot (x^2 + 1) - x \\cdot 2x}{(x^2 + 1)^2} = \\dfrac{1 - x^2}{(x^2 + 1)^2}$.",
+        "- Giải $y' = 0 \\Leftrightarrow 1 - x^2 = 0 \\Leftrightarrow x = -1$ hoặc $x = 1$.",
+        "- Ta có $y' > 0$ khi $x \\in (-1; 1)$ và $y' < 0$ khi $x \\in (-\\infty; -1) \\cup (1; +\\infty)$.",
+        "- Kết luận: Hàm số đồng biến trên khoảng $(-1; 1)$ và nghịch biến trên các khoảng $(-\\infty; -1)$ và $(1; +\\infty)$."
+      ]
+    },
+    {
+      "slug": "bai-1-5-trang-13-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.5 trang 13",
+      "sectionTitle": "Bài tập",
+      "page": 13,
+      "excerpt": "Giả sử số dân của một thị trấn sau t năm kể từ năm 2000 được mô tả bởi hàm số N(t) = (25t + 10)/(t + 5), t >= 0.",
+      "prompt": "Giả sử số dân của một thị trấn sau $t$ năm kể từ năm $2000$ được mô tả bởi hàm số\n$$N(t) = \\dfrac{25t + 10}{t + 5},\\; t \\ge 0,$$\ntrong đó $N(t)$ được tính bằng nghìn người.\na) Tính số dân của thị trấn đó vào các năm $2000$ và $2015$.\nb) Tính đạo hàm $N'(t)$ và $\\lim_{t \\to +\\infty} N(t)$. Từ đó, giải thích tại sao số dân của thị trấn đó luôn tăng nhưng sẽ không vượt quá một ngưỡng nào đó.",
+      "solution": [
+        "**a) Số dân của thị trấn vào các năm $2000$ và $2015$:**",
+        "- Vào năm $2000$ ứng với $t = 0$: $N(0) = \\dfrac{25 \\cdot 0 + 10}{0 + 5} = 2$ (nghìn người), tức $2\\,000$ người.",
+        "- Vào năm $2015$ ứng với $t = 2015 - 2000 = 15$: $N(15) = \\dfrac{25 \\cdot 15 + 10}{15 + 5} = \\dfrac{385}{20} = 19{,}25$ (nghìn người), tức $19\\,250$ người.",
+        "**b) Tính $N'(t)$ và $\\lim_{t \\to +\\infty} N(t)$:**",
+        "- Đạo hàm với $t \\ge 0$:",
+        "$$N'(t) = \\dfrac{25 \\cdot 5 - 10 \\cdot 1}{(t + 5)^2} = \\dfrac{115}{(t + 5)^2}.$$",
+        "- Giới hạn khi $t \\to +\\infty$:",
+        "$$\\lim_{t \\to +\\infty} N(t) = \\lim_{t \\to +\\infty} \\dfrac{25t + 10}{t + 5} = \\lim_{t \\to +\\infty} \\dfrac{25 + \\dfrac{10}{t}}{1 + \\dfrac{5}{t}} = 25.$$",
+        "- **Giải thích:** Vì $N'(t) = \\dfrac{115}{(t + 5)^2} > 0$ với mọi $t \\ge 0$ nên hàm số $N(t)$ đồng biến trên $[0; +\\infty)$, nghĩa là số dân của thị trấn luôn tăng theo thời gian. Tuy nhiên, vì $\\lim_{t \\to +\\infty} N(t) = 25$ (và $N(t) = 25 - \\dfrac{115}{t + 5} < 25$ với mọi $t \\ge 0$) nên số dân của thị trấn sẽ không bao giờ vượt quá ngưỡng $25$ nghìn người ($25\\,000$ người)."
+      ]
+    },
+    {
+      "slug": "bai-1-6-trang-14-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.6 trang 14",
+      "sectionTitle": "Bài tập",
+      "page": 14,
+      "excerpt": "Đồ thị của đạo hàm bậc nhất y = f'(x) của hàm số f(x) được cho trong Hình 1.13. Xét đồng biến và cực trị của f(x).",
+      "prompt": "Đồ thị của đạo hàm bậc nhất $y = f'(x)$ của hàm số $f(x)$ được cho trong Hình 1.13.\na) Hàm số $f(x)$ đồng biến trên những khoảng nào? Giải thích.\nb) Tại giá trị nào của $x$ thì $f(x)$ có cực đại hoặc cực tiểu? Giải thích.",
+      "diagramId": "t12-c1-b1-1-6-prompt",
+      "diagramCaption": "Hình 1.13",
+      "solution": [
+        "**a)** Quan sát đồ thị của $y = f'(x)$ trong Hình 1.13, ta thấy phần đồ thị nằm phía trên trục hoành (tức $f'(x) > 0$) ứng với $x \\in (2; 4)$ và $x \\in (6; +\\infty)$.",
+        "Vậy hàm số $f(x)$ **đồng biến** trên các khoảng $(2; 4)$ và $(6; +\\infty)$.",
+        "**b)** Đồ thị $y = f'(x)$ cắt trục hoành tại ba điểm $x = 2$, $x = 4$ và $x = 6$:",
+        "- Khi $x$ đi qua $x = 4$, $f'(x)$ đổi dấu từ dương sang âm nên hàm số $f(x)$ đạt **cực đại** tại $x = 4$.",
+        "- Khi $x$ đi qua $x = 2$ và $x = 6$, $f'(x)$ đều đổi dấu từ âm sang dương nên hàm số $f(x)$ đạt **cực tiểu** tại $x = 2$ và $x = 6$."
+      ]
+    },
+    {
+      "slug": "bai-1-7-trang-14-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.7 trang 14",
+      "sectionTitle": "Bài tập",
+      "page": 14,
+      "excerpt": "Tìm cực trị của các hàm số đa thức, phân thức và hàm căn thức.",
+      "prompt": "Tìm cực trị của các hàm số sau:\na) $y = 2x^3 - 9x^2 + 12x - 5$;\nb) $y = x^4 - 4x^2 + 2$;\nc) $y = \\dfrac{x^2 - 2x + 3}{x - 1}$;\nd) $y = \\sqrt{4x - 2x^2}$.",
+      "solution": [
+        "**a) $y = 2x^3 - 9x^2 + 12x - 5$:**",
+        "- Tập xác định: $D = \\mathbb{R}$. Đạo hàm: $y' = 6x^2 - 18x + 12 = 6(x - 1)(x - 2)$.",
+        "- $y' = 0 \\Leftrightarrow x = 1$ hoặc $x = 2$.",
+        "- $y'$ đổi dấu từ $+$ sang $-$ qua $x = 1$ và từ $-$ sang $+$ qua $x = 2$.",
+        "- Kết luận: Hàm số đạt **cực đại** tại $x = 1$, $y_{\\text{CĐ}} = y(1) = 0$; đạt **cực tiểu** tại $x = 2$, $y_{\\text{CT}} = y(2) = -1$.",
+        "**b) $y = x^4 - 4x^2 + 2$:**",
+        "- Tập xác định: $D = \\mathbb{R}$. Đạo hàm: $y' = 4x^3 - 8x = 4x(x^2 - 2)$.",
+        "- $y' = 0 \\Leftrightarrow x = -\\sqrt{2}$, $x = 0$ hoặc $x = \\sqrt{2}$.",
+        "- Xét dấu $y'$: $-$ trên $(-\\infty; -\\sqrt{2})$, $+$ trên $(-\\sqrt{2}; 0)$, $-$ trên $(0; \\sqrt{2})$, $+$ trên $(\\sqrt{2}; +\\infty)$.",
+        "- Kết luận: Hàm số đạt **cực đại** tại $x = 0$, $y_{\\text{CĐ}} = 2$; đạt **cực tiểu** tại $x = -\\sqrt{2}$ và $x = \\sqrt{2}$, $y_{\\text{CT}} = -2$.",
+        "**c) $y = \\dfrac{x^2 - 2x + 3}{x - 1}$:**",
+        "- Tập xác định: $D = \\mathbb{R} \\setminus \\{1\\}$. Đạo hàm: $y' = \\dfrac{x^2 - 2x - 1}{(x - 1)^2}$.",
+        "- $y' = 0 \\Leftrightarrow x = 1 - \\sqrt{2}$ hoặc $x = 1 + \\sqrt{2}$.",
+        "- $y'$ đổi dấu từ $+$ sang $-$ qua $x = 1 - \\sqrt{2}$ và từ $-$ sang $+$ qua $x = 1 + \\sqrt{2}$.",
+        "- Kết luận: Hàm số đạt **cực đại** tại $x = 1 - \\sqrt{2}$, $y_{\\text{CĐ}} = -2\\sqrt{2}$; đạt **cực tiểu** tại $x = 1 + \\sqrt{2}$, $y_{\\text{CT}} = 2\\sqrt{2}$.",
+        "**d) $y = \\sqrt{4x - 2x^2}$:**",
+        "- Tập xác định: $4x - 2x^2 \\ge 0 \\Leftrightarrow D = [0; 2]$.",
+        "- Đạo hàm (với $x \\in (0; 2)$): $y' = \\dfrac{4 - 4x}{2\\sqrt{4x - 2x^2}} = \\dfrac{2(1 - x)}{\\sqrt{4x - 2x^2}}$.",
+        "- $y' = 0 \\Leftrightarrow x = 1$. Khi $x$ đi qua $1$, $y'$ đổi dấu từ $+$ sang $-$.",
+        "- Kết luận: Hàm số đạt **cực đại** tại $x = 1$, $y_{\\text{CĐ}} = \\sqrt{2}$ (hàm số không có cực tiểu)."
+      ]
+    },
+    {
+      "slug": "bai-1-8-trang-14-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.8 trang 14",
+      "sectionTitle": "Bài tập",
+      "page": 14,
+      "excerpt": "Cho hàm số y = f(x) = |x|. Chứng minh hàm số không có đạo hàm tại x = 0 nhưng vẫn đạt cực tiểu tại x = 0.",
+      "prompt": "Cho hàm số $y = f(x) = |x|$.\na) Tính các giới hạn $\\lim_{x \\to 0^+} \\dfrac{f(x) - f(0)}{x - 0}$ và $\\lim_{x \\to 0^-} \\dfrac{f(x) - f(0)}{x - 0}$. Từ đó suy ra hàm số không có đạo hàm tại $x = 0$.\nb) Sử dụng định nghĩa, chứng minh hàm số có cực tiểu tại $x = 0$.",
+      "solution": [
+        "**a)** Ta có $f(0) = |0| = 0$:",
+        "- Với $x > 0$ thì $f(x) = |x| = x$, nên:",
+        "$$\\lim_{x \\to 0^+} \\dfrac{f(x) - f(0)}{x - 0} = \\lim_{x \\to 0^+} \\dfrac{x}{x} = 1.$$",
+        "- Với $x < 0$ thì $f(x) = |x| = -x$, nên:",
+        "$$\\lim_{x \\to 0^-} \\dfrac{f(x) - f(0)}{x - 0} = \\lim_{x \\to 0^-} \\dfrac{-x}{x} = -1.$$",
+        "Vì hai giới hạn bên phải và bên trái tại $x = 0$ khác nhau ($1 \\neq -1$) nên không tồn tại giới hạn $\\lim_{x \\to 0} \\dfrac{f(x) - f(0)}{x - 0}$. Do đó hàm số $f(x) = |x|$ không có đạo hàm tại $x = 0$.",
+        "**b)** Xét khoảng $(-1; 1)$ chứa $x_0 = 0$: với mọi $x \\in (-1; 1) \\setminus \\{0\\}$, ta luôn có $f(x) = |x| > 0 = f(0)$.",
+        "Theo định nghĩa, hàm số $f(x) = |x|$ đạt **cực tiểu** tại $x = 0$ (giá trị cực tiểu $f(0) = 0$)."
+      ]
+    },
+    {
+      "slug": "bai-1-9-trang-14-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.9 trang 14",
+      "sectionTitle": "Bài tập",
+      "page": 14,
+      "excerpt": "Doanh số của sản phẩm mới tuân theo quy luật logistic f(t) = 5000/(1 + 5e^-t). Hỏi sau bao nhiêu năm thì tốc độ bán hàng lớn nhất?",
+      "prompt": "Giả sử doanh số (tính bằng số sản phẩm) của một sản phẩm mới (trong vòng một số năm nhất định) tuân theo quy luật logistic được mô hình hoá bằng hàm số\n$$f(t) = \\dfrac{5\\,000}{1 + 5e^{-t}},\\; t \\ge 0,$$\ntrong đó thời gian $t$ được tính bằng năm, kể từ khi phát hành sản phẩm mới. Khi đó, đạo hàm $f'(t)$ sẽ biểu thị tốc độ bán hàng. Hỏi sau khi phát hành bao nhiêu năm thì tốc độ bán hàng là lớn nhất?",
+      "solution": [
+        "Tốc độ bán hàng tại thời điểm $t \\ge 0$ là:",
+        "$$v(t) = f'(t) = \\dfrac{-5\\,000 \\cdot (1 + 5e^{-t})'}{(1 + 5e^{-t})^2} = \\dfrac{25\\,000 e^{-t}}{(1 + 5e^{-t})^2}.$$",
+        "Tính đạo hàm của hàm tốc độ $v(t)$:",
+        "$$v'(t) = 25\\,000 \\cdot \\dfrac{-e^{-t}(1 + 5e^{-t})^2 - e^{-t} \\cdot 2(1 + 5e^{-t})(-5e^{-t})}{(1 + 5e^{-t})^4} = \\dfrac{25\\,000 e^{-t}(5e^{-t} - 1)}{(1 + 5e^{-t})^3}.$$",
+        "Giải phương trình $v'(t) = 0$:",
+        "$$5e^{-t} - 1 = 0 \\Leftrightarrow e^{-t} = \\dfrac{1}{5} \\Leftrightarrow e^t = 5 \\Leftrightarrow t = \\ln 5 \\approx 1{,}61.$$",
+        "Xét dấu $v'(t)$ trên $[0; +\\infty)$:",
+        "- Với $0 \\le t < \\ln 5$: $5e^{-t} > 1 \\Rightarrow v'(t) > 0$, nên $v(t)$ đồng biến.",
+        "- Với $t > \\ln 5$: $5e^{-t} < 1 \\Rightarrow v'(t) < 0$, nên $v(t)$ nghịch biến.",
+        "Do đó $v(t)$ đạt giá trị lớn nhất trên $[0; +\\infty)$ tại $t = \\ln 5 \\approx 1{,}61$.",
+        "Vậy sau khi phát hành khoảng $\\ln 5 \\approx 1{,}61$ năm thì tốc độ bán hàng là lớn nhất."
+      ]
+    }
+  ]
+}

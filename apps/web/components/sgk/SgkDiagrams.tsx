@@ -7155,6 +7155,148 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    /* =====================================================================
+       TOÁN 12 KNTT — CHƯƠNG 1: ỨNG DỤNG ĐẠO HÀM KHẢO SÁT HÀM SỐ
+    ===================================================================== */
+    case "t12-c1-b1-theory":
+      return (
+        <svg
+          viewBox="0 0 280 185"
+          className="w-full max-w-[265px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa đồ thị hàm số có khoảng đồng biến, nghịch biến, điểm cực đại và điểm cực tiểu"
+        >
+          {/* Hệ trục Oxy */}
+          <line x1="18" y1="128" x2="262" y2="128" stroke="#334155" strokeWidth="1.5" />
+          <polygon points="265,128 258,124 258,132" fill="#334155" />
+          <line x1="58" y1="168" x2="58" y2="18" stroke="#334155" strokeWidth="1.5" />
+          <polygon points="58,15 54,22 62,22" fill="#334155" />
+          <text x="256" y="143" fontSize="12" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="45" y="25" fontSize="12" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+          <text x="45" y="141" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#334155">O</text>
+
+          {/* Đường cong bậc 3: cực đại (118, 48), cực tiểu (196, 110) */}
+          <path
+            d="M 48,162 C 74,116 94,48 118,48 C 144,48 170,110 196,110 C 218,110 236,68 252,24"
+            fill="none"
+            stroke="#004d95"
+            strokeWidth="2.4"
+          />
+          {/* Đường gióng cực đại & cực tiểu */}
+          <line x1="118" y1="48" x2="118" y2="128" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 3" />
+          <line x1="58" y1="48" x2="118" y2="48" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 3" />
+          <line x1="196" y1="110" x2="196" y2="128" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 3" />
+          <line x1="58" y1="110" x2="196" y2="110" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 3" />
+
+          <circle cx="118" cy="48" r="3.8" fill="#dc2626" />
+          <circle cx="196" cy="110" r="3.8" fill="#059669" />
+
+          <text x="118" y="37" fontSize="11.5" fontWeight="800" fill="#dc2626" textAnchor="middle">Cực đại</text>
+          <text x="196" y="102" fontSize="11.5" fontWeight="800" fill="#059669" textAnchor="middle">Cực tiểu</text>
+          <text x="118" y="143" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">x₁</text>
+          <text x="196" y="143" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">x₂</text>
+          <text x="48" y="52" fontSize="11" fontStyle="italic" fontWeight="700" fill="#dc2626" textAnchor="end">yCĐ</text>
+          <text x="48" y="114" fontSize="11" fontStyle="italic" fontWeight="700" fill="#059669" textAnchor="end">yCT</text>
+        </svg>
+      );
+
+    case "t12-c1-b1-1-1-prompt":
+      return (
+        <svg
+          viewBox="0 0 430 190"
+          className="w-full max-w-[420px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 1.11 và Hình 1.12: Đồ thị hàm số y = x^3 - 3/2 x^2 và y = căn bậc ba của (x^2 - 4)^2"
+        >
+          {/* Trái: Hình 1.11 - y = x^3 - 1.5 x^2; O(86, 114), scale x=42px/unit, y=38px/unit */}
+          <line x1="16" y1="114" x2="190" y2="114" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="193,114 186,110.5 186,117.5" fill="#334155" />
+          <line x1="86" y1="166" x2="86" y2="16" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="86,13 82.5,20 89.5,20" fill="#334155" />
+          <text x="186" y="127" fontSize="11" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="74" y="22" fontSize="11" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+          <text x="75" y="126" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#334155">O</text>
+
+          {/* Đường cong y = x^3 - 1.5x^2: (-0.7,-1.08), (0,0), (1,-0.5), (1.5,0), (2,2) */}
+          <path
+            d="M 56,162 C 66,130 76,114 86,114 C 98,114 114,133 128,133 C 142,133 149,114 149,114 C 158,92 166,64 173,26"
+            fill="none"
+            stroke="#d97706"
+            strokeWidth="2.1"
+          />
+          <line x1="128" y1="114" x2="128" y2="133" stroke="#0284c7" strokeWidth="1.1" strokeDasharray="3 3" />
+          <line x1="86" y1="133" x2="128" y2="133" stroke="#0284c7" strokeWidth="1.1" strokeDasharray="3 3" />
+          <circle cx="128" cy="133" r="2.6" fill="#0284c7" />
+          <text x="128" y="109" fontSize="10.5" fontWeight="700" fill="#004d95" textAnchor="middle">1</text>
+          <text x="150" y="128" fontSize="10" fontWeight="700" fill="#004d95" textAnchor="middle">3/2</text>
+          <text x="170" y="109" fontSize="10.5" fontWeight="700" fill="#004d95" textAnchor="middle">2</text>
+          <text x="78" y="137" fontSize="9.5" fontWeight="700" fill="#004d95" textAnchor="end">-1/2</text>
+          <text x="78" y="79" fontSize="10.5" fontWeight="700" fill="#004d95" textAnchor="end">1</text>
+          <text x="100" y="182" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#b45309" textAnchor="middle">Hình 1.11</text>
+
+          {/* Phải: Hình 1.12 - y = cbrt((x^2 - 4)^2); O(315, 136), scale x=30px/unit, y=34px/unit */}
+          <line x1="215" y1="136" x2="416" y2="136" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="419,136 412,132.5 412,139.5" fill="#334155" />
+          <line x1="315" y1="168" x2="315" y2="16" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="315,13 311.5,20 318.5,20" fill="#334155" />
+          <text x="412" y="149" fontSize="11" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="303" y="22" fontSize="11" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+          <text x="304" y="148" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#334155">O</text>
+
+          {/* 3 nhánh chạm Ox tại x = -2 (255,136) và x = 2 (375,136), đỉnh tại (315, 50) */}
+          <path d="M 222,28 C 234,62 246,104 255,136" fill="none" stroke="#d97706" strokeWidth="2.1" />
+          <path d="M 255,136 C 266,76 288,50 315,50 C 342,50 364,76 375,136" fill="none" stroke="#d97706" strokeWidth="2.1" />
+          <path d="M 375,136 C 384,104 396,62 408,28" fill="none" stroke="#d97706" strokeWidth="2.1" />
+
+          <text x="255" y="149" fontSize="10.5" fontWeight="700" fill="#004d95" textAnchor="middle">-2</text>
+          <text x="285" y="149" fontSize="10.5" fontWeight="700" fill="#004d95" textAnchor="middle">-1</text>
+          <text x="345" y="149" fontSize="10.5" fontWeight="700" fill="#004d95" textAnchor="middle">1</text>
+          <text x="375" y="149" fontSize="10.5" fontWeight="700" fill="#004d95" textAnchor="middle">2</text>
+          <text x="306" y="105" fontSize="10.5" fontWeight="700" fill="#004d95" textAnchor="end">1</text>
+          <text x="306" y="71" fontSize="10.5" fontWeight="700" fill="#004d95" textAnchor="end">2</text>
+          <text x="315" y="182" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#b45309" textAnchor="middle">Hình 1.12</text>
+        </svg>
+      );
+
+    case "t12-c1-b1-1-6-prompt":
+      return (
+        <svg
+          viewBox="0 0 360 185"
+          className="w-full max-w-[350px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 1.13: Đồ thị hàm số đạo hàm y = f'(x) cắt trục hoành tại x = 2, x = 4, x = 6"
+        >
+          {/* O(52, 98), scale x = 36px/unit => 1(88), 2(124), 3(160), 4(196), 5(232), 6(268) */}
+          <line x1="20" y1="98" x2="342" y2="98" stroke="#334155" strokeWidth="1.5" />
+          <polygon points="345,98 338,94.5 338,101.5" fill="#334155" />
+          <line x1="52" y1="168" x2="52" y2="16" stroke="#334155" strokeWidth="1.5" />
+          <polygon points="52,13 48.5,20 55.5,20" fill="#334155" />
+          <text x="338" y="112" fontSize="12" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="40" y="23" fontSize="12" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+          <text x="41" y="112" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#334155">O</text>
+
+          {/* Vạch chia 1..6 */}
+          {[1, 2, 3, 4, 5, 6].map((k) => {
+            const x = 52 + k * 36;
+            return (
+              <g key={k}>
+                <line x1={x} y1="94" x2={x} y2="102" stroke="#334155" strokeWidth="1.3" />
+                <text x={x} y="114" fontSize="11.5" fontWeight="700" fill="#004d95" textAnchor="middle">{k}</text>
+              </g>
+            );
+          })}
+
+          {/* Đồ thị y = f'(x): âm trên (0;2), dương trên (2;4), âm trên (4;6), dương trên (6;+∞) */}
+          <path
+            d="M 52,98 C 66,136 78,154 88,154 C 102,154 114,122 124,98 C 136,70 148,46 160,46 C 174,46 186,74 196,98 C 208,128 220,156 232,156 C 246,156 258,126 268,98 C 280,68 292,48 304,56 C 314,62 322,56 334,24"
+            fill="none"
+            stroke="#d97706"
+            strokeWidth="2.3"
+          />
+          <text x="158" y="34" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0284c7" textAnchor="middle">y = f&apos;(x)</text>
+        </svg>
+      );
+
     default:
       return null;
   }

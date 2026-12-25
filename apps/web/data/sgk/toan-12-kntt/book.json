@@ -1,0 +1,154 @@
+{
+  "slug": "toan-12-kntt",
+  "subject": "Toán",
+  "grade": 12,
+  "series": "Kết nối tri thức với cuộc sống",
+  "title": "Giải SGK Toán 12 - Kết nối tri thức (Tập 1 & Tập 2)",
+  "shortTitle": "Toán 12 KNTT",
+  "description": "Tổng hợp đầy đủ Lý thuyết trọng tâm, hình vẽ đồ thị/không gian Oxyz chuẩn SGK và lời giải chi tiết 100% bài tập Toán 12 Tập 1 & Tập 2 bộ sách Kết nối tri thức với cuộc sống.",
+  "updatedAt": "2026-12-25",
+  "chapters": [
+    {
+      "id": "chuong-1",
+      "volume": 1,
+      "title": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "lessons": [
+        {
+          "slug": "bai-1-tinh-don-dieu-va-cuc-tri-cua-ham-so",
+          "title": "Bài 1: Tính đơn điệu và cực trị của hàm số"
+        },
+        {
+          "slug": "bai-2-gia-tri-lon-nhat-va-gia-tri-nho-nhat-cua-ham-so",
+          "title": "Bài 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số"
+        },
+        {
+          "slug": "bai-3-duong-tiem-can-cua-do-thi-ham-so",
+          "title": "Bài 3: Đường tiệm cận của đồ thị hàm số"
+        },
+        {
+          "slug": "bai-4-khao-sat-su-bien-thien-va-ve-do-thi-cua-ham-so",
+          "title": "Bài 4: Khảo sát sự biến thiên và vẽ đồ thị của hàm số"
+        },
+        {
+          "slug": "bai-5-ung-dung-dao-ham-de-giai-quyet-mot-so-van-de-thuc-tien",
+          "title": "Bài 5: Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn"
+        },
+        {
+          "slug": "bai-tap-cuoi-chuong-1-toan-12-tap-1",
+          "title": "Bài tập cuối chương 1"
+        }
+      ]
+    },
+    {
+      "id": "chuong-2",
+      "volume": 1,
+      "title": "Chương 2: Vectơ và hệ trục toạ độ trong không gian",
+      "lessons": [
+        {
+          "slug": "bai-6-vecto-trong-khong-gian",
+          "title": "Bài 6: Vectơ trong không gian"
+        },
+        {
+          "slug": "bai-7-he-truc-toa-do-trong-khong-gian",
+          "title": "Bài 7: Hệ trục toạ độ trong không gian"
+        },
+        {
+          "slug": "bai-8-bieu-thuc-toa-do-cua-cac-phep-toan-vecto",
+          "title": "Bài 8: Biểu thức toạ độ của các phép toán vectơ"
+        },
+        {
+          "slug": "bai-tap-cuoi-chuong-2-toan-12-tap-1",
+          "title": "Bài tập cuối chương 2"
+        }
+      ]
+    },
+    {
+      "id": "chuong-3",
+      "volume": 1,
+      "title": "Chương 3: Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm",
+      "lessons": [
+        {
+          "slug": "bai-9-khoang-bien-thien-va-khoang-tu-phan-vi",
+          "title": "Bài 9: Khoảng biến thiên và khoảng tứ phân vị"
+        },
+        {
+          "slug": "bai-10-phuong-sai-va-do-lech-chuan",
+          "title": "Bài 10: Phương sai và độ lệch chuẩn"
+        },
+        {
+          "slug": "bai-tap-cuoi-chuong-3-toan-12-tap-1",
+          "title": "Bài tập cuối chương 3"
+        }
+      ]
+    },
+    {
+      "id": "chuong-4",
+      "volume": 2,
+      "title": "Chương 4: Nguyên hàm và tích phân",
+      "lessons": [
+        {
+          "slug": "bai-11-nguyen-ham",
+          "title": "Bài 11: Nguyên hàm"
+        },
+        {
+          "slug": "bai-12-tich-phan",
+          "title": "Bài 12: Tích phân"
+        },
+        {
+          "slug": "bai-13-ung-dung-hinh-hoc-cua-tich-phan",
+          "title": "Bài 13: Ứng dụng hình học của tích phân"
+        },
+        {
+          "slug": "bai-tap-cuoi-chuong-4-toan-12-tap-2",
+          "title": "Bài tập cuối chương 4"
+        }
+      ]
+    },
+    {
+      "id": "chuong-5",
+      "volume": 2,
+      "title": "Chương 5: Phương pháp toạ độ trong không gian",
+      "lessons": [
+        {
+          "slug": "bai-14-phuong-trinh-mat-phang",
+          "title": "Bài 14: Phương trình mặt phẳng"
+        },
+        {
+          "slug": "bai-15-phuong-trinh-duong-thang-trong-khong-gian",
+          "title": "Bài 15: Phương trình đường thẳng trong không gian"
+        },
+        {
+          "slug": "bai-16-cong-thuc-tinh-goc-trong-khong-gian",
+          "title": "Bài 16: Công thức tính góc trong không gian"
+        },
+        {
+          "slug": "bai-17-phuong-trinh-mat-cau",
+          "title": "Bài 17: Phương trình mặt cầu"
+        },
+        {
+          "slug": "bai-tap-cuoi-chuong-5-toan-12-tap-2",
+          "title": "Bài tập cuối chương 5"
+        }
+      ]
+    },
+    {
+      "id": "chuong-6",
+      "volume": 2,
+      "title": "Chương 6: Xác suất có điều kiện",
+      "lessons": [
+        {
+          "slug": "bai-18-xac-suat-co-dieu-kien",
+          "title": "Bài 18: Xác suất có điều kiện"
+        },
+        {
+          "slug": "bai-19-cong-thuc-xac-suat-toan-phan-va-cong-thuc-bayes",
+          "title": "Bài 19: Công thức xác suất toàn phần và công thức Bayes"
+        },
+        {
+          "slug": "bai-tap-cuoi-chuong-6-toan-12-tap-2",
+          "title": "Bài tập cuối chương 6"
+        }
+      ]
+    }
+  ]
+}
