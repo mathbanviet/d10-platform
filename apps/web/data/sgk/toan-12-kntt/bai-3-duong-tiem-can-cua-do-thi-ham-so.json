@@ -1,0 +1,130 @@
+{
+  "bookSlug": "toan-12-kntt",
+  "lessonSlug": "bai-3-duong-tiem-can-cua-do-thi-ham-so",
+  "chapterId": "chuong-1",
+  "volume": 1,
+  "title": "Bài 3: Đường tiệm cận của đồ thị hàm số",
+  "seoTitle": "Giải Bài 3: Đường tiệm cận của đồ thị hàm số - Toán 12 Tập 1 Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm về tiệm cận ngang, tiệm cận đứng, tiệm cận xiên và lời giải chi tiết đầy đủ 5/5 bài tập Bài 3 (1.16 – 1.20) trang 25 SGK Toán 12 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-25",
+  "theory": {
+    "slug": "ly-thuyet-bai-3-duong-tiem-can-cua-do-thi-ham-so",
+    "title": "Lý thuyết Bài 3: Đường tiệm cận của đồ thị hàm số",
+    "summary": "Nắm vững định nghĩa và cách tìm đường tiệm cận ngang, đường tiệm cận đứng và đường tiệm cận xiên của đồ thị hàm số.",
+    "blocks": [
+      {
+        "heading": "1. Đường tiệm cận ngang và đường tiệm cận đứng",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "**Đường tiệm cận ngang:** Đường thẳng $y = y_0$ là đường tiệm cận ngang của đồ thị hàm số $y = f(x)$ nếu ít nhất một trong hai điều kiện sau thoả mãn: $\\lim_{x \\to +\\infty} f(x) = y_0$ hoặc $\\lim_{x \\to -\\infty} f(x) = y_0$.",
+          "**Đường tiệm cận đứng:** Đường thẳng $x = x_0$ là đường tiệm cận đứng của đồ thị hàm số $y = f(x)$ nếu ít nhất một trong bốn điều kiện sau thoả mãn: $\\lim_{x \\to x_0^+} f(x) = +\\infty$, $\\lim_{x \\to x_0^+} f(x) = -\\infty$, $\\lim_{x \\to x_0^-} f(x) = +\\infty$, $\\lim_{x \\to x_0^-} f(x) = -\\infty$."
+        ],
+        "diagramId": "t12-c1-b3-theory",
+        "example": [
+          "**Ví dụ:** Đồ thị hàm số $y = \\dfrac{ax + b}{cx + d}$ ($c \\neq 0, ad - bc \\neq 0$) có tiệm cận đứng $x = -\\dfrac{d}{c}$ và tiệm cận ngang $y = \\dfrac{a}{c}$."
+        ]
+      },
+      {
+        "heading": "2. Đường tiệm cận xiên",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "Đường thẳng $y = ax + b$ ($a \\neq 0$) gọi là **đường tiệm cận xiên** của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} [f(x) - (ax + b)] = 0$ hoặc $\\lim_{x \\to -\\infty} [f(x) - (ax + b)] = 0$.",
+          "**Cách tìm hệ số $a, b$:** $a = \\lim_{x \\to \\pm\\infty} \\dfrac{f(x)}{x}$ ($a \\neq 0$) và $b = \\lim_{x \\to \\pm\\infty} [f(x) - ax]$.",
+          "Với hàm phân thức bậc hai trên bậc nhất $y = ax + b + \\dfrac{r}{cx + d}$ ($r \\neq 0$), đường thẳng $y = ax + b$ chính là tiệm cận xiên của đồ thị."
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-1-16-trang-25-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.16 trang 25",
+      "sectionTitle": "Bài tập",
+      "page": 25,
+      "excerpt": "Từ đồ thị hàm số y = 2x^2/(x^2 - 1) trong Hình 1.26, viết kết quả các giới hạn và chỉ ra các đường tiệm cận.",
+      "prompt": "Hình 1.26 là đồ thị của hàm số $y = f(x) = \\dfrac{2x^2}{x^2 - 1}$. Sử dụng đồ thị này, hãy:\na) Viết kết quả của các giới hạn sau: $\\lim_{x \\to -\\infty} f(x)$; $\\lim_{x \\to +\\infty} f(x)$; $\\lim_{x \\to 1^-} f(x)$; $\\lim_{x \\to -1^+} f(x)$.\nb) Chỉ ra các tiệm cận của đồ thị hàm số đã cho.",
+      "diagramId": "t12-c1-b3-1-16-prompt",
+      "diagramCaption": "Hình 1.26",
+      "solution": [
+        "**a)** Quan sát đồ thị Hình 1.26, ta có kết quả các giới hạn:",
+        "- $\\lim_{x \\to -\\infty} f(x) = 2$;",
+        "- $\\lim_{x \\to +\\infty} f(x) = 2$;",
+        "- $\\lim_{x \\to 1^-} f(x) = -\\infty$;",
+        "- $\\lim_{x \\to -1^+} f(x) = -\\infty$.",
+        "**b)** Đồ thị hàm số đã cho có:",
+        "- Đường tiệm cận ngang: $y = 2$.",
+        "- Hai đường tiệm cận đứng: $x = -1$ và $x = 1$."
+      ]
+    },
+    {
+      "slug": "bai-1-17-trang-25-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.17 trang 25",
+      "sectionTitle": "Bài tập",
+      "page": 25,
+      "excerpt": "Đường thẳng x = 1 có phải là tiệm cận đứng của đồ thị hàm số y = (x^2 + 2x - 3)/(x - 1) không?",
+      "prompt": "Đường thẳng $x = 1$ có phải là tiệm cận đứng của đồ thị hàm số $y = \\dfrac{x^2 + 2x - 3}{x - 1}$ không?",
+      "solution": [
+        "Tập xác định: $D = \\mathbb{R} \\setminus \\{1\\}$.",
+        "Ta rút gọn biểu thức hàm số với $x \\neq 1$:",
+        "$$y = \\dfrac{x^2 + 2x - 3}{x - 1} = \\dfrac{(x - 1)(x + 3)}{x - 1} = x + 3.$$",
+        "Tính giới hạn khi $x \\to 1$:",
+        "$$\\lim_{x \\to 1^+} y = \\lim_{x \\to 1^-} y = \\lim_{x \\to 1} (x + 3) = 4.$$",
+        "Vì hai giới hạn một bên tại $x = 1$ đều hữu hạn (bằng $4$) nên đường thẳng $x = 1$ **không** phải là tiệm cận đứng của đồ thị hàm số."
+      ]
+    },
+    {
+      "slug": "bai-1-18-trang-25-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.18 trang 25",
+      "sectionTitle": "Bài tập",
+      "page": 25,
+      "excerpt": "Tìm các đường tiệm cận của đồ thị các hàm số phân thức y = (3 - x)/(2x + 1) và y = (2x^2 + x - 1)/(x + 2).",
+      "prompt": "Tìm các tiệm cận của đồ thị các hàm số sau:\na) $y = \\dfrac{3 - x}{2x + 1}$;\nb) $y = \\dfrac{2x^2 + x - 1}{x + 2}$.",
+      "solution": [
+        "**a) $y = \\dfrac{3 - x}{2x + 1}$ ($D = \\mathbb{R} \\setminus \\left\\{-\\dfrac{1}{2}\\right\\}$):**",
+        "- Ta có $\\lim_{x \\to \\pm\\infty} \\dfrac{3 - x}{2x + 1} = -\\dfrac{1}{2}$ nên đồ thị có **tiệm cận ngang** là $y = -\\dfrac{1}{2}$.",
+        "- Ta có $\\lim_{x \\to (-1/2)^+} y = +\\infty$ và $\\lim_{x \\to (-1/2)^-} y = -\\infty$ nên đồ thị có **tiệm cận đứng** là $x = -\\dfrac{1}{2}$.",
+        "**b) $y = \\dfrac{2x^2 + x - 1}{x + 2}$ ($D = \\mathbb{R} \\setminus \\{-2\\}$):**",
+        "- Chia đa thức: $y = 2x - 3 + \\dfrac{5}{x + 2}$.",
+        "- Ta có $\\lim_{x \\to (-2)^+} y = +\\infty$ và $\\lim_{x \\to (-2)^-} y = -\\infty$ nên đồ thị có **tiệm cận đứng** là $x = -2$.",
+        "- Ta có $\\lim_{x \\to \\pm\\infty} [y - (2x - 3)] = \\lim_{x \\to \\pm\\infty} \\dfrac{5}{x + 2} = 0$ nên đồ thị có **tiệm cận xiên** là $y = 2x - 3$ (không có tiệm cận ngang)."
+      ]
+    },
+    {
+      "slug": "bai-1-19-trang-25-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.19 trang 25",
+      "sectionTitle": "Bài tập",
+      "page": 25,
+      "excerpt": "Chi phí sản xuất trung bình f(x) = (2x + 50)/x. Chứng tỏ f(x) giảm, lim f(x) = 2 và nêu ý nghĩa thực tiễn.",
+      "prompt": "Một công ty sản xuất đồ gia dụng ước tính chi phí để sản xuất $x$ (sản phẩm) là\n$$C(x) = 2x + 50 \\text{ (triệu đồng)}.$$\nKhi đó $f(x) = \\dfrac{C(x)}{x}$ là chi phí sản xuất trung bình cho mỗi sản phẩm. Chứng tỏ rằng hàm số $f(x)$ giảm và $\\lim_{x \\to +\\infty} f(x) = 2$. Tính chất này nói lên điều gì?",
+      "solution": [
+        "Với $x > 0$, hàm chi phí trung bình là:",
+        "$$f(x) = \\dfrac{2x + 50}{x} = 2 + \\dfrac{50}{x}.$$",
+        "- Tính đạo hàm: $f'(x) = -\\dfrac{50}{x^2} < 0$ với mọi $x > 0$. Suy ra hàm số $f(x)$ nghịch biến (giảm) trên $(0; +\\infty)$.",
+        "- Tính giới hạn: $\\lim_{x \\to +\\infty} f(x) = \\lim_{x \\to +\\infty} \\left(2 + \\dfrac{50}{x}\\right) = 2$ (đường thẳng $y = 2$ là tiệm cận ngang).",
+        "- **Ý nghĩa thực tiễn:** Khi số lượng sản phẩm $x$ sản xuất ra càng nhiều thì chi phí trung bình cho mỗi sản phẩm càng giảm, tuy nhiên chi phí trung bình này sẽ không bao giờ thấp hơn $2$ triệu đồng/sản phẩm (chỉ tiến dần về $2$ triệu đồng khi $x$ rất lớn)."
+      ]
+    },
+    {
+      "slug": "bai-1-20-trang-25-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.20 trang 25",
+      "sectionTitle": "Bài tập",
+      "page": 25,
+      "excerpt": "Mảnh vườn hình chữ nhật diện tích 144 m^2, một cạnh là x (m). Viết biểu thức chu vi P(x), tìm tiệm cận và nêu ý nghĩa.",
+      "prompt": "Một mảnh vườn hình chữ nhật có diện tích bằng $144\\text{ m}^2$. Biết độ dài một cạnh của mảnh vườn là $x$ (m).\na) Viết biểu thức tính chu vi $P(x)$ (mét) của mảnh vườn.\nb) Tìm các tiệm cận của đồ thị hàm số $y = P(x)$. Giải thích ý nghĩa thực tiễn của các kết quả này.",
+      "solution": [
+        "**a)** Với độ dài một cạnh là $x$ (m, $x > 0$), độ dài cạnh còn lại của mảnh vườn là $\\dfrac{144}{x}$ (m).",
+        "Biểu thức tính chu vi mảnh vườn là:",
+        "$$P(x) = 2\\left(x + \\dfrac{144}{x}\\right) = 2x + \\dfrac{288}{x}\\text{ (m)},\\quad x > 0.$$",
+        "**b) Tìm các đường tiệm cận của đồ thị $y = P(x)$ ($x > 0$):**",
+        "- Ta có $\\lim_{x \\to 0^+} P(x) = \\lim_{x \\to 0^+} \\left(2x + \\dfrac{288}{x}\\right) = +\\infty$ nên đồ thị có **tiệm cận đứng** là đường thẳng $x = 0$ (trục $Oy$).",
+        "- Ta có $\\lim_{x \\to +\\infty} [P(x) - 2x] = \\lim_{x \\to +\\infty} \\dfrac{288}{x} = 0$ nên đồ thị có **tiệm cận xiên** là đường thẳng $y = 2x$.",
+        "- **Ý nghĩa thực tiễn:** Khi một cạnh $x$ càng nhỏ tiến về $0$ (mảnh vườn rất hẹp và rất dài) thì chu vi mảnh vườn tăng lên vô cùng lớn. Khi cạnh $x$ càng lớn (cạnh kia càng nhỏ tiến về $0$) thì chu vi mảnh vườn càng gần với $2x$ (gấp đôi độ dài cạnh lớn $x$)."
+      ]
+    }
+  ]
+}

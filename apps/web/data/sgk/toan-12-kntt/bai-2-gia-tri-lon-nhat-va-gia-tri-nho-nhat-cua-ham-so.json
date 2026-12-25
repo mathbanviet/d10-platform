@@ -1,0 +1,189 @@
+{
+  "bookSlug": "toan-12-kntt",
+  "lessonSlug": "bai-2-gia-tri-lon-nhat-va-gia-tri-nho-nhat-cua-ham-so",
+  "chapterId": "chuong-1",
+  "volume": 1,
+  "title": "Bài 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
+  "seoTitle": "Giải Bài 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số - Toán 12 Tập 1 Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm, quy tắc tìm GTLN – GTNN trên đoạn [a; b] và lời giải chi tiết đầy đủ 6/6 bài tập Bài 2 (1.10 – 1.15) trang 19 SGK Toán 12 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-25",
+  "theory": {
+    "slug": "ly-thuyet-bai-2-gia-tri-lon-nhat-va-gia-tri-nho-nhat-cua-ham-so",
+    "title": "Lý thuyết Bài 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
+    "summary": "Nắm vững định nghĩa giá trị lớn nhất, giá trị nhỏ nhất của hàm số trên tập D và quy tắc tìm GTLN – GTNN của hàm số liên tục trên đoạn [a; b].",
+    "blocks": [
+      {
+        "heading": "1. Định nghĩa giá trị lớn nhất và giá trị nhỏ nhất",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "Cho hàm số $y = f(x)$ xác định trên tập $D$:",
+          "- Số $M$ gọi là **giá trị lớn nhất** của hàm số trên $D$ (kí hiệu $M = \\max_D f(x)$) nếu $f(x) \\le M$ với mọi $x \\in D$ và tồn tại $x_0 \\in D$ sao cho $f(x_0) = M$.",
+          "- Số $m$ gọi là **giá trị nhỏ nhất** của hàm số trên $D$ (kí hiệu $m = \\min_D f(x)$) nếu $f(x) \\ge m$ với mọi $x \\in D$ và tồn tại $x_0 \\in D$ sao cho $f(x_0) = m$."
+        ],
+        "diagramId": "t12-c1-b2-theory",
+        "example": [
+          "**Lưu ý:** Mọi hàm số liên tục trên một đoạn $[a; b]$ đều có giá trị lớn nhất và giá trị nhỏ nhất trên đoạn đó."
+        ]
+      },
+      {
+        "heading": "2. Quy tắc tìm GTLN và GTNN của hàm số liên tục trên đoạn [a; b]",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "**Bước 1:** Tìm các điểm $x_1, x_2, \\dots, x_n \\in (a; b)$ tại đó $f'(x) = 0$ hoặc $f'(x)$ không tồn tại.",
+          "**Bước 2:** Tính các giá trị $f(a), f(b), f(x_1), f(x_2), \\dots, f(x_n)$.",
+          "**Bước 3:** Gọi $M$ là số lớn nhất và $m$ là số nhỏ nhất trong các giá trị tìm được ở Bước 2. Khi đó $M = \\max_{[a; b]} f(x)$ và $m = \\min_{[a; b]} f(x)$."
+        ],
+        "example": [
+          "**Ví dụ:** Trên khoảng mở hoặc nửa khoảng, cần lập bảng biến thiên và xét thêm giới hạn tại các đầu mút để kết luận hàm số có đạt GTLN/GTNN hay không."
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-1-10-trang-19-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.10 trang 19",
+      "sectionTitle": "Bài tập",
+      "page": 19,
+      "excerpt": "Tìm giá trị lớn nhất và giá trị nhỏ nhất (nếu có) của các hàm số đa thức, phân thức và căn thức.",
+      "prompt": "Tìm giá trị lớn nhất và giá trị nhỏ nhất (nếu có) của các hàm số sau:\na) $y = -x^2 + 4x + 3$;\nb) $y = x^3 - 2x^2 + 1$ trên $[0; +\\infty)$;\nc) $y = \\dfrac{x^2 - 2x + 3}{x - 1}$ trên $(1; +\\infty)$;\nd) $y = \\sqrt{4x - 2x^2}$.",
+      "solution": [
+        "**a) $y = -x^2 + 4x + 3$ trên $\\mathbb{R}$:**",
+        "- $y' = -2x + 4 = 0 \\Leftrightarrow x = 2$.",
+        "- Vì $y' > 0$ trên $(-\\infty; 2)$ và $y' < 0$ trên $(2; +\\infty)$, $\\lim_{x \\to \\pm\\infty} y = -\\infty$ nên:",
+        "$$\\max_{\\mathbb{R}} y = y(2) = 7,\\quad \\text{hàm số không có giá trị nhỏ nhất trên } \\mathbb{R}.$$",
+        "**b) $y = x^3 - 2x^2 + 1$ trên $[0; +\\infty)$:**",
+        "- $y' = 3x^2 - 4x = 0 \\Leftrightarrow x = 0$ hoặc $x = \\dfrac{4}{3}$.",
+        "- Trên $[0; +\\infty)$, $y' < 0$ trên $\\left(0; \\dfrac{4}{3}\\right)$ và $y' > 0$ trên $\\left(\\dfrac{4}{3}; +\\infty\\right)$; $\\lim_{x \\to +\\infty} y = +\\infty$.",
+        "- Ta có $y(0) = 1$, $y\\left(\\dfrac{4}{3}\\right) = -\\dfrac{5}{27}$. Vậy:",
+        "$$\\min_{[0; +\\infty)} y = -\\dfrac{5}{27} \\text{ tại } x = \\dfrac{4}{3},\\quad \\text{hàm số không có giá trị lớn nhất trên } [0; +\\infty).$$",
+        "**c) $y = \\dfrac{x^2 - 2x + 3}{x - 1}$ trên $(1; +\\infty)$:**",
+        "- $y' = \\dfrac{x^2 - 2x - 1}{(x - 1)^2} = 0 \\Leftrightarrow x = 1 + \\sqrt{2}$ (vì $x > 1$).",
+        "- Trên $(1; +\\infty)$, $y' < 0$ trên $(1; 1 + \\sqrt{2})$ và $y' > 0$ trên $(1 + \\sqrt{2}; +\\infty)$; $\\lim_{x \\to 1^+} y = +\\infty$, $\\lim_{x \\to +\\infty} y = +\\infty$.",
+        "- Vậy $\\min_{(1; +\\infty)} y = y(1 + \\sqrt{2}) = 2\\sqrt{2}$; hàm số không có giá trị lớn nhất trên $(1; +\\infty)$.",
+        "**d) $y = \\sqrt{4x - 2x^2}$:**",
+        "- Tập xác định: $D = [0; 2]$. Đạo hàm (với $x \\in (0; 2)$): $y' = \\dfrac{2(1 - x)}{\\sqrt{4x - 2x^2}} = 0 \\Leftrightarrow x = 1$.",
+        "- Tính các giá trị: $y(0) = 0$, $y(1) = \\sqrt{2}$, $y(2) = 0$.",
+        "- Vậy $\\max_{[0; 2]} y = \\sqrt{2}$ tại $x = 1$; $\\min_{[0; 2]} y = 0$ tại $x = 0$ và $x = 2$."
+      ]
+    },
+    {
+      "slug": "bai-1-11-trang-19-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.11 trang 19",
+      "sectionTitle": "Bài tập",
+      "page": 19,
+      "excerpt": "Tìm giá trị lớn nhất và giá trị nhỏ nhất (nếu có) của các hàm số y = x^4 - 2x^2 + 3, y = xe^-x, y = x ln x và y = căn(x-1) + căn(3-x).",
+      "prompt": "Tìm giá trị lớn nhất và giá trị nhỏ nhất (nếu có) của các hàm số sau:\na) $y = x^4 - 2x^2 + 3$;\nb) $y = xe^{-x}$;\nc) $y = x\\ln x$;\nd) $y = \\sqrt{x - 1} + \\sqrt{3 - x}$.",
+      "solution": [
+        "**a) $y = x^4 - 2x^2 + 3$ trên $\\mathbb{R}$:**",
+        "- $y' = 4x^3 - 4x = 4x(x^2 - 1) = 0 \\Leftrightarrow x = -1, x = 0, x = 1$.",
+        "- Lập bảng biến thiên với $\\lim_{x \\to \\pm\\infty} y = +\\infty$, ta có $y(-1) = y(1) = 2$, $y(0) = 3$.",
+        "- Vậy $\\min_{\\mathbb{R}} y = 2$ tại $x = \\pm 1$; hàm số không có giá trị lớn nhất.",
+        "**b) $y = xe^{-x}$ trên $\\mathbb{R}$:**",
+        "- $y' = (1 - x)e^{-x} = 0 \\Leftrightarrow x = 1$.",
+        "- Ta có $y' > 0$ trên $(-\\infty; 1)$, $y' < 0$ trên $(1; +\\infty)$ và $\\lim_{x \\to -\\infty} y = -\\infty$.",
+        "- Vậy $\\max_{\\mathbb{R}} y = y(1) = \\dfrac{1}{e}$; hàm số không có giá trị nhỏ nhất.",
+        "**c) $y = x\\ln x$ trên $(0; +\\infty)$:**",
+        "- $y' = \\ln x + 1 = 0 \\Leftrightarrow \\ln x = -1 \\Leftrightarrow x = \\dfrac{1}{e}$.",
+        "- Trên $(0; +\\infty)$, $y' < 0$ trên $\\left(0; \\dfrac{1}{e}\\right)$ và $y' > 0$ trên $\\left(\\dfrac{1}{e}; +\\infty\\right)$; $\\lim_{x \\to +\\infty} y = +\\infty$.",
+        "- Vậy $\\min_{(0; +\\infty)} y = y\\left(\\dfrac{1}{e}\\right) = -\\dfrac{1}{e}$; hàm số không có giá trị lớn nhất.",
+        "**d) $y = \\sqrt{x - 1} + \\sqrt{3 - x}$:**",
+        "- Tập xác định: $D = [1; 3]$.",
+        "- Với $x \\in (1; 3)$: $y' = \\dfrac{1}{2\\sqrt{x - 1}} - \\dfrac{1}{2\\sqrt{3 - x}} = 0 \\Leftrightarrow \\sqrt{x - 1} = \\sqrt{3 - x} \\Leftrightarrow x = 2$.",
+        "- Tính giá trị: $y(1) = \\sqrt{2}$, $y(2) = 2$, $y(3) = \\sqrt{2}$.",
+        "- Vậy $\\max_{[1; 3]} y = 2$ tại $x = 2$; $\\min_{[1; 3]} y = \\sqrt{2}$ tại $x = 1$ và $x = 3$."
+      ]
+    },
+    {
+      "slug": "bai-1-12-trang-19-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.12 trang 19",
+      "sectionTitle": "Bài tập",
+      "page": 19,
+      "excerpt": "Tìm giá trị lớn nhất và giá trị nhỏ nhất của các hàm số trên đoạn đóng cho trước.",
+      "prompt": "Tìm giá trị lớn nhất và giá trị nhỏ nhất của các hàm số sau:\na) $y = 2x^3 - 6x + 3$ trên đoạn $[-1; 2]$;\nb) $y = x^4 - 3x^2 + 2$ trên đoạn $[0; 3]$;\nc) $y = x - \\sin 2x$ trên đoạn $[0; \\pi]$;\nd) $y = (x^2 - x)e^x$ trên đoạn $[0; 1]$.",
+      "solution": [
+        "**a) $y = 2x^3 - 6x + 3$ trên $[-1; 2]$:**",
+        "- $y' = 6x^2 - 6 = 0 \\Leftrightarrow x = -1$ hoặc $x = 1$ (đều thuộc $[-1; 2]$).",
+        "- Ta có $y(-1) = 7$, $y(1) = -1$, $y(2) = 7$.",
+        "- Vậy $\\max_{[-1; 2]} y = 7$ (tại $x = -1$ và $x = 2$); $\\min_{[-1; 2]} y = -1$ (tại $x = 1$).",
+        "**b) $y = x^4 - 3x^2 + 2$ trên $[0; 3]$:**",
+        "- $y' = 4x^3 - 6x = 2x(2x^2 - 3) = 0 \\Leftrightarrow x = 0$ hoặc $x = \\dfrac{\\sqrt{6}}{2}$ (trên $[0; 3]$).",
+        "- Ta có $y(0) = 2$, $y\\left(\\dfrac{\\sqrt{6}}{2}\\right) = -\\dfrac{1}{4}$, $y(3) = 56$.",
+        "- Vậy $\\max_{[0; 3]} y = 56$ (tại $x = 3$); $\\min_{[0; 3]} y = -\\dfrac{1}{4}$ (tại $x = \\dfrac{\\sqrt{6}}{2}$).",
+        "**c) $y = x - \\sin 2x$ trên $[0; \\pi]$:**",
+        "- $y' = 1 - 2\\cos 2x = 0 \\Leftrightarrow \\cos 2x = \\dfrac{1}{2} \\Leftrightarrow x = \\dfrac{\\pi}{6}$ hoặc $x = \\dfrac{5\\pi}{6}$ (trên $[0; \\pi]$).",
+        "- Tính giá trị: $y(0) = 0$; $y\\left(\\dfrac{\\pi}{6}\\right) = \\dfrac{\\pi}{6} - \\dfrac{\\sqrt{3}}{2}$; $y\\left(\\dfrac{5\\pi}{6}\\right) = \\dfrac{5\\pi}{6} + \\dfrac{\\sqrt{3}}{2}$; $y(\\pi) = \\pi$.",
+        "- Vậy $\\max_{[0; \\pi]} y = \\dfrac{5\\pi}{6} + \\dfrac{\\sqrt{3}}{2}$ (tại $x = \\dfrac{5\\pi}{6}$); $\\min_{[0; \\pi]} y = \\dfrac{\\pi}{6} - \\dfrac{\\sqrt{3}}{2}$ (tại $x = \\dfrac{\\pi}{6}$).",
+        "**d) $y = (x^2 - x)e^x$ trên $[0; 1]$:**",
+        "- $y' = (2x - 1 + x^2 - x)e^x = (x^2 + x - 1)e^x = 0 \\Leftrightarrow x = \\dfrac{-1 + \\sqrt{5}}{2} \\in (0; 1)$.",
+        "- Ta có $y(0) = 0$, $y(1) = 0$ và $y\\left(\\dfrac{-1 + \\sqrt{5}}{2}\\right) = (2 - \\sqrt{5})e^{\\frac{\\sqrt{5} - 1}{2}} < 0$.",
+        "- Vậy $\\max_{[0; 1]} y = 0$ (tại $x = 0$ và $x = 1$); $\\min_{[0; 1]} y = (2 - \\sqrt{5})e^{\\frac{\\sqrt{5} - 1}{2}}$ (tại $x = \\dfrac{-1 + \\sqrt{5}}{2}$)."
+      ]
+    },
+    {
+      "slug": "bai-1-13-trang-19-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.13 trang 19",
+      "sectionTitle": "Bài tập",
+      "page": 19,
+      "excerpt": "Trong các hình chữ nhật có chu vi là 24 cm, hãy tìm hình chữ nhật có diện tích lớn nhất.",
+      "prompt": "Trong các hình chữ nhật có chu vi là $24\\text{ cm}$, hãy tìm hình chữ nhật có diện tích lớn nhất.",
+      "solution": [
+        "Gọi $x$ (cm, $0 < x < 12$) là độ dài một cạnh của hình chữ nhật. Khi đó cạnh còn lại có độ dài là $12 - x$ (cm).",
+        "Diện tích hình chữ nhật là:",
+        "$$S(x) = x(12 - x) = -x^2 + 12x,\\quad x \\in (0; 12).$$",
+        "Ta có $S'(x) = -2x + 12 = 0 \\Leftrightarrow x = 6 \\in (0; 12)$.",
+        "Xét dấu $S'(x)$: $S'(x) > 0$ trên $(0; 6)$ và $S'(x) < 0$ trên $(6; 12)$, nên $S(x)$ đạt giá trị lớn nhất trên $(0; 12)$ tại $x = 6$, với $S(6) = 36\\text{ (cm}^2\\text{)}$.",
+        "Vậy trong các hình chữ nhật có chu vi $24\\text{ cm}$, hình chữ nhật có diện tích lớn nhất là **hình vuông cạnh $6\\text{ cm}$** (diện tích $36\\text{ cm}^2$)."
+      ]
+    },
+    {
+      "slug": "bai-1-14-trang-19-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.14 trang 19",
+      "sectionTitle": "Bài tập",
+      "page": 19,
+      "excerpt": "Thiết kế chiếc hộp hình hộp chữ nhật không nắp, đáy vuông diện tích bề mặt 108 cm^2 sao cho thể tích lớn nhất.",
+      "prompt": "Một nhà sản xuất muốn thiết kế một chiếc hộp có dạng hình hộp chữ nhật không có nắp, có đáy là hình vuông và diện tích bề mặt bằng $108\\text{ cm}^2$ như Hình 1.17. Tìm các kích thước của chiếc hộp sao cho thể tích của hộp là lớn nhất.",
+      "diagramId": "t12-c1-b2-1-14-prompt",
+      "diagramCaption": "Hình 1.17",
+      "solution": [
+        "Gọi $x$ (cm) là độ dài cạnh đáy hình vuông và $h$ (cm) là chiều cao của chiếc hộp ($x > 0, h > 0$).",
+        "Diện tích bề mặt hộp (gồm $1$ đáy và $4$ mặt bên) là:",
+        "$$x^2 + 4xh = 108 \\Rightarrow h = \\dfrac{108 - x^2}{4x}.$$",
+        "Điều kiện $h > 0 \\Leftrightarrow 108 - x^2 > 0 \\Leftrightarrow 0 < x < 6\\sqrt{3}$.",
+        "Thể tích của chiếc hộp là:",
+        "$$V(x) = x^2 h = x^2 \\cdot \\dfrac{108 - x^2}{4x} = 27x - \\dfrac{1}{4}x^3,\\quad x \\in (0; 6\\sqrt{3}).$$",
+        "Ta có $V'(x) = 27 - \\dfrac{3}{4}x^2 = 0 \\Leftrightarrow x^2 = 36 \\Leftrightarrow x = 6$ (vì $x > 0$).",
+        "Vì $V'(x) > 0$ trên $(0; 6)$ và $V'(x) < 0$ trên $(6; 6\\sqrt{3})$ nên $V(x)$ đạt giá trị lớn nhất tại $x = 6\\text{ cm}$.",
+        "Khi đó chiều cao là $h = \\dfrac{108 - 6^2}{4 \\cdot 6} = 3\\text{ cm}$ (và thể tích lớn nhất là $108\\text{ cm}^3$).",
+        "Vậy để thể tích hộp lớn nhất thì cạnh đáy là $6\\text{ cm}$ và chiều cao là $3\\text{ cm}$."
+      ]
+    },
+    {
+      "slug": "bai-1-15-trang-19-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.15 trang 19",
+      "sectionTitle": "Bài tập",
+      "page": 19,
+      "excerpt": "Tìm bán kính đáy và chiều cao của bình hình trụ dung tích 1000 cm^3 để chi phí vật liệu sản xuất là nhỏ nhất.",
+      "prompt": "Một nhà sản xuất cần làm ra những chiếc bình có dạng hình trụ với dung tích $1\\,000\\text{ cm}^3$. Mặt trên và mặt dưới của bình được làm bằng vật liệu có giá $1{,}2$ nghìn đồng/$\\text{cm}^2$, trong khi mặt bên của bình được làm bằng vật liệu có giá $0{,}75$ nghìn đồng/$\\text{cm}^2$. Tìm các kích thước của bình (bán kính đáy và chiều cao của bình) để chi phí vật liệu sản xuất mỗi chiếc bình là nhỏ nhất.",
+      "solution": [
+        "Gọi $r$ (cm) và $h$ (cm) lần lượt là bán kính đáy và chiều cao của chiếc bình ($r > 0, h > 0$).",
+        "Dung tích bình là $V = \\pi r^2 h = 1\\,000 \\Rightarrow h = \\dfrac{1\\,000}{\\pi r^2}$.",
+        "Chi phí vật liệu để sản xuất mỗi chiếc bình (tính bằng nghìn đồng) là:",
+        "$$C(r) = 1{,}2 \\cdot 2\\pi r^2 + 0{,}75 \\cdot 2\\pi r h = 2{,}4\\pi r^2 + 1{,}5\\pi r \\cdot \\dfrac{1\\,000}{\\pi r^2} = 2{,}4\\pi r^2 + \\dfrac{1\\,500}{r}.$$",
+        "Tính đạo hàm trên $(0; +\\infty)$:",
+        "$$C'(r) = 4{,}8\\pi r - \\dfrac{1\\,500}{r^2} = 0 \\Leftrightarrow 4{,}8\\pi r^3 = 1\\,500 \\Leftrightarrow r^3 = \\dfrac{625}{2\\pi} \\Leftrightarrow r = \\sqrt[3]{\\dfrac{625}{2\\pi}} \\approx 4{,}63\\text{ (cm)}.$$",
+        "Xét dấu $C'(r)$: $C'(r) < 0$ khi $0 < r < \\sqrt[3]{\\dfrac{625}{2\\pi}}$ và $C'(r) > 0$ khi $r > \\sqrt[3]{\\dfrac{625}{2\\pi}}$.",
+        "Do đó $C(r)$ đạt giá trị nhỏ nhất tại $r = \\sqrt[3]{\\dfrac{625}{2\\pi}} \\approx 4{,}63\\text{ cm}$.",
+        "Khi đó chiều cao tương ứng của bình là:",
+        "$$h = \\dfrac{1\\,000}{\\pi r^2} = \\dfrac{16}{5}r \\approx 14{,}83\\text{ (cm)}.$$",
+        "Vậy để chi phí vật liệu nhỏ nhất thì bình có bán kính đáy khoảng $4{,}63\\text{ cm}$ và chiều cao khoảng $14{,}83\\text{ cm}$."
+      ]
+    }
+  ]
+}
