@@ -1,0 +1,128 @@
+{
+  "bookSlug": "toan-12-kntt",
+  "lessonSlug": "bai-8-bieu-thuc-toa-do-cua-cac-phep-toan-vecto",
+  "chapterId": "chuong-2",
+  "volume": 1,
+  "title": "Bài 8: Biểu thức toạ độ của các phép toán vectơ",
+  "seoTitle": "Giải Bài 8: Biểu thức toạ độ của các phép toán vectơ - Toán 12 Tập 1 Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm về biểu thức toạ độ của tổng, hiệu, tích với số, tích vô hướng, góc giữa hai vectơ và lời giải chi tiết đầy đủ 5/5 bài tập Bài 8 (2.20 – 2.24) trang 72 SGK Toán 12 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-25",
+  "theory": {
+    "slug": "ly-thuyet-bai-8-bieu-thuc-toa-do-cua-cac-phep-toan-vecto",
+    "title": "Lý thuyết Bài 8: Biểu thức toạ độ của các phép toán vectơ",
+    "summary": "Nắm vững các công thức toạ độ cho phép cộng, trừ, nhân với một số, trung điểm, trọng tâm tam giác, độ dài vectơ, tích vô hướng và côsin góc giữa hai vectơ trong Oxyz.",
+    "blocks": [
+      {
+        "heading": "1. Phép cộng, phép trừ, nhân một số và toạ độ trung điểm, trọng tâm",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "Cho $\\vec{a} = (x; y; z)$ và $\\vec{b} = (x'; y'; z')$:",
+          "- $\\vec{a} \\pm \\vec{b} = (x \\pm x'; y \\pm y'; z \\pm z')$; $\\; k\\vec{a} = (kx; ky; kz)$ ($k \\in \\mathbb{R}$).",
+          "- Trung điểm $M$ của $AB$: $M\\left(\\dfrac{x_A + x_B}{2}; \\dfrac{y_A + y_B}{2}; \\dfrac{z_A + z_B}{2}\\right)$.",
+          "- Trọng tâm $G$ của $\\triangle ABC$: $G\\left(\\dfrac{x_A + x_B + x_C}{3}; \\dfrac{y_A + y_B + y_C}{3}; \\dfrac{z_A + z_B + z_C}{3}\\right)$."
+        ],
+        "diagramId": "t12-c2-b8-theory"
+      },
+      {
+        "heading": "2. Biểu thức toạ độ của tích vô hướng, độ dài và góc",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "**Tích vô hướng:** $\\vec{a} \\cdot \\vec{b} = xx' + yy' + zz'$.",
+          "**Độ dài vectơ:** $|\\vec{a}| = \\sqrt{x^2 + y^2 + z^2}$; khoảng cách $AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2 + (z_B - z_A)^2}$.",
+          "**Góc giữa hai vectơ khác $\\vec{0}$:** $\\cos(\\vec{a}, \\vec{b}) = \\dfrac{xx' + yy' + zz'}{\\sqrt{x^2 + y^2 + z^2} \\cdot \\sqrt{x'^2 + y'^2 + z'^2}}$."
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-2-20-trang-72-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.20 trang 72",
+      "sectionTitle": "Bài tập",
+      "page": 72,
+      "excerpt": "Cho a = (3; 1; 2), b = (-3; 0; 4), c = (6; -1; 0). Tìm toạ độ a + b + c, 2a - 3b - 5c và tính tích vô hướng.",
+      "prompt": "Trong không gian $Oxyz$, cho ba vectơ $\\vec{a} = (3; 1; 2)$, $\\vec{b} = (-3; 0; 4)$ và $\\vec{c} = (6; -1; 0)$.\na) Tìm toạ độ của các vectơ $\\vec{a} + \\vec{b} + \\vec{c}$ và $2\\vec{a} - 3\\vec{b} - 5\\vec{c}$.\nb) Tính các tích vô hướng $\\vec{a} \\cdot (-\\vec{b})$ và $(2\\vec{a}) \\cdot \\vec{c}$.",
+      "solution": [
+        "**a)**",
+        "- $\\vec{a} + \\vec{b} + \\vec{c} = (3 - 3 + 6;\\; 1 + 0 - 1;\\; 2 + 4 + 0) = (6; 0; 6)$.",
+        "- Ta có $2\\vec{a} = (6; 2; 4)$, $3\\vec{b} = (-9; 0; 12)$, $5\\vec{c} = (30; -5; 0)$. Suy ra:",
+        "$$2\\vec{a} - 3\\vec{b} - 5\\vec{c} = (6 - (-9) - 30;\\; 2 - 0 - (-5);\\; 4 - 12 - 0) = (-15; 7; -8).$$",
+        "**b)**",
+        "- $-\\vec{b} = (3; 0; -4) \\Rightarrow \\vec{a} \\cdot (-\\vec{b}) = 3 \\cdot 3 + 1 \\cdot 0 + 2 \\cdot (-4) = 9 + 0 - 8 = 1$.",
+        "- $(2\\vec{a}) \\cdot \\vec{c} = 6 \\cdot 6 + 2 \\cdot (-1) + 4 \\cdot 0 = 36 - 2 + 0 = 34$."
+      ]
+    },
+    {
+      "slug": "bai-2-21-trang-72-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.21 trang 72",
+      "sectionTitle": "Bài tập",
+      "page": 72,
+      "excerpt": "Cho M(-4; 3; 3), N(4; -4; 2), P(3; 6; -1). Chứng minh M, N, P không thẳng hàng, tìm điểm Q để MNPQ là hình bình hành và tính chu vi.",
+      "prompt": "Trong không gian $Oxyz$, cho ba điểm $M(-4; 3; 3)$, $N(4; -4; 2)$ và $P(3; 6; -1)$.\na) Tìm toạ độ của các vectơ $\\overrightarrow{MN}$, $\\overrightarrow{MP}$, từ đó chứng minh rằng ba điểm $M, N, P$ không thẳng hàng.\nb) Tìm toạ độ của vectơ $\\overrightarrow{NM} + \\overrightarrow{NP}$, từ đó suy ra toạ độ của điểm $Q$ sao cho tứ giác $MNPQ$ là hình bình hành.\nc) Tính chu vi của hình bình hành $MNPQ$.",
+      "solution": [
+        "**a)** Ta có $\\overrightarrow{MN} = (8; -7; -1)$ và $\\overrightarrow{MP} = (7; 3; -4)$.",
+        "Vì $\\dfrac{8}{7} \\neq \\dfrac{-7}{3}$ nên hai vectơ $\\overrightarrow{MN}$ và $\\overrightarrow{MP}$ không cùng phương. Do đó ba điểm $M, N, P$ không thẳng hàng.",
+        "**b)** Ta có $\\overrightarrow{NM} = (-8; 7; 1)$ và $\\overrightarrow{NP} = (-1; 10; -3)$, suy ra:",
+        "$$\\overrightarrow{NM} + \\overrightarrow{NP} = (-9; 17; -2).$$",
+        "Tứ giác $MNPQ$ là hình bình hành khi và chỉ khi $\\overrightarrow{NQ} = \\overrightarrow{NM} + \\overrightarrow{NP} = (-9; 17; -2)$, suy ra:",
+        "$$Q(4 - 9;\\; -4 + 17;\\; 2 - 2) = (-5; 13; 0).$$",
+        "**c)** Độ dài hai cạnh kề của hình bình hành $MNPQ$ là:",
+        "- $MN = \\sqrt{8^2 + (-7)^2 + (-1)^2} = \\sqrt{114}$.",
+        "- $NP = \\sqrt{(-1)^2 + 10^2 + (-3)^2} = \\sqrt{110}$.",
+        "Vậy chu vi hình bình hành $MNPQ$ là $2(MN + NP) = 2(\\sqrt{114} + \\sqrt{110})$."
+      ]
+    },
+    {
+      "slug": "bai-2-22-trang-72-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.22 trang 72",
+      "sectionTitle": "Bài tập",
+      "page": 72,
+      "excerpt": "Cho tam giác ABC có A(1; 0; 1), B(0; -3; 1), C(4; -1; 4). Tìm trọng tâm G, chứng minh góc BAC = 90 độ và tính góc ABC.",
+      "prompt": "Trong không gian $Oxyz$, cho tam giác $ABC$ có $A(1; 0; 1)$, $B(0; -3; 1)$ và $C(4; -1; 4)$.\na) Tìm toạ độ trọng tâm của tam giác $ABC$.\nb) Chứng minh rằng $\\widehat{BAC} = 90^\\circ$.\nc) Tính $\\widehat{ABC}$.",
+      "solution": [
+        "**a)** Toạ độ trọng tâm $G$ của $\\triangle ABC$ là:",
+        "$$G\\left(\\dfrac{1 + 0 + 4}{3};\\; \\dfrac{0 - 3 - 1}{3};\\; \\dfrac{1 + 1 + 4}{3}\\right) = \\left(\\dfrac{5}{3};\\; -\\dfrac{4}{3};\\; 2\\right).$$",
+        "**b)** Ta có $\\overrightarrow{AB} = (-1; -3; 0)$ và $\\overrightarrow{AC} = (3; -1; 3)$.",
+        "Tính tích vô hướng: $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = (-1) \\cdot 3 + (-3) \\cdot (-1) + 0 \\cdot 3 = -3 + 3 + 0 = 0$.",
+        "Suy ra $\\overrightarrow{AB} \\perp \\overrightarrow{AC}$, tức $\\widehat{BAC} = 90^\\circ$.",
+        "**c)** Ta có $\\overrightarrow{BA} = (1; 3; 0)$ ($BA = \\sqrt{10}$) và $\\overrightarrow{BC} = (4; 2; 3)$ ($BC = \\sqrt{29}$).",
+        "$$\\cos\\widehat{ABC} = \\cos(\\overrightarrow{BA}, \\overrightarrow{BC}) = \\dfrac{1 \\cdot 4 + 3 \\cdot 2 + 0 \\cdot 3}{\\sqrt{10} \\cdot \\sqrt{29}} = \\dfrac{10}{\\sqrt{290}} = \\sqrt{\\dfrac{10}{29}} \\Rightarrow \\widehat{ABC} \\approx 54^\\circ 2'.$$"
+      ]
+    },
+    {
+      "slug": "bai-2-23-trang-72-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.23 trang 72",
+      "sectionTitle": "Bài tập",
+      "page": 72,
+      "excerpt": "Phòng học hình hộp chữ nhật dài 8 m, rộng 6 m, cao 3 m (Hình 2.51). Tìm toạ độ điểm treo đèn chính giữa trần nhà.",
+      "prompt": "Một phòng học có thiết kế dạng hình hộp chữ nhật với chiều dài là $8\\text{ m}$, chiều rộng là $6\\text{ m}$ và chiều cao là $3\\text{ m}$. Một chiếc đèn được treo tại chính giữa trần nhà của phòng học. Xét hệ trục toạ độ $Oxyz$ có gốc $O$ trùng với một góc phòng và mặt phẳng $(Oxy)$ trùng với mặt sàn, đơn vị đo được lấy theo mét (H.2.51). Hãy tìm toạ độ của điểm treo đèn.",
+      "diagramId": "t12-c2-b8-2-23-prompt",
+      "diagramCaption": "Hình 2.51",
+      "solution": [
+        "Quan sát Hình 2.51, chiều rộng $6\\text{ m}$ nằm dọc theo trục $Ox$, chiều dài $8\\text{ m}$ nằm dọc theo trục $Oy$ và chiều cao $3\\text{ m}$ nằm dọc theo trục $Oz$.",
+        "Bốn góc của trần nhà lần lượt có toạ độ là $(0; 0; 3)$, $(6; 0; 3)$, $(6; 8; 3)$ và $(0; 8; 3)$.",
+        "Điểm treo đèn nằm ở chính giữa trần nhà nên là trung điểm của đường chéo nối $(0; 0; 3)$ và $(6; 8; 3)$:",
+        "$$I\\left(\\dfrac{0 + 6}{2};\\; \\dfrac{0 + 8}{2};\\; \\dfrac{3 + 3}{2}\\right) = (3; 4; 3).$$",
+        "Vậy toạ độ điểm treo đèn là $(3; 4; 3)$."
+      ]
+    },
+    {
+      "slug": "bai-2-24-trang-72-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.24 trang 72",
+      "sectionTitle": "Bài tập",
+      "page": 72,
+      "excerpt": "Radar đặt tại giàn khoan O(0;0;0) có phạm vi theo dõi 30 km. Có phát hiện được tàu thám hiểm ở (25; 15; -10) không?",
+      "prompt": "Trong không gian, xét hệ toạ độ $Oxyz$ có gốc $O$ trùng với vị trí của một giàn khoan trên biển, mặt phẳng $(Oxy)$ trùng với mặt biển (được coi là phẳng) với trục $Ox$ hướng về phía tây, trục $Oy$ hướng về phía nam và trục $Oz$ hướng thẳng đứng lên trời (H.2.52). Đơn vị đo trong không gian $Oxyz$ lấy theo kilômét. Một chiếc radar đặt tại giàn khoan có phạm vi theo dõi là $30\\text{ km}$. Hỏi radar có thể phát hiện được một chiếc tàu thám hiểm có toạ độ là $(25; 15; -10)$ đối với hệ toạ độ nói trên hay không? Hãy giải thích vì sao.",
+      "solution": [
+        "Gọi $M(25; 15; -10)$ là vị trí của chiếc tàu thám hiểm. Khoảng cách từ radar đặt tại gốc $O(0; 0; 0)$ đến tàu thám hiểm là:",
+        "$$OM = \\sqrt{25^2 + 15^2 + (-10)^2} = \\sqrt{625 + 225 + 100} = \\sqrt{950} \\approx 30{,}82\\text{ (km)}.$$",
+        "Vì $OM \\approx 30{,}82\\text{ km} > 30\\text{ km}$ (vượt quá phạm vi theo dõi $30\\text{ km}$ của radar) nên radar **không** thể phát hiện được chiếc tàu thám hiểm đó."
+      ]
+    }
+  ]
+}

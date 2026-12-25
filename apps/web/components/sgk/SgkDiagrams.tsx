@@ -7917,6 +7917,70 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t12-c2-b8-theory":
+      return (
+        <svg
+          viewBox="0 0 250 175"
+          className="w-full max-w-[235px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa góc giữa hai vectơ a và b và quy tắc hình bình hành trong không gian Oxyz"
+        >
+          <line x1="68" y1="120" x2="22" y2="158" stroke="#64748b" strokeWidth="1.3" />
+          <line x1="68" y1="120" x2="228" y2="120" stroke="#64748b" strokeWidth="1.3" />
+          <line x1="68" y1="120" x2="68" y2="18" stroke="#64748b" strokeWidth="1.3" />
+          {/* Vectơ a và b */}
+          <line x1="68" y1="120" x2="156" y2="48" stroke="#004d95" strokeWidth="2.3" />
+          <polygon points="160,45 151,47 156,54" fill="#004d95" />
+          <line x1="68" y1="120" x2="206" y2="96" stroke="#059669" strokeWidth="2.3" />
+          <polygon points="210,95 201,92 203,100" fill="#059669" />
+          {/* Cung góc (a, b) */}
+          <path d="M 96,97 A 36,36 0 0,1 103,114" fill="none" stroke="#dc2626" strokeWidth="2" />
+          <text x="108" y="102" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#dc2626">φ</text>
+          <text x="164" y="46" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#004d95">a</text>
+          <text x="213" y="96" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#059669">b</text>
+          <text x="55" y="124" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#334155">O</text>
+        </svg>
+      );
+
+    case "t12-c2-b8-2-23-prompt":
+      return (
+        <svg
+          viewBox="0 0 265 180"
+          className="w-full max-w-[250px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 2.51: Phòng học hình hộp chữ nhật dài 8 m, rộng 6 m, cao 3 m gắn hệ trục Oxyz và điểm treo đèn giữa trần nhà"
+        >
+          {/* O(88, 114), cạnh Ox = 6 m -> (42, 148), cạnh Oy = 8 m -> (210, 114), cạnh Oz = 3 m -> (88, 56) */}
+          <line x1="88" y1="114" x2="20" y2="164" stroke="#0284c7" strokeWidth="1.5" />
+          <polygon points="17,166 25,164 21,158" fill="#0284c7" />
+          <line x1="88" y1="114" x2="246" y2="114" stroke="#0284c7" strokeWidth="1.5" />
+          <polygon points="250,114 242,110.5 242,117.5" fill="#0284c7" />
+          <line x1="88" y1="114" x2="88" y2="16" stroke="#0284c7" strokeWidth="1.5" />
+          <polygon points="88,12 84.5,20 91.5,20" fill="#0284c7" />
+
+          {/* Phòng học hình hộp */}
+          <polygon points="88,56 210,56 164,90 42,90" fill="#f0f9ff" fillOpacity="0.65" stroke="#0f172a" strokeWidth="1.7" />
+          <line x1="42" y1="90" x2="42" y2="148" stroke="#0f172a" strokeWidth="1.7" />
+          <line x1="164" y1="90" x2="164" y2="148" stroke="#0f172a" strokeWidth="1.7" />
+          <line x1="210" y1="56" x2="210" y2="114" stroke="#0f172a" strokeWidth="1.7" />
+          <line x1="42" y1="148" x2="164" y2="148" stroke="#0f172a" strokeWidth="1.7" />
+          <line x1="164" y1="148" x2="210" y2="114" stroke="#0f172a" strokeWidth="1.7" />
+          {/* Đường chéo trần nhà tìm điểm treo đèn tâm (126, 73) */}
+          <line x1="88" y1="56" x2="164" y2="90" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3" />
+          <line x1="210" y1="56" x2="42" y2="90" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3" />
+          <circle cx="126" cy="73" r="4" fill="#dc2626" />
+          <text x="135" y="70" fontSize="11.5" fontWeight="800" fill="#dc2626">?</text>
+
+          <text x="12" y="168" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0284c7">x</text>
+          <text x="248" y="106" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0284c7">y</text>
+          <text x="95" y="20" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0284c7">z</text>
+          <text x="74" y="112" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#0f172a">O</text>
+          <text x="34" y="122" fontSize="11.5" fontWeight="700" fill="#004d95" textAnchor="end">3 m</text>
+          <text x="104" y="164" fontSize="11.5" fontWeight="700" fill="#004d95" textAnchor="middle">8 m</text>
+          <text x="198" y="140" fontSize="11.5" fontWeight="700" fill="#004d95">6 m</text>
+        </svg>
+      );
+
     default:
       return null;
   }

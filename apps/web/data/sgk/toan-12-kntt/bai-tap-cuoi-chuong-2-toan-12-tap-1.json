@@ -1,0 +1,277 @@
+{
+  "bookSlug": "toan-12-kntt",
+  "lessonSlug": "bai-tap-cuoi-chuong-2-toan-12-tap-1",
+  "chapterId": "chuong-2",
+  "volume": 1,
+  "title": "Bài tập cuối chương 2",
+  "seoTitle": "Giải Bài tập cuối chương 2 (2.25 – 2.42) - Toán 12 Tập 1 Kết nối tri thức",
+  "summary": "Lời giải chi tiết đầy đủ 18/18 bài tập cuối Chương 2 (10 câu trắc nghiệm 2.25 – 2.34 và 8 bài tự luận 2.35 – 2.42) trang 73, 74 SGK Toán 12 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-25",
+  "items": [
+    {
+      "slug": "bai-2-25-trang-73-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.25 trang 73",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 73,
+      "excerpt": "Cho tứ diện ABCD, G là trọng tâm tam giác BCD. Khẳng định nào sau đây là sai?",
+      "prompt": "Cho tứ diện $ABCD$. Gọi $G$ là trọng tâm của tam giác $BCD$. Khẳng định nào sau đây là **sai**?\nA. $\\overrightarrow{BG} + \\overrightarrow{CG} + \\overrightarrow{DG} = \\vec{0}$.\nB. $\\overrightarrow{AB} + \\overrightarrow{AC} + \\overrightarrow{AD} = 3\\overrightarrow{AG}$.\nC. $\\overrightarrow{BC} + \\overrightarrow{BD} = 3\\overrightarrow{BG}$.\nD. $\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} + \\overrightarrow{GD} = \\vec{0}$.",
+      "solution": [
+        "Vì $G$ là trọng tâm $\\triangle BCD$ nên $\\overrightarrow{GB} + \\overrightarrow{GC} + \\overrightarrow{GD} = \\vec{0}$.",
+        "Do đó $\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} + \\overrightarrow{GD} = \\overrightarrow{GA} \\neq \\vec{0}$ (khẳng định D sai).",
+        "**Chọn đáp án D.**"
+      ]
+    },
+    {
+      "slug": "bai-2-26-trang-73-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.26 trang 73",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 73,
+      "excerpt": "Cho hình hộp ABCD.A'B'C'D', M là trung điểm CC'. Vectơ AM bằng biểu thức nào?",
+      "prompt": "Cho hình hộp $ABCD.A'B'C'D'$. Gọi $M$ là trung điểm của đoạn thẳng $CC'$. Vectơ $\\overrightarrow{AM}$ bằng\nA. $\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'}$.\nB. $\\overrightarrow{AB} + \\overrightarrow{AD} + \\dfrac{1}{2}\\overrightarrow{AA'}$.\nC. $\\overrightarrow{AB} + \\dfrac{1}{2}\\overrightarrow{AD} + \\dfrac{1}{2}\\overrightarrow{AA'}$.\nD. $\\dfrac{1}{2}\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'}$.",
+      "solution": [
+        "Ta có $\\overrightarrow{AM} = \\overrightarrow{AC} + \\overrightarrow{CM} = (\\overrightarrow{AB} + \\overrightarrow{AD}) + \\dfrac{1}{2}\\overrightarrow{CC'} = \\overrightarrow{AB} + \\overrightarrow{AD} + \\dfrac{1}{2}\\overrightarrow{AA'}$.",
+        "**Chọn đáp án B.**"
+      ]
+    },
+    {
+      "slug": "bai-2-27-trang-73-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.27 trang 73",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 73,
+      "excerpt": "Cho hình hộp ABCD.A'B'C'D'. Khẳng định nào dưới đây là sai?",
+      "prompt": "Cho hình hộp $ABCD.A'B'C'D'$. Khẳng định nào dưới đây là **sai**?\nA. $\\overrightarrow{AB} + \\overrightarrow{CC'} = \\overrightarrow{AB'}$.\nB. $\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'} = \\overrightarrow{AC'}$.\nC. $\\overrightarrow{AD} + \\overrightarrow{BB'} = \\overrightarrow{AD'}$.\nD. $\\overrightarrow{AB} + \\overrightarrow{CC'} = \\overrightarrow{AC'}$.",
+      "solution": [
+        "Vì $\\overrightarrow{CC'} = \\overrightarrow{BB'}$ nên $\\overrightarrow{AB} + \\overrightarrow{CC'} = \\overrightarrow{AB} + \\overrightarrow{BB'} = \\overrightarrow{AB'} \\neq \\overrightarrow{AC'}$ (khẳng định D sai).",
+        "**Chọn đáp án D.**"
+      ]
+    },
+    {
+      "slug": "bai-2-28-trang-73-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.28 trang 73",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 73,
+      "excerpt": "Cho tứ diện đều ABCD cạnh a, M là trung điểm CD. Tính tích vô hướng AB . AM.",
+      "prompt": "Cho tứ diện đều $ABCD$ có độ dài cạnh bằng $a$. Gọi $M$ là trung điểm của đoạn thẳng $CD$. Tích vô hướng $\\overrightarrow{AB} \\cdot \\overrightarrow{AM}$ bằng\nA. $\\dfrac{a^2}{4}$.\nB. $\\dfrac{a^2}{2}$.\nC. $\\dfrac{a^2}{3}$.\nD. $a^2$.",
+      "solution": [
+        "Vì $M$ là trung điểm $CD$ nên $\\overrightarrow{AM} = \\dfrac{1}{2}(\\overrightarrow{AC} + \\overrightarrow{AD})$.",
+        "Suy ra $\\overrightarrow{AB} \\cdot \\overrightarrow{AM} = \\dfrac{1}{2}(\\overrightarrow{AB} \\cdot \\overrightarrow{AC} + \\overrightarrow{AB} \\cdot \\overrightarrow{AD}) = \\dfrac{1}{2}(a^2 \\cos 60^\\circ + a^2 \\cos 60^\\circ) = \\dfrac{a^2}{2}$.",
+        "**Chọn đáp án B.**"
+      ]
+    },
+    {
+      "slug": "bai-2-29-trang-73-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.29 trang 73",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 73,
+      "excerpt": "Cho a = (1; -2; 2), b = (-2; 0; 3). Khẳng định nào sau đây là sai?",
+      "prompt": "Trong không gian $Oxyz$, cho $\\vec{a} = (1; -2; 2)$, $\\vec{b} = (-2; 0; 3)$. Khẳng định nào dưới đây là **sai**?\nA. $\\vec{a} + \\vec{b} = (-1; -2; 5)$.\nB. $\\vec{a} - \\vec{b} = (3; -2; -1)$.\nC. $3\\vec{a} = (3; -2; 2)$.\nD. $2\\vec{a} + \\vec{b} = (0; -4; 7)$.",
+      "solution": [
+        "Ta có $3\\vec{a} = (3; -6; 6) \\neq (3; -2; 2)$ nên khẳng định C sai.",
+        "**Chọn đáp án C.**"
+      ]
+    },
+    {
+      "slug": "bai-2-30-trang-73-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.30 trang 73",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 73,
+      "excerpt": "Cho hình bình hành ABCD có A(-1; 0; 3), B(2; 1; -1), C(3; 2; 2). Tìm toạ độ điểm D.",
+      "prompt": "Trong không gian $Oxyz$, cho hình bình hành $ABCD$ có $A(-1; 0; 3)$, $B(2; 1; -1)$ và $C(3; 2; 2)$. Toạ độ của điểm $D$ là\nA. $(2; -1; 0)$.\nB. $(0; -1; -6)$.\nC. $(0; 1; 6)$.\nD. $(-2; 1; 0)$.",
+      "solution": [
+        "Vì $ABCD$ là hình bình hành nên $\\overrightarrow{AD} = \\overrightarrow{BC} = (3 - 2;\\; 2 - 1;\\; 2 - (-1)) = (1; 1; 3)$.",
+        "Suy ra $D(-1 + 1;\\; 0 + 1;\\; 3 + 3) = (0; 1; 6)$.",
+        "**Chọn đáp án C.**"
+      ]
+    },
+    {
+      "slug": "bai-2-31-trang-73-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.31 trang 73",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 73,
+      "excerpt": "Cho A(1; 0; -1), B(0; -1; 2) và trọng tâm tam giác ABC là G(2; 1; 0). Tìm toạ độ điểm C.",
+      "prompt": "Trong không gian $Oxyz$, cho $A(1; 0; -1)$, $B(0; -1; 2)$ và $G(2; 1; 0)$. Biết tam giác $ABC$ có trọng tâm là điểm $G$. Toạ độ của điểm $C$ là\nA. $(5; 4; -1)$.\nB. $(-5; -4; 1)$.\nC. $(1; 2; -1)$.\nD. $(-1; -2; 1)$.",
+      "solution": [
+        "Ta có $x_C = 3x_G - x_A - x_B = 6 - 1 - 0 = 5$; $y_C = 3y_G - y_A - y_B = 3 - 0 - (-1) = 4$; $z_C = 3z_G - z_A - z_B = 0 - (-1) - 2 = -1$.",
+        "Vậy $C(5; 4; -1)$.",
+        "**Chọn đáp án A.**"
+      ]
+    },
+    {
+      "slug": "bai-2-32-trang-73-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.32 trang 73",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 73,
+      "excerpt": "Cho a = (2; 1; -3) và b = (-2; -1; 2). Tính tích vô hướng a . b.",
+      "prompt": "Trong không gian $Oxyz$, cho $\\vec{a} = (2; 1; -3)$, $\\vec{b} = (-2; -1; 2)$. Tích vô hướng $\\vec{a} \\cdot \\vec{b}$ bằng\nA. $-2$.\nB. $-11$.\nC. $11$.\nD. $2$.",
+      "solution": [
+        "Ta có $\\vec{a} \\cdot \\vec{b} = 2 \\cdot (-2) + 1 \\cdot (-1) + (-3) \\cdot 2 = -4 - 1 - 6 = -11$.",
+        "**Chọn đáp án B.**"
+      ]
+    },
+    {
+      "slug": "bai-2-33-trang-73-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.33 trang 73",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 73,
+      "excerpt": "Cho a = (2; 1; -2) và b = (0; -1; 1). Tính góc giữa hai vectơ a và b.",
+      "prompt": "Trong không gian $Oxyz$, cho $\\vec{a} = (2; 1; -2)$, $\\vec{b} = (0; -1; 1)$. Góc giữa hai vectơ $\\vec{a}, \\vec{b}$ bằng\nA. $60^\\circ$.\nB. $135^\\circ$.\nC. $120^\\circ$.\nD. $45^\\circ$.",
+      "solution": [
+        "Ta có $\\cos(\\vec{a}, \\vec{b}) = \\dfrac{2 \\cdot 0 + 1 \\cdot (-1) + (-2) \\cdot 1}{\\sqrt{4 + 1 + 4} \\cdot \\sqrt{0 + 1 + 1}} = \\dfrac{-3}{3\\sqrt{2}} = -\\dfrac{\\sqrt{2}}{2} \\Rightarrow (\\vec{a}, \\vec{b}) = 135^\\circ$.",
+        "**Chọn đáp án B.**"
+      ]
+    },
+    {
+      "slug": "bai-2-34-trang-74-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.34 trang 74",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 74,
+      "excerpt": "Cho a = (-2; 2; 2) và b = (1; -1; -2). Tính côsin của góc giữa hai vectơ a và b.",
+      "prompt": "Trong không gian $Oxyz$, cho $\\vec{a} = (-2; 2; 2)$, $\\vec{b} = (1; -1; -2)$. Côsin của góc giữa hai vectơ $\\vec{a}, \\vec{b}$ bằng\nA. $\\dfrac{-2\\sqrt{2}}{3}$.\nB. $\\dfrac{2\\sqrt{2}}{3}$.\nC. $\\dfrac{\\sqrt{2}}{3}$.\nD. $\\dfrac{-\\sqrt{2}}{3}$.",
+      "solution": [
+        "Ta có $|\\vec{a}| = \\sqrt{4 + 4 + 4} = 2\\sqrt{3}$ và $|\\vec{b}| = \\sqrt{1 + 1 + 4} = \\sqrt{6}$.",
+        "$$\\cos(\\vec{a}, \\vec{b}) = \\dfrac{(-2) \\cdot 1 + 2 \\cdot (-1) + 2 \\cdot (-2)}{2\\sqrt{3} \\cdot \\sqrt{6}} = \\dfrac{-8}{6\\sqrt{2}} = \\dfrac{-2\\sqrt{2}}{3}.$$",
+        "**Chọn đáp án A.**"
+      ]
+    },
+    {
+      "slug": "bai-2-35-trang-74-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.35 trang 74",
+      "sectionTitle": "B. Tự luận",
+      "page": 74,
+      "excerpt": "Cho hình chóp S.ABCD có đáy ABCD là hình chữ nhật. Chứng minh SA + SC = SB + SD.",
+      "prompt": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật. Chứng minh rằng:\n$$\\overrightarrow{SA} + \\overrightarrow{SC} = \\overrightarrow{SB} + \\overrightarrow{SD}.$$",
+      "solution": [
+        "Vì $ABCD$ là hình chữ nhật nên $\\overrightarrow{BA} = \\overrightarrow{CD}$.",
+        "Theo quy tắc hiệu vectơ, ta có $\\overrightarrow{SA} - \\overrightarrow{SB} = \\overrightarrow{BA}$ và $\\overrightarrow{SD} - \\overrightarrow{SC} = \\overrightarrow{CD}$.",
+        "Suy ra $\\overrightarrow{SA} - \\overrightarrow{SB} = \\overrightarrow{SD} - \\overrightarrow{SC} \\Leftrightarrow \\overrightarrow{SA} + \\overrightarrow{SC} = \\overrightarrow{SB} + \\overrightarrow{SD}$ (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-2-36-trang-74-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.36 trang 74",
+      "sectionTitle": "B. Tự luận",
+      "page": 74,
+      "excerpt": "Cho tứ diện ABCD có MB + 2MA = 0 và NC = 2DN. Biểu diễn vectơ MN theo AD và BC.",
+      "prompt": "Cho tứ diện $ABCD$, lấy hai điểm $M, N$ thoả mãn $\\overrightarrow{MB} + 2\\overrightarrow{MA} = \\vec{0}$ và $\\overrightarrow{NC} = 2\\overrightarrow{DN}$. Hãy biểu diễn $\\overrightarrow{MN}$ theo $\\overrightarrow{AD}$ và $\\overrightarrow{BC}$.",
+      "solution": [
+        "Theo quy tắc cộng vectơ, ta có:",
+        "- $\\overrightarrow{MN} = \\overrightarrow{MA} + \\overrightarrow{AD} + \\overrightarrow{DN} \\Rightarrow 2\\overrightarrow{MN} = 2\\overrightarrow{MA} + 2\\overrightarrow{AD} + 2\\overrightarrow{DN}$.",
+        "- $\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BC} + \\overrightarrow{CN}$.",
+        "Cộng vế theo vế hai đẳng thức trên, ta được:",
+        "$$3\\overrightarrow{MN} = (2\\overrightarrow{MA} + \\overrightarrow{MB}) + 2\\overrightarrow{AD} + \\overrightarrow{BC} + (2\\overrightarrow{DN} + \\overrightarrow{CN}).$$",
+        "Vì $2\\overrightarrow{MA} + \\overrightarrow{MB} = \\vec{0}$ và $2\\overrightarrow{DN} + \\overrightarrow{CN} = \\overrightarrow{NC} + \\overrightarrow{CN} = \\vec{0}$ nên:",
+        "$$3\\overrightarrow{MN} = 2\\overrightarrow{AD} + \\overrightarrow{BC} \\Rightarrow \\overrightarrow{MN} = \\dfrac{2}{3}\\overrightarrow{AD} + \\dfrac{1}{3}\\overrightarrow{BC}.$$"
+      ]
+    },
+    {
+      "slug": "bai-2-37-trang-74-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.37 trang 74",
+      "sectionTitle": "B. Tự luận",
+      "page": 74,
+      "excerpt": "Cho hình hộp ABCD.A'B'C'D', G là trọng tâm tam giác BDA'. Biểu diễn AG theo AB, AD, AA' và chứng minh A, G, C' thẳng hàng.",
+      "prompt": "Cho hình hộp $ABCD.A'B'C'D'$. Gọi $G$ là trọng tâm của tam giác $BDA'$.\na) Biểu diễn $\\overrightarrow{AG}$ theo $\\overrightarrow{AB}$, $\\overrightarrow{AD}$ và $\\overrightarrow{AA'}$.\nb) Từ câu a, hãy chứng tỏ ba điểm $A, G$ và $C'$ thẳng hàng.",
+      "solution": [
+        "**a)** Vì $G$ là trọng tâm của $\\triangle BDA'$ nên với điểm $A$ bất kì, ta có:",
+        "$$\\overrightarrow{AG} = \\dfrac{1}{3}(\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'}).$$",
+        "**b)** Theo quy tắc hình hộp, ta có $\\overrightarrow{AC'} = \\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'}$.",
+        "Do đó $\\overrightarrow{AG} = \\dfrac{1}{3}\\overrightarrow{AC'}$, suy ra hai vectơ $\\overrightarrow{AG}$ và $\\overrightarrow{AC'}$ cùng phương, tức ba điểm $A, G, C'$ thẳng hàng."
+      ]
+    },
+    {
+      "slug": "bai-2-38-trang-74-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.38 trang 74",
+      "sectionTitle": "B. Tự luận",
+      "page": 74,
+      "excerpt": "Cho A(2; -1; 3), B(1; 1; -1), C(-1; 0; 2). Tìm trọng tâm G và tìm điểm M thuộc Oz sao cho BM vuông góc AC.",
+      "prompt": "Trong không gian $Oxyz$, cho các điểm $A(2; -1; 3)$, $B(1; 1; -1)$ và $C(-1; 0; 2)$.\na) Tìm toạ độ trọng tâm $G$ của tam giác $ABC$.\nb) Tìm toạ độ điểm $M$ thuộc trục $Oz$ sao cho đường thẳng $BM$ vuông góc với đường thẳng $AC$.",
+      "solution": [
+        "**a)** Toạ độ trọng tâm $G$ của $\\triangle ABC$ là:",
+        "$$G\\left(\\dfrac{2 + 1 - 1}{3};\\; \\dfrac{-1 + 1 + 0}{3};\\; \\dfrac{3 - 1 + 2}{3}\\right) = \\left(\\dfrac{2}{3};\\; 0;\\; \\dfrac{4}{3}\\right).$$",
+        "**b)** Vì $M \\in Oz$ nên $M(0; 0; m)$. Ta có $\\overrightarrow{BM} = (-1; -1; m + 1)$ và $\\overrightarrow{AC} = (-3; 1; -1)$.",
+        "Đường thẳng $BM \\perp AC \\Leftrightarrow \\overrightarrow{BM} \\cdot \\overrightarrow{AC} = 0 \\Leftrightarrow (-1)(-3) + (-1) \\cdot 1 + (m + 1)(-1) = 0 \\Leftrightarrow 3 - 1 - m - 1 = 0 \\Leftrightarrow m = 1$.",
+        "Vậy $M(0; 0; 1)$."
+      ]
+    },
+    {
+      "slug": "bai-2-39-trang-74-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.39 trang 74",
+      "sectionTitle": "B. Tự luận",
+      "page": 74,
+      "excerpt": "Cho hình hộp OABC.O'A'B'C' có A(2; 3; 1), C(-1; 2; 3), O'(1; -2; 2). Tìm toạ độ các đỉnh còn lại.",
+      "prompt": "Trong không gian $Oxyz$, cho hình hộp $OABC.O'A'B'C'$ có $A(2; 3; 1)$, $C(-1; 2; 3)$ và $O'(1; -2; 2)$. Tìm toạ độ các đỉnh còn lại của hình hộp.",
+      "solution": [
+        "Ta có $O(0; 0; 0)$, $\\overrightarrow{OA} = (2; 3; 1)$, $\\overrightarrow{OC} = (-1; 2; 3)$ và $\\overrightarrow{OO'} = (1; -2; 2)$.",
+        "- $\\overrightarrow{OB} = \\overrightarrow{OA} + \\overrightarrow{OC} = (1; 5; 4) \\Rightarrow B(1; 5; 4)$.",
+        "- $\\overrightarrow{OA'} = \\overrightarrow{OA} + \\overrightarrow{OO'} = (3; 1; 3) \\Rightarrow A'(3; 1; 3)$.",
+        "- $\\overrightarrow{OC'} = \\overrightarrow{OC} + \\overrightarrow{OO'} = (0; 0; 5) \\Rightarrow C'(0; 0; 5)$.",
+        "- $\\overrightarrow{OB'} = \\overrightarrow{OB} + \\overrightarrow{OO'} = (2; 3; 6) \\Rightarrow B'(2; 3; 6)$."
+      ]
+    },
+    {
+      "slug": "bai-2-40-trang-74-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.40 trang 74",
+      "sectionTitle": "B. Tự luận",
+      "page": 74,
+      "excerpt": "Cho a = (-2; 1; 2) và b = (1; 1; -1). Tìm u = a - 2b, tính |u| và cos(a, b).",
+      "prompt": "Trong không gian $Oxyz$, cho hai vectơ $\\vec{a} = (-2; 1; 2)$, $\\vec{b} = (1; 1; -1)$.\na) Xác định toạ độ của $\\vec{u} = \\vec{a} - 2\\vec{b}$.\nb) Tính độ dài của $\\vec{u}$.\nc) Tính $\\cos(\\vec{a}, \\vec{b})$.",
+      "solution": [
+        "**a)** $\\vec{u} = \\vec{a} - 2\\vec{b} = (-2 - 2;\\; 1 - 2;\\; 2 - (-2)) = (-4; -1; 4)$.",
+        "**b)** $|\\vec{u}| = \\sqrt{(-4)^2 + (-1)^2 + 4^2} = \\sqrt{16 + 1 + 16} = \\sqrt{33}$.",
+        "**c)** Ta có $|\\vec{a}| = \\sqrt{4 + 1 + 4} = 3$ và $|\\vec{b}| = \\sqrt{1 + 1 + 1} = \\sqrt{3}$, suy ra:",
+        "$$\\cos(\\vec{a}, \\vec{b}) = \\dfrac{(-2) \\cdot 1 + 1 \\cdot 1 + 2 \\cdot (-1)}{3 \\cdot \\sqrt{3}} = \\dfrac{-3}{3\\sqrt{3}} = -\\dfrac{\\sqrt{3}}{3}.$$"
+      ]
+    },
+    {
+      "slug": "bai-2-41-trang-74-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.41 trang 74",
+      "sectionTitle": "B. Tự luận",
+      "page": 74,
+      "excerpt": "Cho A(4; 2; -1), B(1; -1; 2), C(0; -2; 3). Tính AB, tìm M thoả AB + CM = 0 và tìm N thuộc (Oxy) để A, B, N thẳng hàng.",
+      "prompt": "Trong không gian $Oxyz$, cho các điểm $A(4; 2; -1)$, $B(1; -1; 2)$ và $C(0; -2; 3)$.\na) Tìm toạ độ của vectơ $\\overrightarrow{AB}$ và tính độ dài đoạn thẳng $AB$.\nb) Tìm toạ độ điểm $M$ sao cho $\\overrightarrow{AB} + \\overrightarrow{CM} = \\vec{0}$.\nc) Tìm toạ độ điểm $N$ thuộc mặt phẳng $(Oxy)$ sao cho $A, B, N$ thẳng hàng.",
+      "solution": [
+        "**a)** $\\overrightarrow{AB} = (1 - 4;\\; -1 - 2;\\; 2 - (-1)) = (-3; -3; 3)$.",
+        "Độ dài đoạn thẳng $AB = \\sqrt{(-3)^2 + (-3)^2 + 3^2} = \\sqrt{27} = 3\\sqrt{3}$.",
+        "**b)** $\\overrightarrow{AB} + \\overrightarrow{CM} = \\vec{0} \\Leftrightarrow \\overrightarrow{CM} = -\\overrightarrow{AB} = (3; 3; -3)$.",
+        "Suy ra $M(0 + 3;\\; -2 + 3;\\; 3 - 3) = (3; 1; 0)$.",
+        "**c)** Vì $N \\in (Oxy)$ nên $N(x; y; 0)$, suy ra $\\overrightarrow{AN} = (x - 4;\\; y - 2;\\; 1)$.",
+        "Ba điểm $A, B, N$ thẳng hàng khi và chỉ khi $\\overrightarrow{AN}$ cùng phương với $\\overrightarrow{AB} = (-3; -3; 3)$:",
+        "$$\\dfrac{x - 4}{-3} = \\dfrac{y - 2}{-3} = \\dfrac{1}{3} \\Leftrightarrow x - 4 = -1 \\text{ và } y - 2 = -1 \\Leftrightarrow x = 3,\\; y = 1.$$",
+        "Vậy $N(3; 1; 0)$."
+      ]
+    },
+    {
+      "slug": "bai-2-42-trang-74-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.42 trang 74",
+      "sectionTitle": "B. Tự luận",
+      "page": 74,
+      "excerpt": "Chiếc đèn treo cách trần 0,5 m, cách hai tường 1,2 m và 1,6 m, sau đó di chuyển tới vị trí cách trần 0,4 m và cách hai tường 1,5 m.",
+      "prompt": "Hình 2.53 minh hoạ một chiếc đèn được treo cách trần nhà là $0{,}5\\text{ m}$, cách hai tường lần lượt là $1{,}2\\text{ m}$ và $1{,}6\\text{ m}$. Hai bức tường vuông góc với nhau và cùng vuông góc với trần nhà. Người ta di chuyển chiếc đèn đó đến vị trí mới cách trần nhà là $0{,}4\\text{ m}$, cách hai tường đều là $1{,}5\\text{ m}$.\na) Lập một hệ trục toạ độ $Oxyz$ phù hợp và xác định toạ độ của chiếc đèn lúc đầu và sau khi di chuyển.\nb) Vị trí mới của chiếc đèn cách vị trí ban đầu là bao nhiêu mét? (Làm tròn kết quả đến chữ số thập phân thứ nhất).",
+      "solution": [
+        "**a)** Chọn hệ trục toạ độ $Oxyz$ (đơn vị: mét) với gốc $O$ là giao điểm của trần nhà và hai bức tường; trục $Ox, Oy$ lần lượt là giao tuyến của trần nhà với hai bức tường (mặt phẳng $(Oxy)$ trùng với trần nhà); trục $Oz$ là giao tuyến của hai bức tường hướng thẳng đứng xuống dưới.",
+        "Khi đó:",
+        "- Vị trí chiếc đèn lúc đầu là $A(1{,}2;\\; 1{,}6;\\; 0{,}5)$.",
+        "- Vị trí chiếc đèn sau khi di chuyển là $B(1{,}5;\\; 1{,}5;\\; 0{,}4)$.",
+        "**b)** Khoảng cách giữa vị trí mới và vị trí ban đầu của chiếc đèn là:",
+        "$$AB = \\sqrt{(1{,}5 - 1{,}2)^2 + (1{,}5 - 1{,}6)^2 + (0{,}4 - 0{,}5)^2} = \\sqrt{0{,}09 + 0{,}01 + 0{,}01} = \\sqrt{0{,}11} \\approx 0{,}3\\text{ (m)}.$$"
+      ]
+    }
+  ]
+}
