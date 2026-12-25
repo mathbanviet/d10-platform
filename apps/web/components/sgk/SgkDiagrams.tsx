@@ -6881,6 +6881,280 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    /* ---- LUYỆN TẬP CHUNG CHƯƠNG 10 (TRANG 106, 107) ---- */
+    case "ch10-ltc-10-12-prompt":
+      return (
+        <svg
+          viewBox="0 0 240 200"
+          className="w-full max-w-[225px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 10.30: Vòng bi thép hình trụ rỗng cao 10 cm, bán kính ngoài 7 cm, bán kính trong 5 cm"
+        >
+          {/* Hình trụ ngoài: tâm trên (135, 52), tâm dưới (135, 162), rx=56, ry=15 */}
+          <path d="M 79,52 L 79,162 A 56,15 0 0,0 191,162 L 191,52 Z" fill="#fdba74" fillOpacity="0.6" stroke="#0f172a" strokeWidth="1.9" />
+          <ellipse cx="135" cy="52" rx="56" ry="15" fill="#fed7aa" stroke="#0f172a" strokeWidth="1.9" />
+          {/* Lỗ trụ trong: rx=36, ry=9.5 */}
+          <ellipse cx="135" cy="52" rx="36" ry="9.5" fill="#fef9c3" stroke="#0f172a" strokeWidth="1.6" />
+          <line x1="99" y1="52" x2="99" y2="162" stroke="#0f172a" strokeWidth="1.3" strokeDasharray="4 3" />
+          <line x1="171" y1="52" x2="171" y2="162" stroke="#0f172a" strokeWidth="1.3" strokeDasharray="4 3" />
+          <path d="M 99,162 A 36,9.5 0 0,0 171,162" fill="none" stroke="#0f172a" strokeWidth="1.3" strokeDasharray="4 3" />
+          {/* Trục giữa */}
+          <line x1="135" y1="22" x2="135" y2="174" stroke="#0f172a" strokeWidth="1.3" strokeDasharray="5 3" />
+
+          {/* Kích thước 7 cm (từ mép trái đến trục) và 5 cm (từ trục đến mép trong phải) */}
+          <line x1="79" y1="22" x2="79" y2="52" stroke="#64748b" strokeWidth="1.1" />
+          <line x1="171" y1="30" x2="171" y2="52" stroke="#64748b" strokeWidth="1.1" />
+          <line x1="79" y1="28" x2="135" y2="28" stroke="#004d95" strokeWidth="1.5" />
+          <line x1="135" y1="38" x2="171" y2="38" stroke="#004d95" strokeWidth="1.5" />
+          <text x="107" y="22" fontSize="12" fontWeight="700" fill="#004d95" textAnchor="middle">7 cm</text>
+          <text x="176" y="34" fontSize="12" fontWeight="700" fill="#004d95">5 cm</text>
+
+          {/* Chiều cao 10 cm bên trái */}
+          <line x1="48" y1="52" x2="79" y2="52" stroke="#64748b" strokeWidth="1.1" />
+          <line x1="48" y1="162" x2="79" y2="162" stroke="#64748b" strokeWidth="1.1" />
+          <line x1="56" y1="52" x2="56" y2="162" stroke="#004d95" strokeWidth="1.5" />
+          <text x="48" y="112" fontSize="12" fontWeight="700" fill="#004d95" textAnchor="end">10 cm</text>
+        </svg>
+      );
+
+    case "ch10-ltc-10-13-prompt":
+      return (
+        <svg
+          viewBox="0 0 280 195"
+          className="w-full max-w-[265px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 10.31: Chiếc mũ chú hề có chóp nón đường sinh 30 cm, vành rộng 10 cm, đường kính ngoài 35 cm"
+        >
+          {/* Vành mũ elip lớn tâm (140, 142), rx=104, ry=24 */}
+          <ellipse cx="140" cy="142" rx="104" ry="24" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.9" />
+          {/* Chóp nón: đỉnh (140, 22), đáy rx=44, ry=11 */}
+          <polygon points="140,22 96,142 184,142" fill="#e0f2fe" stroke="#0f172a" strokeWidth="1.9" />
+          <path d="M 96,142 A 44,11 0 0,0 184,142" fill="#bae6fd" stroke="#0f172a" strokeWidth="1.8" />
+          <path d="M 96,142 A 44,11 0 0,1 184,142" fill="none" stroke="#0f172a" strokeWidth="1.2" strokeDasharray="4 3" />
+
+          {/* Kích thước đường sinh 30 cm */}
+          <line x1="147" y1="20" x2="191" y2="138" stroke="#004d95" strokeWidth="1.4" />
+          <text x="179" y="76" fontSize="12" fontWeight="700" fill="#004d95" transform="rotate(69.5 179 76)">30 cm</text>
+
+          {/* Bề rộng vành 10 cm */}
+          <line x1="36" y1="142" x2="96" y2="142" stroke="#004d95" strokeWidth="1.6" />
+          <text x="66" y="156" fontSize="11.5" fontWeight="700" fill="#004d95" textAnchor="middle">10 cm</text>
+
+          {/* Đường kính ngoài 35 cm */}
+          <line x1="36" y1="178" x2="244" y2="178" stroke="#004d95" strokeWidth="1.5" />
+          <text x="140" y="191" fontSize="12" fontWeight="700" fill="#004d95" textAnchor="middle">35 cm</text>
+        </svg>
+      );
+
+    case "ch10-ltc-10-15-prompt":
+      return (
+        <svg
+          viewBox="0 0 320 140"
+          className="w-full max-w-[305px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 10.32: Bồn chứa xăng gồm hình trụ dài 3,6 m, đường kính 1,8 m và hai nửa hình cầu ở hai đầu"
+        >
+          {/* Thân trụ từ x=76 đến x=224 (148px), y=34 đến y=110 (76px = R=38) */}
+          <line x1="76" y1="34" x2="224" y2="34" stroke="#0f172a" strokeWidth="2" />
+          <line x1="76" y1="110" x2="224" y2="110" stroke="#0f172a" strokeWidth="2" />
+          {/* Nửa hình cầu trái và phải */}
+          <path d="M 76,34 A 38,38 0 0,0 76,110" fill="#f0f9ff" stroke="#0f172a" strokeWidth="2" />
+          <path d="M 224,34 A 38,38 0 0,1 224,110" fill="#f0f9ff" stroke="#0f172a" strokeWidth="2" />
+          {/* Đường nối mặt cắt hình trụ */}
+          <ellipse cx="76" cy="72" rx="12" ry="38" fill="none" stroke="#0f172a" strokeWidth="1.4" />
+          <path d="M 224,34 A 12,38 0 0,1 224,110" fill="none" stroke="#0f172a" strokeWidth="1.4" />
+          <path d="M 224,34 A 12,38 0 0,0 224,110" fill="none" stroke="#0f172a" strokeWidth="1.3" strokeDasharray="4 3" />
+
+          {/* Kích thước 3,6 m và 1,8 m */}
+          <line x1="76" y1="22" x2="224" y2="22" stroke="#004d95" strokeWidth="1.5" />
+          <text x="150" y="16" fontSize="12.5" fontWeight="700" fill="#004d95" textAnchor="middle">3,6 m</text>
+          <line x1="274" y1="34" x2="274" y2="110" stroke="#004d95" strokeWidth="1.5" />
+          <line x1="224" y1="34" x2="280" y2="34" stroke="#64748b" strokeWidth="1" strokeDasharray="3 3" />
+          <line x1="224" y1="110" x2="280" y2="110" stroke="#64748b" strokeWidth="1" strokeDasharray="3 3" />
+          <text x="280" y="76" fontSize="12.5" fontWeight="700" fill="#004d95">1,8 m</text>
+        </svg>
+      );
+
+    case "ch10-ltc-10-16-prompt":
+      return (
+        <svg
+          viewBox="0 0 360 145"
+          className="w-full max-w-[345px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 10.33: Sơ đồ 2 cách gò tấm tôn hình chữ nhật thành 1 thùng hoặc 2 thùng hình trụ"
+        >
+          {/* Cách 1 */}
+          <text x="12" y="38" fontSize="12.5" fontStyle="italic" fontWeight="700" fill="#0f172a">Cách 1:</text>
+          <rect x="74" y="14" width="136" height="38" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.6" />
+          <line x1="218" y1="33" x2="244" y2="33" stroke="#0f172a" strokeWidth="1.6" />
+          <polygon points="248,33 240,29 240,37" fill="#0f172a" />
+          {/* 1 thùng trụ lớn */}
+          <ellipse cx="294" cy="18" rx="34" ry="8" fill="#e0f2fe" stroke="#0f172a" strokeWidth="1.6" />
+          <line x1="260" y1="18" x2="260" y2="54" stroke="#0f172a" strokeWidth="1.6" />
+          <line x1="328" y1="18" x2="328" y2="54" stroke="#0f172a" strokeWidth="1.6" />
+          <path d="M 260,54 A 34,8 0 0,0 328,54" fill="none" stroke="#0f172a" strokeWidth="1.6" />
+
+          {/* Cách 2 */}
+          <text x="12" y="108" fontSize="12.5" fontStyle="italic" fontWeight="700" fill="#0f172a">Cách 2:</text>
+          <rect x="74" y="84" width="136" height="38" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.6" />
+          <line x1="142" y1="78" x2="142" y2="128" stroke="#dc2626" strokeWidth="1.5" strokeDasharray="4 3" />
+          <line x1="218" y1="103" x2="244" y2="103" stroke="#0f172a" strokeWidth="1.6" />
+          <polygon points="248,103 240,99 240,107" fill="#0f172a" />
+          {/* 2 thùng trụ nhỏ */}
+          {[274, 322].map((cx) => (
+            <g key={cx}>
+              <ellipse cx={cx} cy="88" rx="19" ry="6.5" fill="#e0f2fe" stroke="#0f172a" strokeWidth="1.6" />
+              <line x1={cx - 19} y1="88" x2={cx - 19} y2="124" stroke="#0f172a" strokeWidth="1.6" />
+              <line x1={cx + 19} y1="88" x2={cx + 19} y2="124" stroke="#0f172a" strokeWidth="1.6" />
+              <path d={`M ${cx - 19},124 A 19,6.5 0 0,0 ${cx + 19},124`} fill="none" stroke="#0f172a" strokeWidth="1.6" />
+            </g>
+          ))}
+        </svg>
+      );
+
+    /* ---- BÀI TẬP CUỐI CHƯƠNG 10 ---- */
+    case "ch10-c10-10-23-prompt":
+      return (
+        <svg
+          viewBox="0 0 240 195"
+          className="w-full max-w-[225px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 10.34: Hình nón đỉnh S, tâm đáy O, bán kính OB = 9 cm, đường sinh SB = 15 cm"
+        >
+          <line x1="120" y1="24" x2="50" y2="148" stroke="#0f172a" strokeWidth="2.1" />
+          <line x1="120" y1="24" x2="190" y2="148" stroke="#0f172a" strokeWidth="2.1" />
+          <path d="M 50,148 A 70,21 0 0,0 190,148" fill="none" stroke="#0f172a" strokeWidth="2.1" />
+          <path d="M 50,148 A 70,21 0 0,1 190,148" fill="none" stroke="#0f172a" strokeWidth="1.4" strokeDasharray="4 3" />
+          <line x1="120" y1="24" x2="120" y2="148" stroke="#0f172a" strokeWidth="1.5" strokeDasharray="4 3" />
+          <line x1="50" y1="148" x2="190" y2="148" stroke="#0f172a" strokeWidth="1.5" strokeDasharray="4 3" />
+          <polyline points="108,148 108,136 120,136" fill="none" stroke="#0f172a" strokeWidth="1.4" />
+
+          <circle cx="120" cy="148" r="2.4" fill="#0f172a" />
+          <text x="116" y="17" fontSize="13" fontStyle="italic" fontWeight="800" fill="#004d95">S</text>
+          <text x="36" y="156" fontSize="13" fontStyle="italic" fontWeight="800" fill="#004d95">A</text>
+          <text x="196" y="156" fontSize="13" fontStyle="italic" fontWeight="800" fill="#004d95">B</text>
+          <text x="115" y="166" fontSize="13" fontStyle="italic" fontWeight="800" fill="#004d95">O</text>
+          <text x="163" y="84" fontSize="12.5" fontWeight="700" fill="#004d95" transform="rotate(60.5 163 84)">15 cm</text>
+          <text x="139" y="142" fontSize="12.5" fontWeight="700" fill="#004d95">9 cm</text>
+        </svg>
+      );
+
+    case "ch10-c10-10-26-prompt":
+      return (
+        <svg
+          viewBox="0 0 420 205"
+          className="w-full max-w-[410px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 10.37: Ba hình khối ghép a, b, c từ nửa hình cầu, hình trụ và hình nón"
+        >
+          {/* a) Nửa hình cầu + hình trụ (đường kính 8 cm, cao 6 cm) */}
+          <path d="M 32,76 A 38,38 0 0,1 108,76" fill="#e0f2fe" stroke="#0f172a" strokeWidth="1.8" />
+          <path d="M 32,76 A 38,10 0 0,0 108,76" fill="none" stroke="#0f172a" strokeWidth="1.7" />
+          <path d="M 32,76 A 38,10 0 0,1 108,76" fill="none" stroke="#0f172a" strokeWidth="1.2" strokeDasharray="3 3" />
+          <line x1="32" y1="76" x2="32" y2="140" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="108" y1="76" x2="108" y2="140" stroke="#0f172a" strokeWidth="1.8" />
+          <path d="M 32,140 A 38,10 0 0,0 108,140" fill="none" stroke="#0f172a" strokeWidth="1.8" />
+          <path d="M 32,140 A 38,10 0 0,1 108,140" fill="none" stroke="#0f172a" strokeWidth="1.2" strokeDasharray="3 3" />
+          <line x1="118" y1="76" x2="118" y2="140" stroke="#004d95" strokeWidth="1.4" />
+          <text x="122" y="112" fontSize="11" fontWeight="700" fill="#004d95">6 cm</text>
+          <line x1="32" y1="160" x2="108" y2="160" stroke="#004d95" strokeWidth="1.4" />
+          <text x="70" y="174" fontSize="11" fontWeight="700" fill="#004d95" textAnchor="middle">8 cm</text>
+          <text x="70" y="194" fontSize="12.5" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">a)</text>
+
+          {/* b) Nửa hình cầu + hình nón (bán kính 4 cm, cao 10 cm) */}
+          <path d="M 168,78 A 38,38 0 0,1 244,78" fill="#e0f2fe" stroke="#0f172a" strokeWidth="1.8" />
+          <path d="M 168,78 A 38,10 0 0,0 244,78" fill="none" stroke="#0f172a" strokeWidth="1.7" />
+          <path d="M 168,78 A 38,10 0 0,1 244,78" fill="none" stroke="#0f172a" strokeWidth="1.2" strokeDasharray="3 3" />
+          <line x1="168" y1="78" x2="206" y2="170" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="244" y1="78" x2="206" y2="170" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="206" y1="78" x2="244" y2="78" stroke="#004d95" strokeWidth="1.4" strokeDasharray="3 3" />
+          <line x1="206" y1="78" x2="206" y2="170" stroke="#004d95" strokeWidth="1.4" strokeDasharray="3 3" />
+          <text x="210" y="73" fontSize="10.5" fontWeight="700" fill="#004d95">4 cm</text>
+          <text x="200" y="128" fontSize="10.5" fontWeight="700" fill="#004d95" textAnchor="end">10 cm</text>
+          <text x="206" y="194" fontSize="12.5" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">b)</text>
+
+          {/* c) Nửa hình cầu (R=1 cm) + trụ (5 cm) + nón (5 cm) */}
+          <path d="M 326,56 A 32,26 0 0,1 390,56" fill="#e0f2fe" stroke="#0f172a" strokeWidth="1.8" />
+          <path d="M 326,56 A 32,8 0 0,0 390,56" fill="none" stroke="#0f172a" strokeWidth="1.6" />
+          <path d="M 326,56 A 32,8 0 0,1 390,56" fill="none" stroke="#0f172a" strokeWidth="1.2" strokeDasharray="3 3" />
+          <line x1="326" y1="56" x2="326" y2="112" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="390" y1="56" x2="390" y2="112" stroke="#0f172a" strokeWidth="1.8" />
+          <path d="M 326,112 A 32,8 0 0,0 390,112" fill="none" stroke="#0f172a" strokeWidth="1.6" />
+          <path d="M 326,112 A 32,8 0 0,1 390,112" fill="none" stroke="#0f172a" strokeWidth="1.2" strokeDasharray="3 3" />
+          <line x1="326" y1="112" x2="358" y2="170" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="390" y1="112" x2="358" y2="170" stroke="#0f172a" strokeWidth="1.8" />
+
+          <line x1="312" y1="30" x2="312" y2="56" stroke="#004d95" strokeWidth="1.4" />
+          <line x1="312" y1="58" x2="312" y2="112" stroke="#004d95" strokeWidth="1.4" />
+          <line x1="312" y1="114" x2="312" y2="170" stroke="#004d95" strokeWidth="1.4" />
+          <text x="307" y="47" fontSize="10.5" fontWeight="700" fill="#004d95" textAnchor="end">1 cm</text>
+          <text x="307" y="88" fontSize="10.5" fontWeight="700" fill="#004d95" textAnchor="end">5 cm</text>
+          <text x="307" y="146" fontSize="10.5" fontWeight="700" fill="#004d95" textAnchor="end">5 cm</text>
+          <text x="358" y="194" fontSize="12.5" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">c)</text>
+        </svg>
+      );
+
+    case "ch10-c10-10-27-prompt":
+      return (
+        <svg
+          viewBox="0 0 240 215"
+          className="w-full max-w-[225px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 10.38: Hình lập phương ABCD.A'B'C'D' cạnh a chứa hình nón đỉnh O tâm ABCD và đáy nội tiếp A'B'C'D'"
+        >
+          {/* Hình lập phương: A(42,64), B(142,64), C(186,28), D(86,28); A'(42,174), B'(142,174), C'(186,138), D'(86,138) */}
+          <polygon points="42,64 142,64 186,28 86,28" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="42" y1="64" x2="42" y2="174" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="142" y1="64" x2="142" y2="174" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="186" y1="28" x2="186" y2="138" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="42" y1="174" x2="142" y2="174" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="142" y1="174" x2="186" y2="138" stroke="#0f172a" strokeWidth="1.8" />
+          {/* Cạnh khuất */}
+          <line x1="86" y1="28" x2="86" y2="138" stroke="#64748b" strokeWidth="1.3" strokeDasharray="4 3" />
+          <line x1="42" y1="174" x2="86" y2="138" stroke="#64748b" strokeWidth="1.3" strokeDasharray="4 3" />
+          <line x1="86" y1="138" x2="186" y2="138" stroke="#64748b" strokeWidth="1.3" strokeDasharray="4 3" />
+          {/* Đường chéo mặt trên giao tại O(114, 46) */}
+          <line x1="42" y1="64" x2="186" y2="28" stroke="#0f172a" strokeWidth="1.2" />
+          <line x1="142" y1="64" x2="86" y2="28" stroke="#0f172a" strokeWidth="1.2" />
+          {/* Hình nón bên trong: đỉnh O(114,46), tâm đáy O'(114,156), elip nội tiếp đáy */}
+          <ellipse cx="114" cy="156" rx="50" ry="18" fill="#dbeafe" fillOpacity="0.45" stroke="#004d95" strokeWidth="1.6" strokeDasharray="4 3" />
+          <line x1="114" y1="46" x2="64" y2="156" stroke="#004d95" strokeWidth="1.6" strokeDasharray="4 3" />
+          <line x1="114" y1="46" x2="164" y2="156" stroke="#004d95" strokeWidth="1.6" strokeDasharray="4 3" />
+          <line x1="114" y1="46" x2="114" y2="156" stroke="#dc2626" strokeWidth="1.4" strokeDasharray="4 3" />
+          <circle cx="114" cy="46" r="2.6" fill="#004d95" />
+
+          <text x="27" y="68" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#004d95">A</text>
+          <text x="147" y="72" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#004d95">B</text>
+          <text x="191" y="30" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#004d95">C</text>
+          <text x="72" y="26" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#004d95">D</text>
+          <text x="110" y="39" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#004d95">O</text>
+          <text x="25" y="185" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#004d95">A&apos;</text>
+          <text x="145" y="188" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#004d95">B&apos;</text>
+          <text x="191" y="144" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#004d95">C&apos;</text>
+          <text x="89" y="133" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#004d95">D&apos;</text>
+          <text x="29" y="124" fontSize="12.5" fontStyle="italic" fontWeight="700" fill="#0f172a">a</text>
+          <text x="134" y="21" fontSize="12.5" fontStyle="italic" fontWeight="700" fill="#0f172a">a</text>
+        </svg>
+      );
+
+    case "ch10-c10-10-29-prompt":
+      return (
+        <svg
+          viewBox="0 0 180 185"
+          className="w-full max-w-[165px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 10.39: Chiếc kem ốc quế gồm nửa hình cầu ở trên và hình nón ở dưới"
+        >
+          {/* Nửa hình cầu tâm (90, 68), R = 42 */}
+          <path d="M 48,68 A 42,42 0 0,1 132,68" fill="#fef3c7" stroke="#0f172a" strokeWidth="1.9" />
+          <path d="M 48,68 A 42,11 0 0,0 132,68" fill="none" stroke="#0f172a" strokeWidth="1.8" />
+          <path d="M 48,68 A 42,11 0 0,1 132,68" fill="none" stroke="#0f172a" strokeWidth="1.3" strokeDasharray="4 3" />
+          {/* Phần nón phía dưới cao 2R = 84px => đỉnh (90, 152) */}
+          <line x1="48" y1="68" x2="90" y2="162" stroke="#0f172a" strokeWidth="1.9" />
+          <line x1="132" y1="68" x2="90" y2="162" stroke="#0f172a" strokeWidth="1.9" />
+        </svg>
+      );
+
     default:
       return null;
   }

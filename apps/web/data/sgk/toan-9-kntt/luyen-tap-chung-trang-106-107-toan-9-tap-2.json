@@ -1,0 +1,142 @@
+{
+  "slug": "luyen-tap-chung-trang-106-107-toan-9-tap-2",
+  "bookSlug": "toan-9-kntt",
+  "chapterId": "chuong-10",
+  "title": "Luyện tập chung (trang 106, 107)",
+  "shortTitle": "Luyện tập chung (tr.106)",
+  "volume": 2,
+  "pages": "106-107",
+  "summary": "Lời giải chi tiết đầy đủ 6/6 bài tập Luyện tập chung trang 106, 107 (10.11 – 10.16) SGK Toán 9 Tập 2 Kết nối tri thức về hình trụ, hình nón, hình cầu và ứng dụng thực tiễn.",
+  "items": [
+    {
+      "slug": "bai-10-11-trang-106-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 10.11 trang 106",
+      "page": 106,
+      "title": "Bài 10.11 trang 106 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Cho một hình trụ có đường kính của đáy bằng với chiều cao và có thể tích bằng $2\\pi\\text{ cm}^3$.",
+        "a) Tính chiều cao của hình trụ.",
+        "b) Diện tích toàn phần của hình trụ bằng tổng diện tích xung quanh và diện tích hai đáy hình trụ. Tính diện tích toàn phần của hình trụ trên."
+      ],
+      "solution": [
+        "Gọi $R$ (cm, $R > 0$) là bán kính đáy của hình trụ. Vì đường kính đáy bằng chiều cao nên chiều cao hình trụ là $h = 2R$.",
+        "**a)** Thể tích hình trụ là:",
+        "$$V = \\pi R^2 h = \\pi R^2 \\cdot 2R = 2\\pi R^3.$$",
+        "Theo đề bài $V = 2\\pi\\text{ cm}^3$, suy ra:",
+        "$$2\\pi R^3 = 2\\pi \\Rightarrow R^3 = 1 \\Rightarrow R = 1\\text{ (cm)}.$$",
+        "Vậy chiều cao của hình trụ là $h = 2R = 2\\text{ cm}$.",
+        "**b)** Diện tích toàn phần của hình trụ là:",
+        "$$S_{\\text{tp}} = 2\\pi R h + 2\\pi R^2 = 2\\pi \\cdot 1 \\cdot 2 + 2\\pi \\cdot 1^2 = 4\\pi + 2\\pi = 6\\pi\\text{ (cm}^2\\text{)}.$$"
+      ]
+    },
+    {
+      "slug": "bai-10-12-trang-107-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 10.12 trang 107",
+      "page": 107,
+      "title": "Bài 10.12 trang 107 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Một vòng bi bằng thép (phần thép giữa hai hình trụ) có hình dạng và kích thước như Hình 10.30. Tính thể tích của vòng bi đó."
+      ],
+      "diagramId": "ch10-ltc-10-12-prompt",
+      "diagramCaption": "Hình 10.30",
+      "solution": [
+        "Quan sát Hình 10.30, vòng bi là phần giữa của hai hình trụ đồng trục cùng chiều cao $h = 10\\text{ cm}$:",
+        "- Hình trụ ngoài có bán kính đáy $R_1 = 7\\text{ cm}$, thể tích $V_1 = \\pi R_1^2 h = \\pi \\cdot 7^2 \\cdot 10 = 490\\pi\\text{ (cm}^3\\text{)}$.",
+        "- Hình trụ rỗng bên trong có bán kính đáy $R_2 = 5\\text{ cm}$, thể tích $V_2 = \\pi R_2^2 h = \\pi \\cdot 5^2 \\cdot 10 = 250\\pi\\text{ (cm}^3\\text{)}$.",
+        "Vậy thể tích phần thép của vòng bi là:",
+        "$$V = V_1 - V_2 = 490\\pi - 250\\pi = 240\\pi \\approx 754\\text{ (cm}^3\\text{)}.$$"
+      ]
+    },
+    {
+      "slug": "bai-10-13-trang-107-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 10.13 trang 107",
+      "page": 107,
+      "title": "Bài 10.13 trang 107 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Chiếc mũ của chú hề với các kích thước như Hình 10.31. Hãy tính tổng diện tích vải cần để làm chiếc mũ (coi mép khâu không đáng kể và làm tròn kết quả đến hàng phần mười của $\\text{cm}^2$)."
+      ],
+      "diagramId": "ch10-ltc-10-13-prompt",
+      "diagramCaption": "Hình 10.31",
+      "solution": [
+        "Bán kính đường tròn ngoài của vành mũ là:",
+        "$$R = \\dfrac{35}{2} = 17{,}5\\text{ (cm)}.$$",
+        "Vì bề rộng vành mũ là $10\\text{ cm}$ nên bán kính đáy của phần hình nón (chóp mũ) là:",
+        "$$r = R - 10 = 17{,}5 - 10 = 7{,}5\\text{ (cm)}.$$",
+        "- Diện tích xung quanh phần chóp mũ hình nón (đường sinh $l = 30\\text{ cm}$) là:",
+        "$$S_1 = \\pi r l = \\pi \\cdot 7{,}5 \\cdot 30 = 225\\pi\\text{ (cm}^2\\text{)}.$$",
+        "- Diện tích phần vành mũ (hình vành khuyên) là:",
+        "$$S_2 = \\pi R^2 - \\pi r^2 = \\pi (17{,}5^2 - 7{,}5^2) = \\pi (306{,}25 - 56{,}25) = 250\\pi\\text{ (cm}^2\\text{)}.$$",
+        "- Tổng diện tích vải cần để làm chiếc mũ là:",
+        "$$S = S_1 + S_2 = 225\\pi + 250\\pi = 475\\pi \\approx 1\\,492{,}3\\text{ (cm}^2\\text{)}.$$"
+      ]
+    },
+    {
+      "slug": "bai-10-14-trang-107-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 10.14 trang 107",
+      "page": 107,
+      "title": "Bài 10.14 trang 107 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Người ta nhấn chìm hoàn toàn $5$ viên bi có dạng hình cầu vào một chiếc cốc hình trụ đựng đầy nước, mỗi viên bi có đường kính $2\\text{ cm}$. Tính lượng nước tràn ra khỏi cốc."
+      ],
+      "solution": [
+        "Bán kính mỗi viên bi hình cầu là $R = \\dfrac{2}{2} = 1\\text{ (cm)}$.",
+        "Thể tích của một viên bi là:",
+        "$$V_1 = \\dfrac{4}{3}\\pi R^3 = \\dfrac{4}{3}\\pi \\cdot 1^3 = \\dfrac{4\\pi}{3}\\text{ (cm}^3\\text{)}.$$",
+        "Khi nhấn chìm hoàn toàn $5$ viên bi vào cốc đựng đầy nước, lượng nước tràn ra khỏi cốc đúng bằng tổng thể tích của $5$ viên bi:",
+        "$$V = 5 \\cdot \\dfrac{4\\pi}{3} = \\dfrac{20\\pi}{3} \\approx 20{,}94\\text{ (cm}^3\\text{)}.$$"
+      ]
+    },
+    {
+      "slug": "bai-10-15-trang-107-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 10.15 trang 107",
+      "page": 107,
+      "title": "Bài 10.15 trang 107 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Một bồn chứa xăng gồm hai nửa hình cầu có đường kính bằng $1{,}8\\text{ m}$ và một hình trụ có chiều cao bằng $3{,}6\\text{ m}$ (H.10.32). Tính thể tích của bồn chứa xăng (làm tròn kết quả đến hàng phần trăm của $\\text{m}^3$)."
+      ],
+      "diagramId": "ch10-ltc-10-15-prompt",
+      "diagramCaption": "Hình 10.32",
+      "solution": [
+        "Bán kính đáy hình trụ (cũng là bán kính hai nửa hình cầu) là:",
+        "$$R = \\dfrac{1{,}8}{2} = 0{,}9\\text{ (m)}.$$",
+        "- Thể tích phần hình trụ (chiều cao $h = 3{,}6\\text{ m}$) là:",
+        "$$V_1 = \\pi R^2 h = \\pi \\cdot 0{,}9^2 \\cdot 3{,}6 = 2{,}916\\pi\\text{ (m}^3\\text{)}.$$",
+        "- Hai nửa hình cầu ở hai đầu ghép lại thành một hình cầu có bán kính $R = 0{,}9\\text{ m}$, thể tích là:",
+        "$$V_2 = \\dfrac{4}{3}\\pi R^3 = \\dfrac{4}{3}\\pi \\cdot 0{,}9^3 = 0{,}972\\pi\\text{ (m}^3\\text{)}.$$",
+        "- Thể tích của bồn chứa xăng là:",
+        "$$V = V_1 + V_2 = 2{,}916\\pi + 0{,}972\\pi = 3{,}888\\pi \\approx 12{,}21\\text{ (m}^3\\text{)}.$$"
+      ]
+    },
+    {
+      "slug": "bai-10-16-trang-107-toan-9-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 10.16 trang 107",
+      "page": 107,
+      "title": "Bài 10.16 trang 107 Toán 9 Tập 2 Kết nối tri thức",
+      "prompt": [
+        "Từ một tấm tôn hình chữ nhật có kích thước $50\\text{ cm} \\times 240\\text{ cm}$, người ta làm mặt xung quanh của các thùng đựng nước hình trụ có chiều cao bằng $50\\text{ cm}$, theo hai cách sau (H.10.33):",
+        "- **Cách 1:** Gò tấm tôn ban đầu thành mặt xung quanh của thùng nước hình trụ.",
+        "- **Cách 2:** Cắt tấm tôn ban đầu thành hai tấm hình chữ nhật bằng nhau, rồi gò mỗi tấm đó thành mặt xung quanh của một thùng.",
+        "Kí hiệu $V_1$ là thể tích của thùng gò được theo *Cách 1* và $V_2$ là tổng thể tích của hai thùng gò được theo *Cách 2*. Tính tỉ số $\\dfrac{V_1}{V_2}$ (giả sử các mối hàn là không đáng kể)."
+      ],
+      "diagramId": "ch10-ltc-10-16-prompt",
+      "diagramCaption": "Hình 10.33",
+      "solution": [
+        "Cả hai cách đều tạo thành các thùng hình trụ có chiều cao $h = 50\\text{ cm}$.",
+        "- **Cách 1:** Chu vi đáy của thùng là $C_1 = 240\\text{ cm}$, nên bán kính đáy là $R_1 = \\dfrac{240}{2\\pi} = \\dfrac{120}{\\pi}\\text{ (cm)}$.",
+        "Thể tích thùng theo Cách 1 là:",
+        "$$V_1 = \\pi R_1^2 h = \\pi \\cdot \\left(\\dfrac{120}{\\pi}\\right)^2 \\cdot 50 = \\dfrac{720\\,000}{\\pi}\\text{ (cm}^3\\text{)}.$$",
+        "- **Cách 2:** Mỗi tấm tôn sau khi cắt có kích thước $50\\text{ cm} \\times 120\\text{ cm}$. Chu vi đáy mỗi thùng là $C_2 = 120\\text{ cm}$, nên bán kính đáy là $R_2 = \\dfrac{120}{2\\pi} = \\dfrac{60}{\\pi}\\text{ (cm)}$.",
+        "Tổng thể tích hai thùng theo Cách 2 là:",
+        "$$V_2 = 2 \\cdot \\pi R_2^2 h = 2\\pi \\cdot \\left(\\dfrac{60}{\\pi}\\right)^2 \\cdot 50 = \\dfrac{360\\,000}{\\pi}\\text{ (cm}^3\\text{)}.$$",
+        "- Vậy tỉ số thể tích là:",
+        "$$\\dfrac{V_1}{V_2} = \\dfrac{720\\,000 / \\pi}{360\\,000 / \\pi} = 2.$$"
+      ]
+    }
+  ]
+}
