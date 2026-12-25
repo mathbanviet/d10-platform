@@ -16,9 +16,53 @@ export const metadata: Metadata = {
 
 export default function GiaiSgkHubPage() {
   const books = getAllSgkBooks();
+  const GRADE_BAR = [6, 7, 8, 9, 10, 11, 12];
 
   return (
     <div className="min-h-screen bg-[#f5f7fa] pb-16">
+      {/* Thanh chọn Lớp 6 -> 12 đồng bộ với trang chi tiết từng bộ sách */}
+      <div className="border-b border-[#005a9e] bg-[#004d95] text-white">
+        <div className="mx-auto flex max-w-[1380px] items-center justify-between gap-3 px-4 py-2 overflow-x-auto no-scrollbar">
+          <div className="flex items-center gap-1.5 whitespace-nowrap text-xs font-bold">
+            <Link
+              href="/giai-sgk"
+              className="rounded-md bg-[#f59e0b] px-2.5 py-1 text-slate-950 font-extrabold transition"
+            >
+              Giải SGK KNTT
+            </Link>
+            {GRADE_BAR.map((g) => (
+              <Link
+                key={g}
+                href={
+                  g === 9
+                    ? "/giai-sgk/toan-9-kntt"
+                    : g === 12
+                      ? "/giai-sgk/toan-12-kntt"
+                      : `/giai-sgk?grade=${g}`
+                }
+                className="rounded-md px-2.5 py-1 text-sky-100 hover:bg-white/15 transition"
+              >
+                Lớp {g}
+              </Link>
+            ))}
+            <Link
+              href="/tong-quan"
+              className="rounded-md px-2.5 py-1 text-amber-200 hover:bg-white/15 transition"
+            >
+              Đề thi &amp; Lời giải
+            </Link>
+          </div>
+
+          <Link
+            href="/calculator"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-md bg-white/15 hover:bg-white/25 px-2.5 py-1 text-xs font-bold text-white whitespace-nowrap"
+          >
+            <Calculator className="h-3.5 w-3.5 text-amber-300" />
+            <span>huy-990 PRO</span>
+          </Link>
+        </div>
+      </div>
+
       <PageBanner
         eyebrow="Hệ thống Giải SGK 3 Tầng • Sạch 100% Quảng Cáo"
         title="Giải Bài Tập SGK Kết Nối Tri Thức (Chi Tiết Từng Trang)"
