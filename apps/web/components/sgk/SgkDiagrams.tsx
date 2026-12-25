@@ -7761,6 +7761,162 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    /* =====================================================================
+       TOÁN 12 KNTT — CHƯƠNG 2: VECTƠ & HỆ TRỤC TOẠ ĐỘ Oxyz
+    ===================================================================== */
+    case "t12-c2-b6-theory":
+      return (
+        <svg
+          viewBox="0 0 260 190"
+          className="w-full max-w-[245px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa quy tắc hình hộp trong không gian: AB + AD + AA' = AC'"
+        >
+          {/* Hình hộp: A(68,142), B(176,142), C(216,108), D(108,108); A'(52,58), B'(160,58), C'(200,24), D'(92,24) */}
+          <polygon points="52,58 160,58 200,24 92,24" fill="#f0f9ff" stroke="#0f172a" strokeWidth="1.6" />
+          <line x1="52" y1="58" x2="68" y2="142" stroke="#004d95" strokeWidth="2.1" />
+          <line x1="160" y1="58" x2="176" y2="142" stroke="#0f172a" strokeWidth="1.6" />
+          <line x1="200" y1="24" x2="216" y2="108" stroke="#0f172a" strokeWidth="1.6" />
+          <line x1="68" y1="142" x2="176" y2="142" stroke="#004d95" strokeWidth="2.1" />
+          <line x1="176" y1="142" x2="216" y2="108" stroke="#0f172a" strokeWidth="1.6" />
+          {/* Cạnh khuất */}
+          <line x1="92" y1="24" x2="108" y2="108" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 3" />
+          <line x1="68" y1="142" x2="108" y2="108" stroke="#004d95" strokeWidth="1.9" strokeDasharray="4 3" />
+          <line x1="108" y1="108" x2="216" y2="108" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 3" />
+          {/* Đường chéo vectơ AC' nổi bật màu đỏ */}
+          <line x1="68" y1="142" x2="196" y2="27" stroke="#dc2626" strokeWidth="2.3" />
+          <polygon points="200,24 191,26 196,33" fill="#dc2626" />
+          {/* Mũi tên AB, AD, AA' */}
+          <polygon points="176,142 168,138 168,146" fill="#004d95" />
+          <polygon points="52,58 50,67 57,65" fill="#004d95" />
+          <polygon points="108,108 100,111 105,116" fill="#004d95" />
+
+          <text x="54" y="152" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#0f172a">A</text>
+          <text x="180" y="152" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#0f172a">B</text>
+          <text x="220" y="114" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#0f172a">C</text>
+          <text x="112" y="104" fontSize="12" fontStyle="italic" fontWeight="800" fill="#0f172a">D</text>
+          <text x="36" y="60" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#0f172a">A&apos;</text>
+          <text x="163" y="72" fontSize="12" fontStyle="italic" fontWeight="800" fill="#0f172a">B&apos;</text>
+          <text x="205" y="24" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#dc2626">C&apos;</text>
+          <text x="84" y="18" fontSize="12" fontStyle="italic" fontWeight="800" fill="#0f172a">D&apos;</text>
+        </svg>
+      );
+
+    case "t12-c2-b6-2-8-prompt":
+      return (
+        <svg
+          viewBox="0 0 240 190"
+          className="w-full max-w-[225px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 2.30: Khối rubik hình tứ diện đều ABCD chiều cao AG = 8 cm, trọng tâm I, khoảng cách IG cần tìm"
+        >
+          {/* A(128, 22), B(56, 152), C(196, 158), D(154, 114) */}
+          <polygon points="128,22 56,152 196,158" fill="#e0f2fe" fillOpacity="0.45" stroke="#0f172a" strokeWidth="2" />
+          <line x1="128" y1="22" x2="154" y2="114" stroke="#64748b" strokeWidth="1.3" strokeDasharray="4 3" />
+          <line x1="56" y1="152" x2="154" y2="114" stroke="#64748b" strokeWidth="1.3" strokeDasharray="4 3" />
+          <line x1="196" y1="158" x2="154" y2="114" stroke="#64748b" strokeWidth="1.3" strokeDasharray="4 3" />
+          {/* Đường cao AG (G = (128, 141)), trọng tâm I = (128, 111) */}
+          <line x1="128" y1="22" x2="128" y2="111" stroke="#004d95" strokeWidth="1.8" strokeDasharray="4 3" />
+          {/* Khoảng cách IG cần tìm: nét liền đỏ */}
+          <line x1="128" y1="111" x2="128" y2="141" stroke="#dc2626" strokeWidth="2.6" />
+          <circle cx="128" cy="111" r="3.4" fill="#dc2626" />
+          <circle cx="128" cy="141" r="2.6" fill="#0f172a" />
+
+          {/* Thước chiều cao 8 cm bên trái */}
+          <line x1="34" y1="22" x2="34" y2="141" stroke="#004d95" strokeWidth="1.4" />
+          <line x1="28" y1="22" x2="128" y2="22" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3" />
+          <line x1="28" y1="141" x2="128" y2="141" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3" />
+          <text x="27" y="86" fontSize="12" fontWeight="700" fill="#004d95" textAnchor="end">8 cm</text>
+
+          <text x="124" y="15" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#0f172a">A</text>
+          <text x="42" y="160" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#0f172a">B</text>
+          <text x="202" y="164" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#0f172a">C</text>
+          <text x="160" y="114" fontSize="12" fontStyle="italic" fontWeight="800" fill="#64748b">D</text>
+          <text x="135" y="112" fontSize="12" fontStyle="italic" fontWeight="800" fill="#dc2626">I</text>
+          <text x="135" y="146" fontSize="12" fontStyle="italic" fontWeight="800" fill="#0f172a">G</text>
+          <text x="136" y="131" fontSize="12" fontWeight="800" fill="#dc2626">?</text>
+        </svg>
+      );
+
+    case "t12-c2-b7-theory":
+      return (
+        <svg
+          viewBox="0 0 260 190"
+          className="w-full max-w-[245px] h-auto mx-auto"
+          role="img"
+          aria-label="Hệ trục toạ độ Oxyz trong không gian với các vectơ đơn vị i, j, k và điểm M(x; y; z)"
+        >
+          {/* O(92, 126), Ox -> (32, 174), Oy -> (236, 126), Oz -> (92, 18) */}
+          <line x1="92" y1="126" x2="32" y2="174" stroke="#334155" strokeWidth="1.6" />
+          <polygon points="29,176 37,174 33,168" fill="#334155" />
+          <line x1="92" y1="126" x2="238" y2="126" stroke="#334155" strokeWidth="1.6" />
+          <polygon points="242,126 234,122.5 234,129.5" fill="#334155" />
+          <line x1="92" y1="126" x2="92" y2="18" stroke="#334155" strokeWidth="1.6" />
+          <polygon points="92,14 88.5,22 95.5,22" fill="#334155" />
+
+          {/* 3 vectơ đơn vị i, j, k màu đỏ */}
+          <line x1="92" y1="126" x2="68" y2="145" stroke="#dc2626" strokeWidth="2.4" />
+          <line x1="92" y1="126" x2="132" y2="126" stroke="#dc2626" strokeWidth="2.4" />
+          <line x1="92" y1="126" x2="92" y2="88" stroke="#dc2626" strokeWidth="2.4" />
+
+          {/* Điểm M(x; y; z) = (176, 62) */}
+          <line x1="92" y1="126" x2="176" y2="62" stroke="#004d95" strokeWidth="2.1" />
+          <line x1="176" y1="62" x2="176" y2="150" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 3" />
+          <line x1="62" y1="150" x2="176" y2="150" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 3" />
+          <line x1="206" y1="126" x2="176" y2="150" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 3" />
+          <line x1="92" y1="38" x2="176" y2="62" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 3" />
+          <circle cx="176" cy="62" r="3.4" fill="#004d95" />
+
+          <text x="20" y="180" fontSize="12" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="244" y="130" fontSize="12" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+          <text x="98" y="20" fontSize="12" fontStyle="italic" fontWeight="700" fill="#334155">z</text>
+          <text x="80" y="122" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#0f172a">O</text>
+          <text x="64" y="138" fontSize="11" fontStyle="italic" fontWeight="800" fill="#dc2626">i</text>
+          <text x="122" y="120" fontSize="11" fontStyle="italic" fontWeight="800" fill="#dc2626">j</text>
+          <text x="82" y="102" fontSize="11" fontStyle="italic" fontWeight="800" fill="#dc2626">k</text>
+          <text x="182" y="58" fontSize="12" fontWeight="800" fill="#004d95">M(x; y; z)</text>
+        </svg>
+      );
+
+    case "t12-c2-b7-2-17-prompt":
+      return (
+        <svg
+          viewBox="0 0 260 190"
+          className="w-full max-w-[245px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 2.45: Hình hộp chữ nhật ABCD.A'B'C'D' gắn hệ trục Oxyz với A trùng O, D(2;0;0), B(0;4;0), A'(0;0;3)"
+        >
+          {/* A=O(86, 118), D(44, 152), B(204, 118), C(162, 152); A'(86, 42), D'(44, 76), B'(204, 42), C'(162, 76) */}
+          <line x1="86" y1="118" x2="20" y2="172" stroke="#0284c7" strokeWidth="1.5" />
+          <polygon points="17,174 25,172 21,166" fill="#0284c7" />
+          <line x1="86" y1="118" x2="240" y2="118" stroke="#0284c7" strokeWidth="1.5" />
+          <polygon points="244,118 236,114.5 236,121.5" fill="#0284c7" />
+          <line x1="86" y1="118" x2="86" y2="16" stroke="#0284c7" strokeWidth="1.5" />
+          <polygon points="86,12 82.5,20 89.5,20" fill="#0284c7" />
+
+          {/* Hình hộp */}
+          <polygon points="86,42 204,42 162,76 44,76" fill="#f0f9ff" fillOpacity="0.6" stroke="#0f172a" strokeWidth="1.7" />
+          <line x1="44" y1="76" x2="44" y2="152" stroke="#0f172a" strokeWidth="1.7" />
+          <line x1="162" y1="76" x2="162" y2="152" stroke="#0f172a" strokeWidth="1.7" />
+          <line x1="204" y1="42" x2="204" y2="118" stroke="#0f172a" strokeWidth="1.7" />
+          <line x1="44" y1="152" x2="162" y2="152" stroke="#0f172a" strokeWidth="1.7" />
+          <line x1="162" y1="152" x2="204" y2="118" stroke="#0f172a" strokeWidth="1.7" />
+          <line x1="86" y1="118" x2="162" y2="76" stroke="#0284c7" strokeWidth="1.2" strokeDasharray="4 3" />
+
+          <text x="12" y="176" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0284c7">x</text>
+          <text x="242" y="132" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0284c7">y</text>
+          <text x="92" y="20" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0284c7">z</text>
+          <text x="92" y="133" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#0f172a">A ≡ O</text>
+          <text x="30" y="150" fontSize="12" fontStyle="italic" fontWeight="800" fill="#004d95">D</text>
+          <text x="208" y="113" fontSize="12" fontStyle="italic" fontWeight="800" fill="#004d95">B</text>
+          <text x="166" y="164" fontSize="12" fontStyle="italic" fontWeight="800" fill="#004d95">C</text>
+          <text x="68" y="42" fontSize="12" fontStyle="italic" fontWeight="800" fill="#004d95">A&apos;</text>
+          <text x="28" y="76" fontSize="12" fontStyle="italic" fontWeight="800" fill="#004d95">D&apos;</text>
+          <text x="209" y="42" fontSize="12" fontStyle="italic" fontWeight="800" fill="#004d95">B&apos;</text>
+          <text x="168" y="84" fontSize="12" fontStyle="italic" fontWeight="800" fill="#004d95">C&apos;</text>
+        </svg>
+      );
+
     default:
       return null;
   }

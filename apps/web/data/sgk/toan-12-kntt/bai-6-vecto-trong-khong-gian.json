@@ -1,0 +1,227 @@
+{
+  "bookSlug": "toan-12-kntt",
+  "lessonSlug": "bai-6-vecto-trong-khong-gian",
+  "chapterId": "chuong-2",
+  "volume": 1,
+  "title": "Bài 6: Vectơ trong không gian",
+  "seoTitle": "Giải Bài 6: Vectơ trong không gian - Toán 12 Tập 1 Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm về vectơ trong không gian, quy tắc hình hộp, tích vô hướng và lời giải chi tiết đầy đủ 12/12 bài tập Bài 6 (2.1 – 2.12) trang 58, 59 SGK Toán 12 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-25",
+  "theory": {
+    "slug": "ly-thuyet-bai-6-vecto-trong-khong-gian",
+    "title": "Lý thuyết Bài 6: Vectơ trong không gian",
+    "summary": "Nắm vững các khái niệm về vectơ, các phép toán tổng – hiệu – tích với một số, quy tắc hình hộp và tích vô hướng của hai vectơ trong không gian.",
+    "blocks": [
+      {
+        "heading": "1. Vectơ và các phép toán vectơ trong không gian",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "Hai vectơ bằng nhau khi chúng có cùng hướng và cùng độ dài; hai vectơ cùng phương khi giá của chúng song song hoặc trùng nhau.",
+          "**Quy tắc ba điểm & hiệu:** $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$; $\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{CB}$.",
+          "**Quy tắc hình hộp:** Với hình hộp $ABCD.A'B'C'D'$, ta có $\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'} = \\overrightarrow{AC'}$.",
+          "**Tính chất trung điểm & trọng tâm:** Nếu $I$ là trung điểm $AB$ thì $\\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}$; nếu $G$ là trọng tâm $\\triangle ABC$ thì $\\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC} = 3\\overrightarrow{MG}$."
+        ],
+        "diagramId": "t12-c2-b6-theory"
+      },
+      {
+        "heading": "2. Tích vô hướng của hai vectơ trong không gian",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "Cho hai vectơ $\\vec{a}, \\vec{b}$ khác $\\vec{0}$. Góc giữa chúng (kí hiệu $(\\vec{a}, \\vec{b})$) là góc $\\widehat{AOB}$ với $\\overrightarrow{OA} = \\vec{a}, \\overrightarrow{OB} = \\vec{b}$ ($0^\\circ \\le (\\vec{a}, \\vec{b}) \\le 180^\\circ$).",
+          "**Tích vô hướng:** $\\vec{a} \\cdot \\vec{b} = |\\vec{a}| \\cdot |\\vec{b}| \\cdot \\cos(\\vec{a}, \\vec{b})$.",
+          "**Điều kiện vuông góc:** $\\vec{a} \\perp \\vec{b} \\Leftrightarrow \\vec{a} \\cdot \\vec{b} = 0$."
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-2-1-trang-58-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.1 trang 58",
+      "sectionTitle": "Bài tập",
+      "page": 58,
+      "excerpt": "Cho ba vectơ a, b, c phân biệt khác 0 trong không gian. Những mệnh đề nào về quan hệ cùng hướng, ngược hướng là đúng?",
+      "prompt": "Trong không gian, cho ba vectơ $\\vec{a}, \\vec{b}, \\vec{c}$ phân biệt và đều khác $\\vec{0}$. Những mệnh đề nào sau đây là đúng?\na) Nếu $\\vec{a}$ và $\\vec{b}$ đều cùng hướng với $\\vec{c}$ thì $\\vec{a}$ và $\\vec{b}$ cùng hướng.\nb) Nếu $\\vec{a}$ và $\\vec{b}$ đều ngược hướng với $\\vec{c}$ thì $\\vec{a}$ và $\\vec{b}$ cùng hướng.\nc) Nếu $\\vec{a}$ và $\\vec{b}$ đều cùng hướng với $\\vec{c}$ thì $\\vec{a}$ và $\\vec{b}$ ngược hướng.\nd) Nếu $\\vec{a}$ và $\\vec{b}$ đều ngược hướng với $\\vec{c}$ thì $\\vec{a}$ và $\\vec{b}$ ngược hướng.",
+      "solution": [
+        "- **a) Đúng:** Quan hệ cùng hướng có tính chất bắc cầu.",
+        "- **b) Đúng:** Nếu $\\vec{a}$ và $\\vec{b}$ cùng ngược hướng với $\\vec{c}$ thì chúng có cùng một hướng (ngược với hướng của $\\vec{c}$).",
+        "- **c) Sai** (mâu thuẫn với a).",
+        "- **d) Sai** (mâu thuẫn với b).",
+        "Vậy các mệnh đề đúng là **a) và b)**."
+      ]
+    },
+    {
+      "slug": "bai-2-2-trang-58-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.2 trang 58",
+      "sectionTitle": "Bài tập",
+      "page": 58,
+      "excerpt": "Cho hình hộp chữ nhật ABCD.A'B'C'D' có AB = 2, AD = 3 và AA' = 4. Tính độ dài các vectơ BB', BD và BD'.",
+      "prompt": "Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB = 2$, $AD = 3$ và $AA' = 4$. Tính độ dài của các vectơ $\\overrightarrow{BB'}$, $\\overrightarrow{BD}$ và $\\overrightarrow{BD'}$.",
+      "solution": [
+        "Trong hình hộp chữ nhật $ABCD.A'B'C'D'$:",
+        "- $|\\overrightarrow{BB'}| = BB' = AA' = 4$.",
+        "- Xét $\\triangle ABD$ vuông tại $A$: $|\\overrightarrow{BD}| = BD = \\sqrt{AB^2 + AD^2} = \\sqrt{2^2 + 3^2} = \\sqrt{13}$.",
+        "- Xét $\\triangle BDD'$ vuông tại $D$ ($DD' = AA' = 4$): $|\\overrightarrow{BD'}| = BD' = \\sqrt{BD^2 + DD'^2} = \\sqrt{13 + 16} = \\sqrt{29}$."
+      ]
+    },
+    {
+      "slug": "bai-2-3-trang-58-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.3 trang 58",
+      "sectionTitle": "Bài tập",
+      "page": 58,
+      "excerpt": "Chiếc bàn bốn chân cân đối chịu trọng lực a và phản lực b, c, d, e từ mặt sàn (Hình 2.29). Xét phương, hướng và sự bằng nhau.",
+      "prompt": "Một chiếc bàn cân đối hình chữ nhật được đặt trên mặt sàn nằm ngang, mặt bàn song song với mặt sàn và bốn chân bàn vuông góc với mặt sàn như Hình 2.29. Trọng lực tác dụng lên bàn (biểu thị bởi vectơ $\\vec{a}$) phân tán đều qua bốn chân bàn và gây nên các phản lực từ mặt sàn lên các chân bàn (biểu thị bởi các vectơ $\\vec{b}, \\vec{c}, \\vec{d}, \\vec{e}$).\na) Hãy chỉ ra mối quan hệ về phương và hướng của các vectơ $\\vec{a}, \\vec{b}, \\vec{c}, \\vec{d}$ và $\\vec{e}$.\nb) Giải thích vì sao các vectơ $\\vec{b}, \\vec{c}, \\vec{d}, \\vec{e}$ đôi một bằng nhau.",
+      "solution": [
+        "**a)** Giá của năm vectơ $\\vec{a}, \\vec{b}, \\vec{c}, \\vec{d}, \\vec{e}$ đều vuông góc với mặt sàn nằm ngang nên chúng song song với nhau, suy ra năm vectơ này **cùng phương**.",
+        "Về hướng: bốn vectơ phản lực $\\vec{b}, \\vec{c}, \\vec{d}, \\vec{e}$ đều hướng thẳng đứng lên trên nên chúng **cùng hướng** với nhau và đều **ngược hướng** với vectơ trọng lực $\\vec{a}$ (hướng thẳng đứng xuống dưới).",
+        "**b)** Do bàn cân đối nên trọng lực phân tán đều qua bốn chân bàn, suy ra độ lớn của bốn phản lực bằng nhau ($|\\vec{b}| = |\\vec{c}| = |\\vec{d}| = |\\vec{e}| = \\dfrac{1}{4}|\\vec{a}|$). Vì vừa cùng hướng vừa cùng độ dài nên bốn vectơ $\\vec{b}, \\vec{c}, \\vec{d}, \\vec{e}$ đôi một bằng nhau."
+      ]
+    },
+    {
+      "slug": "bai-2-4-trang-58-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.4 trang 58",
+      "sectionTitle": "Bài tập",
+      "page": 58,
+      "excerpt": "Cho hình hộp ABCD.A'B'C'D'. Chứng minh ba đẳng thức vectơ về cạnh và đường chéo.",
+      "prompt": "Cho hình hộp $ABCD.A'B'C'D'$. Chứng minh rằng:\na) $\\overrightarrow{AB} + \\overrightarrow{DD'} + \\overrightarrow{C'D'} = \\overrightarrow{CC'}$;\nb) $\\overrightarrow{AB} + \\overrightarrow{CD'} - \\overrightarrow{CC'} = \\vec{0}$;\nc) $\\overrightarrow{BC} - \\overrightarrow{CC'} + \\overrightarrow{DC} = \\overrightarrow{A'C}$.",
+      "solution": [
+        "**a)** Vì $ABCD.A'B'C'D'$ là hình hộp nên $\\overrightarrow{AB} = \\overrightarrow{D'C'}$ và $\\overrightarrow{DD'} = \\overrightarrow{CC'}$. Ta có:",
+        "$$\\overrightarrow{AB} + \\overrightarrow{DD'} + \\overrightarrow{C'D'} = (\\overrightarrow{D'C'} + \\overrightarrow{C'D'}) + \\overrightarrow{CC'} = \\vec{0} + \\overrightarrow{CC'} = \\overrightarrow{CC'}.$$",
+        "**b)** Ta có $\\overrightarrow{CD'} - \\overrightarrow{CC'} = \\overrightarrow{C'D'}$ và $\\overrightarrow{AB} = \\overrightarrow{D'C'}$, suy ra:",
+        "$$\\overrightarrow{AB} + \\overrightarrow{CD'} - \\overrightarrow{CC'} = \\overrightarrow{D'C'} + \\overrightarrow{C'D'} = \\vec{0}.$$",
+        "**c)** Vì $\\overrightarrow{BC} = \\overrightarrow{AD}$ và $\\overrightarrow{CC'} = \\overrightarrow{AA'}$, ta có:",
+        "$$\\overrightarrow{BC} - \\overrightarrow{CC'} + \\overrightarrow{DC} = (\\overrightarrow{AD} + \\overrightarrow{DC}) - \\overrightarrow{AA'} = \\overrightarrow{AC} + \\overrightarrow{A'A} = \\overrightarrow{A'C}.$$"
+      ]
+    },
+    {
+      "slug": "bai-2-5-trang-58-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.5 trang 58",
+      "sectionTitle": "Bài tập",
+      "page": 58,
+      "excerpt": "Cho hình lăng trụ tam giác ABC.A'B'C' có AA' = a, AB = b, AC = c. Biểu diễn các vectơ AB', B'C, BC' theo a, b, c.",
+      "prompt": "Cho hình lăng trụ tam giác $ABC.A'B'C'$ có $\\overrightarrow{AA'} = \\vec{a}$, $\\overrightarrow{AB} = \\vec{b}$ và $\\overrightarrow{AC} = \\vec{c}$. Hãy biểu diễn các vectơ sau qua các vectơ $\\vec{a}, \\vec{b}, \\vec{c}$:\na) $\\overrightarrow{AB'}$;\nb) $\\overrightarrow{B'C}$;\nc) $\\overrightarrow{BC'}$.",
+      "solution": [
+        "Trong hình lăng trụ $ABC.A'B'C'$, ta có $\\overrightarrow{BB'} = \\overrightarrow{CC'} = \\overrightarrow{AA'} = \\vec{a}$ và $\\overrightarrow{BC} = \\overrightarrow{AC} - \\overrightarrow{AB} = \\vec{c} - \\vec{b}$.",
+        "**a)** $\\overrightarrow{AB'} = \\overrightarrow{AB} + \\overrightarrow{BB'} = \\vec{b} + \\vec{a} = \\vec{a} + \\vec{b}$.",
+        "**b)** $\\overrightarrow{B'C} = \\overrightarrow{B'B} + \\overrightarrow{BC} = -\\vec{a} + (\\vec{c} - \\vec{b}) = -\\vec{a} - \\vec{b} + \\vec{c}$.",
+        "**c)** $\\overrightarrow{BC'} = \\overrightarrow{BC} + \\overrightarrow{CC'} = (\\vec{c} - \\vec{b}) + \\vec{a} = \\vec{a} - \\vec{b} + \\vec{c}$."
+      ]
+    },
+    {
+      "slug": "bai-2-6-trang-58-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.6 trang 58",
+      "sectionTitle": "Bài tập",
+      "page": 58,
+      "excerpt": "Cho hình chóp tứ giác S.ABCD. Chứng minh ABCD là hình bình hành khi và chỉ khi SA + SC = SB + SD.",
+      "prompt": "Cho hình chóp tứ giác $S.ABCD$. Chứng minh rằng tứ giác $ABCD$ là hình bình hành nếu và chỉ nếu $\\overrightarrow{SA} + \\overrightarrow{SC} = \\overrightarrow{SB} + \\overrightarrow{SD}$.",
+      "solution": [
+        "Ta biến đổi tương đương đẳng thức vectơ:",
+        "$$\\overrightarrow{SA} + \\overrightarrow{SC} = \\overrightarrow{SB} + \\overrightarrow{SD} \\Leftrightarrow \\overrightarrow{SA} - \\overrightarrow{SB} = \\overrightarrow{SD} - \\overrightarrow{SC} \\Leftrightarrow \\overrightarrow{BA} = \\overrightarrow{CD}.$$",
+        "Vì $A, B, C, D$ là bốn đỉnh của một tứ giác (không có ba điểm nào thẳng hàng) nên $\\overrightarrow{BA} = \\overrightarrow{CD}$ khi và chỉ khi $AB \\parallel CD$ và $AB = CD$, tức tứ giác $ABCD$ là hình bình hành (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-2-7-trang-58-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.7 trang 58",
+      "sectionTitle": "Bài tập",
+      "page": 58,
+      "excerpt": "Cho hình chóp S.ABC có SM = 2AM trên SA và CN = 2BN trên BC. Chứng minh MN = 1/3 (SA + BC) + AB.",
+      "prompt": "Cho hình chóp $S.ABC$. Trên cạnh $SA$, lấy điểm $M$ sao cho $SM = 2AM$. Trên cạnh $BC$, lấy điểm $N$ sao cho $CN = 2BN$. Chứng minh rằng $\\overrightarrow{MN} = \\dfrac{1}{3}(\\overrightarrow{SA} + \\overrightarrow{BC}) + \\overrightarrow{AB}$.",
+      "solution": [
+        "- Vì $M$ nằm trên cạnh $SA$ và $SM = 2AM$ nên $MA = \\dfrac{1}{3}SA$, suy ra $\\overrightarrow{MA} = \\dfrac{1}{3}\\overrightarrow{SA}$.",
+        "- Vì $N$ nằm trên cạnh $BC$ và $CN = 2BN$ nên $BN = \\dfrac{1}{3}BC$, suy ra $\\overrightarrow{BN} = \\dfrac{1}{3}\\overrightarrow{BC}$.",
+        "Áp dụng quy tắc ba điểm, ta có:",
+        "$$\\overrightarrow{MN} = \\overrightarrow{MA} + \\overrightarrow{AB} + \\overrightarrow{BN} = \\dfrac{1}{3}\\overrightarrow{SA} + \\overrightarrow{AB} + \\dfrac{1}{3}\\overrightarrow{BC} = \\dfrac{1}{3}(\\overrightarrow{SA} + \\overrightarrow{BC}) + \\overrightarrow{AB} \\text{ (đpcm)}.$$"
+      ]
+    },
+    {
+      "slug": "bai-2-8-trang-58-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.8 trang 58",
+      "sectionTitle": "Bài tập",
+      "page": 58,
+      "excerpt": "Tính khoảng cách từ trọng tâm khối rubik hình tứ diện đều có chiều cao 8 cm đến một mặt của nó (Hình 2.30).",
+      "prompt": "Trong Luyện tập 8, ta đã biết trọng tâm của tứ diện $ABCD$ là một điểm $I$ thoả mãn $\\overrightarrow{AI} = 3\\overrightarrow{IG}$, ở đó $G$ là trọng tâm của tam giác $BCD$. Áp dụng tính chất trên để tính khoảng cách từ trọng tâm của một khối rubik (đồng chất) hình tứ diện đều đến một mặt của nó, biết rằng chiều cao của khối rubik là $8\\text{ cm}$ (H.2.30).",
+      "diagramId": "t12-c2-b6-2-8-prompt",
+      "diagramCaption": "Hình 2.30",
+      "solution": [
+        "Gọi khối rubik là tứ diện đều $ABCD$ và $G$ là trọng tâm tam giác đều $BCD$.",
+        "Vì $ABCD$ là tứ diện đều nên $AG \\perp (BCD)$, do đó độ dài đoạn $AG$ chính là chiều cao của khối rubik: $AG = 8\\text{ cm}$.",
+        "Trọng tâm $I$ thoả mãn $\\overrightarrow{AI} = 3\\overrightarrow{IG}$ nên $I$ nằm trên đoạn thẳng $AG$ và $AI = 3IG$, suy ra $AG = AI + IG = 4IG$.",
+        "Vì $IG \\perp (BCD)$ nên khoảng cách từ trọng tâm $I$ đến mặt $(BCD)$ (và đến bất kì mặt nào của tứ diện đều) là:",
+        "$$IG = \\dfrac{AG}{4} = \\dfrac{8}{4} = 2\\text{ (cm)}.$$"
+      ]
+    },
+    {
+      "slug": "bai-2-9-trang-59-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.9 trang 59",
+      "sectionTitle": "Bài tập",
+      "page": 59,
+      "excerpt": "Ba sợi dây buộc chung một đầu kéo căng về ba hướng ở trạng thái đứng yên. Giải thích vì sao ba sợi dây cùng nằm trên một mặt phẳng.",
+      "prompt": "Ba sợi dây không giãn với khối lượng không đáng kể được buộc chung một đầu và được kéo căng về ba hướng khác nhau (H.2.31). Nếu các lực kéo làm cho ba sợi dây ở trạng thái đứng yên thì khi đó ba sợi dây nằm trên cùng một mặt phẳng. Hãy giải thích vì sao.",
+      "solution": [
+        "Gọi điểm buộc chung là $O$ và ba vectơ lực kéo dọc theo ba sợi dây lần lượt là $\\overrightarrow{OA} = \\vec{F}_1$, $\\overrightarrow{OB} = \\vec{F}_2$, $\\overrightarrow{OC} = \\vec{F}_3$.",
+        "Vì hệ ba sợi dây ở trạng thái đứng yên nên tổng hợp lực bằng $\\vec{0}$:",
+        "$$\\vec{F}_1 + \\vec{F}_2 + \\vec{F}_3 = \\vec{0} \\Leftrightarrow \\vec{F}_3 = -(\\vec{F}_1 + \\vec{F}_2).$$",
+        "Hai đường thẳng $OA$ và $OB$ cắt nhau tại $O$ nên luôn nằm trong một mặt phẳng $(P)$. Theo quy tắc hình bình hành, vectơ tổng $\\vec{F}_1 + \\vec{F}_2$ cũng có giá nằm trong mặt phẳng $(P)$, suy ra vectơ đối $\\vec{F}_3 = -(\\vec{F}_1 + \\vec{F}_2)$ cũng nằm trong mặt phẳng $(P)$.",
+        "Vậy cả ba sợi dây đều nằm trên cùng một mặt phẳng $(P)$."
+      ]
+    },
+    {
+      "slug": "bai-2-10-trang-59-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.10 trang 59",
+      "sectionTitle": "Bài tập",
+      "page": 59,
+      "excerpt": "Cho hình lăng trụ tứ giác đều ABCD.A'B'C'D' cạnh đáy 1, cạnh bên 2. Tính góc và tích vô hướng của các cặp vectơ.",
+      "prompt": "Cho hình lăng trụ tứ giác đều $ABCD.A'B'C'D'$ có độ dài mỗi cạnh đáy bằng $1$ và độ dài mỗi cạnh bên bằng $2$. Hãy tính góc giữa các cặp vectơ sau đây và tính tích vô hướng của mỗi cặp vectơ đó:\na) $\\overrightarrow{AA'}$ và $\\overrightarrow{C'C}$;\nb) $\\overrightarrow{AA'}$ và $\\overrightarrow{BC}$;\nc) $\\overrightarrow{AC}$ và $\\overrightarrow{B'A'}$.",
+      "solution": [
+        "**a)** Vì $\\overrightarrow{AA'}$ và $\\overrightarrow{C'C}$ ngược hướng nhau nên $(\\overrightarrow{AA'}, \\overrightarrow{C'C}) = 180^\\circ$.",
+        "Tích vô hướng: $\\overrightarrow{AA'} \\cdot \\overrightarrow{C'C} = 2 \\cdot 2 \\cdot \\cos 180^\\circ = -4$.",
+        "**b)** Vì $AA' \\perp (ABCD)$ nên $AA' \\perp BC$, suy ra $(\\overrightarrow{AA'}, \\overrightarrow{BC}) = 90^\\circ$.",
+        "Tích vô hướng: $\\overrightarrow{AA'} \\cdot \\overrightarrow{BC} = 0$.",
+        "**c)** Vì $ABCD$ là hình vuông cạnh $1$ nên $AC = \\sqrt{2}$ và $\\widehat{BAC} = 45^\\circ$. Ta có $\\overrightarrow{B'A'} = \\overrightarrow{BA}$, nên:",
+        "$$(\\overrightarrow{AC}, \\overrightarrow{B'A'}) = (\\overrightarrow{AC}, \\overrightarrow{BA}) = 180^\\circ - (\\overrightarrow{AC}, \\overrightarrow{AB}) = 180^\\circ - 45^\\circ = 135^\\circ.$$",
+        "Tích vô hướng: $\\overrightarrow{AC} \\cdot \\overrightarrow{B'A'} = \\sqrt{2} \\cdot 1 \\cdot \\cos 135^\\circ = \\sqrt{2} \\cdot \\left(-\\dfrac{\\sqrt{2}}{2}\\right) = -1$."
+      ]
+    },
+    {
+      "slug": "bai-2-11-trang-59-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.11 trang 59",
+      "sectionTitle": "Bài tập",
+      "page": 59,
+      "excerpt": "Cho hai vectơ a và b cùng độ dài 1, góc giữa chúng là 45 độ. Tính a.b, (a + 3b).(a - 2b) và (a + b)^2.",
+      "prompt": "Trong không gian, cho hai vectơ $\\vec{a}$ và $\\vec{b}$ cùng có độ dài bằng $1$. Biết rằng góc giữa hai vectơ đó là $45^\\circ$, hãy tính:\na) $\\vec{a} \\cdot \\vec{b}$;\nb) $(\\vec{a} + 3\\vec{b}) \\cdot (\\vec{a} - 2\\vec{b})$;\nc) $(\\vec{a} + \\vec{b})^2$.",
+      "solution": [
+        "**a)** $\\vec{a} \\cdot \\vec{b} = |\\vec{a}| \\cdot |\\vec{b}| \\cdot \\cos 45^\\circ = 1 \\cdot 1 \\cdot \\dfrac{\\sqrt{2}}{2} = \\dfrac{\\sqrt{2}}{2}$.",
+        "**b)** $(\\vec{a} + 3\\vec{b}) \\cdot (\\vec{a} - 2\\vec{b}) = |\\vec{a}|^2 + \\vec{a} \\cdot \\vec{b} - 6|\\vec{b}|^2 = 1 + \\dfrac{\\sqrt{2}}{2} - 6 = -5 + \\dfrac{\\sqrt{2}}{2}$.",
+        "**c)** $(\\vec{a} + \\vec{b})^2 = |\\vec{a}|^2 + 2\\vec{a} \\cdot \\vec{b} + |\\vec{b}|^2 = 1 + 2 \\cdot \\dfrac{\\sqrt{2}}{2} + 1 = 2 + \\sqrt{2}$."
+      ]
+    },
+    {
+      "slug": "bai-2-12-trang-59-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.12 trang 59",
+      "sectionTitle": "Bài tập",
+      "page": 59,
+      "excerpt": "Cho tứ diện ABCD. Chứng minh hai đẳng thức tích vô hướng trên các cặp cạnh đối của tứ diện.",
+      "prompt": "Cho tứ diện $ABCD$. Chứng minh rằng:\na) $\\overrightarrow{AB} \\cdot \\overrightarrow{CD} = \\overrightarrow{AC} \\cdot \\overrightarrow{CD} + \\overrightarrow{BC} \\cdot \\overrightarrow{DC}$;\nb) $\\overrightarrow{AB} \\cdot \\overrightarrow{CD} + \\overrightarrow{AC} \\cdot \\overrightarrow{DB} + \\overrightarrow{AD} \\cdot \\overrightarrow{BC} = 0$.",
+      "solution": [
+        "**a)** Phân tích $\\overrightarrow{AB} = \\overrightarrow{AC} + \\overrightarrow{CB}$, ta có:",
+        "$$\\overrightarrow{AB} \\cdot \\overrightarrow{CD} = (\\overrightarrow{AC} + \\overrightarrow{CB}) \\cdot \\overrightarrow{CD} = \\overrightarrow{AC} \\cdot \\overrightarrow{CD} + \\overrightarrow{CB} \\cdot \\overrightarrow{CD} = \\overrightarrow{AC} \\cdot \\overrightarrow{CD} + (-\\overrightarrow{BC}) \\cdot (-\\overrightarrow{DC}) = \\overrightarrow{AC} \\cdot \\overrightarrow{CD} + \\overrightarrow{BC} \\cdot \\overrightarrow{DC}.$$",
+        "**b)** Đưa các vectơ về gốc $A$ ($\\overrightarrow{CD} = \\overrightarrow{AD} - \\overrightarrow{AC}$, $\\overrightarrow{DB} = \\overrightarrow{AB} - \\overrightarrow{AD}$, $\\overrightarrow{BC} = \\overrightarrow{AC} - \\overrightarrow{AB}$):",
+        "$$\\overrightarrow{AB} \\cdot (\\overrightarrow{AD} - \\overrightarrow{AC}) + \\overrightarrow{AC} \\cdot (\\overrightarrow{AB} - \\overrightarrow{AD}) + \\overrightarrow{AD} \\cdot (\\overrightarrow{AC} - \\overrightarrow{AB})$$",
+        "$$= \\overrightarrow{AB} \\cdot \\overrightarrow{AD} - \\overrightarrow{AB} \\cdot \\overrightarrow{AC} + \\overrightarrow{AC} \\cdot \\overrightarrow{AB} - \\overrightarrow{AC} \\cdot \\overrightarrow{AD} + \\overrightarrow{AD} \\cdot \\overrightarrow{AC} - \\overrightarrow{AD} \\cdot \\overrightarrow{AB} = 0 \\text{ (đpcm)}.$$"
+      ]
+    }
+  ]
+}
