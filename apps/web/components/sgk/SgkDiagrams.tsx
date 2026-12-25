@@ -7981,6 +7981,67 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    /* =====================================================================
+       TOÁN 12 KNTT — CHƯƠNG 3: MẪU SỐ LIỆU GHÉP NHÓM
+    ===================================================================== */
+    case "t12-c3-b9-theory":
+      return (
+        <svg
+          viewBox="0 0 300 155"
+          className="w-full max-w-[285px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa khoảng biến thiên R và khoảng tứ phân vị Delta_Q = Q3 - Q1 trên trục số liệu"
+        >
+          {/* Trục số liệu */}
+          <line x1="22" y1="86" x2="278" y2="86" stroke="#334155" strokeWidth="1.6" />
+          {/* 4 phần 25% */}
+          <rect x="86" y="66" width="128" height="40" rx="4" fill="#dbeafe" stroke="#004d95" strokeWidth="2" />
+          <line x1="150" y1="66" x2="150" y2="106" stroke="#004d95" strokeWidth="2" />
+          <line x1="34" y1="74" x2="34" y2="98" stroke="#0f172a" strokeWidth="2" />
+          <line x1="266" y1="74" x2="266" y2="98" stroke="#0f172a" strokeWidth="2" />
+
+          {/* Khoảng tứ phân vị ΔQ = Q3 - Q1 ở trên */}
+          <line x1="86" y1="42" x2="214" y2="42" stroke="#dc2626" strokeWidth="2" />
+          <line x1="86" y1="36" x2="86" y2="48" stroke="#dc2626" strokeWidth="2" />
+          <line x1="214" y1="36" x2="214" y2="48" stroke="#dc2626" strokeWidth="2" />
+          <text x="150" y="32" fontSize="12" fontWeight="800" fill="#dc2626" textAnchor="middle">ΔQ = Q₃ − Q₁ (50% ở giữa)</text>
+
+          {/* Khoảng biến thiên R ở dưới */}
+          <line x1="34" y1="132" x2="266" y2="132" stroke="#059669" strokeWidth="2" />
+          <line x1="34" y1="126" x2="34" y2="138" stroke="#059669" strokeWidth="2" />
+          <line x1="266" y1="126" x2="266" y2="138" stroke="#059669" strokeWidth="2" />
+          <text x="150" y="149" fontSize="11.5" fontWeight="800" fill="#059669" textAnchor="middle">Khoảng biến thiên R = u_(k+1) − u₁</text>
+
+          <text x="34" y="64" fontSize="11" fontWeight="700" fill="#0f172a" textAnchor="middle">u₁</text>
+          <text x="86" y="120" fontSize="11.5" fontWeight="800" fill="#004d95" textAnchor="middle">Q₁</text>
+          <text x="150" y="120" fontSize="11.5" fontWeight="800" fill="#004d95" textAnchor="middle">Q₂</text>
+          <text x="214" y="120" fontSize="11.5" fontWeight="800" fill="#004d95" textAnchor="middle">Q₃</text>
+          <text x="266" y="64" fontSize="11" fontWeight="700" fill="#0f172a" textAnchor="middle">u_(k+1)</text>
+        </svg>
+      );
+
+    case "t12-c3-b10-theory":
+      return (
+        <svg
+          viewBox="0 0 300 165"
+          className="w-full max-w-[285px] h-auto mx-auto"
+          role="img"
+          aria-label="So sánh độ lệch chuẩn nhỏ (tập trung ổn định) và độ lệch chuẩn lớn (phân tán rộng)"
+        >
+          {/* Trục ngang */}
+          <line x1="18" y1="132" x2="282" y2="132" stroke="#334155" strokeWidth="1.4" />
+          {/* Đường cong tập trung (s nhỏ - xanh dương) */}
+          <path d="M 54,132 C 102,130 124,26 150,26 C 176,26 198,130 246,132" fill="#dbeafe" fillOpacity="0.45" stroke="#004d95" strokeWidth="2.3" />
+          {/* Đường cong phân tán rộng (s lớn - cam đỏ) */}
+          <path d="M 24,132 C 66,126 106,82 150,82 C 194,82 234,126 276,132" fill="#fee2e2" fillOpacity="0.35" stroke="#dc2626" strokeWidth="2.2" />
+          {/* Đường trung bình */}
+          <line x1="150" y1="20" x2="150" y2="132" stroke="#334155" strokeWidth="1.3" strokeDasharray="4 3" />
+          <text x="150" y="148" fontSize="11.5" fontWeight="800" fill="#0f172a" textAnchor="middle">Giá trị trung bình x̄</text>
+          <text x="218" y="42" fontSize="11" fontWeight="800" fill="#004d95">s nhỏ (ổn định)</text>
+          <text x="234" y="96" fontSize="11" fontWeight="800" fill="#dc2626">s lớn (phân tán)</text>
+        </svg>
+      );
+
     default:
       return null;
   }

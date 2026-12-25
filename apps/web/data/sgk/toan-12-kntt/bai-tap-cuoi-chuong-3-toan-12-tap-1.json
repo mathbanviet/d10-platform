@@ -1,0 +1,159 @@
+{
+  "bookSlug": "toan-12-kntt",
+  "lessonSlug": "bai-tap-cuoi-chuong-3-toan-12-tap-1",
+  "chapterId": "chuong-3",
+  "volume": 1,
+  "title": "Bài tập cuối chương 3",
+  "seoTitle": "Giải Bài tập cuối chương 3 (3.9 – 3.17) - Toán 12 Tập 1 Kết nối tri thức",
+  "summary": "Lời giải chi tiết đầy đủ 9/9 bài tập cuối Chương 3 (5 câu trắc nghiệm 3.9 – 3.13 và 4 bài tự luận 3.14 – 3.17) trang 85, 86 SGK Toán 12 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-25",
+  "items": [
+    {
+      "slug": "bai-3-9-trang-85-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.9 trang 85",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 85,
+      "excerpt": "Bảng tuổi thọ của 20 con hổ: [14;15): 1, [15;16): 3, [16;17): 8, [17;18): 6, [18;19): 2. Tìm khoảng biến thiên.",
+      "prompt": "Một vườn thú ghi lại tuổi thọ (năm) của $20$ con hổ trên các nhóm $[14; 15), [15; 16), [16; 17), [17; 18), [18; 19)$ với tần số lần lượt là $1; 3; 8; 6; 2$.\nKhoảng biến thiên của mẫu số liệu ghép nhóm trên là\nA. $3$.\nB. $4$.\nC. $5$.\nD. $6$.",
+      "solution": [
+        "Khoảng biến thiên của mẫu số liệu ghép nhóm là $R = 19 - 14 = 5$.",
+        "**Chọn đáp án C.**"
+      ]
+    },
+    {
+      "slug": "bai-3-10-trang-85-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.10 trang 85",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 85,
+      "excerpt": "Với bảng tuổi thọ 20 con hổ ở bài 3.9, tìm nhóm chứa tứ phân vị thứ nhất Q1.",
+      "prompt": "Sử dụng bảng tuổi thọ $20$ con hổ ở Bài 3.9 ($[14; 15): 1;\\; [15; 16): 3;\\; [16; 17): 8;\\; [17; 18): 6;\\; [18; 19): 2$).\nNhóm chứa tứ phân vị thứ nhất là\nA. $[14; 15)$.\nB. $[15; 16)$.\nC. $[16; 17)$.\nD. $[17; 18)$.",
+      "solution": [
+        "Cỡ mẫu $n = 20 \\Rightarrow \\dfrac{n}{4} = 5$.",
+        "Tần số tích luỹ của các nhóm lần lượt là: $1;\\; 4;\\; 12;\\; 18;\\; 20$. Vì $4 < 5 \\le 12$ nên nhóm chứa $Q_1$ là $[16; 17)$.",
+        "**Chọn đáp án C.**"
+      ]
+    },
+    {
+      "slug": "bai-3-11-trang-85-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.11 trang 85",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 85,
+      "excerpt": "Với bảng tuổi thọ 20 con hổ ở bài 3.9, tìm nhóm chứa tứ phân vị thứ ba Q3.",
+      "prompt": "Sử dụng bảng tuổi thọ $20$ con hổ ở Bài 3.9 ($[14; 15): 1;\\; [15; 16): 3;\\; [16; 17): 8;\\; [17; 18): 6;\\; [18; 19): 2$).\nNhóm chứa tứ phân vị thứ ba là\nA. $[15; 16)$.\nB. $[16; 17)$.\nC. $[17; 18)$.\nD. $[18; 19)$.",
+      "solution": [
+        "Ta có $\\dfrac{3n}{4} = \\dfrac{3 \\cdot 20}{4} = 15$.",
+        "Vì tần số tích luỹ đến nhóm $[16; 17)$ là $12 < 15$ và đến nhóm $[17; 18)$ là $18 \\ge 15$ nên nhóm chứa $Q_3$ là $[17; 18)$.",
+        "**Chọn đáp án C.**"
+      ]
+    },
+    {
+      "slug": "bai-3-12-trang-85-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.12 trang 85",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 85,
+      "excerpt": "Số đặc trưng nào không sử dụng thông tin của nhóm số liệu đầu tiên và nhóm số liệu cuối cùng?",
+      "prompt": "Sử dụng bảng tuổi thọ $20$ con hổ ở Bài 3.9. Số đặc trưng nào **không** sử dụng thông tin của nhóm số liệu đầu tiên và nhóm số liệu cuối cùng?\nA. Khoảng biến thiên.\nB. Khoảng tứ phân vị.\nC. Phương sai.\nD. Độ lệch chuẩn.",
+      "solution": [
+        "Khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1$ chỉ dựa vào $50\\%$ số liệu ở giữa (nhóm chứa $Q_1$ và nhóm chứa $Q_3$ đều nằm ở giữa), không sử dụng thông tin cụ thể của nhóm đầu và nhóm cuối.",
+        "**Chọn đáp án B.**"
+      ]
+    },
+    {
+      "slug": "bai-3-13-trang-85-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.13 trang 85",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 85,
+      "excerpt": "Nếu thay tất cả các tần số trong mẫu số liệu ghép nhóm trên bằng 4 thì số đặc trưng nào không thay đổi?",
+      "prompt": "Nếu thay tất cả các tần số trong mẫu số liệu ghép nhóm ở Bài 3.9 bằng $4$ thì số đặc trưng nào sau đây không thay đổi?\nA. Khoảng biến thiên.\nB. Khoảng tứ phân vị.\nC. Phương sai.\nD. Độ lệch chuẩn.",
+      "solution": [
+        "Khi thay tất cả các tần số bằng $4$, nhóm đầu tiên có tần số dương vẫn là $[14; 15)$ và nhóm cuối cùng vẫn là $[18; 19)$ nên **khoảng biến thiên** $R = 19 - 14 = 5$ không thay đổi.",
+        "**Chọn đáp án A.**"
+      ]
+    },
+    {
+      "slug": "bai-3-14-trang-86-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.14 trang 86",
+      "sectionTitle": "B. Tự luận",
+      "page": 86,
+      "excerpt": "Thời gian nghe nhạc liên tục của 40 điện thoại dùng pin mới. Tính khoảng biến thiên, khoảng tứ phân vị và độ lệch chuẩn.",
+      "prompt": "Để đánh giá chất lượng một loại pin điện thoại mới, người ta ghi lại thời gian nghe nhạc liên tục (giờ) của điện thoại được sạc đầy pin cho đến khi hết pin trên các nhóm $[5; 5{,}5), [5{,}5; 6), [6; 6{,}5), [6{,}5; 7), [7; 7{,}5)$ với tần số lần lượt là $2; 8; 15; 10; 5$.\nTính khoảng biến thiên, khoảng tứ phân vị và độ lệch chuẩn của mẫu số liệu ghép nhóm trên.",
+      "solution": [
+        "Cỡ mẫu $n = 40$; giá trị đại diện các nhóm là $5{,}25;\\; 5{,}75;\\; 6{,}25;\\; 6{,}75;\\; 7{,}25$.",
+        "- **Khoảng biến thiên:** $R = 7{,}5 - 5 = 2{,}5$ (giờ).",
+        "- **Khoảng tứ phân vị:**",
+        "  + $\\dfrac{n}{4} = 10$ (đúng bằng tần số tích luỹ hết nhóm $[5{,}5; 6)$): $Q_1 = 5{,}5 + \\dfrac{10 - 2}{8} \\cdot 0{,}5 = 6$ (giờ).",
+        "  + $\\dfrac{3n}{4} = 30 \\in [6{,}5; 7)$: $Q_3 = 6{,}5 + \\dfrac{30 - 25}{10} \\cdot 0{,}5 = 6{,}75$ (giờ).",
+        "  + $\\Delta_Q = Q_3 - Q_1 = 6{,}75 - 6 = 0{,}75$ (giờ).",
+        "- **Độ lệch chuẩn:**",
+        "  + Số trung bình: $\\bar{x} = 6{,}35$ (giờ).",
+        "  + Phương sai: $s^2 = 0{,}2775$; độ lệch chuẩn: $s = \\sqrt{0{,}2775} \\approx 0{,}53$ (giờ)."
+      ]
+    },
+    {
+      "slug": "bai-3-15-trang-86-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.15 trang 86",
+      "sectionTitle": "B. Tự luận",
+      "page": 86,
+      "excerpt": "Tiền lãi của 25 nhà đầu tư vào hai lĩnh vực A và B. So sánh tiền lãi trung bình và tính độ lệch chuẩn để giải thích rủi ro.",
+      "prompt": "Người ta ghi lại tiền lãi (triệu đồng) của các nhà đầu tư vào hai lĩnh vực A và B trên các nhóm $[5; 10), [10; 15), [15; 20), [20; 25), [25; 30)$ với tần số lĩnh vực A là $2; 5; 8; 6; 4$ và lĩnh vực B là $8; 4; 2; 5; 6$.\na) Về trung bình, đầu tư vào lĩnh vực nào đem lại tiền lãi cao hơn?\nb) Tính độ lệch chuẩn cho các mẫu số liệu về tiền lãi của các nhà đầu tư ở hai lĩnh vực này và giải thích ý nghĩa của các số thu được.",
+      "solution": [
+        "Cả hai lĩnh vực đều có $n = 25$; giá trị đại diện các nhóm là $7{,}5;\\; 12{,}5;\\; 17{,}5;\\; 22{,}5;\\; 27{,}5$.",
+        "**a)** Số trung bình tiền lãi:",
+        "- Lĩnh vực A: $\\bar{x}_A = 18{,}5$ (triệu đồng).",
+        "- Lĩnh vực B: $\\bar{x}_B = 16{,}9$ (triệu đồng).",
+        "Vậy về trung bình, đầu tư vào **lĩnh vực A** đem lại tiền lãi cao hơn.",
+        "**b)** Phương sai và độ lệch chuẩn:",
+        "- Lĩnh vực A: $s_A^2 = 34 \\Rightarrow s_A = \\sqrt{34} \\approx 5{,}83$ (triệu đồng).",
+        "- Lĩnh vực B: $s_B^2 = 64{,}64 \\Rightarrow s_B = \\sqrt{64{,}64} \\approx 8{,}04$ (triệu đồng).",
+        "**Ý nghĩa:** Vì $s_A \\approx 5{,}83 < s_B \\approx 8{,}04$ nên tiền lãi khi đầu tư vào lĩnh vực A ít biến động hơn (ít rủi ro hơn) so với lĩnh vực B."
+      ]
+    },
+    {
+      "slug": "bai-3-16-trang-86-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.16 trang 86",
+      "sectionTitle": "B. Tự luận",
+      "page": 86,
+      "excerpt": "Thành tích nhảy cao của 20 vận động viên THPT. Tính các số đặc trưng đo mức độ phân tán và nêu ý nghĩa.",
+      "prompt": "Thành tích môn nhảy cao (cm) của $20$ vận động viên tại một giải điền kinh THPT trên các nhóm $[170; 172), [172; 174), [174; 176), [176; 178)$ có tần số lần lượt là $3; 10; 6; 1$.\na) Tính các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm trên.\nb) Độ phân tán của mẫu số liệu cho biết điều gì?",
+      "solution": [
+        "**a)** Cỡ mẫu $n = 20$; giá trị đại diện các nhóm là $171;\\; 173;\\; 175;\\; 177$:",
+        "- **Khoảng biến thiên:** $R = 178 - 170 = 8\\text{ (cm)}$.",
+        "- **Khoảng tứ phân vị:**",
+        "  + $\\dfrac{n}{4} = 5 \\in [172; 174)$: $Q_1 = 172 + \\dfrac{5 - 3}{10} \\cdot 2 = 172{,}4\\text{ (cm)}$.",
+        "  + $\\dfrac{3n}{4} = 15 \\in [174; 176)$: $Q_3 = 174 + \\dfrac{15 - 13}{6} \\cdot 2 \\approx 174{,}67\\text{ (cm)}$.",
+        "  + $\\Delta_Q = Q_3 - Q_1 \\approx 2{,}27\\text{ (cm)}$.",
+        "- **Phương sai và độ lệch chuẩn:**",
+        "  + Số trung bình: $\\bar{x} = 173{,}5\\text{ (cm)}$.",
+        "  + Phương sai: $s^2 = 2{,}35$; độ lệch chuẩn: $s = \\sqrt{2{,}35} \\approx 1{,}53\\text{ (cm)}$.",
+        "**b)** Độ phân tán cho biết mức độ đồng đều (hoặc chênh lệch) về thành tích nhảy cao giữa các vận động viên trong giải đấu; ở đây độ lệch chuẩn $s \\approx 1{,}53\\text{ cm}$ nhỏ cho thấy trình độ các vận động viên khá đồng đều."
+      ]
+    },
+    {
+      "slug": "bai-3-17-trang-86-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.17 trang 86",
+      "sectionTitle": "B. Tự luận",
+      "page": 86,
+      "excerpt": "An và Bình đo hiệu điện thế bằng hai vôn kế (10 lần đo). Tính độ lệch chuẩn và kết luận vôn kế nào ổn định hơn.",
+      "prompt": "Trong bài thực hành đo hiệu điện thế (Vôn) của mạch điện, An và Bình đo mỗi bạn $10$ lần trên các nhóm $[3{,}85; 3{,}90), [3{,}90; 3{,}95), [3{,}95; 4{,}00), [4{,}00; 4{,}05)$ với tần số của An là $1; 6; 2; 1$ và của Bình là $1; 3; 4; 2$.\nTính độ lệch chuẩn của các mẫu số liệu ghép nhóm cho kết quả đo của An và Bình. Từ đó kết luận xem vôn kế của bạn nào cho kết quả đo ổn định hơn.",
+      "solution": [
+        "Giá trị đại diện của $4$ nhóm là $3{,}875;\\; 3{,}925;\\; 3{,}975;\\; 4{,}025$ ($n = 10$).",
+        "- **Vôn kế của An:**",
+        "  + Số trung bình: $\\bar{x}_A = 3{,}94\\text{ (V)}$.",
+        "  + Phương sai: $s_A^2 = 0{,}001525$; độ lệch chuẩn: $s_A \\approx 0{,}039\\text{ (V)}$.",
+        "- **Vôn kế của Bình:**",
+        "  + Số trung bình: $\\bar{x}_B = 3{,}96\\text{ (V)}$.",
+        "  + Phương sai: $s_B^2 = 0{,}002025$; độ lệch chuẩn: $s_B = 0{,}045\\text{ (V)}$.",
+        "**Kết luận:** Vì $s_A \\approx 0{,}039 < s_B = 0{,}045$ nên vôn kế của **bạn An** cho kết quả đo ổn định hơn."
+      ]
+    }
+  ]
+}

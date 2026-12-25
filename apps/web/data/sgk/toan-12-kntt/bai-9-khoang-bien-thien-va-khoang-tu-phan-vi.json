@@ -1,0 +1,112 @@
+{
+  "bookSlug": "toan-12-kntt",
+  "lessonSlug": "bai-9-khoang-bien-thien-va-khoang-tu-phan-vi",
+  "chapterId": "chuong-3",
+  "volume": 1,
+  "title": "Bài 9: Khoảng biến thiên và khoảng tứ phân vị",
+  "seoTitle": "Giải Bài 9: Khoảng biến thiên và khoảng tứ phân vị - Toán 12 Tập 1 Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm về khoảng biến thiên, khoảng tứ phân vị của mẫu số liệu ghép nhóm và lời giải chi tiết đầy đủ 3/3 bài tập Bài 9 (3.1 – 3.3) trang 78, 79 SGK Toán 12 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-25",
+  "theory": {
+    "slug": "ly-thuyet-bai-9-khoang-bien-thien-va-khoang-tu-phan-vi",
+    "title": "Lý thuyết Bài 9: Khoảng biến thiên và khoảng tứ phân vị",
+    "summary": "Nắm vững công thức tính khoảng biến thiên, tứ phân vị thứ nhất Q1, tứ phân vị thứ ba Q3, khoảng tứ phân vị Delta_Q và ý nghĩa khi so sánh độ phân tán của mẫu số liệu ghép nhóm.",
+    "blocks": [
+      {
+        "heading": "1. Khoảng biến thiên của mẫu số liệu ghép nhóm",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "Khoảng biến thiên $R$ của mẫu số liệu ghép nhóm là hiệu giữa đầu mút phải của nhóm cuối cùng (có tần số dương) và đầu mút trái của nhóm đầu tiên (có tần số dương): $R = u_{k+1} - u_1$.",
+          "Khoảng biến thiên đo mức độ phân tán của toàn bộ mẫu số liệu nhưng dễ bị ảnh hưởng bởi các **giá trị ngoại lệ**."
+        ],
+        "diagramId": "t12-c3-b9-theory"
+      },
+      {
+        "heading": "2. Khoảng tứ phân vị của mẫu số liệu ghép nhóm",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "Tứ phân vị thứ nhất $Q_1$ (nhóm chứa $Q_1$ là $[u_p; u_{p+1})$): $Q_1 = u_p + \\dfrac{\\dfrac{n}{4} - C}{n_p} \\cdot (u_{p+1} - u_p)$.",
+          "Tứ phân vị thứ ba $Q_3$ (nhóm chứa $Q_3$ là $[u_q; u_{q+1})$): $Q_3 = u_q + \\dfrac{\\dfrac{3n}{4} - C'}{n_q} \\cdot (u_{q+1} - u_q)$.",
+          "**Khoảng tứ phân vị:** $\\Delta_Q = Q_3 - Q_1$. Đo mức độ phân tán của $50\\%$ số liệu chính giữa và **không bị ảnh hưởng bởi giá trị ngoại lệ**."
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-3-1-trang-78-79-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.1 trang 78, 79",
+      "sectionTitle": "Bài tập",
+      "page": 79,
+      "excerpt": "Dãy số liệu tốc độ 20 xe ô tô đi qua trạm kiểm tra. Ghép nhóm từ [40; 50), tính khoảng biến thiên và khoảng tứ phân vị.",
+      "prompt": "Người ta đo tốc độ của $20$ xe ô tô (đơn vị: km/h) khi đi qua một trạm kiểm tra tốc độ và thu được dãy số liệu: $42; 47; 50; 55; 55; 57; 59; 60; 61; 63; 63; 67; 67; 68; 73; 75; 78; 79; 79; 101$.\na) Hãy ghép nhóm dãy số liệu trên thành các nhóm có độ dài bằng nhau với nhóm đầu tiên là $[40; 50)$.\nb) Tính khoảng biến thiên, khoảng tứ phân vị của mẫu số liệu gốc và mẫu số liệu ghép nhóm thu được ở câu a. Giá trị nào là giá trị chính xác? Giá trị nào là giá trị xấp xỉ?",
+      "solution": [
+        "**a) Bảng tần số ghép nhóm (độ dài mỗi nhóm bằng $10$):**",
+        "- $[40; 50)$: $2$ xe ($42, 47$);",
+        "- $[50; 60)$: $5$ xe ($50, 55, 55, 57, 59$);",
+        "- $[60; 70)$: $7$ xe ($60, 61, 63, 63, 67, 67, 68$);",
+        "- $[70; 80)$: $5$ xe ($73, 75, 78, 79, 79$);",
+        "- $[80; 90)$: $0$ xe; $\\; [90; 100)$: $0$ xe;",
+        "- $[100; 110)$: $1$ xe ($101$).",
+        "**b) Tính khoảng biến thiên và khoảng tứ phân vị:**",
+        "- **Mẫu số liệu gốc ($n = 20$):**",
+        "  + Khoảng biến thiên: $R = 101 - 42 = 59$.",
+        "  + $Q_1 = \\dfrac{x_5 + x_6}{2} = \\dfrac{55 + 57}{2} = 56$; $\\; Q_3 = \\dfrac{x_{15} + x_{16}}{2} = \\dfrac{73 + 75}{2} = 74$.",
+        "  + Khoảng tứ phân vị: $\\Delta_Q = Q_3 - Q_1 = 74 - 56 = 18$.",
+        "- **Mẫu số liệu ghép nhóm ($n = 20$):**",
+        "  + Khoảng biến thiên: $R' = 110 - 40 = 70$.",
+        "  + Nhóm chứa $Q_1$ ($\\dfrac{n}{4} = 5$) là $[50; 60)$: $Q'_1 = 50 + \\dfrac{5 - 2}{5} \\cdot 10 = 56$.",
+        "  + Nhóm chứa $Q_3$ ($\\dfrac{3n}{4} = 15$) là $[70; 80)$: $Q'_3 = 70 + \\dfrac{15 - 14}{5} \\cdot 10 = 72$.",
+        "  + Khoảng tứ phân vị: $\\Delta'_Q = 72 - 56 = 16$.",
+        "- **Kết luận:** Các giá trị tính từ mẫu số liệu gốc ($R = 59$, $\\Delta_Q = 18$) là **giá trị chính xác**; các giá trị tính từ mẫu số liệu ghép nhóm ($R' = 70$, $\\Delta'_Q = 16$) là **giá trị xấp xỉ**."
+      ]
+    },
+    {
+      "slug": "bai-3-2-trang-79-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.2 trang 79",
+      "sectionTitle": "Bài tập",
+      "page": 79,
+      "excerpt": "Thu nhập theo tháng của người lao động ở hai nhà máy A và B. Tính mức thu nhập trung bình và so sánh mức biến động bằng khoảng tứ phân vị.",
+      "prompt": "Thu nhập theo tháng của người lao động ở hai nhà máy A và B (đơn vị: triệu đồng) được cho bởi bảng ghép nhóm các lớp $[5; 8), [8; 11), [11; 14), [14; 17), [17; 20)$ với tần số nhà máy A là $20; 35; 45; 35; 20$ và nhà máy B là $17; 23; 30; 23; 17$.\nTính mức thu nhập trung bình của người lao động ở hai nhà máy trên. Dựa vào khoảng tứ phân vị, hãy xác định xem mức thu nhập của người lao động ở nhà máy nào biến động nhiều hơn.",
+      "solution": [
+        "Giá trị đại diện của $5$ nhóm lần lượt là: $6{,}5;\\; 9{,}5;\\; 12{,}5;\\; 15{,}5;\\; 18{,}5$.",
+        "**1. Nhà máy A ($n_A = 155$):**",
+        "- Thu nhập trung bình (bảng đối xứng quanh $12{,}5$): $\\bar{x}_A = 12{,}5$ (triệu đồng).",
+        "- $\\dfrac{n_A}{4} = 38{,}75 \\in [8; 11)$: $Q_{1A} = 8 + \\dfrac{38{,}75 - 20}{35} \\cdot 3 \\approx 9{,}61$.",
+        "- $\\dfrac{3n_A}{4} = 116{,}25 \\in [14; 17)$: $Q_{3A} = 14 + \\dfrac{116{,}25 - 100}{35} \\cdot 3 \\approx 15{,}39$.",
+        "- Khoảng tứ phân vị: $\\Delta_{QA} = Q_{3A} - Q_{1A} \\approx 15{,}39 - 9{,}61 = 5{,}79$ (triệu đồng).",
+        "**2. Nhà máy B ($n_B = 110$):**",
+        "- Thu nhập trung bình (bảng đối xứng quanh $12{,}5$): $\\bar{x}_B = 12{,}5$ (triệu đồng).",
+        "- $\\dfrac{n_B}{4} = 27{,}5 \\in [8; 11)$: $Q_{1B} = 8 + \\dfrac{27{,}5 - 17}{23} \\cdot 3 \\approx 9{,}37$.",
+        "- $\\dfrac{3n_B}{4} = 82{,}5 \\in [14; 17)$: $Q_{3B} = 14 + \\dfrac{82{,}5 - 70}{23} \\cdot 3 \\approx 15{,}63$.",
+        "- Khoảng tứ phân vị: $\\Delta_{QB} = Q_{3B} - Q_{1B} \\approx 15{,}63 - 9{,}37 = 6{,}26$ (triệu đồng).",
+        "**Kết luận:** Hai nhà máy có mức thu nhập trung bình bằng nhau ($12{,}5$ triệu đồng/tháng), nhưng vì $\\Delta_{QB} \\approx 6{,}26 > \\Delta_{QA} \\approx 5{,}79$ nên mức thu nhập của người lao động ở **nhà máy B** biến động nhiều hơn."
+      ]
+    },
+    {
+      "slug": "bai-3-3-trang-79-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.3 trang 79",
+      "sectionTitle": "Bài tập",
+      "page": 79,
+      "excerpt": "Chiều cao học sinh lớp 12A và 12B. Tìm khoảng biến thiên, khoảng tứ phân vị và giải thích nên dùng chỉ số nào để so sánh.",
+      "prompt": "Bảng chiều cao (cm) của học sinh hai lớp 12A và 12B trên các nhóm $[145; 150), [150; 155), [155; 160), [160; 165), [165; 170), [170; 175)$ có tần số lớp 12A là $1; 0; 15; 12; 10; 5$ và lớp 12B là $0; 0; 17; 10; 9; 6$.\na) Tìm khoảng biến thiên, khoảng tứ phân vị cho các mẫu số liệu ghép nhóm về chiều cao của học sinh hai lớp 12A và 12B.\nb) Để so sánh độ phân tán về chiều cao của học sinh hai lớp này ta nên dùng khoảng biến thiên hay khoảng tứ phân vị? Vì sao?",
+      "solution": [
+        "**a) Tính khoảng biến thiên và khoảng tứ phân vị:**",
+        "- **Lớp 12A ($n = 43$):**",
+        "  + Khoảng biến thiên: $R_A = 175 - 145 = 30\\text{ (cm)}$.",
+        "  + $\\dfrac{43}{4} = 10{,}75 \\in [155; 160)$: $Q_{1A} = 155 + \\dfrac{10{,}75 - 1}{15} \\cdot 5 = 158{,}25\\text{ (cm)}$.",
+        "  + $\\dfrac{3 \\cdot 43}{4} = 32{,}25 \\in [165; 170)$: $Q_{3A} = 165 + \\dfrac{32{,}25 - 28}{10} \\cdot 5 = 167{,}125\\text{ (cm)}$.",
+        "  + Khoảng tứ phân vị: $\\Delta_{QA} = 167{,}125 - 158{,}25 = 8{,}875\\text{ (cm)}$.",
+        "- **Lớp 12B ($n = 42$):**",
+        "  + Nhóm đầu tiên có tần số dương là $[155; 160)$ nên khoảng biến thiên: $R_B = 175 - 155 = 20\\text{ (cm)}$.",
+        "  + $\\dfrac{42}{4} = 10{,}5 \\in [155; 160)$: $Q_{1B} = 155 + \\dfrac{10{,}5 - 0}{17} \\cdot 5 \\approx 158{,}09\\text{ (cm)}$.",
+        "  + $\\dfrac{3 \\cdot 42}{4} = 31{,}5 \\in [165; 170)$: $Q_{3B} = 165 + \\dfrac{31{,}5 - 27}{9} \\cdot 5 = 167{,}5\\text{ (cm)}$.",
+        "  + Khoảng tứ phân vị: $\\Delta_{QB} = 167{,}5 - 158{,}09 = 9{,}41\\text{ (cm)}$.",
+        "**b)** Ta nên dùng **khoảng tứ phân vị** để so sánh độ phân tán về chiều cao của hai lớp, vì lớp 12A có $1$ học sinh cao trong nhóm $[145; 150)$ (tách biệt hẳn so với các nhóm còn lại — là giá trị ngoại lệ) làm cho khoảng biến thiên $R_A = 30$ tăng vọt không phản ánh đúng độ phân tán chung của cả lớp."
+      ]
+    }
+  ]
+}

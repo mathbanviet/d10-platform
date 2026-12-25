@@ -1,0 +1,124 @@
+{
+  "bookSlug": "toan-12-kntt",
+  "lessonSlug": "bai-10-phuong-sai-va-do-lech-chuan",
+  "chapterId": "chuong-3",
+  "volume": 1,
+  "title": "Bài 10: Phương sai và độ lệch chuẩn",
+  "seoTitle": "Giải Bài 10: Phương sai và độ lệch chuẩn - Toán 12 Tập 1 Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm về phương sai, độ lệch chuẩn của mẫu số liệu ghép nhóm và lời giải chi tiết đầy đủ 5/5 bài tập Bài 10 (3.4 – 3.8) trang 84 SGK Toán 12 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-25",
+  "theory": {
+    "slug": "ly-thuyet-bai-10-phuong-sai-va-do-lech-chuan",
+    "title": "Lý thuyết Bài 10: Phương sai và độ lệch chuẩn",
+    "summary": "Nắm vững công thức tính phương sai s^2, độ lệch chuẩn s của mẫu số liệu ghép nhóm và ý nghĩa đánh giá mức độ ổn định, rủi ro trong thực tiễn.",
+    "blocks": [
+      {
+        "heading": "1. Phương sai và độ lệch chuẩn của mẫu số liệu ghép nhóm",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "Cho mẫu số liệu ghép nhóm có $k$ nhóm với giá trị đại diện $c_1, c_2, \\dots, c_k$, tần số $m_1, m_2, \\dots, m_k$ ($n = m_1 + \\dots + m_k$) và số trung bình $\\bar{x} = \\dfrac{1}{n}\\sum_{i=1}^k m_i c_i$:",
+          "- **Phương sai:** $s^2 = \\dfrac{1}{n}\\sum_{i=1}^k m_i (c_i - \\bar{x})^2 = \\dfrac{1}{n}\\sum_{i=1}^k m_i c_i^2 - \\bar{x}^2$.",
+          "- **Độ lệch chuẩn:** $s = \\sqrt{s^2}$ (có cùng đơn vị đo với mẫu số liệu)."
+        ],
+        "diagramId": "t12-c3-b10-theory"
+      },
+      {
+        "heading": "2. Ý nghĩa của phương sai và độ lệch chuẩn",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "Phương sai và độ lệch chuẩn đo mức độ phân tán của số liệu xung quanh số trung bình.",
+          "Khi hai mẫu số liệu có **cùng đơn vị đo và quy mô (số trung bình) tương đương nhau**, mẫu nào có phương sai (hoặc độ lệch chuẩn) **nhỏ hơn** thì ít phân tán hơn (ổn định hơn)."
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-3-4-trang-84-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.4 trang 84",
+      "sectionTitle": "Bài tập",
+      "page": 84,
+      "excerpt": "Kiểm tra khối lượng 30 bao xi măng. Hoàn thiện bảng ghép nhóm, tính phương sai và độ lệch chuẩn của mẫu gốc và mẫu ghép nhóm.",
+      "prompt": "Kiểm tra khối lượng của $30$ bao xi măng (đơn vị: kg) được chọn ngẫu nhiên trước khi xuất xưởng cho kết quả: $49{,}5; 51{,}1; 50{,}8; 50{,}2; 48{,}7; 49{,}6; 51{,}3; 51{,}4; 50{,}1; 50{,}5; 48{,}9; 49{,}3; 50{,}7; 48{,}8; 49{,}8; 48{,}8; 51{,}2; 50{,}4; 50{,}0; 51{,}2; 51{,}4; 48{,}7; 51{,}2; 50{,}6; 50{,}9; 49{,}2; 50{,}7; 51{,}1; 48{,}6; 49{,}6$.\na) Thay mỗi dấu \"?\" bằng số thích hợp để hoàn thiện bảng tần số ghép nhóm theo các nhóm $[48{,}5; 49)$, $[49; 49{,}5)$, $[49{,}5; 50)$, $[50; 50{,}5)$, $[50{,}5; 51)$, $[51; 51{,}5)$.\nb) Tính phương sai và độ lệch chuẩn của mẫu số liệu gốc và mẫu số liệu ghép nhóm. Giá trị nào là giá trị chính xác? Giá trị nào là giá trị xấp xỉ?",
+      "solution": [
+        "**a) Số bao xi măng trong từng nhóm ($n = 30$):**",
+        "- $[48{,}5; 49)$: **$6$**; $\\; [49; 49{,}5)$: **$2$**; $\\; [49{,}5; 50)$: **$4$**;",
+        "- $[50; 50{,}5)$: **$4$**; $\\; [50{,}5; 51)$: **$6$**; $\\; [51; 51{,}5)$: **$8$**.",
+        "**b) Tính phương sai và độ lệch chuẩn:**",
+        "- **Mẫu số liệu gốc ($n = 30$):**",
+        "  + Số trung bình: $\\bar{x} \\approx 50{,}1433\\text{ (kg)}$.",
+        "  + Phương sai: $s^2 \\approx 0{,}8718$; độ lệch chuẩn: $s \\approx 0{,}9337\\text{ (kg)}$.",
+        "- **Mẫu số liệu ghép nhóm ($n = 30$, giá trị đại diện $48{,}75; 49{,}25; 49{,}75; 50{,}25; 50{,}75; 51{,}25$):**",
+        "  + Số trung bình: $\\bar{x}' \\approx 50{,}1833\\text{ (kg)}$.",
+        "  + Phương sai: $s'^2 \\approx 0{,}8622$; độ lệch chuẩn: $s' \\approx 0{,}9286\\text{ (kg)}$.",
+        "- **Kết luận:** Giá trị tính từ mẫu gốc ($s^2 \\approx 0{,}8718;\\; s \\approx 0{,}9337$) là **giá trị chính xác**; giá trị tính từ mẫu ghép nhóm ($s'^2 \\approx 0{,}8622;\\; s' \\approx 0{,}9286$) là **giá trị xấp xỉ**."
+      ]
+    },
+    {
+      "slug": "bai-3-5-trang-84-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.5 trang 84",
+      "sectionTitle": "Bài tập",
+      "page": 84,
+      "excerpt": "Tuổi thọ linh kiện điện tử của hai phân xưởng 1 và 2. Tính phương sai, độ lệch chuẩn và nhận xét độ phân tán.",
+      "prompt": "Tuổi thọ (năm) của một số linh kiện điện tử được sản xuất bởi hai phân xưởng trên các nhóm $[1{,}5; 2), [2; 2{,}5), [2{,}5; 3), [3; 3{,}5), [3{,}5; 4)$ có tần số phân xưởng 1 là $4; 9; 13; 8; 6$ và phân xưởng 2 là $2; 8; 20; 7; 3$.\nTính phương sai và độ lệch chuẩn của mỗi mẫu số liệu ghép nhóm và nhận xét về độ phân tán của tuổi thọ các linh kiện điện tử được sản xuất bởi mỗi phân xưởng.",
+      "solution": [
+        "Giá trị đại diện của $5$ nhóm là: $1{,}75;\\; 2{,}25;\\; 2{,}75;\\; 3{,}25;\\; 3{,}75$ (cả hai phân xưởng đều có $n = 40$).",
+        "- **Phân xưởng 1:**",
+        "  + Trung bình: $\\bar{x}_1 = 2{,}7875$ (năm).",
+        "  + Phương sai: $s_1^2 \\approx 0{,}3548$; độ lệch chuẩn: $s_1 \\approx 0{,}5957$ (năm).",
+        "- **Phân xưởng 2:**",
+        "  + Trung bình: $\\bar{x}_2 = 2{,}7625$ (năm).",
+        "  + Phương sai: $s_2^2 \\approx 0{,}2186$; độ lệch chuẩn: $s_2 \\approx 0{,}4675$ (năm).",
+        "- **Nhận xét:** Vì $s_2 \\approx 0{,}4675 < s_1 \\approx 0{,}5957$ nên tuổi thọ các linh kiện điện tử do **phân xưởng 2** sản xuất có độ phân tán nhỏ hơn (đồng đều, ổn định hơn) so với phân xưởng 1."
+      ]
+    },
+    {
+      "slug": "bai-3-6-trang-84-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.6 trang 84",
+      "sectionTitle": "Bài tập",
+      "page": 84,
+      "excerpt": "Nhóm 20 học sinh đo đường kính một nhân tế bào. Tính số trung bình, độ lệch chuẩn và nêu thông tin thu được.",
+      "prompt": "Một nhóm $20$ học sinh dùng một thiết bị đo đường kính của một nhân tế bào (đơn vị: $\\mu\\text{m}$) cho kết quả trên các nhóm $[4{,}5; 5), [5; 5{,}5), [5{,}5; 6), [6; 6{,}5)$ với tần số lần lượt là $3; 8; 7; 2$.\na) Tính số trung bình và độ lệch chuẩn của mẫu số liệu ghép nhóm trên.\nb) Số trung bình và độ lệch chuẩn cho biết thông tin gì?",
+      "solution": [
+        "**a)** Giá trị đại diện của $4$ nhóm là $4{,}75;\\; 5{,}25;\\; 5{,}75;\\; 6{,}25$ ($n = 20$):",
+        "- Số trung bình: $\\bar{x} = \\dfrac{3 \\cdot 4{,}75 + 8 \\cdot 5{,}25 + 7 \\cdot 5{,}75 + 2 \\cdot 6{,}25}{20} = 5{,}45\\text{ (}\\mu\\text{m)}$.",
+        "- Phương sai: $s^2 = 0{,}185$.",
+        "- Độ lệch chuẩn: $s = \\sqrt{0{,}185} \\approx 0{,}43\\text{ (}\\mu\\text{m)}$.",
+        "**b) Ý nghĩa:** Số trung bình $\\bar{x} = 5{,}45\\,\\mu\\text{m}$ cho biết giá trị ước lượng đường kính của nhân tế bào là khoảng $5{,}45\\,\\mu\\text{m}$; độ lệch chuẩn $s \\approx 0{,}43\\,\\mu\\text{m}$ phản ánh sai số (mức độ dao động) giữa các lần đo của nhóm học sinh quanh giá trị trung bình."
+      ]
+    },
+    {
+      "slug": "bai-3-7-trang-84-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.7 trang 84",
+      "sectionTitle": "Bài tập",
+      "page": 84,
+      "excerpt": "Thời gian chạy tập luyện cự li 100 m của hai vận động viên A và B. Dựa trên độ lệch chuẩn, xác định ai ổn định hơn.",
+      "prompt": "Thời gian chạy tập luyện cự li $100$ mét (giây) của hai vận động viên A và B trên các nhóm $[10; 10{,}3), [10{,}3; 10{,}6), [10{,}6; 10{,}9), [10{,}9; 11{,}2)$ có tần số của A là $2; 10; 5; 3$ và của B là $3; 7; 9; 6$.\nDựa trên độ lệch chuẩn của các mẫu số liệu ghép nhóm, hãy cho biết vận động viên nào có thành tích luyện tập ổn định hơn.",
+      "solution": [
+        "Giá trị đại diện của $4$ nhóm là $10{,}15;\\; 10{,}45;\\; 10{,}75;\\; 11{,}05$.",
+        "- **Vận động viên A ($n_A = 20$):**",
+        "  + $\\bar{x}_A = 10{,}585$ (giây); $\\; s_A^2 \\approx 0{,}0673$; $\\; s_A \\approx 0{,}259$ (giây).",
+        "- **Vận động viên B ($n_B = 25$):**",
+        "  + $\\bar{x}_B = 10{,}666$ (giây); $\\; s_B^2 \\approx 0{,}0829$; $\\; s_B \\approx 0{,}288$ (giây).",
+        "**Kết luận:** Vì $s_A \\approx 0{,}259 < s_B \\approx 0{,}288$ nên **vận động viên A** có thành tích luyện tập ổn định hơn."
+      ]
+    },
+    {
+      "slug": "bai-3-8-trang-84-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.8 trang 84",
+      "sectionTitle": "Bài tập",
+      "page": 84,
+      "excerpt": "Có nên dùng phương sai (hoặc độ lệch chuẩn) để so sánh độ phân tán trong trường hợp điểm thi hai trường và doanh thu cửa hàng – siêu thị không?",
+      "prompt": "Có nên dùng phương sai (hoặc độ lệch chuẩn) để so sánh độ phân tán của hai mẫu số liệu ghép nhóm trong mỗi trường hợp sau không? Tại sao?\na) Các mẫu số liệu ghép nhóm về điểm thi tốt nghiệp môn Toán của học sinh hai trường trung học phổ thông có chất lượng tương đương.\nb) Các mẫu số liệu ghép nhóm về doanh thu của $100$ cửa hàng bán lẻ và doanh thu của $100$ siêu thị.",
+      "solution": [
+        "**a) Nên dùng:** Vì điểm thi tốt nghiệp môn Toán của hai trường có cùng đơn vị đo (điểm), cùng thang đo ($0$ đến $10$) và hai trường có chất lượng tương đương (số trung bình xấp xỉ nhau) nên phương sai hoặc độ lệch chuẩn phản ánh chính xác mức độ đồng đều của hai trường.",
+        "**b) Không nên dùng:** Vì quy mô doanh thu trung bình của siêu thị lớn hơn rất nhiều lần so với cửa hàng bán lẻ nên việc so sánh trực tiếp độ lệch chuẩn sẽ không hợp lí (độ lệch chuẩn của siêu thị gần như chắc chắn lớn hơn rất nhiều chỉ do quy mô doanh thu lớn hơn)."
+      ]
+    }
+  ]
+}
