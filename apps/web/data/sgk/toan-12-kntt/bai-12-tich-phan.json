@@ -1,0 +1,138 @@
+{
+  "bookSlug": "toan-12-kntt",
+  "lessonSlug": "bai-12-tich-phan",
+  "chapterId": "chuong-4",
+  "volume": 2,
+  "title": "Bài 12: Tích phân",
+  "seoTitle": "Giải Bài 12: Tích phân - Toán 12 Tập 2 Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm về khái niệm, ý nghĩa hình học, tính chất của tích phân và lời giải chi tiết đầy đủ 6/6 bài tập Bài 12 (4.8 – 4.13) trang 18 SGK Toán 12 Tập 2 Kết nối tri thức.",
+  "updatedAt": "2026-12-25",
+  "theory": {
+    "slug": "ly-thuyet-bai-12-tich-phan",
+    "title": "Lý thuyết Bài 12: Tích phân",
+    "summary": "Nắm vững định nghĩa tích phân theo công thức Newton–Leibniz, ý nghĩa hình học (diện tích hình thang cong), các tính chất cơ bản và ứng dụng tính quãng đường, độ dịch chuyển, giá trị trung bình.",
+    "blocks": [
+      {
+        "heading": "1. Khái niệm và ý nghĩa hình học của tích phân",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "Cho $f(x)$ liên tục trên $[a; b]$ và $F(x)$ là một nguyên hàm của $f(x)$ trên $[a; b]$. Hiệu $F(b) - F(a)$ gọi là **tích phân từ $a$ đến $b$** của $f(x)$:",
+          "$$\\int_a^b f(x)\\,dx = \\left.F(x)\\right|_a^b = F(b) - F(a).$$",
+          "**Ý nghĩa hình học:** Nếu $f(x)$ liên tục và không âm trên $[a; b]$ thì $\\int_a^b f(x)\\,dx$ bằng diện tích $S$ của hình thang cong giới hạn bởi đồ thị $y = f(x)$, trục $Ox$ và hai đường thẳng $x = a$, $x = b$."
+        ],
+        "diagramId": "t12-c4-b12-theory"
+      },
+      {
+        "heading": "2. Tính chất cơ bản của tích phân",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "$\\int_a^b k f(x)\\,dx = k\\int_a^b f(x)\\,dx$ ($k \\in \\mathbb{R}$).",
+          "$\\int_a^b [f(x) \\pm g(x)]\\,dx = \\int_a^b f(x)\\,dx \\pm \\int_a^b g(x)\\,dx$.",
+          "$\\int_a^b f(x)\\,dx = \\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx$ ($c \\in [a; b]$).",
+          "**Giá trị trung bình** của hàm số $f(x)$ trên đoạn $[a; b]$ là $\\dfrac{1}{b - a}\\int_a^b f(x)\\,dx$."
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-4-8-trang-18-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.8 trang 18",
+      "sectionTitle": "Bài tập",
+      "page": 18,
+      "excerpt": "Sử dụng ý nghĩa hình học của tích phân, tính tích phân của (2x + 1) từ 1 đến 2 và căn(9 - x^2) từ -3 đến 3.",
+      "prompt": "Sử dụng ý nghĩa hình học của tích phân, tính:\na) $\\int_1^2 (2x + 1)\\,dx$;\nb) $\\int_{-3}^3 \\sqrt{9 - x^2}\\,dx$.",
+      "solution": [
+        "**a)** Trên đoạn $[1; 2]$, hàm số $y = 2x + 1$ liên tục và dương. Tích phân $\\int_1^2 (2x + 1)\\,dx$ bằng diện tích hình thang vuông giới hạn bởi đường thẳng $y = 2x + 1$, trục $Ox$, $x = 1$ và $x = 2$.",
+        "Hình thang vuông có hai đáy là $y(1) = 3$, $y(2) = 5$ và chiều cao $h = 2 - 1 = 1$, nên:",
+        "$$\\int_1^2 (2x + 1)\\,dx = \\dfrac{(3 + 5) \\cdot 1}{2} = 4.$$",
+        "**b)** Đồ thị hàm số $y = \\sqrt{9 - x^2}$ trên $[-3; 3]$ là nửa trên của đường tròn tâm $O(0; 0)$, bán kính $R = 3$.",
+        "Vậy tích phân bằng diện tích nửa hình tròn bán kính $R = 3$:",
+        "$$\\int_{-3}^3 \\sqrt{9 - x^2}\\,dx = \\dfrac{1}{2}\\pi R^2 = \\dfrac{9\\pi}{2}.$$"
+      ]
+    },
+    {
+      "slug": "bai-4-9-trang-18-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.9 trang 18",
+      "sectionTitle": "Bài tập",
+      "page": 18,
+      "excerpt": "Cho tích phân từ 0 đến 3 của f(x) bằng 5 và của g(x) bằng 2. Tính các tổ hợp tuyến tính tích phân.",
+      "prompt": "Cho $\\int_0^3 f(x)\\,dx = 5$ và $\\int_0^3 g(x)\\,dx = 2$. Tính:\na) $\\int_0^3 [f(x) + g(x)]\\,dx$;\nb) $\\int_0^3 [f(x) - g(x)]\\,dx$;\nc) $\\int_0^3 3f(x)\\,dx$;\nd) $\\int_0^3 [2f(x) - 3g(x)]\\,dx$.",
+      "solution": [
+        "Áp dụng các tính chất tuyến tính của tích phân:",
+        "- **a)** $\\int_0^3 [f(x) + g(x)]\\,dx = 5 + 2 = 7$.",
+        "- **b)** $\\int_0^3 [f(x) - g(x)]\\,dx = 5 - 2 = 3$.",
+        "- **c)** $\\int_0^3 3f(x)\\,dx = 3 \\cdot 5 = 15$.",
+        "- **d)** $\\int_0^3 [2f(x) - 3g(x)]\\,dx = 2 \\cdot 5 - 3 \\cdot 2 = 4$."
+      ]
+    },
+    {
+      "slug": "bai-4-10-trang-18-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.10 trang 18",
+      "sectionTitle": "Bài tập",
+      "page": 18,
+      "excerpt": "Tính bốn tích phân hàm đa thức, lượng giác, hàm mũ và hàm chứa dấu giá trị tuyệt đối.",
+      "prompt": "Tính:\na) $\\int_0^3 (3x - 1)^2\\,dx$;\nb) $\\int_0^{\\frac{\\pi}{2}} (1 + \\sin x)\\,dx$;\nc) $\\int_0^1 (e^{2x} + 3x^2)\\,dx$;\nd) $\\int_{-1}^2 |2x + 1|\\,dx$.",
+      "solution": [
+        "**a)** $\\int_0^3 (9x^2 - 6x + 1)\\,dx = \\left.(3x^3 - 3x^2 + x)\\right|_0^3 = 81 - 27 + 3 = 57$.",
+        "**b)** $\\int_0^{\\frac{\\pi}{2}} (1 + \\sin x)\\,dx = \\left.(x - \\cos x)\\right|_0^{\\frac{\\pi}{2}} = \\left(\\dfrac{\\pi}{2} - 0\\right) - (0 - 1) = \\dfrac{\\pi}{2} + 1$.",
+        "**c)** $\\int_0^1 (e^{2x} + 3x^2)\\,dx = \\left.\\left(\\dfrac{1}{2}e^{2x} + x^3\\right)\\right|_0^1 = \\left(\\dfrac{1}{2}e^2 + 1\\right) - \\dfrac{1}{2} = \\dfrac{e^2 + 1}{2}$.",
+        "**d)** Vì $2x + 1 = 0 \\Leftrightarrow x = -\\dfrac{1}{2} \\in [-1; 2]$, ta tách cận tích phân:",
+        "$$\\int_{-1}^2 |2x + 1|\\,dx = \\int_{-1}^{-\\frac{1}{2}} (-2x - 1)\\,dx + \\int_{-\\frac{1}{2}}^2 (2x + 1)\\,dx$$",
+        "$$= \\left.(-x^2 - x)\\right|_{-1}^{-\\frac{1}{2}} + \\left.(x^2 + x)\\right|_{-\\frac{1}{2}}^2 = \\dfrac{1}{4} + \\dfrac{25}{4} = \\dfrac{13}{2} = 6{,}5.$$"
+      ]
+    },
+    {
+      "slug": "bai-4-11-trang-18-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.11 trang 18",
+      "sectionTitle": "Bài tập",
+      "page": 18,
+      "excerpt": "Vật chuyển động với vận tốc v(t) = t^2 - t - 6 (m/s). Tính độ dịch chuyển và tổng quãng đường đi được trong 1 <= t <= 4.",
+      "prompt": "Một vật chuyển động dọc theo một đường thẳng sao cho vận tốc của nó tại thời điểm $t$ (giây) là $v(t) = t^2 - t - 6\\text{ (m/s)}$.\na) Tìm độ dịch chuyển của vật trong khoảng thời gian $1 \\le t \\le 4$, tức là tính $\\int_1^4 v(t)\\,dt$.\nb) Tìm tổng quãng đường vật đi được trong khoảng thời gian $1 \\le t \\le 4$, tức là tính $\\int_1^4 |v(t)|\\,dt$.",
+      "solution": [
+        "**a) Độ dịch chuyển của vật trong khoảng $1 \\le t \\le 4$:**",
+        "$$\\int_1^4 (t^2 - t - 6)\\,dt = \\left.\\left(\\dfrac{t^3}{3} - \\dfrac{t^2}{2} - 6t\\right)\\right|_1^4 = \\left(\\dfrac{64}{3} - 8 - 24\\right) - \\left(\\dfrac{1}{3} - \\dfrac{1}{2} - 6\\right) = -\\dfrac{32}{3} + \\dfrac{37}{6} = -\\dfrac{9}{2} = -4{,}5\\text{ (m)}.$$",
+        "**b) Tổng quãng đường vật đi được trong khoảng $1 \\le t \\le 4$:**",
+        "Ta có $v(t) = t^2 - t - 6 = (t - 3)(t + 2) = 0 \\Leftrightarrow t = 3$ (trên $[1; 4]$).",
+        "Trên $[1; 3]$ thì $v(t) \\le 0$; trên $[3; 4]$ thì $v(t) \\ge 0$. Do đó:",
+        "$$S = \\int_1^4 |v(t)|\\,dt = \\int_1^3 (-t^2 + t + 6)\\,dt + \\int_3^4 (t^2 - t - 6)\\,dt = \\dfrac{22}{3} + \\dfrac{17}{6} = \\dfrac{61}{6} \\approx 10{,}17\\text{ (m)}.$$"
+      ]
+    },
+    {
+      "slug": "bai-4-12-trang-18-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.12 trang 18",
+      "sectionTitle": "Bài tập",
+      "page": 18,
+      "excerpt": "Lợi nhuận biên P'(x) = -0,0005x + 12,2 (triệu đồng). Tìm sự thay đổi lợi nhuận khi doanh số tăng từ 100 lên 101 và lên 110.",
+      "prompt": "Giả sử lợi nhuận biên (tính bằng triệu đồng) của một sản phẩm được mô hình hoá bằng công thức $P'(x) = -0{,}0005x + 12{,}2$, ở đây $P(x)$ là lợi nhuận (tính bằng triệu đồng) khi bán được $x$ đơn vị sản phẩm.\na) Tìm sự thay đổi của lợi nhuận khi doanh số tăng từ $100$ lên $101$ đơn vị sản phẩm.\nb) Tìm sự thay đổi của lợi nhuận khi doanh số tăng từ $100$ lên $110$ đơn vị sản phẩm.",
+      "solution": [
+        "**a)** Sự thay đổi lợi nhuận khi doanh số tăng từ $100$ lên $101$ đơn vị sản phẩm là:",
+        "$$P(101) - P(100) = \\int_{100}^{101} (-0{,}0005x + 12{,}2)\\,dx = \\left.(-0{,}00025x^2 + 12{,}2x)\\right|_{100}^{101}$$",
+        "$$= -0{,}00025(101^2 - 100^2) + 12{,}2(101 - 100) = -0{,}05025 + 12{,}2 = 12{,}14975\\text{ (triệu đồng)}.$$",
+        "**b)** Sự thay đổi lợi nhuận khi doanh số tăng từ $100$ lên $110$ đơn vị sản phẩm là:",
+        "$$P(110) - P(100) = \\int_{100}^{110} (-0{,}0005x + 12{,}2)\\,dx = \\left.(-0{,}00025x^2 + 12{,}2x)\\right|_{100}^{110}$$",
+        "$$= -0{,}00025(110^2 - 100^2) + 12{,}2(110 - 100) = -0{,}525 + 122 = 121{,}475\\text{ (triệu đồng)}.$$"
+      ]
+    },
+    {
+      "slug": "bai-4-13-trang-18-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.13 trang 18",
+      "sectionTitle": "Bài tập",
+      "page": 18,
+      "excerpt": "Vận tốc dòng máu v = k(R^2 - r^2) trên 0 <= r <= R. Tìm vận tốc trung bình đối với r và so sánh với vận tốc lớn nhất.",
+      "prompt": "Giả sử vận tốc $v$ của dòng máu ở khoảng cách $r$ từ tâm của động mạch bán kính $R$ không đổi, có thể được mô hình hoá bởi công thức $v = k(R^2 - r^2)$, trong đó $k$ là một hằng số. Tìm vận tốc trung bình (đối với $r$) của động mạch trong khoảng $0 \\le r \\le R$. So sánh vận tốc trung bình với vận tốc lớn nhất.",
+      "solution": [
+        "Vận tốc trung bình của dòng máu đối với $r$ trên đoạn $[0; R]$ là:",
+        "$$v_{\\text{tb}} = \\dfrac{1}{R - 0} \\int_0^R k(R^2 - r^2)\\,dr = \\dfrac{k}{R} \\left.\\left(R^2 r - \\dfrac{r^3}{3}\\right)\\right|_0^R = \\dfrac{k}{R} \\cdot \\dfrac{2R^3}{3} = \\dfrac{2}{3}kR^2.$$",
+        "Vì $0 \\le r \\le R$ nên $R^2 - r^2 \\le R^2$, suy ra vận tốc lớn nhất (đạt tại tâm động mạch $r = 0$) là $v_{\\max} = kR^2$.",
+        "So sánh: $v_{\\text{tb}} = \\dfrac{2}{3} v_{\\max}$ (vận tốc trung bình bằng $\\dfrac{2}{3}$ vận tốc lớn nhất)."
+      ]
+    }
+  ]
+}

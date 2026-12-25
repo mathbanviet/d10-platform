@@ -8072,6 +8072,45 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t12-c4-b12-theory":
+      return (
+        <svg
+          viewBox="0 0 280 175"
+          className="w-full max-w-[265px] h-auto mx-auto"
+          role="img"
+          aria-label="Ý nghĩa hình học của tích phân: diện tích hình thang cong giới hạn bởi y = f(x) >= 0, trục Ox, x = a và x = b"
+        >
+          <line x1="20" y1="142" x2="262" y2="142" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="265,142 258,138.5 258,145.5" fill="#334155" />
+          <line x1="48" y1="162" x2="48" y2="16" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="48,13 44.5,20 51.5,20" fill="#334155" />
+          <text x="256" y="156" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="36" y="23" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+          <text x="36" y="155" fontSize="11" fontStyle="italic" fontWeight="700" fill="#334155">O</text>
+
+          {/* Miền hình thang cong tô xanh nhạt */}
+          <path
+            d="M 86,142 L 86,86 C 122,42 174,98 220,54 L 220,142 Z"
+            fill="#93c5fd"
+            fillOpacity="0.45"
+            stroke="none"
+          />
+          <path
+            d="M 62,108 C 98,52 162,102 242,38"
+            fill="none"
+            stroke="#004d95"
+            strokeWidth="2.3"
+          />
+          <line x1="86" y1="86" x2="86" y2="142" stroke="#004d95" strokeWidth="1.5" strokeDasharray="4 3" />
+          <line x1="220" y1="54" x2="220" y2="142" stroke="#004d95" strokeWidth="1.5" strokeDasharray="4 3" />
+
+          <text x="86" y="158" fontSize="12" fontStyle="italic" fontWeight="800" fill="#0f172a" textAnchor="middle">a</text>
+          <text x="220" y="158" fontSize="12" fontStyle="italic" fontWeight="800" fill="#0f172a" textAnchor="middle">b</text>
+          <text x="152" y="114" fontSize="12.5" fontWeight="800" fill="#004d95" textAnchor="middle">S = ∫ f(x)dx</text>
+          <text x="224" y="34" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#004d95">y = f(x)</text>
+        </svg>
+      );
+
     default:
       return null;
   }
