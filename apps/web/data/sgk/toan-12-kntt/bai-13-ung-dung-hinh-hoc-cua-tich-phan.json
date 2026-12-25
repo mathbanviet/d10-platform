@@ -1,0 +1,142 @@
+{
+  "bookSlug": "toan-12-kntt",
+  "lessonSlug": "bai-13-ung-dung-hinh-hoc-cua-tich-phan",
+  "chapterId": "chuong-4",
+  "volume": 2,
+  "title": "Bài 13: Ứng dụng hình học của tích phân",
+  "seoTitle": "Giải Bài 13: Ứng dụng hình học của tích phân - Toán 12 Tập 2 Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm về diện tích hình phẳng, thể tích vật thể và khối tròn xoay cùng lời giải chi tiết đầy đủ 6/6 bài tập Bài 13 (4.14 – 4.19) trang 25, 26 SGK Toán 12 Tập 2 Kết nối tri thức.",
+  "updatedAt": "2026-12-25",
+  "theory": {
+    "slug": "ly-thuyet-bai-13-ung-dung-hinh-hoc-cua-tich-phan",
+    "title": "Lý thuyết Bài 13: Ứng dụng hình học của tích phân",
+    "summary": "Nắm vững công thức tính diện tích hình phẳng giới hạn bởi một hoặc hai đồ thị hàm số, thể tích vật thể theo diện tích thiết diện S(x) và thể tích khối tròn xoay quanh trục Ox.",
+    "blocks": [
+      {
+        "heading": "1. Ứng dụng tích phân tính diện tích hình phẳng",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "Diện tích hình phẳng giới hạn bởi đồ thị $y = f(x)$ liên tục trên $[a; b]$, trục hoành và hai đường thẳng $x = a, x = b$ là:",
+          "$$S = \\int_a^b |f(x)|\\,dx.$$",
+          "Diện tích hình phẳng giới hạn bởi hai đồ thị $y = f(x), y = g(x)$ liên tục trên $[a; b]$ và hai đường thẳng $x = a, x = b$ là:",
+          "$$S = \\int_a^b |f(x) - g(x)|\\,dx.$$"
+        ],
+        "diagramId": "t12-c4-b13-theory"
+      },
+      {
+        "heading": "2. Ứng dụng tích phân tính thể tích vật thể và khối tròn xoay",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "**Thể tích vật thể:** Cắt bởi hai mặt phẳng $x = a, x = b$ ($a < b$) với diện tích thiết diện $S(x)$ liên tục trên $[a; b]$: $V = \\int_a^b S(x)\\,dx$.",
+          "**Thể tích khối tròn xoay:** Sinh ra khi quay hình phẳng giới hạn bởi $y = f(x)$, trục $Ox$, $x = a, x = b$ quanh trục $Ox$:",
+          "$$V = \\pi \\int_a^b [f(x)]^2\\,dx.$$"
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-4-14-trang-25-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.14 trang 25",
+      "sectionTitle": "Bài tập",
+      "page": 25,
+      "excerpt": "Tính diện tích của hình phẳng được tô màu trong Hình 4.29 (giới hạn bởi y = 5x - x^2 và y = x).",
+      "prompt": "Tính diện tích của hình phẳng được tô màu trong Hình 4.29.",
+      "diagramId": "t12-c4-b13-4-14-prompt",
+      "diagramCaption": "Hình 4.29",
+      "solution": [
+        "Hình phẳng tô màu được giới hạn bởi parabol $y = 5x - x^2$ (nằm trên) và đường thẳng $y = x$ (nằm dưới) trên đoạn $[0; 4]$.",
+        "Diện tích hình phẳng là:",
+        "$$S = \\int_0^4 [(5x - x^2) - x]\\,dx = \\int_0^4 (4x - x^2)\\,dx = \\left.\\left(2x^2 - \\dfrac{x^3}{3}\\right)\\right|_0^4 = 32 - \\dfrac{64}{3} = \\dfrac{32}{3}.$$"
+      ]
+    },
+    {
+      "slug": "bai-4-15-trang-25-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.15 trang 25",
+      "sectionTitle": "Bài tập",
+      "page": 25,
+      "excerpt": "Tính diện tích của bốn hình phẳng giới hạn bởi các cặp đồ thị hàm số và hai đường thẳng đứng.",
+      "prompt": "Tính diện tích của hình phẳng giới hạn bởi các đường:\na) $y = e^x,\\; y = x^2 - 1,\\; x = -1,\\; x = 1$;\nb) $y = \\sin x,\\; y = x,\\; x = \\dfrac{\\pi}{2},\\; x = \\pi$;\nc) $y = 9 - x^2,\\; y = 2x^2,\\; x = -\\sqrt{3},\\; x = \\sqrt{3}$;\nd) $y = \\sqrt{x},\\; y = x^2,\\; x = 0,\\; x = 1$.",
+      "solution": [
+        "**a)** Trên $[-1; 1]$, ta có $e^x > 0 \\ge x^2 - 1$, nên:",
+        "$$S = \\int_{-1}^1 (e^x - x^2 + 1)\\,dx = \\left.\\left(e^x - \\dfrac{x^3}{3} + x\\right)\\right|_{-1}^1 = \\left(e - \\dfrac{1}{3} + 1\\right) - \\left(\\dfrac{1}{e} + \\dfrac{1}{3} - 1\\right) = e - \\dfrac{1}{e} + \\dfrac{4}{3}.$$",
+        "**b)** Trên $\\left[\\dfrac{\\pi}{2}; \\pi\\right]$, ta có $x > 1 \\ge \\sin x$, nên:",
+        "$$S = \\int_{\\frac{\\pi}{2}}^{\\pi} (x - \\sin x)\\,dx = \\left.\\left(\\dfrac{x^2}{2} + \\cos x\\right)\\right|_{\\frac{\\pi}{2}}^{\\pi} = \\left(\\dfrac{\\pi^2}{2} - 1\\right) - \\left(\\dfrac{\\pi^2}{8} + 0\\right) = \\dfrac{3\\pi^2}{8} - 1.$$",
+        "**c)** Trên $[-\\sqrt{3}; \\sqrt{3}]$, ta có $9 - x^2 \\ge 2x^2$, nên:",
+        "$$S = \\int_{-\\sqrt{3}}^{\\sqrt{3}} (9 - 3x^2)\\,dx = \\left.(9x - x^3)\\right|_{-\\sqrt{3}}^{\\sqrt{3}} = 6\\sqrt{3} - (-6\\sqrt{3}) = 12\\sqrt{3}.$$",
+        "**d)** Trên $[0; 1]$, ta có $\\sqrt{x} \\ge x^2$, nên:",
+        "$$S = \\int_0^1 (\\sqrt{x} - x^2)\\,dx = \\left.\\left(\\dfrac{2}{3}x^{\\frac{3}{2}} - \\dfrac{x^3}{3}\\right)\\right|_0^1 = \\dfrac{2}{3} - \\dfrac{1}{3} = \\dfrac{1}{3}.$$"
+      ]
+    },
+    {
+      "slug": "bai-4-16-trang-25-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.16 trang 25",
+      "sectionTitle": "Bài tập",
+      "page": 25,
+      "excerpt": "Đường cong Lorenz của Hoa Kỳ năm 2005: y = (0,00061x^2 + 0,0218x + 1,723)^2 trên [0; 100]. Tìm sự bất bình đẳng về thu nhập.",
+      "prompt": "Các nhà kinh tế sử dụng đường cong Lorenz để minh hoạ sự phân phối thu nhập trong một quốc gia. Đường $y = x$ đại diện cho sự phân phối đồng đều hoàn toàn. Diện tích hình phẳng giới hạn bởi đường $y = x$ và đường cong Lorenz $y = f(x)$ với $0 \\le x \\le 100$ biểu thị \"sự bất bình đẳng về thu nhập\". Năm $2005$, đường cong Lorenz của Hoa Kỳ được mô hình hoá bởi $y = (0{,}00061x^2 + 0{,}0218x + 1{,}723)^2,\\; 0 \\le x \\le 100$. Tìm sự bất bình đẳng về thu nhập của Hoa Kỳ vào năm $2005$.",
+      "solution": [
+        "Diện tích biểu thị sự bất bình đẳng về thu nhập của Hoa Kỳ năm $2005$ là:",
+        "$$S = \\int_0^{100} \\left[x - (0{,}00061x^2 + 0{,}0218x + 1{,}723)^2\\right] dx.$$",
+        "- Ta có $\\int_0^{100} x\\,dx = \\left.\\dfrac{x^2}{2}\\right|_0^{100} = 5\\,000$.",
+        "- Khai triển $(0{,}00061x^2 + 0{,}0218x + 1{,}723)^2$ và tính tích phân từ $0$ đến $100$:",
+        "$$\\int_0^{100} (0{,}00061x^2 + 0{,}0218x + 1{,}723)^2\\,dx \\approx 2\\,940{,}69.$$",
+        "Vậy sự bất bình đẳng về thu nhập của Hoa Kỳ vào năm $2005$ là:",
+        "$$S \\approx 5\\,000 - 2\\,940{,}69 = 2\\,059{,}31.$$"
+      ]
+    },
+    {
+      "slug": "bai-4-17-trang-26-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.17 trang 26",
+      "sectionTitle": "Bài tập",
+      "page": 26,
+      "excerpt": "Tính thể tích khối tròn xoay sinh ra khi quay hình phẳng giới hạn bởi y = 2x - x^2, y = 0, x = 0, x = 2 quanh trục Ox.",
+      "prompt": "Tính thể tích của khối tròn xoay sinh ra khi quay hình phẳng giới hạn bởi các đường sau xung quanh trục $Ox$: $y = 2x - x^2,\\; y = 0,\\; x = 0,\\; x = 2$.",
+      "solution": [
+        "Thể tích khối tròn xoay cần tìm là:",
+        "$$V = \\pi \\int_0^2 (2x - x^2)^2\\,dx = \\pi \\int_0^2 (4x^2 - 4x^3 + x^4)\\,dx$$",
+        "$$= \\pi \\left.\\left(\\dfrac{4}{3}x^3 - x^4 + \\dfrac{x^5}{5}\\right)\\right|_0^2 = \\pi\\left(\\dfrac{32}{3} - 16 + \\dfrac{32}{5}\\right) = \\dfrac{16\\pi}{15}.$$"
+      ]
+    },
+    {
+      "slug": "bai-4-18-trang-26-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.18 trang 26",
+      "sectionTitle": "Bài tập",
+      "page": 26,
+      "excerpt": "Tính thể tích khối chỏm cầu bán kính R, chiều cao h (0 < h <= R) sinh ra khi quay y = căn(R^2 - x^2) trên [R - h; R] quanh Ox.",
+      "prompt": "Khối chỏm cầu có bán kính $R$ và chiều cao $h$ ($0 < h \\le R$) sinh ra khi quay hình phẳng giới hạn bởi cung tròn có phương trình $y = \\sqrt{R^2 - x^2}$, trục hoành và hai đường thẳng $x = R - h, x = R$ xung quanh trục $Ox$ (H.4.30). Tính thể tích của khối chỏm cầu này.",
+      "diagramId": "t12-c4-b13-4-18-prompt",
+      "diagramCaption": "Hình 4.30",
+      "solution": [
+        "Thể tích của khối chỏm cầu là:",
+        "$$V = \\pi \\int_{R - h}^R \\left(\\sqrt{R^2 - x^2}\\right)^2 dx = \\pi \\int_{R - h}^R (R^2 - x^2)\\,dx = \\pi \\left.\\left(R^2 x - \\dfrac{x^3}{3}\\right)\\right|_{R - h}^R$$",
+        "$$= \\pi\\left[\\left(R^3 - \\dfrac{R^3}{3}\\right) - \\left(R^2(R - h) - \\dfrac{(R - h)^3}{3}\\right)\\right]$$",
+        "$$= \\pi\\left[R^2 h - \\dfrac{R^3 - (R^3 - 3R^2 h + 3Rh^2 - h^3)}{3}\\right] = \\pi\\left(Rh^2 - \\dfrac{h^3}{3}\\right) = \\pi h^2\\left(R - \\dfrac{h}{3}\\right).$$"
+      ]
+    },
+    {
+      "slug": "bai-4-19-trang-26-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.19 trang 26",
+      "sectionTitle": "Bài tập",
+      "page": 26,
+      "excerpt": "Quay tam giác vuông OAB (OA = a trên Ox, góc AOB = alpha <= pi/4) quanh trục Ox (Hình 4.31). Tính V theo a, alpha và tìm alpha để V lớn nhất.",
+      "prompt": "Cho tam giác vuông $OAB$ có cạnh $OA = a$ nằm trên trục $Ox$ và $\\widehat{AOB} = \\alpha$ ($0 < \\alpha \\le \\dfrac{\\pi}{4}$). Gọi $\\mathcal{B}$ là khối tròn xoay sinh ra khi quay miền tam giác $OAB$ xung quanh trục $Ox$ (H.4.31).\na) Tính thể tích $V$ của $\\mathcal{B}$ theo $a$ và $\\alpha$.\nb) Tìm $\\alpha$ sao cho thể tích $V$ lớn nhất.",
+      "diagramId": "t12-c4-b13-4-19-prompt",
+      "diagramCaption": "Hình 4.31",
+      "solution": [
+        "**a)** Trong mặt phẳng $Oxy$, cạnh $OB$ của tam giác vuông $OAB$ nằm trên đường thẳng $y = x\\tan\\alpha$ với $x \\in [0; a]$.",
+        "Khi quay miền tam giác $OAB$ quanh trục $Ox$, thể tích khối tròn xoay $\\mathcal{B}$ là:",
+        "$$V = \\pi \\int_0^a (x\\tan\\alpha)^2\\,dx = \\pi\\tan^2\\alpha \\left.\\dfrac{x^3}{3}\\right|_0^a = \\dfrac{1}{3}\\pi a^3 \\tan^2\\alpha.$$",
+        "**b)** Vì hàm số $y = \\tan\\alpha$ đồng biến và dương trên $\\left(0; \\dfrac{\\pi}{4}\\right]$ nên $0 < \\tan\\alpha \\le \\tan\\dfrac{\\pi}{4} = 1$, suy ra:",
+        "$$V = \\dfrac{1}{3}\\pi a^3 \\tan^2\\alpha \\le \\dfrac{1}{3}\\pi a^3.$$",
+        "Dấu bằng xảy ra khi và chỉ khi $\\alpha = \\dfrac{\\pi}{4}$. Vậy thể tích $V$ lớn nhất khi $\\alpha = \\dfrac{\\pi}{4}$."
+      ]
+    }
+  ]
+}

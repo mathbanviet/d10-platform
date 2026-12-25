@@ -8111,6 +8111,139 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t12-c4-b13-theory":
+      return (
+        <svg
+          viewBox="0 0 320 165"
+          className="w-full max-w-[305px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa diện tích hình phẳng giới hạn bởi hai đồ thị và thể tích khối tròn xoay quanh trục Ox"
+        >
+          {/* Trái: Diện tích giữa 2 đường cong f(x) và g(x) */}
+          <line x1="12" y1="132" x2="152" y2="132" stroke="#334155" strokeWidth="1.3" />
+          <line x1="30" y1="148" x2="30" y2="18" stroke="#334155" strokeWidth="1.3" />
+          <path d="M 52,92 C 74,34 106,36 128,74 L 128,110 C 102,118 76,104 52,116 Z" fill="#93c5fd" fillOpacity="0.45" />
+          <path d="M 42,102 C 70,32 108,34 138,82" fill="none" stroke="#004d95" strokeWidth="2.1" />
+          <path d="M 42,120 C 74,100 104,120 138,104" fill="none" stroke="#dc2626" strokeWidth="2.1" />
+          <line x1="52" y1="92" x2="52" y2="132" stroke="#64748b" strokeWidth="1.1" strokeDasharray="3 3" />
+          <line x1="128" y1="74" x2="128" y2="132" stroke="#64748b" strokeWidth="1.1" strokeDasharray="3 3" />
+          <text x="52" y="144" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">a</text>
+          <text x="128" y="144" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">b</text>
+          <text x="90" y="88" fontSize="11.5" fontWeight="800" fill="#004d95" textAnchor="middle">S</text>
+          <text x="82" y="159" fontSize="10.5" fontWeight="800" fill="#0f172a" textAnchor="middle">Diện tích hình phẳng</text>
+
+          {/* Phải: Khối tròn xoay quanh Ox */}
+          <line x1="172" y1="84" x2="308" y2="84" stroke="#334155" strokeWidth="1.3" strokeDasharray="4 3" />
+          <ellipse cx="198" cy="84" rx="10" ry="28" fill="#dbeafe" fillOpacity="0.5" stroke="#004d95" strokeWidth="1.7" />
+          <ellipse cx="284" cy="84" rx="12" ry="42" fill="#dbeafe" fillOpacity="0.4" stroke="#004d95" strokeWidth="1.7" />
+          <path d="M 198,56 C 228,48 256,42 284,42" fill="none" stroke="#004d95" strokeWidth="2.1" />
+          <path d="M 198,112 C 228,120 256,126 284,126" fill="none" stroke="#004d95" strokeWidth="2.1" />
+          <text x="242" y="159" fontSize="10.5" fontWeight="800" fill="#0f172a" textAnchor="middle">Khối tròn xoay (Ox)</text>
+        </svg>
+      );
+
+    case "t12-c4-b13-4-14-prompt":
+      return (
+        <svg
+          viewBox="0 0 250 185"
+          className="w-full max-w-[235px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 4.29: Hình phẳng tô màu giới hạn bởi parabol y = 5x - x^2 và đường thẳng y = x"
+        >
+          {/* O(42, 152), scale x=34px/unit, y=19px/unit => (4;4) = (178, 76), đỉnh (2.5; 6.25) = (127, 33.25), (5;0) = (212, 152) */}
+          <line x1="16" y1="152" x2="234" y2="152" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="237,152 230,148.5 230,155.5" fill="#334155" />
+          <line x1="42" y1="172" x2="42" y2="14" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="42,11 38.5,18 45.5,18" fill="#334155" />
+
+          {/* Miền tô màu hồng nhạt giữa y = 5x - x^2 và y = x trên [0; 4] */}
+          <path d="M 42,152 Q 110,-6 178,76 Z" fill="#fda4af" fillOpacity="0.45" />
+          {/* Parabol y = 5x - x^2 */}
+          <path d="M 35,169 Q 127,-85 215,162" fill="none" stroke="#dc2626" strokeWidth="2" />
+          {/* Đường thẳng y = x */}
+          <line x1="22" y1="172" x2="218" y2="36" stroke="#0284c7" strokeWidth="2" />
+          <circle cx="178" cy="76" r="3" fill="#0f172a" />
+
+          <text x="230" y="166" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="30" y="21" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+          <text x="29" y="146" fontSize="11" fontStyle="italic" fontWeight="700" fill="#004d95">O</text>
+          <text x="184" y="84" fontSize="11.5" fontWeight="700" fill="#004d95">(4; 4)</text>
+          <text x="128" y="22" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#dc2626" textAnchor="middle">y = 5x − x²</text>
+          <text x="206" y="34" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0284c7">y = x</text>
+        </svg>
+      );
+
+    case "t12-c4-b13-4-18-prompt":
+      return (
+        <svg
+          viewBox="0 0 340 175"
+          className="w-full max-w-[325px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 4.30: Khối chỏm cầu bán kính R và chiều cao h quay quanh trục Ox"
+        >
+          {/* Trái: Mặt cắt quay quanh Ox */}
+          <line x1="56" y1="92" x2="162" y2="92" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="165,92 158,88.5 158,95.5" fill="#334155" />
+          <line x1="56" y1="158" x2="56" y2="18" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="56,15 52.5,22 59.5,22" fill="#334155" />
+          <line x1="56" y1="92" x2="18" y2="128" stroke="#334155" strokeWidth="1.3" />
+
+          {/* Cung tròn R = 74 từ x = 56 đến x = 130, chỏm từ x = 86 (R-h) đến x = 130 (R) */}
+          <path d="M 86,92 L 86,24.4 A 74,74 0 0,1 130,92 Z" fill="#fef08a" stroke="#dc2626" strokeWidth="1.9" />
+          <ellipse cx="86" cy="92" rx="14" ry="67.6" fill="none" stroke="#dc2626" strokeWidth="1.5" />
+          <path d="M 86,159.6 A 74,74 0 0,0 130,92" fill="none" stroke="#dc2626" strokeWidth="1.8" />
+          <text x="158" y="106" fontSize="11" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="44" y="24" fontSize="11" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+          <text x="43" y="88" fontSize="11" fontStyle="italic" fontWeight="700" fill="#004d95">O</text>
+          <text x="134" y="106" fontSize="11" fontStyle="italic" fontWeight="700" fill="#004d95">R</text>
+          <text x="108" y="87" fontSize="11" fontStyle="italic" fontWeight="700" fill="#d97706" textAnchor="middle">h</text>
+          <text x="64" y="148" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#004d95">R − h</text>
+
+          {/* Phải: Hình cầu minh họa chỏm cầu màu xanh dương */}
+          <circle cx="262" cy="94" r="62" fill="#ffffff" stroke="#dc2626" strokeWidth="1.8" />
+          <path d="M 212,56 A 62,62 0 0,1 312,56 A 50,14 0 0,1 212,56 Z" fill="#38bdf8" fillOpacity="0.7" stroke="#004d95" strokeWidth="1.5" />
+          <path d="M 200,94 A 62,16 0 0,0 324,94" fill="none" stroke="#0f172a" strokeWidth="1.4" />
+          <path d="M 200,94 A 62,16 0 0,1 324,94" fill="none" stroke="#0f172a" strokeWidth="1.2" strokeDasharray="3 3" />
+          <line x1="262" y1="94" x2="324" y2="94" stroke="#0284c7" strokeWidth="1.4" strokeDasharray="3 3" />
+          <circle cx="262" cy="94" r="2.5" fill="#dc2626" />
+          <text x="292" y="89" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#004d95">R</text>
+          <line x1="330" y1="32" x2="330" y2="56" stroke="#d97706" strokeWidth="1.5" />
+          <text x="334" y="48" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#d97706">h</text>
+        </svg>
+      );
+
+    case "t12-c4-b13-4-19-prompt":
+      return (
+        <svg
+          viewBox="0 0 240 180"
+          className="w-full max-w-[225px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 4.31: Khối nón sinh ra khi quay tam giác vuông OAB quanh trục Ox với OA = a và góc AOB = alpha"
+        >
+          {/* O(68, 92), A(176, 92), B(176, 28) */}
+          <line x1="68" y1="92" x2="224" y2="92" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="227,92 220,88.5 220,95.5" fill="#334155" />
+          <line x1="68" y1="164" x2="68" y2="16" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="68,13 64.5,20 71.5,20" fill="#334155" />
+          <line x1="68" y1="92" x2="26" y2="138" stroke="#334155" strokeWidth="1.3" />
+
+          {/* Miền tam giác vuông OAB tô vàng */}
+          <polygon points="68,92 176,92 176,28" fill="#fef08a" stroke="#0f172a" strokeWidth="1.7" />
+          {/* Khối nón quay quanh Ox */}
+          <ellipse cx="176" cy="92" rx="16" ry="64" fill="none" stroke="#0f172a" strokeWidth="1.7" />
+          <line x1="68" y1="92" x2="176" y2="156" stroke="#0f172a" strokeWidth="1.7" />
+          {/* Góc alpha */}
+          <path d="M 94,92 A 26,26 0 0,0 90.4,78.7" fill="none" stroke="#0284c7" strokeWidth="1.8" />
+          <text x="98" y="88" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0284c7">α</text>
+
+          <text x="220" y="106" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="56" y="23" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+          <text x="56" y="87" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#004d95">O</text>
+          <text x="172" y="108" fontSize="12" fontStyle="italic" fontWeight="800" fill="#004d95">A</text>
+          <text x="176" y="21" fontSize="12" fontStyle="italic" fontWeight="800" fill="#004d95">B</text>
+        </svg>
+      );
+
     default:
       return null;
   }
