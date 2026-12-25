@@ -1,0 +1,238 @@
+{
+  "bookSlug": "toan-12-kntt",
+  "lessonSlug": "bai-tap-cuoi-chuong-4-toan-12-tap-2",
+  "chapterId": "chuong-4",
+  "volume": 2,
+  "title": "Bài tập cuối chương 4",
+  "seoTitle": "Giải Bài tập cuối chương 4 (4.20 – 4.35) - Toán 12 Tập 2 Kết nối tri thức",
+  "summary": "Lời giải chi tiết đầy đủ 16/16 bài tập cuối Chương 4 (8 câu trắc nghiệm 4.20 – 4.27 và 8 bài tự luận 4.28 – 4.35) trang 27, 28 SGK Toán 12 Tập 2 Kết nối tri thức.",
+  "updatedAt": "2026-12-25",
+  "items": [
+    {
+      "slug": "bai-4-20-trang-27-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.20 trang 27",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 27,
+      "excerpt": "Một nguyên hàm của hàm số f(x) = sin 2x là hàm số nào?",
+      "prompt": "Một nguyên hàm của hàm số $f(x) = \\sin 2x$ là\nA. $F(x) = 2\\cos 2x$.\nB. $F(x) = -\\cos 2x$.\nC. $F(x) = \\dfrac{1}{2}\\cos 2x$.\nD. $F(x) = \\dfrac{-1}{2}\\cos 2x$.",
+      "solution": [
+        "Ta có $\\left(\\dfrac{-1}{2}\\cos 2x\\right)' = \\dfrac{-1}{2} \\cdot (-2\\sin 2x) = \\sin 2x$.",
+        "**Chọn đáp án D.**"
+      ]
+    },
+    {
+      "slug": "bai-4-21-trang-27-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.21 trang 27",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 27,
+      "excerpt": "Họ các nguyên hàm của hàm số 2e^x là gì?",
+      "prompt": "Họ các nguyên hàm của hàm số $2e^x$ là\nA. $2xe^x + C$.\nB. $-2e^x + C$.\nC. $2e^x$.\nD. $2e^x + C$.",
+      "solution": [
+        "Ta có $\\int 2e^x\\,dx = 2e^x + C$.",
+        "**Chọn đáp án D.**"
+      ]
+    },
+    {
+      "slug": "bai-4-22-trang-27-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.22 trang 27",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 27,
+      "excerpt": "Nguyên hàm F(x) của f(x) = e^x - 3e^-x thoả mãn F(0) = 4 là hàm số nào?",
+      "prompt": "Nguyên hàm $F(x)$ của hàm số $f(x) = e^x - 3e^{-x}$ thoả mãn $F(0) = 4$ là\nA. $F(x) = e^x - 3e^{-x}$.\nB. $F(x) = e^x + 3e^{-2x}$.\nC. $F(x) = e^x + 3e^{-x}$.\nD. $F(x) = e^x + 3e^{-x} + 4$.",
+      "solution": [
+        "Ta có $F(x) = \\int (e^x - 3e^{-x})\\,dx = e^x + 3e^{-x} + C$.",
+        "Vì $F(0) = 4 \\Leftrightarrow 1 + 3 + C = 4 \\Leftrightarrow C = 0$. Vậy $F(x) = e^x + 3e^{-x}$.",
+        "**Chọn đáp án C.**"
+      ]
+    },
+    {
+      "slug": "bai-4-23-trang-27-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.23 trang 27",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 27,
+      "excerpt": "Cho f(1) = 16 và tích phân từ 1 đến 3 của f'(x)dx = 4. Tính giá trị f(3).",
+      "prompt": "Cho hàm số $f(x)$ có đạo hàm $f'(x)$ liên tục trên $\\mathbb{R}$, $f(1) = 16$ và $\\int_1^3 f'(x)\\,dx = 4$. Khi đó giá trị của $f(3)$ bằng\nA. $20$.\nB. $16$.\nC. $12$.\nD. $10$.",
+      "solution": [
+        "Ta có $\\int_1^3 f'(x)\\,dx = f(3) - f(1) = 4 \\Rightarrow f(3) = f(1) + 4 = 16 + 4 = 20$.",
+        "**Chọn đáp án A.**"
+      ]
+    },
+    {
+      "slug": "bai-4-24-trang-27-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.24 trang 27",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 27,
+      "excerpt": "Tính diện tích hình phẳng giới hạn bởi y = x^2 - 2x, y = -x^2 + 4x, x = 0 và x = 3.",
+      "prompt": "Diện tích hình phẳng giới hạn bởi đồ thị các hàm số $y = x^2 - 2x$, $y = -x^2 + 4x$ và hai đường thẳng $x = 0, x = 3$ là\nA. $-9$.\nB. $9$.\nC. $\\dfrac{16}{3}$.\nD. $\\dfrac{20}{3}$.",
+      "solution": [
+        "Trên $[0; 3]$, ta có $(-x^2 + 4x) - (x^2 - 2x) = -2x^2 + 6x \\ge 0$, nên:",
+        "$$S = \\int_0^3 (-2x^2 + 6x)\\,dx = \\left.\\left(-\\dfrac{2}{3}x^3 + 3x^2\\right)\\right|_0^3 = -18 + 27 = 9.$$",
+        "**Chọn đáp án B.**"
+      ]
+    },
+    {
+      "slug": "bai-4-25-trang-27-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.25 trang 27",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 27,
+      "excerpt": "Cho đồ thị y = f(x) trên [-2; 2] như Hình 4.32 và giá trị các tích phân. Tính diện tích hình phẳng được tô màu.",
+      "prompt": "Cho đồ thị hàm số $y = f(x)$ trên đoạn $[-2; 2]$ như Hình 4.32. Biết $\\int_{-2}^{-1} f(x)\\,dx = \\int_1^2 f(x)\\,dx = \\dfrac{-22}{15}$ và $\\int_{-1}^1 f(x)\\,dx = \\dfrac{76}{15}$. Khi đó, diện tích của hình phẳng được tô màu là\nA. $8$.\nB. $\\dfrac{22}{15}$.\nC. $\\dfrac{32}{15}$.\nD. $\\dfrac{76}{15}$.",
+      "diagramId": "t12-c4-end-4-25-prompt",
+      "diagramCaption": "Hình 4.32",
+      "solution": [
+        "Diện tích hình phẳng tô màu là:",
+        "$$S = \\left|\\int_{-2}^{-1} f(x)\\,dx\\right| + \\int_{-1}^1 f(x)\\,dx + \\left|\\int_1^2 f(x)\\,dx\\right| = \\dfrac{22}{15} + \\dfrac{76}{15} + \\dfrac{22}{15} = \\dfrac{120}{15} = 8.$$",
+        "**Chọn đáp án A.**"
+      ]
+    },
+    {
+      "slug": "bai-4-26-trang-28-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.26 trang 28",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 28,
+      "excerpt": "Quay hình phẳng giới hạn bởi y = căn(1 - x^2), trục hoành, x = -1, x = 1 quanh Ox. Tính thể tích khối tròn xoay.",
+      "prompt": "Cho hình phẳng $(S)$ giới hạn bởi đồ thị hàm số $y = \\sqrt{1 - x^2}$, trục hoành và hai đường thẳng $x = -1, x = 1$. Thể tích của khối tròn xoay sinh ra khi quay $(S)$ quanh $Ox$ là\nA. $\\dfrac{3\\pi}{4}$.\nB. $\\dfrac{3\\pi}{2}$.\nC. $\\dfrac{2\\pi}{3}$.\nD. $\\dfrac{4\\pi}{3}$.",
+      "solution": [
+        "Khối tròn xoay tạo thành là khối cầu bán kính $R = 1$, có thể tích:",
+        "$$V = \\pi \\int_{-1}^1 (1 - x^2)\\,dx = \\dfrac{4\\pi}{3}.$$",
+        "**Chọn đáp án D.**"
+      ]
+    },
+    {
+      "slug": "bai-4-27-trang-28-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.27 trang 28",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 28,
+      "excerpt": "Một vật có gia tốc a(t) = 3t^2 + t (m/s^2) và vận tốc ban đầu 2 m/s. Tìm vận tốc sau 2 giây.",
+      "prompt": "Một vật chuyển động có gia tốc là $a(t) = 3t^2 + t\\text{ (m/s}^2\\text{)}$. Biết rằng vận tốc ban đầu của vật là $2\\text{ m/s}$. Vận tốc của vật đó sau $2$ giây là\nA. $8\\text{ m/s}$.\nB. $10\\text{ m/s}$.\nC. $12\\text{ m/s}$.\nD. $16\\text{ m/s}$.",
+      "solution": [
+        "Ta có $v(2) = v(0) + \\int_0^2 (3t^2 + t)\\,dt = 2 + \\left.\\left(t^3 + \\dfrac{t^2}{2}\\right)\\right|_0^2 = 2 + 8 + 2 = 12\\text{ (m/s)}$.",
+        "**Chọn đáp án C.**"
+      ]
+    },
+    {
+      "slug": "bai-4-28-trang-28-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.28 trang 28",
+      "sectionTitle": "B. Tự luận",
+      "page": 28,
+      "excerpt": "Tìm họ các nguyên hàm của y = 2^x - 1/x và y = x căn(x) + 3cos x - 2/sin^2 x.",
+      "prompt": "Tìm họ các nguyên hàm của các hàm số sau:\na) $y = 2^x - \\dfrac{1}{x}$;\nb) $y = x\\sqrt{x} + 3\\cos x - \\dfrac{2}{\\sin^2 x}$.",
+      "solution": [
+        "**a)** $\\int \\left(2^x - \\dfrac{1}{x}\\right) dx = \\dfrac{2^x}{\\ln 2} - \\ln|x| + C$.",
+        "**b)** $\\int \\left(x^{\\frac{3}{2}} + 3\\cos x - \\dfrac{2}{\\sin^2 x}\\right) dx = \\dfrac{2}{5}x^2\\sqrt{x} + 3\\sin x + 2\\cot x + C$."
+      ]
+    },
+    {
+      "slug": "bai-4-29-trang-28-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.29 trang 28",
+      "sectionTitle": "B. Tự luận",
+      "page": 28,
+      "excerpt": "Tìm nguyên hàm F(x) của f(x) = 2cos x + 1/sin^2 x thoả mãn F(pi/4) = -1.",
+      "prompt": "Tìm một nguyên hàm $F(x)$ của hàm số $f(x) = 2\\cos x + \\dfrac{1}{\\sin^2 x}$ thoả mãn điều kiện $F\\left(\\dfrac{\\pi}{4}\\right) = -1$.",
+      "solution": [
+        "Ta có $F(x) = \\int \\left(2\\cos x + \\dfrac{1}{\\sin^2 x}\\right) dx = 2\\sin x - \\cot x + C$.",
+        "Từ $F\\left(\\dfrac{\\pi}{4}\\right) = -1$, suy ra:",
+        "$$2 \\cdot \\dfrac{\\sqrt{2}}{2} - 1 + C = -1 \\Leftrightarrow C = -\\sqrt{2}.$$",
+        "Vậy $F(x) = 2\\sin x - \\cot x - \\sqrt{2}$."
+      ]
+    },
+    {
+      "slug": "bai-4-30-trang-28-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.30 trang 28",
+      "sectionTitle": "B. Tự luận",
+      "page": 28,
+      "excerpt": "Viên đạn bắn thẳng đứng với vận tốc ban đầu 30 m/s, gia tốc a = -9,8 m/s^2. Tìm vận tốc ở thời điểm 2 giây.",
+      "prompt": "Một viên đạn được bắn lên từ mặt đất theo phương thẳng đứng với vận tốc ban đầu là $30\\text{ m/s}$. Viên đạn chuyển động với gia tốc $a = -9{,}8\\text{ m/s}^2$. Tìm vận tốc của viên đạn ở thời điểm $2$ giây.",
+      "solution": [
+        "Vận tốc của viên đạn tại thời điểm $t$ (giây) là:",
+        "$$v(t) = \\int (-9{,}8)\\,dt = -9{,}8t + C.$$",
+        "Vì $v(0) = 30\\text{ m/s}$ nên $C = 30 \\Rightarrow v(t) = 30 - 9{,}8t$.",
+        "Vậy vận tốc của viên đạn ở thời điểm $t = 2$ giây là:",
+        "$$v(2) = 30 - 9{,}8 \\cdot 2 = 10{,}4\\text{ (m/s)}.$$"
+      ]
+    },
+    {
+      "slug": "bai-4-31-trang-28-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.31 trang 28",
+      "sectionTitle": "B. Tự luận",
+      "page": 28,
+      "excerpt": "Cá hồi bơi ngược dòng với vận tốc v(t) = -2t/5 + 4 (km/h). Tìm khoảng cách xa nhất cá có thể bơi được.",
+      "prompt": "Cá hồi Thái Bình Dương bơi ngược dòng sông với vận tốc là $v(t) = -\\dfrac{2t}{5} + 4\\text{ (km/h)}$. Nếu coi thời điểm ban đầu $t = 0$ là lúc cá bắt đầu bơi vào dòng sông thì khoảng cách xa nhất mà con cá có thể bơi được là bao nhiêu?",
+      "solution": [
+        "Cá hồi bơi ngược dòng đến khi dừng lại ứng với $v(t) = 0 \\Leftrightarrow -\\dfrac{2t}{5} + 4 = 0 \\Leftrightarrow t = 10$ (giờ).",
+        "Khoảng cách xa nhất mà con cá có thể bơi được là:",
+        "$$S = \\int_0^{10} \\left(-\\dfrac{2t}{5} + 4\\right) dt = \\left.\\left(-\\dfrac{t^2}{5} + 4t\\right)\\right|_0^{10} = -20 + 40 = 20\\text{ (km)}.$$"
+      ]
+    },
+    {
+      "slug": "bai-4-32-trang-28-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.32 trang 28",
+      "sectionTitle": "B. Tự luận",
+      "page": 28,
+      "excerpt": "Tính bốn tích phân xác định cơ bản (hàm luỹ thừa, lượng giác và phân thức căn).",
+      "prompt": "Tính các tích phân sau:\na) $\\int_1^4 (x^3 - 2\\sqrt{x})\\,dx$;\nb) $\\int_0^{\\frac{\\pi}{2}} (\\cos x - \\sin x)\\,dx$;\nc) $\\int_{\\frac{\\pi}{6}}^{\\frac{\\pi}{4}} \\dfrac{dx}{\\sin^2 x}$;\nd) $\\int_1^{16} \\dfrac{x - 1}{\\sqrt{x}}\\,dx$.",
+      "solution": [
+        "**a)** $\\int_1^4 (x^3 - 2x^{\\frac{1}{2}})\\,dx = \\left.\\left(\\dfrac{x^4}{4} - \\dfrac{4}{3}x^{\\frac{3}{2}}\\right)\\right|_1^4 = \\left(64 - \\dfrac{32}{3}\\right) - \\left(\\dfrac{1}{4} - \\dfrac{4}{3}\\right) = \\dfrac{653}{12}$.",
+        "**b)** $\\int_0^{\\frac{\\pi}{2}} (\\cos x - \\sin x)\\,dx = \\left.(\\sin x + \\cos x)\\right|_0^{\\frac{\\pi}{2}} = (1 + 0) - (0 + 1) = 0$.",
+        "**c)** $\\int_{\\frac{\\pi}{6}}^{\\frac{\\pi}{4}} \\dfrac{dx}{\\sin^2 x} = \\left.(-\\cot x)\\right|_{\\frac{\\pi}{6}}^{\\frac{\\pi}{4}} = -1 - (-\\sqrt{3}) = \\sqrt{3} - 1$.",
+        "**d)** $\\int_1^{16} \\left(x^{\\frac{1}{2}} - x^{-\\frac{1}{2}}\\right) dx = \\left.\\left(\\dfrac{2}{3}x^{\\frac{3}{2}} - 2\\sqrt{x}\\right)\\right|_1^{16} = \\left(\\dfrac{128}{3} - 8\\right) - \\left(\\dfrac{2}{3} - 2\\right) = 36$."
+      ]
+    },
+    {
+      "slug": "bai-4-33-trang-28-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.33 trang 28",
+      "sectionTitle": "B. Tự luận",
+      "page": 28,
+      "excerpt": "Tính diện tích hình phẳng giới hạn bởi các đường y = e^x, y = x, x = 0 và x = 1.",
+      "prompt": "Tính diện tích hình phẳng giới hạn bởi các đường $y = e^x,\\; y = x,\\; x = 0$ và $x = 1$.",
+      "solution": [
+        "Trên đoạn $[0; 1]$, ta có $e^x > x$ (vì $e^x \\ge 1 + x > x$), nên diện tích hình phẳng là:",
+        "$$S = \\int_0^1 (e^x - x)\\,dx = \\left.\\left(e^x - \\dfrac{x^2}{2}\\right)\\right|_0^1 = \\left(e - \\dfrac{1}{2}\\right) - 1 = e - \\dfrac{3}{2}.$$"
+      ]
+    },
+    {
+      "slug": "bai-4-34-trang-28-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.34 trang 28",
+      "sectionTitle": "B. Tự luận",
+      "page": 28,
+      "excerpt": "Tính thể tích khối tròn xoay sinh ra khi quay quanh Ox hình phẳng giới hạn bởi y = 1 - x^2 (trên [-1; 1]) và y = căn(25 - x^2) (trên [2; 4]).",
+      "prompt": "Tính thể tích của khối tròn xoay sinh ra khi quay hình phẳng giới hạn bởi các đường sau xung quanh trục $Ox$:\na) $y = 1 - x^2,\\; y = 0,\\; x = -1,\\; x = 1$;\nb) $y = \\sqrt{25 - x^2},\\; y = 0,\\; x = 2,\\; x = 4$.",
+      "solution": [
+        "**a)** $V = \\pi \\int_{-1}^1 (1 - x^2)^2\\,dx = 2\\pi \\int_0^1 (1 - 2x^2 + x^4)\\,dx = 2\\pi \\left.\\left(x - \\dfrac{2}{3}x^3 + \\dfrac{x^5}{5}\\right)\\right|_0^1 = \\dfrac{16\\pi}{15}$.",
+        "**b)** $V = \\pi \\int_2^4 (25 - x^2)\\,dx = \\pi \\left.\\left(25x - \\dfrac{x^3}{3}\\right)\\right|_2^4 = \\pi\\left[\\left(100 - \\dfrac{64}{3}\\right) - \\left(50 - \\dfrac{8}{3}\\right)\\right] = \\dfrac{94\\pi}{3}$."
+      ]
+    },
+    {
+      "slug": "bai-4-35-trang-28-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 4.35 trang 28",
+      "sectionTitle": "B. Tự luận",
+      "page": 28,
+      "excerpt": "Bình gốm có mặt trong quay từ y = 1/175 x^2 + 3/35 x + 5 (0 <= x <= 30), độ dày không đổi 1 cm. Tính thể tích đất sét cần dùng.",
+      "prompt": "Giả sử một bình gốm có mặt trong của bình là một mặt tròn xoay sinh ra khi cho phần đồ thị của hàm số $y = \\dfrac{1}{175}x^2 + \\dfrac{3}{35}x + 5$ ($0 \\le x \\le 30$, $x, y$ tính theo cm) quay tròn quanh bệ gốm có trục trùng với trục hoành $Ox$. Hỏi để hoàn thành bình gốm đó ta cần sử dụng bao nhiêu centimét khối đất sét, biết rằng bình gốm đó có độ dày không đổi là $1\\text{ cm}$?",
+      "solution": [
+        "Đặt $f(x) = \\dfrac{1}{175}x^2 + \\dfrac{3}{35}x + 5$ ($0 \\le x \\le 30$). Vì bình gốm có độ dày không đổi là $1\\text{ cm}$ nên mặt ngoài của bình là mặt tròn xoay sinh ra bởi đường cong $g(x) = f(x) + 1 = \\dfrac{1}{175}x^2 + \\dfrac{3}{35}x + 6$.",
+        "Thể tích đất sét cần sử dụng là hiệu thể tích hai khối tròn xoay:",
+        "$$V = \\pi \\int_0^{30} \\left([f(x) + 1]^2 - [f(x)]^2\\right) dx = \\pi \\int_0^{30} [2f(x) + 1]\\,dx$$",
+        "$$= \\pi \\int_0^{30} \\left(\\dfrac{2}{175}x^2 + \\dfrac{6}{35}x + 11\\right) dx = \\pi \\left.\\left(\\dfrac{2}{525}x^3 + \\dfrac{3}{35}x^2 + 11x\\right)\\right|_0^{30}$$",
+        "$$= \\pi\\left(\\dfrac{720}{7} + \\dfrac{540}{7} + 330\\right) = 510\\pi \\approx 1\\,602{,}2\\text{ (cm}^3\\text{)}.$$",
+        "Vậy cần sử dụng khoảng $510\\pi \\approx 1\\,602{,}2\\text{ cm}^3$ đất sét."
+      ]
+    }
+  ]
+}

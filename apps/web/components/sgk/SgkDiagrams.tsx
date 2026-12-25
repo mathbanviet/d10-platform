@@ -8244,6 +8244,44 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t12-c4-end-4-25-prompt":
+      return (
+        <svg
+          viewBox="0 0 240 185"
+          className="w-full max-w-[225px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 4.32: Đồ thị hàm số y = f(x) trên đoạn [-2; 2] cắt trục hoành tại -2, -1, 1, 2"
+        >
+          {/* O(120, 118), scale x = 36px/unit => -2(48), -1(84), 1(156), 2(192) */}
+          <line x1="18" y1="118" x2="224" y2="118" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="227,118 220,114.5 220,121.5" fill="#334155" />
+          <line x1="120" y1="172" x2="120" y2="14" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="120,11 116.5,18 123.5,18" fill="#334155" />
+
+          {/* 3 miền tô màu: [-2;-1] dưới Ox, [-1;1] trên Ox, [1;2] dưới Ox */}
+          <path d="M 48,118 C 56,164 76,164 84,118 Z" fill="#fda4af" fillOpacity="0.55" />
+          <path d="M 84,118 C 96,42 144,42 156,118 Z" fill="#fda4af" fillOpacity="0.55" />
+          <path d="M 156,118 C 164,164 184,164 192,118 Z" fill="#fda4af" fillOpacity="0.55" />
+
+          {/* Đồ thị y = f(x) */}
+          <path
+            d="M 38,24 C 42,68 45,100 48,118 C 56,164 76,164 84,118 C 96,42 144,42 156,118 C 164,164 184,164 192,118 C 195,100 198,68 202,24"
+            fill="none"
+            stroke="#dc2626"
+            strokeWidth="2"
+          />
+
+          <text x="220" y="132" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="108" y="21" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+          <text x="108" y="131" fontSize="11" fontStyle="italic" fontWeight="700" fill="#004d95">O</text>
+          <text x="35" y="132" fontSize="10.5" fontWeight="700" fill="#004d95">-2</text>
+          <text x="72" y="112" fontSize="10.5" fontWeight="700" fill="#004d95">-1</text>
+          <text x="160" y="112" fontSize="10.5" fontWeight="700" fill="#004d95">1</text>
+          <text x="197" y="132" fontSize="10.5" fontWeight="700" fill="#004d95">2</text>
+          <text x="206" y="34" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0284c7">y = f(x)</text>
+        </svg>
+      );
+
     default:
       return null;
   }
