@@ -7561,6 +7561,206 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t12-c1-end-1-37-prompt":
+      return (
+        <svg
+          viewBox="0 0 430 135"
+          className="w-full max-w-[420px] h-auto mx-auto"
+          role="img"
+          aria-label="Bảng biến thiên của hàm số y = f(x) xác định trên R trừ {1; 3}"
+        >
+          {/* Khung bảng */}
+          <line x1="12" y1="30" x2="418" y2="30" stroke="#334155" strokeWidth="1.4" />
+          <line x1="12" y1="58" x2="418" y2="58" stroke="#334155" strokeWidth="1.4" />
+          <line x1="64" y1="6" x2="64" y2="126" stroke="#334155" strokeWidth="1.4" />
+          {/* Hai vạch đôi tại x = 1 (x=154) và x = 3 (x=320) */}
+          <line x1="152" y1="30" x2="152" y2="126" stroke="#334155" strokeWidth="1.2" />
+          <line x1="156" y1="30" x2="156" y2="126" stroke="#334155" strokeWidth="1.2" />
+          <line x1="318" y1="30" x2="318" y2="126" stroke="#334155" strokeWidth="1.2" />
+          <line x1="322" y1="30" x2="322" y2="126" stroke="#334155" strokeWidth="1.2" />
+
+          {/* Hàng x */}
+          <text x="38" y="22" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">x</text>
+          <text x="82" y="22" fontSize="11.5" fontWeight="700" fill="#0f172a" textAnchor="middle">-∞</text>
+          <text x="154" y="22" fontSize="11.5" fontWeight="700" fill="#0f172a" textAnchor="middle">1</text>
+          <text x="237" y="22" fontSize="11.5" fontWeight="700" fill="#0f172a" textAnchor="middle">2</text>
+          <text x="320" y="22" fontSize="11.5" fontWeight="700" fill="#0f172a" textAnchor="middle">3</text>
+          <text x="402" y="22" fontSize="11.5" fontWeight="700" fill="#0f172a" textAnchor="middle">+∞</text>
+
+          {/* Hàng f'(x) */}
+          <text x="38" y="48" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">f&apos;(x)</text>
+          <text x="108" y="48" fontSize="13" fontWeight="700" fill="#dc2626" textAnchor="middle">−</text>
+          <text x="196" y="48" fontSize="13" fontWeight="700" fill="#dc2626" textAnchor="middle">−</text>
+          <text x="237" y="48" fontSize="11.5" fontWeight="700" fill="#0f172a" textAnchor="middle">0</text>
+          <text x="278" y="48" fontSize="13" fontWeight="700" fill="#059669" textAnchor="middle">+</text>
+          <text x="364" y="48" fontSize="13" fontWeight="700" fill="#059669" textAnchor="middle">+</text>
+
+          {/* Hàng f(x) */}
+          <text x="38" y="96" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">f(x)</text>
+          {/* Nhánh 1: 1 -> -1 */}
+          <text x="80" y="76" fontSize="11.5" fontWeight="700" fill="#004d95" textAnchor="middle">1</text>
+          <line x1="88" y1="78" x2="134" y2="112" stroke="#0f172a" strokeWidth="1.5" />
+          <polygon points="136,114 128,112 132,106" fill="#0f172a" />
+          <text x="142" y="122" fontSize="11.5" fontWeight="700" fill="#004d95" textAnchor="middle">-1</text>
+
+          {/* Nhánh 2: 7 -> 5 -> +∞ */}
+          <text x="168" y="76" fontSize="11.5" fontWeight="700" fill="#004d95" textAnchor="middle">7</text>
+          <line x1="176" y1="78" x2="226" y2="112" stroke="#0f172a" strokeWidth="1.5" />
+          <polygon points="228,114 220,112 224,106" fill="#0f172a" />
+          <text x="237" y="122" fontSize="11.5" fontWeight="700" fill="#004d95" textAnchor="middle">5</text>
+          <line x1="248" y1="112" x2="294" y2="78" stroke="#0f172a" strokeWidth="1.5" />
+          <polygon points="296,76 288,78 292,84" fill="#0f172a" />
+          <text x="306" y="76" fontSize="11.5" fontWeight="700" fill="#004d95" textAnchor="middle">+∞</text>
+
+          {/* Nhánh 3: -4 -> -1 */}
+          <text x="336" y="122" fontSize="11.5" fontWeight="700" fill="#004d95" textAnchor="middle">-4</text>
+          <line x1="346" y1="112" x2="390" y2="78" stroke="#0f172a" strokeWidth="1.5" />
+          <polygon points="392,76 384,78 388,84" fill="#0f172a" />
+          <text x="404" y="76" fontSize="11.5" fontWeight="700" fill="#004d95" textAnchor="middle">-1</text>
+        </svg>
+      );
+
+    case "t12-c1-end-1-38-prompt":
+      return (
+        <svg
+          viewBox="0 0 240 185"
+          className="w-full max-w-[225px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 1.37: Đồ thị hàm số có tiệm cận đứng x = -1, tiệm cận ngang y = 2 và cắt trục tung tại (0; 1)"
+        >
+          {/* O(136, 134), scale = 30px/unit => x=-1(106), y=2(74), y=1(104) */}
+          <line x1="18" y1="134" x2="222" y2="134" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="225,134 218,130.5 218,137.5" fill="#334155" />
+          <line x1="136" y1="172" x2="136" y2="16" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="136,13 132.5,20 139.5,20" fill="#334155" />
+          <text x="218" y="147" fontSize="11" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="143" y="23" fontSize="11" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+          <text x="142" y="147" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#004d95">O</text>
+
+          {/* Tiệm cận x = -1 và y = 2 */}
+          <line x1="106" y1="16" x2="106" y2="172" stroke="#0284c7" strokeWidth="1.5" />
+          <line x1="18" y1="74" x2="222" y2="74" stroke="#0284c7" strokeWidth="1.5" />
+
+          {/* Hai nhánh đồ thị y = (2x+1)/(x+1) */}
+          <path d="M 22,67 C 74,64 96,56 101,18" fill="none" stroke="#d97706" strokeWidth="2.1" />
+          <path d="M 111,170 C 117,124 126,108 136,104 C 154,96 184,86 218,82" fill="none" stroke="#d97706" strokeWidth="2.1" />
+
+          <text x="99" y="147" fontSize="10.5" fontWeight="700" fill="#004d95" textAnchor="end">-1</text>
+          <text x="143" y="69" fontSize="10.5" fontWeight="700" fill="#004d95">2</text>
+          <text x="143" y="114" fontSize="10.5" fontWeight="700" fill="#004d95">1</text>
+        </svg>
+      );
+
+    case "t12-c1-end-1-39-prompt":
+      return (
+        <svg
+          viewBox="0 0 240 195"
+          className="w-full max-w-[225px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 1.38: Đồ thị hàm số có tiệm cận đứng x = -1, tiệm cận xiên y = x, cực tiểu (0; 1) và cực đại (-2; -3)"
+        >
+          {/* O(130, 96), scale = 22px/unit => x=-1(108), x=-2(86), y=1(74), y=-3(162) */}
+          <line x1="20" y1="96" x2="222" y2="96" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="225,96 218,92.5 218,99.5" fill="#334155" />
+          <line x1="130" y1="184" x2="130" y2="14" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="130,11 126.5,18 133.5,18" fill="#334155" />
+          <text x="218" y="109" fontSize="11" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="137" y="21" fontSize="11" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+          <text x="135" y="109" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#004d95">O</text>
+
+          {/* Tiệm cận đứng x = -1 và tiệm cận xiên y = x */}
+          <line x1="108" y1="14" x2="108" y2="184" stroke="#0284c7" strokeWidth="1.5" />
+          <line x1="42" y1="184" x2="212" y2="14" stroke="#0284c7" strokeWidth="1.5" />
+
+          {/* Hai nhánh đồ thị y = x + 1/(x+1) */}
+          <path d="M 114,18 C 118,62 123,74 130,74 C 142,74 164,54 206,16" fill="none" stroke="#d97706" strokeWidth="2.1" />
+          <path d="M 48,184 C 66,166 78,162 86,162 C 96,162 101,170 103,184" fill="none" stroke="#d97706" strokeWidth="2.1" />
+
+          {/* Gióng (-2; -3) */}
+          <line x1="86" y1="96" x2="86" y2="162" stroke="#64748b" strokeWidth="1.1" strokeDasharray="3 3" />
+          <line x1="86" y1="162" x2="130" y2="162" stroke="#64748b" strokeWidth="1.1" strokeDasharray="3 3" />
+          <text x="86" y="90" fontSize="10" fontWeight="700" fill="#004d95" textAnchor="middle">-2</text>
+          <text x="103" y="109" fontSize="10" fontWeight="700" fill="#004d95" textAnchor="end">-1</text>
+          <text x="137" y="78" fontSize="10" fontWeight="700" fill="#004d95">1</text>
+          <text x="136" y="166" fontSize="10" fontWeight="700" fill="#004d95">-3</text>
+        </svg>
+      );
+
+    case "t12-c1-end-1-44-prompt":
+      return (
+        <svg
+          viewBox="0 0 360 155"
+          className="w-full max-w-[345px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 1.39: Thấu kính hội tụ tiêu cự f, khoảng cách vật p và khoảng cách ảnh q"
+        >
+          {/* Trục chính */}
+          <line x1="20" y1="78" x2="340" y2="78" stroke="#334155" strokeWidth="1.4" strokeDasharray="6 3" />
+          {/* Thấu kính hội tụ ở x = 180 */}
+          <path d="M 180,32 Q 198,78 180,124 Q 162,78 180,32 Z" fill="#7dd3fc" fillOpacity="0.65" stroke="#0284c7" strokeWidth="1.9" />
+          {/* Điểm M(38,78), F(116,78), F'(244,78), M'(322,78) */}
+          <circle cx="38" cy="78" r="3" fill="#004d95" />
+          <circle cx="116" cy="78" r="2.8" fill="#0f172a" />
+          <circle cx="244" cy="78" r="2.8" fill="#0f172a" />
+          <circle cx="322" cy="78" r="3" fill="#004d95" />
+
+          {/* Các tia sáng qua thấu kính */}
+          <polyline points="38,78 180,44 322,78" fill="none" stroke="#0f172a" strokeWidth="1.4" />
+          <polyline points="38,78 180,62 322,78" fill="none" stroke="#0f172a" strokeWidth="1.4" />
+          <polyline points="38,78 180,94 322,78" fill="none" stroke="#0f172a" strokeWidth="1.4" />
+          <polyline points="38,78 180,112 322,78" fill="none" stroke="#0f172a" strokeWidth="1.4" />
+
+          {/* Kích thước f, f phía trên */}
+          <line x1="116" y1="22" x2="180" y2="22" stroke="#004d95" strokeWidth="1.4" />
+          <line x1="180" y1="22" x2="244" y2="22" stroke="#004d95" strokeWidth="1.4" />
+          <line x1="116" y1="22" x2="116" y2="78" stroke="#64748b" strokeWidth="1" strokeDasharray="3 3" />
+          <line x1="244" y1="22" x2="244" y2="78" stroke="#64748b" strokeWidth="1" strokeDasharray="3 3" />
+          <text x="148" y="16" fontSize="12" fontStyle="italic" fontWeight="700" fill="#004d95" textAnchor="middle">f</text>
+          <text x="212" y="16" fontSize="12" fontStyle="italic" fontWeight="700" fill="#004d95" textAnchor="middle">f</text>
+
+          {/* Kích thước p, q phía dưới */}
+          <line x1="38" y1="138" x2="180" y2="138" stroke="#004d95" strokeWidth="1.4" />
+          <line x1="180" y1="138" x2="322" y2="138" stroke="#004d95" strokeWidth="1.4" />
+          <line x1="38" y1="78" x2="38" y2="138" stroke="#64748b" strokeWidth="1" strokeDasharray="3 3" />
+          <line x1="180" y1="124" x2="180" y2="138" stroke="#64748b" strokeWidth="1" strokeDasharray="3 3" />
+          <line x1="322" y1="78" x2="322" y2="138" stroke="#64748b" strokeWidth="1" strokeDasharray="3 3" />
+          <text x="109" y="132" fontSize="12" fontStyle="italic" fontWeight="700" fill="#004d95" textAnchor="middle">p</text>
+          <text x="251" y="132" fontSize="12" fontStyle="italic" fontWeight="700" fill="#004d95" textAnchor="middle">q</text>
+
+          <text x="24" y="82" fontSize="12" fontStyle="italic" fontWeight="800" fill="#004d95">M</text>
+          <text x="116" y="72" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#004d95" textAnchor="middle">F</text>
+          <text x="244" y="72" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#004d95" textAnchor="middle">F&apos;</text>
+          <text x="328" y="82" fontSize="12" fontStyle="italic" fontWeight="800" fill="#004d95">M&apos;</text>
+        </svg>
+      );
+
+    case "t12-c1-end-1-46-prompt":
+      return (
+        <svg
+          viewBox="0 0 280 150"
+          className="w-full max-w-[265px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 1.40: Đường dây điện từ A đến M trên bờ biển AB = 10 km rồi ra đảo C cách B 4 km"
+        >
+          {/* B(62, 122), C(62, 26) [4km=96px], A(252, 122) [10km=190px], M(119, 122) [x=3km=57px] */}
+          <line x1="62" y1="26" x2="62" y2="122" stroke="#0f172a" strokeWidth="2" />
+          <line x1="62" y1="122" x2="252" y2="122" stroke="#0f172a" strokeWidth="2" />
+          <line x1="62" y1="26" x2="119" y2="122" stroke="#004d95" strokeWidth="2.1" />
+          <line x1="119" y1="122" x2="252" y2="122" stroke="#004d95" strokeWidth="2.4" />
+          {/* Đoạn BM = x cần tìm (nét liền đỏ) */}
+          <line x1="62" y1="122" x2="119" y2="122" stroke="#dc2626" strokeWidth="2.4" />
+          <polyline points="62,110 74,110 74,122" fill="none" stroke="#334155" strokeWidth="1.3" />
+
+          <circle cx="119" cy="122" r="3" fill="#dc2626" />
+          <text x="48" y="28" fontSize="13" fontStyle="italic" fontWeight="800" fill="#004d95">C</text>
+          <text x="48" y="130" fontSize="13" fontStyle="italic" fontWeight="800" fill="#004d95">B</text>
+          <text x="122" y="114" fontSize="13" fontStyle="italic" fontWeight="800" fill="#004d95">M</text>
+          <text x="252" y="114" fontSize="13" fontStyle="italic" fontWeight="800" fill="#004d95">A</text>
+          <text x="54" y="78" fontSize="12" fontWeight="700" fill="#004d95" textAnchor="end">4 km</text>
+          <text x="90" y="140" fontSize="12.5" fontWeight="800" fill="#dc2626" textAnchor="middle">x = ?</text>
+        </svg>
+      );
+
     default:
       return null;
   }

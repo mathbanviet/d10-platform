@@ -1,0 +1,311 @@
+{
+  "bookSlug": "toan-12-kntt",
+  "lessonSlug": "bai-tap-cuoi-chuong-1-toan-12-tap-1",
+  "chapterId": "chuong-1",
+  "volume": 1,
+  "title": "Bài tập cuối chương 1",
+  "seoTitle": "Giải Bài tập cuối chương 1 (1.30 – 1.46) - Toán 12 Tập 1 Kết nối tri thức",
+  "summary": "Lời giải chi tiết đầy đủ 17/17 bài tập cuối Chương 1 (10 câu trắc nghiệm 1.30 – 1.39 và 7 bài tự luận 1.40 – 1.46) trang 42 – 44 SGK Toán 12 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-25",
+  "items": [
+    {
+      "slug": "bai-1-30-trang-42-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.30 trang 42",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 42,
+      "excerpt": "Cho hàm số y = f(x) có đạo hàm trên khoảng (a; b). Phát biểu nào sau đây là đúng?",
+      "prompt": "Cho hàm số $y = f(x)$ có đạo hàm trên khoảng $(a; b)$. Phát biểu nào sau đây là đúng?\nA. Nếu $f'(x) \\ge 0$ với mọi $x$ thuộc $(a; b)$ thì hàm số $y = f(x)$ đồng biến trên $(a; b)$.\nB. Nếu $f'(x) > 0$ với mọi $x$ thuộc $(a; b)$ thì hàm số $y = f(x)$ đồng biến trên $(a; b)$.\nC. Hàm số $y = f(x)$ đồng biến trên $(a; b)$ khi và chỉ khi $f'(x) \\ge 0$ với mọi $x$ thuộc $(a; b)$.\nD. Hàm số $y = f(x)$ đồng biến trên $(a; b)$ khi và chỉ khi $f'(x) > 0$ với mọi $x$ thuộc $(a; b)$.",
+      "solution": [
+        "Theo định lí về tính đơn điệu của hàm số: nếu $f'(x) > 0$ với mọi $x \\in (a; b)$ thì hàm số $y = f(x)$ đồng biến trên $(a; b)$.",
+        "- A và C sai vì có thể xảy ra trường hợp hàm hằng $f'(x) = 0$ với mọi $x \\in (a; b)$.",
+        "- D sai vì hàm đồng biến vẫn có thể có $f'(x) = 0$ tại hữu hạn điểm (ví dụ $y = x^3$ có $y'(0) = 0$).",
+        "**Chọn đáp án B.**"
+      ]
+    },
+    {
+      "slug": "bai-1-31-trang-42-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.31 trang 42",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 42,
+      "excerpt": "Hàm số nào sau đây nghịch biến trên R?",
+      "prompt": "Hàm số nào sau đây nghịch biến trên $\\mathbb{R}$?\nA. $y = -x^3 + 3x^2 - 9x$.\nB. $y = -x^3 + x + 1$.\nC. $y = \\dfrac{x - 1}{x - 2}$.\nD. $y = 2x^2 + 3x + 2$.",
+      "solution": [
+        "Xét đáp án A: $y = -x^3 + 3x^2 - 9x$ có tập xác định $\\mathbb{R}$ và đạo hàm:",
+        "$$y' = -3x^2 + 6x - 9 = -3(x - 1)^2 - 6 < 0,\\quad \\forall x \\in \\mathbb{R}.$$",
+        "Vậy hàm số $y = -x^3 + 3x^2 - 9x$ nghịch biến trên $\\mathbb{R}$.",
+        "**Chọn đáp án A.**"
+      ]
+    },
+    {
+      "slug": "bai-1-32-trang-42-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.32 trang 42",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 42,
+      "excerpt": "Hàm số nào dưới đây không có cực trị?",
+      "prompt": "Hàm số nào dưới đây không có cực trị?\nA. $y = |x|$.\nB. $y = x^4$.\nC. $y = -x^3 + x$.\nD. $y = \\dfrac{2x - 1}{x + 1}$.",
+      "solution": [
+        "Xét đáp án D: $y = \\dfrac{2x - 1}{x + 1}$ ($x \\neq -1$) có $y' = \\dfrac{3}{(x + 1)^2} > 0$ với mọi $x \\neq -1$, nên hàm số luôn đồng biến trên từng khoảng xác định và **không có cực trị**.",
+        "(Các hàm $y = |x|$, $y = x^4$ đạt cực tiểu tại $x = 0$; hàm $y = -x^3 + x$ có hai cực trị tại $x = \\pm\\dfrac{1}{\\sqrt{3}}$).",
+        "**Chọn đáp án D.**"
+      ]
+    },
+    {
+      "slug": "bai-1-33-trang-42-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.33 trang 42",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 42,
+      "excerpt": "Giá trị cực tiểu của hàm số y = x^2 ln x là bao nhiêu?",
+      "prompt": "Giá trị cực tiểu của hàm số $y = x^2 \\ln x$ là\nA. $\\dfrac{1}{e}$.\nB. $-\\dfrac{1}{e}$.\nC. $-\\dfrac{1}{2e}$.\nD. $\\dfrac{1}{2e}$.",
+      "solution": [
+        "Tập xác định: $D = (0; +\\infty)$.",
+        "Đạo hàm: $y' = 2x\\ln x + x^2 \\cdot \\dfrac{1}{x} = x(2\\ln x + 1) = 0 \\Leftrightarrow \\ln x = -\\dfrac{1}{2} \\Leftrightarrow x = \\dfrac{1}{\\sqrt{e}}$.",
+        "Khi $x$ đi qua $\\dfrac{1}{\\sqrt{e}}$, $y'$ đổi dấu từ âm sang dương nên hàm số đạt cực tiểu tại $x = \\dfrac{1}{\\sqrt{e}}$:",
+        "$$y_{\\text{CT}} = \\left(\\dfrac{1}{\\sqrt{e}}\\right)^2 \\cdot \\ln\\left(\\dfrac{1}{\\sqrt{e}}\\right) = \\dfrac{1}{e} \\cdot \\left(-\\dfrac{1}{2}\\right) = -\\dfrac{1}{2e}.$$",
+        "**Chọn đáp án C.**"
+      ]
+    },
+    {
+      "slug": "bai-1-34-trang-42-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.34 trang 42",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 42,
+      "excerpt": "Giá trị lớn nhất của hàm số y = (x - 2)^2 e^x trên đoạn [1; 3] là bao nhiêu?",
+      "prompt": "Giá trị lớn nhất của hàm số $y = (x - 2)^2 \\cdot e^x$ trên đoạn $[1; 3]$ là\nA. $0$.\nB. $e^3$.\nC. $e^4$.\nD. $e$.",
+      "solution": [
+        "Ta có $y' = [2(x - 2) + (x - 2)^2]e^x = x(x - 2)e^x = 0 \\Leftrightarrow x = 0$ (loại) hoặc $x = 2 \\in [1; 3]$.",
+        "Tính giá trị tại các điểm: $y(1) = e$, $y(2) = 0$, $y(3) = e^3$.",
+        "Vậy $\\max_{[1; 3]} y = e^3$.",
+        "**Chọn đáp án B.**"
+      ]
+    },
+    {
+      "slug": "bai-1-35-trang-42-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.35 trang 42",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 42,
+      "excerpt": "Cho hàm số y = f(x) thoả mãn giới hạn tại 2+ và 2- bằng 1, tại vô cực bằng 2. Khẳng định nào đúng?",
+      "prompt": "Cho hàm số $y = f(x)$ thoả mãn $\\lim_{x \\to 2^+} f(x) = 1$; $\\lim_{x \\to 2^-} f(x) = 1$; $\\lim_{x \\to -\\infty} f(x) = 2$ và $\\lim_{x \\to +\\infty} f(x) = 2$. Khẳng định nào sau đây là đúng?\nA. Đường thẳng $x = 2$ là tiệm cận đứng của đồ thị hàm số.\nB. Đường thẳng $y = 2$ là tiệm cận ngang của đồ thị hàm số.\nC. Đường thẳng $y = 1$ là tiệm cận ngang của đồ thị hàm số.\nD. Đường thẳng $x = 2$ là tiệm cận ngang của đồ thị hàm số.",
+      "solution": [
+        "Vì $\\lim_{x \\to +\\infty} f(x) = 2$ và $\\lim_{x \\to -\\infty} f(x) = 2$ nên đường thẳng $y = 2$ là **tiệm cận ngang** của đồ thị hàm số.",
+        "**Chọn đáp án B.**"
+      ]
+    },
+    {
+      "slug": "bai-1-36-trang-42-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.36 trang 42",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 42,
+      "excerpt": "Tiệm cận xiên của đồ thị hàm số y = (x^2 + 2x - 2)/(x + 2) là đường thẳng nào?",
+      "prompt": "Tiệm cận xiên của đồ thị hàm số $y = \\dfrac{x^2 + 2x - 2}{x + 2}$ là\nA. $y = -2$.\nB. $y = 1$.\nC. $y = x + 2$.\nD. $y = x$.",
+      "solution": [
+        "Ta phân tích: $y = \\dfrac{x(x + 2) - 2}{x + 2} = x - \\dfrac{2}{x + 2}$.",
+        "Vì $\\lim_{x \\to \\pm\\infty} (y - x) = \\lim_{x \\to \\pm\\infty} \\left(-\\dfrac{2}{x + 2}\\right) = 0$ nên đường thẳng $y = x$ là tiệm cận xiên của đồ thị hàm số.",
+        "**Chọn đáp án D.**"
+      ]
+    },
+    {
+      "slug": "bai-1-37-trang-43-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.37 trang 43",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 43,
+      "excerpt": "Cho hàm số y = f(x) xác định trên R trừ {1; 3} có bảng biến thiên. Khẳng định nào sau đây là sai?",
+      "prompt": "Cho hàm số $y = f(x)$ xác định trên $\\mathbb{R} \\setminus \\{1; 3\\}$, liên tục trên mỗi khoảng xác định và có bảng biến thiên như hình dưới đây. Khẳng định nào sau đây là **sai**?\nA. Đường thẳng $y = 1$ là tiệm cận ngang của đồ thị hàm số đã cho.\nB. Đường thẳng $y = -1$ là tiệm cận ngang của đồ thị hàm số đã cho.\nC. Đường thẳng $x = 3$ là tiệm cận đứng của đồ thị hàm số đã cho.\nD. Đường thẳng $x = 1$ là tiệm cận đứng của đồ thị hàm số đã cho.",
+      "diagramId": "t12-c1-end-1-37-prompt",
+      "solution": [
+        "Từ bảng biến thiên, ta có:",
+        "- $\\lim_{x \\to -\\infty} f(x) = 1$ và $\\lim_{x \\to +\\infty} f(x) = -1$ nên $y = 1$ và $y = -1$ đều là tiệm cận ngang (A, B đúng).",
+        "- $\\lim_{x \\to 3^-} f(x) = +\\infty$ nên $x = 3$ là tiệm cận đứng (C đúng).",
+        "- $\\lim_{x \\to 1^-} f(x) = -1$ và $\\lim_{x \\to 1^+} f(x) = 7$ (đều hữu hạn) nên $x = 1$ **không** phải là tiệm cận đứng (D sai).",
+        "**Chọn đáp án D.**"
+      ]
+    },
+    {
+      "slug": "bai-1-38-trang-43-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.38 trang 43",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 43,
+      "excerpt": "Đồ thị trong Hình 1.37 là đồ thị của hàm số phân thức nào?",
+      "prompt": "Đồ thị trong Hình 1.37 là đồ thị của hàm số:\nA. $y = \\dfrac{x + 2}{x + 1}$.\nB. $y = \\dfrac{2x + 1}{x + 1}$.\nC. $y = \\dfrac{x - 1}{x + 1}$.\nD. $y = \\dfrac{x + 3}{1 - x}$.",
+      "diagramId": "t12-c1-end-1-38-prompt",
+      "diagramCaption": "Hình 1.37",
+      "solution": [
+        "Quan sát Hình 1.37, đồ thị hàm số có:",
+        "- Tiệm cận đứng $x = -1$ và tiệm cận ngang $y = 2$.",
+        "- Giao điểm với trục tung là $(0; 1)$.",
+        "Trong 4 phương án, chỉ có hàm số $y = \\dfrac{2x + 1}{x + 1}$ có TCĐ $x = -1$, TCN $y = 2$ và $y(0) = 1$.",
+        "**Chọn đáp án B.**"
+      ]
+    },
+    {
+      "slug": "bai-1-39-trang-43-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.39 trang 43",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 43,
+      "excerpt": "Đồ thị trong Hình 1.38 là đồ thị của hàm số phân thức nào?",
+      "prompt": "Đồ thị trong Hình 1.38 là đồ thị của hàm số:\nA. $y = x - \\dfrac{1}{x + 1}$.\nB. $y = \\dfrac{2x + 1}{x + 1}$.\nC. $y = \\dfrac{x^2 - x + 1}{x + 1}$.\nD. $y = \\dfrac{x^2 + x + 1}{x + 1}$.",
+      "diagramId": "t12-c1-end-1-39-prompt",
+      "diagramCaption": "Hình 1.38",
+      "solution": [
+        "Quan sát Hình 1.38, đồ thị có tiệm cận đứng $x = -1$, tiệm cận xiên $y = x$ và đi qua điểm cực tiểu $(0; 1)$, cực đại $(-2; -3)$.",
+        "Kiểm tra phương án D: $y = \\dfrac{x^2 + x + 1}{x + 1} = x + \\dfrac{1}{x + 1}$ có TCĐ $x = -1$, TCX $y = x$, $y(0) = 1$, $y(-2) = -3$ (hoàn toàn thoả mãn).",
+        "**Chọn đáp án D.**"
+      ]
+    },
+    {
+      "slug": "bai-1-40-trang-43-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.40 trang 43",
+      "sectionTitle": "B. Tự luận",
+      "page": 43,
+      "excerpt": "Xét chiều biến thiên và tìm các cực trị (nếu có) của các hàm số đa thức và phân thức.",
+      "prompt": "Xét chiều biến thiên và tìm các cực trị (nếu có) của các hàm số sau:\na) $y = x^3 - 3x^2 + 3x - 1$;\nb) $y = x^4 - 2x^2 - 1$;\nc) $y = \\dfrac{2x - 1}{3x + 1}$;\nd) $y = \\dfrac{x^2 + 2x + 2}{x + 1}$.",
+      "solution": [
+        "**a) $y = x^3 - 3x^2 + 3x - 1$:**",
+        "- $D = \\mathbb{R}$; $y' = 3x^2 - 6x + 3 = 3(x - 1)^2 \\ge 0$ với mọi $x \\in \\mathbb{R}$ ($y' = 0$ chỉ tại $x = 1$).",
+        "- Hàm số đồng biến trên $\\mathbb{R}$ và không có cực trị.",
+        "**b) $y = x^4 - 2x^2 - 1$:**",
+        "- $D = \\mathbb{R}$; $y' = 4x^3 - 4x = 4x(x^2 - 1) = 0 \\Leftrightarrow x = -1, x = 0, x = 1$.",
+        "- Hàm số đồng biến trên $(-1; 0)$ và $(1; +\\infty)$; nghịch biến trên $(-\\infty; -1)$ và $(0; 1)$.",
+        "- Cực đại: $y_{\\text{CĐ}} = y(0) = -1$ tại $x = 0$; cực tiểu: $y_{\\text{CT}} = y(\\pm 1) = -2$ tại $x = \\pm 1$.",
+        "**c) $y = \\dfrac{2x - 1}{3x + 1}$:**",
+        "- $D = \\mathbb{R} \\setminus \\left\\{-\\dfrac{1}{3}\\right\\}$; $y' = \\dfrac{5}{(3x + 1)^2} > 0$ với mọi $x \\neq -\\dfrac{1}{3}$.",
+        "- Hàm số đồng biến trên $\\left(-\\infty; -\\dfrac{1}{3}\\right)$ và $\\left(-\\dfrac{1}{3}; +\\infty\\right)$; không có cực trị.",
+        "**d) $y = \\dfrac{x^2 + 2x + 2}{x + 1} = x + 1 + \\dfrac{1}{x + 1}$:**",
+        "- $D = \\mathbb{R} \\setminus \\{-1\\}$; $y' = 1 - \\dfrac{1}{(x + 1)^2} = \\dfrac{x^2 + 2x}{(x + 1)^2} = 0 \\Leftrightarrow x = -2$ hoặc $x = 0$.",
+        "- Hàm số đồng biến trên $(-\\infty; -2)$ và $(0; +\\infty)$; nghịch biến trên $(-2; -1)$ và $(-1; 0)$.",
+        "- Cực đại: $y_{\\text{CĐ}} = y(-2) = -2$ tại $x = -2$; cực tiểu: $y_{\\text{CT}} = y(0) = 2$ tại $x = 0$."
+      ]
+    },
+    {
+      "slug": "bai-1-41-trang-44-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.41 trang 44",
+      "sectionTitle": "B. Tự luận",
+      "page": 44,
+      "excerpt": "Tìm giá trị lớn nhất và giá trị nhỏ nhất (nếu có) của y = (2x + 1)/(3x - 2) trên [2; +∞) và y = căn(2 - x^2).",
+      "prompt": "Tìm giá trị lớn nhất và giá trị nhỏ nhất (nếu có) của các hàm số sau:\na) $y = \\dfrac{2x + 1}{3x - 2}$ trên nửa khoảng $[2; +\\infty)$;\nb) $y = \\sqrt{2 - x^2}$.",
+      "solution": [
+        "**a) $y = \\dfrac{2x + 1}{3x - 2}$ trên $[2; +\\infty)$:**",
+        "- Đạo hàm: $y' = \\dfrac{-7}{(3x - 2)^2} < 0$ với mọi $x \\in [2; +\\infty)$, nên hàm số nghịch biến trên $[2; +\\infty)$.",
+        "- Ta có $y(2) = \\dfrac{5}{4}$ và $\\lim_{x \\to +\\infty} y = \\dfrac{2}{3}$.",
+        "- Vậy $\\max_{[2; +\\infty)} y = \\dfrac{5}{4}$ tại $x = 2$; hàm số không có giá trị nhỏ nhất trên $[2; +\\infty)$.",
+        "**b) $y = \\sqrt{2 - x^2}$:**",
+        "- Tập xác định: $D = [-\\sqrt{2}; \\sqrt{2}]$.",
+        "- Đạo hàm (với $x \\in (-\\sqrt{2}; \\sqrt{2})$): $y' = \\dfrac{-x}{\\sqrt{2 - x^2}} = 0 \\Leftrightarrow x = 0$.",
+        "- Tính giá trị: $y(-\\sqrt{2}) = 0$, $y(0) = \\sqrt{2}$, $y(\\sqrt{2}) = 0$.",
+        "- Vậy $\\max y = \\sqrt{2}$ tại $x = 0$; $\\min y = 0$ tại $x = \\pm\\sqrt{2}$."
+      ]
+    },
+    {
+      "slug": "bai-1-42-trang-44-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.42 trang 44",
+      "sectionTitle": "B. Tự luận",
+      "page": 44,
+      "excerpt": "Tìm các tiệm cận của đồ thị các hàm số y = (3x - 2)/(x + 1) và y = (x^2 + 2x - 1)/(2x - 1).",
+      "prompt": "Tìm các tiệm cận của đồ thị các hàm số sau:\na) $y = \\dfrac{3x - 2}{x + 1}$;\nb) $y = \\dfrac{x^2 + 2x - 1}{2x - 1}$.",
+      "solution": [
+        "**a) $y = \\dfrac{3x - 2}{x + 1}$ ($x \\neq -1$):**",
+        "- Tiệm cận đứng: $x = -1$ (vì $\\lim_{x \\to -1^+} y = -\\infty$, $\\lim_{x \\to -1^-} y = +\\infty$).",
+        "- Tiệm cận ngang: $y = 3$ (vì $\\lim_{x \\to \\pm\\infty} y = 3$).",
+        "**b) $y = \\dfrac{x^2 + 2x - 1}{2x - 1} = \\dfrac{1}{2}x + \\dfrac{5}{4} + \\dfrac{1}{4(2x - 1)}$ ($x \\neq \\dfrac{1}{2}$):**",
+        "- Tiệm cận đứng: $x = \\dfrac{1}{2}$ (vì $\\lim_{x \\to (1/2)^+} y = +\\infty$, $\\lim_{x \\to (1/2)^-} y = -\\infty$).",
+        "- Tiệm cận xiên: $y = \\dfrac{1}{2}x + \\dfrac{5}{4}$ (vì $\\lim_{x \\to \\pm\\infty} \\left[y - \\left(\\dfrac{1}{2}x + \\dfrac{5}{4}\\right)\\right] = \\lim_{x \\to \\pm\\infty} \\dfrac{1}{4(2x - 1)} = 0$)."
+      ]
+    },
+    {
+      "slug": "bai-1-43-trang-44-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.43 trang 44",
+      "sectionTitle": "B. Tự luận",
+      "page": 44,
+      "excerpt": "Khảo sát sự biến thiên và vẽ đồ thị của 3 hàm số y = -x^3 + 6x^2 - 9x + 12, y = (2x - 1)/(x + 1) và y = (x^2 - 2x)/(x - 1).",
+      "prompt": "Khảo sát sự biến thiên và vẽ đồ thị của các hàm số sau:\na) $y = -x^3 + 6x^2 - 9x + 12$;\nb) $y = \\dfrac{2x - 1}{x + 1}$;\nc) $y = \\dfrac{x^2 - 2x}{x - 1}$.",
+      "solution": [
+        "**a) $y = -x^3 + 6x^2 - 9x + 12$:**",
+        "- $D = \\mathbb{R}$; $y' = -3x^2 + 12x - 9 = 0 \\Leftrightarrow x = 1$ hoặc $x = 3$.",
+        "- Đồng biến trên $(1; 3)$; nghịch biến trên $(-\\infty; 1)$ và $(3; +\\infty)$.",
+        "- Cực tiểu: $y_{\\text{CT}} = y(1) = 8$; cực đại: $y_{\\text{CĐ}} = y(3) = 12$.",
+        "- Đồ thị đi qua $(0; 12), (1; 8), (2; 10), (3; 12), (4; 8)$ và nhận điểm uốn $I(2; 10)$ làm tâm đối xứng.",
+        "**b) $y = \\dfrac{2x - 1}{x + 1}$:**",
+        "- $D = \\mathbb{R} \\setminus \\{-1\\}$; $y' = \\dfrac{3}{(x + 1)^2} > 0$ nên đồng biến trên $(-\\infty; -1)$ và $(-1; +\\infty)$, không có cực trị.",
+        "- TCĐ $x = -1$, TCN $y = 2$; cắt $Oy$ tại $(0; -1)$, cắt $Ox$ tại $\\left(\\dfrac{1}{2}; 0\\right)$, nhận $I(-1; 2)$ làm tâm đối xứng.",
+        "**c) $y = \\dfrac{x^2 - 2x}{x - 1} = x - 1 - \\dfrac{1}{x - 1}$:**",
+        "- $D = \\mathbb{R} \\setminus \\{1\\}$; $y' = 1 + \\dfrac{1}{(x - 1)^2} > 0$ với mọi $x \\neq 1$, nên hàm số đồng biến trên $(-\\infty; 1)$ và $(1; +\\infty)$, không có cực trị.",
+        "- TCĐ $x = 1$, tiệm cận xiên $y = x - 1$; đi qua $(0; 0)$ và $(2; 0)$, nhận $I(1; 0)$ làm tâm đối xứng."
+      ]
+    },
+    {
+      "slug": "bai-1-44-trang-44-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.44 trang 44",
+      "sectionTitle": "B. Tự luận",
+      "page": 44,
+      "excerpt": "Thấu kính hội tụ tiêu cự f có 1/p + 1/q = 1/f (Hình 1.39). Viết q = g(p), tính giới hạn và lập bảng biến thiên.",
+      "prompt": "Xét một thấu kính hội tụ có tiêu cự $f$ (H.1.39). Khoảng cách $p$ từ vật đến thấu kính liên hệ với khoảng cách $q$ từ ảnh đến thấu kính bởi hệ thức:\n$$\\dfrac{1}{p} + \\dfrac{1}{q} = \\dfrac{1}{f}.$$\na) Viết công thức tính $q = g(p)$ như một hàm số của biến $p \\in (f; +\\infty)$.\nb) Tính các giới hạn $\\lim_{p \\to +\\infty} g(p)$; $\\lim_{p \\to f^+} g(p)$ và giải thích ý nghĩa các kết quả này.\nc) Lập bảng biến thiên của hàm số $q = g(p)$ trên khoảng $(f; +\\infty)$.",
+      "diagramId": "t12-c1-end-1-44-prompt",
+      "diagramCaption": "Hình 1.39",
+      "solution": [
+        "**a)** Từ $\\dfrac{1}{p} + \\dfrac{1}{q} = \\dfrac{1}{f}$ với $p > f > 0$, ta có:",
+        "$$\\dfrac{1}{q} = \\dfrac{1}{f} - \\dfrac{1}{p} = \\dfrac{p - f}{fp} \\Rightarrow q = g(p) = \\dfrac{fp}{p - f} = f + \\dfrac{f^2}{p - f}.$$",
+        "**b) Tính giới hạn và giải thích ý nghĩa:**",
+        "- $\\lim_{p \\to +\\infty} g(p) = \\lim_{p \\to +\\infty} \\left(f + \\dfrac{f^2}{p - f}\\right) = f$. Ý nghĩa: Khi vật đặt ở rất xa thấu kính thì ảnh tiến dần về tiêu điểm ảnh $F'$ (cách thấu kính một khoảng bằng tiêu cự $f$).",
+        "- $\\lim_{p \\to f^+} g(p) = \\lim_{p \\to f^+} \\left(f + \\dfrac{f^2}{p - f}\\right) = +\\infty$. Ý nghĩa: Khi vật tiến sát đến tiêu điểm vật $F$ (từ phía ngoài) thì ảnh lùi ra rất xa vô cùng.",
+        "**c)** Đạo hàm trên $(f; +\\infty)$: $g'(p) = -\\dfrac{f^2}{(p - f)^2} < 0$ với mọi $p > f$.",
+        "Do đó hàm số $q = g(p)$ **nghịch biến** trên $(f; +\\infty)$: khi $p$ tăng từ $f^+$ đến $+\\infty$ thì $q$ giảm liên tục từ $+\\infty$ xuống $f$."
+      ]
+    },
+    {
+      "slug": "bai-1-45-trang-44-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.45 trang 44",
+      "sectionTitle": "B. Tự luận",
+      "page": 44,
+      "excerpt": "Dân số của một quốc gia sau t năm kể từ năm 2023 là N(t) = 100 e^(0,012t). Ước tính năm 2030, 2035 và tìm năm tốc độ tăng đạt 1,6 triệu/năm.",
+      "prompt": "Dân số của một quốc gia sau $t$ (năm) kể từ năm $2023$ được ước tính bởi công thức:\n$$N(t) = 100e^{0{,}012t} \\text{ (} N(t) \\text{ được tính bằng triệu người, } 0 \\le t \\le 50\\text{)}.$$\na) Ước tính dân số của quốc gia này vào các năm $2030$ và $2035$ (kết quả tính bằng triệu người, làm tròn kết quả đến chữ số thập phân thứ ba).\nb) Xem $N(t)$ là hàm số của biến số $t$ xác định trên đoạn $[0; 50]$. Xét chiều biến thiên của hàm số $N(t)$ trên đoạn $[0; 50]$.\nc) Đạo hàm của hàm số $N(t)$ biểu thị tốc độ tăng dân số của quốc gia đó (tính bằng triệu người/năm). Vào năm nào tốc độ tăng dân số của quốc gia đó là $1{,}6$ triệu người/năm?",
+      "solution": [
+        "**a)** Ước tính dân số:",
+        "- Năm $2030$ ứng với $t = 2030 - 2023 = 7$: $N(7) = 100e^{0{,}012 \\cdot 7} = 100e^{0{,}084} \\approx 108{,}763$ (triệu người).",
+        "- Năm $2035$ ứng với $t = 2035 - 2023 = 12$: $N(12) = 100e^{0{,}012 \\cdot 12} = 100e^{0{,}144} \\approx 115{,}488$ (triệu người).",
+        "**b)** Đạo hàm của $N(t)$ trên $[0; 50]$ là:",
+        "$$N'(t) = 100 \\cdot 0{,}012 e^{0{,}012t} = 1{,}2e^{0{,}012t} > 0,\\quad \\forall t \\in [0; 50].$$",
+        "Vậy hàm số $N(t)$ **đồng biến** trên đoạn $[0; 50]$ (dân số tăng liên tục từ $100$ triệu người đến $100e^{0{,}6} \\approx 182{,}212$ triệu người).",
+        "**c)** Giải phương trình tốc độ tăng dân số bằng $1{,}6$ triệu người/năm:",
+        "$$N'(t) = 1{,}6 \\Leftrightarrow 1{,}2e^{0{,}012t} = 1{,}6 \\Leftrightarrow e^{0{,}012t} = \\dfrac{4}{3} \\Leftrightarrow t = \\dfrac{\\ln\\left(\\dfrac{4}{3}\\right)}{0{,}012} \\approx 23{,}97 \\approx 24\\text{ (năm)}.$$",
+        "Vậy vào khoảng năm $2023 + 24 = 2047$ thì tốc độ tăng dân số của quốc gia đó đạt $1{,}6$ triệu người/năm."
+      ]
+    },
+    {
+      "slug": "bai-1-46-trang-44-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.46 trang 44",
+      "sectionTitle": "B. Tự luận",
+      "page": 44,
+      "excerpt": "Đường dây điện từ A đến M trên bờ biển AB = 10 km rồi ra đảo C (CB = 4 km). Xác định vị trí M để tổng chi phí lắp đặt nhỏ nhất.",
+      "prompt": "Một đường dây điện được nối từ một nhà máy điện ở $A$ đến một hòn đảo ở $C$ như Hình 1.40. Khoảng cách từ $C$ đến $B$ là $4\\text{ km}$. Bờ biển chạy thẳng từ $A$ đến $B$ với khoảng cách là $10\\text{ km}$. Tổng chi phí lắp đặt cho $1\\text{ km}$ dây điện trên biển là $50$ triệu đồng, còn trên đất liền là $30$ triệu đồng. Xác định vị trí điểm $M$ trên đoạn $AB$ (điểm nối dây từ đất liền ra đảo) để tổng chi phí lắp đặt là nhỏ nhất.",
+      "diagramId": "t12-c1-end-1-46-prompt",
+      "diagramCaption": "Hình 1.40",
+      "solution": [
+        "Đặt $BM = x$ (km, $0 \\le x \\le 10$). Khi đó độ dài dây trên đất liền là $AM = 10 - x$ (km) và độ dài dây trên biển là:",
+        "$$CM = \\sqrt{CB^2 + BM^2} = \\sqrt{x^2 + 16}\\text{ (km)}.$$",
+        "Hàm tổng chi phí lắp đặt (tính bằng triệu đồng) là:",
+        "$$T(x) = 30(10 - x) + 50\\sqrt{x^2 + 16} = 300 - 30x + 50\\sqrt{x^2 + 16},\\quad x \\in [0; 10].$$",
+        "Tính đạo hàm:",
+        "$$T'(x) = -30 + \\dfrac{50x}{\\sqrt{x^2 + 16}} = 0 \\Leftrightarrow 50x = 30\\sqrt{x^2 + 16} \\Leftrightarrow 5x = 3\\sqrt{x^2 + 16}.$$",
+        "Bình phương hai vế (với $x \\ge 0$): $25x^2 = 9(x^2 + 16) \\Leftrightarrow 16x^2 = 144 \\Leftrightarrow x = 3 \\in [0; 10]$.",
+        "Ta có $T'(x) < 0$ trên $(0; 3)$ và $T'(x) > 0$ trên $(3; 10)$, nên tổng chi phí đạt giá trị nhỏ nhất tại $x = 3$ (với $T(3) = 460$ triệu đồng).",
+        "Vậy điểm $M$ cần đặt cách $B$ một khoảng $3\\text{ km}$ (tức cách nhà máy điện $A$ một khoảng $7\\text{ km}$)."
+      ]
+    }
+  ]
+}
