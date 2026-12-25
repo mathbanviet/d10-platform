@@ -1,0 +1,123 @@
+{
+  "bookSlug": "toan-12-kntt",
+  "lessonSlug": "bai-5-ung-dung-dao-ham-de-giai-quyet-mot-so-van-de-thuc-tien",
+  "chapterId": "chuong-1",
+  "volume": 1,
+  "title": "Bài 5: Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn",
+  "seoTitle": "Giải Bài 5: Ứng dụng đạo hàm giải quyết vấn đề thực tiễn - Toán 12 Tập 1 Kết nối tri thức",
+  "summary": "Lý thuyết quy trình giải bài toán tối ưu hoá, tốc độ thay đổi trong Vật lí – Kinh tế và lời giải chi tiết đầy đủ 4/4 bài tập Bài 5 (1.26 – 1.29) trang 40, 41 SGK Toán 12 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-25",
+  "theory": {
+    "slug": "ly-thuyet-bai-5-ung-dung-dao-ham-de-giai-quyet-mot-so-van-de-thuc-tien",
+    "title": "Lý thuyết Bài 5: Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn",
+    "summary": "Nắm vững ý nghĩa đạo hàm trong Vật lí (vận tốc, gia tốc), trong Kinh tế (chi phí biên, doanh thu biên, lợi nhuận) và quy trình 3 bước giải bài toán tối ưu hoá.",
+    "blocks": [
+      {
+        "heading": "1. Tốc độ thay đổi của một đại lượng",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "**Vật lí:** Nếu phương trình chuyển động là $s = s(t)$ thì vận tốc tức thời là $v(t) = s'(t)$ và gia tốc tức thời là $a(t) = v'(t) = s''(t)$. Vật tăng tốc khi $v(t)$ và $a(t)$ cùng dấu; giảm tốc khi $v(t)$ và $a(t)$ trái dấu.",
+          "**Kinh tế:** Nếu $C(x)$ là hàm tổng chi phí sản xuất $x$ đơn vị hàng hoá thì $C'(x)$ là **hàm chi phí biên**, biểu thị xấp xỉ chi phí sản xuất thêm $1$ đơn vị hàng hoá tiếp theo ($C'(x) \\approx C(x + 1) - C(x)$)."
+        ],
+        "diagramId": "t12-c1-b5-theory"
+      },
+      {
+        "heading": "2. Quy trình giải bài toán tối ưu hoá thực tiễn",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "**Bước 1:** Xác định đại lượng $Q$ cần làm lớn nhất hoặc nhỏ nhất và biểu diễn $Q$ theo một ẩn số $x$ cùng miền xác định phù hợp với điều kiện thực tế.",
+          "**Bước 2:** Tìm giá trị lớn nhất hoặc giá trị nhỏ nhất của hàm số $Q(x)$ trên miền xác định bằng công cụ đạo hàm và bảng biến thiên.",
+          "**Bước 3:** Đối chiếu điều kiện thực tế và kết luận bài toán."
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-1-26-trang-40-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.26 trang 40",
+      "sectionTitle": "Bài tập",
+      "page": 40,
+      "excerpt": "Một hạt chuyển động thẳng đứng với toạ độ y = t^3 - 12t + 3 (t >= 0). Tìm vận tốc, gia tốc, chiều chuyển động và quãng đường.",
+      "prompt": "Giả sử một hạt chuyển động trên một trục thẳng đứng chiều dương hướng lên trên sao cho toạ độ của hạt (đơn vị: mét) tại thời điểm $t$ (giây) là $y = t^3 - 12t + 3,\\; t \\ge 0$.\na) Tìm các hàm vận tốc và gia tốc.\nb) Khi nào thì hạt chuyển động lên trên và khi nào thì hạt chuyển động xuống dưới?\nc) Tìm quãng đường hạt đi được trong khoảng thời gian $0 \\le t \\le 3$.\nd) Khi nào hạt tăng tốc? Khi nào hạt giảm tốc?",
+      "solution": [
+        "**a)** Với $t \\ge 0$:",
+        "- Hàm vận tốc: $v(t) = y'(t) = 3t^2 - 12\\text{ (m/s)}$.",
+        "- Hàm gia tốc: $a(t) = v'(t) = 6t\\text{ (m/s}^2\\text{)}$.",
+        "**b)** Giải $v(t) = 0 \\Leftrightarrow 3t^2 - 12 = 0 \\Leftrightarrow t = 2$ (vì $t \\ge 0$):",
+        "- Hạt chuyển động **lên trên** khi $v(t) > 0 \\Leftrightarrow t > 2$ (giây).",
+        "- Hạt chuyển động **xuống dưới** khi $v(t) < 0 \\Leftrightarrow 0 \\le t < 2$ (giây).",
+        "**c)** Trong khoảng $0 \\le t \\le 3$, hạt đổi chiều chuyển động tại $t = 2$:",
+        "- Ta có $y(0) = 3$, $y(2) = 2^3 - 12 \\cdot 2 + 3 = -13$, $y(3) = 3^3 - 12 \\cdot 3 + 3 = -6$.",
+        "- Quãng đường hạt đi được trong khoảng $0 \\le t \\le 3$ là:",
+        "$$S = |y(2) - y(0)| + |y(3) - y(2)| = |-13 - 3| + |-6 - (-13)| = 16 + 7 = 23\\text{ (m)}.$$",
+        "**d)** Vì $a(t) = 6t > 0$ với mọi $t > 0$:",
+        "- Hạt **tăng tốc** khi $v(t)$ và $a(t)$ cùng dấu, tức $v(t) > 0 \\Leftrightarrow t > 2$ (giây).",
+        "- Hạt **giảm tốc** khi $v(t)$ và $a(t)$ trái dấu, tức $v(t) < 0 \\Leftrightarrow 0 < t < 2$ (giây)."
+      ]
+    },
+    {
+      "slug": "bai-1-27-trang-41-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.27 trang 41",
+      "sectionTitle": "Bài tập",
+      "page": 41,
+      "excerpt": "Chi phí sản xuất C(x) = 23 000 + 50x - 0,5x^2 + 0,00175x^3. Tìm hàm chi phí biên, tính C'(100) và so sánh với chi phí đơn vị thứ 101.",
+      "prompt": "Giả sử chi phí (tính bằng trăm nghìn đồng) để sản xuất $x$ đơn vị hàng hoá nào đó là:\n$$C(x) = 23\\,000 + 50x - 0{,}5x^2 + 0{,}00175x^3.$$\na) Tìm hàm chi phí biên.\nb) Tìm $C'(100)$ và giải thích ý nghĩa của nó.\nc) So sánh $C'(100)$ với chi phí sản xuất đơn vị hàng hoá thứ $101$.",
+      "solution": [
+        "**a)** Hàm chi phí biên là đạo hàm của hàm chi phí $C(x)$:",
+        "$$C'(x) = 50 - x + 0{,}00525x^2.$$",
+        "**b)** Tại $x = 100$:",
+        "$$C'(100) = 50 - 100 + 0{,}00525 \\cdot 100^2 = 50 - 100 + 52{,}5 = 2{,}5\\text{ (trăm nghìn đồng)} = 250\\,000\\text{ đồng}.$$",
+        "**Ý nghĩa:** Tại mức sản lượng $100$ đơn vị hàng hoá, chi phí ước tính để sản xuất thêm $1$ đơn vị hàng hoá tiếp theo (đơn vị thứ $101$) là khoảng $250\\,000$ đồng.",
+        "**c)** Chi phí thực tế để sản xuất đơn vị hàng hoá thứ $101$ là:",
+        "- $C(100) = 23\\,000 + 50 \\cdot 100 - 0{,}5 \\cdot 100^2 + 0{,}00175 \\cdot 100^3 = 24\\,750$ (trăm nghìn đồng).",
+        "- $C(101) = 23\\,000 + 50 \\cdot 101 - 0{,}5 \\cdot 101^2 + 0{,}00175 \\cdot 101^3 = 24\\,752{,}52675$ (trăm nghìn đồng).",
+        "- Hiệu chi phí: $C(101) - C(100) = 2{,}52675$ (trăm nghìn đồng) $= 252\\,675$ đồng.",
+        "**So sánh:** Giá trị $C'(100) = 2{,}5$ rất xấp xỉ với chi phí thực tế sản xuất đơn vị thứ $101$ là $2{,}52675$ (chỉ chênh lệch $0{,}02675$ trăm nghìn đồng, tức $2\\,675$ đồng)."
+      ]
+    },
+    {
+      "slug": "bai-1-28-trang-41-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.28 trang 41",
+      "sectionTitle": "Bài tập",
+      "page": 41,
+      "excerpt": "Khu chung cư có 100 căn hộ, giá 8 triệu/tháng kín phòng, cứ tăng 100 nghìn thì trống 1 căn. Đặt giá thuê bao nhiêu để doanh thu lớn nhất?",
+      "prompt": "Người quản lí của một khu chung cư có $100$ căn hộ cho thuê nhận thấy rằng tất cả các căn hộ sẽ có người thuê nếu giá thuê một căn hộ là $8$ triệu đồng một tháng. Một cuộc khảo sát thị trường cho thấy rằng, trung bình cứ mỗi lần tăng giá thuê căn hộ thêm $100$ nghìn đồng thì sẽ có thêm một căn hộ bị bỏ trống. Người quản lí nên đặt giá thuê mỗi căn hộ là bao nhiêu để doanh thu là lớn nhất?",
+      "solution": [
+        "Gọi $x$ là số lần tăng giá thuê thêm $100$ nghìn đồng ($0{,}1$ triệu đồng), điều kiện $0 \\le x \\le 100$.",
+        "- Giá thuê mỗi căn hộ sau khi tăng là: $8 + 0{,}1x$ (triệu đồng/tháng).",
+        "- Số căn hộ có người thuê là: $100 - x$ (căn hộ).",
+        "- Hàm tổng doanh thu hằng tháng (tính bằng triệu đồng) là:",
+        "$$R(x) = (8 + 0{,}1x)(100 - x) = -0{,}1x^2 + 2x + 800,\\quad x \\in [0; 100].$$",
+        "Tính đạo hàm: $R'(x) = -0{,}2x + 2 = 0 \\Leftrightarrow x = 10 \\in [0; 100]$.",
+        "Vì $R'(x) > 0$ trên $(0; 10)$ và $R'(x) < 0$ trên $(10; 100)$ nên doanh thu đạt giá trị lớn nhất tại $x = 10$ (khi đó doanh thu là $R(10) = 810$ triệu đồng/tháng).",
+        "Vậy người quản lí nên đặt giá thuê mỗi căn hộ là $8 + 0{,}1 \\cdot 10 = 9$ triệu đồng một tháng."
+      ]
+    },
+    {
+      "slug": "bai-1-29-trang-41-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.29 trang 41",
+      "sectionTitle": "Bài tập",
+      "page": 41,
+      "excerpt": "Hàm cầu p = 354/(1 + 0,01x). Tìm hàm x(p), tập xác định, khảo sát và nêu ý nghĩa thực tiễn của giới hạn khi p -> 0+.",
+      "prompt": "Giả sử hàm cầu đối với một loại hàng hoá được cho bởi công thức\n$$p = \\dfrac{354}{1 + 0{,}01x},\\; x \\ge 0,$$\ntrong đó $p$ là giá bán (nghìn đồng) của mỗi đơn vị sản phẩm và $x$ là số lượng đơn vị sản phẩm đã bán.\na) Tìm công thức tính $x$ như là hàm số của $p$. Tìm tập xác định của hàm số này. Tính số đơn vị sản phẩm đã bán khi giá bán của mỗi đơn vị sản phẩm là $240$ nghìn đồng.\nb) Khảo sát sự biến thiên và vẽ đồ thị của hàm số $x = x(p)$. Từ đồ thị đã vẽ, hãy cho biết:\n- Số lượng đơn vị sản phẩm bán được sẽ thay đổi thế nào khi giá bán $p$ tăng;\n- Ý nghĩa thực tiễn của giới hạn $\\lim_{p \\to 0^+} x(p)$.",
+      "solution": [
+        "**a)** Từ $p = \\dfrac{354}{1 + 0{,}01x}$ ($x \\ge 0 \\Rightarrow 0 < p \\le 354$), ta có:",
+        "$$1 + 0{,}01x = \\dfrac{354}{p} \\Rightarrow 0{,}01x = \\dfrac{354}{p} - 1 \\Rightarrow x(p) = \\dfrac{35\\,400}{p} - 100.$$",
+        "- Tập xác định của hàm số $x(p)$ là $D = (0; 354]$.",
+        "- Khi giá bán $p = 240$ nghìn đồng, số đơn vị sản phẩm đã bán là:",
+        "$$x(240) = \\dfrac{35\\,400}{240} - 100 = 147{,}5 - 100 = 47{,}5 \\text{ (đơn vị sản phẩm)}.$$",
+        "**b) Khảo sát sự biến thiên của $x(p) = \\dfrac{35\\,400}{p} - 100$ trên $(0; 354]$:**",
+        "- Đạo hàm: $x'(p) = -\\dfrac{35\\,400}{p^2} < 0$ với mọi $p \\in (0; 354]$, nên hàm số nghịch biến trên $(0; 354]$.",
+        "- Giới hạn: $\\lim_{p \\to 0^+} x(p) = +\\infty$ (đường thẳng $p = 0$ là tiệm cận đứng); tại $p = 354$ ta có $x(354) = 0$.",
+        "- **Nhận xét từ đồ thị:**",
+        "  + Khi giá bán $p$ tăng thì số lượng đơn vị sản phẩm bán được $x(p)$ **giảm dần** (và bằng $0$ khi giá bán đạt $354$ nghìn đồng).",
+        "  + Giới hạn $\\lim_{p \\to 0^+} x(p) = +\\infty$ cho thấy khi giá bán giảm xuống rất thấp (tiến gần về $0$, gần như cho không) thì nhu cầu mua hàng sẽ tăng lên vô cùng lớn."
+      ]
+    }
+  ]
+}

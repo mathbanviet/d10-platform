@@ -7429,6 +7429,138 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t12-c1-b4-theory":
+      return (
+        <svg
+          viewBox="0 0 360 165"
+          className="w-full max-w-[350px] h-auto mx-auto"
+          role="img"
+          aria-label="Ba dạng đồ thị khảo sát cơ bản: bậc ba, phân thức bậc nhất trên bậc nhất, phân thức bậc hai trên bậc nhất"
+        >
+          {/* 1. Bậc ba */}
+          <line x1="12" y1="86" x2="108" y2="86" stroke="#64748b" strokeWidth="1.2" />
+          <line x1="60" y1="138" x2="60" y2="18" stroke="#64748b" strokeWidth="1.2" />
+          <path d="M 22,126 C 34,54 46,44 54,56 C 64,70 72,112 82,112 C 92,112 98,66 104,26" fill="none" stroke="#004d95" strokeWidth="2.1" />
+          <text x="60" y="154" fontSize="11" fontWeight="800" fill="#0f172a" textAnchor="middle">Hàm bậc ba</text>
+
+          {/* 2. Bậc nhất / bậc nhất */}
+          <line x1="132" y1="86" x2="228" y2="86" stroke="#64748b" strokeWidth="1.2" />
+          <line x1="180" y1="138" x2="180" y2="18" stroke="#64748b" strokeWidth="1.2" />
+          <line x1="194" y1="18" x2="194" y2="138" stroke="#dc2626" strokeWidth="1.2" strokeDasharray="3 3" />
+          <line x1="132" y1="68" x2="228" y2="68" stroke="#059669" strokeWidth="1.2" strokeDasharray="3 3" />
+          <path d="M 136,72 C 170,74 184,84 190,134" fill="none" stroke="#004d95" strokeWidth="2.1" />
+          <path d="M 198,22 C 202,52 210,62 224,64" fill="none" stroke="#004d95" strokeWidth="2.1" />
+          <text x="180" y="154" fontSize="11" fontWeight="800" fill="#0f172a" textAnchor="middle">Phân thức (1/1)</text>
+
+          {/* 3. Bậc hai / bậc nhất có tiệm cận xiên */}
+          <line x1="252" y1="86" x2="348" y2="86" stroke="#64748b" strokeWidth="1.2" />
+          <line x1="300" y1="138" x2="300" y2="18" stroke="#64748b" strokeWidth="1.2" />
+          <line x1="306" y1="18" x2="306" y2="138" stroke="#dc2626" strokeWidth="1.2" strokeDasharray="3 3" />
+          <line x1="256" y1="126" x2="344" y2="30" stroke="#059669" strokeWidth="1.2" strokeDasharray="4 3" />
+          <path d="M 260,126 C 280,104 294,104 301,134" fill="none" stroke="#004d95" strokeWidth="2.1" />
+          <path d="M 311,22 C 316,54 326,56 344,34" fill="none" stroke="#004d95" strokeWidth="2.1" />
+          <text x="300" y="154" fontSize="11" fontWeight="800" fill="#0f172a" textAnchor="middle">Phân thức (2/1)</text>
+        </svg>
+      );
+
+    case "t12-c1-b4-1-25-prompt":
+      return (
+        <svg
+          viewBox="0 0 260 130"
+          className="w-full max-w-[245px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 1.33: Mạch điện gồm điện trở 8 ôm mắc song song với biến trở x"
+        >
+          {/* Hai nhánh song song */}
+          <line x1="20" y1="65" x2="54" y2="65" stroke="#dc2626" strokeWidth="2" />
+          <line x1="206" y1="65" x2="240" y2="65" stroke="#dc2626" strokeWidth="2" />
+          <line x1="54" y1="34" x2="54" y2="96" stroke="#dc2626" strokeWidth="2" />
+          <line x1="206" y1="34" x2="206" y2="96" stroke="#dc2626" strokeWidth="2" />
+          {/* Nhánh trên: điện trở 8 Ω */}
+          <line x1="54" y1="34" x2="90" y2="34" stroke="#dc2626" strokeWidth="2" />
+          <polyline
+            points="90,34 96,24 106,44 116,24 126,44 136,24 146,44 156,24 166,34"
+            fill="none"
+            stroke="#0f172a"
+            strokeWidth="2"
+          />
+          <line x1="166" y1="34" x2="206" y2="34" stroke="#dc2626" strokeWidth="2" />
+          <text x="128" y="18" fontSize="13" fontWeight="800" fill="#059669" textAnchor="middle">8 Ω</text>
+
+          {/* Nhánh dưới: biến trở x */}
+          <line x1="54" y1="96" x2="90" y2="96" stroke="#dc2626" strokeWidth="2" />
+          <polyline
+            points="90,96 96,86 106,106 116,86 126,106 136,86 146,106 156,86 166,96"
+            fill="none"
+            stroke="#0f172a"
+            strokeWidth="2"
+          />
+          <line x1="166" y1="96" x2="206" y2="96" stroke="#dc2626" strokeWidth="2" />
+          {/* Con chạy biến trở */}
+          <line x1="128" y1="120" x2="128" y2="108" stroke="#0f172a" strokeWidth="1.8" />
+          <polygon points="128,104 124,111 132,111" fill="#0f172a" />
+          <text x="128" y="79" fontSize="13.5" fontStyle="italic" fontWeight="800" fill="#0284c7" textAnchor="middle">x</text>
+        </svg>
+      );
+
+    case "t12-c1-b4-1-25-sol":
+      return (
+        <svg
+          viewBox="0 0 280 175"
+          className="w-full max-w-[265px] h-auto mx-auto"
+          role="img"
+          aria-label="Đồ thị hàm điện trở tương đương R(x) = 8x/(x + 8) với x > 0 tăng dần và tiệm cận ngang y = 8"
+        >
+          <line x1="24" y1="146" x2="262" y2="146" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="265,146 258,142.5 258,149.5" fill="#334155" />
+          <line x1="48" y1="164" x2="48" y2="16" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="48,13 44.5,20 51.5,20" fill="#334155" />
+          <text x="258" y="160" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="36" y="23" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#334155">R</text>
+          <text x="37" y="159" fontSize="11" fontStyle="italic" fontWeight="700" fill="#334155">O</text>
+
+          {/* Tiệm cận ngang R = 8 (y = 46) */}
+          <line x1="48" y1="46" x2="256" y2="46" stroke="#dc2626" strokeWidth="1.5" strokeDasharray="5 3" />
+          <text x="41" y="50" fontSize="11.5" fontWeight="800" fill="#dc2626" textAnchor="end">8</text>
+          <text x="206" y="38" fontSize="11" fontWeight="700" fill="#dc2626">TCN: R = 8</text>
+
+          {/* Đường cong R(x) = 8x/(x+8): (0,0)->(48,146), (8,4)->(108,96), (24,6)->(228,71) */}
+          <path d="M 48,146 C 68,118 86,105 108,96 C 146,80 192,70 252,61" fill="none" stroke="#004d95" strokeWidth="2.3" />
+          <line x1="108" y1="96" x2="108" y2="146" stroke="#64748b" strokeWidth="1.1" strokeDasharray="3 3" />
+          <line x1="48" y1="96" x2="108" y2="96" stroke="#64748b" strokeWidth="1.1" strokeDasharray="3 3" />
+          <circle cx="108" cy="96" r="2.8" fill="#004d95" />
+          <text x="108" y="160" fontSize="11" fontWeight="700" fill="#004d95" textAnchor="middle">8</text>
+          <text x="41" y="100" fontSize="11" fontWeight="700" fill="#004d95" textAnchor="end">4</text>
+        </svg>
+      );
+
+    case "t12-c1-b5-theory":
+      return (
+        <svg
+          viewBox="0 0 280 175"
+          className="w-full max-w-[265px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa ứng dụng đạo hàm tìm điểm cực đại tối ưu trong bài toán thực tiễn"
+        >
+          <line x1="22" y1="146" x2="262" y2="146" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="265,146 258,142.5 258,149.5" fill="#334155" />
+          <line x1="50" y1="164" x2="50" y2="16" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="50,13 46.5,20 53.5,20" fill="#334155" />
+          <text x="256" y="160" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="34" y="23" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#334155">P(x)</text>
+
+          {/* Đường cong lợi nhuận tối ưu */}
+          <path d="M 50,158 C 92,102 126,38 158,38 C 192,38 220,96 244,158" fill="none" stroke="#d97706" strokeWidth="2.4" />
+          <line x1="158" y1="38" x2="158" y2="146" stroke="#dc2626" strokeWidth="1.3" strokeDasharray="4 3" />
+          <line x1="50" y1="38" x2="158" y2="38" stroke="#dc2626" strokeWidth="1.3" strokeDasharray="4 3" />
+          <circle cx="158" cy="38" r="4" fill="#dc2626" />
+
+          <text x="158" y="27" fontSize="11.5" fontWeight="800" fill="#dc2626" textAnchor="middle">P&apos;(x₀) = 0 (Tối ưu)</text>
+          <text x="158" y="160" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#dc2626" textAnchor="middle">x₀</text>
+          <text x="44" y="42" fontSize="11" fontWeight="700" fill="#dc2626" textAnchor="end">Pmax</text>
+        </svg>
+      );
+
     default:
       return null;
   }

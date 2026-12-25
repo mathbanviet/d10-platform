@@ -1,0 +1,147 @@
+{
+  "bookSlug": "toan-12-kntt",
+  "lessonSlug": "bai-4-khao-sat-su-bien-thien-va-ve-do-thi-cua-ham-so",
+  "chapterId": "chuong-1",
+  "volume": 1,
+  "title": "Bài 4: Khảo sát sự biến thiên và vẽ đồ thị của hàm số",
+  "seoTitle": "Giải Bài 4: Khảo sát sự biến thiên và vẽ đồ thị của hàm số - Toán 12 Tập 1 Kết nối tri thức",
+  "summary": "Lý thuyết quy trình khảo sát 3 dạng hàm số cơ bản và lời giải chi tiết đầy đủ 5/5 bài tập Bài 4 (1.21 – 1.25) trang 32 SGK Toán 12 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-25",
+  "theory": {
+    "slug": "ly-thuyet-bai-4-khao-sat-su-bien-thien-va-ve-do-thi-cua-ham-so",
+    "title": "Lý thuyết Bài 4: Khảo sát sự biến thiên và vẽ đồ thị của hàm số",
+    "summary": "Nắm vững sơ đồ 4 bước khảo sát sự biến thiên và vẽ đồ thị của hàm số bậc ba, hàm phân thức bậc nhất trên bậc nhất và hàm phân thức bậc hai trên bậc nhất.",
+    "blocks": [
+      {
+        "heading": "1. Sơ đồ khảo sát hàm số",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "**Bước 1:** Tìm tập xác định của hàm số.",
+          "**Bước 2:** Khảo sát sự biến thiên: tính đạo hàm $y'$, tìm điểm $y' = 0$ hoặc không xác định; tìm khoảng đơn điệu, cực trị; tính các giới hạn tại vô cực, giới hạn vô cực và tìm các đường tiệm cận (nếu có); lập bảng biến thiên.",
+          "**Bước 3:** Vẽ đồ thị: tìm giao điểm với các trục toạ độ, lấy thêm điểm đặc biệt, vẽ đường tiệm cận (nếu có), xác định tính đối xứng và vẽ đồ thị."
+        ],
+        "diagramId": "t12-c1-b4-theory"
+      },
+      {
+        "heading": "2. Tính đối xứng của các đồ thị thường gặp",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "**Hàm số bậc ba $y = ax^3 + bx^2 + cx + d$ ($a \\neq 0$):** Nhận điểm uốn $I\\left(-\\dfrac{b}{3a}; y\\left(-\\dfrac{b}{3a}\\right)\\right)$ làm tâm đối xứng.",
+          "**Hàm phân thức $y = \\dfrac{ax + b}{cx + d}$:** Nhận giao điểm hai đường tiệm cận (đứng và ngang) làm tâm đối xứng.",
+          "**Hàm phân thức $y = \\dfrac{ax^2 + bx + c}{px + q}$:** Nhận giao điểm của tiệm cận đứng và tiệm cận xiên làm tâm đối xứng."
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-1-21-trang-32-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.21 trang 32",
+      "sectionTitle": "Bài tập",
+      "page": 32,
+      "excerpt": "Khảo sát sự biến thiên và vẽ đồ thị của các hàm số bậc ba y = -x^3 + 3x + 1 và y = x^3 + 3x^2 - x - 1.",
+      "prompt": "Khảo sát sự biến thiên và vẽ đồ thị của các hàm số sau:\na) $y = -x^3 + 3x + 1$;\nb) $y = x^3 + 3x^2 - x - 1$.",
+      "solution": [
+        "**a) $y = -x^3 + 3x + 1$:**",
+        "- Tập xác định: $D = \\mathbb{R}$.",
+        "- Sự biến thiên: $y' = -3x^2 + 3 = 0 \\Leftrightarrow x = -1$ hoặc $x = 1$.",
+        "  + Hàm số đồng biến trên $(-1; 1)$; nghịch biến trên $(-\\infty; -1)$ và $(1; +\\infty)$.",
+        "  + Cực đại: $y_{\\text{CĐ}} = y(1) = 3$ tại $x = 1$; cực tiểu: $y_{\\text{CT}} = y(-1) = -1$ tại $x = -1$.",
+        "  + Giới hạn: $\\lim_{x \\to -\\infty} y = +\\infty$, $\\lim_{x \\to +\\infty} y = -\\infty$.",
+        "- Đồ thị: đi qua $(-2; 3), (-1; -1), (0; 1), (1; 3), (2; -1)$ và nhận điểm uốn $I(0; 1)$ làm tâm đối xứng.",
+        "**b) $y = x^3 + 3x^2 - x - 1$:**",
+        "- Tập xác định: $D = \\mathbb{R}$.",
+        "- Sự biến thiên: $y' = 3x^2 + 6x - 1 = 0 \\Leftrightarrow x_1 = -1 - \\dfrac{2\\sqrt{3}}{3} \\approx -2{,}15$ hoặc $x_2 = -1 + \\dfrac{2\\sqrt{3}}{3} \\approx 0{,}15$.",
+        "  + Hàm số đồng biến trên $(-\\infty; x_1)$ và $(x_2; +\\infty)$; nghịch biến trên $(x_1; x_2)$.",
+        "  + Cực đại tại $x_1 = -1 - \\dfrac{2\\sqrt{3}}{3}$ ($y_{\\text{CĐ}} = 2 + \\dfrac{16\\sqrt{3}}{9} \\approx 5{,}08$); cực tiểu tại $x_2 = -1 + \\dfrac{2\\sqrt{3}}{3}$ ($y_{\\text{CT}} = 2 - \\dfrac{16\\sqrt{3}}{9} \\approx -1{,}08$).",
+        "  + Giới hạn: $\\lim_{x \\to -\\infty} y = -\\infty$, $\\lim_{x \\to +\\infty} y = +\\infty$.",
+        "- Đồ thị: cắt trục tung tại $(0; -1)$, đi qua $(-3; 2), (-1; 2), (1; 2)$ và nhận điểm uốn $I(-1; 2)$ làm tâm đối xứng."
+      ]
+    },
+    {
+      "slug": "bai-1-22-trang-32-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.22 trang 32",
+      "sectionTitle": "Bài tập",
+      "page": 32,
+      "excerpt": "Khảo sát sự biến thiên và vẽ đồ thị của các hàm số phân thức y = (2x + 1)/(x + 1) và y = (x + 3)/(1 - x).",
+      "prompt": "Khảo sát sự biến thiên và vẽ đồ thị của các hàm số sau:\na) $y = \\dfrac{2x + 1}{x + 1}$;\nb) $y = \\dfrac{x + 3}{1 - x}$.",
+      "solution": [
+        "**a) $y = \\dfrac{2x + 1}{x + 1}$:**",
+        "- Tập xác định: $D = \\mathbb{R} \\setminus \\{-1\\}$.",
+        "- Đạo hàm: $y' = \\dfrac{1}{(x + 1)^2} > 0$ với mọi $x \\neq -1$. Hàm số đồng biến trên $(-\\infty; -1)$ và $(-1; +\\infty)$, không có cực trị.",
+        "- Tiệm cận: TCĐ $x = -1$ (vì $\\lim_{x \\to -1^+} y = -\\infty, \\lim_{x \\to -1^-} y = +\\infty$); TCN $y = 2$ (vì $\\lim_{x \\to \\pm\\infty} y = 2$).",
+        "- Đồ thị: cắt $Oy$ tại $(0; 1)$, cắt $Ox$ tại $\\left(-\\dfrac{1}{2}; 0\\right)$, đi qua $(-2; 3)$ và nhận $I(-1; 2)$ làm tâm đối xứng.",
+        "**b) $y = \\dfrac{x + 3}{1 - x}$:**",
+        "- Tập xác định: $D = \\mathbb{R} \\setminus \\{1\\}$.",
+        "- Đạo hàm: $y' = \\dfrac{4}{(1 - x)^2} > 0$ với mọi $x \\neq 1$. Hàm số đồng biến trên $(-\\infty; 1)$ và $(1; +\\infty)$, không có cực trị.",
+        "- Tiệm cận: TCĐ $x = 1$ (vì $\\lim_{x \\to 1^-} y = +\\infty, \\lim_{x \\to 1^+} y = -\\infty$); TCN $y = -1$ (vì $\\lim_{x \\to \\pm\\infty} y = -1$).",
+        "- Đồ thị: cắt $Oy$ tại $(0; 3)$, cắt $Ox$ tại $(-3; 0)$, đi qua $(2; -5), (3; -3)$ và nhận $I(1; -1)$ làm tâm đối xứng."
+      ]
+    },
+    {
+      "slug": "bai-1-23-trang-32-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.23 trang 32",
+      "sectionTitle": "Bài tập",
+      "page": 32,
+      "excerpt": "Khảo sát sự biến thiên và vẽ đồ thị các hàm phân thức bậc hai trên bậc nhất y = (2x^2 - x + 4)/(x - 1) và y = (x^2 + 2x + 1)/(x + 3).",
+      "prompt": "Khảo sát sự biến thiên và vẽ đồ thị của các hàm số sau:\na) $y = \\dfrac{2x^2 - x + 4}{x - 1}$;\nb) $y = \\dfrac{x^2 + 2x + 1}{x + 3}$.",
+      "solution": [
+        "**a) $y = \\dfrac{2x^2 - x + 4}{x - 1} = 2x + 1 + \\dfrac{5}{x - 1}$:**",
+        "- Tập xác định: $D = \\mathbb{R} \\setminus \\{1\\}$.",
+        "- Đạo hàm: $y' = 2 - \\dfrac{5}{(x - 1)^2} = \\dfrac{2x^2 - 4x - 3}{(x - 1)^2} = 0 \\Leftrightarrow x = 1 \\pm \\dfrac{\\sqrt{10}}{2}$.",
+        "- Hàm số đồng biến trên $\\left(-\\infty; 1 - \\dfrac{\\sqrt{10}}{2}\\right)$ và $\\left(1 + \\dfrac{\\sqrt{10}}{2}; +\\infty\\right)$; nghịch biến trên $\\left(1 - \\dfrac{\\sqrt{10}}{2}; 1\\right)$ và $\\left(1; 1 + \\dfrac{\\sqrt{10}}{2}\\right)$.",
+        "- Cực đại tại $x = 1 - \\dfrac{\\sqrt{10}}{2}$ ($y_{\\text{CĐ}} = 3 - 2\\sqrt{10}$); cực tiểu tại $x = 1 + \\dfrac{\\sqrt{10}}{2}$ ($y_{\\text{CT}} = 3 + 2\\sqrt{10}$).",
+        "- Tiệm cận: TCĐ $x = 1$, tiệm cận xiên $y = 2x + 1$. Đồ thị nhận $I(1; 3)$ làm tâm đối xứng, cắt $Oy$ tại $(0; -4)$.",
+        "**b) $y = \\dfrac{x^2 + 2x + 1}{x + 3} = x - 1 + \\dfrac{4}{x + 3}$:**",
+        "- Tập xác định: $D = \\mathbb{R} \\setminus \\{-3\\}$.",
+        "- Đạo hàm: $y' = 1 - \\dfrac{4}{(x + 3)^2} = 0 \\Leftrightarrow (x + 3)^2 = 4 \\Leftrightarrow x = -5$ hoặc $x = -1$.",
+        "- Hàm số đồng biến trên $(-\\infty; -5)$ và $(-1; +\\infty)$; nghịch biến trên $(-5; -3)$ và $(-3; -1)$.",
+        "- Cực đại tại $x = -5$ ($y_{\\text{CĐ}} = -8$); cực tiểu tại $x = -1$ ($y_{\\text{CT}} = 0$).",
+        "- Tiệm cận: TCĐ $x = -3$, tiệm cận xiên $y = x - 1$. Đồ thị nhận $I(-3; -4)$ làm tâm đối xứng, tiếp xúc $Ox$ tại $(-1; 0)$ và cắt $Oy$ tại $\\left(0; \\dfrac{1}{3}\\right)$."
+      ]
+    },
+    {
+      "slug": "bai-1-24-trang-32-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.24 trang 32",
+      "sectionTitle": "Bài tập",
+      "page": 32,
+      "excerpt": "Trộn x (ml) dung dịch KOH 8 mg/ml vào cốc 30 ml dung dịch KOH 100 mg/ml. Tính C(x), khảo sát và giải thích.",
+      "prompt": "Một cốc chứa $30\\text{ ml}$ dung dịch KOH (potassium hydroxide) với nồng độ $100\\text{ mg/ml}$. Một bình chứa dung dịch KOH khác với nồng độ $8\\text{ mg/ml}$ được trộn vào cốc.\na) Tính nồng độ KOH trong cốc sau khi trộn $x$ (ml) từ bình chứa, kí hiệu là $C(x)$.\nb) Coi $C(x)$ là hàm số xác định với $x \\ge 0$. Khảo sát sự biến thiên và vẽ đồ thị của hàm số này.\nc) Giải thích tại sao nồng độ KOH trong cốc giảm theo $x$ nhưng luôn lớn hơn $8\\text{ mg/ml}$.",
+      "solution": [
+        "**a)** Lượng KOH ban đầu trong cốc là $30 \\cdot 100 = 3\\,000\\text{ (mg)}$.",
+        "Sau khi trộn thêm $x$ (ml) dung dịch nồng độ $8\\text{ mg/ml}$, lượng KOH tăng thêm $8x\\text{ (mg)}$ và tổng thể tích dung dịch là $x + 30\\text{ (ml)}$.",
+        "Vậy nồng độ KOH trong cốc là:",
+        "$$C(x) = \\dfrac{8x + 3\\,000}{x + 30} = 8 + \\dfrac{2\\,760}{x + 30}\\text{ (mg/ml)},\\quad x \\ge 0.$$",
+        "**b) Khảo sát $C(x)$ trên $[0; +\\infty)$:**",
+        "- Đạo hàm: $C'(x) = -\\dfrac{2\\,760}{(x + 30)^2} < 0$ với mọi $x \\ge 0$. Hàm số nghịch biến trên $[0; +\\infty)$.",
+        "- Tại $x = 0$: $C(0) = 100$. Giới hạn: $\\lim_{x \\to +\\infty} C(x) = 8$ (tiệm cận ngang $y = 8$).",
+        "- Đồ thị là một nhánh cong bắt đầu từ điểm $(0; 100)$, đi xuống và tiến sát đường thẳng $y = 8$ khi $x \\to +\\infty$.",
+        "**c)** Vì $C'(x) < 0$ với mọi $x \\ge 0$ nên nồng độ KOH trong cốc giảm dần theo $x$. Tuy nhiên, do $\\dfrac{2\\,760}{x + 30} > 0$ với mọi $x \\ge 0$ nên $C(x) = 8 + \\dfrac{2\\,760}{x + 30} > 8\\text{ mg/ml}$ (nồng độ luôn lớn hơn $8\\text{ mg/ml}$ và chỉ tiến dần về $8\\text{ mg/ml}$ khi trộn rất nhiều dung dịch từ bình chứa)."
+      ]
+    },
+    {
+      "slug": "bai-1-25-trang-32-toan-12-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.25 trang 32",
+      "sectionTitle": "Bài tập",
+      "page": 32,
+      "excerpt": "Điện trở 8 ôm mắc song song với biến trở x (Hình 1.33). Vẽ đồ thị R(x) và giải thích vì sao R(x) không vượt quá 8 ôm.",
+      "prompt": "Trong Vật lí, ta biết rằng khi mắc song song hai điện trở $R_1$ và $R_2$ thì điện trở tương đương $R$ của mạch điện được tính theo công thức $R = \\dfrac{R_1 R_2}{R_1 + R_2}$. Giả sử một điện trở $8\\,\\Omega$ được mắc song song với một biến trở như Hình 1.33. Nếu biến trở đó được kí hiệu là $x$ ($\\Omega$) thì điện trở tương đương $R$ là hàm số của $x$. Vẽ đồ thị của hàm số $y = R(x),\\; x > 0$ và dựa vào đồ thị đã vẽ để trả lời các câu hỏi sau:\na) Điện trở tương đương của mạch thay đổi thế nào khi $x$ tăng?\nb) Tại sao điện trở tương đương của mạch không bao giờ vượt quá $8\\,\\Omega$?",
+      "diagramId": "t12-c1-b4-1-25-prompt",
+      "diagramCaption": "Hình 1.33",
+      "solutionDiagramId": "t12-c1-b4-1-25-sol",
+      "solution": [
+        "Ta có hàm điện trở tương đương của mạch với $x > 0$ là:",
+        "$$R(x) = \\dfrac{8x}{x + 8} = 8 - \\dfrac{64}{x + 8}.$$",
+        "- Đạo hàm: $R'(x) = \\dfrac{64}{(x + 8)^2} > 0$ với mọi $x > 0$.",
+        "- Giới hạn: $\\lim_{x \\to 0^+} R(x) = 0$; $\\lim_{x \\to +\\infty} R(x) = 8$ (đường thẳng $R = 8$ là tiệm cận ngang).",
+        "**a)** Dựa vào đồ thị (và $R'(x) > 0$), khi $x$ tăng thì điện trở tương đương $R(x)$ của mạch **tăng dần**.",
+        "**b)** Vì đồ thị luôn nằm dưới đường tiệm cận ngang $R = 8$ (hay $R(x) = 8 - \\dfrac{64}{x + 8} < 8$ với mọi $x > 0$) nên điện trở tương đương của mạch **không bao giờ vượt quá $8\\,\\Omega$**."
+      ]
+    }
+  ]
+}
