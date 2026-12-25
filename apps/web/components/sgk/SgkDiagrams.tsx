@@ -8282,6 +8282,34 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    /* =====================================================================
+       TOÁN 12 KNTT (TẬP 2) — CHƯƠNG 5: PHƯƠNG PHÁP TOẠ ĐỘ TRONG KHÔNG GIAN
+    ===================================================================== */
+    case "t12-c5-b14-theory":
+      return (
+        <svg
+          viewBox="0 0 260 175"
+          className="w-full max-w-[245px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa mặt phẳng (P) đi qua điểm M0 và nhận vectơ pháp tuyến n vuông góc với (P)"
+        >
+          {/* Mặt phẳng (P) dạng hình bình hành */}
+          <polygon points="24,132 184,132 238,76 78,76" fill="#dbeafe" fillOpacity="0.55" stroke="#004d95" strokeWidth="2" />
+          {/* Điểm M0(128, 106) và điểm M(176, 106) thuộc (P) */}
+          <line x1="128" y1="106" x2="128" y2="26" stroke="#dc2626" strokeWidth="2.4" />
+          <polygon points="128,22 124,31 132,31" fill="#dc2626" />
+          <line x1="128" y1="106" x2="178" y2="106" stroke="#059669" strokeWidth="2" />
+          <polygon points="182,106 174,102.5 174,109.5" fill="#059669" />
+          <polyline points="128,94 140,94 140,106" fill="none" stroke="#334155" strokeWidth="1.3" />
+          <circle cx="128" cy="106" r="3" fill="#0f172a" />
+
+          <text x="136" y="42" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#dc2626">n(A; B; C)</text>
+          <text x="112" y="118" fontSize="12" fontStyle="italic" fontWeight="800" fill="#0f172a">M₀</text>
+          <text x="184" y="118" fontSize="12" fontStyle="italic" fontWeight="800" fill="#059669">M</text>
+          <text x="42" y="122" fontSize="12.5" fontWeight="800" fill="#004d95">(P)</text>
+        </svg>
+      );
+
     default:
       return null;
   }
