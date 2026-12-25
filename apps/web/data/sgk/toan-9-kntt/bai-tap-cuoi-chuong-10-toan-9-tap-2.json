@@ -1,27 +1,21 @@
 {
-  "slug": "bai-tap-cuoi-chuong-10-toan-9-tap-2",
   "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-tap-cuoi-chuong-10-toan-9-tap-2",
   "chapterId": "chuong-10",
-  "title": "Bài tập cuối chương 10",
-  "shortTitle": "Cuối chương 10",
   "volume": 2,
-  "pages": "108-110",
+  "title": "Bài tập cuối chương 10",
+  "seoTitle": "Giải Bài tập cuối chương 10 - Toán 9 Tập 2 Kết nối tri thức",
   "summary": "Lời giải chi tiết đầy đủ 14/14 bài tập cuối Chương 10 (5 câu trắc nghiệm 10.17 – 10.21 và 9 bài tự luận 10.22 – 10.30) trang 108 – 110 SGK Toán 9 Tập 2 Kết nối tri thức.",
+  "updatedAt": "2026-12-25",
   "items": [
     {
       "slug": "bai-10-17-trang-108-toan-9-tap-2",
       "kind": "bai-tap",
       "label": "Bài 10.17 trang 108",
+      "sectionTitle": "A. Trắc nghiệm",
       "page": 108,
-      "title": "Bài 10.17 trang 108 Toán 9 Tập 2 Kết nối tri thức",
-      "prompt": [
-        "**A. TRẮC NGHIỆM**",
-        "Khi quay hình chữ nhật $ABCD$ một vòng quanh cạnh $AB$ ta được một hình trụ có bán kính đáy bằng độ dài đoạn thẳng",
-        "A. $AB$.",
-        "B. $CD$.",
-        "C. $AD$.",
-        "D. $AC$."
-      ],
+      "excerpt": "Khi quay hình chữ nhật $ABCD$ một vòng quanh cạnh $AB$ ta được một hình trụ có bán kính đáy bằng độ dài đoạn thẳng",
+      "prompt": "Khi quay hình chữ nhật $ABCD$ một vòng quanh cạnh $AB$ ta được một hình trụ có bán kính đáy bằng độ dài đoạn thẳng\nA. $AB$.\nB. $CD$.\nC. $AD$.\nD. $AC$.",
       "solution": [
         "Khi quay hình chữ nhật $ABCD$ quanh cạnh $AB$ cố định, cạnh $AB$ là trục (chiều cao) của hình trụ, còn hai cạnh vuông góc với trục là $AD$ và $BC$ quét nên hai hình tròn đáy có bán kính bằng $AD = BC$.",
         "**Chọn đáp án C.**"
@@ -31,15 +25,10 @@
       "slug": "bai-10-18-trang-108-toan-9-tap-2",
       "kind": "bai-tap",
       "label": "Bài 10.18 trang 108",
+      "sectionTitle": "A. Trắc nghiệm",
       "page": 108,
-      "title": "Bài 10.18 trang 108 Toán 9 Tập 2 Kết nối tri thức",
-      "prompt": [
-        "Cho tam giác $ABC$ vuông tại $A$ có $AB = 4\\text{ cm}$, $BC = 5\\text{ cm}$. Khi quay tam giác $ABC$ một vòng quanh cạnh $AC$ ta được một hình nón có chiều cao bằng",
-        "A. $4\\text{ cm}$.",
-        "B. $3\\text{ cm}$.",
-        "C. $5\\text{ cm}$.",
-        "D. $9\\text{ cm}$."
-      ],
+      "excerpt": "Cho tam giác $ABC$ vuông tại $A$ có $AB = 4\\text{ cm}$, $BC = 5\\text{ cm}$. Khi quay tam giác $ABC$ một vòng quanh cạ...",
+      "prompt": "Cho tam giác $ABC$ vuông tại $A$ có $AB = 4\\text{ cm}$, $BC = 5\\text{ cm}$. Khi quay tam giác $ABC$ một vòng quanh cạnh $AC$ ta được một hình nón có chiều cao bằng\nA. $4\\text{ cm}$.\nB. $3\\text{ cm}$.\nC. $5\\text{ cm}$.\nD. $9\\text{ cm}$.",
       "solution": [
         "Áp dụng định lí Pythagore cho $\\triangle ABC$ vuông tại $A$:",
         "$$AC = \\sqrt{BC^2 - AB^2} = \\sqrt{5^2 - 4^2} = \\sqrt{9} = 3\\text{ (cm)}.$$",
@@ -51,15 +40,10 @@
       "slug": "bai-10-19-trang-108-toan-9-tap-2",
       "kind": "bai-tap",
       "label": "Bài 10.19 trang 108",
+      "sectionTitle": "A. Trắc nghiệm",
       "page": 108,
-      "title": "Bài 10.19 trang 108 Toán 9 Tập 2 Kết nối tri thức",
-      "prompt": [
-        "Diện tích mặt cầu có đường kính $10\\text{ cm}$ là",
-        "A. $10\\pi\\text{ cm}^2$.",
-        "B. $400\\pi\\text{ cm}^2$.",
-        "C. $50\\pi\\text{ cm}^2$.",
-        "D. $100\\pi\\text{ cm}^2$."
-      ],
+      "excerpt": "Diện tích mặt cầu có đường kính $10\\text{ cm}$ là",
+      "prompt": "Diện tích mặt cầu có đường kính $10\\text{ cm}$ là\nA. $10\\pi\\text{ cm}^2$.\nB. $400\\pi\\text{ cm}^2$.\nC. $50\\pi\\text{ cm}^2$.\nD. $100\\pi\\text{ cm}^2$.",
       "solution": [
         "Bán kính mặt cầu là $R = \\dfrac{10}{2} = 5\\text{ cm}$.",
         "Diện tích mặt cầu là $S = 4\\pi R^2 = 4\\pi \\cdot 5^2 = 100\\pi\\text{ (cm}^2\\text{)}$.",
@@ -70,15 +54,10 @@
       "slug": "bai-10-20-trang-108-toan-9-tap-2",
       "kind": "bai-tap",
       "label": "Bài 10.20 trang 108",
+      "sectionTitle": "A. Trắc nghiệm",
       "page": 108,
-      "title": "Bài 10.20 trang 108 Toán 9 Tập 2 Kết nối tri thức",
-      "prompt": [
-        "Cho hình nón có bán kính đáy $R = 2\\text{ cm}$, độ dài đường sinh $l = 5\\text{ cm}$. Diện tích xung quanh của hình nón đã cho bằng",
-        "A. $\\dfrac{10\\pi}{3}\\text{ cm}^2$.",
-        "B. $\\dfrac{50\\pi}{3}\\text{ cm}^2$.",
-        "C. $20\\pi\\text{ cm}^2$.",
-        "D. $10\\pi\\text{ cm}^2$."
-      ],
+      "excerpt": "Cho hình nón có bán kính đáy $R = 2\\text{ cm}$, độ dài đường sinh $l = 5\\text{ cm}$. Diện tích xung quanh của hình nó...",
+      "prompt": "Cho hình nón có bán kính đáy $R = 2\\text{ cm}$, độ dài đường sinh $l = 5\\text{ cm}$. Diện tích xung quanh của hình nón đã cho bằng\nA. $\\dfrac{10\\pi}{3}\\text{ cm}^2$.\nB. $\\dfrac{50\\pi}{3}\\text{ cm}^2$.\nC. $20\\pi\\text{ cm}^2$.\nD. $10\\pi\\text{ cm}^2$.",
       "solution": [
         "Diện tích xung quanh của hình nón là:",
         "$$S_{\\text{xq}} = \\pi R l = \\pi \\cdot 2 \\cdot 5 = 10\\pi\\text{ (cm}^2\\text{)}.$$",
@@ -89,15 +68,10 @@
       "slug": "bai-10-21-trang-108-toan-9-tap-2",
       "kind": "bai-tap",
       "label": "Bài 10.21 trang 108",
+      "sectionTitle": "A. Trắc nghiệm",
       "page": 108,
-      "title": "Bài 10.21 trang 108 Toán 9 Tập 2 Kết nối tri thức",
-      "prompt": [
-        "Một mặt phẳng đi qua tâm hình cầu, cắt hình cầu theo một hình tròn có diện tích $9\\pi\\text{ cm}^2$. Thể tích của hình cầu bằng",
-        "A. $972\\pi\\text{ cm}^3$.",
-        "B. $36\\pi\\text{ cm}^3$.",
-        "C. $6\\pi\\text{ cm}^3$.",
-        "D. $81\\pi\\text{ cm}^3$."
-      ],
+      "excerpt": "Một mặt phẳng đi qua tâm hình cầu, cắt hình cầu theo một hình tròn có diện tích $9\\pi\\text{ cm}^2$. Thể tích của hình...",
+      "prompt": "Một mặt phẳng đi qua tâm hình cầu, cắt hình cầu theo một hình tròn có diện tích $9\\pi\\text{ cm}^2$. Thể tích của hình cầu bằng\nA. $972\\pi\\text{ cm}^3$.\nB. $36\\pi\\text{ cm}^3$.\nC. $6\\pi\\text{ cm}^3$.\nD. $81\\pi\\text{ cm}^3$.",
       "solution": [
         "Hình tròn cắt bởi mặt phẳng đi qua tâm có bán kính bằng bán kính $R$ của hình cầu.",
         "Ta có $\\pi R^2 = 9\\pi \\Rightarrow R^2 = 9 \\Rightarrow R = 3\\text{ (cm)}$.",
@@ -110,14 +84,10 @@
       "slug": "bai-10-22-trang-108-toan-9-tap-2",
       "kind": "bai-tap",
       "label": "Bài 10.22 trang 108",
+      "sectionTitle": "Bài tập",
       "page": 108,
-      "title": "Bài 10.22 trang 108 Toán 9 Tập 2 Kết nối tri thức",
-      "prompt": [
-        "**B. TỰ LUẬN**",
-        "Cho hình trụ có bán kính đáy bằng $20\\text{ cm}$, chiều cao bằng $30\\text{ cm}$.",
-        "a) Tính diện tích xung quanh của hình trụ.",
-        "b) Tính thể tích của hình trụ."
-      ],
+      "excerpt": "Cho hình trụ có bán kính đáy bằng $20\\text{ cm}$, chiều cao bằng $30\\text{ cm}$.",
+      "prompt": "Cho hình trụ có bán kính đáy bằng $20\\text{ cm}$, chiều cao bằng $30\\text{ cm}$.\na) Tính diện tích xung quanh của hình trụ.\nb) Tính thể tích của hình trụ.",
       "solution": [
         "Hình trụ có bán kính đáy $R = 20\\text{ cm}$ và chiều cao $h = 30\\text{ cm}$.",
         "**a)** Diện tích xung quanh của hình trụ là:",
@@ -130,16 +100,10 @@
       "slug": "bai-10-23-trang-108-toan-9-tap-2",
       "kind": "bai-tap",
       "label": "Bài 10.23 trang 108",
+      "sectionTitle": "Bài tập",
       "page": 108,
-      "title": "Bài 10.23 trang 108 Toán 9 Tập 2 Kết nối tri thức",
-      "prompt": [
-        "Cho hình nón có bán kính đáy bằng $9\\text{ cm}$, độ dài đường sinh bằng $15\\text{ cm}$ (H.10.34).",
-        "a) Tính diện tích xung quanh của hình nón.",
-        "b) Tính thể tích của hình nón.",
-        "c) Diện tích toàn phần của hình nón bằng tổng diện tích xung quanh và diện tích đáy. Tính diện tích toàn phần của hình nón đã cho."
-      ],
-      "diagramId": "ch10-c10-10-23-prompt",
-      "diagramCaption": "Hình 10.34",
+      "excerpt": "Cho hình nón có bán kính đáy bằng $9\\text{ cm}$, độ dài đường sinh bằng $15\\text{ cm}$ (H.10.34).",
+      "prompt": "Cho hình nón có bán kính đáy bằng $9\\text{ cm}$, độ dài đường sinh bằng $15\\text{ cm}$ (H.10.34).\na) Tính diện tích xung quanh của hình nón.\nb) Tính thể tích của hình nón.\nc) Diện tích toàn phần của hình nón bằng tổng diện tích xung quanh và diện tích đáy. Tính diện tích toàn phần của hình nón đã cho.",
       "solution": [
         "Hình nón có bán kính đáy $r = 9\\text{ cm}$ và đường sinh $l = 15\\text{ cm}$.",
         "**a)** Diện tích xung quanh của hình nón là:",
@@ -151,19 +115,18 @@
         "**c)** Diện tích đáy của hình nón là $S_{\\text{đáy}} = \\pi r^2 = \\pi \\cdot 9^2 = 81\\pi\\text{ (cm}^2\\text{)}$.",
         "Diện tích toàn phần của hình nón là:",
         "$$S_{\\text{tp}} = S_{\\text{xq}} + S_{\\text{đáy}} = 135\\pi + 81\\pi = 216\\pi\\text{ (cm}^2\\text{)}.$$"
-      ]
+      ],
+      "diagramId": "ch10-c10-10-23-prompt",
+      "diagramCaption": "Hình 10.34"
     },
     {
       "slug": "bai-10-24-trang-109-toan-9-tap-2",
       "kind": "bai-tap",
       "label": "Bài 10.24 trang 109",
+      "sectionTitle": "Bài tập",
       "page": 109,
-      "title": "Bài 10.24 trang 109 Toán 9 Tập 2 Kết nối tri thức",
-      "prompt": [
-        "Quả bóng rổ sử dụng trong thi đấu có dạng hình cầu với đường kính bằng $24\\text{ cm}$ (H.10.35). Hãy tính:",
-        "a) Diện tích bề mặt quả bóng.",
-        "b) Thể tích của quả bóng."
-      ],
+      "excerpt": "Quả bóng rổ sử dụng trong thi đấu có dạng hình cầu với đường kính bằng $24\\text{ cm}$ (H.10.35). Hãy tính:",
+      "prompt": "Quả bóng rổ sử dụng trong thi đấu có dạng hình cầu với đường kính bằng $24\\text{ cm}$ (H.10.35). Hãy tính:\na) Diện tích bề mặt quả bóng.\nb) Thể tích của quả bóng.",
       "solution": [
         "Bán kính của quả bóng rổ là $R = \\dfrac{24}{2} = 12\\text{ (cm)}$.",
         "**a)** Diện tích bề mặt quả bóng là:",
@@ -176,11 +139,10 @@
       "slug": "bai-10-25-trang-109-toan-9-tap-2",
       "kind": "bai-tap",
       "label": "Bài 10.25 trang 109",
+      "sectionTitle": "Bài tập",
       "page": 109,
-      "title": "Bài 10.25 trang 109 Toán 9 Tập 2 Kết nối tri thức",
-      "prompt": [
-        "Đèn trời có dạng hình trụ không có một đáy với đường kính đáy bằng $0{,}8\\text{ m}$ và thân đèn cao $1\\text{ m}$ (H.10.36). Tính diện tích giấy dán bên ngoài đèn trời (coi các mép dán không đáng kể)."
-      ],
+      "excerpt": "Đèn trời có dạng hình trụ không có một đáy với đường kính đáy bằng $0{,}8\\text{ m}$ và thân đèn cao $1\\text{ m}$ (H.1...",
+      "prompt": "Đèn trời có dạng hình trụ không có một đáy với đường kính đáy bằng $0{,}8\\text{ m}$ và thân đèn cao $1\\text{ m}$ (H.10.36). Tính diện tích giấy dán bên ngoài đèn trời (coi các mép dán không đáng kể).",
       "solution": [
         "Bán kính đáy của đèn trời là $R = \\dfrac{0{,}8}{2} = 0{,}4\\text{ (m)}$; chiều cao $h = 1\\text{ m}$.",
         "Vì đèn trời có dạng hình trụ chỉ có một đáy (không có đáy dưới) nên diện tích giấy dán gồm diện tích xung quanh và diện tích một mặt đáy:",
@@ -192,13 +154,10 @@
       "slug": "bai-10-26-trang-109-toan-9-tap-2",
       "kind": "bai-tap",
       "label": "Bài 10.26 trang 109",
+      "sectionTitle": "Bài tập",
       "page": 109,
-      "title": "Bài 10.26 trang 109 Toán 9 Tập 2 Kết nối tri thức",
-      "prompt": [
-        "Các hình dưới đây (H.10.37) được tạo thành từ các nửa hình cầu, hình trụ và hình nón (có cùng bán kính đáy). Tính thể tích của các hình đó theo kích thước đã cho."
-      ],
-      "diagramId": "ch10-c10-10-26-prompt",
-      "diagramCaption": "Hình 10.37",
+      "excerpt": "Các hình dưới đây (H.10.37) được tạo thành từ các nửa hình cầu, hình trụ và hình nón (có cùng bán kính đáy). Tính thể...",
+      "prompt": "Các hình dưới đây (H.10.37) được tạo thành từ các nửa hình cầu, hình trụ và hình nón (có cùng bán kính đáy). Tính thể tích của các hình đó theo kích thước đã cho.",
       "solution": [
         "**a)** Hình gồm một nửa hình cầu bán kính $R = \\dfrac{8}{2} = 4\\text{ cm}$ và một hình trụ bán kính $R = 4\\text{ cm}$, chiều cao $h = 6\\text{ cm}$:",
         "$$V_a = \\dfrac{2}{3}\\pi R^3 + \\pi R^2 h = \\dfrac{2}{3}\\pi \\cdot 4^3 + \\pi \\cdot 4^2 \\cdot 6 = \\dfrac{128\\pi}{3} + 96\\pi = \\dfrac{416\\pi}{3}\\text{ (cm}^3\\text{)}.$$",
@@ -206,36 +165,36 @@
         "$$V_b = \\dfrac{2}{3}\\pi R^3 + \\dfrac{1}{3}\\pi R^2 h = \\dfrac{2}{3}\\pi \\cdot 4^3 + \\dfrac{1}{3}\\pi \\cdot 4^2 \\cdot 10 = \\dfrac{128\\pi}{3} + \\dfrac{160\\pi}{3} = 96\\pi\\text{ (cm}^3\\text{)}.$$",
         "**c)** Hình gồm một nửa hình cầu bán kính $R = 1\\text{ cm}$, một hình trụ bán kính $R = 1\\text{ cm}$, cao $h_1 = 5\\text{ cm}$ và một hình nón bán kính $R = 1\\text{ cm}$, cao $h_2 = 5\\text{ cm}$:",
         "$$V_c = \\dfrac{2}{3}\\pi \\cdot 1^3 + \\pi \\cdot 1^2 \\cdot 5 + \\dfrac{1}{3}\\pi \\cdot 1^2 \\cdot 5 = \\dfrac{2\\pi}{3} + 5\\pi + \\dfrac{5\\pi}{3} = \\dfrac{22\\pi}{3}\\text{ (cm}^3\\text{)}.$$"
-      ]
+      ],
+      "diagramId": "ch10-c10-10-26-prompt",
+      "diagramCaption": "Hình 10.37"
     },
     {
       "slug": "bai-10-27-trang-109-toan-9-tap-2",
       "kind": "bai-tap",
       "label": "Bài 10.27 trang 109",
+      "sectionTitle": "Bài tập",
       "page": 109,
-      "title": "Bài 10.27 trang 109 Toán 9 Tập 2 Kết nối tri thức",
-      "prompt": [
-        "Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$. Tính thể tích của hình nón có đỉnh là tâm $O$ của hình vuông $ABCD$ và đáy là hình tròn tiếp xúc với các cạnh của hình vuông $A'B'C'D'$ (H.10.38)."
-      ],
-      "diagramId": "ch10-c10-10-27-prompt",
-      "diagramCaption": "Hình 10.38",
+      "excerpt": "Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$. Tính thể tích của hình nón có đỉnh là tâm $O$ của hình vuông $ABCD$ và ...",
+      "prompt": "Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$. Tính thể tích của hình nón có đỉnh là tâm $O$ của hình vuông $ABCD$ và đáy là hình tròn tiếp xúc với các cạnh của hình vuông $A'B'C'D'$ (H.10.38).",
       "solution": [
         "Hình nón có đỉnh là tâm $O$ của mặt trên $ABCD$ và đáy là hình tròn nội tiếp hình vuông $A'B'C'D'$ cạnh $a$ nên:",
         "- Chiều cao của hình nón bằng cạnh hình lập phương: $h = a$.",
         "- Đường kính đáy hình nón bằng cạnh hình vuông $A'B'C'D'$, suy ra bán kính đáy là $r = \\dfrac{a}{2}$.",
         "Vậy thể tích của hình nón là:",
         "$$V = \\dfrac{1}{3}\\pi r^2 h = \\dfrac{1}{3}\\pi \\cdot \\left(\\dfrac{a}{2}\\right)^2 \\cdot a = \\dfrac{\\pi a^3}{12}.$$"
-      ]
+      ],
+      "diagramId": "ch10-c10-10-27-prompt",
+      "diagramCaption": "Hình 10.38"
     },
     {
       "slug": "bai-10-28-trang-110-toan-9-tap-2",
       "kind": "bai-tap",
       "label": "Bài 10.28 trang 110",
+      "sectionTitle": "Bài tập",
       "page": 110,
-      "title": "Bài 10.28 trang 110 Toán 9 Tập 2 Kết nối tri thức",
-      "prompt": [
-        "Bạn Khôi cho một hòn đá cảnh vào một bể nuôi cá hình trụ có đường kính đáy bằng $20\\text{ cm}$ thì nước trong bể dâng lên $3\\text{ cm}$. Hỏi hòn đá cảnh đó có thể tích bằng bao nhiêu?"
-      ],
+      "excerpt": "Bạn Khôi cho một hòn đá cảnh vào một bể nuôi cá hình trụ có đường kính đáy bằng $20\\text{ cm}$ thì nước trong bể dâng...",
+      "prompt": "Bạn Khôi cho một hòn đá cảnh vào một bể nuôi cá hình trụ có đường kính đáy bằng $20\\text{ cm}$ thì nước trong bể dâng lên $3\\text{ cm}$. Hỏi hòn đá cảnh đó có thể tích bằng bao nhiêu?",
       "solution": [
         "Bán kính đáy của bể nuôi cá hình trụ là $R = \\dfrac{20}{2} = 10\\text{ (cm)}$.",
         "Thể tích hòn đá cảnh đúng bằng thể tích phần nước hình trụ dâng lên có chiều cao $\\Delta h = 3\\text{ cm}$:",
@@ -247,13 +206,10 @@
       "slug": "bai-10-29-trang-110-toan-9-tap-2",
       "kind": "bai-tap",
       "label": "Bài 10.29 trang 110",
+      "sectionTitle": "Bài tập",
       "page": 110,
-      "title": "Bài 10.29 trang 110 Toán 9 Tập 2 Kết nối tri thức",
-      "prompt": [
-        "Một chiếc kem ốc quế gồm hai phần: Phần phía dưới dạng hình nón có chiều cao gấp đôi bán kính đáy, phần trên là nửa hình cầu có đường kính bằng đường kính đáy của hình nón phía dưới (H.10.39). Thể tích phần kem phía trên bằng $200\\text{ cm}^3$. Tính thể tích của cả chiếc kem."
-      ],
-      "diagramId": "ch10-c10-10-29-prompt",
-      "diagramCaption": "Hình 10.39",
+      "excerpt": "Một chiếc kem ốc quế gồm hai phần: Phần phía dưới dạng hình nón có chiều cao gấp đôi bán kính đáy, phần trên là nửa h...",
+      "prompt": "Một chiếc kem ốc quế gồm hai phần: Phần phía dưới dạng hình nón có chiều cao gấp đôi bán kính đáy, phần trên là nửa hình cầu có đường kính bằng đường kính đáy của hình nón phía dưới (H.10.39). Thể tích phần kem phía trên bằng $200\\text{ cm}^3$. Tính thể tích của cả chiếc kem.",
       "solution": [
         "Gọi $R$ là bán kính đáy của hình nón (cũng là bán kính của nửa hình cầu phía trên). Khi đó chiều cao hình nón là $h = 2R$.",
         "- Thể tích phần kem phía trên (nửa hình cầu) là:",
@@ -262,17 +218,18 @@
         "$$V_{\\text{dưới}} = \\dfrac{1}{3}\\pi R^2 h = \\dfrac{1}{3}\\pi R^2 (2R) = \\dfrac{2}{3}\\pi R^3 = V_{\\text{trên}} = 200\\text{ (cm}^3\\text{)}.$$",
         "- Vậy thể tích của cả chiếc kem ốc quế là:",
         "$$V = V_{\\text{trên}} + V_{\\text{dưới}} = 200 + 200 = 400\\text{ (cm}^3\\text{)}.$$"
-      ]
+      ],
+      "diagramId": "ch10-c10-10-29-prompt",
+      "diagramCaption": "Hình 10.39"
     },
     {
       "slug": "bai-10-30-trang-110-toan-9-tap-2",
       "kind": "bai-tap",
       "label": "Bài 10.30 trang 110",
+      "sectionTitle": "Bài tập",
       "page": 110,
-      "title": "Bài 10.30 trang 110 Toán 9 Tập 2 Kết nối tri thức",
-      "prompt": [
-        "Mái nhà hát Cao Văn Lầu và Trung tâm triển lãm Văn hoá Nghệ thuật tỉnh Cà Mau có hình dáng ba chiếc nón lá lớn nhất Việt Nam (H.10.40). Tính diện tích một mái nhà hình nón có đường kính bằng $45\\text{ m}$ và chiều cao bằng $24\\text{ m}$ (làm tròn kết quả đến hàng đơn vị của $\\text{m}^2$)."
-      ],
+      "excerpt": "Mái nhà hát Cao Văn Lầu và Trung tâm triển lãm Văn hoá Nghệ thuật tỉnh Cà Mau có hình dáng ba chiếc nón lá lớn nhất V...",
+      "prompt": "Mái nhà hát Cao Văn Lầu và Trung tâm triển lãm Văn hoá Nghệ thuật tỉnh Cà Mau có hình dáng ba chiếc nón lá lớn nhất Việt Nam (H.10.40). Tính diện tích một mái nhà hình nón có đường kính bằng $45\\text{ m}$ và chiều cao bằng $24\\text{ m}$ (làm tròn kết quả đến hàng đơn vị của $\\text{m}^2$).",
       "solution": [
         "Bán kính đáy của mái nhà hình nón là:",
         "$$R = \\dfrac{45}{2} = 22{,}5\\text{ (m)}.$$",

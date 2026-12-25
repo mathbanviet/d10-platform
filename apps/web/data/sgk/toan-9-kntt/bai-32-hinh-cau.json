@@ -1,43 +1,40 @@
 {
-  "slug": "bai-32-hinh-cau",
   "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-32-hinh-cau",
   "chapterId": "chuong-10",
-  "title": "Bài 32: Hình cầu",
-  "shortTitle": "Bài 32",
   "volume": 2,
-  "pages": "101-105",
+  "title": "Bài 32: Hình cầu",
+  "seoTitle": "Giải Bài 32: Hình cầu - Toán 9 Tập 2 Kết nối tri thức",
   "summary": "Lý thuyết và lời giải chi tiết đầy đủ 4/4 bài tập Bài 32 (10.7 – 10.10) trang 105 SGK Toán 9 Tập 2 Kết nối tri thức về mặt cầu, diện tích mặt cầu và thể tích hình cầu.",
+  "updatedAt": "2026-12-25",
   "theory": {
+    "slug": "ly-thuyet-bai-32-hinh-cau",
     "title": "Lý thuyết Bài 32: Hình cầu",
     "summary": "Nắm vững khái niệm mặt cầu, hình cầu, phần chung của mặt phẳng và hình cầu, cùng công thức tính diện tích mặt cầu và thể tích hình cầu.",
-    "sections": [
+    "blocks": [
       {
         "heading": "1. Mặt cầu và hình cầu",
-        "keyBox": [
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
           "Khi quay **nửa đường tròn** quanh đường kính $AB$ cố định của nó, ta được một **mặt cầu**.",
           "Khi quay **nửa hình tròn** quanh đường kính $AB$ cố định của nó, ta được một **hình cầu**.",
           "Tâm $O$ và bán kính $R$ của nửa đường tròn (hình tròn) cũng là tâm và bán kính của mặt cầu (hình cầu).",
           "Nếu cắt một hình cầu bởi một mặt phẳng đi qua tâm, phần chung là một hình tròn bán kính $R$ (đường tròn biên gọi là **đường tròn lớn**)."
         ],
-        "diagramId": "ch10-b32-hinh-cau-theory",
-        "examples": [
-          {
-            "title": "Ví dụ",
-            "content": "Quả bóng đá, quả bóng rổ, viên bi là những hình ảnh quen thuộc của hình cầu trong thực tế."
-          }
-        ]
+        "example": [
+          "**Ví dụ:** Quả bóng đá, quả bóng rổ, viên bi là những hình ảnh quen thuộc của hình cầu trong thực tế."
+        ],
+        "diagramId": "ch10-b32-hinh-cau-theory"
       },
       {
         "heading": "2. Diện tích mặt cầu và thể tích hình cầu",
-        "keyBox": [
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
           "**Diện tích mặt cầu** có bán kính $R$ (đường kính $d = 2R$): $S = 4\\pi R^2 = \\pi d^2$.",
           "**Thể tích hình cầu** có bán kính $R$: $V = \\dfrac{4}{3}\\pi R^3$."
         ],
-        "examples": [
-          {
-            "title": "Ví dụ",
-            "content": "Hình cầu bán kính $R = 3\\text{ cm}$ có diện tích mặt cầu $S = 4\\pi \\cdot 3^2 = 36\\pi\\text{ cm}^2$ và thể tích $V = \\dfrac{4}{3}\\pi \\cdot 3^3 = 36\\pi\\text{ cm}^3$."
-          }
+        "example": [
+          "**Ví dụ:** Hình cầu bán kính $R = 3\\text{ cm}$ có diện tích mặt cầu $S = 4\\pi \\cdot 3^2 = 36\\pi\\text{ cm}^2$ và thể tích $V = \\dfrac{4}{3}\\pi \\cdot 3^3 = 36\\pi\\text{ cm}^3$."
         ]
       }
     ]
@@ -47,15 +44,10 @@
       "slug": "bai-10-7-trang-105-toan-9-tap-2",
       "kind": "bai-tap",
       "label": "Bài 10.7 trang 105",
+      "sectionTitle": "Bài tập",
       "page": 105,
-      "title": "Bài 10.7 trang 105 Toán 9 Tập 2 Kết nối tri thức",
-      "prompt": [
-        "Thay dấu \"?\" bằng giá trị thích hợp và hoàn thành bảng sau vào vở (hình cầu bán kính $R$):",
-        "- Dòng 1: $R = 3\\text{ cm}$, $S = \\text{?}$, $V = \\text{?}$",
-        "- Dòng 2: $R = \\text{?}$, $S = 100\\pi\\text{ cm}^2$, $V = \\text{?}$",
-        "- Dòng 3: $R = \\text{?}$, $S = \\text{?}$, $V = 972\\pi\\text{ cm}^3$"
-      ],
-      "diagramId": "ch10-b32-hinh-cau-theory",
+      "excerpt": "Thay dấu \"?\" bằng giá trị thích hợp và hoàn thành bảng sau vào vở (hình cầu bán kính $R$):",
+      "prompt": "Thay dấu \"?\" bằng giá trị thích hợp và hoàn thành bảng sau vào vở (hình cầu bán kính $R$):\n- Dòng 1: $R = 3\\text{ cm}$, $S = \\text{?}$, $V = \\text{?}$\n- Dòng 2: $R = \\text{?}$, $S = 100\\pi\\text{ cm}^2$, $V = \\text{?}$\n- Dòng 3: $R = \\text{?}$, $S = \\text{?}$, $V = 972\\pi\\text{ cm}^3$",
       "solution": [
         "Áp dụng công thức diện tích mặt cầu $S = 4\\pi R^2$ và thể tích hình cầu $V = \\dfrac{4}{3}\\pi R^3$:",
         "**- Dòng 1 ($R = 3\\text{ cm}$):**",
@@ -66,17 +58,17 @@
         "**- Dòng 3 ($V = 972\\pi\\text{ cm}^3$):**",
         "Từ $\\dfrac{4}{3}\\pi R^3 = 972\\pi \\Rightarrow R^3 = 729 \\Rightarrow R = 9\\text{ (cm)}$.",
         "$S = 4\\pi \\cdot 9^2 = 324\\pi\\text{ (cm}^2\\text{)}$."
-      ]
+      ],
+      "diagramId": "ch10-b32-hinh-cau-theory"
     },
     {
       "slug": "bai-10-8-trang-105-toan-9-tap-2",
       "kind": "bai-tap",
       "label": "Bài 10.8 trang 105",
+      "sectionTitle": "Bài tập",
       "page": 105,
-      "title": "Bài 10.8 trang 105 Toán 9 Tập 2 Kết nối tri thức",
-      "prompt": [
-        "Một cốc đựng ba viên kem có dạng hình cầu, mỗi viên đều có bán kính bằng $3\\text{ cm}$. Tính thể tích của kem đựng trong cốc (làm tròn kết quả đến hàng đơn vị của $\\text{cm}^3$)."
-      ],
+      "excerpt": "Một cốc đựng ba viên kem có dạng hình cầu, mỗi viên đều có bán kính bằng $3\\text{ cm}$. Tính thể tích của kem đựng tr...",
+      "prompt": "Một cốc đựng ba viên kem có dạng hình cầu, mỗi viên đều có bán kính bằng $3\\text{ cm}$. Tính thể tích của kem đựng trong cốc (làm tròn kết quả đến hàng đơn vị của $\\text{cm}^3$).",
       "solution": [
         "Thể tích của một viên kem hình cầu bán kính $R = 3\\text{ cm}$ là:",
         "$$V_1 = \\dfrac{4}{3}\\pi R^3 = \\dfrac{4}{3}\\pi \\cdot 3^3 = 36\\pi\\text{ (cm}^3\\text{)}.$$",
@@ -89,11 +81,10 @@
       "slug": "bai-10-9-trang-105-toan-9-tap-2",
       "kind": "bai-tap",
       "label": "Bài 10.9 trang 105",
+      "sectionTitle": "Bài tập",
       "page": 105,
-      "title": "Bài 10.9 trang 105 Toán 9 Tập 2 Kết nối tri thức",
-      "prompt": [
-        "Một quả bóng đá có chu vi của đường tròn lớn bằng $68{,}5\\text{ cm}$. Quả bóng được ghép nối bởi các miếng da hình lục giác đều màu trắng và đen, mỗi miếng có diện tích bằng $49{,}83\\text{ cm}^2$. Hỏi cần ít nhất bao nhiêu miếng da để làm quả bóng trên? (Coi phần mép khâu không đáng kể)."
-      ],
+      "excerpt": "Một quả bóng đá có chu vi của đường tròn lớn bằng $68{,}5\\text{ cm}$. Quả bóng được ghép nối bởi các miếng da hình lụ...",
+      "prompt": "Một quả bóng đá có chu vi của đường tròn lớn bằng $68{,}5\\text{ cm}$. Quả bóng được ghép nối bởi các miếng da hình lục giác đều màu trắng và đen, mỗi miếng có diện tích bằng $49{,}83\\text{ cm}^2$. Hỏi cần ít nhất bao nhiêu miếng da để làm quả bóng trên? (Coi phần mép khâu không đáng kể).",
       "solution": [
         "Bán kính của quả bóng đá là:",
         "$$R = \\dfrac{C}{2\\pi} = \\dfrac{68{,}5}{2\\pi}\\text{ (cm)}.$$",
@@ -108,11 +99,10 @@
       "slug": "bai-10-10-trang-105-toan-9-tap-2",
       "kind": "bai-tap",
       "label": "Bài 10.10 trang 105",
+      "sectionTitle": "Bài tập",
       "page": 105,
-      "title": "Bài 10.10 trang 105 Toán 9 Tập 2 Kết nối tri thức",
-      "prompt": [
-        "Hằng năm cứ dịp Tết đến Xuân về, dân làng Thuý Lĩnh, phường Lĩnh Nam, Hà Nội lại tổ chức lễ hội vật cầu truyền thống. Trong lễ hội có sử dụng một quả cầu được tiện bằng gỗ, đường kính khoảng $35\\text{ cm}$, sơn đỏ mặt ngoài. Tính diện tích mặt ngoài của quả cầu gỗ nói trên."
-      ],
+      "excerpt": "Hằng năm cứ dịp Tết đến Xuân về, dân làng Thuý Lĩnh, phường Lĩnh Nam, Hà Nội lại tổ chức lễ hội vật cầu truyền thống....",
+      "prompt": "Hằng năm cứ dịp Tết đến Xuân về, dân làng Thuý Lĩnh, phường Lĩnh Nam, Hà Nội lại tổ chức lễ hội vật cầu truyền thống. Trong lễ hội có sử dụng một quả cầu được tiện bằng gỗ, đường kính khoảng $35\\text{ cm}$, sơn đỏ mặt ngoài. Tính diện tích mặt ngoài của quả cầu gỗ nói trên.",
       "solution": [
         "Bán kính của quả cầu gỗ là:",
         "$$R = \\dfrac{35}{2} = 17{,}5\\text{ (cm)}.$$",

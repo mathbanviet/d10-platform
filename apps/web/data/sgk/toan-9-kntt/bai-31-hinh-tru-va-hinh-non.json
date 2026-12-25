@@ -1,45 +1,42 @@
 {
-  "slug": "bai-31-hinh-tru-va-hinh-non",
   "bookSlug": "toan-9-kntt",
+  "lessonSlug": "bai-31-hinh-tru-va-hinh-non",
   "chapterId": "chuong-10",
-  "title": "Bài 31: Hình trụ và hình nón",
-  "shortTitle": "Bài 31",
   "volume": 2,
-  "pages": "93-100",
+  "title": "Bài 31: Hình trụ và hình nón",
+  "seoTitle": "Giải Bài 31: Hình trụ và hình nón - Toán 9 Tập 2 Kết nối tri thức",
   "summary": "Lý thuyết và lời giải chi tiết đầy đủ 6/6 bài tập Bài 31 (10.1 – 10.6) trang 100 SGK Toán 9 Tập 2 Kết nối tri thức về diện tích xung quanh và thể tích hình trụ, hình nón.",
+  "updatedAt": "2026-12-25",
   "theory": {
+    "slug": "ly-thuyet-bai-31-hinh-tru-va-hinh-non",
     "title": "Lý thuyết Bài 31: Hình trụ và hình nón",
     "summary": "Nắm vững các yếu tố cơ bản (bán kính đáy, chiều cao, đường sinh) và công thức tính diện tích xung quanh, thể tích của hình trụ và hình nón.",
-    "sections": [
+    "blocks": [
       {
         "heading": "1. Hình trụ",
-        "keyBox": [
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
           "Khi quay hình chữ nhật $ABCD$ một vòng quanh đường thẳng chứa một cạnh cố định (chẳng hạn cạnh $AB$), ta được một **hình trụ** có bán kính đáy $R = BC$, chiều cao $h = AB$ và đường sinh $l = h$.",
           "**Diện tích xung quanh hình trụ:** $S_{\\text{xq}} = 2\\pi R h$.",
           "**Thể tích hình trụ:** $V = \\pi R^2 h$.",
           "**Diện tích toàn phần hình trụ:** $S_{\\text{tp}} = S_{\\text{xq}} + 2 S_{\\text{đáy}} = 2\\pi R h + 2\\pi R^2$."
         ],
-        "diagramId": "ch10-b31-tru-non-theory",
-        "examples": [
-          {
-            "title": "Ví dụ",
-            "content": "Hình trụ có bán kính đáy $R = 3\\text{ cm}$, chiều cao $h = 5\\text{ cm}$ thì có diện tích xung quanh $S_{\\text{xq}} = 2\\pi \\cdot 3 \\cdot 5 = 30\\pi\\text{ cm}^2$ và thể tích $V = \\pi \\cdot 3^2 \\cdot 5 = 45\\pi\\text{ cm}^3$."
-          }
-        ]
+        "example": [
+          "**Ví dụ:** Hình trụ có bán kính đáy $R = 3\\text{ cm}$, chiều cao $h = 5\\text{ cm}$ thì có diện tích xung quanh $S_{\\text{xq}} = 2\\pi \\cdot 3 \\cdot 5 = 30\\pi\\text{ cm}^2$ và thể tích $V = \\pi \\cdot 3^2 \\cdot 5 = 45\\pi\\text{ cm}^3$."
+        ],
+        "diagramId": "ch10-b31-tru-non-theory"
       },
       {
         "heading": "2. Hình nón",
-        "keyBox": [
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
           "Khi quay tam giác vuông $SOA$ một vòng quanh đường thẳng chứa cạnh góc vuông $SO$ cố định, ta được một **hình nón** có đỉnh $S$, bán kính đáy $r = OA$, chiều cao $h = SO$ và đường sinh $l = SA$.",
           "Liên hệ giữa $r, h, l$ (định lí Pythagore): $l^2 = r^2 + h^2$.",
           "**Diện tích xung quanh hình nón:** $S_{\\text{xq}} = \\pi r l$.",
           "**Thể tích hình nón:** $V = \\dfrac{1}{3}\\pi r^2 h$."
         ],
-        "examples": [
-          {
-            "title": "Ví dụ",
-            "content": "Hình nón có bán kính đáy $r = 3\\text{ cm}$, chiều cao $h = 4\\text{ cm}$ thì đường sinh $l = \\sqrt{3^2 + 4^2} = 5\\text{ cm}$, diện tích xung quanh $S_{\\text{xq}} = \\pi \\cdot 3 \\cdot 5 = 15\\pi\\text{ cm}^2$ và thể tích $V = \\dfrac{1}{3}\\pi \\cdot 3^2 \\cdot 4 = 12\\pi\\text{ cm}^3$."
-          }
+        "example": [
+          "**Ví dụ:** Hình nón có bán kính đáy $r = 3\\text{ cm}$, chiều cao $h = 4\\text{ cm}$ thì đường sinh $l = \\sqrt{3^2 + 4^2} = 5\\text{ cm}$, diện tích xung quanh $S_{\\text{xq}} = \\pi \\cdot 3 \\cdot 5 = 15\\pi\\text{ cm}^2$ và thể tích $V = \\dfrac{1}{3}\\pi \\cdot 3^2 \\cdot 4 = 12\\pi\\text{ cm}^3$."
         ]
       }
     ]
@@ -49,16 +46,10 @@
       "slug": "bai-10-1-trang-100-toan-9-tap-2",
       "kind": "bai-tap",
       "label": "Bài 10.1 trang 100",
+      "sectionTitle": "Bài tập",
       "page": 100,
-      "title": "Bài 10.1 trang 100 Toán 9 Tập 2 Kết nối tri thức",
-      "prompt": [
-        "Thay dấu \"?\" bằng giá trị thích hợp và hoàn thành bảng sau vào vở (hình trụ có bán kính đáy $R$ và chiều cao $h$):",
-        "- Dòng 1: $R = 4\\text{ cm}$, $h = 6\\text{ cm}$, $S_{\\text{xq}} = \\text{?}$, $V = \\text{?}$",
-        "- Dòng 2: $R = 3\\text{ cm}$, $h = 5\\text{ cm}$, $S_{\\text{xq}} = \\text{?}$, $V = \\text{?}$",
-        "- Dòng 3: $R = \\text{?}$, $h = 10\\text{ cm}$, $S_{\\text{xq}} = \\text{?}$, $V = 50\\pi\\text{ cm}^3$",
-        "- Dòng 4: $R = 8\\text{ cm}$, $h = \\text{?}$, $S_{\\text{xq}} = 192\\pi\\text{ cm}^2$, $V = \\text{?}$"
-      ],
-      "diagramId": "ch10-b31-10-1-prompt",
+      "excerpt": "Thay dấu \"?\" bằng giá trị thích hợp và hoàn thành bảng sau vào vở (hình trụ có bán kính đáy $R$ và chiều cao $h$):",
+      "prompt": "Thay dấu \"?\" bằng giá trị thích hợp và hoàn thành bảng sau vào vở (hình trụ có bán kính đáy $R$ và chiều cao $h$):\n- Dòng 1: $R = 4\\text{ cm}$, $h = 6\\text{ cm}$, $S_{\\text{xq}} = \\text{?}$, $V = \\text{?}$\n- Dòng 2: $R = 3\\text{ cm}$, $h = 5\\text{ cm}$, $S_{\\text{xq}} = \\text{?}$, $V = \\text{?}$\n- Dòng 3: $R = \\text{?}$, $h = 10\\text{ cm}$, $S_{\\text{xq}} = \\text{?}$, $V = 50\\pi\\text{ cm}^3$\n- Dòng 4: $R = 8\\text{ cm}$, $h = \\text{?}$, $S_{\\text{xq}} = 192\\pi\\text{ cm}^2$, $V = \\text{?}$",
       "solution": [
         "Áp dụng công thức diện tích xung quanh $S_{\\text{xq}} = 2\\pi R h$ và thể tích $V = \\pi R^2 h$ của hình trụ:",
         "**- Dòng 1 ($R = 4\\text{ cm},\\; h = 6\\text{ cm}$):**",
@@ -71,17 +62,17 @@
         "**- Dòng 4 ($R = 8\\text{ cm},\\; S_{\\text{xq}} = 192\\pi\\text{ cm}^2$):**",
         "Từ $S_{\\text{xq}} = 2\\pi R h \\Rightarrow h = \\dfrac{192\\pi}{2\\pi \\cdot 8} = 12\\text{ (cm)}$.",
         "$V = \\pi \\cdot 8^2 \\cdot 12 = 768\\pi\\text{ (cm}^3\\text{)}$."
-      ]
+      ],
+      "diagramId": "ch10-b31-10-1-prompt"
     },
     {
       "slug": "bai-10-2-trang-100-toan-9-tap-2",
       "kind": "bai-tap",
       "label": "Bài 10.2 trang 100",
+      "sectionTitle": "Bài tập",
       "page": 100,
-      "title": "Bài 10.2 trang 100 Toán 9 Tập 2 Kết nối tri thức",
-      "prompt": [
-        "Cho hình chữ nhật $ABCD$ có $AB = 3\\text{ cm}$, $BC = 4\\text{ cm}$. Quay hình chữ nhật quanh cạnh $AB$ một vòng, ta được một hình trụ. Tính diện tích xung quanh và thể tích của hình trụ tạo thành."
-      ],
+      "excerpt": "Cho hình chữ nhật $ABCD$ có $AB = 3\\text{ cm}$, $BC = 4\\text{ cm}$. Quay hình chữ nhật quanh cạnh $AB$ một vòng, ta đ...",
+      "prompt": "Cho hình chữ nhật $ABCD$ có $AB = 3\\text{ cm}$, $BC = 4\\text{ cm}$. Quay hình chữ nhật quanh cạnh $AB$ một vòng, ta được một hình trụ. Tính diện tích xung quanh và thể tích của hình trụ tạo thành.",
       "solution": [
         "Khi quay hình chữ nhật $ABCD$ quanh cạnh $AB$ một vòng, ta được hình trụ có:",
         "- Chiều cao: $h = AB = 3\\text{ cm}$.",
@@ -96,15 +87,10 @@
       "slug": "bai-10-3-trang-100-toan-9-tap-2",
       "kind": "bai-tap",
       "label": "Bài 10.3 trang 100",
+      "sectionTitle": "Bài tập",
       "page": 100,
-      "title": "Bài 10.3 trang 100 Toán 9 Tập 2 Kết nối tri thức",
-      "prompt": [
-        "Khi cho tam giác $SOA$ vuông tại $O$ quay quanh cạnh $SO$ một vòng, ta được một hình nón. Biết $OA = 8\\text{ cm}$, $SA = 17\\text{ cm}$ (H.10.14).",
-        "a) Tính diện tích xung quanh của hình nón.",
-        "b) Tính thể tích của hình nón."
-      ],
-      "diagramId": "ch10-b31-10-3-prompt",
-      "diagramCaption": "Hình 10.14",
+      "excerpt": "Khi cho tam giác $SOA$ vuông tại $O$ quay quanh cạnh $SO$ một vòng, ta được một hình nón. Biết $OA = 8\\text{ cm}$, $S...",
+      "prompt": "Khi cho tam giác $SOA$ vuông tại $O$ quay quanh cạnh $SO$ một vòng, ta được một hình nón. Biết $OA = 8\\text{ cm}$, $SA = 17\\text{ cm}$ (H.10.14).\na) Tính diện tích xung quanh của hình nón.\nb) Tính thể tích của hình nón.",
       "solution": [
         "Hình nón tạo thành có bán kính đáy $r = OA = 8\\text{ cm}$ và đường sinh $l = SA = 17\\text{ cm}$.",
         "**a)** Diện tích xung quanh của hình nón là:",
@@ -113,19 +99,18 @@
         "$$h = SO = \\sqrt{SA^2 - OA^2} = \\sqrt{17^2 - 8^2} = \\sqrt{289 - 64} = \\sqrt{225} = 15\\text{ (cm)}.$$",
         "Thể tích của hình nón là:",
         "$$V = \\dfrac{1}{3}\\pi r^2 h = \\dfrac{1}{3}\\pi \\cdot 8^2 \\cdot 15 = 320\\pi\\text{ (cm}^3\\text{)}.$$"
-      ]
+      ],
+      "diagramId": "ch10-b31-10-3-prompt",
+      "diagramCaption": "Hình 10.14"
     },
     {
       "slug": "bai-10-4-trang-100-toan-9-tap-2",
       "kind": "bai-tap",
       "label": "Bài 10.4 trang 100",
+      "sectionTitle": "Bài tập",
       "page": 100,
-      "title": "Bài 10.4 trang 100 Toán 9 Tập 2 Kết nối tri thức",
-      "prompt": [
-        "Một bóng đèn huỳnh quang có dạng hình trụ được đặt khít vào một hộp giấy cứng dạng hình hộp chữ nhật (H.10.15). Hộp giấy có chiều dài bằng $0{,}6\\text{ m}$, đáy là hình vuông cạnh $4\\text{ cm}$. Tính diện tích xung quanh và thể tích của bóng đèn (giả sử bề dày của hộp giấy không đáng kể)."
-      ],
-      "diagramId": "ch10-b31-10-4-prompt",
-      "diagramCaption": "Hình 10.15",
+      "excerpt": "Một bóng đèn huỳnh quang có dạng hình trụ được đặt khít vào một hộp giấy cứng dạng hình hộp chữ nhật (H.10.15). Hộp g...",
+      "prompt": "Một bóng đèn huỳnh quang có dạng hình trụ được đặt khít vào một hộp giấy cứng dạng hình hộp chữ nhật (H.10.15). Hộp giấy có chiều dài bằng $0{,}6\\text{ m}$, đáy là hình vuông cạnh $4\\text{ cm}$. Tính diện tích xung quanh và thể tích của bóng đèn (giả sử bề dày của hộp giấy không đáng kể).",
       "solution": [
         "Đổi $0{,}6\\text{ m} = 60\\text{ cm}$.",
         "Vì bóng đèn hình trụ đặt khít vào hộp giấy đáy vuông cạnh $4\\text{ cm}$ và dài $60\\text{ cm}$ nên bóng đèn có:",
@@ -135,21 +120,18 @@
         "$$S_{\\text{xq}} = 2\\pi R h = 2\\pi \\cdot 2 \\cdot 60 = 240\\pi \\approx 754\\text{ (cm}^2\\text{)}.$$",
         "Thể tích của bóng đèn là:",
         "$$V = \\pi R^2 h = \\pi \\cdot 2^2 \\cdot 60 = 240\\pi \\approx 754\\text{ (cm}^3\\text{)}.$$"
-      ]
+      ],
+      "diagramId": "ch10-b31-10-4-prompt",
+      "diagramCaption": "Hình 10.15"
     },
     {
       "slug": "bai-10-5-trang-100-toan-9-tap-2",
       "kind": "bai-tap",
       "label": "Bài 10.5 trang 100",
+      "sectionTitle": "Bài tập",
       "page": 100,
-      "title": "Bài 10.5 trang 100 Toán 9 Tập 2 Kết nối tri thức",
-      "prompt": [
-        "Một dụng cụ gồm một phần có dạng hình trụ và một phần có dạng hình nón với các kích thước như Hình 10.16.",
-        "a) Tính thể tích của dụng cụ này.",
-        "b) Tính diện tích mặt ngoài của dụng cụ (không tính đáy của dụng cụ)."
-      ],
-      "diagramId": "ch10-b31-10-5-prompt",
-      "diagramCaption": "Hình 10.16",
+      "excerpt": "Một dụng cụ gồm một phần có dạng hình trụ và một phần có dạng hình nón với các kích thước như Hình 10.16.",
+      "prompt": "Một dụng cụ gồm một phần có dạng hình trụ và một phần có dạng hình nón với các kích thước như Hình 10.16.\na) Tính thể tích của dụng cụ này.\nb) Tính diện tích mặt ngoài của dụng cụ (không tính đáy của dụng cụ).",
       "solution": [
         "Dụng cụ gồm phần hình trụ có bán kính đáy $R = 40\\text{ cm}$, chiều cao $h_1 = 100\\text{ cm}$ và phần hình nón ở trên có bán kính đáy $R = 40\\text{ cm}$, chiều cao $h_2 = 50\\text{ cm}$.",
         "**a) Tính thể tích dụng cụ:**",
@@ -163,19 +145,18 @@
         "- Diện tích xung quanh phần hình nón: $S_2 = \\pi R l = \\pi \\cdot 40 \\cdot 10\\sqrt{41} = 400\\sqrt{41}\\pi\\text{ (cm}^2\\text{)}$.",
         "- Diện tích mặt ngoài của dụng cụ là:",
         "$$S = S_1 + S_2 = 8\\,000\\pi + 400\\sqrt{41}\\pi = 400(20 + \\sqrt{41})\\pi \\approx 33\\,179\\text{ (cm}^2\\text{)}.$$"
-      ]
+      ],
+      "diagramId": "ch10-b31-10-5-prompt",
+      "diagramCaption": "Hình 10.16"
     },
     {
       "slug": "bai-10-6-trang-100-toan-9-tap-2",
       "kind": "bai-tap",
       "label": "Bài 10.6 trang 100",
+      "sectionTitle": "Bài tập",
       "page": 100,
-      "title": "Bài 10.6 trang 100 Toán 9 Tập 2 Kết nối tri thức",
-      "prompt": [
-        "Tính thể tích của hình tạo thành khi cho hình $ABCD$ quay quanh $AD$ một vòng (H.10.17)."
-      ],
-      "diagramId": "ch10-b31-10-6-prompt",
-      "diagramCaption": "Hình 10.17",
+      "excerpt": "Tính thể tích của hình tạo thành khi cho hình $ABCD$ quay quanh $AD$ một vòng (H.10.17).",
+      "prompt": "Tính thể tích của hình tạo thành khi cho hình $ABCD$ quay quanh $AD$ một vòng (H.10.17).",
       "solution": [
         "Khi quay hình $ABCD$ quanh trục $AD$ một vòng, hình tạo thành gồm hai hình nón chung đỉnh:",
         "- Hình nón thứ nhất (phía trên) có bán kính đáy $r_1 = AB = 4\\text{ cm}$ và chiều cao $h_1 = 3\\text{ cm}$.",
@@ -186,7 +167,9 @@
         "$$V_2 = \\dfrac{1}{3}\\pi r_2^2 h_2 = \\dfrac{1}{3}\\pi \\cdot 8^2 \\cdot 6 = 128\\pi\\text{ (cm}^3\\text{)}.$$",
         "Vậy thể tích của hình tạo thành là:",
         "$$V = V_1 + V_2 = 16\\pi + 128\\pi = 144\\pi\\text{ (cm}^3\\text{)}.$$"
-      ]
+      ],
+      "diagramId": "ch10-b31-10-6-prompt",
+      "diagramCaption": "Hình 10.17"
     }
   ]
 }
