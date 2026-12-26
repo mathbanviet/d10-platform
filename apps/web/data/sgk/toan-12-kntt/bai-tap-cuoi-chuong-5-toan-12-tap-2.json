@@ -1,0 +1,317 @@
+{
+  "bookSlug": "toan-12-kntt",
+  "lessonSlug": "bai-tap-cuoi-chuong-5-toan-12-tap-2",
+  "chapterId": "chuong-5",
+  "volume": 2,
+  "title": "Bài tập cuối chương 5",
+  "seoTitle": "Giải Bài tập cuối chương 5 (5.31 – 5.52) - Toán 12 Tập 2 Kết nối tri thức",
+  "summary": "Lời giải chi tiết đầy đủ 22/22 bài tập cuối Chương 5 (9 câu trắc nghiệm 5.31 – 5.39 và 13 bài tự luận 5.40 – 5.52) trang 61 – 63 SGK Toán 12 Tập 2 Kết nối tri thức.",
+  "updatedAt": "2026-12-25",
+  "items": [
+    {
+      "slug": "bai-5-31-trang-61-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.31 trang 61",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 61,
+      "excerpt": "Tìm một vectơ pháp tuyến của mặt phẳng (P): x - 2y - 3z + 1 = 0.",
+      "prompt": "Trong không gian $Oxyz$, cho mặt phẳng $(P): x - 2y - 3z + 1 = 0$. Một vectơ pháp tuyến của mặt phẳng $(P)$ có toạ độ là\nA. $(1; 2; 3)$.\nB. $(1; -2; 3)$.\nC. $(1; 2; -3)$.\nD. $(1; -2; -3)$.",
+      "solution": [
+        "Mặt phẳng $(P): x - 2y - 3z + 1 = 0$ có vectơ pháp tuyến $\\vec{n} = (1; -2; -3)$.",
+        "**Chọn đáp án D.**"
+      ]
+    },
+    {
+      "slug": "bai-5-32-trang-61-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.32 trang 61",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 61,
+      "excerpt": "Viết phương trình mặt phẳng (P) qua I(1; -1; 2) và có vectơ pháp tuyến n = (2; 1; -1).",
+      "prompt": "Trong không gian $Oxyz$, phương trình mặt phẳng $(P)$ đi qua điểm $I(1; -1; 2)$ và nhận vectơ $\\vec{n} = (2; 1; -1)$ làm một vectơ pháp tuyến là\nA. $x - y + 2z + 1 = 0$.\nB. $x - y + 2z - 6 = 0$.\nC. $2x + y - z - 1 = 0$.\nD. $2x + y - z + 1 = 0$.",
+      "solution": [
+        "Phương trình $(P): 2(x - 1) + 1(y + 1) - 1(z - 2) = 0 \\Leftrightarrow 2x + y - z + 1 = 0$.",
+        "**Chọn đáp án D.**"
+      ]
+    },
+    {
+      "slug": "bai-5-33-trang-61-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.33 trang 61",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 61,
+      "excerpt": "Tìm một vectơ chỉ phương của đường thẳng d: (x - 1)/2 = (y + 2)/1 = (z - 3)/(-2).",
+      "prompt": "Trong không gian $Oxyz$, cho đường thẳng $d: \\dfrac{x - 1}{2} = \\dfrac{y + 2}{1} = \\dfrac{z - 3}{-2}$. Một vectơ chỉ phương của đường thẳng $d$ có toạ độ là\nA. $(1; -2; 3)$.\nB. $(2; 1; -2)$.\nC. $(2; 1; 2)$.\nD. $(1; 2; 3)$.",
+      "solution": [
+        "Từ phương trình chính tắc của $d$, một vectơ chỉ phương là $\\vec{u} = (2; 1; -2)$.",
+        "**Chọn đáp án B.**"
+      ]
+    },
+    {
+      "slug": "bai-5-34-trang-61-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.34 trang 61",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 61,
+      "excerpt": "Tìm một vectơ chỉ phương của đường thẳng d dạng tham số x = 1 + 2t, y = -2 + t, z = 3 - t.",
+      "prompt": "Trong không gian $Oxyz$, cho đường thẳng $d: \\begin{cases} x = 1 + 2t \\\\ y = -2 + t \\\\ z = 3 - t \\end{cases}$. Một vectơ chỉ phương của đường thẳng $d$ có toạ độ là\nA. $(1; -2; 3)$.\nB. $(2; 0; 0)$.\nC. $(2; 1; -1)$.\nD. $(2; 1; 1)$.",
+      "solution": [
+        "Hệ số của tham số $t$ cho một vectơ chỉ phương $\\vec{u} = (2; 1; -1)$.",
+        "**Chọn đáp án C.**"
+      ]
+    },
+    {
+      "slug": "bai-5-35-trang-61-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.35 trang 61",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 61,
+      "excerpt": "Viết phương trình chính tắc đường thẳng d qua I(2; -1; 1) có VTCP u = (1; 2; -3).",
+      "prompt": "Trong không gian $Oxyz$, phương trình đường thẳng $d$ đi qua $I(2; -1; 1)$ và nhận vectơ $\\vec{u} = (1; 2; -3)$ làm một vectơ chỉ phương là\nA. $\\dfrac{x - 1}{2} = \\dfrac{y - 2}{-1} = \\dfrac{z + 3}{1}$.\nB. $\\dfrac{x - 2}{1} = \\dfrac{y - 1}{2} = \\dfrac{z - 1}{-3}$.\nC. $\\dfrac{x - 2}{1} = \\dfrac{y + 1}{2} = \\dfrac{z - 1}{-3}$.\nD. $\\dfrac{x - 1}{2} = \\dfrac{y - 2}{1} = \\dfrac{z + 3}{1}$.",
+      "solution": [
+        "Phương trình chính tắc của $d$ là $\\dfrac{x - 2}{1} = \\dfrac{y + 1}{2} = \\dfrac{z - 1}{-3}$.",
+        "**Chọn đáp án C.**"
+      ]
+    },
+    {
+      "slug": "bai-5-36-trang-61-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.36 trang 61",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 61,
+      "excerpt": "Viết phương trình tham số đường thẳng AB qua A(-1; 0; -1) và B(2; 1; 1).",
+      "prompt": "Trong không gian $Oxyz$, cho hai điểm $A(-1; 0; -1)$ và $B(2; 1; 1)$. Phương trình đường thẳng $AB$ là\nA. $x = 1 + 3t,\\; y = t,\\; z = 1 + 2t$.\nB. $x = -1 + t,\\; y = t,\\; z = -1 + 2t$.\nC. $x = 2 + t,\\; y = 1 + t,\\; z = 1 + 2t$.\nD. $x = -1 + 3t,\\; y = t,\\; z = -1 + 2t$.",
+      "solution": [
+        "Ta có $\\overrightarrow{AB} = (3; 1; 2)$ và $AB$ đi qua $A(-1; 0; -1)$ nên phương trình tham số là $x = -1 + 3t,\\; y = t,\\; z = -1 + 2t$.",
+        "**Chọn đáp án D.**"
+      ]
+    },
+    {
+      "slug": "bai-5-37-trang-61-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.37 trang 61",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 61,
+      "excerpt": "Viết phương trình đường thẳng d qua I(2; 1; -3) và vuông góc với (P): x - 2y + z - 3 = 0.",
+      "prompt": "Trong không gian $Oxyz$, phương trình đường thẳng $d$ đi qua $I(2; 1; -3)$ và vuông góc với mặt phẳng $(P): x - 2y + z - 3 = 0$ là\nA. $\\dfrac{x - 2}{1} = \\dfrac{y - 1}{-2} = \\dfrac{z + 3}{1}$.\nB. $\\dfrac{x - 2}{1} = \\dfrac{y - 1}{2} = \\dfrac{z - 3}{1}$.\nC. $\\dfrac{x - 2}{1} = \\dfrac{y - 1}{-2} = \\dfrac{z - 3}{1}$.\nD. $\\dfrac{x - 2}{1} = \\dfrac{y - 1}{2} = \\dfrac{z + 3}{1}$.",
+      "solution": [
+        "Đường thẳng $d$ đi qua $I(2; 1; -3)$ và nhận $\\vec{n}_P = (1; -2; 1)$ làm VTCP nên có phương trình $\\dfrac{x - 2}{1} = \\dfrac{y - 1}{-2} = \\dfrac{z + 3}{1}$.",
+        "**Chọn đáp án A.**"
+      ]
+    },
+    {
+      "slug": "bai-5-38-trang-62-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.38 trang 62",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 62,
+      "excerpt": "Tìm tâm I và bán kính R của mặt cầu (S): (x + 1)^2 + y^2 + (z - 3)^2 = 4.",
+      "prompt": "Trong không gian $Oxyz$, cho mặt cầu $(S): (x + 1)^2 + y^2 + (z - 3)^2 = 4$. Toạ độ tâm $I$ và bán kính $R$ của $(S)$ lần lượt là\nA. $I(1; 0; 3),\\; R = 4$.\nB. $I(1; 0; 3),\\; R = 2$.\nC. $I(-1; 0; 3),\\; R = 2$.\nD. $I(-1; 0; 3),\\; R = 4$.",
+      "solution": [
+        "Mặt cầu $(S)$ có tâm $I(-1; 0; 3)$ và bán kính $R = \\sqrt{4} = 2$.",
+        "**Chọn đáp án C.**"
+      ]
+    },
+    {
+      "slug": "bai-5-39-trang-62-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.39 trang 62",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": 62,
+      "excerpt": "Tìm tâm I và bán kính R của mặt cầu (S): x^2 + y^2 + z^2 - 2x + 4y + 2z - 3 = 0.",
+      "prompt": "Trong không gian $Oxyz$, cho mặt cầu $(S): x^2 + y^2 + z^2 - 2x + 4y + 2z - 3 = 0$. Toạ độ tâm $I$ và bán kính $R$ của mặt cầu $(S)$ lần lượt là\nA. $I(1; -2; -1),\\; R = 3$.\nB. $I(1; 2; 1),\\; R = 9$.\nC. $I(1; 2; 1),\\; R = 3$.\nD. $I(1; -2; -1),\\; R = 9$.",
+      "solution": [
+        "Ta có $a = 1, b = -2, c = -1, d = -3$, suy ra tâm $I(1; -2; -1)$ và $R = \\sqrt{1 + 4 + 1 - (-3)} = 3$.",
+        "**Chọn đáp án A.**"
+      ]
+    },
+    {
+      "slug": "bai-5-40-trang-62-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.40 trang 62",
+      "sectionTitle": "B. Tự luận",
+      "page": 62,
+      "excerpt": "Cho A(1; 0; -1), B(0; 1; 2), C(-1; -2; 3). Viết PT mặt phẳng (ABC), đường thẳng AC, mặt cầu đường kính AC và mặt cầu tâm A qua B.",
+      "prompt": "Trong không gian $Oxyz$, cho ba điểm $A(1; 0; -1)$, $B(0; 1; 2)$, $C(-1; -2; 3)$.\na) Viết phương trình mặt phẳng $(ABC)$.\nb) Viết phương trình đường thẳng $AC$.\nc) Viết phương trình mặt cầu đường kính $AC$.\nd) Viết phương trình mặt cầu có tâm $A$ và đi qua $B$.",
+      "solution": [
+        "**a)** Ta có $\\overrightarrow{AB} = (-1; 1; 3)$, $\\overrightarrow{AC} = (-2; -2; 4) \\Rightarrow [\\overrightarrow{AB}, \\overrightarrow{AC}] = (10; -2; 4)$, chọn $\\vec{n} = (5; -1; 2)$.",
+        "Phương trình $(ABC)$ qua $A(1; 0; -1)$: $5(x - 1) - y + 2(z + 1) = 0 \\Leftrightarrow 5x - y + 2z - 3 = 0$.",
+        "**b)** Đường thẳng $AC$ qua $A(1; 0; -1)$, VTCP $\\vec{u} = (1; 1; -2)$: $\\dfrac{x - 1}{1} = \\dfrac{y}{1} = \\dfrac{z + 1}{-2}$.",
+        "**c)** Trung điểm $AC$ là $I(0; -1; 1)$; $R = IA = \\sqrt{1 + 1 + 4} = \\sqrt{6}$. Phương trình mặt cầu: $x^2 + (y + 1)^2 + (z - 1)^2 = 6$.",
+        "**d)** Tâm $A(1; 0; -1)$, $R = AB = \\sqrt{1 + 1 + 9} = \\sqrt{11}$. Phương trình mặt cầu: $(x - 1)^2 + y^2 + (z + 1)^2 = 11$."
+      ]
+    },
+    {
+      "slug": "bai-5-41-trang-62-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.41 trang 62",
+      "sectionTitle": "B. Tự luận",
+      "page": 62,
+      "excerpt": "Viết phương trình mặt phẳng (P) chứa đường thẳng d (x = 1 + t, y = -2 + t, z = 4 - 2t) và gốc toạ độ O.",
+      "prompt": "Trong không gian $Oxyz$, cho đường thẳng $d: \\begin{cases} x = 1 + t \\\\ y = -2 + t \\\\ z = 4 - 2t \\end{cases}$. Viết phương trình mặt phẳng $(P)$ chứa đường thẳng $d$ và gốc toạ độ $O$.",
+      "solution": [
+        "Đường thẳng $d$ đi qua $M(1; -2; 4)$ và có VTCP $\\vec{u} = (1; 1; -2)$. Mặt phẳng $(P)$ chứa $d$ và $O(0; 0; 0)$ nên có VTPT $[\\vec{u}, \\overrightarrow{OM}] = (0; -6; -3)$, chọn $\\vec{n} = (0; 2; 1)$.",
+        "Phương trình mặt phẳng $(P)$ đi qua $O(0; 0; 0)$ là: $2y + z = 0$."
+      ]
+    },
+    {
+      "slug": "bai-5-42-trang-62-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.42 trang 62",
+      "sectionTitle": "B. Tự luận",
+      "page": 62,
+      "excerpt": "Cho (P): x - 2y + 2z - 1 = 0 và A(1; -1; 2), B(-1; 1; 0). Tính d(A, (P)), viết PT (Q) qua A song song (P) và (R) qua A, B vuông góc (P).",
+      "prompt": "Trong không gian $Oxyz$, cho mặt phẳng $(P): x - 2y + 2z - 1 = 0$ và hai điểm $A(1; -1; 2)$, $B(-1; 1; 0)$.\na) Tính khoảng cách từ $A$ đến mặt phẳng $(P)$.\nb) Viết phương trình mặt phẳng $(Q)$ đi qua $A$ và song song với mặt phẳng $(P)$.\nc) Viết phương trình mặt phẳng $(R)$ chứa $A, B$ và vuông góc với mặt phẳng $(P)$.",
+      "solution": [
+        "**a)** $d(A, (P)) = \\dfrac{|1 - 2(-1) + 2 \\cdot 2 - 1|}{\\sqrt{1^2 + (-2)^2 + 2^2}} = \\dfrac{6}{3} = 2$.",
+        "**b)** $(Q) \\parallel (P)$ qua $A(1; -1; 2)$: $(x - 1) - 2(y + 1) + 2(z - 2) = 0 \\Leftrightarrow x - 2y + 2z - 7 = 0$.",
+        "**c)** Ta có $\\overrightarrow{AB} = (-2; 2; -2) \\parallel (1; -1; 1)$ và $\\vec{n}_P = (1; -2; 2)$, suy ra $\\vec{n}_R = [(1; -1; 1), (1; -2; 2)] = (0; -1; -1)$, chọn $(0; 1; 1)$.",
+        "Phương trình $(R)$ qua $B(-1; 1; 0)$: $(y - 1) + z = 0 \\Leftrightarrow y + z - 1 = 0$."
+      ]
+    },
+    {
+      "slug": "bai-5-43-trang-62-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.43 trang 62",
+      "sectionTitle": "B. Tự luận",
+      "page": 62,
+      "excerpt": "Cho A(1; 0; 2) và hai đường thẳng d, d'. Xét vị trí tương đối, viết PT đường thẳng qua A song song d, mặt phẳng (A, d) và giao d với (Oxz).",
+      "prompt": "Trong không gian $Oxyz$, cho điểm $A(1; 0; 2)$ và hai đường thẳng $d: \\dfrac{x}{1} = \\dfrac{y - 1}{2} = \\dfrac{z}{2}$, $d': \\dfrac{x + 1}{2} = \\dfrac{y + 2}{2} = \\dfrac{z - 3}{-1}$.\na) Xét vị trí tương đối của hai đường thẳng $d$ và $d'$.\nb) Viết phương trình đường thẳng $\\Delta$ đi qua $A$ và song song với đường thẳng $d$.\nc) Viết phương trình mặt phẳng $(P)$ chứa $A$ và $d$.\nd) Tìm giao điểm của đường thẳng $d$ với mặt phẳng $(Oxz)$.",
+      "solution": [
+        "**a)** Hai đường thẳng có VTCP $\\vec{u} = (1; 2; 2)$ và $\\vec{u}' = (2; 2; -1)$ không cùng phương. Hệ giao điểm $t = -1 + 2s,\\; 1 + 2t = -2 + 2s,\\; 2t = 3 - s$ vô nghiệm (từ hai phương trình đầu được $t = -2, s = -\\dfrac{1}{2}$ nhưng không thoả mãn phương trình thứ ba). Vậy $d$ và $d'$ **chéo nhau**.",
+        "**b)** Đường thẳng $\\Delta$ đi qua $A(1; 0; 2)$ và có VTCP $\\vec{u} = (1; 2; 2)$: $\\dfrac{x - 1}{1} = \\dfrac{y}{2} = \\dfrac{z - 2}{2}$.",
+        "**c)** Lấy $M(0; 1; 0) \\in d \\Rightarrow \\overrightarrow{MA} = (1; -1; 2)$. VTPT $[\\vec{u}, \\overrightarrow{MA}] = (6; 0; -3)$, chọn $\\vec{n} = (2; 0; -1)$. Phương trình $(P)$ qua $M(0; 1; 0)$: $2x - z = 0$.",
+        "**d)** Giao điểm của $d$ với $(Oxz)$ ($y = 0$): $1 + 2t = 0 \\Rightarrow t = -\\dfrac{1}{2}$, suy ra giao điểm $K\\left(-\\dfrac{1}{2};\\; 0;\\; -1\\right)$."
+      ]
+    },
+    {
+      "slug": "bai-5-44-trang-62-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.44 trang 62",
+      "sectionTitle": "B. Tự luận",
+      "page": 62,
+      "excerpt": "Viết phương trình mặt phẳng (Q) chứa d: (x-1)/2 = (y+1)/1 = z/(-1) và vuông góc với (P): x - 2y - 2z - 3 = 0.",
+      "prompt": "Trong không gian $Oxyz$, cho mặt phẳng $(P): x - 2y - 2z - 3 = 0$ và đường thẳng $d: \\dfrac{x - 1}{2} = \\dfrac{y + 1}{1} = \\dfrac{z}{-1}$. Viết phương trình mặt phẳng $(Q)$ chứa $d$ và vuông góc với mặt phẳng $(P)$.",
+      "solution": [
+        "Mặt phẳng $(Q)$ có vectơ pháp tuyến $\\vec{n}_Q = [\\vec{n}_P, \\vec{u}_d] = [(1; -2; -2), (2; 1; -1)] = (4; -3; 5)$.",
+        "Đi qua $M(1; -1; 0) \\in d$, phương trình mặt phẳng $(Q)$ là:",
+        "$$4(x - 1) - 3(y + 1) + 5z = 0 \\Leftrightarrow 4x - 3y + 5z - 7 = 0.$$"
+      ]
+    },
+    {
+      "slug": "bai-5-45-trang-63-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.45 trang 63",
+      "sectionTitle": "B. Tự luận",
+      "page": 63,
+      "excerpt": "Viết phương trình mặt phẳng (P) chứa đường thẳng d và song song với đường thẳng d'.",
+      "prompt": "Trong không gian $Oxyz$, cho hai đường thẳng $d: \\dfrac{x + 1}{1} = \\dfrac{y - 1}{2} = \\dfrac{z}{-1}$ và $d': \\dfrac{x - 1}{1} = \\dfrac{y - 2}{1} = \\dfrac{z + 1}{2}$. Viết phương trình mặt phẳng $(P)$ chứa đường thẳng $d$ và song song với đường thẳng $d'$.",
+      "solution": [
+        "Mặt phẳng $(P)$ có vectơ pháp tuyến $\\vec{n} = [\\vec{u}_d, \\vec{u}_{d'}] = [(1; 2; -1), (1; 1; 2)] = (5; -3; -1)$.",
+        "Đi qua $M(-1; 1; 0) \\in d$, phương trình mặt phẳng $(P)$ là:",
+        "$$5(x + 1) - 3(y - 1) - z = 0 \\Leftrightarrow 5x - 3y - z + 8 = 0.$$",
+        "(Kiểm tra điểm $N(1; 2; -1) \\in d'$: $5 - 6 + 1 + 8 = 8 \\neq 0$, nên $d' \\parallel (P)$)."
+      ]
+    },
+    {
+      "slug": "bai-5-46-trang-63-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.46 trang 63",
+      "sectionTitle": "B. Tự luận",
+      "page": 63,
+      "excerpt": "Viết phương trình mặt phẳng (R) qua A(-1; 2; 0) đồng thời vuông góc với cả (P): x - y - z - 1 = 0 và (Q): 2x + y - z - 2 = 0.",
+      "prompt": "Trong không gian $Oxyz$, cho hai mặt phẳng $(P): x - y - z - 1 = 0$, $(Q): 2x + y - z - 2 = 0$ và điểm $A(-1; 2; 0)$. Viết phương trình mặt phẳng $(R)$ đi qua điểm $A$ đồng thời vuông góc với cả hai mặt phẳng $(P)$ và $(Q)$.",
+      "solution": [
+        "Mặt phẳng $(R)$ có vectơ pháp tuyến $\\vec{n}_R = [\\vec{n}_P, \\vec{n}_Q] = [(1; -1; -1), (2; 1; -1)] = (2; -1; 3)$.",
+        "Phương trình mặt phẳng $(R)$ đi qua $A(-1; 2; 0)$ là:",
+        "$$2(x + 1) - (y - 2) + 3z = 0 \\Leftrightarrow 2x - y + 3z + 4 = 0.$$"
+      ]
+    },
+    {
+      "slug": "bai-5-47-trang-63-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.47 trang 63",
+      "sectionTitle": "B. Tự luận",
+      "page": 63,
+      "excerpt": "Cho hai đường thẳng d và d'. Xác định vị trí tương đối và tính góc giữa hai đường thẳng.",
+      "prompt": "Trong không gian $Oxyz$, cho hai đường thẳng $d: \\dfrac{x + 2}{1} = \\dfrac{y + 3}{2} = \\dfrac{z - 3}{-2}$ và $d': \\begin{cases} x = 1 - t \\\\ y = -2 + t \\\\ z = 2t \\end{cases}$.\na) Xác định vị trí tương đối của hai đường thẳng $d$ và $d'$.\nb) Tính góc giữa $d$ và $d'$.",
+      "solution": [
+        "**a)** Hai đường thẳng có VTCP $\\vec{u} = (1; 2; -2)$ và $\\vec{u}' = (-1; 1; 2)$ không cùng phương. Hệ giao điểm $-2 + s = 1 - t,\\; -3 + 2s = -2 + t,\\; 3 - 2s = 2t$ vô nghiệm (giải hai phương trình đầu được $s = \\dfrac{4}{3}, t = \\dfrac{5}{3}$ không thoả mãn phương trình thứ ba). Vậy $d$ và $d'$ **chéo nhau**.",
+        "**b)** $\\cos(d, d') = \\dfrac{|1(-1) + 2 \\cdot 1 + (-2) \\cdot 2|}{\\sqrt{1 + 4 + 4} \\cdot \\sqrt{1 + 1 + 4}} = \\dfrac{3}{3\\sqrt{6}} = \\dfrac{1}{\\sqrt{6}} \\Rightarrow (d, d') \\approx 65{,}9^\\circ$."
+      ]
+    },
+    {
+      "slug": "bai-5-48-trang-63-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.48 trang 63",
+      "sectionTitle": "B. Tự luận",
+      "page": 63,
+      "excerpt": "Tính góc tạo bởi đường thẳng d: (x+3)/2 = (y-2)/(-2) = (z+1)/1 và mặt phẳng (P): x + y - 2z + 3 = 0.",
+      "prompt": "Trong không gian $Oxyz$, tính góc tạo bởi đường thẳng $d: \\dfrac{x + 3}{2} = \\dfrac{y - 2}{-2} = \\dfrac{z + 1}{1}$ và mặt phẳng $(P): x + y - 2z + 3 = 0$.",
+      "solution": [
+        "Ta có $\\vec{u}_d = (2; -2; 1)$ và $\\vec{n}_P = (1; 1; -2)$:",
+        "$$\\sin(d, (P)) = \\dfrac{|2 \\cdot 1 + (-2) \\cdot 1 + 1 \\cdot (-2)|}{\\sqrt{4 + 4 + 1} \\cdot \\sqrt{1 + 1 + 4}} = \\dfrac{2}{3\\sqrt{6}} = \\dfrac{\\sqrt{6}}{9} \\Rightarrow (d, (P)) \\approx 15{,}8^\\circ.$$"
+      ]
+    },
+    {
+      "slug": "bai-5-49-trang-63-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.49 trang 63",
+      "sectionTitle": "B. Tự luận",
+      "page": 63,
+      "excerpt": "Tính góc giữa mặt phẳng (P): x + y + z - 1 = 0 và mặt phẳng (Oxy).",
+      "prompt": "Trong không gian $Oxyz$, tính góc giữa mặt phẳng $(P): x + y + z - 1 = 0$ và mặt phẳng $(Oxy)$.",
+      "solution": [
+        "Ta có $\\vec{n}_P = (1; 1; 1)$ và $\\vec{k} = (0; 0; 1)$:",
+        "$$\\cos((P), (Oxy)) = \\dfrac{|1|}{\\sqrt{1^2 + 1^2 + 1^2} \\cdot 1} = \\dfrac{1}{\\sqrt{3}} \\Rightarrow ((P), (Oxy)) \\approx 54{,}7^\\circ.$$"
+      ]
+    },
+    {
+      "slug": "bai-5-50-trang-63-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.50 trang 63",
+      "sectionTitle": "B. Tự luận",
+      "page": 63,
+      "excerpt": "Từ mặt nước bể tại ba vị trí đôi một cách nhau 2 m thả dây dọi sâu 4 m, 4,4 m, 4,8 m. Tính góc nghiêng của đáy bể.",
+      "prompt": "Từ mặt nước trong một bể nước, tại ba vị trí đôi một cách nhau $2\\text{ m}$, người ta lần lượt thả dây dọi chạm đáy bể với phần dây ngập nước dài $4\\text{ m}; 4{,}4\\text{ m}; 4{,}8\\text{ m}$. Biết đáy bể là phẳng, hỏi đáy bể nghiêng so với mặt phẳng nằm ngang một góc bao nhiêu độ?",
+      "solution": [
+        "Chọn hệ trục $Oxyz$ với $(Oxy)$ là mặt nước, trục $Oz$ hướng thẳng đứng xuống dưới. Ba điểm trên mặt nước tạo thành tam giác đều cạnh $2\\text{ m}$ tại $(0; 0; 0)$, $(2; 0; 0)$, $(1; \\sqrt{3}; 0)$, suy ra ba điểm chạm đáy bể là $A(0; 0; 4)$, $B(2; 0; 4{,}4)$, $C(1; \\sqrt{3}; 4{,}8)$.",
+        "Ta có $\\overrightarrow{AB} = (2; 0; 0{,}4)$, $\\overrightarrow{AC} = (1; \\sqrt{3}; 0{,}8) \\Rightarrow [\\overrightarrow{AB}, \\overrightarrow{AC}] = (-0{,}4\\sqrt{3};\\; -1{,}2;\\; 2\\sqrt{3})$, chọn VTPT đáy bể $\\vec{n} = (-\\sqrt{3};\\; -3;\\; 5\\sqrt{3})$.",
+        "Góc nghiêng $\\varphi$ giữa đáy bể và mặt nước $(Oxy)$ ($\\vec{k} = (0; 0; 1)$) là:",
+        "$$\\cos\\varphi = \\dfrac{5\\sqrt{3}}{\\sqrt{3 + 9 + 75}} = \\dfrac{5\\sqrt{3}}{\\sqrt{87}} = \\dfrac{5}{\\sqrt{29}} \\approx 0{,}9285 \\Rightarrow \\varphi \\approx 21{,}8^\\circ.$$"
+      ]
+    },
+    {
+      "slug": "bai-5-51-trang-63-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.51 trang 63",
+      "sectionTitle": "B. Tự luận",
+      "page": 63,
+      "excerpt": "Sàn nhà thuộc (Oxy), đường ống thoát nước thẳng đi qua A(1; 2; -1) và B(5; 6; -2). Tính góc tạo bởi đường ống và mặt sàn.",
+      "prompt": "Bản vẽ thiết kế một công trình trong hệ trục $Oxyz$ có sàn nhà thuộc mặt phẳng $(Oxy)$ và đường ống thoát nước thẳng đi qua hai điểm $A(1; 2; -1)$ và $B(5; 6; -2)$. Tính góc tạo bởi đường ống thoát nước và mặt sàn.",
+      "solution": [
+        "Đường ống có VTCP $\\overrightarrow{AB} = (4; 4; -1)$; mặt sàn $(Oxy)$ có VTPT $\\vec{k} = (0; 0; 1)$.",
+        "Góc $\\varphi$ giữa đường ống và mặt sàn thoả mãn:",
+        "$$\\sin\\varphi = \\dfrac{|-1|}{\\sqrt{4^2 + 4^2 + (-1)^2} \\cdot 1} = \\dfrac{1}{\\sqrt{33}} \\Rightarrow \\varphi \\approx 10^\\circ.$$"
+      ]
+    },
+    {
+      "slug": "bai-5-52-trang-63-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.52 trang 63",
+      "sectionTitle": "B. Tự luận",
+      "page": 63,
+      "excerpt": "Mô hình đường chân trời (Hình 5.45c): bề mặt Trái Đất là mặt cầu x^2 + y^2 + z^2 = 1, người quan sát tại B(1; 1; -1). Tính khoảng cách AB.",
+      "prompt": "Trong mô hình toán học về đường chân trời (H.5.45c), bề mặt Trái Đất là mặt cầu $(S): x^2 + y^2 + z^2 = 1$ tâm $O$ và người quan sát ở vị trí $B(1; 1; -1)$. Điểm $A$ trên đường chân trời thuộc $(S)$ thoả mãn $\\widehat{BAO} = 90^\\circ$. Tính khoảng cách $AB$.",
+      "diagramId": "t12-c5-end-5-52-prompt",
+      "diagramCaption": "Hình 5.45c",
+      "solution": [
+        "Mặt cầu $(S)$ có tâm $O(0; 0; 0)$ và bán kính $R = OA = 1$.",
+        "Khoảng cách từ tâm Trái Đất $O$ đến người quan sát $B(1; 1; -1)$ là:",
+        "$$OB = \\sqrt{1^2 + 1^2 + (-1)^2} = \\sqrt{3}.$$",
+        "Áp dụng định lí Pythagore trong tam giác $OAB$ vuông tại $A$:",
+        "$$AB = \\sqrt{OB^2 - OA^2} = \\sqrt{3 - 1} = \\sqrt{2}.$$"
+      ]
+    }
+  ]
+}

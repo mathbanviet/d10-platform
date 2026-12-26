@@ -8410,6 +8410,37 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t12-c5-end-5-52-prompt":
+      return (
+        <svg
+          viewBox="0 0 220 205"
+          className="w-full max-w-[205px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 5.45c: Mô hình hình học đường chân trời với mặt cầu tâm O, người quan sát B và tiếp tuyến BA vuông góc OA"
+        >
+          {/* Mặt cầu tâm O(110, 134), R = 56; người quan sát B(110, 22) => OB = 112 (tỉ lệ 2:1)
+              Điểm tiếp xúc A nằm ở y = 134 - 56^2/112 = 106, x = 110 - sqrt(56^2 - 28^2) = 61.5 */}
+          <circle cx="110" cy="134" r="56" fill="#f0f9ff" stroke="#0f172a" strokeWidth="1.9" />
+          {/* Đường chân trời (đường tròn tiếp xúc) */}
+          <path d="M 61.5,106 A 48.5,12 0 0,0 158.5,106" fill="none" stroke="#dc2626" strokeWidth="1.8" />
+          <path d="M 61.5,106 A 48.5,12 0 0,1 158.5,106" fill="none" stroke="#dc2626" strokeWidth="1.2" strokeDasharray="3 3" />
+          {/* Hình nón tiếp tuyến từ B */}
+          <line x1="110" y1="22" x2="61.5" y2="106" stroke="#dc2626" strokeWidth="2.2" />
+          <line x1="110" y1="22" x2="158.5" y2="106" stroke="#0f172a" strokeWidth="1.7" />
+          {/* Bán kính OA và đoạn OB */}
+          <line x1="110" y1="134" x2="61.5" y2="106" stroke="#004d95" strokeWidth="1.8" />
+          <line x1="110" y1="22" x2="110" y2="134" stroke="#64748b" strokeWidth="1.4" strokeDasharray="4 3" />
+          <circle cx="110" cy="134" r="2.8" fill="#0f172a" />
+          <circle cx="110" cy="22" r="2.8" fill="#dc2626" />
+          <circle cx="61.5" cy="106" r="2.8" fill="#004d95" />
+
+          <text x="106" y="15" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#dc2626">B</text>
+          <text x="45" y="108" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#004d95">A</text>
+          <text x="116" y="144" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#0f172a">O</text>
+          <text x="68" y="62" fontSize="12" fontWeight="800" fill="#dc2626">?</text>
+        </svg>
+      );
+
     default:
       return null;
   }
