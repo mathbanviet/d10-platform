@@ -1,0 +1,112 @@
+{
+  "bookSlug": "toan-12-kntt",
+  "lessonSlug": "bai-17-phuong-trinh-mat-cau",
+  "chapterId": "chuong-5",
+  "volume": 2,
+  "title": "Bài 17: Phương trình mặt cầu",
+  "seoTitle": "Giải Bài 17: Phương trình mặt cầu - Toán 12 Tập 2 Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm về phương trình mặt cầu dạng chính tắc, dạng khai triển và lời giải chi tiết đầy đủ 6/6 bài tập Bài 17 (5.25 – 5.30) trang 59 SGK Toán 12 Tập 2 Kết nối tri thức.",
+  "updatedAt": "2026-12-25",
+  "theory": {
+    "slug": "ly-thuyet-bai-17-phuong-trinh-mat-cau",
+    "title": "Lý thuyết Bài 17: Phương trình mặt cầu",
+    "summary": "Nắm vững phương trình mặt cầu tâm I(a; b; c) bán kính R, điều kiện nhận biết phương trình mặt cầu dạng khai triển và cách xét vị trí tương đối giữa điểm và mặt cầu.",
+    "blocks": [
+      {
+        "heading": "1. Phương trình mặt cầu trong không gian Oxyz",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "Mặt cầu $(S)$ tâm $I(a; b; c)$, bán kính $R > 0$ có phương trình:",
+          "$$(x - a)^2 + (y - b)^2 + (z - c)^2 = R^2.$$",
+          "**Dạng khai triển:** $x^2 + y^2 + z^2 - 2ax - 2by - 2cz + d = 0$ là phương trình mặt cầu khi và chỉ khi $a^2 + b^2 + c^2 - d > 0$. Khi đó tâm là $I(a; b; c)$ và bán kính $R = \\sqrt{a^2 + b^2 + c^2 - d}$."
+        ],
+        "diagramId": "t12-c5-b17-theory"
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-5-25-trang-59-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.25 trang 59",
+      "sectionTitle": "Bài tập",
+      "page": 59,
+      "excerpt": "Xác định tâm và bán kính của mặt cầu (S): (x - 1/2)^2 + (y + 1)^2 + z^2 = 9.",
+      "prompt": "Trong không gian $Oxyz$, cho mặt cầu $(S)$ có phương trình $\\left(x - \\dfrac{1}{2}\\right)^2 + (y + 1)^2 + z^2 = 9$. Xác định tâm và bán kính của $(S)$.",
+      "solution": [
+        "Mặt cầu $(S)$ có tâm $I\\left(\\dfrac{1}{2};\\; -1;\\; 0\\right)$ và bán kính $R = \\sqrt{9} = 3$."
+      ]
+    },
+    {
+      "slug": "bai-5-26-trang-59-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.26 trang 59",
+      "sectionTitle": "Bài tập",
+      "page": 59,
+      "excerpt": "Viết phương trình của mặt cầu (S) có tâm I(-2; 0; 5) và bán kính R = 2.",
+      "prompt": "Trong không gian $Oxyz$, viết phương trình của mặt cầu $(S)$ có tâm $I(-2; 0; 5)$ và bán kính $R = 2$.",
+      "solution": [
+        "Phương trình của mặt cầu $(S)$ là:",
+        "$$(x + 2)^2 + y^2 + (z - 5)^2 = 4.$$"
+      ]
+    },
+    {
+      "slug": "bai-5-27-trang-59-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.27 trang 59",
+      "sectionTitle": "Bài tập",
+      "page": 59,
+      "excerpt": "Viết phương trình mặt cầu (S) có tâm I(0; 3; -1) và bán kính bằng khoảng cách từ I đến (P): 3x + 2y - z = 0.",
+      "prompt": "Trong không gian $Oxyz$, viết phương trình của mặt cầu $(S)$ có tâm $I(0; 3; -1)$ và có bán kính bằng khoảng cách từ $I$ đến mặt phẳng $(P): 3x + 2y - z = 0$.",
+      "solution": [
+        "Bán kính của mặt cầu $(S)$ là:",
+        "$$R = d(I, (P)) = \\dfrac{|3 \\cdot 0 + 2 \\cdot 3 - (-1)|}{\\sqrt{3^2 + 2^2 + (-1)^2}} = \\dfrac{7}{\\sqrt{14}} = \\dfrac{\\sqrt{14}}{2} \\Rightarrow R^2 = \\dfrac{7}{2}.$$",
+        "Vậy phương trình của mặt cầu $(S)$ là:",
+        "$$x^2 + (y - 3)^2 + (z + 1)^2 = \\dfrac{7}{2}.$$"
+      ]
+    },
+    {
+      "slug": "bai-5-28-trang-59-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.28 trang 59",
+      "sectionTitle": "Bài tập",
+      "page": 59,
+      "excerpt": "Xác định tâm và bán kính của mặt cầu (S): x^2 + y^2 + z^2 + 2x - 2y + 8z - 18 = 0.",
+      "prompt": "Trong không gian $Oxyz$, cho mặt cầu $(S): x^2 + y^2 + z^2 + 2x - 2y + 8z - 18 = 0$. Xác định tâm và bán kính của $(S)$.",
+      "solution": [
+        "Từ phương trình khai triển, ta có $a = -1$, $b = 1$, $c = -4$ và $d = -18$.",
+        "- Tâm mặt cầu là $I(-1; 1; -4)$.",
+        "- Bán kính mặt cầu là $R = \\sqrt{(-1)^2 + 1^2 + (-4)^2 - (-18)} = \\sqrt{36} = 6$."
+      ]
+    },
+    {
+      "slug": "bai-5-29-trang-59-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.29 trang 59",
+      "sectionTitle": "Bài tập",
+      "page": 59,
+      "excerpt": "Kiểm tra bốn phương trình trong không gian Oxyz, phương trình nào là phương trình mặt cầu và xác định tâm, bán kính.",
+      "prompt": "Trong không gian $Oxyz$, phương trình nào trong các phương trình sau là phương trình mặt cầu? Xác định tâm và bán kính của mặt cầu ứng với phương trình đó.\na) $x^2 + y^2 + z^2 - 2x - 5z + 30 = 0$;\nb) $x^2 + y^2 + z^2 - 4x + 2y - 2z = 0$;\nc) $x^3 + y^3 + z^3 - 2x + 6y - 9z - 10 = 0$;\nd) $x^2 + y^2 + z^2 + 5 = 0$.",
+      "solution": [
+        "- **a)** Có $a = 1, b = 0, c = \\dfrac{5}{2}, d = 30$. Tính $a^2 + b^2 + c^2 - d = 1 + 0 + \\dfrac{25}{4} - 30 = -\\dfrac{91}{4} < 0$ nên **không** là phương trình mặt cầu.",
+        "- **b)** Có $a = 2, b = -1, c = 1, d = 0$. Tính $a^2 + b^2 + c^2 - d = 4 + 1 + 1 - 0 = 6 > 0$ nên **là phương trình mặt cầu** có tâm $I(2; -1; 1)$ và bán kính $R = \\sqrt{6}$.",
+        "- **c)** Chứa các hạng tử bậc ba ($x^3, y^3, z^3$) nên **không** là phương trình mặt cầu.",
+        "- **d)** Tương đương $x^2 + y^2 + z^2 = -5 < 0$ (vô nghiệm) nên **không** là phương trình mặt cầu."
+      ]
+    },
+    {
+      "slug": "bai-5-30-trang-59-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.30 trang 59",
+      "sectionTitle": "Bài tập",
+      "page": 59,
+      "excerpt": "Thiết bị phát sóng tại A(2; 0; 0) có bán kính phủ sóng bằng 1. Hỏi điểm M(2; 1; 1) có thuộc vùng phủ sóng không?",
+      "prompt": "Trong không gian $Oxyz$, một thiết bị phát sóng đặt tại vị trí $A(2; 0; 0)$. Vùng phủ sóng của thiết bị có bán kính bằng $1$. Hỏi vị trí $M(2; 1; 1)$ có thuộc vùng phủ sóng của thiết bị nói trên hay không?",
+      "solution": [
+        "Khoảng cách từ vị trí $M(2; 1; 1)$ đến thiết bị phát sóng $A(2; 0; 0)$ là:",
+        "$$AM = \\sqrt{(2 - 2)^2 + (1 - 0)^2 + (1 - 0)^2} = \\sqrt{2} \\approx 1{,}41 > 1.$$",
+        "Vì $AM > R = 1$ nên vị trí $M(2; 1; 1)$ **không** thuộc vùng phủ sóng của thiết bị."
+      ]
+    }
+  ]
+}

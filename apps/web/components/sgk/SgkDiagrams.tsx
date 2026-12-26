@@ -8390,6 +8390,26 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t12-c5-b17-theory":
+      return (
+        <svg
+          viewBox="0 0 240 185"
+          className="w-full max-w-[225px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa mặt cầu tâm I(a; b; c) bán kính R và điểm M(x; y; z) nằm trên mặt cầu"
+        >
+          <circle cx="120" cy="94" r="68" fill="#e0f2fe" fillOpacity="0.45" stroke="#004d95" strokeWidth="2.1" />
+          <path d="M 52,94 A 68,20 0 0,0 188,94" fill="none" stroke="#004d95" strokeWidth="1.7" />
+          <path d="M 52,94 A 68,20 0 0,1 188,94" fill="none" stroke="#004d95" strokeWidth="1.3" strokeDasharray="4 3" />
+          <line x1="120" y1="94" x2="168" y2="46" stroke="#dc2626" strokeWidth="2.1" />
+          <circle cx="120" cy="94" r="3" fill="#0f172a" />
+          <circle cx="168" cy="46" r="3" fill="#dc2626" />
+          <text x="86" y="109" fontSize="11.5" fontWeight="800" fill="#0f172a">I(a; b; c)</text>
+          <text x="172" y="42" fontSize="11.5" fontWeight="800" fill="#dc2626">M(x; y; z)</text>
+          <text x="136" y="68" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#dc2626">R</text>
+        </svg>
+      );
+
     default:
       return null;
   }
