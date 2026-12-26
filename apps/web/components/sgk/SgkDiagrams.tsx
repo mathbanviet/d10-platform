@@ -8310,6 +8310,86 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t12-c5-b15-theory":
+      return (
+        <svg
+          viewBox="0 0 260 150"
+          className="w-full max-w-[245px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa đường thẳng Delta đi qua điểm A và nhận vectơ chỉ phương u"
+        >
+          {/* Đường thẳng Delta */}
+          <line x1="22" y1="122" x2="238" y2="34" stroke="#004d95" strokeWidth="2.3" />
+          <circle cx="96" cy="92" r="3.5" fill="#0f172a" />
+          {/* Vectơ chỉ phương u song song Delta */}
+          <line x1="82" y1="64" x2="174" y2="26" stroke="#dc2626" strokeWidth="2.4" />
+          <polygon points="178,24 168,24 172,31" fill="#dc2626" />
+
+          <text x="98" y="110" fontSize="12" fontStyle="italic" fontWeight="800" fill="#0f172a">A(x₀; y₀; z₀)</text>
+          <text x="128" y="34" fontSize="12" fontStyle="italic" fontWeight="800" fill="#dc2626">u(a; b; c)</text>
+          <text x="226" y="54" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#004d95">Δ</text>
+        </svg>
+      );
+
+    case "t12-c5-b15-5-19-prompt":
+      return (
+        <svg
+          viewBox="0 0 230 185"
+          className="w-full max-w-[215px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 5.32: Cây cột OA cao 6 m trên trục Oz và bóng OA' dài 3 m theo hướng S60°E"
+        >
+          {/* O(92, 108), Oz lên (92, 22), Ox xuống-trái (42, 156), Oy sang phải (206, 108) */}
+          <line x1="92" y1="108" x2="40" y2="158" stroke="#0f172a" strokeWidth="1.5" />
+          <polygon points="37,161 45,158 40,153" fill="#0f172a" />
+          <line x1="92" y1="108" x2="206" y2="108" stroke="#0f172a" strokeWidth="1.5" />
+          <polygon points="210,108 202,104.5 202,111.5" fill="#0f172a" />
+          <line x1="92" y1="108" x2="92" y2="22" stroke="#0f172a" strokeWidth="1.5" />
+          <polygon points="92,18 88.5,26 95.5,26" fill="#0f172a" />
+
+          {/* Cột OA màu xanh đậm và bóng OA' hướng S60°E */}
+          <line x1="92" y1="108" x2="92" y2="54" stroke="#004d95" strokeWidth="3.2" />
+          <line x1="92" y1="108" x2="152" y2="150" stroke="#0284c7" strokeWidth="2.4" />
+          {/* Tia nắng AA' màu cam */}
+          <line x1="92" y1="54" x2="152" y2="150" stroke="#f59e0b" strokeWidth="1.8" strokeDasharray="4 3" />
+
+          <text x="98" y="25" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0f172a">z</text>
+          <text x="34" y="174" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0f172a">x (S)</text>
+          <text x="202" y="124" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0f172a">y (E)</text>
+          <text x="77" y="106" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#004d95">O</text>
+          <text x="98" y="58" fontSize="12" fontStyle="italic" fontWeight="800" fill="#004d95">A (6 m)</text>
+          <text x="156" y="158" fontSize="12" fontStyle="italic" fontWeight="800" fill="#0284c7">A&apos;</text>
+          <text x="88" y="138" fontSize="10.5" fontWeight="700" fill="#0284c7">60°</text>
+          <text x="128" y="124" fontSize="10.5" fontWeight="700" fill="#0284c7">30°</text>
+        </svg>
+      );
+
+    case "t12-c5-b16-5-24-prompt":
+      return (
+        <svg
+          viewBox="0 0 240 180"
+          className="w-full max-w-[225px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 5.39: Bể hình lập phương cạnh 1 m đặt nghiêng có mặt nước hình bình hành ABCD"
+        >
+          {/* Khối lập phương đặt nghiêng nhẹ 12° */}
+          <g transform="rotate(11 120 95)">
+            <rect x="64" y="42" width="102" height="102" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.6" />
+            <polygon points="64,42 94,20 196,20 166,42" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.6" />
+            <polygon points="166,42 196,20 196,122 166,144" fill="#e2e8f0" fillOpacity="0.5" stroke="#0f172a" strokeWidth="1.6" />
+            {/* Mặt nước nằm ngang cắt thành hình bình hành ABCD */}
+            <polygon points="64,96 94,74 196,60 166,82" fill="#38bdf8" fillOpacity="0.65" stroke="#0284c7" strokeWidth="1.8" />
+            <polygon points="64,96 166,82 166,144 64,144" fill="#38bdf8" fillOpacity="0.45" stroke="#0284c7" strokeWidth="1.4" />
+            <polygon points="166,82 196,60 196,122 166,144" fill="#0ea5e9" fillOpacity="0.45" stroke="#0284c7" strokeWidth="1.4" />
+          </g>
+          <text x="50" y="94" fontSize="12" fontStyle="italic" fontWeight="800" fill="#004d95">A</text>
+          <text x="84" y="68" fontSize="12" fontStyle="italic" fontWeight="800" fill="#004d95">B</text>
+          <text x="204" y="76" fontSize="12" fontStyle="italic" fontWeight="800" fill="#004d95">C</text>
+          <text x="170" y="96" fontSize="12" fontStyle="italic" fontWeight="800" fill="#dc2626">D</text>
+          <text x="108" y="168" fontSize="11.5" fontWeight="700" fill="#004d95" textAnchor="middle">1 m</text>
+        </svg>
+      );
+
     default:
       return null;
   }

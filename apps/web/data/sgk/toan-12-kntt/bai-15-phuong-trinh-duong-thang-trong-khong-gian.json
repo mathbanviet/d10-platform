@@ -1,0 +1,175 @@
+{
+  "bookSlug": "toan-12-kntt",
+  "lessonSlug": "bai-15-phuong-trinh-duong-thang-trong-khong-gian",
+  "chapterId": "chuong-5",
+  "volume": 2,
+  "title": "Bài 15: Phương trình đường thẳng trong không gian",
+  "seoTitle": "Giải Bài 15: Phương trình đường thẳng trong không gian - Toán 12 Tập 2 Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm về phương trình tham số, phương trình chính tắc, vị trí tương đối giữa hai đường thẳng và lời giải chi tiết đầy đủ 9/9 bài tập Bài 15 (5.11 – 5.19) trang 48, 49 SGK Toán 12 Tập 2 Kết nối tri thức.",
+  "updatedAt": "2026-12-25",
+  "theory": {
+    "slug": "ly-thuyet-bai-15-phuong-trinh-duong-thang-trong-khong-gian",
+    "title": "Lý thuyết Bài 15: Phương trình đường thẳng trong không gian",
+    "summary": "Nắm vững cách viết phương trình tham số, phương trình chính tắc của đường thẳng và cách xét 4 vị trí tương đối (song song, trùng nhau, cắt nhau, chéo nhau) của hai đường thẳng trong Oxyz.",
+    "blocks": [
+      {
+        "heading": "1. Phương trình tham số và phương trình chính tắc",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "Đường thẳng $\\Delta$ đi qua $A(x_0; y_0; z_0)$ và có vectơ chỉ phương $\\vec{u} = (a; b; c) \\neq \\vec{0}$ có **phương trình tham số**: $x = x_0 + at,\\; y = y_0 + bt,\\; z = z_0 + ct$ ($t \\in \\mathbb{R}$).",
+          "Nếu $abc \\neq 0$, **phương trình chính tắc** của $\\Delta$ là: $\\dfrac{x - x_0}{a} = \\dfrac{y - y_0}{b} = \\dfrac{z - z_0}{c}$."
+        ],
+        "diagramId": "t12-c5-b15-theory"
+      },
+      {
+        "heading": "2. Vị trí tương đối giữa hai đường thẳng",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "Cho $\\Delta_1$ qua $A_1$ (VTCP $\\vec{u}_1$) và $\\Delta_2$ qua $A_2$ (VTCP $\\vec{u}_2$):",
+          "- Nếu $\\vec{u}_1, \\vec{u}_2$ cùng phương: $\\Delta_1 \\equiv \\Delta_2$ khi $A_1 \\in \\Delta_2$; $\\Delta_1 \\parallel \\Delta_2$ khi $A_1 \\notin \\Delta_2$.",
+          "- Nếu $\\vec{u}_1, \\vec{u}_2$ không cùng phương: $\\Delta_1$ cắt $\\Delta_2$ khi hệ phương trình giao điểm có nghiệm duy nhất; $\\Delta_1$ và $\\Delta_2$ chéo nhau khi hệ vô nghiệm.",
+          "- Hai đường thẳng vuông góc: $\\Delta_1 \\perp \\Delta_2 \\Leftrightarrow \\vec{u}_1 \\cdot \\vec{u}_2 = 0$."
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-5-11-trang-48-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.11 trang 48",
+      "sectionTitle": "Bài tập",
+      "page": 48,
+      "excerpt": "Viết phương trình tham số và chính tắc của đường thẳng qua A(1; 1; 2) và song song với d: (x-3)/2 = (y-1)/1 = (z+5)/3.",
+      "prompt": "Trong không gian $Oxyz$, viết phương trình tham số và chính tắc của đường thẳng $\\Delta$ đi qua $A(1; 1; 2)$ và song song với đường thẳng $d: \\dfrac{x - 3}{2} = \\dfrac{y - 1}{1} = \\dfrac{z + 5}{3}$.",
+      "solution": [
+        "Vì $\\Delta \\parallel d$ nên $\\Delta$ nhận $\\vec{u} = (2; 1; 3)$ làm một vectơ chỉ phương.",
+        "- Phương trình tham số của $\\Delta$: $\\begin{cases} x = 1 + 2t \\\\ y = 1 + t \\\\ z = 2 + 3t \\end{cases}$ ($t \\in \\mathbb{R}$).",
+        "- Phương trình chính tắc của $\\Delta$: $\\dfrac{x - 1}{2} = \\dfrac{y - 1}{1} = \\dfrac{z - 2}{3}$."
+      ]
+    },
+    {
+      "slug": "bai-5-12-trang-48-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.12 trang 48",
+      "sectionTitle": "Bài tập",
+      "page": 48,
+      "excerpt": "Viết phương trình tham số và chính tắc của đường thẳng qua A(2; -1; 4) và vuông góc với (P): x + 3y - z - 1 = 0.",
+      "prompt": "Trong không gian $Oxyz$, viết phương trình tham số và chính tắc của đường thẳng $\\Delta$ đi qua $A(2; -1; 4)$ và vuông góc với mặt phẳng $(P): x + 3y - z - 1 = 0$.",
+      "solution": [
+        "Vì $\\Delta \\perp (P)$ nên $\\Delta$ nhận vectơ pháp tuyến của $(P)$ là $\\vec{u} = (1; 3; -1)$ làm một vectơ chỉ phương.",
+        "- Phương trình tham số của $\\Delta$: $\\begin{cases} x = 2 + t \\\\ y = -1 + 3t \\\\ z = 4 - t \\end{cases}$ ($t \\in \\mathbb{R}$).",
+        "- Phương trình chính tắc của $\\Delta$: $\\dfrac{x - 2}{1} = \\dfrac{y + 1}{3} = \\dfrac{z - 4}{-1}$."
+      ]
+    },
+    {
+      "slug": "bai-5-13-trang-48-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.13 trang 48",
+      "sectionTitle": "Bài tập",
+      "page": 48,
+      "excerpt": "Viết phương trình tham số và chính tắc của đường thẳng đi qua hai điểm A(2; 3; -1) và B(1; -2; 4).",
+      "prompt": "Trong không gian $Oxyz$, viết phương trình tham số và chính tắc của đường thẳng $\\Delta$ đi qua hai điểm $A(2; 3; -1)$ và $B(1; -2; 4)$.",
+      "solution": [
+        "Đường thẳng $\\Delta$ đi qua $A(2; 3; -1)$ và có vectơ chỉ phương $\\overrightarrow{AB} = (-1; -5; 5)$.",
+        "- Phương trình tham số: $\\begin{cases} x = 2 - t \\\\ y = 3 - 5t \\\\ z = -1 + 5t \\end{cases}$ ($t \\in \\mathbb{R}$).",
+        "- Phương trình chính tắc: $\\dfrac{x - 2}{-1} = \\dfrac{y - 3}{-5} = \\dfrac{z + 1}{5}$."
+      ]
+    },
+    {
+      "slug": "bai-5-14-trang-48-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.14 trang 48",
+      "sectionTitle": "Bài tập",
+      "page": 48,
+      "excerpt": "Chứng minh hai đường thẳng Delta1 và Delta2 cắt nhau và viết phương trình mặt phẳng (P) chứa cả hai đường thẳng.",
+      "prompt": "Trong không gian $Oxyz$, cho $\\Delta_1: \\begin{cases} x = 1 + 2t \\\\ y = 3 - t \\\\ z = 2 + 3t \\end{cases}$ và $\\Delta_2: \\dfrac{x - 8}{-1} = \\dfrac{y + 2}{1} = \\dfrac{z - 2}{2}$.\na) Chứng minh $\\Delta_1$ và $\\Delta_2$ cắt nhau.\nb) Viết phương trình mặt phẳng $(P)$ chứa $\\Delta_1$ và $\\Delta_2$.",
+      "solution": [
+        "**a)** Đường thẳng $\\Delta_2$ có phương trình tham số $x = 8 - s,\\; y = -2 + s,\\; z = 2 + 2s$.",
+        "Xét hệ phương trình giao điểm: $\\begin{cases} 1 + 2t = 8 - s \\\\ 3 - t = -2 + s \\\\ 2 + 3t = 2 + 2s \\end{cases}$.",
+        "Cộng hai phương trình đầu được $4 + t = 6 \\Rightarrow t = 2 \\Rightarrow s = 3$. Thay vào phương trình thứ ba: $2 + 6 = 2 + 6$ (thoả mãn).",
+        "Vậy $\\Delta_1$ và $\\Delta_2$ cắt nhau tại điểm $I(5; 1; 8)$.",
+        "**b)** Mặt phẳng $(P)$ chứa $\\Delta_1$ và $\\Delta_2$ nên có vectơ pháp tuyến $[\\vec{u}_1, \\vec{u}_2] = [(2; -1; 3), (-1; 1; 2)] = (-5; -7; 1)$, chọn $\\vec{n} = (5; 7; -1)$.",
+        "Phương trình mặt phẳng $(P)$ đi qua $M_1(1; 3; 2) \\in \\Delta_1$ là:",
+        "$$5(x - 1) + 7(y - 3) - (z - 2) = 0 \\Leftrightarrow 5x + 7y - z - 24 = 0.$$"
+      ]
+    },
+    {
+      "slug": "bai-5-15-trang-48-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.15 trang 48",
+      "sectionTitle": "Bài tập",
+      "page": 48,
+      "excerpt": "Chứng minh hai đường thẳng Delta1 và Delta2 song song với nhau và viết phương trình mặt phẳng (P) chứa cả hai đường thẳng.",
+      "prompt": "Trong không gian $Oxyz$, cho hai đường thẳng $\\Delta_1: \\dfrac{x - 1}{3} = \\dfrac{y - 3}{1} = \\dfrac{z - 2}{2}$ và $\\Delta_2: \\dfrac{x - 1}{3} = \\dfrac{y + 1}{1} = \\dfrac{z}{2}$.\na) Chứng minh $\\Delta_1$ và $\\Delta_2$ song song với nhau.\nb) Viết phương trình mặt phẳng $(P)$ chứa $\\Delta_1$ và $\\Delta_2$.",
+      "solution": [
+        "**a)** Hai đường thẳng có cùng vectơ chỉ phương $\\vec{u} = (3; 1; 2)$. Lấy $A(1; 3; 2) \\in \\Delta_1$, thay vào $\\Delta_2$ thấy $\\dfrac{1 - 1}{3} = 0 \\neq \\dfrac{3 + 1}{1} = 4$ nên $A \\notin \\Delta_2$. Vậy $\\Delta_1 \\parallel \\Delta_2$.",
+        "**b)** Lấy $B(1; -1; 0) \\in \\Delta_2 \\Rightarrow \\overrightarrow{AB} = (0; -4; -2)$.",
+        "Mặt phẳng $(P)$ có vectơ pháp tuyến $[\\vec{u}, \\overrightarrow{AB}] = (6; 6; -12)$, chọn $\\vec{n} = (1; 1; -2)$.",
+        "Phương trình mặt phẳng $(P)$ đi qua $B(1; -1; 0)$ là: $(x - 1) + (y + 1) - 2z = 0 \\Leftrightarrow x + y - 2z = 0$."
+      ]
+    },
+    {
+      "slug": "bai-5-16-trang-48-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.16 trang 48",
+      "sectionTitle": "Bài tập",
+      "page": 48,
+      "excerpt": "Xét vị trí tương đối giữa hai đường thẳng Delta1 và Delta2 cho dưới dạng tham số.",
+      "prompt": "Trong không gian $Oxyz$, xét vị trí tương đối giữa hai đường thẳng $\\Delta_1: \\begin{cases} x = -1 + t \\\\ y = 1 \\\\ z = 3 + 2t \\end{cases}$ và $\\Delta_2: \\begin{cases} x = -1 + 2s \\\\ y = 2 + s \\\\ z = 1 + 3s \\end{cases}$.",
+      "solution": [
+        "Hai đường thẳng có vectơ chỉ phương lần lượt là $\\vec{u}_1 = (1; 0; 2)$ và $\\vec{u}_2 = (2; 1; 3)$, rõ ràng không cùng phương.",
+        "Xét hệ phương trình giao điểm: $\\begin{cases} -1 + t = -1 + 2s \\\\ 1 = 2 + s \\\\ 3 + 2t = 1 + 3s \\end{cases}$.",
+        "Từ phương trình thứ hai được $s = -1$, thay vào phương trình đầu được $t = -2$. Thay $t = -2, s = -1$ vào phương trình thứ ba: $3 + 2(-2) = -1 \\neq 1 + 3(-1) = -2$ (vô nghiệm).",
+        "Vậy hai đường thẳng $\\Delta_1$ và $\\Delta_2$ **chéo nhau**."
+      ]
+    },
+    {
+      "slug": "bai-5-17-trang-49-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.17 trang 49",
+      "sectionTitle": "Bài tập",
+      "page": 49,
+      "excerpt": "Hai con đường tại nút giao thông thuộc Delta1 và Delta2. Kiểm tra tính vuông góc và có phải nút giao khác mức không.",
+      "prompt": "Trong không gian $Oxyz$, hai con đường tại một nút giao thông nằm trên hai đường thẳng $\\Delta_1: \\dfrac{x - 1}{2} = \\dfrac{y}{-1} = \\dfrac{z + 1}{3}$ và $\\Delta_2: \\dfrac{x - 3}{-1} = \\dfrac{y + 1}{1} = \\dfrac{z}{1}$.\na) Hai con đường có vuông góc với nhau không?\nb) Nút giao thông đó có phải là nút giao thông khác mức hay không?",
+      "solution": [
+        "**a)** Hai đường thẳng có VTCP $\\vec{u}_1 = (2; -1; 3)$ và $\\vec{u}_2 = (-1; 1; 1)$.",
+        "Ta có $\\vec{u}_1 \\cdot \\vec{u}_2 = 2(-1) + (-1) \\cdot 1 + 3 \\cdot 1 = 0$, nên hai con đường **vuông góc** với nhau.",
+        "**b)** Xét hệ phương trình giao điểm $\\begin{cases} 1 + 2t = 3 - s \\\\ -t = -1 + s \\\\ -1 + 3t = s \\end{cases}$.",
+        "Từ hai phương trình sau được $1 - t = 3t - 1 \\Rightarrow t = \\dfrac{1}{2}, s = \\dfrac{1}{2}$. Thay vào phương trình đầu: $1 + 1 = 2 \\neq 3 - \\dfrac{1}{2} = \\dfrac{5}{2}$ (vô nghiệm).",
+        "Vậy $\\Delta_1$ và $\\Delta_2$ chéo nhau, nên nút giao thông trên **là nút giao thông khác mức**."
+      ]
+    },
+    {
+      "slug": "bai-5-18-trang-49-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.18 trang 49",
+      "sectionTitle": "Bài tập",
+      "page": 49,
+      "excerpt": "Viên đạn bắn từ A(1; 3; 4) trong 3 giây với vectơ vận tốc v = (2; 1; 6). Kiểm tra có bắn trúng M(7; 7/2; 21) hoặc N(-3; 1; -8) không.",
+      "prompt": "Trong không gian $Oxyz$, một viên đạn được bắn từ điểm $A(1; 3; 4)$ và bay trong $3$ giây với vectơ vận tốc không đổi $\\vec{v} = (2; 1; 6)$ (trên giây). Hỏi viên đạn có bắn trúng mục tiêu tại $M\\left(7; \\dfrac{7}{2}; 21\\right)$ hoặc $N(-3; 1; -8)$ không?",
+      "solution": [
+        "Tại thời điểm $t$ giây ($0 \\le t \\le 3$), vị trí của viên đạn là $P(1 + 2t;\\; 3 + t;\\; 4 + 6t)$.",
+        "- **a) Xét điểm $M\\left(7; \\dfrac{7}{2}; 21\\right)$:** Từ $1 + 2t = 7 \\Rightarrow t = 3$, nhưng $3 + 3 = 6 \\neq \\dfrac{7}{2}$, nên viên đạn **không** bắn trúng $M$.",
+        "- **b) Xét điểm $N(-3; 1; -8)$:** Từ $1 + 2t = -3 \\Rightarrow t = -2 < 0$ (không thuộc $[0; 3]$), nên viên đạn **không** bắn trúng $N$."
+      ]
+    },
+    {
+      "slug": "bai-5-19-trang-49-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.19 trang 49",
+      "sectionTitle": "Bài tập",
+      "page": 49,
+      "excerpt": "Cây cột cao 6 m trên trục Oz, bóng đỉnh cột dài 3 m theo hướng S60°E (Hình 5.32). Viết phương trình đường thẳng chứa tia nắng.",
+      "prompt": "Trên mặt đất phẳng $(Oxy)$, một cây cột thẳng đứng cao $6\\text{ m}$ có chân tại gốc $O$ và đỉnh $A$ nằm trên tia $Oz$. Bóng $A'$ của đỉnh cột cách $O$ một khoảng $3\\text{ m}$ theo hướng $S60^\\circ E$ (tạo với tia $Ox$ hướng nam góc $60^\\circ$ và tia $Oy$ hướng đông góc $30^\\circ$, H.5.32). Viết phương trình đường thẳng chứa tia nắng đi qua đỉnh cột.",
+      "diagramId": "t12-c5-b15-5-19-prompt",
+      "diagramCaption": "Hình 5.32",
+      "solution": [
+        "Đỉnh cột có toạ độ $A(0; 0; 6)$. Bóng $A'$ nằm trong $(Oxy)$ có toạ độ:",
+        "$$x_{A'} = 3\\cos 60^\\circ = \\dfrac{3}{2},\\quad y_{A'} = 3\\cos 30^\\circ = \\dfrac{3\\sqrt{3}}{2},\\quad z_{A'} = 0 \\Rightarrow A'\\left(\\dfrac{3}{2};\\; \\dfrac{3\\sqrt{3}}{2};\\; 0\\right).$$",
+        "Đường thẳng chứa tia nắng đi qua $A(0; 0; 6)$ và nhận $\\overrightarrow{AA'} = \\left(\\dfrac{3}{2};\\; \\dfrac{3\\sqrt{3}}{2};\\; -6\\right)$ cùng phương với $\\vec{u} = (1; \\sqrt{3}; -4)$ làm vectơ chỉ phương.",
+        "Phương trình tham số của đường thẳng là: $\\begin{cases} x = t \\\\ y = \\sqrt{3}t \\\\ z = 6 - 4t \\end{cases}$ ($t \\in \\mathbb{R}$)."
+      ]
+    }
+  ]
+}

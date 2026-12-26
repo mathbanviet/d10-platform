@@ -1,0 +1,110 @@
+{
+  "bookSlug": "toan-12-kntt",
+  "lessonSlug": "bai-16-cong-thuc-tinh-goc-trong-khong-gian",
+  "chapterId": "chuong-5",
+  "volume": 2,
+  "title": "Bài 16: Công thức tính góc trong không gian",
+  "seoTitle": "Giải Bài 16: Công thức tính góc trong không gian - Toán 12 Tập 2 Kết nối tri thức",
+  "summary": "Lý thuyết trọng tâm về công thức tính góc giữa hai đường thẳng, góc giữa đường thẳng và mặt phẳng, góc giữa hai mặt phẳng cùng lời giải chi tiết đầy đủ 5/5 bài tập Bài 16 (5.20 – 5.24) trang 53 SGK Toán 12 Tập 2 Kết nối tri thức.",
+  "updatedAt": "2026-12-25",
+  "theory": {
+    "slug": "ly-thuyet-bai-16-cong-thuc-tinh-goc-trong-khong-gian",
+    "title": "Lý thuyết Bài 16: Công thức tính góc trong không gian",
+    "summary": "Nắm vững ba công thức tính góc cơ bản trong không gian Oxyz (đường – đường, đường – mặt, mặt – mặt) thông qua vectơ chỉ phương và vectơ pháp tuyến.",
+    "blocks": [
+      {
+        "heading": "1. Ba công thức tính góc trong không gian Oxyz",
+        "boxTitle": "Kiến thức trọng tâm",
+        "boxContent": [
+          "**Góc giữa hai đường thẳng $\\Delta_1, \\Delta_2$** (VTCP $\\vec{u}_1, \\vec{u}_2$): $\\cos(\\Delta_1, \\Delta_2) = \\dfrac{|\\vec{u}_1 \\cdot \\vec{u}_2|}{|\\vec{u}_1| \\cdot |\\vec{u}_2|}$.",
+          "**Góc giữa đường thẳng $\\Delta$ (VTCP $\\vec{u}$) và mặt phẳng $(P)$ (VTPT $\\vec{n}$):** $\\sin(\\Delta, (P)) = \\dfrac{|\\vec{u} \\cdot \\vec{n}|}{|\\vec{u}| \\cdot |\\vec{n}|}$.",
+          "**Góc giữa hai mặt phẳng $(P), (Q)$** (VTPT $\\vec{n}_P, \\vec{n}_Q$): $\\cos((P), (Q)) = \\dfrac{|\\vec{n}_P \\cdot \\vec{n}_Q|}{|\\vec{n}_P| \\cdot |\\vec{n}_Q|}$.",
+          "Tất cả các góc trên đều thuộc đoạn $[0^\\circ; 90^\\circ]$."
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-5-20-trang-53-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.20 trang 53",
+      "sectionTitle": "Bài tập",
+      "page": 53,
+      "excerpt": "Tính góc giữa hai đường thẳng Delta1 (dạng tham số) và Delta2 (dạng chính tắc) trong không gian Oxyz.",
+      "prompt": "Trong không gian $Oxyz$, tính góc giữa hai đường thẳng $\\Delta_1: \\begin{cases} x = 1 + 2t \\\\ y = 1 - t \\\\ z = 2 + 3t \\end{cases}$ và $\\Delta_2: \\dfrac{x - 2}{-1} = \\dfrac{y + 1}{1} = \\dfrac{z - 2}{2}$.",
+      "solution": [
+        "Hai đường thẳng có vectơ chỉ phương lần lượt là $\\vec{u}_1 = (2; -1; 3)$ và $\\vec{u}_2 = (-1; 1; 2)$.",
+        "Ta có:",
+        "$$\\cos(\\Delta_1, \\Delta_2) = \\dfrac{|2(-1) + (-1) \\cdot 1 + 3 \\cdot 2|}{\\sqrt{2^2 + (-1)^2 + 3^2} \\cdot \\sqrt{(-1)^2 + 1^2 + 2^2}} = \\dfrac{3}{\\sqrt{14} \\cdot \\sqrt{6}} = \\dfrac{\\sqrt{21}}{14}.$$",
+        "Suy ra $(\\Delta_1, \\Delta_2) \\approx 70{,}9^\\circ$."
+      ]
+    },
+    {
+      "slug": "bai-5-21-trang-53-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.21 trang 53",
+      "sectionTitle": "Bài tập",
+      "page": 53,
+      "excerpt": "Tính góc giữa trục Oz và mặt phẳng (P): x + 2y - z - 1 = 0 trong không gian Oxyz.",
+      "prompt": "Trong không gian $Oxyz$, tính góc giữa trục $Oz$ và mặt phẳng $(P): x + 2y - z - 1 = 0$.",
+      "solution": [
+        "Trục $Oz$ có vectơ chỉ phương $\\vec{k} = (0; 0; 1)$; mặt phẳng $(P)$ có vectơ pháp tuyến $\\vec{n} = (1; 2; -1)$.",
+        "Ta có:",
+        "$$\\sin(Oz, (P)) = \\dfrac{|0 \\cdot 1 + 0 \\cdot 2 + 1 \\cdot (-1)|}{1 \\cdot \\sqrt{1^2 + 2^2 + (-1)^2}} = \\dfrac{1}{\\sqrt{6}}.$$",
+        "Suy ra $(Oz, (P)) \\approx 24{,}1^\\circ$."
+      ]
+    },
+    {
+      "slug": "bai-5-22-trang-53-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.22 trang 53",
+      "sectionTitle": "Bài tập",
+      "page": 53,
+      "excerpt": "Tính góc giữa đường thẳng (x+1)/(-1) = (y-3)/2 = (z+2)/3 và mặt phẳng (P): x + y + z + 3 = 0.",
+      "prompt": "Tính góc giữa đường thẳng $\\Delta: \\dfrac{x + 1}{-1} = \\dfrac{y - 3}{2} = \\dfrac{z + 2}{3}$ và mặt phẳng $(P): x + y + z + 3 = 0$.",
+      "solution": [
+        "Đường thẳng $\\Delta$ có VTCP $\\vec{u} = (-1; 2; 3)$; mặt phẳng $(P)$ có VTPT $\\vec{n} = (1; 1; 1)$.",
+        "Ta có:",
+        "$$\\sin(\\Delta, (P)) = \\dfrac{|-1 + 2 + 3|}{\\sqrt{1 + 4 + 9} \\cdot \\sqrt{1 + 1 + 1}} = \\dfrac{4}{\\sqrt{42}}.$$",
+        "Suy ra $(\\Delta, (P)) \\approx 38{,}1^\\circ$."
+      ]
+    },
+    {
+      "slug": "bai-5-23-trang-53-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.23 trang 53",
+      "sectionTitle": "Bài tập",
+      "page": 53,
+      "excerpt": "Kim tự tháp Kheops dạng hình chóp tứ giác đều cạnh đáy 230 m, cạnh bên 219 m. Tính góc giữa hai mặt phẳng (SAB) và (SBC).",
+      "prompt": "Kim tự tháp Kheops ở Ai Cập có dạng hình chóp tứ giác đều $S.ABCD$ với cạnh đáy dài $230\\text{ m}$ và cạnh bên dài $219\\text{ m}$. Tính góc giữa hai mặt phẳng $(SAB)$ và $(SBC)$.",
+      "solution": [
+        "Chọn hệ trục toạ độ $Oxyz$ với $O$ là tâm hình vuông đáy $ABCD$ cạnh $2a = 230\\text{ m}$ ($a = 115\\text{ m}$), các đỉnh $A(a; a; 0), B(-a; a; 0), C(-a; -a; 0), D(a; -a; 0)$ và đỉnh $S(0; 0; h)$.",
+        "Chiều cao kim tự tháp: $h = \\sqrt{219^2 - 2 \\cdot 115^2} = \\sqrt{47\\,961 - 26\\,450} = \\sqrt{21\\,511}\\text{ (m)}$.",
+        "- Mặt phẳng $(SAB): \\dfrac{y}{a} + \\dfrac{z}{h} = 1$ có vectơ pháp tuyến $\\vec{n}_1 = (0; h; a)$.",
+        "- Mặt phẳng $(SBC): \\dfrac{x}{-a} + \\dfrac{z}{h} = 1$ có vectơ pháp tuyến $\\vec{n}_2 = (-h; 0; a)$.",
+        "Góc $\\varphi$ giữa hai mặt phẳng $(SAB)$ và $(SBC)$ thoả mãn:",
+        "$$\\cos\\varphi = \\dfrac{|\\vec{n}_1 \\cdot \\vec{n}_2|}{|\\vec{n}_1| \\cdot |\\vec{n}_2|} = \\dfrac{a^2}{h^2 + a^2} = \\dfrac{115^2}{21\\,511 + 115^2} = \\dfrac{13\\,225}{34\\,736} \\approx 0{,}3807 \\Rightarrow \\varphi \\approx 67{,}6^\\circ.$$"
+      ]
+    },
+    {
+      "slug": "bai-5-24-trang-53-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 5.24 trang 53",
+      "sectionTitle": "Bài tập",
+      "page": 53,
+      "excerpt": "Bể hình lập phương cạnh 1 m đặt nghiêng có mặt nước hình bình hành ABCD, khoảng cách A, B, C tới đáy là 40, 44, 48 cm (Hình 5.39).",
+      "prompt": "Trong một bể hình lập phương cạnh $1\\text{ m}$ đặt nghiêng so với mặt phẳng nằm ngang, mặt nước có dạng hình bình hành $ABCD$ với khoảng cách từ $A, B, C$ đến đáy bể lần lượt là $40\\text{ cm}, 44\\text{ cm}, 48\\text{ cm}$ (H.5.39).\na) Khoảng cách từ điểm $D$ đến đáy bể bằng bao nhiêu centimét?\nb) Đáy bể nghiêng so với mặt phẳng nằm ngang một góc bao nhiêu độ?",
+      "diagramId": "t12-c5-b16-5-24-prompt",
+      "diagramCaption": "Hình 5.39",
+      "solution": [
+        "Chọn hệ trục toạ độ $Oxyz$ (đơn vị: cm) sao cho đáy bể nằm trong mặt phẳng $(Oxy)$, ba đỉnh đáy gắn tại $(100; 0; 0)$, $(0; 0; 0)$, $(0; 100; 0)$, $(100; 100; 0)$. Khi đó $A(100; 0; 40)$, $B(0; 0; 44)$, $C(0; 100; 48)$, $D(100; 100; d)$.",
+        "**a)** Vì $ABCD$ là hình bình hành nên $\\overrightarrow{AD} = \\overrightarrow{BC} \\Rightarrow d - 40 = 48 - 44 = 4 \\Rightarrow d = 44\\text{ (cm)}$.",
+        "Vậy khoảng cách từ $D$ đến đáy bể là $44\\text{ cm}$.",
+        "**b)** Mặt nước $(ABCD)$ có cặp vectơ chỉ phương $\\overrightarrow{BA} = (100; 0; -4)$ và $\\overrightarrow{BC} = (0; 100; 4)$, nên có vectơ pháp tuyến $[\\overrightarrow{BA}, \\overrightarrow{BC}] = (400; -400; 10\\,000)$, chọn $\\vec{n} = (1; -1; 25)$.",
+        "Đáy bể $(Oxy)$ có vectơ pháp tuyến $\\vec{k} = (0; 0; 1)$. Góc nghiêng $\\varphi$ giữa đáy bể và mặt nước nằm ngang là:",
+        "$$\\cos\\varphi = \\dfrac{|\\vec{n} \\cdot \\vec{k}|}{|\\vec{n}| \\cdot |\\vec{k}|} = \\dfrac{25}{\\sqrt{1^2 + (-1)^2 + 25^2}} = \\dfrac{25}{\\sqrt{627}} \\approx 0{,}9984 \\Rightarrow \\varphi \\approx 3{,}2^\\circ.$$"
+      ]
+    }
+  ]
+}
