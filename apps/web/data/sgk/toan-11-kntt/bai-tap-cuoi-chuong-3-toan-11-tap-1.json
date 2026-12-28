@@ -1,0 +1,132 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-tap-cuoi-chuong-3-toan-11-tap-1",
+  "chapterId": "chuong-3",
+  "volume": 1,
+  "title": "Bài tập cuối chương 3",
+  "seoTitle": "Giải Toán 11 Bài tập cuối chương 3 (trang 69) - Kết nối tri thức",
+  "summary": "Lời giải chi tiết 100% Bài tập cuối chương 3 (từ bài 3.8 đến 3.15, trang 69 SGK Toán 11 Tập 1 Kết nối tri thức) gồm 5 câu trắc nghiệm và 3 bài tự luận về mẫu số liệu ghép nhóm.",
+  "updatedAt": "2026-12-28",
+  "items": [
+    {
+      "slug": "bai-3-8-trang-69-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.8",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": "69",
+      "excerpt": "Tìm giá trị đại diện của nhóm [20; 40) trong Bảng 3.6.",
+      "prompt": "Khảo sát thời gian tập thể dục trong ngày (phút) của một số học sinh khối $11$ thu được Bảng 3.6: $[0; 20)$: $5$; $[20; 40)$: $9$; $[40; 60)$: $12$; $[60; 80)$: $10$; $[80; 100)$: $6$.\nGiá trị đại diện của nhóm $[20; 40)$ là:\nA. $10$.\nB. $20$.\nC. $30$.\nD. $40$.",
+      "solution": [
+        "**Đáp án đúng: C**",
+        "Giá trị đại diện của nhóm $[20; 40)$ là $\\dfrac{20 + 40}{2} = 30$."
+      ]
+    },
+    {
+      "slug": "bai-3-9-trang-69-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.9",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": "69",
+      "excerpt": "Xác định số mốt của mẫu số liệu ghép nhóm Bảng 3.6.",
+      "prompt": "Với mẫu số liệu ghép nhóm ở Bảng 3.6 ($[0; 20)$: $5$; $[20; 40)$: $9$; $[40; 60)$: $12$; $[60; 80)$: $10$; $[80; 100)$: $6$), mẫu số liệu này có số mốt là:\nA. $0$.\nB. $1$.\nC. $2$.\nD. $3$.",
+      "solution": [
+        "**Đáp án đúng: B**",
+        "Các nhóm có độ dài bằng nhau và chỉ có duy nhất một nhóm có tần số lớn nhất là $[40; 60)$ (tần số $12$), nên mẫu số liệu có $1$ mốt."
+      ]
+    },
+    {
+      "slug": "bai-3-10-trang-69-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.10",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": "69",
+      "excerpt": "Tìm nhóm chứa mốt của mẫu số liệu Bảng 3.6.",
+      "prompt": "Với mẫu số liệu ghép nhóm ở Bảng 3.6, nhóm chứa mốt của mẫu số liệu này là:\nA. $[20; 40)$.\nB. $[40; 60)$.\nC. $[60; 80)$.\nD. $[80; 100)$.",
+      "solution": [
+        "**Đáp án đúng: B**",
+        "Nhóm $[40; 60)$ có tần số lớn nhất (bằng $12$) nên đây là nhóm chứa mốt."
+      ]
+    },
+    {
+      "slug": "bai-3-11-trang-69-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.11",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": "69",
+      "excerpt": "Tìm nhóm chứa tứ phân vị thứ nhất Q1 của mẫu số liệu Bảng 3.6.",
+      "prompt": "Với mẫu số liệu ghép nhóm ở Bảng 3.6 ($n = 42$), nhóm chứa tứ phân vị thứ nhất là:\nA. $[0; 20)$.\nB. $[20; 40)$.\nC. $[40; 60)$.\nD. $[60; 80)$.",
+      "solution": [
+        "**Đáp án đúng: B**",
+        "Cỡ mẫu $n = 5 + 9 + 12 + 10 + 6 = 42$. Tần số tích luỹ lần lượt là $5; 14; 26; 36; 42$.",
+        "Ta có $\\dfrac{n}{4} = \\dfrac{42}{4} = 10{,}5$. Vì $5 < 10{,}5 \\le 14$ nên nhóm chứa tứ phân vị thứ nhất là $[20; 40)$."
+      ]
+    },
+    {
+      "slug": "bai-3-12-trang-69-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.12",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": "69",
+      "excerpt": "Tìm nhóm chứa trung vị của mẫu số liệu Bảng 3.6.",
+      "prompt": "Với mẫu số liệu ghép nhóm ở Bảng 3.6 ($n = 42$), nhóm chứa trung vị là:\nA. $[0; 20)$.\nB. $[20; 40)$.\nC. $[40; 60)$.\nD. $[60; 80)$.",
+      "solution": [
+        "**Đáp án đúng: C**",
+        "Ta có $\\dfrac{n}{2} = \\dfrac{42}{2} = 21$. Vì $14 < 21 \\le 26$ nên nhóm chứa trung vị là $[40; 60)$."
+      ]
+    },
+    {
+      "slug": "bai-3-13-trang-69-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.13",
+      "sectionTitle": "B. Tự luận",
+      "page": "69",
+      "excerpt": "Tính tuổi trung bình của người Việt Nam năm 2020 từ bảng cơ cấu dân số theo độ tuổi.",
+      "prompt": "Cơ cấu dân số Việt Nam năm $2020$ theo độ tuổi được cho như sau:\n• Dưới $5$ tuổi: $7{,}89$ triệu người;\n• $5\\text{–}14$ tuổi: $14{,}68$ triệu người;\n• $15\\text{–}24$ tuổi: $13{,}32$ triệu người;\n• $25\\text{–}64$ tuổi: $53{,}78$ triệu người;\n• Trên $65$ tuổi: $7{,}66$ triệu người.\nChọn $80$ là giá trị đại diện cho nhóm trên $65$ tuổi. Tính tuổi trung bình của người Việt Nam năm $2020$.",
+      "solution": [
+        "Tổng dân số Việt Nam năm $2020$ theo bảng là:",
+        "$n = 7{,}89 + 14{,}68 + 13{,}32 + 53{,}78 + 7{,}66 = 97{,}33$ (triệu người).",
+        "Hiệu chỉnh các nhóm tuổi về dạng liên tiếp và chọn giá trị đại diện tương ứng:",
+        "• Dưới $5$ ($[0; 5)$): giá trị đại diện $2{,}5$;",
+        "• $5\\text{–}14$ ($[4{,}5; 14{,}5)$): giá trị đại diện $9{,}5$;",
+        "• $15\\text{–}24$ ($[14{,}5; 24{,}5)$): giá trị đại diện $19{,}5$;",
+        "• $25\\text{–}64$ ($[24{,}5; 64{,}5)$): giá trị đại diện $44{,}5$;",
+        "• Trên $65$: giá trị đại diện $80$ (theo đề bài).",
+        "Tuổi trung bình của người Việt Nam năm $2020$ là:",
+        "$\\bar{x} = \\dfrac{7{,}89\\cdot 2{,}5 + 14{,}68\\cdot 9{,}5 + 13{,}32\\cdot 19{,}5 + 53{,}78\\cdot 44{,}5 + 7{,}66\\cdot 80}{97{,}33} = \\dfrac{3\\,424{,}935}{97{,}33} \\approx 35{,}19$ (tuổi)."
+      ]
+    },
+    {
+      "slug": "bai-3-14-trang-69-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.14",
+      "sectionTitle": "B. Tự luận",
+      "page": "69",
+      "excerpt": "Tìm mốt của mẫu số liệu tuổi thọ (ngày) của 100 con ong và giải thích ý nghĩa.",
+      "prompt": "Người ta ghi lại tuổi thọ (ngày) của một số con ong cho kết quả như sau:\n$[0; 20)$: $5$; $[20; 40)$: $12$; $[40; 60)$: $23$; $[60; 80)$: $31$; $[80; 100)$: $29$.\nTìm mốt của mẫu số liệu. Giải thích ý nghĩa của giá trị nhận được.",
+      "solution": [
+        "Các nhóm có cùng độ dài $h = 20$. Nhóm có tần số lớn nhất là $[60; 80)$ với $u_m = 60$, $n_m = 31$, $n_{m-1} = 23$ và $n_{m+1} = 29$.",
+        "Mốt của mẫu số liệu ghép nhóm là:",
+        "$M_o = 60 + \\dfrac{31 - 23}{(31 - 23) + (31 - 29)} \\cdot 20 = 60 + \\dfrac{8}{10} \\cdot 20 = 76$ (ngày).",
+        "*Ý nghĩa:* Tuổi thọ phổ biến nhất của loài ong được khảo sát là khoảng $76$ ngày."
+      ]
+    },
+    {
+      "slug": "bai-3-15-trang-69-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.15",
+      "sectionTitle": "B. Tự luận",
+      "page": "69",
+      "excerpt": "Xác định điểm ngưỡng Q3 để đưa ra danh sách 25% trường đại học có chỉ số nghiên cứu tốt nhất Việt Nam.",
+      "prompt": "Một bảng xếp hạng đã tính điểm chuẩn hoá cho chỉ số nghiên cứu của một số trường đại học ở Việt Nam và thu được kết quả:\nDưới $20$: $4$; $[20; 30)$: $19$; $[30; 40)$: $6$; $[40; 60)$: $2$; $[60; 80)$: $3$; $[80; 100)$: $1$.\nXác định điểm ngưỡng để đưa ra danh sách $25\\%$ trường đại học có chỉ số nghiên cứu tốt nhất Việt Nam.",
+      "solution": [
+        "Tổng số trường đại học được xếp hạng là $n = 4 + 19 + 6 + 2 + 3 + 1 = 35$.",
+        "Tần số tích luỹ của các nhóm lần lượt là $4; 23; 29; 31; 34; 35$.",
+        "Điểm ngưỡng cho nhóm $25\\%$ trường đại học có chỉ số nghiên cứu cao nhất chính là **tứ phân vị thứ ba $Q_3$**.",
+        "Ta có $\\dfrac{3n}{4} = \\dfrac{3 \\cdot 35}{4} = 26{,}25$. Vì $23 < 26{,}25 \\le 29$ nên nhóm chứa $Q_3$ là $[30; 40)$ (có $u_m = 30$, $h = 10$, $C = 23$, $n_m = 6$).",
+        "Do đó:",
+        "$Q_3 = 30 + \\dfrac{26{,}25 - 23}{6} \\cdot 10 = \\dfrac{425}{12} \\approx 35{,}42$ (điểm).",
+        "Vậy điểm ngưỡng để lọt vào danh sách $25\\%$ trường đại học có chỉ số nghiên cứu tốt nhất là khoảng $35{,}42$ điểm."
+      ]
+    }
+  ]
+}
