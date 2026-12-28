@@ -1,0 +1,108 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-4-phuong-trinh-luong-giac-co-ban",
+  "chapterId": "chuong-1",
+  "volume": 1,
+  "title": "Bài 4: Phương trình lượng giác cơ bản",
+  "seoTitle": "Giải Toán 11 Bài 4: Phương trình lượng giác cơ bản (Kết nối tri thức)",
+  "summary": "Tổng hợp Lý thuyết trọn bộ 4 phương trình lượng giác cơ bản (sin x = m, cos x = m, tan x = m, cot x = m), các trường hợp đặc biệt và lời giải chi tiết 100% bài tập 1.19 đến 1.22 trang 39 SGK Toán 11 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-28",
+  "theory": {
+    "slug": "ly-thuyet-bai-4-phuong-trinh-luong-giac-co-ban",
+    "title": "Lý thuyết Bài 4: Phương trình lượng giác cơ bản (Toán 11 KNTT)",
+    "summary": "Công thức nghiệm tổng quát và các trường hợp đặc biệt của 4 phương trình lượng giác cơ bản: sin x = m, cos x = m, tan x = m, cot x = m.",
+    "blocks": [
+      {
+        "heading": "1. Phương trình sin x = m và cos x = m",
+        "boxTitle": "Công thức nghiệm sin và cos",
+        "boxContent": [
+          "• **Phương trình $\\sin x = m$**: Vô nghiệm khi $|m| > 1$. Với $|m| \\le 1$, tồn tại duy nhất $\\alpha \\in \\left[-\\dfrac{\\pi}{2}; \\dfrac{\\pi}{2}\\right]$ sao cho $\\sin\\alpha = m$; khi đó: $\\sin x = \\sin\\alpha \\Leftrightarrow x = \\alpha + k2\\pi$ hoặc $x = \\pi - \\alpha + k2\\pi$ ($k \\in \\mathbb{Z}$).",
+          "• **Phương trình $\\cos x = m$**: Vô nghiệm khi $|m| > 1$. Với $|m| \\le 1$, tồn tại duy nhất $\\alpha \\in [0; \\pi]$ sao cho $\\cos\\alpha = m$; khi đó: $\\cos x = \\cos\\alpha \\Leftrightarrow x = \\alpha + k2\\pi$ hoặc $x = -\\alpha + k2\\pi$ ($k \\in \\mathbb{Z}$)."
+        ],
+        "note": "**Các trường hợp đặc biệt**: $\\sin x = 0 \\Leftrightarrow x = k\\pi$; $\\sin x = 1 \\Leftrightarrow x = \\dfrac{\\pi}{2} + k2\\pi$; $\\sin x = -1 \\Leftrightarrow x = -\\dfrac{\\pi}{2} + k2\\pi$; $\\cos x = 0 \\Leftrightarrow x = \\dfrac{\\pi}{2} + k\\pi$; $\\cos x = 1 \\Leftrightarrow x = k2\\pi$; $\\cos x = -1 \\Leftrightarrow x = \\pi + k2\\pi$ ($k \\in \\mathbb{Z}$)."
+      },
+      {
+        "heading": "2. Phương trình tan x = m và cot x = m",
+        "boxTitle": "Công thức nghiệm tan và cot",
+        "boxContent": [
+          "• **Phương trình $\\tan x = m$**: Với mọi $m \\in \\mathbb{R}$, tồn tại duy nhất $\\alpha \\in \\left(-\\dfrac{\\pi}{2}; \\dfrac{\\pi}{2}\\right)$ sao cho $\\tan\\alpha = m$; khi đó: $\\tan x = \\tan\\alpha \\Leftrightarrow x = \\alpha + k\\pi$ ($k \\in \\mathbb{Z}$).",
+          "• **Phương trình $\\cot x = m$**: Với mọi $m \\in \\mathbb{R}$, tồn tại duy nhất $\\alpha \\in (0; \\pi)$ sao cho $\\cot\\alpha = m$; khi đó: $\\cot x = \\cot\\alpha \\Leftrightarrow x = \\alpha + k\\pi$ ($k \\in \\mathbb{Z}$)."
+        ],
+        "note": "Nếu đề bài cho góc theo đơn vị **độ**, thay $\\pi$ bằng $180^\\circ$ và $2\\pi$ bằng $360^\\circ$ (không trộn lẫn độ và rađian trong cùng một công thức nghiệm)."
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-1-19-trang-39-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.19",
+      "sectionTitle": "Bài tập",
+      "page": "39",
+      "excerpt": "Giải 4 phương trình lượng giác cơ bản dạng sin, cos, tan, cot.",
+      "prompt": "Giải các phương trình sau:\na) $\\sin x = \\dfrac{\\sqrt{3}}{2}$; $\\quad$ b) $2\\cos x = -\\sqrt{2}$;\nc) $\\sqrt{3}\\tan\\left(\\dfrac{x}{2} + 15^\\circ\\right) = 1$; $\\quad$ d) $\\cot(2x - 1) = \\cot\\dfrac{\\pi}{5}$.",
+      "solution": [
+        "**a)** $\\sin x = \\dfrac{\\sqrt{3}}{2} \\Leftrightarrow \\sin x = \\sin\\dfrac{\\pi}{3} \\Leftrightarrow \\left[\\begin{array}{l}x = \\dfrac{\\pi}{3} + k2\\pi\\\\ x = \\dfrac{2\\pi}{3} + k2\\pi\\end{array}\\right.$ ($k \\in \\mathbb{Z}$).",
+        "**b)** $2\\cos x = -\\sqrt{2} \\Leftrightarrow \\cos x = -\\dfrac{\\sqrt{2}}{2} = \\cos\\dfrac{3\\pi}{4} \\Leftrightarrow x = \\pm\\dfrac{3\\pi}{4} + k2\\pi$ ($k \\in \\mathbb{Z}$).",
+        "**c)** $\\sqrt{3}\\tan\\left(\\dfrac{x}{2} + 15^\\circ\\right) = 1 \\Leftrightarrow \\tan\\left(\\dfrac{x}{2} + 15^\\circ\\right) = \\dfrac{1}{\\sqrt{3}} = \\tan 30^\\circ$",
+        "$\\Leftrightarrow \\dfrac{x}{2} + 15^\\circ = 30^\\circ + k180^\\circ \\Leftrightarrow \\dfrac{x}{2} = 15^\\circ + k180^\\circ \\Leftrightarrow x = 30^\\circ + k360^\\circ$ ($k \\in \\mathbb{Z}$).",
+        "**d)** $\\cot(2x - 1) = \\cot\\dfrac{\\pi}{5} \\Leftrightarrow 2x - 1 = \\dfrac{\\pi}{5} + k\\pi \\Leftrightarrow x = \\dfrac{1}{2} + \\dfrac{\\pi}{10} + k\\dfrac{\\pi}{2}$ ($k \\in \\mathbb{Z}$)."
+      ]
+    },
+    {
+      "slug": "bai-1-20-trang-39-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.20",
+      "sectionTitle": "Bài tập",
+      "page": "39",
+      "excerpt": "Giải hai phương trình lượng giác đưa về dạng cơ bản: sin 2x + cos 4x = 0 và cos 3x = -cos 7x.",
+      "prompt": "Giải các phương trình sau:\na) $\\sin 2x + \\cos 4x = 0$; $\\quad$ b) $\\cos 3x = -\\cos 7x$.",
+      "solution": [
+        "**a)** $\\sin 2x + \\cos 4x = 0 \\Leftrightarrow \\cos 4x = -\\sin 2x = \\cos\\left(\\dfrac{\\pi}{2} + 2x\\right)$",
+        "$\\Leftrightarrow \\left[\\begin{array}{l}4x = \\dfrac{\\pi}{2} + 2x + k2\\pi\\\\ 4x = -\\dfrac{\\pi}{2} - 2x + k2\\pi\\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l}2x = \\dfrac{\\pi}{2} + k2\\pi\\\\ 6x = -\\dfrac{\\pi}{2} + k2\\pi\\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l}x = \\dfrac{\\pi}{4} + k\\pi\\\\ x = -\\dfrac{\\pi}{12} + k\\dfrac{\\pi}{3}\\end{array}\\right.$ ($k \\in \\mathbb{Z}$).",
+        "**b)** $\\cos 3x = -\\cos 7x \\Leftrightarrow \\cos 3x = \\cos(\\pi - 7x)$",
+        "$\\Leftrightarrow \\left[\\begin{array}{l}3x = \\pi - 7x + k2\\pi\\\\ 3x = -\\pi + 7x + k2\\pi\\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l}10x = \\pi + k2\\pi\\\\ 4x = \\pi - k2\\pi\\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l}x = \\dfrac{\\pi}{10} + k\\dfrac{\\pi}{5}\\\\ x = \\dfrac{\\pi}{4} + k\\dfrac{\\pi}{2}\\end{array}\\right.$ ($k \\in \\mathbb{Z}$)."
+      ]
+    },
+    {
+      "slug": "bai-1-21-trang-39-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.21",
+      "sectionTitle": "Bài tập",
+      "page": "39",
+      "excerpt": "Quỹ đạo quả đạn pháo bắn với vận tốc đầu 500 m/s. Tính tầm xa theo góc bắn α và tìm góc bắn để trúng mục tiêu cách 22 000 m.",
+      "prompt": "Một quả đạn pháo được bắn ra khỏi nòng pháo với vận tốc ban đầu $v_0 = 500\\text{ m/s}$ hợp với phương ngang một góc $\\alpha$ ($0^\\circ < \\alpha < 90^\\circ$). Bỏ qua sức cản không khí, quỹ đạo của quả đạn tuân theo phương trình $y = \\dfrac{-g}{2v_0^2 \\cos^2\\alpha}x^2 + x\\tan\\alpha$, với $g = 9{,}8\\text{ m/s}^2$.\na) Tính theo góc bắn $\\alpha$ tầm xa mà quả đạn đạt tới (khoảng cách từ vị trí bắn đến điểm chạm đất).\nb) Tìm góc bắn $\\alpha$ để quả đạn trúng mục tiêu cách vị trí đặt khẩu pháo $22\\,000\\text{ m}$.",
+      "solution": [
+        "**a)** Quả đạn chạm đất tại điểm có $y = 0$ và $x > 0$:",
+        "$\\dfrac{-g}{2v_0^2 \\cos^2\\alpha}x^2 + x\\tan\\alpha = 0 \\Leftrightarrow x\\left(\\tan\\alpha - \\dfrac{g}{2v_0^2 \\cos^2\\alpha}x\\right) = 0$.",
+        "Vì $x > 0$ nên tầm xa của quả đạn là:",
+        "$x = \\dfrac{2v_0^2 \\cos^2\\alpha \\cdot \\tan\\alpha}{g} = \\dfrac{2v_0^2 \\sin\\alpha \\cos\\alpha}{g} = \\dfrac{v_0^2 \\sin 2\\alpha}{g}$.",
+        "Thay $v_0 = 500\\text{ m/s}$ và $g = 9{,}8\\text{ m/s}^2$, ta được: $x = \\dfrac{250\\,000}{9{,}8}\\sin 2\\alpha = \\dfrac{1\\,250\\,000}{49}\\sin 2\\alpha\\text{ (m)}$.",
+        "**b)** Để quả đạn trúng mục tiêu cách $22\\,000\\text{ m}$, ta giải phương trình:",
+        "$\\dfrac{250\\,000}{9{,}8}\\sin 2\\alpha = 22\\,000 \\Leftrightarrow \\sin 2\\alpha = \\dfrac{22\\,000 \\cdot 9{,}8}{250\\,000} = 0{,}8624$.",
+        "Vì $0^\\circ < \\alpha < 90^\\circ \\Rightarrow 0^\\circ < 2\\alpha < 180^\\circ$, nên:",
+        "• $2\\alpha \\approx 59{,}59^\\circ \\Rightarrow \\alpha \\approx 29{,}79^\\circ$ (khoảng $29^\\circ 48'$);",
+        "• Hoặc $2\\alpha \\approx 180^\\circ - 59{,}59^\\circ = 120{,}41^\\circ \\Rightarrow \\alpha \\approx 60{,}21^\\circ$ (khoảng $60^\\circ 12'$).",
+        "Vậy có hai góc bắn thoả mãn là $\\alpha \\approx 29^\\circ 48'$ hoặc $\\alpha \\approx 60^\\circ 12'$."
+      ]
+    },
+    {
+      "slug": "bai-1-22-trang-39-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.22",
+      "sectionTitle": "Bài tập",
+      "page": "39",
+      "excerpt": "Vật dao động điều hòa x = 2 cos(5t - π/6). Đếm số lần vật đi qua vị trí cân bằng trong khoảng từ 0 đến 6 giây.",
+      "prompt": "Giả sử một vật dao động điều hoà xung quanh vị trí cân bằng theo phương trình $x = 2\\cos\\left(5t - \\dfrac{\\pi}{6}\\right)$, trong đó thời gian $t$ tính bằng giây và li độ $x$ tính bằng centimét. Hỏi trong khoảng thời gian từ $0$ đến $6$ giây, vật đi qua vị trí cân bằng bao nhiêu lần?",
+      "solution": [
+        "Vật đi qua vị trí cân bằng khi $x = 0$, tức là:",
+        "$2\\cos\\left(5t - \\dfrac{\\pi}{6}\\right) = 0 \\Leftrightarrow \\cos\\left(5t - \\dfrac{\\pi}{6}\\right) = 0 \\Leftrightarrow 5t - \\dfrac{\\pi}{6} = \\dfrac{\\pi}{2} + k\\pi$ ($k \\in \\mathbb{Z}$)",
+        "$\\Leftrightarrow 5t = \\dfrac{2\\pi}{3} + k\\pi \\Leftrightarrow t = \\dfrac{2\\pi}{15} + k\\dfrac{\\pi}{5}$ ($k \\in \\mathbb{Z}$).",
+        "Theo đề bài, $0 \\le t \\le 6$, suy ra:",
+        "$0 \\le \\dfrac{2\\pi}{15} + k\\dfrac{\\pi}{5} \\le 6 \\Leftrightarrow -\\dfrac{2}{3} \\le k \\le \\dfrac{30}{\\pi} - \\dfrac{2}{3} \\approx 8{,}88$.",
+        "Vì $k \\in \\mathbb{Z}$ nên $k \\in \\{0; 1; 2; 3; 4; 5; 6; 7; 8\\}$, gồm $9$ giá trị nguyên của $k$.",
+        "Vậy trong khoảng thời gian từ $0$ đến $6$ giây, vật đi qua vị trí cân bằng $9$ lần."
+      ]
+    }
+  ]
+}
