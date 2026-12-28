@@ -1,0 +1,141 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-16-gioi-han-cua-ham-so",
+  "chapterId": "chuong-5",
+  "volume": 1,
+  "title": "Bài 16: Giới hạn của hàm số",
+  "seoTitle": "Giải Toán 11 Bài 16: Giới hạn của hàm số (Kết nối tri thức)",
+  "summary": "Tổng hợp Lý thuyết trọng tâm về giới hạn hữu hạn tại một điểm, giới hạn một bên, giới hạn tại vô cực, giới hạn vô cực và lời giải chi tiết 100% bài tập 5.7 đến 5.13 trang 118 SGK Toán 11 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-28",
+  "theory": {
+    "slug": "ly-thuyet-bai-16-gioi-han-cua-ham-so",
+    "title": "Lý thuyết Bài 16: Giới hạn của hàm số (Toán 11 KNTT)",
+    "summary": "Định nghĩa và quy tắc tính giới hạn hữu hạn tại một điểm, giới hạn một bên, giới hạn tại vô cực và quy tắc xét dấu giới hạn vô cực.",
+    "blocks": [
+      {
+        "heading": "1. Giới hạn hữu hạn tại một điểm & Giới hạn một bên",
+        "boxTitle": "Điều kiện tồn tại giới hạn tại x0",
+        "boxContent": [
+          "• Nếu $\\lim\\limits_{x\\to x_0} f(x) = L$ và $\\lim\\limits_{x\\to x_0} g(x) = M$ thì các phép toán cộng, trừ, nhân, chia ($M \\ne 0$) và căn bậc hai ($f(x) \\ge 0$) được bảo toàn như giới hạn dãy số.",
+          "• **Giới hạn một bên**: $\\lim\\limits_{x\\to x_0} f(x) = L \\Leftrightarrow \\lim\\limits_{x\\to x_0^+} f(x) = \\lim\\limits_{x\\to x_0^-} f(x) = L$."
+        ],
+        "diagramId": "t11-c5-b16-theory",
+        "diagramCaption": "Giới hạn trái và phải tại x0"
+      },
+      {
+        "heading": "2. Giới hạn tại vô cực & Giới hạn vô cực",
+        "boxTitle": "Giới hạn cơ bản & Quy tắc xét dấu thương",
+        "boxContent": [
+          "• Với $k \\in \\mathbb{N}^*$: $\\lim\\limits_{x\\to\\pm\\infty}\\dfrac{c}{x^k} = 0$; $\\lim\\limits_{x\\to+\\infty} x^k = +\\infty$; $\\lim\\limits_{x\\to-\\infty} x^k = +\\infty$ nếu $k$ chẵn và $= -\\infty$ nếu $k$ lẻ.",
+          "• **Quy tắc giới hạn thương dạng $\\dfrac{L}{0}$** ($L \\ne 0$): Nếu $\\lim f(x) = L \\ne 0$, $\\lim g(x) = 0$ và $g(x)$ giữ nguyên dấu trên lân cận đang xét thì $\\lim\\dfrac{f(x)}{g(x)} = +\\infty$ (nếu $L$ và $g(x)$ cùng dấu) hoặc $-\\infty$ (nếu $L$ và $g(x)$ trái dấu)."
+        ],
+        "note": "Khi tính giới hạn có chứa $\\sqrt{x^2 + bx + c}$: nếu $x \\to +\\infty$ thì $\\sqrt{x^2} = x$; nếu $x \\to -\\infty$ thì $\\sqrt{x^2} = -x$."
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-5-7-trang-118-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.7",
+      "sectionTitle": "Bài tập",
+      "page": "118",
+      "excerpt": "So sánh f(x) = (x² - 1)/(x - 1) và g(x) = x + 1 cùng giới hạn của chúng khi x -> 1.",
+      "prompt": "Cho hai hàm số $f(x) = \\dfrac{x^2 - 1}{x - 1}$ và $g(x) = x + 1$. Khẳng định nào sau đây là đúng?\na) $f(x) = g(x)$; $\\quad$ b) $\\lim\\limits_{x\\to 1} f(x) = \\lim\\limits_{x\\to 1} g(x)$.",
+      "solution": [
+        "• **a) Sai.** Hai hàm số có tập xác định khác nhau: $f(x)$ có TXĐ là $\\mathbb{R} \\setminus \\{1\\}$ (không xác định tại $x = 1$), còn $g(x)$ có TXĐ là $\\mathbb{R}$.",
+        "• **b) Đúng.** Với mọi $x \\ne 1$, ta có $f(x) = \\dfrac{(x - 1)(x + 1)}{x - 1} = x + 1 = g(x)$. Do đó $\\lim\\limits_{x\\to 1} f(x) = \\lim\\limits_{x\\to 1} (x + 1) = 2 = \\lim\\limits_{x\\to 1} g(x)$."
+      ]
+    },
+    {
+      "slug": "bai-5-8-trang-118-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.8",
+      "sectionTitle": "Bài tập",
+      "page": "118",
+      "excerpt": "Tính hai giới hạn dạng 0/0 khi x -> 0: ((x + 2)² - 4)/x và (sqrt(x² + 9) - 3)/x².",
+      "prompt": "Tính các giới hạn sau:\na) $\\lim\\limits_{x\\to 0}\\dfrac{(x + 2)^2 - 4}{x}$; $\\quad$ b) $\\lim\\limits_{x\\to 0}\\dfrac{\\sqrt{x^2 + 9} - 3}{x^2}$.",
+      "solution": [
+        "**a)** Khai triển tử số và rút gọn cho $x$ ($x \\ne 0$):",
+        "$\\lim\\limits_{x\\to 0}\\dfrac{(x + 2)^2 - 4}{x} = \\lim\\limits_{x\\to 0}\\dfrac{x^2 + 4x}{x} = \\lim\\limits_{x\\to 0}(x + 4) = 4$.",
+        "**b)** Nhân cả tử và mẫu với biểu thức liên hợp $\\sqrt{x^2 + 9} + 3$:",
+        "$\\lim\\limits_{x\\to 0}\\dfrac{\\sqrt{x^2 + 9} - 3}{x^2} = \\lim\\limits_{x\\to 0}\\dfrac{(x^2 + 9) - 9}{x^2\\left(\\sqrt{x^2 + 9} + 3\\right)} = \\lim\\limits_{x\\to 0}\\dfrac{1}{\\sqrt{x^2 + 9} + 3} = \\dfrac{1}{3 + 3} = \\dfrac{1}{6}$."
+      ]
+    },
+    {
+      "slug": "bai-5-9-trang-118-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.9",
+      "sectionTitle": "Bài tập",
+      "page": "118",
+      "excerpt": "Tính giới hạn phải và giới hạn trái tại t = 0 của hàm Heaviside H(t).",
+      "prompt": "Cho hàm số $H(t) = \\begin{cases} 0 & \\text{nếu } t < 0 \\\\ 1 & \\text{nếu } t \\ge 0 \\end{cases}$ (hàm Heaviside, thường được dùng để mô tả việc chuyển trạng thái tắt/mở của dòng điện tại thời điểm $t = 0$). Tính $\\lim\\limits_{t\\to 0^+} H(t)$ và $\\lim\\limits_{t\\to 0^-} H(t)$.",
+      "solutionDiagramId": "t11-c5-b16-5-9-sol",
+      "solution": [
+        "• Khi $t \\to 0^+$ thì $t > 0$, nên $H(t) = 1$. Do đó $\\lim\\limits_{t\\to 0^+} H(t) = \\lim\\limits_{t\\to 0^+} 1 = 1$.",
+        "• Khi $t \\to 0^-$ thì $t < 0$, nên $H(t) = 0$. Do đó $\\lim\\limits_{t\\to 0^-} H(t) = \\lim\\limits_{t\\to 0^-} 0 = 0$."
+      ]
+    },
+    {
+      "slug": "bai-5-10-trang-118-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.10",
+      "sectionTitle": "Bài tập",
+      "page": "118",
+      "excerpt": "Tính hai giới hạn một bên vô cực: (x - 2)/(x - 1) khi x -> 1+ và (x² - x + 1)/(4 - x) khi x -> 4-.",
+      "prompt": "Tính các giới hạn một bên:\na) $\\lim\\limits_{x\\to 1^+}\\dfrac{x - 2}{x - 1}$; $\\quad$ b) $\\lim\\limits_{x\\to 4^-}\\dfrac{x^2 - x + 1}{4 - x}$.",
+      "solution": [
+        "**a)** Ta có $\\lim\\limits_{x\\to 1^+}(x - 2) = -1 < 0$; $\\lim\\limits_{x\\to 1^+}(x - 1) = 0$ và $x - 1 > 0$ với mọi $x > 1$.",
+        "Vậy $\\lim\\limits_{x\\to 1^+}\\dfrac{x - 2}{x - 1} = -\\infty$.",
+        "**b)** Ta có $\\lim\\limits_{x\\to 4^-}(x^2 - x + 1) = 16 - 4 + 1 = 13 > 0$; $\\lim\\limits_{x\\to 4^-}(4 - x) = 0$ và $4 - x > 0$ với mọi $x < 4$.",
+        "Vậy $\\lim\\limits_{x\\to 4^-}\\dfrac{x^2 - x + 1}{4 - x} = +\\infty$."
+      ]
+    },
+    {
+      "slug": "bai-5-11-trang-118-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.11",
+      "sectionTitle": "Bài tập",
+      "page": "118",
+      "excerpt": "Tính giới hạn phải và trái tại x = 2 của hàm số g(x) = (x² - 5x + 6)/|x - 2|.",
+      "prompt": "Cho hàm số $g(x) = \\dfrac{x^2 - 5x + 6}{|x - 2|}$. Tìm $\\lim\\limits_{x\\to 2^+} g(x)$ và $\\lim\\limits_{x\\to 2^-} g(x)$.",
+      "solution": [
+        "Phân tích tử số: $x^2 - 5x + 6 = (x - 2)(x - 3)$.",
+        "• Khi $x \\to 2^+$ ($x > 2 \\Rightarrow |x - 2| = x - 2$): $g(x) = \\dfrac{(x - 2)(x - 3)}{x - 2} = x - 3$.",
+        "Suy ra $\\lim\\limits_{x\\to 2^+} g(x) = \\lim\\limits_{x\\to 2^+}(x - 3) = -1$.",
+        "• Khi $x \\to 2^-$ ($x < 2 \\Rightarrow |x - 2| = -(x - 2)$): $g(x) = \\dfrac{(x - 2)(x - 3)}{-(x - 2)} = -(x - 3) = 3 - x$.",
+        "Suy ra $\\lim\\limits_{x\\to 2^-} g(x) = \\lim\\limits_{x\\to 2^-}(3 - x) = 1$."
+      ]
+    },
+    {
+      "slug": "bai-5-12-trang-118-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.12",
+      "sectionTitle": "Bài tập",
+      "page": "118",
+      "excerpt": "Tính hai giới hạn tại dương vô cực chứa căn bậc hai.",
+      "prompt": "Tính các giới hạn sau:\na) $\\lim\\limits_{x\\to +\\infty}\\dfrac{1 - 2x}{\\sqrt{x^2 + 1}}$; $\\quad$ b) $\\lim\\limits_{x\\to +\\infty}\\left(\\sqrt{x^2 + x + 2} - x\\right)$.",
+      "solution": [
+        "**a)** Vì $x \\to +\\infty$ nên $x > 0$ và $\\sqrt{x^2 + 1} = x\\sqrt{1 + \\dfrac{1}{x^2}}$. Chia cả tử và mẫu cho $x$:",
+        "$\\lim\\limits_{x\\to +\\infty}\\dfrac{1 - 2x}{\\sqrt{x^2 + 1}} = \\lim\\limits_{x\\to +\\infty}\\dfrac{\\dfrac{1}{x} - 2}{\\sqrt{1 + \\dfrac{1}{x^2}}} = \\dfrac{0 - 2}{1} = -2$.",
+        "**b)** Nhân và chia với biểu thức liên hợp $\\sqrt{x^2 + x + 2} + x$:",
+        "$\\lim\\limits_{x\\to +\\infty}\\left(\\sqrt{x^2 + x + 2} - x\\right) = \\lim\\limits_{x\\to +\\infty}\\dfrac{x + 2}{\\sqrt{x^2 + x + 2} + x} = \\lim\\limits_{x\\to +\\infty}\\dfrac{1 + \\dfrac{2}{x}}{\\sqrt{1 + \\dfrac{1}{x} + \\dfrac{2}{x^2}} + 1} = \\dfrac{1}{1 + 1} = \\dfrac{1}{2}$."
+      ]
+    },
+    {
+      "slug": "bai-5-13-trang-118-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.13",
+      "sectionTitle": "Bài tập",
+      "page": "118",
+      "excerpt": "Tìm giới hạn phải và trái tại x = 2 của hàm số f(x) = 2 / ((x - 1)(x - 2)).",
+      "prompt": "Cho hàm số $f(x) = \\dfrac{2}{(x - 1)(x - 2)}$. Tìm $\\lim\\limits_{x\\to 2^+} f(x)$ và $\\lim\\limits_{x\\to 2^-} f(x)$.",
+      "solution": [
+        "• Khi $x \\to 2^+$: tử số bằng $2 > 0$; mẫu số $(x - 1)(x - 2) \\to 0$ và với $x > 2$ thì $x - 1 > 0, x - 2 > 0 \\Rightarrow (x - 1)(x - 2) > 0$.",
+        "Do đó $\\lim\\limits_{x\\to 2^+} f(x) = +\\infty$.",
+        "• Khi $x \\to 2^-$: tử số bằng $2 > 0$; mẫu số $(x - 1)(x - 2) \\to 0$ và với $1 < x < 2$ thì $x - 1 > 0, x - 2 < 0 \\Rightarrow (x - 1)(x - 2) < 0$.",
+        "Do đó $\\lim\\limits_{x\\to 2^-} f(x) = -\\infty$."
+      ]
+    }
+  ]
+}

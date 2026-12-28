@@ -9813,6 +9813,71 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t11-c5-b16-theory":
+      return (
+        <svg
+          viewBox="0 0 250 165"
+          className="w-full max-w-[240px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa giới hạn một bên trái và phải của hàm số tại x0"
+        >
+          {/* Trục Ox, Oy */}
+          <line x1="20" y1="138" x2="235" y2="138" stroke="#334155" strokeWidth="1.5" />
+          <polygon points="235,138 227,134 227,142" fill="#334155" />
+          <line x1="46" y1="152" x2="46" y2="14" stroke="#334155" strokeWidth="1.5" />
+          <polygon points="46,14 42,22 50,22" fill="#334155" />
+
+          {/* Đường gióng x0 = 132, L1 = 96, L2 = 52 */}
+          <line x1="132" y1="138" x2="132" y2="30" stroke="#94a3b8" strokeWidth="1.2" strokeDasharray="4 3" />
+          <line x1="46" y1="96" x2="132" y2="96" stroke="#0284c7" strokeWidth="1.2" strokeDasharray="4 3" />
+          <line x1="46" y1="52" x2="132" y2="52" stroke="#dc2626" strokeWidth="1.2" strokeDasharray="4 3" />
+
+          {/* Nhánh trái x < x0 tiến tới L1 */}
+          <path d="M 58,122 Q 96,102 132,96" fill="none" stroke="#0284c7" strokeWidth="2.2" />
+          <circle cx="132" cy="96" r="3.6" fill="#ffffff" stroke="#0284c7" strokeWidth="2" />
+
+          {/* Nhánh phải x >= x0 tiến tới L2 */}
+          <path d="M 132,52 Q 176,42 216,32" fill="none" stroke="#dc2626" strokeWidth="2.2" />
+          <circle cx="132" cy="52" r="3.6" fill="#dc2626" />
+
+          <text x="132" y="153" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">x₀</text>
+          <text x="38" y="100" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0284c7" textAnchor="end">L₁</text>
+          <text x="38" y="56" fontSize="11" fontStyle="italic" fontWeight="700" fill="#dc2626" textAnchor="end">L₂</text>
+          <text x="36" y="151" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0f172a">O</text>
+          <text x="230" y="131" fontSize="11" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="53" y="23" fontSize="11" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+        </svg>
+      );
+
+    case "t11-c5-b16-5-9-sol":
+      return (
+        <svg
+          viewBox="0 0 250 150"
+          className="w-full max-w-[240px] h-auto mx-auto"
+          role="img"
+          aria-label="Đồ thị hàm bước nhảy Heaviside H(t) cho Bài 5.9"
+        >
+          {/* Trục Ot (y=110), OH (x=125) */}
+          <line x1="20" y1="110" x2="234" y2="110" stroke="#334155" strokeWidth="1.5" />
+          <polygon points="234,110 226,106 226,114" fill="#334155" />
+          <line x1="125" y1="138" x2="125" y2="16" stroke="#334155" strokeWidth="1.5" />
+          <polygon points="125,16 121,24 129,24" fill="#334155" />
+
+          {/* Nhánh t < 0: H(t) = 0 (xanh dương) */}
+          <line x1="26" y1="110" x2="121" y2="110" stroke="#0284c7" strokeWidth="2.8" />
+          <circle cx="125" cy="110" r="3.8" fill="#ffffff" stroke="#0284c7" strokeWidth="2" />
+
+          {/* Nhánh t >= 0: H(t) = 1 (đỏ, y = 52) */}
+          <line x1="125" y1="52" x2="222" y2="52" stroke="#dc2626" strokeWidth="2.8" />
+          <circle cx="125" cy="52" r="3.8" fill="#dc2626" />
+
+          <text x="115" y="56" fontSize="11.5" fontWeight="800" fill="#dc2626" textAnchor="end">1</text>
+          <text x="114" y="124" fontSize="11.5" fontWeight="700" fill="#0f172a" textAnchor="end">0</text>
+          <text x="229" y="125" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#334155">t</text>
+          <text x="133" y="25" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#334155">H(t)</text>
+        </svg>
+      );
+
     default:
       return null;
   }
