@@ -1,0 +1,113 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-12-duong-thang-va-mat-phang-song-song",
+  "chapterId": "chuong-4",
+  "volume": 1,
+  "title": "Bài 12: Đường thẳng và mặt phẳng song song",
+  "seoTitle": "Giải Toán 11 Bài 12: Đường thẳng và mặt phẳng song song (Kết nối tri thức)",
+  "summary": "Tổng hợp Lý thuyết trọng tâm về vị trí tương đối giữa đường thẳng và mặt phẳng, dấu hiệu nhận biết, tính chất giao tuyến và lời giải chi tiết 100% bài tập 4.16 đến 4.20 trang 87 SGK Toán 11 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-28",
+  "theory": {
+    "slug": "ly-thuyet-bai-12-duong-thang-va-mat-phang-song-song",
+    "title": "Lý thuyết Bài 12: Đường thẳng và mặt phẳng song song (Toán 11 KNTT)",
+    "summary": "3 vị trí tương đối giữa đường thẳng và mặt phẳng, định lí dấu hiệu nhận biết đường thẳng song song mặt phẳng và định lí tính chất giao tuyến.",
+    "blocks": [
+      {
+        "heading": "1. Đường thẳng song song với mặt phẳng",
+        "boxTitle": "Vị trí tương đối & Dấu hiệu nhận biết",
+        "boxContent": [
+          "Cho đường thẳng $a$ và mặt phẳng $(P)$: có $3$ vị trí tương đối là **$a \\parallel (P)$** (không có điểm chung), **$a$ cắt $(P)$** (1 điểm chung duy nhất), hoặc **$a \\subset (P)$** (vô số điểm chung).",
+          "**Định lí (Dấu hiệu nhận biết)**: Nếu đường thẳng $a$ không nằm trong mặt phẳng $(P)$ và $a$ song song với một đường thẳng $b$ nằm trong $(P)$ thì $a$ song song với $(P)$."
+        ],
+        "diagramId": "t11-c4-b12-theory",
+        "diagramCaption": "Đường thẳng a // (P)"
+      },
+      {
+        "heading": "2. Tính chất cơ bản",
+        "boxTitle": "Định lí giao tuyến & Đường thẳng chéo nhau",
+        "boxContent": [
+          "• **Định lí 2**: Cho đường thẳng $a \\parallel (P)$. Nếu mặt phẳng $(Q)$ chứa $a$ và cắt $(P)$ theo giao tuyến $b$ thì $b \\parallel a$.",
+          "• **Hệ quả**: Nếu hai mặt phẳng phân biệt cùng song song với một đường thẳng thì giao tuyến của chúng (nếu có) cũng song song với đường thẳng đó.",
+          "• **Định lí 3**: Cho hai đường thẳng chéo nhau $a$ và $b$. Có duy nhất một mặt phẳng chứa $a$ và song song với $b$."
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-4-16-trang-87-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.16",
+      "sectionTitle": "Bài tập",
+      "page": "87",
+      "excerpt": "Xét tính đúng, sai của 4 mệnh đề về quan hệ song song giữa đường thẳng và mặt phẳng.",
+      "prompt": "Trong không gian, cho hai đường thẳng phân biệt $a, b$ và mặt phẳng $(P)$. Những mệnh đề nào sau đây là đúng?\na) Nếu $a$ và $(P)$ có điểm chung thì $a$ không song song với $(P)$.\nb) Nếu $a$ và $(P)$ có điểm chung thì $a$ và $(P)$ cắt nhau.\nc) Nếu $a$ song song với $b$ và $b$ nằm trong $(P)$ thì $a$ song song với $(P)$.\nd) Nếu $a$ và $b$ song song với $(P)$ thì $a$ song song với $b$.",
+      "solution": [
+        "• **a) Đúng.** Theo định nghĩa, nếu $a \\parallel (P)$ thì $a$ và $(P)$ không có điểm chung nào.",
+        "• **b) Sai.** Nếu $a$ và $(P)$ có điểm chung thì $a$ có thể nằm trong $(P)$ chứ không nhất thiết cắt $(P)$.",
+        "• **c) Sai.** Thiếu điều kiện $a \\not\\subset (P)$ (đường thẳng $a$ có thể nằm trong $(P)$).",
+        "• **d) Sai.** Hai đường thẳng cùng song song với một mặt phẳng có thể cắt nhau hoặc chéo nhau.",
+        "Vậy chỉ có mệnh đề **a)** là đúng."
+      ]
+    },
+    {
+      "slug": "bai-4-17-trang-87-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.17",
+      "sectionTitle": "Bài tập",
+      "page": "87",
+      "excerpt": "Cho hai tam giác ABC, ABD không đồng phẳng, M, N trung điểm AC, AD. Xét quan hệ song song của AM và MN với (BCD).",
+      "prompt": "Cho hai tam giác $ABC$ và $ABD$ không cùng nằm trong một mặt phẳng. Gọi $M, N$ lần lượt là trung điểm của các cạnh $AC, AD$.\na) Đường thẳng $AM$ có song song với mặt phẳng $(BCD)$ hay không? Hãy giải thích tại sao.\nb) Đường thẳng $MN$ có song song với mặt phẳng $(BCD)$ hay không? Hãy giải thích tại sao.",
+      "solution": [
+        "**a)** Đường thẳng $AM$ (chính là đường thẳng $AC$) **không song song** với mặt phẳng $(BCD)$, vì đường thẳng $AM$ cắt mặt phẳng $(BCD)$ tại điểm $C$.",
+        "**b)** Trong $\\triangle ACD$, $M$ và $N$ lần lượt là trung điểm của $AC$ và $AD$ nên $MN$ là đường trung bình của $\\triangle ACD \\Rightarrow MN \\parallel CD$.",
+        "Mặt khác $CD \\subset (BCD)$ và $MN \\not\\subset (BCD)$ (vì $A \\notin (BCD)$ nên $M \\notin (BCD)$).",
+        "Do đó, đường thẳng $MN$ **song song** với mặt phẳng $(BCD)$."
+      ]
+    },
+    {
+      "slug": "bai-4-18-trang-87-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.18",
+      "sectionTitle": "Bài tập",
+      "page": "87",
+      "excerpt": "Tứ diện ABCD, M, N trung điểm BC, CD. Chứng minh BD // (AMN).",
+      "prompt": "Cho tứ diện $ABCD$. Gọi $M, N$ lần lượt là trung điểm của hai cạnh $BC, CD$. Chứng minh rằng đường thẳng $BD$ song song với mặt phẳng $(AMN)$.",
+      "solution": [
+        "Trong $\\triangle BCD$, vì $M$ và $N$ lần lượt là trung điểm của $BC$ và $CD$ nên $MN$ là đường trung bình của $\\triangle BCD \\Rightarrow BD \\parallel MN$.",
+        "Ta có $MN \\subset (AMN)$ và $BD \\not\\subset (AMN)$ (vì $B \\notin (AMN)$).",
+        "Vậy $BD \\parallel (AMN)$ (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-4-19-trang-87-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.19",
+      "sectionTitle": "Bài tập",
+      "page": "87",
+      "excerpt": "Hình chóp S.ABCD đáy hình thang (AB // CD), (P) qua E thuộc SA song song AB, AD. Tìm giao tuyến với các mặt bên và nhận dạng thiết diện.",
+      "prompt": "Cho hình chóp $S.ABCD$ có đáy là hình thang ($AB \\parallel CD$). Gọi $E$ là một điểm nằm giữa $S$ và $A$. Gọi $(P)$ là mặt phẳng qua $E$ và song song với hai đường thẳng $AB, AD$. Xác định giao tuyến của $(P)$ và các mặt bên của hình chóp. Hình tạo bởi các giao tuyến là hình gì?",
+      "solutionDiagramId": "t11-c4-b12-4-19-sol",
+      "solution": [
+        "• **Với mặt bên $(SAB)$**: $(SAB)$ chứa $AB \\parallel (P)$ và có điểm chung $E$ với $(P)$, nên giao tuyến của $(P)$ và $(SAB)$ là đoạn thẳng $EF$ đi qua $E$ và song song với $AB$ ($F \\in SB$).",
+        "• **Với mặt bên $(SAD)$**: $(SAD)$ chứa $AD \\parallel (P)$ và có điểm chung $E$ với $(P)$, nên giao tuyến của $(P)$ và $(SAD)$ là đoạn thẳng $EH$ đi qua $E$ và song song với $AD$ ($H \\in SD$).",
+        "• **Với mặt bên $(SCD)$**: Vì $CD \\parallel AB$ và $AB \\parallel (P)$ (với $CD \\not\\subset (P)$) nên $CD \\parallel (P)$. Do $(SCD)$ chứa $CD \\parallel (P)$ và có điểm chung $H$ với $(P)$, giao tuyến của $(P)$ và $(SCD)$ là đoạn thẳng $HG$ đi qua $H$ và song song với $CD$ ($G \\in SC$).",
+        "• **Với mặt bên $(SBC)$**: Có hai điểm chung $F \\in SB$ và $G \\in SC$, nên giao tuyến là đoạn thẳng $FG$.",
+        "• **Nhận dạng thiết diện**: Tứ giác $EFGH$ có $EF \\parallel AB$, $HG \\parallel CD$ mà $AB \\parallel CD \\Rightarrow EF \\parallel HG$. Vậy hình tạo bởi các giao tuyến là **hình thang** $EFGH$ (đặc biệt là hình bình hành nếu $AB = CD$)."
+      ]
+    },
+    {
+      "slug": "bai-4-20-trang-87-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.20",
+      "sectionTitle": "Bài tập",
+      "page": "87",
+      "excerpt": "Giải thích vì sao mép trên của cánh cửa ra vào luôn song song với một mặt phẳng cố định ở mọi vị trí mở.",
+      "prompt": "Bạn Nam quan sát thấy dù cửa ra vào được mở ở vị trí nào thì mép trên của cửa luôn song song với một mặt phẳng cố định. Hãy cho biết đó là mặt phẳng nào và giải thích tại sao.",
+      "solution": [
+        "Mặt phẳng cố định đó chính là **mặt phẳng sàn nhà** (hoặc mặt phẳng trần nhà).",
+        "*Giải thích:* Cánh cửa ra vào có dạng hình chữ nhật nên mép trên của cửa luôn song song với mép dưới của cửa. Dù cửa mở ở bất kì vị trí nào, mép dưới của cánh cửa luôn nằm trên (hoặc song song với) mặt phẳng sàn nhà, trong khi mép trên không nằm trong mặt phẳng sàn nhà. Do đó, mép trên của cửa luôn song song với mặt phẳng sàn nhà."
+      ]
+    }
+  ]
+}

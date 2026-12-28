@@ -9192,6 +9192,66 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t11-c4-b12-theory":
+      return (
+        <svg
+          viewBox="0 0 260 155"
+          className="w-full max-w-[250px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa đường thẳng a song song với mặt phẳng (P) khi a song song đường thẳng b nằm trong (P)"
+        >
+          {/* Mặt phẳng (P) hình bình hành */}
+          <polygon points="18,128 72,72 242,72 188,128" fill="#e0f2fe" fillOpacity="0.6" stroke="#0284c7" strokeWidth="1.7" />
+          {/* Đường thẳng b nằm trong (P) */}
+          <line x1="68" y1="104" x2="206" y2="104" stroke="#004d95" strokeWidth="2.1" />
+          {/* Đường thẳng a song song với b phía trên (P) */}
+          <line x1="62" y1="36" x2="210" y2="36" stroke="#dc2626" strokeWidth="2.3" />
+
+          <text x="34" y="120" fontSize="11.5" fontWeight="700" fill="#0284c7">(P)</text>
+          <text x="212" y="108" fontSize="12" fontStyle="italic" fontWeight="800" fill="#004d95">b</text>
+          <text x="215" y="40" fontSize="12" fontStyle="italic" fontWeight="800" fill="#dc2626">a</text>
+        </svg>
+      );
+
+    case "t11-c4-b12-4-19-sol":
+      return (
+        <svg
+          viewBox="0 0 260 198"
+          className="w-full max-w-[250px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 4.19: Thiết diện hình thang EFGH cắt hình chóp S.ABCD bởi mặt phẳng (P) qua E song song AB, AD"
+        >
+          {/* S(104,20), D(30,132), C(222,132), A(108,178), B(198,178) */}
+          {/* E trên SA (t=0.45): (105.8,91.1); F trên SB: (146.3,91.1); G trên SC: (157.1,70.4); H trên SD: (70.7,70.4) */}
+          <polygon points="105.8,91.1 146.3,91.1 157.1,70.4 70.7,70.4" fill="#bae6fd" fillOpacity="0.65" />
+          {/* Đáy hình thang (DC nét đứt) */}
+          <line x1="30" y1="132" x2="222" y2="132" stroke="#334155" strokeWidth="1.5" strokeDasharray="5 4" />
+          <line x1="30" y1="132" x2="108" y2="178" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="108" y1="178" x2="198" y2="178" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="198" y1="178" x2="222" y2="132" stroke="#0f172a" strokeWidth="1.8" />
+          {/* Cạnh bên */}
+          <line x1="104" y1="20" x2="30" y2="132" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="104" y1="20" x2="108" y2="178" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="104" y1="20" x2="198" y2="178" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="104" y1="20" x2="222" y2="132" stroke="#0f172a" strokeWidth="1.8" />
+          {/* Thiết diện EFGH màu đỏ (HG nét đứt) */}
+          <line x1="70.7" y1="70.4" x2="105.8" y2="91.1" stroke="#dc2626" strokeWidth="2.1" />
+          <line x1="105.8" y1="91.1" x2="146.3" y2="91.1" stroke="#dc2626" strokeWidth="2.1" />
+          <line x1="146.3" y1="91.1" x2="157.1" y2="70.4" stroke="#dc2626" strokeWidth="2.1" />
+          <line x1="70.7" y1="70.4" x2="157.1" y2="70.4" stroke="#dc2626" strokeWidth="1.7" strokeDasharray="4 3" />
+
+          <text x="100" y="14" fontSize="12" fontStyle="italic" fontWeight="800" fill="#004d95">S</text>
+          <text x="16" y="136" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">D</text>
+          <text x="227" y="136" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">C</text>
+          <text x="102" y="192" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">A</text>
+          <text x="202" y="190" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">B</text>
+          <text x="92" y="103" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#dc2626">E</text>
+          <text x="148" y="104" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#dc2626">F</text>
+          <text x="163" y="72" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#dc2626">G</text>
+          <text x="55" y="72" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#dc2626">H</text>
+        </svg>
+      );
+
     default:
       return null;
   }
