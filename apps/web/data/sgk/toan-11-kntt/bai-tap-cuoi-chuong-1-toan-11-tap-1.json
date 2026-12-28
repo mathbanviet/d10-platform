@@ -1,0 +1,221 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-tap-cuoi-chuong-1-toan-11-tap-1",
+  "chapterId": "chuong-1",
+  "volume": 1,
+  "title": "Bài tập cuối chương 1",
+  "seoTitle": "Giải Toán 11 Bài tập cuối chương 1 (trang 40, 41) - Kết nối tri thức",
+  "summary": "Lời giải chi tiết 100% Bài tập cuối chương 1 (từ bài 1.23 đến 1.36, trang 40–41 SGK Toán 11 Tập 1 Kết nối tri thức) gồm 8 câu trắc nghiệm và 6 bài tự luận kèm hình vẽ Hình 1.26.",
+  "updatedAt": "2026-12-28",
+  "items": [
+    {
+      "slug": "bai-1-23-trang-40-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.23",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": "40",
+      "excerpt": "Xác định các góc lượng giác có điểm biểu diễn trùng nhau trên đường tròn lượng giác.",
+      "prompt": "Biểu diễn các góc lượng giác $\\alpha = -\\dfrac{5\\pi}{6}$, $\\beta = \\dfrac{\\pi}{3}$, $\\gamma = \\dfrac{25\\pi}{3}$, $\\delta = \\dfrac{17\\pi}{6}$ trên đường tròn lượng giác. Các góc nào có điểm biểu diễn trùng nhau?\nA. $\\beta$ và $\\gamma$.\nB. $\\alpha$, $\\beta$, $\\gamma$.\nC. $\\beta$, $\\gamma$, $\\delta$.\nD. $\\alpha$ và $\\beta$.",
+      "solution": [
+        "**Đáp án đúng: A**",
+        "Ta có $\\gamma - \\beta = \\dfrac{25\\pi}{3} - \\dfrac{\\pi}{3} = 8\\pi = 4 \\cdot 2\\pi$, nên $\\beta$ và $\\gamma$ có cùng điểm biểu diễn trên đường tròn lượng giác.",
+        "Trong khi đó $\\delta = \\dfrac{17\\pi}{6} = \\dfrac{5\\pi}{6} + 2\\pi$ khác $\\alpha = -\\dfrac{5\\pi}{6}$ và khác $\\beta = \\dfrac{\\pi}{3}$."
+      ]
+    },
+    {
+      "slug": "bai-1-24-trang-40-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.24",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": "40",
+      "excerpt": "Chọn khẳng định sai trong các công thức góc bù nhau và góc hơn kém π.",
+      "prompt": "Trong các khẳng định sau, khẳng định nào là **sai**?\nA. $\\sin(\\pi - \\alpha) = \\sin\\alpha$.\nB. $\\cos(\\pi - \\alpha) = \\cos\\alpha$.\nC. $\\sin(\\pi + \\alpha) = -\\sin\\alpha$.\nD. $\\cos(\\pi + \\alpha) = -\\cos\\alpha$.",
+      "solution": [
+        "**Đáp án đúng: B**",
+        "Với hai góc bù nhau, ta có $\\cos(\\pi - \\alpha) = -\\cos\\alpha$. Do đó khẳng định B là sai."
+      ]
+    },
+    {
+      "slug": "bai-1-25-trang-40-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.25",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": "40",
+      "excerpt": "Chọn khẳng định sai trong các công thức cộng lượng giác.",
+      "prompt": "Trong các khẳng định sau, khẳng định nào là **sai**?\nA. $\\cos(a - b) = \\cos a \\cos b - \\sin a \\sin b$.\nB. $\\sin(a - b) = \\sin a \\cos b - \\cos a \\sin b$.\nC. $\\cos(a + b) = \\cos a \\cos b - \\sin a \\sin b$.\nD. $\\sin(a + b) = \\sin a \\cos b + \\cos a \\sin b$.",
+      "solution": [
+        "**Đáp án đúng: A**",
+        "Công thức cộng đúng phải là $\\cos(a - b) = \\cos a \\cos b + \\sin a \\sin b$. Vậy khẳng định A sai."
+      ]
+    },
+    {
+      "slug": "bai-1-26-trang-40-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.26",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": "40",
+      "excerpt": "Rút gọn biểu thức M = cos(a + b)cos(a - b) - sin(a + b)sin(a - b).",
+      "prompt": "Rút gọn biểu thức $M = \\cos(a + b)\\cos(a - b) - \\sin(a + b)\\sin(a - b)$, ta được:\nA. $M = \\sin 4a$.\nB. $M = 1 - 2\\cos^2 a$.\nC. $M = 1 - 2\\sin^2 a$.\nD. $M = \\cos 4a$.",
+      "solution": [
+        "**Đáp án đúng: C**",
+        "Áp dụng công thức cộng $\\cos u \\cos v - \\sin u \\sin v = \\cos(u + v)$, ta có:",
+        "$M = \\cos[(a + b) + (a - b)] = \\cos 2a = 1 - 2\\sin^2 a$."
+      ]
+    },
+    {
+      "slug": "bai-1-27-trang-40-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.27",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": "40",
+      "excerpt": "Tìm khẳng định sai về tính chất của hàm số y = cos x.",
+      "prompt": "Khẳng định nào sau đây là **sai**?\nA. Hàm số $y = \\cos x$ có tập xác định là $\\mathbb{R}$.\nB. Hàm số $y = \\cos x$ có tập giá trị là $[-1; 1]$.\nC. Hàm số $y = \\cos x$ là hàm số lẻ.\nD. Hàm số $y = \\cos x$ tuần hoàn với chu kì $2\\pi$.",
+      "solution": [
+        "**Đáp án đúng: C**",
+        "Vì $\\cos(-x) = \\cos x$ với mọi $x \\in \\mathbb{R}$ nên $y = \\cos x$ là **hàm số chẵn**, không phải hàm số lẻ."
+      ]
+    },
+    {
+      "slug": "bai-1-28-trang-40-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.28",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": "40",
+      "excerpt": "Nhận diện hàm số tuần hoàn trong 4 hàm số đã cho.",
+      "prompt": "Trong các hàm số sau đây, hàm số nào là hàm tuần hoàn?\nA. $y = \\tan x + x$.\nB. $y = x^2 + 1$.\nC. $y = \\cot x$.\nD. $y = \\dfrac{\\sin x}{x}$.",
+      "solution": [
+        "**Đáp án đúng: C**",
+        "Hàm số $y = \\cot x$ là hàm số tuần hoàn với chu kì $\\pi$."
+      ]
+    },
+    {
+      "slug": "bai-1-29-trang-40-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.29",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": "40",
+      "excerpt": "Đếm số giao điểm của hai đồ thị y = sin x và y = cos x trên đoạn [-2π; 5π/2].",
+      "prompt": "Đồ thị của các hàm số $y = \\sin x$ và $y = \\cos x$ cắt nhau tại bao nhiêu điểm có hoành độ thuộc đoạn $\\left[-2\\pi; \\dfrac{5\\pi}{2}\\right]$?\nA. $5$.\nB. $6$.\nC. $4$.\nD. $7$.",
+      "solution": [
+        "**Đáp án đúng: A**",
+        "Phương trình hoành độ giao điểm: $\\sin x = \\cos x \\Leftrightarrow \\tan x = 1 \\Leftrightarrow x = \\dfrac{\\pi}{4} + k\\pi$ ($k \\in \\mathbb{Z}$).",
+        "Xét $x \\in \\left[-2\\pi; \\dfrac{5\\pi}{2}\\right]$:",
+        "$-2\\pi \\le \\dfrac{\\pi}{4} + k\\pi \\le \\dfrac{5\\pi}{2} \\Leftrightarrow -\\dfrac{9}{4} \\le k \\le \\dfrac{9}{4} \\Leftrightarrow -2{,}25 \\le k \\le 2{,}25$.",
+        "Vì $k \\in \\mathbb{Z}$ nên $k \\in \\{-2; -1; 0; 1; 2\\}$, có tất cả $5$ giao điểm."
+      ]
+    },
+    {
+      "slug": "bai-1-30-trang-40-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.30",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": "40",
+      "excerpt": "Tìm tập xác định của hàm số y = cos x / (sin x - 1).",
+      "prompt": "Tập xác định của hàm số $y = \\dfrac{\\cos x}{\\sin x - 1}$ là:\nA. $\\mathbb{R} \\setminus \\{k2\\pi \\mid k \\in \\mathbb{Z}\\}$.\nB. $\\mathbb{R} \\setminus \\left\\{\\dfrac{\\pi}{2} + k2\\pi \\mid k \\in \\mathbb{Z}\\right\\}$.\nC. $\\mathbb{R} \\setminus \\left\\{\\dfrac{\\pi}{2} + k\\pi \\mid k \\in \\mathbb{Z}\\right\\}$.\nD. $\\mathbb{R} \\setminus \\{k\\pi \\mid k \\in \\mathbb{Z}\\}$.",
+      "solution": [
+        "**Đáp án đúng: B**",
+        "Hàm số xác định khi và chỉ khi $\\sin x - 1 \\ne 0 \\Leftrightarrow \\sin x \\ne 1 \\Leftrightarrow x \\ne \\dfrac{\\pi}{2} + k2\\pi$ ($k \\in \\mathbb{Z}$)."
+      ]
+    },
+    {
+      "slug": "bai-1-31-trang-41-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.31",
+      "sectionTitle": "B. Tự luận",
+      "page": "41",
+      "excerpt": "Cho π/2 < α < π và cos α = -1/√3. Tính giá trị 4 biểu thức cộng góc lượng giác.",
+      "prompt": "Cho góc $\\alpha$ thoả mãn $\\dfrac{\\pi}{2} < \\alpha < \\pi$, $\\cos\\alpha = -\\dfrac{1}{\\sqrt{3}}$. Tính giá trị của các biểu thức sau:\na) $\\sin\\left(\\alpha + \\dfrac{\\pi}{6}\\right)$; $\\quad$ b) $\\cos\\left(\\alpha + \\dfrac{\\pi}{6}\\right)$;\nc) $\\sin\\left(\\alpha - \\dfrac{\\pi}{3}\\right)$; $\\quad$ d) $\\cos\\left(\\alpha - \\dfrac{\\pi}{6}\\right)$.",
+      "solution": [
+        "Vì $\\dfrac{\\pi}{2} < \\alpha < \\pi$ nên $\\sin\\alpha > 0$.",
+        "Ta có $\\sin\\alpha = \\sqrt{1 - \\cos^2\\alpha} = \\sqrt{1 - \\dfrac{1}{3}} = \\dfrac{\\sqrt{6}}{3}$, và $\\cos\\alpha = -\\dfrac{\\sqrt{3}}{3}$.",
+        "**a)** $\\sin\\left(\\alpha + \\dfrac{\\pi}{6}\\right) = \\sin\\alpha\\cos\\dfrac{\\pi}{6} + \\cos\\alpha\\sin\\dfrac{\\pi}{6} = \\dfrac{\\sqrt{6}}{3}\\cdot\\dfrac{\\sqrt{3}}{2} + \\left(-\\dfrac{\\sqrt{3}}{3}\\right)\\cdot\\dfrac{1}{2} = \\dfrac{3\\sqrt{2} - \\sqrt{3}}{6}$.",
+        "**b)** $\\cos\\left(\\alpha + \\dfrac{\\pi}{6}\\right) = \\cos\\alpha\\cos\\dfrac{\\pi}{6} - \\sin\\alpha\\sin\\dfrac{\\pi}{6} = \\left(-\\dfrac{\\sqrt{3}}{3}\\right)\\cdot\\dfrac{\\sqrt{3}}{2} - \\dfrac{\\sqrt{6}}{3}\\cdot\\dfrac{1}{2} = -\\dfrac{3 + \\sqrt{6}}{6}$.",
+        "**c)** $\\sin\\left(\\alpha - \\dfrac{\\pi}{3}\\right) = \\sin\\alpha\\cos\\dfrac{\\pi}{3} - \\cos\\alpha\\sin\\dfrac{\\pi}{3} = \\dfrac{\\sqrt{6}}{3}\\cdot\\dfrac{1}{2} - \\left(-\\dfrac{\\sqrt{3}}{3}\\right)\\cdot\\dfrac{\\sqrt{3}}{2} = \\dfrac{\\sqrt{6} + 3}{6}$.",
+        "**d)** $\\cos\\left(\\alpha - \\dfrac{\\pi}{6}\\right) = \\cos\\alpha\\cos\\dfrac{\\pi}{6} + \\sin\\alpha\\sin\\dfrac{\\pi}{6} = \\left(-\\dfrac{\\sqrt{3}}{3}\\right)\\cdot\\dfrac{\\sqrt{3}}{2} + \\dfrac{\\sqrt{6}}{3}\\cdot\\dfrac{1}{2} = \\dfrac{\\sqrt{6} - 3}{6}$."
+      ]
+    },
+    {
+      "slug": "bai-1-32-trang-41-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.32",
+      "sectionTitle": "B. Tự luận",
+      "page": "41",
+      "excerpt": "Chứng minh (sin α + cos α)² = 1 + sin 2α và cos⁴α - sin⁴α = cos 2α.",
+      "prompt": "Chứng minh các đẳng thức sau:\na) $(\\sin\\alpha + \\cos\\alpha)^2 = 1 + \\sin 2\\alpha$; $\\quad$ b) $\\cos^4\\alpha - \\sin^4\\alpha = \\cos 2\\alpha$.",
+      "solution": [
+        "**a)** $\\text{VT} = (\\sin\\alpha + \\cos\\alpha)^2 = \\sin^2\\alpha + 2\\sin\\alpha\\cos\\alpha + \\cos^2\\alpha = 1 + \\sin 2\\alpha = \\text{VP}$ (đpcm).",
+        "**b)** $\\text{VT} = \\cos^4\\alpha - \\sin^4\\alpha = (\\cos^2\\alpha - \\sin^2\\alpha)(\\cos^2\\alpha + \\sin^2\\alpha) = \\cos 2\\alpha \\cdot 1 = \\cos 2\\alpha = \\text{VP}$ (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-1-33-trang-41-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.33",
+      "sectionTitle": "B. Tự luận",
+      "page": "41",
+      "excerpt": "Tìm tập giá trị của y = 2cos(2x - π/3) - 1 và y = sin x + cos x.",
+      "prompt": "Tìm tập giá trị của các hàm số sau:\na) $y = 2\\cos\\left(2x - \\dfrac{\\pi}{3}\\right) - 1$; $\\quad$ b) $y = \\sin x + \\cos x$.",
+      "solution": [
+        "**a)** Với mọi $x \\in \\mathbb{R}$, ta có $-1 \\le \\cos\\left(2x - \\dfrac{\\pi}{3}\\right) \\le 1 \\Leftrightarrow -3 \\le 2\\cos\\left(2x - \\dfrac{\\pi}{3}\\right) - 1 \\le 1$.",
+        "Vậy tập giá trị của hàm số là $T = [-3; 1]$.",
+        "**b)** Viết lại $y = \\sin x + \\cos x = \\sqrt{2}\\sin\\left(x + \\dfrac{\\pi}{4}\\right)$.",
+        "Vì $-1 \\le \\sin\\left(x + \\dfrac{\\pi}{4}\\right) \\le 1$ với mọi $x \\in \\mathbb{R}$ nên $-\\sqrt{2} \\le y \\le \\sqrt{2}$.",
+        "Vậy tập giá trị của hàm số là $T = [-\\sqrt{2}; \\sqrt{2}]$."
+      ]
+    },
+    {
+      "slug": "bai-1-34-trang-41-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.34",
+      "sectionTitle": "B. Tự luận",
+      "page": "41",
+      "excerpt": "Giải 3 phương trình lượng giác cơ bản và đưa về cơ bản.",
+      "prompt": "Giải các phương trình sau:\na) $\\cos\\left(3x - \\dfrac{\\pi}{4}\\right) = -\\dfrac{\\sqrt{2}}{2}$; $\\quad$ b) $2\\sin^2 x - 1 + \\cos 3x = 0$; $\\quad$ c) $\\tan\\left(2x + \\dfrac{\\pi}{5}\\right) = \\tan\\left(x - \\dfrac{\\pi}{6}\\right)$.",
+      "solution": [
+        "**a)** $\\cos\\left(3x - \\dfrac{\\pi}{4}\\right) = -\\dfrac{\\sqrt{2}}{2} = \\cos\\dfrac{3\\pi}{4}$",
+        "$\\Leftrightarrow \\left[\\begin{array}{l}3x - \\dfrac{\\pi}{4} = \\dfrac{3\\pi}{4} + k2\\pi\\\\ 3x - \\dfrac{\\pi}{4} = -\\dfrac{3\\pi}{4} + k2\\pi\\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l}x = \\dfrac{\\pi}{3} + k\\dfrac{2\\pi}{3}\\\\ x = -\\dfrac{\\pi}{6} + k\\dfrac{2\\pi}{3}\\end{array}\\right.$ ($k \\in \\mathbb{Z}$).",
+        "**b)** Sử dụng $\\cos 2x = 1 - 2\\sin^2 x \\Rightarrow 2\\sin^2 x - 1 = -\\cos 2x$, phương trình trở thành:",
+        "$\\cos 3x = \\cos 2x \\Leftrightarrow \\left[\\begin{array}{l}3x = 2x + k2\\pi\\\\ 3x = -2x + k2\\pi\\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l}x = k2\\pi\\\\ x = k\\dfrac{2\\pi}{5}\\end{array}\\right.$ ($k \\in \\mathbb{Z}$).",
+        "Vì họ $x = k2\\pi$ nằm trong họ $x = k\\dfrac{2\\pi}{5}$ nên nghiệm của phương trình là $x = k\\dfrac{2\\pi}{5}$ ($k \\in \\mathbb{Z}$).",
+        "**c)** Điều kiện: $2x + \\dfrac{\\pi}{5} \\ne \\dfrac{\\pi}{2} + m\\pi$ và $x - \\dfrac{\\pi}{6} \\ne \\dfrac{\\pi}{2} + m\\pi$ ($m \\in \\mathbb{Z}$).",
+        "Phương trình $\\Leftrightarrow 2x + \\dfrac{\\pi}{5} = x - \\dfrac{\\pi}{6} + k\\pi \\Leftrightarrow x = -\\dfrac{11\\pi}{30} + k\\pi$ ($k \\in \\mathbb{Z}$).",
+        "Kiểm tra: $x - \\dfrac{\\pi}{6} = -\\dfrac{8\\pi}{15} + k\\pi \\ne \\dfrac{\\pi}{2} + m\\pi$ và $2x + \\dfrac{\\pi}{5} = -\\dfrac{8\\pi}{15} + k2\\pi \\ne \\dfrac{\\pi}{2} + m\\pi$, nên mọi nghiệm đều thoả mãn điều kiện.",
+        "Vậy nghiệm của phương trình là $x = -\\dfrac{11\\pi}{30} + k\\pi$ ($k \\in \\mathbb{Z}$)."
+      ]
+    },
+    {
+      "slug": "bai-1-35-trang-41-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.35",
+      "sectionTitle": "B. Tự luận",
+      "page": "41",
+      "excerpt": "Mô hình huyết áp p(t) = 115 + 25 sin(160πt). Tìm chu kì, số nhịp tim mỗi phút và so sánh chỉ số huyết áp với mức bình thường 120/80.",
+      "prompt": "Huyết áp của một người được mô hình hoá bởi hàm số $p(t) = 115 + 25\\sin(160\\pi t)$, trong đó $p(t)$ tính theo mmHg và $t$ tính theo phút. Biết chỉ số huyết áp bình thường là $120/80$ (huyết áp tâm thu / huyết áp tâm trương).\na) Tìm chu kì của hàm số $p(t)$.\nb) Tìm số nhịp tim mỗi phút.\nc) Tìm chỉ số huyết áp và so sánh với huyết áp bình thường.",
+      "solution": [
+        "**a)** Chu kì của hàm số $p(t) = 115 + 25\\sin(160\\pi t)$ là:",
+        "$T = \\dfrac{2\\pi}{160\\pi} = \\dfrac{1}{80}$ (phút) (tức $0{,}75$ giây).",
+        "**b)** Số nhịp tim mỗi phút của người đó là: $\\dfrac{1}{T} = 80$ (nhịp/phút).",
+        "**c)** Vì $-1 \\le \\sin(160\\pi t) \\le 1$ nên $115 - 25 \\le p(t) \\le 115 + 25 \\Leftrightarrow 90 \\le p(t) \\le 140$.",
+        "• Huyết áp tâm thu (tối đa): $140\\text{ mmHg}$; huyết áp tâm trương (tối thiểu): $90\\text{ mmHg}$.",
+        "• Chỉ số huyết áp của người này là $140/90$, cao hơn mức bình thường $120/80$ (người này có dấu hiệu tăng huyết áp)."
+      ]
+    },
+    {
+      "slug": "bai-1-36-trang-41-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.36",
+      "sectionTitle": "B. Tự luận",
+      "page": "41",
+      "excerpt": "Định luật khúc xạ ánh sáng sin i / sin r = n2 / n1 với i = 50°, n1 = 1, n2 = 1,33. Tính góc khúc xạ r (Hình 1.26).",
+      "prompt": "Khi một tia sáng truyền từ không khí ($n_1 = 1$) vào mặt nước ($n_2 = 1{,}33$), góc tới $i$ và góc khúc xạ $r$ liên hệ nhau bởi Định luật khúc xạ ánh sáng $\\dfrac{\\sin i}{\\sin r} = \\dfrac{n_2}{n_1}$ (Hình 1.26). Biết góc tới $i = 50^\\circ$, hãy tính góc khúc xạ $r$.",
+      "diagramId": "t11-c1-end-1-36-prompt",
+      "diagramCaption": "Hình 1.26",
+      "solution": [
+        "Từ định luật khúc xạ ánh sáng $\\dfrac{\\sin i}{\\sin r} = \\dfrac{n_2}{n_1}$, ta suy ra:",
+        "$\\sin r = \\dfrac{n_1 \\cdot \\sin i}{n_2} = \\dfrac{1 \\cdot \\sin 50^\\circ}{1{,}33} \\approx \\dfrac{0{,}76604}{1{,}33} \\approx 0{,}5760$.",
+        "Vì $0^\\circ < r < 90^\\circ$, sử dụng máy tính cầm tay ta tìm được:",
+        "$r \\approx 35{,}17^\\circ$ (hay $r \\approx 35^\\circ 10'$)."
+      ]
+    }
+  ]
+}

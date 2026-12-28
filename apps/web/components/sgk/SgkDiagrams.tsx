@@ -8838,6 +8838,57 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t11-c1-end-1-36-prompt":
+      return (
+        <svg
+          viewBox="0 0 240 205"
+          className="w-full max-w-[230px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 1.26: Tia sáng khúc xạ và phản xạ tại mặt phân cách không khí và nước"
+        >
+          {/* Môi trường 2 (nước) màu xanh nhạt */}
+          <rect x="20" y="96" width="200" height="88" fill="#e0f2fe" />
+          {/* Mặt phân cách */}
+          <line x1="20" y1="96" x2="220" y2="96" stroke="#0f172a" strokeWidth="1.6" />
+          {/* Pháp tuyến N - N' nét đứt */}
+          <line x1="120" y1="16" x2="120" y2="186" stroke="#334155" strokeWidth="1.4" strokeDasharray="4 3" />
+
+          {/* Tia tới SI (góc i = 50° so với pháp tuyến) */}
+          <line x1="42" y1="30" x2="120" y2="96" stroke="#dc2626" strokeWidth="2.1" />
+          <polygon points="81,63 72,61 77,55" fill="#dc2626" />
+
+          {/* Tia phản xạ IS' */}
+          <line x1="120" y1="96" x2="198" y2="30" stroke="#f59e0b" strokeWidth="2" />
+          <polygon points="163,60 154,62 159,68" fill="#f59e0b" />
+
+          {/* Tia khúc xạ IR (góc r = 35° so với pháp tuyến) */}
+          <line x1="120" y1="96" x2="180" y2="182" stroke="#0284c7" strokeWidth="2.1" />
+          <polygon points="154,145 146,140 152,135" fill="#0284c7" />
+
+          {/* Cung góc i, i', r */}
+          <path d="M 102,81 A 23,23 0 0,1 120,73" fill="none" stroke="#dc2626" strokeWidth="1.5" />
+          <path d="M 120,73 A 23,23 0 0,1 138,81" fill="none" stroke="#f59e0b" strokeWidth="1.5" />
+          <path d="M 120,122 A 26,26 0 0,0 135,117" fill="none" stroke="#dc2626" strokeWidth="1.8" />
+
+          {/* Nhãn */}
+          <text x="34" y="29" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0284c7">S</text>
+          <text x="198" y="26" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0284c7">S′</text>
+          <text x="184" y="182" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0284c7">R</text>
+          <text x="108" y="24" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#334155">N</text>
+          <text x="104" y="180" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#334155">N′</text>
+          <text x="111" y="109" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0f172a">I</text>
+          <text x="106" y="72" fontSize="11" fontStyle="italic" fontWeight="700" fill="#dc2626">i</text>
+          <text x="129" y="72" fontSize="11" fontStyle="italic" fontWeight="700" fill="#d97706">i′</text>
+          <text x="127" y="133" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#dc2626">r</text>
+
+          {/* Kí hiệu môi trường 1, 2 */}
+          <circle cx="32" cy="82" r="9" fill="#ffffff" stroke="#0284c7" strokeWidth="1.2" />
+          <text x="32" y="86" fontSize="10.5" fontWeight="700" fill="#0284c7" textAnchor="middle">1</text>
+          <circle cx="32" cy="112" r="9" fill="#ffffff" stroke="#0284c7" strokeWidth="1.2" />
+          <text x="32" y="116" fontSize="10.5" fontWeight="700" fill="#0284c7" textAnchor="middle">2</text>
+        </svg>
+      );
+
     default:
       return null;
   }
