@@ -131,9 +131,11 @@ export default function SgkShellLayout({
                   href={
                     g === 9
                       ? "/giai-sgk/toan-9-kntt"
-                      : g === 12
-                        ? "/giai-sgk/toan-12-kntt"
-                        : `/giai-sgk?grade=${g}`
+                      : g === 11
+                        ? "/giai-sgk/toan-11-kntt"
+                        : g === 12
+                          ? "/giai-sgk/toan-12-kntt"
+                          : `/giai-sgk?grade=${g}`
                   }
                   className={
                     "rounded-md px-2.5 py-1 transition " +

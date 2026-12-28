@@ -1,0 +1,162 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-1-gia-tri-luong-giac-cua-goc-luong-giac",
+  "chapterId": "chuong-1",
+  "volume": 1,
+  "title": "Bài 1: Giá trị lượng giác của góc lượng giác",
+  "seoTitle": "Giải Toán 11 Bài 1: Giá trị lượng giác của góc lượng giác (Kết nối tri thức)",
+  "summary": "Tổng hợp Lý thuyết trọng tâm về góc lượng giác, đơn vị độ – rađian, độ dài cung tròn, đường tròn lượng giác, hệ thức lượng giác cơ bản và lời giải chi tiết 100% bài tập 1.1 đến 1.6 trang 16 SGK Toán 11 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-28",
+  "theory": {
+    "slug": "ly-thuyet-bai-1-gia-tri-luong-giac-cua-goc-luong-giac",
+    "title": "Lý thuyết Bài 1: Giá trị lượng giác của góc lượng giác (Toán 11 KNTT)",
+    "summary": "Đổi đơn vị độ – rađian, độ dài cung tròn, giá trị lượng giác trên đường tròn lượng giác, các hằng đẳng thức lượng giác cơ bản và giá trị lượng giác của các góc liên quan đặc biệt.",
+    "blocks": [
+      {
+        "heading": "1. Góc lượng giác, đơn vị rađian và độ dài cung tròn",
+        "boxTitle": "Quy đổi Độ – Rađian & Độ dài cung",
+        "boxContent": [
+          "**Quan hệ giữa độ và rađian**: $1^\\circ = \\dfrac{\\pi}{180}\\text{ rad}$ và $1\\text{ rad} = \\left(\\dfrac{180}{\\pi}\\right)^\\circ$.",
+          "**Độ dài cung tròn**: Trên đường tròn bán kính $R$, cung tròn có số đo $\\alpha$ (tính bằng rađian) có độ dài là $l = R \\cdot \\alpha$."
+        ],
+        "note": "Một góc lượng giác $(Ou, Ov)$ có số đo tổng quát dạng $\\alpha + k360^\\circ$ (hoặc $\\alpha + k2\\pi$ với $k \\in \\mathbb{Z}$)."
+      },
+      {
+        "heading": "2. Đường tròn lượng giác và các hệ thức cơ bản",
+        "boxTitle": "Định nghĩa & Hằng đẳng thức cơ bản",
+        "boxContent": [
+          "Trên đường tròn lượng giác tâm $O$, bán kính $R = 1$, điểm $M(x_0; y_0)$ biểu diễn góc lượng giác $\\alpha$ có: $\\cos\\alpha = x_0$, $\\sin\\alpha = y_0$, $\\tan\\alpha = \\dfrac{\\sin\\alpha}{\\cos\\alpha}$ ($\\cos\\alpha \\ne 0$), $\\cot\\alpha = \\dfrac{\\cos\\alpha}{\\sin\\alpha}$ ($\\sin\\alpha \\ne 0$).",
+          "**Các hệ thức lượng giác cơ bản**:",
+          "• $\\sin^2\\alpha + \\cos^2\\alpha = 1$; $\\quad \\tan\\alpha \\cdot \\cot\\alpha = 1$;",
+          "• $1 + \\tan^2\\alpha = \\dfrac{1}{\\cos^2\\alpha}$; $\\quad 1 + \\cot^2\\alpha = \\dfrac{1}{\\sin^2\\alpha}$."
+        ],
+        "diagramId": "t11-c1-b1-theory",
+        "diagramCaption": "Đường tròn lượng giác"
+      },
+      {
+        "heading": "3. Giá trị lượng giác của các góc có liên quan đặc biệt",
+        "boxTitle": "Cos đối – Sin bù – Phụ chéo – Hơn kém π",
+        "boxContent": [
+          "• **Góc đối nhau** ($\\alpha$ và $-\\alpha$): $\\cos(-\\alpha) = \\cos\\alpha$; $\\sin(-\\alpha) = -\\sin\\alpha$; $\\tan(-\\alpha) = -\\tan\\alpha$; $\\cot(-\\alpha) = -\\cot\\alpha$.",
+          "• **Góc bù nhau** ($\\alpha$ và $\\pi - \\alpha$): $\\sin(\\pi - \\alpha) = \\sin\\alpha$; $\\cos(\\pi - \\alpha) = -\\cos\\alpha$; $\\tan(\\pi - \\alpha) = -\\tan\\alpha$; $\\cot(\\pi - \\alpha) = -\\cot\\alpha$.",
+          "• **Góc phụ nhau** ($\\alpha$ và $\\dfrac{\\pi}{2} - \\alpha$): $\\sin\\left(\\dfrac{\\pi}{2} - \\alpha\\right) = \\cos\\alpha$; $\\cos\\left(\\dfrac{\\pi}{2} - \\alpha\\right) = \\sin\\alpha$; $\\tan\\left(\\dfrac{\\pi}{2} - \\alpha\\right) = \\cot\\alpha$; $\\cot\\left(\\dfrac{\\pi}{2} - \\alpha\\right) = \\tan\\alpha$.",
+          "• **Góc hơn kém $\\pi$** ($\\alpha$ và $\\pi + \\alpha$): $\\sin(\\pi + \\alpha) = -\\sin\\alpha$; $\\cos(\\pi + \\alpha) = -\\cos\\alpha$; $\\tan(\\pi + \\alpha) = \\tan\\alpha$; $\\cot(\\pi + \\alpha) = \\cot\\alpha$."
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-1-1-trang-16-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.1",
+      "sectionTitle": "Bài tập",
+      "page": "16",
+      "excerpt": "Hoàn thành bảng quy đổi giữa số đo độ và số đo rađian (15°, 3π/8, 0°, 900°, -7π/12, -11π/8).",
+      "prompt": "Hoàn thành bảng quy đổi giữa số đo độ và số đo rađian cho các góc sau: $15^\\circ$; $\\dfrac{3\\pi}{8}$; $0^\\circ$; $900^\\circ$; $-\\dfrac{7\\pi}{12}$; $-\\dfrac{11\\pi}{8}$.",
+      "solution": [
+        "Áp dụng công thức quy đổi: $\\alpha\\text{ (rad)} = a^\\circ \\cdot \\dfrac{\\pi}{180^\\circ}$ và $a^\\circ = \\alpha \\cdot \\dfrac{180^\\circ}{\\pi}$:",
+        "• $15^\\circ = 15 \\cdot \\dfrac{\\pi}{180} = \\dfrac{\\pi}{12}\\text{ rad}$.",
+        "• $\\dfrac{3\\pi}{8}\\text{ rad} = \\dfrac{3\\pi}{8} \\cdot \\dfrac{180^\\circ}{\\pi} = 67{,}5^\\circ = 67^\\circ 30'$.",
+        "• $0^\\circ = 0\\text{ rad}$.",
+        "• $900^\\circ = 900 \\cdot \\dfrac{\\pi}{180} = 5\\pi\\text{ rad}$.",
+        "• $-\\dfrac{7\\pi}{12}\\text{ rad} = -\\dfrac{7\\pi}{12} \\cdot \\dfrac{180^\\circ}{\\pi} = -105^\\circ$.",
+        "• $-\\dfrac{11\\pi}{8}\\text{ rad} = -\\dfrac{11\\pi}{8} \\cdot \\dfrac{180^\\circ}{\\pi} = -247{,}5^\\circ = -247^\\circ 30'$."
+      ]
+    },
+    {
+      "slug": "bai-1-2-trang-16-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.2",
+      "sectionTitle": "Bài tập",
+      "page": "16",
+      "excerpt": "Đường tròn bán kính 20 cm, tính độ dài các cung có số đo π/12; 1,5; 35°; 315°.",
+      "prompt": "Một đường tròn có bán kính $20\\text{ cm}$. Tìm độ dài của các cung trên đường tròn đó có số đo sau:\na) $\\dfrac{\\pi}{12}$; $\\quad$ b) $1{,}5$; $\\quad$ c) $35^\\circ$; $\\quad$ d) $315^\\circ$.",
+      "solution": [
+        "Áp dụng công thức độ dài cung tròn $l = R \\cdot \\alpha$ (với $R = 20\\text{ cm}$ và $\\alpha$ tính bằng rađian):",
+        "**a)** Với $\\alpha = \\dfrac{\\pi}{12}$: $l = 20 \\cdot \\dfrac{\\pi}{12} = \\dfrac{5\\pi}{3} \\approx 5{,}24\\text{ cm}$.",
+        "**b)** Với $\\alpha = 1{,}5$: $l = 20 \\cdot 1{,}5 = 30\\text{ cm}$.",
+        "**c)** Đổi $35^\\circ = 35 \\cdot \\dfrac{\\pi}{180} = \\dfrac{7\\pi}{36}\\text{ rad}$. Suy ra $l = 20 \\cdot \\dfrac{7\\pi}{36} = \\dfrac{35\\pi}{9} \\approx 12{,}22\\text{ cm}$.",
+        "**d)** Đổi $315^\\circ = 315 \\cdot \\dfrac{\\pi}{180} = \\dfrac{7\\pi}{4}\\text{ rad}$. Suy ra $l = 20 \\cdot \\dfrac{7\\pi}{4} = 35\\pi \\approx 109{,}96\\text{ cm}$."
+      ]
+    },
+    {
+      "slug": "bai-1-3-trang-16-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.3",
+      "sectionTitle": "Bài tập",
+      "page": "16",
+      "excerpt": "Xác định điểm biểu diễn trên đường tròn lượng giác của các góc 2π/3; -11π/4; 150°; -225°.",
+      "prompt": "Trên đường tròn lượng giác, xác định điểm biểu diễn các góc lượng giác có số đo sau:\na) $\\dfrac{2\\pi}{3}$; $\\quad$ b) $-\\dfrac{11\\pi}{4}$; $\\quad$ c) $150^\\circ$; $\\quad$ d) $-225^\\circ$.",
+      "solutionDiagramId": "t11-c1-b1-1-3-sol",
+      "solution": [
+        "Xét đường tròn lượng giác tâm $O$, điểm gốc $A(1; 0)$ (xem hình minh họa ở trên):",
+        "**a)** $\\dfrac{2\\pi}{3} = 120^\\circ$: Điểm biểu diễn là $M_1$ thuộc góc phần tư thứ II sao cho góc lượng giác $(OA, OM_1) = 120^\\circ$ theo chiều dương.",
+        "**b)** Ta có $-\\dfrac{11\\pi}{4} = -\\dfrac{3\\pi}{4} - 2\\pi = \\dfrac{5\\pi}{4} - 4\\pi$: Điểm biểu diễn là $M_2$, là điểm chính giữa cung phần tư thứ III.",
+        "**c)** $150^\\circ$: Điểm biểu diễn là $M_3$ thuộc góc phần tư thứ II sao cho góc lượng giác $(OA, OM_3) = 150^\\circ$ theo chiều dương.",
+        "**d)** Ta có $-225^\\circ = 135^\\circ - 360^\\circ$: Điểm biểu diễn là $M_4$, là điểm chính giữa cung phần tư thứ II."
+      ]
+    },
+    {
+      "slug": "bai-1-4-trang-16-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.4",
+      "sectionTitle": "Bài tập",
+      "page": "16",
+      "excerpt": "Tính các giá trị lượng giác còn lại của góc α khi biết một giá trị và góc phần tư chứa α.",
+      "prompt": "Tính các giá trị lượng giác của góc $\\alpha$, biết:\na) $\\cos\\alpha = \\dfrac{1}{5}$ và $0 < \\alpha < \\dfrac{\\pi}{2}$;\nb) $\\sin\\alpha = \\dfrac{2}{3}$ và $\\dfrac{\\pi}{2} < \\alpha < \\pi$;\nc) $\\tan\\alpha = \\sqrt{5}$ và $\\pi < \\alpha < \\dfrac{3\\pi}{2}$;\nd) $\\cot\\alpha = -\\dfrac{1}{\\sqrt{2}}$ và $\\dfrac{3\\pi}{2} < \\alpha < 2\\pi$.",
+      "solution": [
+        "**a)** Vì $0 < \\alpha < \\dfrac{\\pi}{2}$ nên $\\sin\\alpha > 0$.",
+        "Ta có $\\sin\\alpha = \\sqrt{1 - \\cos^2\\alpha} = \\sqrt{1 - \\dfrac{1}{25}} = \\dfrac{2\\sqrt{6}}{5}$.",
+        "Suy ra $\\tan\\alpha = \\dfrac{\\sin\\alpha}{\\cos\\alpha} = 2\\sqrt{6}$; $\\cot\\alpha = \\dfrac{1}{\\tan\\alpha} = \\dfrac{\\sqrt{6}}{12}$.",
+        "**b)** Vì $\\dfrac{\\pi}{2} < \\alpha < \\pi$ nên $\\cos\\alpha < 0$.",
+        "Ta có $\\cos\\alpha = -\\sqrt{1 - \\sin^2\\alpha} = -\\sqrt{1 - \\dfrac{4}{9}} = -\\dfrac{\\sqrt{5}}{3}$.",
+        "Suy ra $\\tan\\alpha = \\dfrac{\\sin\\alpha}{\\cos\\alpha} = -\\dfrac{2\\sqrt{5}}{5}$; $\\cot\\alpha = \\dfrac{1}{\\tan\\alpha} = -\\dfrac{\\sqrt{5}}{2}$.",
+        "**c)** Vì $\\pi < \\alpha < \\dfrac{3\\pi}{2}$ nên $\\sin\\alpha < 0$ và $\\cos\\alpha < 0$.",
+        "Ta có $\\cot\\alpha = \\dfrac{1}{\\tan\\alpha} = \\dfrac{1}{\\sqrt{5}} = \\dfrac{\\sqrt{5}}{5}$.",
+        "Từ $\\dfrac{1}{\\cos^2\\alpha} = 1 + \\tan^2\\alpha = 1 + 5 = 6 \\Rightarrow \\cos^2\\alpha = \\dfrac{1}{6} \\Rightarrow \\cos\\alpha = -\\dfrac{\\sqrt{6}}{6}$.",
+        "Suy ra $\\sin\\alpha = \\tan\\alpha \\cdot \\cos\\alpha = \\sqrt{5} \\cdot \\left(-\\dfrac{\\sqrt{6}}{6}\\right) = -\\dfrac{\\sqrt{30}}{6}$.",
+        "**d)** Vì $\\dfrac{3\\pi}{2} < \\alpha < 2\\pi$ nên $\\sin\\alpha < 0$ và $\\cos\\alpha > 0$.",
+        "Ta có $\\tan\\alpha = \\dfrac{1}{\\cot\\alpha} = -\\sqrt{2}$.",
+        "Từ $\\dfrac{1}{\\sin^2\\alpha} = 1 + \\cot^2\\alpha = 1 + \\dfrac{1}{2} = \\dfrac{3}{2} \\Rightarrow \\sin^2\\alpha = \\dfrac{2}{3} \\Rightarrow \\sin\\alpha = -\\dfrac{\\sqrt{6}}{3}$.",
+        "Suy ra $\\cos\\alpha = \\cot\\alpha \\cdot \\sin\\alpha = \\left(-\\dfrac{1}{\\sqrt{2}}\\right)\\left(-\\dfrac{\\sqrt{6}}{3}\\right) = \\dfrac{\\sqrt{3}}{3}$."
+      ]
+    },
+    {
+      "slug": "bai-1-5-trang-16-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.5",
+      "sectionTitle": "Bài tập",
+      "page": "16",
+      "excerpt": "Chứng minh hai đẳng thức lượng giác cơ bản.",
+      "prompt": "Chứng minh các đẳng thức:\na) $\\cos^4\\alpha - \\sin^4\\alpha = 2\\cos^2\\alpha - 1$;\nb) $\\dfrac{\\cos^2\\alpha + \\tan^2\\alpha - 1}{\\sin^2\\alpha} = \\tan^2\\alpha$.",
+      "solution": [
+        "**a)** Biến đổi vế trái:",
+        "$\\text{VT} = \\cos^4\\alpha - \\sin^4\\alpha = (\\cos^2\\alpha - \\sin^2\\alpha)(\\cos^2\\alpha + \\sin^2\\alpha)$",
+        "$= (\\cos^2\\alpha - \\sin^2\\alpha) \\cdot 1 = \\cos^2\\alpha - (1 - \\cos^2\\alpha) = 2\\cos^2\\alpha - 1 = \\text{VP}$ (đpcm).",
+        "**b)** Với điều kiện $\\sin\\alpha \\ne 0$ và $\\cos\\alpha \\ne 0$, biến đổi vế trái:",
+        "$\\text{VT} = \\dfrac{\\tan^2\\alpha - (1 - \\cos^2\\alpha)}{\\sin^2\\alpha} = \\dfrac{\\tan^2\\alpha - \\sin^2\\alpha}{\\sin^2\\alpha} = \\dfrac{\\tan^2\\alpha}{\\sin^2\\alpha} - 1$",
+        "$= \\dfrac{\\sin^2\\alpha}{\\cos^2\\alpha \\cdot \\sin^2\\alpha} - 1 = \\dfrac{1}{\\cos^2\\alpha} - 1 = \\tan^2\\alpha = \\text{VP}$ (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-1-6-trang-16-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.6",
+      "sectionTitle": "Bài tập",
+      "page": "16",
+      "excerpt": "Bánh xe đạp quay 11 vòng trong 5 giây, đường kính 680 mm. Tính góc quay trong 1 giây và quãng đường đi trong 1 phút.",
+      "prompt": "Một người đi xe đạp với vận tốc không đổi, biết rằng bánh xe đạp quay được $11$ vòng trong $5$ giây.\na) Tính góc (theo độ và rađian) mà bánh xe quay được trong $1$ giây.\nb) Tính độ dài quãng đường mà người đi xe đã đi được trong $1$ phút, biết rằng đường kính của bánh xe đạp là $680\\text{ mm}$.",
+      "solution": [
+        "**a)** Số vòng bánh xe quay được trong $1$ giây là $\\dfrac{11}{5} = 2{,}2$ vòng.",
+        "• Góc quay theo độ: $2{,}2 \\cdot 360^\\circ = 792^\\circ$.",
+        "• Góc quay theo rađian: $2{,}2 \\cdot 2\\pi = \\dfrac{22\\pi}{5}\\text{ rad}$ (hay $4{,}4\\pi\\text{ rad}$).",
+        "**b)** Bán kính bánh xe đạp là $R = \\dfrac{680}{2} = 340\\text{ mm} = 0{,}34\\text{ m}$.",
+        "Trong $1$ phút ($60$ giây), bánh xe quay được góc có số đo là:",
+        "$\\alpha = 60 \\cdot \\dfrac{22\\pi}{5} = 264\\pi\\text{ rad}$.",
+        "Độ dài quãng đường người đi xe đạp đi được trong $1$ phút là:",
+        "$s = R \\cdot \\alpha = 0{,}34 \\cdot 264\\pi = 89{,}76\\pi \\approx 281{,}99\\text{ m}$ (khoảng $282\\text{ m}$)."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "slug": "toan-11-kntt",
+  "subject": "Toán",
+  "grade": 11,
+  "series": "Kết nối tri thức với cuộc sống",
+  "title": "Giải SGK Toán 11 - Kết nối tri thức (Tập 1 & Tập 2)",
+  "shortTitle": "Toán 11 KNTT",
+  "description": "Tổng hợp đầy đủ Lý thuyết trọng tâm, hình vẽ đường tròn lượng giác/không gian chuẩn SGK và lời giải chi tiết 100% bài tập Toán 11 Tập 1 & Tập 2 bộ sách Kết nối tri thức với cuộc sống.",
+  "updatedAt": "2026-12-28",
+  "chapters": [
+    {
+      "id": "chuong-1",
+      "volume": 1,
+      "title": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "lessons": [
+        {
+          "slug": "bai-1-gia-tri-luong-giac-cua-goc-luong-giac",
+          "title": "Bài 1: Giá trị lượng giác của góc lượng giác"
+        },
+        {
+          "slug": "bai-2-cong-thuc-luong-giac",
+          "title": "Bài 2: Công thức lượng giác"
+        },
+        {
+          "slug": "bai-3-ham-so-luong-giac",
+          "title": "Bài 3: Hàm số lượng giác"
+        },
+        {
+          "slug": "bai-4-phuong-trinh-luong-giac-co-ban",
+          "title": "Bài 4: Phương trình lượng giác cơ bản"
+        },
+        {
+          "slug": "bai-tap-cuoi-chuong-1-toan-11-tap-1",
+          "title": "Bài tập cuối chương 1"
+        }
+      ]
+    },
+    {
+      "id": "chuong-2",
+      "volume": 1,
+      "title": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "lessons": [
+        {
+          "slug": "bai-5-day-so",
+          "title": "Bài 5: Dãy số"
+        },
+        {
+          "slug": "bai-6-cap-so-cong",
+          "title": "Bài 6: Cấp số cộng"
+        },
+        {
+          "slug": "bai-7-cap-so-nhan",
+          "title": "Bài 7: Cấp số nhân"
+        },
+        {
+          "slug": "bai-tap-cuoi-chuong-2-toan-11-tap-1",
+          "title": "Bài tập cuối chương 2"
+        }
+      ]
+    },
+    {
+      "id": "chuong-3",
+      "volume": 1,
+      "title": "Chương 3: Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm",
+      "lessons": [
+        {
+          "slug": "bai-8-mau-so-lieu-ghep-nhom",
+          "title": "Bài 8: Mẫu số liệu ghép nhóm"
+        },
+        {
+          "slug": "bai-9-cac-so-dac-trung-do-xu-the-trung-tam",
+          "title": "Bài 9: Các số đặc trưng đo xu thế trung tâm"
+        },
+        {
+          "slug": "bai-tap-cuoi-chuong-3-toan-11-tap-1",
+          "title": "Bài tập cuối chương 3"
+        }
+      ]
+    },
+    {
+      "id": "chuong-4",
+      "volume": 1,
+      "title": "Chương 4: Quan hệ song song trong không gian",
+      "lessons": [
+        {
+          "slug": "bai-10-duong-thang-va-mat-phang-trong-khong-gian",
+          "title": "Bài 10: Đường thẳng và mặt phẳng trong không gian"
+        },
+        {
+          "slug": "bai-11-hai-duong-thang-song-song",
+          "title": "Bài 11: Hai đường thẳng song song"
+        },
+        {
+          "slug": "bai-12-duong-thang-va-mat-phang-song-song",
+          "title": "Bài 12: Đường thẳng và mặt phẳng song song"
+        },
+        {
+          "slug": "bai-13-hai-mat-phang-song-song",
+          "title": "Bài 13: Hai mặt phẳng song song"
+        },
+        {
+          "slug": "bai-14-phep-chieu-song-song",
+          "title": "Bài 14: Phép chiếu song song"
+        },
+        {
+          "slug": "bai-tap-cuoi-chuong-4-toan-11-tap-1",
+          "title": "Bài tập cuối chương 4"
+        }
+      ]
+    },
+    {
+      "id": "chuong-5",
+      "volume": 1,
+      "title": "Chương 5: Giới hạn. Hàm số liên tục",
+      "lessons": [
+        {
+          "slug": "bai-15-gioi-han-cua-day-so",
+          "title": "Bài 15: Giới hạn của dãy số"
+        },
+        {
+          "slug": "bai-16-gioi-han-cua-ham-so",
+          "title": "Bài 16: Giới hạn của hàm số"
+        },
+        {
+          "slug": "bai-17-ham-so-lien-tuc",
+          "title": "Bài 17: Hàm số liên tục"
+        },
+        {
+          "slug": "bai-tap-cuoi-chuong-5-toan-11-tap-1",
+          "title": "Bài tập cuối chương 5"
+        }
+      ]
+    },
+    {
+      "id": "chuong-6",
+      "volume": 2,
+      "title": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "lessons": [
+        {
+          "slug": "bai-18-luy-thua-voi-so-mu-thuc",
+          "title": "Bài 18: Luỹ thừa với số mũ thực"
+        },
+        {
+          "slug": "bai-19-logarit",
+          "title": "Bài 19: Lôgarit"
+        },
+        {
+          "slug": "bai-20-ham-so-mu-va-ham-so-logarit",
+          "title": "Bài 20: Hàm số mũ và hàm số lôgarit"
+        },
+        {
+          "slug": "bai-21-phuong-trinh-bat-phuong-trinh-mu-va-logarit",
+          "title": "Bài 21: Phương trình, bất phương trình mũ và lôgarit"
+        },
+        {
+          "slug": "bai-tap-cuoi-chuong-6-toan-11-tap-2",
+          "title": "Bài tập cuối chương 6"
+        }
+      ]
+    },
+    {
+      "id": "chuong-7",
+      "volume": 2,
+      "title": "Chương 7: Quan hệ vuông góc trong không gian",
+      "lessons": [
+        {
+          "slug": "bai-22-hai-duong-thang-vuong-goc",
+          "title": "Bài 22: Hai đường thẳng vuông góc"
+        },
+        {
+          "slug": "bai-23-duong-thang-vuong-goc-voi-mat-phang",
+          "title": "Bài 23: Đường thẳng vuông góc với mặt phẳng"
+        },
+        {
+          "slug": "bai-24-phep-chieu-vuong-goc-goc-giua-duong-thang-va-mat-phang",
+          "title": "Bài 24: Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng"
+        },
+        {
+          "slug": "bai-25-hai-mat-phang-vuong-goc",
+          "title": "Bài 25: Hai mặt phẳng vuông góc"
+        },
+        {
+          "slug": "bai-26-khoang-cach",
+          "title": "Bài 26: Khoảng cách"
+        },
+        {
+          "slug": "bai-27-the-tich",
+          "title": "Bài 27: Thể tích"
+        },
+        {
+          "slug": "bai-tap-cuoi-chuong-7-toan-11-tap-2",
+          "title": "Bài tập cuối chương 7"
+        }
+      ]
+    },
+    {
+      "id": "chuong-8",
+      "volume": 2,
+      "title": "Chương 8: Các quy tắc tính xác suất",
+      "lessons": [
+        {
+          "slug": "bai-28-bien-co-hop-bien-co-giao-bien-co-doc-lap",
+          "title": "Bài 28: Biến cố hợp, biến cố giao, biến cố độc lập"
+        },
+        {
+          "slug": "bai-29-cong-thuc-cong-xac-suat",
+          "title": "Bài 29: Công thức cộng xác suất"
+        },
+        {
+          "slug": "bai-30-cong-thuc-nhan-xac-suat-cho-hai-bien-co-doc-lap",
+          "title": "Bài 30: Công thức nhân xác suất cho hai biến cố độc lập"
+        },
+        {
+          "slug": "bai-tap-cuoi-chuong-8-toan-11-tap-2",
+          "title": "Bài tập cuối chương 8"
+        }
+      ]
+    },
+    {
+      "id": "chuong-9",
+      "volume": 2,
+      "title": "Chương 9: Đạo hàm",
+      "lessons": [
+        {
+          "slug": "bai-31-dinh-nghia-va-y-nghia-cua-dao-ham",
+          "title": "Bài 31: Định nghĩa và ý nghĩa của đạo hàm"
+        },
+        {
+          "slug": "bai-32-cac-quy-tac-tinh-dao-ham",
+          "title": "Bài 32: Các quy tắc tính đạo hàm"
+        },
+        {
+          "slug": "bai-33-dao-ham-cap-hai",
+          "title": "Bài 33: Đạo hàm cấp hai"
+        },
+        {
+          "slug": "bai-tap-cuoi-chuong-9-toan-11-tap-2",
+          "title": "Bài tập cuối chương 9"
+        }
+      ]
+    }
+  ]
+}

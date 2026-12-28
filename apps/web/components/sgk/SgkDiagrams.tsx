@@ -8650,6 +8650,95 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t11-c1-b1-theory":
+      return (
+        <svg
+          viewBox="0 0 240 220"
+          className="w-full max-w-[230px] h-auto mx-auto"
+          role="img"
+          aria-label="Đường tròn lượng giác biểu diễn cos alpha và sin alpha"
+        >
+          {/* Trục Ox, Oy */}
+          <line x1="20" y1="112" x2="222" y2="112" stroke="#334155" strokeWidth="1.5" />
+          <polygon points="222,112 214,108 214,116" fill="#334155" />
+          <line x1="120" y1="206" x2="120" y2="14" stroke="#334155" strokeWidth="1.5" />
+          <polygon points="120,14 116,22 124,22" fill="#334155" />
+
+          {/* Đường tròn đơn vị R = 74 */}
+          <circle cx="120" cy="112" r="74" fill="#fffbeb" fillOpacity="0.45" stroke="#d97706" strokeWidth="2" />
+
+          {/* Điểm M ứng với góc alpha = 52°: x = 120 + 74*cos52 = 165.6, y = 112 - 74*sin52 = 53.7 */}
+          <line x1="120" y1="112" x2="165.6" y2="53.7" stroke="#004d95" strokeWidth="2.1" />
+          <line x1="165.6" y1="53.7" x2="165.6" y2="112" stroke="#0284c7" strokeWidth="1.4" strokeDasharray="4 3" />
+          <line x1="165.6" y1="53.7" x2="120" y2="53.7" stroke="#dc2626" strokeWidth="1.4" strokeDasharray="4 3" />
+
+          {/* Cung góc alpha */}
+          <path d="M 146,112 A 26,26 0 0,0 136,91.5" fill="none" stroke="#dc2626" strokeWidth="1.8" />
+          <text x="150" y="99" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#dc2626">α</text>
+
+          {/* Các điểm */}
+          <circle cx="120" cy="112" r="2.8" fill="#0f172a" />
+          <circle cx="194" cy="112" r="3" fill="#0f172a" />
+          <circle cx="165.6" cy="53.7" r="3.6" fill="#004d95" />
+
+          {/* Nhãn */}
+          <text x="218" y="127" fontSize="12" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="128" y="23" fontSize="12" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+          <text x="107" y="126" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0f172a">O</text>
+          <text x="197" y="126" fontSize="11.5" fontWeight="700" fill="#0f172a">A(1;0)</text>
+          <text x="171" y="49" fontSize="12" fontStyle="italic" fontWeight="800" fill="#004d95">M</text>
+          <text x="165.6" y="126" fontSize="10.5" fontWeight="700" fill="#0284c7" textAnchor="middle">cos α</text>
+          <text x="114" y="57" fontSize="10.5" fontWeight="700" fill="#dc2626" textAnchor="end">sin α</text>
+        </svg>
+      );
+
+    case "t11-c1-b1-1-3-sol":
+      return (
+        <svg
+          viewBox="0 0 260 230"
+          className="w-full max-w-[250px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 1.3: Điểm biểu diễn các góc lượng giác trên đường tròn lượng giác"
+        >
+          {/* Trục Ox, Oy */}
+          <line x1="22" y1="115" x2="238" y2="115" stroke="#334155" strokeWidth="1.5" />
+          <polygon points="238,115 230,111 230,119" fill="#334155" />
+          <line x1="130" y1="216" x2="130" y2="14" stroke="#334155" strokeWidth="1.5" />
+          <polygon points="130,14 126,22 134,22" fill="#334155" />
+
+          {/* Đường tròn đơn vị tâm O(130, 115), R = 78 */}
+          <circle cx="130" cy="115" r="78" fill="#f8fafc" stroke="#d97706" strokeWidth="2" />
+
+          {/* M1 (120° = 2pi/3): (130 - 39, 115 - 67.5) = (91, 47.5) */}
+          <line x1="130" y1="115" x2="91" y2="47.5" stroke="#004d95" strokeWidth="1.8" />
+          <circle cx="91" cy="47.5" r="3.6" fill="#004d95" />
+          <text x="84" y="40" fontSize="11.5" fontWeight="800" fill="#004d95" textAnchor="end">M₁ (2π/3)</text>
+
+          {/* M4 (135° = -225°): (130 - 55.2, 115 - 55.2) = (74.8, 59.8) */}
+          <line x1="130" y1="115" x2="74.8" y2="59.8" stroke="#7c3aed" strokeWidth="1.8" />
+          <circle cx="74.8" cy="59.8" r="3.6" fill="#7c3aed" />
+          <text x="68" y="61" fontSize="11" fontWeight="800" fill="#7c3aed" textAnchor="end">M₄ (-225°)</text>
+
+          {/* M3 (150°): (130 - 67.5, 115 - 39) = (62.5, 76) */}
+          <line x1="130" y1="115" x2="62.5" y2="76" stroke="#059669" strokeWidth="1.8" />
+          <circle cx="62.5" cy="76" r="3.6" fill="#059669" />
+          <text x="56" y="81" fontSize="11" fontWeight="800" fill="#059669" textAnchor="end">M₃ (150°)</text>
+
+          {/* M2 (225° = -11pi/4): (130 - 55.2, 115 + 55.2) = (74.8, 170.2) */}
+          <line x1="130" y1="115" x2="74.8" y2="170.2" stroke="#dc2626" strokeWidth="1.8" />
+          <circle cx="74.8" cy="170.2" r="3.6" fill="#dc2626" />
+          <text x="68" y="180" fontSize="11" fontWeight="800" fill="#dc2626" textAnchor="end">M₂ (-11π/4)</text>
+
+          {/* Điểm gốc A và tâm O */}
+          <circle cx="130" cy="115" r="2.8" fill="#0f172a" />
+          <circle cx="208" cy="115" r="3" fill="#0f172a" />
+          <text x="136" y="128" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0f172a">O</text>
+          <text x="213" y="129" fontSize="11.5" fontWeight="700" fill="#0f172a">A</text>
+          <text x="234" y="108" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="137" y="23" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+        </svg>
+      );
+
     default:
       return null;
   }
