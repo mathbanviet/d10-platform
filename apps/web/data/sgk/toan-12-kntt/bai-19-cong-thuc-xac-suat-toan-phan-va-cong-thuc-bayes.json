@@ -1,0 +1,150 @@
+{
+  "bookSlug": "toan-12-kntt",
+  "lessonSlug": "bai-19-cong-thuc-xac-suat-toan-phan-va-cong-thuc-bayes",
+  "chapterId": "chuong-6",
+  "volume": 2,
+  "title": "Bài 19: Công thức xác suất toàn phần và công thức Bayes",
+  "seoTitle": "Giải Toán 12 Bài 19: Công thức xác suất toàn phần và công thức Bayes (Kết nối tri thức)",
+  "summary": "Tổng hợp Lý thuyết trọng tâm về công thức xác suất toàn phần, công thức Bayes, sơ đồ hình cây và lời giải chi tiết 100% bài tập 6.7 đến 6.11 trang 77–78 SGK Toán 12 Tập 2 Kết nối tri thức.",
+  "updatedAt": "2026-12-28",
+  "theory": {
+    "slug": "ly-thuyet-bai-19-cong-thuc-xac-suat-toan-phan-va-cong-thuc-bayes",
+    "title": "Lý thuyết Bài 19: Công thức xác suất toàn phần và công thức Bayes (Toán 12 KNTT)",
+    "summary": "Công thức xác suất toàn phần, công thức Bayes, ý nghĩa cập nhật xác suất hậu nghiệm và cách vận dụng sơ đồ hình cây.",
+    "blocks": [
+      {
+        "heading": "1. Công thức xác suất toàn phần",
+        "boxTitle": "Công thức xác suất toàn phần",
+        "boxContent": [
+          "Cho hai biến cố $A$ và $B$. Khi đó, ta có **công thức xác suất toàn phần**:",
+          "$P(B) = P(A) \\cdot P(B \\mid A) + P(\\overline{A}) \\cdot P(B \\mid \\overline{A})$."
+        ],
+        "diagramId": "t12-c6-b19-theory",
+        "diagramCaption": "Sơ đồ hình cây",
+        "note": "Trên sơ đồ hình cây, $P(B)$ bằng tổng xác suất của hai đường đi kết thúc ở $B$ là $P(AB) = P(A) \\cdot P(B \\mid A)$ và $P(\\overline{A}B) = P(\\overline{A}) \\cdot P(B \\mid \\overline{A})$."
+      },
+      {
+        "heading": "2. Công thức Bayes",
+        "boxTitle": "Công thức Bayes",
+        "boxContent": [
+          "Cho hai biến cố $A$ và $B$, với $P(B) > 0$. Khi đó, ta có **công thức Bayes**:",
+          "$P(A \\mid B) = \\dfrac{P(A) \\cdot P(B \\mid A)}{P(A) \\cdot P(B \\mid A) + P(\\overline{A}) \\cdot P(B \\mid \\overline{A})}$.",
+          "Do $P(B) = P(A) \\cdot P(B \\mid A) + P(\\overline{A}) \\cdot P(B \\mid \\overline{A})$ nên công thức Bayes còn được viết gọn là: $P(A \\mid B) = \\dfrac{P(A) \\cdot P(B \\mid A)}{P(B)}$."
+        ],
+        "example": [
+          "**Ví dụ:** Tỉ lệ dân số mắc bệnh $Y$ là $0{,}5\\%$. Nếu mắc bệnh $Y$ thì xác suất xét nghiệm dương tính là $0{,}94$; nếu không mắc bệnh thì xác suất xét nghiệm âm tính là $0{,}97$. Bà $N$ đi xét nghiệm và nhận kết quả âm tính. Tính xác suất bà $N$ không mắc bệnh $Y$.",
+          "Gọi $A$: \"Bà $N$ mắc bệnh $Y$\", $B$: \"Xét nghiệm dương tính\". Ta có $P(A) = 0{,}005 \\Rightarrow P(\\overline{A}) = 0{,}995$; $P(\\overline{B} \\mid \\overline{A}) = 0{,}97$; $P(\\overline{B} \\mid A) = 1 - 0{,}94 = 0{,}06$.",
+          "Theo công thức Bayes: $P(\\overline{A} \\mid \\overline{B}) = \\dfrac{0{,}995 \\cdot 0{,}97}{0{,}995 \\cdot 0{,}97 + 0{,}005 \\cdot 0{,}06} \\approx 0{,}9997$ ($99{,}97\\%$)."
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-6-7-trang-77-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.7",
+      "sectionTitle": "Bài tập",
+      "page": "77",
+      "excerpt": "Máy bay xuất hiện tại vị trí X (xác suất 0,55; bắn 2 tên lửa) hoặc Y (bắn 1 tên lửa), mỗi tên lửa trúng với xác suất 0,8. Tính xác suất bắn hạ.",
+      "prompt": "Trong quân sự, một máy bay chiến đấu của đối phương có thể xuất hiện ở vị trí $X$ với xác suất $0{,}55$; nếu không xuất hiện ở $X$ thì nó xuất hiện ở vị trí $Y$. Theo phương án tác chiến, nếu máy bay xuất hiện tại $X$ thì phóng $2$ quả tên lửa, nếu xuất hiện tại $Y$ thì phóng $1$ quả tên lửa. Biết xác suất bắn trúng của mỗi quả tên lửa là $0{,}8$, các bệ phóng hoạt động độc lập và máy bay bị bắn hạ nếu trúng ít nhất $1$ quả tên lửa. Tính xác suất bắn hạ máy bay theo phương án trên.",
+      "solution": [
+        "Gọi $A$ là biến cố: \"Máy bay xuất hiện tại vị trí $X$\" và $B$ là biến cố: \"Máy bay bị bắn hạ\".",
+        "Khi đó $\\overline{A}$ là biến cố: \"Máy bay xuất hiện tại vị trí $Y$\".",
+        "Theo giả thiết, ta có $P(A) = 0{,}55 \\Rightarrow P(\\overline{A}) = 1 - 0{,}55 = 0{,}45$.",
+        "• Nếu máy bay xuất hiện ở $X$, hệ thống bắn $2$ quả tên lửa độc lập. Xác suất để cả $2$ quả đều trượt là $(1 - 0{,}8)^2 = 0{,}2^2 = 0{,}04$.",
+        "Suy ra xác suất máy bay bị bắn hạ khi ở $X$ là: $P(B \\mid A) = 1 - 0{,}04 = 0{,}96$.",
+        "• Nếu máy bay xuất hiện ở $Y$, hệ thống bắn $1$ quả tên lửa nên $P(B \\mid \\overline{A}) = 0{,}8$.",
+        "Áp dụng công thức xác suất toàn phần, xác suất bắn hạ máy bay là:",
+        "$P(B) = P(A) \\cdot P(B \\mid A) + P(\\overline{A}) \\cdot P(B \\mid \\overline{A}) = 0{,}55 \\cdot 0{,}96 + 0{,}45 \\cdot 0{,}8 = 0{,}528 + 0{,}36 = 0{,}888$."
+      ]
+    },
+    {
+      "slug": "bai-6-8-trang-78-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.8",
+      "sectionTitle": "Bài tập",
+      "page": "78",
+      "excerpt": "Chuồng I có 5 thỏ đen, 10 thỏ trắng; chuồng II có 7 đen, 3 trắng. Chuyển 1 con từ II sang I rồi lấy 1 con từ I. Tính xác suất lấy được thỏ trắng.",
+      "prompt": "Có hai chuồng thỏ. Chuồng I có $5$ con thỏ đen và $10$ con thỏ trắng. Chuồng II có $7$ con thỏ đen và $3$ con thỏ trắng. Trước tiên, lấy ngẫu nhiên $1$ con thỏ từ chuồng II bỏ vào chuồng I. Sau đó, lấy ngẫu nhiên $1$ con thỏ từ chuồng I. Tính xác suất để con thỏ lấy ra từ chuồng I là thỏ trắng.",
+      "solution": [
+        "Gọi $A$ là biến cố: \"Con thỏ lấy từ chuồng II bỏ vào chuồng I là thỏ trắng\" và $B$ là biến cố: \"Con thỏ lấy ra từ chuồng I là thỏ trắng\".",
+        "Chuồng II có tổng cộng $7 + 3 = 10$ con thỏ, trong đó có $3$ con thỏ trắng và $7$ con thỏ đen, nên:",
+        "$P(A) = \\dfrac{3}{10}$; $P(\\overline{A}) = \\dfrac{7}{10}$.",
+        "Sau khi chuyển $1$ con thỏ vào chuồng I, chuồng I có tất cả $15 + 1 = 16$ con thỏ:",
+        "• Nếu $A$ xảy ra (chuyển thỏ trắng sang), chuồng I có $11$ con thỏ trắng và $5$ con thỏ đen $\\Rightarrow P(B \\mid A) = \\dfrac{11}{16}$.",
+        "• Nếu $\\overline{A}$ xảy ra (chuyển thỏ đen sang), chuồng I có $10$ con thỏ trắng và $6$ con thỏ đen $\\Rightarrow P(B \\mid \\overline{A}) = \\dfrac{10}{16}$.",
+        "Áp dụng công thức xác suất toàn phần, ta được:",
+        "$P(B) = P(A) \\cdot P(B \\mid A) + P(\\overline{A}) \\cdot P(B \\mid \\overline{A}) = \\dfrac{3}{10} \\cdot \\dfrac{11}{16} + \\dfrac{7}{10} \\cdot \\dfrac{10}{16} = \\dfrac{33 + 70}{160} = \\dfrac{103}{160} = 0{,}64375$."
+      ]
+    },
+    {
+      "slug": "bai-6-9-trang-78-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.9",
+      "sectionTitle": "Bài tập",
+      "page": "78",
+      "excerpt": "Nhà máy X có 80% linh kiện đạt chuẩn (xác suất đóng dấu OTK là 0,99) và 20% không đạt chuẩn (xác suất không đóng dấu OTK là 0,95). Tính xác suất đóng dấu và vẽ sơ đồ hình cây.",
+      "prompt": "Tại nhà máy $X$ sản xuất linh kiện điện tử, tỉ lệ sản phẩm đạt tiêu chuẩn là $80\\%$. Trước khi xuất xưởng, linh kiện đạt tiêu chuẩn có xác suất $0{,}99$ được đóng dấu OTK; linh kiện không đạt tiêu chuẩn có xác suất $0{,}95$ không được đóng dấu OTK. Chọn ngẫu nhiên một linh kiện điện tử của nhà máy $X$ trên thị trường.\na) Tính xác suất để linh kiện điện tử đó được đóng dấu OTK.\nb) Dùng sơ đồ hình cây, mô tả cách tính xác suất để linh kiện điện tử được chọn không được đóng dấu OTK.",
+      "solutionDiagramId": "t12-c6-b19-6-9-sol",
+      "solution": [
+        "Gọi $A$ là biến cố: \"Linh kiện đạt tiêu chuẩn\" và $B$ là biến cố: \"Linh kiện được đóng dấu OTK\".",
+        "Theo giả thiết, ta có:",
+        "• $P(A) = 0{,}8 \\Rightarrow P(\\overline{A}) = 1 - 0{,}8 = 0{,}2$;",
+        "• $P(B \\mid A) = 0{,}99 \\Rightarrow P(\\overline{B} \\mid A) = 1 - 0{,}99 = 0{,}01$;",
+        "• $P(\\overline{B} \\mid \\overline{A}) = 0{,}95 \\Rightarrow P(B \\mid \\overline{A}) = 1 - 0{,}95 = 0{,}05$.",
+        "**a)** Áp dụng công thức xác suất toàn phần, xác suất linh kiện được đóng dấu OTK là:",
+        "$P(B) = P(A) \\cdot P(B \\mid A) + P(\\overline{A}) \\cdot P(B \\mid \\overline{A}) = 0{,}8 \\cdot 0{,}99 + 0{,}2 \\cdot 0{,}05 = 0{,}792 + 0{,}01 = 0{,}802$.",
+        "**b)** Dựa vào sơ đồ hình cây ở trên, biến cố $\\overline{B}$ (linh kiện không được đóng dấu OTK) tương ứng với hai đường đi tô đỏ là $A\\overline{B}$ và $\\overline{A}\\overline{B}$:",
+        "• Nhánh $A\\overline{B}$ có xác suất: $P(A\\overline{B}) = 0{,}8 \\cdot 0{,}01 = 0{,}008$.",
+        "• Nhánh $\\overline{A}\\overline{B}$ có xác suất: $P(\\overline{A}\\overline{B}) = 0{,}2 \\cdot 0{,}95 = 0{,}19$.",
+        "Vậy xác suất để linh kiện được chọn không được đóng dấu OTK là:",
+        "$P(\\overline{B}) = 0{,}008 + 0{,}19 = 0{,}198$."
+      ]
+    },
+    {
+      "slug": "bai-6-10-trang-78-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.10",
+      "sectionTitle": "Bài tập",
+      "page": "78",
+      "excerpt": "Đội I có 5 VĐV (xác suất HCV 0,65), đội II có 7 VĐV (xác suất HCV 0,55). Chọn 1 VĐV, tính xác suất đạt HCV và xác suất thuộc đội I biết đã đạt HCV.",
+      "prompt": "Có hai đội thi đấu môn Bắn súng. Đội I có $5$ vận động viên, đội II có $7$ vận động viên. Xác suất đạt huy chương vàng của mỗi vận động viên đội I và đội II lần lượt là $0{,}65$ và $0{,}55$. Chọn ngẫu nhiên một vận động viên.\na) Tính xác suất để vận động viên này đạt huy chương vàng;\nb) Giả sử vận động viên được chọn đạt huy chương vàng. Tính xác suất để vận động viên này thuộc đội I.",
+      "solution": [
+        "Tổng số vận động viên của hai đội là $5 + 7 = 12$.",
+        "Gọi $A$ là biến cố: \"Vận động viên được chọn thuộc đội I\" và $B$ là biến cố: \"Vận động viên được chọn đạt huy chương vàng\".",
+        "Ta có $P(A) = \\dfrac{5}{12}$, $P(\\overline{A}) = \\dfrac{7}{12}$; $P(B \\mid A) = 0{,}65$, $P(B \\mid \\overline{A}) = 0{,}55$.",
+        "**a)** Áp dụng công thức xác suất toàn phần:",
+        "$P(B) = P(A) \\cdot P(B \\mid A) + P(\\overline{A}) \\cdot P(B \\mid \\overline{A}) = \\dfrac{5}{12} \\cdot 0{,}65 + \\dfrac{7}{12} \\cdot 0{,}55 = \\dfrac{3{,}25 + 3{,}85}{12} = \\dfrac{7{,}1}{12} = \\dfrac{71}{120} \\approx 0{,}5917$.",
+        "**b)** Áp dụng công thức Bayes, xác suất vận động viên đạt huy chương vàng thuộc đội I là:",
+        "$P(A \\mid B) = \\dfrac{P(A) \\cdot P(B \\mid A)}{P(B)} = \\dfrac{\\dfrac{5}{12} \\cdot 0{,}65}{\\dfrac{71}{120}} = \\dfrac{3{,}25}{7{,}1} = \\dfrac{65}{142} \\approx 0{,}4577$."
+      ]
+    },
+    {
+      "slug": "bai-6-11-trang-78-toan-12-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.11",
+      "sectionTitle": "Bài tập",
+      "page": "78",
+      "excerpt": "Bộ lọc chặn 95% thư rác và chặn nhầm 1% thư đúng; tỉ lệ thư rác là 3%. Tính xác suất Bayes cho thư bị chặn và thư không bị chặn.",
+      "prompt": "Một bộ lọc được dùng để chặn thư rác trong tài khoản thư điện tử. Một thư rác bị chặn với xác suất $0{,}95$, còn một thư đúng (không phải thư rác) bị chặn nhầm với xác suất $0{,}01$. Thống kê cho thấy tỉ lệ thư rác là $3\\%$.\na) Chọn ngẫu nhiên một thư bị chặn. Tính xác suất để đó là thư rác.\nb) Chọn ngẫu nhiên một thư không bị chặn. Tính xác suất để đó là thư đúng.\nc) Trong số các thư bị chặn, có bao nhiêu phần trăm là thư đúng? Trong số các thư không bị chặn, có bao nhiêu phần trăm là thư rác?",
+      "solution": [
+        "Gọi $A$ là biến cố: \"Thư được chọn là thư rác\" và $B$ là biến cố: \"Thư được chọn bị chặn\".",
+        "Theo giả thiết, ta có:",
+        "• $P(A) = 0{,}03 \\Rightarrow P(\\overline{A}) = 1 - 0{,}03 = 0{,}97$;",
+        "• $P(B \\mid A) = 0{,}95 \\Rightarrow P(\\overline{B} \\mid A) = 1 - 0{,}95 = 0{,}05$;",
+        "• $P(B \\mid \\overline{A}) = 0{,}01 \\Rightarrow P(\\overline{B} \\mid \\overline{A}) = 1 - 0{,}01 = 0{,}99$.",
+        "Áp dụng công thức xác suất toàn phần, xác suất một thư bị chặn là:",
+        "$P(B) = P(A) \\cdot P(B \\mid A) + P(\\overline{A}) \\cdot P(B \\mid \\overline{A}) = 0{,}03 \\cdot 0{,}95 + 0{,}97 \\cdot 0{,}01 = 0{,}0285 + 0{,}0097 = 0{,}0382$.",
+        "Suy ra xác suất một thư không bị chặn là: $P(\\overline{B}) = 1 - 0{,}0382 = 0{,}9618$.",
+        "**a)** Áp dụng công thức Bayes, xác suất một thư bị chặn là thư rác:",
+        "$P(A \\mid B) = \\dfrac{P(A) \\cdot P(B \\mid A)}{P(B)} = \\dfrac{0{,}0285}{0{,}0382} = \\dfrac{285}{382} \\approx 0{,}7461$.",
+        "**b)** Áp dụng công thức Bayes, xác suất một thư không bị chặn là thư đúng:",
+        "$P(\\overline{A} \\mid \\overline{B}) = \\dfrac{P(\\overline{A}) \\cdot P(\\overline{B} \\mid \\overline{A})}{P(\\overline{B})} = \\dfrac{0{,}97 \\cdot 0{,}99}{0{,}9618} = \\dfrac{0{,}9603}{0{,}9618} = \\dfrac{3201}{3206} \\approx 0{,}9984$.",
+        "**c)**",
+        "• Trong số các thư bị chặn, tỉ lệ thư đúng là: $P(\\overline{A} \\mid B) = 1 - P(A \\mid B) = 1 - \\dfrac{285}{382} = \\dfrac{97}{382} \\approx 0{,}2539 = 25{,}39\\%$.",
+        "• Trong số các thư không bị chặn, tỉ lệ thư rác là: $P(A \\mid \\overline{B}) = 1 - P(\\overline{A} \\mid \\overline{B}) = 1 - \\dfrac{3201}{3206} = \\dfrac{5}{3206} \\approx 0{,}00156 \\approx 0{,}16\\%$."
+      ]
+    }
+  ]
+}

@@ -8549,6 +8549,107 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t12-c6-b19-theory":
+      return (
+        <svg
+          viewBox="0 0 280 205"
+          className="w-full max-w-[270px] h-auto mx-auto"
+          role="img"
+          aria-label="Sơ đồ hình cây minh họa công thức xác suất toàn phần và công thức Bayes"
+        >
+          {/* Nhánh cấp 1 từ O(140, 24) */}
+          <line x1="140" y1="24" x2="76" y2="88" stroke="#dc2626" strokeWidth="2.1" />
+          <line x1="140" y1="24" x2="204" y2="88" stroke="#004d95" strokeWidth="2.1" />
+          {/* Nhánh cấp 2 dẫn đến B (nổi bật) và B ngang (mờ hơn) */}
+          <line x1="76" y1="88" x2="40" y2="154" stroke="#dc2626" strokeWidth="2.2" />
+          <line x1="76" y1="88" x2="112" y2="154" stroke="#94a3b8" strokeWidth="1.5" />
+          <line x1="204" y1="88" x2="168" y2="154" stroke="#004d95" strokeWidth="2.2" />
+          <line x1="204" y1="88" x2="240" y2="154" stroke="#94a3b8" strokeWidth="1.5" />
+
+          {/* Các nút */}
+          <circle cx="140" cy="24" r="4.2" fill="#f59e0b" stroke="#0f172a" strokeWidth="1.2" />
+          <circle cx="76" cy="88" r="4.2" fill="#dc2626" />
+          <circle cx="204" cy="88" r="4.2" fill="#004d95" />
+          <circle cx="40" cy="154" r="4" fill="#dc2626" />
+          <circle cx="112" cy="154" r="3.5" fill="#94a3b8" />
+          <circle cx="168" cy="154" r="4" fill="#004d95" />
+          <circle cx="240" cy="154" r="3.5" fill="#94a3b8" />
+
+          {/* Nhãn */}
+          <text x="140" y="15" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">O</text>
+          <text x="98" y="52" fontSize="10.5" fontWeight="700" fill="#dc2626" textAnchor="end">P(A)</text>
+          <text x="182" y="52" fontSize="10.5" fontWeight="700" fill="#004d95" textAnchor="start">P(Ā)</text>
+          <text x="61" y="92" fontSize="12" fontStyle="italic" fontWeight="800" fill="#dc2626">A</text>
+          <text x="215" y="92" fontSize="12" fontStyle="italic" fontWeight="800" fill="#004d95">Ā</text>
+
+          <text x="48" y="124" fontSize="9.8" fontWeight="700" fill="#dc2626" textAnchor="end">P(B|A)</text>
+          <text x="103" y="124" fontSize="9.5" fontWeight="600" fill="#64748b" textAnchor="start">P(B̄|A)</text>
+          <text x="176" y="124" fontSize="9.8" fontWeight="700" fill="#004d95" textAnchor="end">P(B|Ā)</text>
+          <text x="230" y="124" fontSize="9.5" fontWeight="600" fill="#64748b" textAnchor="start">P(B̄|Ā)</text>
+
+          <text x="40" y="172" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#dc2626" textAnchor="middle">B</text>
+          <text x="112" y="172" fontSize="11" fontStyle="italic" fontWeight="600" fill="#64748b" textAnchor="middle">B̄</text>
+          <text x="168" y="172" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#004d95" textAnchor="middle">B</text>
+          <text x="240" y="172" fontSize="11" fontStyle="italic" fontWeight="600" fill="#64748b" textAnchor="middle">B̄</text>
+
+          <text x="40" y="191" fontSize="10.5" fontWeight="800" fill="#dc2626" textAnchor="middle">AB</text>
+          <text x="168" y="191" fontSize="10.5" fontWeight="800" fill="#004d95" textAnchor="middle">ĀB</text>
+        </svg>
+      );
+
+    case "t12-c6-b19-6-9-sol":
+      return (
+        <svg
+          viewBox="0 0 320 212"
+          className="w-full max-w-[310px] h-auto mx-auto"
+          role="img"
+          aria-label="Sơ đồ hình cây minh họa Bài 6.9: xác suất linh kiện điện tử không được đóng dấu OTK"
+        >
+          {/* Nhánh cấp 1 */}
+          <line x1="160" y1="24" x2="86" y2="88" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="160" y1="24" x2="234" y2="88" stroke="#0f172a" strokeWidth="1.8" />
+          {/* Nhánh cấp 2 (tô đỏ 2 nhánh dẫn đến B ngang: không đóng dấu OTK) */}
+          <line x1="86" y1="88" x2="46" y2="154" stroke="#94a3b8" strokeWidth="1.6" />
+          <line x1="86" y1="88" x2="126" y2="154" stroke="#dc2626" strokeWidth="2.2" />
+          <line x1="234" y1="88" x2="194" y2="154" stroke="#94a3b8" strokeWidth="1.6" />
+          <line x1="234" y1="88" x2="274" y2="154" stroke="#dc2626" strokeWidth="2.2" />
+
+          {/* Các nút */}
+          <circle cx="160" cy="24" r="4" fill="#f59e0b" stroke="#0f172a" strokeWidth="1.2" />
+          <circle cx="86" cy="88" r="4" fill="#0f172a" />
+          <circle cx="234" cy="88" r="4" fill="#0f172a" />
+          <circle cx="46" cy="154" r="3.6" fill="#64748b" />
+          <circle cx="126" cy="154" r="4" fill="#dc2626" />
+          <circle cx="194" cy="154" r="3.6" fill="#64748b" />
+          <circle cx="274" cy="154" r="4" fill="#dc2626" />
+
+          {/* Nhãn & xác suất */}
+          <text x="160" y="15" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">O</text>
+          <text x="115" y="50" fontSize="11" fontWeight="700" fill="#0f172a" textAnchor="end">0,8</text>
+          <text x="205" y="50" fontSize="11" fontWeight="700" fill="#0f172a" textAnchor="start">0,2</text>
+          <text x="72" y="92" fontSize="12" fontStyle="italic" fontWeight="800" fill="#0f172a">A</text>
+          <text x="244" y="92" fontSize="12" fontStyle="italic" fontWeight="800" fill="#0f172a">Ā</text>
+
+          <text x="58" y="122" fontSize="11" fontWeight="600" fill="#64748b" textAnchor="end">0,99</text>
+          <text x="114" y="122" fontSize="11" fontWeight="800" fill="#dc2626" textAnchor="start">0,01</text>
+          <text x="206" y="122" fontSize="11" fontWeight="600" fill="#64748b" textAnchor="end">0,05</text>
+          <text x="262" y="122" fontSize="11" fontWeight="800" fill="#dc2626" textAnchor="start">0,95</text>
+
+          {/* Lá */}
+          <text x="46" y="172" fontSize="11" fontWeight="600" fill="#64748b" textAnchor="middle">AB</text>
+          <text x="46" y="191" fontSize="10.5" fontWeight="600" fill="#64748b" textAnchor="middle">0,792</text>
+
+          <text x="126" y="172" fontSize="11" fontWeight="800" fill="#dc2626" textAnchor="middle">AB̄</text>
+          <text x="126" y="191" fontSize="10.5" fontWeight="800" fill="#dc2626" textAnchor="middle">0,008</text>
+
+          <text x="194" y="172" fontSize="11" fontWeight="600" fill="#64748b" textAnchor="middle">ĀB</text>
+          <text x="194" y="191" fontSize="10.5" fontWeight="600" fill="#64748b" textAnchor="middle">0,01</text>
+
+          <text x="274" y="172" fontSize="11" fontWeight="800" fill="#dc2626" textAnchor="middle">ĀB̄</text>
+          <text x="274" y="191" fontSize="10.5" fontWeight="800" fill="#dc2626" textAnchor="middle">0,19</text>
+        </svg>
+      );
+
     default:
       return null;
   }
