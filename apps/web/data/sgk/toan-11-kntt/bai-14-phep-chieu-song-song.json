@@ -1,0 +1,142 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-14-phep-chieu-song-song",
+  "chapterId": "chuong-4",
+  "volume": 1,
+  "title": "Bài 14: Phép chiếu song song",
+  "seoTitle": "Giải Toán 11 Bài 14: Phép chiếu song song (Kết nối tri thức)",
+  "summary": "Tổng hợp Lý thuyết trọng tâm về phép chiếu song song, các tính chất bảo toàn, hình biểu diễn của một hình trong không gian kèm 5 hình minh họa SVG và lời giải chi tiết 100% bài tập 4.29 đến 4.34 trang 100 SGK Toán 11 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-28",
+  "theory": {
+    "slug": "ly-thuyet-bai-14-phep-chieu-song-song",
+    "title": "Lý thuyết Bài 14: Phép chiếu song song (Toán 11 KNTT)",
+    "summary": "Định nghĩa phép chiếu song song, 4 tính chất cơ bản của phép chiếu song song và quy tắc vẽ hình biểu diễn của hình phẳng, hình không gian.",
+    "blocks": [
+      {
+        "heading": "1. Khái niệm và tính chất của phép chiếu song song",
+        "boxTitle": "Định nghĩa & Các tính chất bảo toàn",
+        "boxContent": [
+          "Cho mặt phẳng $(P)$ và đường thẳng $l$ cắt $(P)$. Phép đặt tương ứng mỗi điểm $M$ trong không gian với giao điểm $M'$ của đường thẳng đi qua $M$ song song (hoặc trùng) với $l$ và mặt phẳng $(P)$ được gọi là **phép chiếu song song** lên mặt phẳng $(P)$ theo phương $l$.",
+          "**Tính chất** (với các đường thẳng không song song phương chiếu $l$):",
+          "• Biến ba điểm thẳng hàng thành ba điểm thẳng hàng và không làm thay đổi thứ tự ba điểm đó.",
+          "• Biến đường thẳng thành đường thẳng, tia thành tia, đoạn thẳng thành đoạn thẳng.",
+          "• Biến hai đường thẳng song song thành hai đường thẳng **song song hoặc trùng nhau**.",
+          "• **Không làm thay đổi tỉ số độ dài** của hai đoạn thẳng nằm trên hai đường thẳng song song hoặc cùng nằm trên một đường thẳng."
+        ],
+        "diagramId": "t11-c4-b14-theory",
+        "diagramCaption": "Phép chiếu song song"
+      },
+      {
+        "heading": "2. Hình biểu diễn của một hình trong không gian",
+        "boxTitle": "Hình biểu diễn của các hình phẳng quen thuộc",
+        "boxContent": [
+          "Khi hình phẳng nằm trong mặt phẳng không song song với phương chiếu:",
+          "• Hình biểu diễn của một **tam giác** (cân, đều, vuông) là một **tam giác**.",
+          "• Hình biểu diễn của **hình vuông, hình chữ nhật, hình thoi, hình bình hành** là **hình bình hành**.",
+          "• Hình biểu diễn của **hình thang** $ABCD$ ($AB \\parallel CD$) là **hình thang** $A'B'C'D'$ ($A'B' \\parallel C'D'$) thoả mãn $\\dfrac{AB}{CD} = \\dfrac{A'B'}{C'D'}$.",
+          "• Hình biểu diễn của **hình tròn** là **hình elip**."
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-4-29-trang-100-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.29",
+      "sectionTitle": "Bài tập",
+      "page": "100",
+      "excerpt": "Xét tính đúng, sai của 4 mệnh đề về tính chất của phép chiếu song song.",
+      "prompt": "Những mệnh đề nào trong các mệnh đề sau đây là đúng?\na) Phép chiếu song song biến đoạn thẳng thành đoạn thẳng.\nb) Phép chiếu song song biến hai đường thẳng song song thành hai đường thẳng cắt nhau.\nc) Phép chiếu song song biến tam giác đều thành tam giác cân.\nd) Phép chiếu song song biến hình vuông thành hình bình hành.",
+      "solution": [
+        "Xét chặt chẽ theo định nghĩa phép chiếu song song:",
+        "• **a) Sai** (vì nếu đoạn thẳng song song với phương chiếu thì hình chiếu của nó là một **điểm**; mệnh đề chỉ đúng khi đoạn thẳng không song song với phương chiếu).",
+        "• **b) Sai** (phép chiếu song song biến hai đường thẳng song song thành hai đường thẳng song song hoặc trùng nhau, hoặc hai điểm nếu song song phương chiếu; không thể thành hai đường thẳng cắt nhau).",
+        "• **c) Sai** (hình chiếu của tam giác đều có thể là một tam giác thường bất kì, hoặc một đoạn thẳng nếu mặt phẳng chứa tam giác song song phương chiếu).",
+        "• **d) Sai** (nếu mặt phẳng chứa hình vuông song song phương chiếu thì hình chiếu là một đoạn thẳng; mệnh đề chỉ đúng khi mặt phẳng chứa hình vuông không song song với phương chiếu).",
+        "Vậy trong cả bốn mệnh đề phát biểu không kèm điều kiện phương chiếu ở trên, **không có mệnh đề nào luôn đúng** (nếu bổ sung điều kiện không song song phương chiếu thì **a)** và **d)** đúng)."
+      ]
+    },
+    {
+      "slug": "bai-4-30-trang-100-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.30",
+      "sectionTitle": "Bài tập",
+      "page": "100",
+      "excerpt": "Nếu tam giác A'B'C' là hình chiếu song song của tam giác ABC thì tam giác ABC có phải là hình chiếu song song của tam giác A'B'C' không?",
+      "prompt": "Nếu tam giác $A'B'C'$ là hình chiếu của tam giác $ABC$ qua một phép chiếu song song thì tam giác $ABC$ có phải là hình chiếu của tam giác $A'B'C'$ qua một phép chiếu song song hay không? Giải thích vì sao.",
+      "solution": [
+        "**Có.** Tam giác $ABC$ cũng là hình chiếu của tam giác $A'B'C'$ qua một phép chiếu song song.",
+        "*Giải thích:* Giả sử tam giác $A'B'C' \\subset (P)$ là hình chiếu của tam giác $ABC \\subset (Q)$ theo phương chiếu $l$.",
+        "Vì ảnh của $\\triangle ABC$ là $\\triangle A'B'C'$ (ba điểm không thẳng hàng) nên phương chiếu $l$ không song song với $(Q)$ (vì nếu $l \\parallel (Q)$ thì ảnh của $\\triangle ABC$ bị suy biến thành một đoạn thẳng).",
+        "Khi đó, xét phép chiếu song song lên mặt phẳng $(Q)$ theo đúng phương chiếu $l$: các đường thẳng $A'A, B'B, C'C$ song song (hoặc trùng) với $l$ và lần lượt cắt $(Q)$ tại $A, B, C$.",
+        "Do đó $\\triangle ABC$ là hình chiếu song song của $\\triangle A'B'C'$ lên mặt phẳng $(ABC)$ theo phương chiếu $l$."
+      ]
+    },
+    {
+      "slug": "bai-4-31-trang-100-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.31",
+      "sectionTitle": "Bài tập",
+      "page": "100",
+      "excerpt": "Chứng minh phép chiếu song song biến tam giác ABC thành tam giác A'B'C' thì biến trọng tâm G của ABC thành trọng tâm G' của A'B'C'.",
+      "prompt": "Phép chiếu song song biến tam giác $ABC$ thành tam giác $A'B'C'$. Chứng minh rằng phép chiếu đó biến trọng tâm của tam giác $ABC$ thành trọng tâm của tam giác $A'B'C'$.",
+      "solutionDiagramId": "t11-c4-b14-4-31-sol",
+      "solution": [
+        "Gọi $M$ là trung điểm của cạnh $BC$, $G$ là trọng tâm của $\\triangle ABC$. Gọi $M', G'$ lần lượt là hình chiếu của $M, G$ qua phép chiếu song song đã cho.",
+        "Vì phép chiếu biến $\\triangle ABC$ thành $\\triangle A'B'C'$ nên phương chiếu không song song với mặt phẳng $(ABC)$, do đó phép chiếu bảo toàn thứ tự ba điểm thẳng hàng và tỉ số độ dài hai đoạn thẳng cùng phương.",
+        "• Vì $M$ là trung điểm của $BC$ ($M$ nằm giữa $B, C$ và $\\dfrac{MB}{MC} = 1$) nên $M'$ nằm giữa $B', C'$ và $\\dfrac{M'B'}{M'C'} = 1$, suy ra $M'$ là trung điểm của $B'C'$.",
+        "• Vì $G$ là trọng tâm của $\\triangle ABC$ nên $G$ thuộc đoạn $AM$ và $\\dfrac{AG}{AM} = \\dfrac{2}{3}$. Suy ra $G'$ thuộc đoạn $A'M'$ và $\\dfrac{A'G'}{A'M'} = \\dfrac{AG}{AM} = \\dfrac{2}{3}$.",
+        "Vậy $G'$ là **trọng tâm của tam giác $A'B'C'$** (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-4-32-trang-100-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.32",
+      "sectionTitle": "Bài tập",
+      "page": "100",
+      "excerpt": "Xét Hình 4.65 có thể là hình biểu diễn của một hình lục giác đều hay không và giải thích vì sao.",
+      "prompt": "Hình 4.65 có thể là hình biểu diễn của một hình lục giác đều hay không? Vì sao?",
+      "diagramId": "t11-c4-b14-4-32-prompt",
+      "diagramCaption": "Hình 4.65",
+      "solution": [
+        "**Có thể.** Hình 4.65 có thể là hình biểu diễn của một hình lục giác đều.",
+        "*Giải thích:* Trong một hình lục giác đều, ba đường chéo chính đồng quy tại trung điểm $O$ của mỗi đường, chia lục giác đều thành $6$ tam giác đều bằng nhau, nên mỗi cặp cạnh đối diện song song với nhau và song song, bằng nửa đường chéo chính tương ứng.",
+        "Trên Hình 4.65, ba đường chéo $AD, BE, CF$ cắt nhau tại trung điểm của mỗi đường và các cạnh đối đều song song, bằng nửa đường chéo chính tương ứng (ví dụ $AB \\parallel ED \\parallel FC$ và $AB = ED = \\dfrac{1}{2}FC$).",
+        "Vì phép chiếu song song bảo toàn tính song song và tỉ số độ dài hai đoạn thẳng song song nên Hình 4.65 thoả mãn đầy đủ điều kiện để là hình biểu diễn của một hình lục giác đều."
+      ]
+    },
+    {
+      "slug": "bai-4-33-trang-100-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.33",
+      "sectionTitle": "Bài tập",
+      "page": "100",
+      "excerpt": "Vẽ hình biểu diễn của hình chóp S.ABCD có đáy hình thang AB // CD với AB = 2 cm, CD = 6 cm.",
+      "prompt": "Vẽ hình biểu diễn của hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang, $AB$ song song với $CD$ và $AB = 2\\text{ cm}$, $CD = 6\\text{ cm}$.",
+      "solutionDiagramId": "t11-c4-b14-4-33-sol",
+      "solution": [
+        "Theo tính chất của phép chiếu song song, hình biểu diễn của hình thang $ABCD$ ($AB \\parallel CD$) là hình thang có hai đáy song song và giữ nguyên tỉ số độ dài: $\\dfrac{CD}{AB} = \\dfrac{6}{2} = 3$.",
+        "Cách vẽ hình biểu diễn (xem hình minh họa ở trên):",
+        "• Bước 1: Vẽ đáy hình thang $ABCD$ với $AB \\parallel CD$ và độ dài $CD = 3AB$ (cạnh khuất $CD$ vẽ bằng nét đứt).",
+        "• Bước 2: Lấy điểm $S$ nằm ngoài mặt phẳng đáy $ABCD$, nối $SA, SB, SC, SD$ bằng nét liền để hoàn thiện hình biểu diễn của hình chóp $S.ABCD$."
+      ]
+    },
+    {
+      "slug": "bai-4-34-trang-100-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.34",
+      "sectionTitle": "Bài tập",
+      "page": "100",
+      "excerpt": "Giải thích vì sao bóng AB và CD của hai thanh chắn chiếc thang dưới ánh mặt trời song song với nhau.",
+      "prompt": "Trong hình bên, $AB$ và $CD$ là bóng của hai thanh chắn của một chiếc thang dưới ánh mặt trời. Hãy giải thích tại sao $AB$ song song với $CD$.",
+      "diagramId": "t11-c4-b14-4-34-prompt",
+      "diagramCaption": "Bóng chiếc thang dưới ánh mặt trời",
+      "solution": [
+        "Ánh sáng mặt trời chiếu xuống gồm các tia sáng song song nhau, nên bóng của chiếc thang in trên bức tường chính là ảnh của chiếc thang qua **phép chiếu song song** theo phương các tia nắng mặt trời.",
+        "Hai thanh chắn của chiếc thang song song với nhau (và không song song với phương chiếu của ánh nắng). Theo tính chất của phép chiếu song song (biến hai đường thẳng song song thành hai đường thẳng song song hoặc trùng nhau), bóng $AB$ và $CD$ của hai thanh chắn đó **song song với nhau**."
+      ]
+    }
+  ]
+}

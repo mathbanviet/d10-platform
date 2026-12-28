@@ -9323,6 +9323,193 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t11-c4-b14-theory":
+      return (
+        <svg
+          viewBox="0 0 265 185"
+          className="w-full max-w-[255px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa phép chiếu song song lên mặt phẳng (P) theo phương l"
+        >
+          {/* Mặt phẳng chiếu (P) */}
+          <polygon points="18,168 62,110 248,110 204,168" fill="#e0f2fe" fillOpacity="0.6" stroke="#0284c7" strokeWidth="1.7" />
+          {/* Đường thẳng phương chiếu l */}
+          <line x1="214" y1="16" x2="188" y2="96" stroke="#dc2626" strokeWidth="2" />
+          <text x="220" y="34" fontSize="12" fontStyle="italic" fontWeight="800" fill="#dc2626">l</text>
+
+          {/* Tam giác ABC phía trên: A(84,32), B(156,28), C(128,74) */}
+          <polygon points="84,32 156,28 128,74" fill="#fef3c7" fillOpacity="0.7" stroke="#b45309" strokeWidth="1.7" />
+          {/* Tam giác hình chiếu A'B'C' trên (P) dịch theo vector (-26, 80): A'(58,136), B'(130,132), C'(102,154) */}
+          <polygon points="58,136 130,132 102,154" fill="#bae6fd" fillOpacity="0.75" stroke="#004d95" strokeWidth="1.9" />
+
+          {/* Các tia chiếu song song */}
+          <line x1="84" y1="32" x2="58" y2="136" stroke="#64748b" strokeWidth="1.3" strokeDasharray="4 3" />
+          <line x1="156" y1="28" x2="130" y2="132" stroke="#64748b" strokeWidth="1.3" strokeDasharray="4 3" />
+          <line x1="128" y1="74" x2="102" y2="154" stroke="#64748b" strokeWidth="1.3" strokeDasharray="4 3" />
+
+          <text x="72" y="29" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#b45309">A</text>
+          <text x="160" y="27" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#b45309">B</text>
+          <text x="134" y="79" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#b45309">C</text>
+          <text x="41" y="142" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#004d95">A′</text>
+          <text x="136" y="137" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#004d95">B′</text>
+          <text x="106" y="164" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#004d95">C′</text>
+          <text x="200" y="159" fontSize="11.5" fontWeight="700" fill="#0284c7">(P)</text>
+        </svg>
+      );
+
+    case "t11-c4-b14-4-31-sol":
+      return (
+        <svg
+          viewBox="0 0 270 190"
+          className="w-full max-w-[260px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 4.31: Phép chiếu song song biến trọng tâm G của tam giác ABC thành trọng tâm G' của tam giác A'B'C'"
+        >
+          {/* Mặt phẳng chiếu (P) */}
+          <polygon points="16,174 60,114 254,114 210,174" fill="#e0f2fe" fillOpacity="0.55" stroke="#0284c7" strokeWidth="1.6" />
+          {/* Tam giác ABC: A(96,22), B(58,76), C(196,64); M(127,70); G(116.7,54) */}
+          <polygon points="96,22 58,76 196,64" fill="#fef3c7" fillOpacity="0.55" stroke="#0f172a" strokeWidth="1.7" />
+          <line x1="96" y1="22" x2="127" y2="70" stroke="#dc2626" strokeWidth="1.7" />
+
+          {/* Ảnh A'B'C' trên (P): A'(80,126), B'(46,160), C'(184,152); M'(115,156); G'(103.3,146) */}
+          <polygon points="80,126 46,160 184,152" fill="#bae6fd" fillOpacity="0.7" stroke="#004d95" strokeWidth="1.8" />
+          <line x1="80" y1="126" x2="115" y2="156" stroke="#dc2626" strokeWidth="1.9" />
+
+          {/* Tia chiếu song song */}
+          <line x1="96" y1="22" x2="80" y2="126" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 3" />
+          <line x1="58" y1="76" x2="46" y2="160" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 3" />
+          <line x1="196" y1="64" x2="184" y2="152" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 3" />
+          <line x1="116.7" y1="54" x2="103.3" y2="146" stroke="#dc2626" strokeWidth="1.3" strokeDasharray="3 3" />
+          <line x1="127" y1="70" x2="115" y2="156" stroke="#0284c7" strokeWidth="1.2" strokeDasharray="3 3" />
+
+          <circle cx="116.7" cy="54" r="3.2" fill="#dc2626" />
+          <circle cx="127" cy="70" r="2.8" fill="#0284c7" />
+          <circle cx="103.3" cy="146" r="3.4" fill="#dc2626" />
+          <circle cx="115" cy="156" r="2.8" fill="#0284c7" />
+
+          <text x="92" y="16" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0f172a">A</text>
+          <text x="44" y="79" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0f172a">B</text>
+          <text x="201" y="67" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0f172a">C</text>
+          <text x="122" y="52" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#dc2626">G</text>
+          <text x="132" y="81" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0284c7">M</text>
+
+          <text x="64" y="129" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#004d95">A′</text>
+          <text x="31" y="166" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#004d95">B′</text>
+          <text x="189" y="156" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#004d95">C′</text>
+          <text x="90" y="149" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#dc2626">G′</text>
+          <text x="119" y="167" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0284c7">M′</text>
+        </svg>
+      );
+
+    case "t11-c4-b14-4-32-prompt":
+      return (
+        <svg
+          viewBox="0 0 280 148"
+          className="w-full max-w-[270px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 4.65: Lục giác ABCDEF có ba đường chéo chính cắt nhau tại trung điểm mỗi đường"
+        >
+          {/* Tâm O(140,74); F(30,74), C(250,74); A(104,24), D(176,124); B(156,24), E(124,124) */}
+          <polygon points="104,24 156,24 250,74 176,124 124,124 30,74" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="30" y1="74" x2="250" y2="74" stroke="#0f172a" strokeWidth="1.5" />
+          <line x1="104" y1="24" x2="176" y2="124" stroke="#0f172a" strokeWidth="1.5" />
+          <line x1="156" y1="24" x2="124" y2="124" stroke="#0f172a" strokeWidth="1.5" />
+
+          {/* Vạch kí hiệu bằng nhau giống Hình 4.65 */}
+          <line x1="82" y1="70" x2="88" y2="78" stroke="#0f172a" strokeWidth="1.4" />
+          <line x1="192" y1="70" x2="198" y2="78" stroke="#0f172a" strokeWidth="1.4" />
+          <line x1="118" y1="46" x2="125" y2="41" stroke="#0f172a" strokeWidth="1.3" />
+          <line x1="120" y1="49" x2="127" y2="44" stroke="#0f172a" strokeWidth="1.3" />
+          <line x1="154" y1="98" x2="161" y2="93" stroke="#0f172a" strokeWidth="1.3" />
+          <line x1="156" y1="101" x2="163" y2="96" stroke="#0f172a" strokeWidth="1.3" />
+
+          <text x="98" y="17" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0284c7">A</text>
+          <text x="155" y="17" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0284c7">B</text>
+          <text x="255" y="78" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0284c7">C</text>
+          <text x="176" y="139" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0284c7">D</text>
+          <text x="114" y="139" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0284c7">E</text>
+          <text x="15" y="78" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0284c7">F</text>
+        </svg>
+      );
+
+    case "t11-c4-b14-4-33-sol":
+      return (
+        <svg
+          viewBox="0 0 265 185"
+          className="w-full max-w-[255px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 4.33: Hình biểu diễn của hình chóp S.ABCD có đáy hình thang AB song song CD và CD = 3AB"
+        >
+          {/* S(116,22); Đáy hình thang CD = 3AB: D(24,138), C(240,138) [dài 216]; A(78,168), B(150,168) [dài 72 = 1/3 của 216] */}
+          {/* Cạnh đáy khuất DC nét đứt */}
+          <line x1="24" y1="138" x2="240" y2="138" stroke="#334155" strokeWidth="1.5" strokeDasharray="5 4" />
+          {/* Cạnh đáy thấy DA, AB, BC */}
+          <line x1="24" y1="138" x2="78" y2="168" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="78" y1="168" x2="150" y2="168" stroke="#dc2626" strokeWidth="2.1" />
+          <line x1="150" y1="168" x2="240" y2="138" stroke="#0f172a" strokeWidth="1.8" />
+          {/* Các cạnh bên */}
+          <line x1="116" y1="22" x2="24" y2="138" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="116" y1="22" x2="78" y2="168" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="116" y1="22" x2="150" y2="168" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="116" y1="22" x2="240" y2="138" stroke="#0f172a" strokeWidth="1.8" />
+
+          <circle cx="116" cy="22" r="2.8" fill="#004d95" />
+          <text x="112" y="15" fontSize="12" fontStyle="italic" fontWeight="800" fill="#004d95">S</text>
+          <text x="11" y="142" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">D</text>
+          <text x="245" y="142" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">C</text>
+          <text x="66" y="180" fontSize="12" fontStyle="italic" fontWeight="700" fill="#dc2626">A</text>
+          <text x="154" y="180" fontSize="12" fontStyle="italic" fontWeight="700" fill="#dc2626">B</text>
+          <text x="114" y="181" fontSize="10.5" fontWeight="700" fill="#dc2626" textAnchor="middle">2 cm</text>
+          <text x="168" y="132" fontSize="10.5" fontWeight="700" fill="#334155" textAnchor="middle">6 cm</text>
+        </svg>
+      );
+
+    case "t11-c4-b14-4-34-prompt":
+      return (
+        <svg
+          viewBox="0 0 220 205"
+          className="w-full max-w-[205px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 4.34: Chiếc thang dựa tường và bóng hai thanh chắn AB, CD song song dưới ánh nắng"
+        >
+          {/* Nền bóng mờ trên tường */}
+          <polygon points="104,24 144,24 176,184 128,184" fill="#e2e8f0" fillOpacity="0.65" />
+          {/* Hai thanh dọc của thang */}
+          <line x1="78" y1="22" x2="48" y2="188" stroke="#b45309" strokeWidth="4.2" strokeLinecap="round" />
+          <line x1="118" y1="22" x2="88" y2="188" stroke="#b45309" strokeWidth="4.2" strokeLinecap="round" />
+          {/* 6 bậc thang song song */}
+          {[0, 1, 2, 3, 4, 5].map((i) => {
+            const y = 44 + i * 25;
+            const dx = i * 4.5;
+            return (
+              <line
+                key={i}
+                x1={74 - dx}
+                y1={y}
+                x2={114 - dx}
+                y2={y + 10}
+                stroke="#d97706"
+                strokeWidth="3.2"
+                strokeLinecap="round"
+              />
+            );
+          })}
+
+          {/* Bóng AB và CD song song nhau trên tường */}
+          <line x1="112" y1="98" x2="152" y2="108" stroke="#dc2626" strokeWidth="2.3" />
+          <line x1="117" y1="132" x2="157" y2="142" stroke="#dc2626" strokeWidth="2.3" />
+          <circle cx="112" cy="98" r="2.8" fill="#0f172a" />
+          <circle cx="152" cy="108" r="2.8" fill="#0f172a" />
+          <circle cx="117" cy="132" r="2.8" fill="#0f172a" />
+          <circle cx="157" cy="142" r="2.8" fill="#0f172a" />
+
+          <text x="115" y="92" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#0284c7">A</text>
+          <text x="155" y="103" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#0284c7">B</text>
+          <text x="120" y="126" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#0284c7">C</text>
+          <text x="160" y="137" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#0284c7">D</text>
+        </svg>
+      );
+
     default:
       return null;
   }
