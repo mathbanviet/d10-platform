@@ -8966,6 +8966,125 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t11-c4-b10-theory":
+      return (
+        <svg
+          viewBox="0 0 260 185"
+          className="w-full max-w-[250px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình chóp tứ giác S.ABCD chuẩn hình học không gian"
+        >
+          {/* Đáy ABCD: A(42,126), B(84,166), C(172,166), D(224,116); Đỉnh S(120,24) */}
+          {/* Cạnh khuất AD nét đứt */}
+          <line x1="42" y1="126" x2="224" y2="116" stroke="#334155" strokeWidth="1.5" strokeDasharray="5 4" />
+          {/* Cạnh thấy đáy AB, BC, CD */}
+          <line x1="42" y1="126" x2="84" y2="166" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="84" y1="166" x2="172" y2="166" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="172" y1="166" x2="224" y2="116" stroke="#0f172a" strokeWidth="1.8" />
+          {/* Các cạnh bên SA, SB, SC, SD */}
+          <line x1="120" y1="24" x2="42" y2="126" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="120" y1="24" x2="84" y2="166" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="120" y1="24" x2="172" y2="166" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="120" y1="24" x2="224" y2="116" stroke="#0f172a" strokeWidth="1.8" />
+
+          {/* Các đỉnh */}
+          <circle cx="120" cy="24" r="2.8" fill="#004d95" />
+          <text x="116" y="16" fontSize="12.5" fontStyle="italic" fontWeight="800" fill="#004d95">S</text>
+          <text x="27" y="130" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">A</text>
+          <text x="73" y="180" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">B</text>
+          <text x="176" y="180" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">C</text>
+          <text x="229" y="118" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">D</text>
+        </svg>
+      );
+
+    case "t11-c4-b10-4-4-sol":
+      return (
+        <svg
+          viewBox="0 0 290 215"
+          className="w-full max-w-[280px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 4.4: Hình chóp S.ABCD, N là giao điểm AB và CD, giao tuyến MN của (ABM) và (SCD)"
+        >
+          {/* Đáy ABCD: A(34,122), B(84,154), C(164,154), D(204,116); N = AB ∩ CD = (146,194); S(112,24); M trên SC = (138,89) */}
+          <line x1="34" y1="122" x2="204" y2="116" stroke="#334155" strokeWidth="1.4" strokeDasharray="5 4" />
+          <line x1="34" y1="122" x2="84" y2="154" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="84" y1="154" x2="164" y2="154" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="164" y1="154" x2="204" y2="116" stroke="#0f172a" strokeWidth="1.8" />
+          {/* Kéo dài AB và CD cắt nhau tại N(146,194) */}
+          <line x1="84" y1="154" x2="146" y2="194" stroke="#0284c7" strokeWidth="1.6" />
+          <line x1="164" y1="154" x2="146" y2="194" stroke="#0284c7" strokeWidth="1.6" />
+
+          {/* Các cạnh bên */}
+          <line x1="112" y1="24" x2="34" y2="122" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="112" y1="24" x2="84" y2="154" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="112" y1="24" x2="164" y2="154" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="112" y1="24" x2="204" y2="116" stroke="#0f172a" strokeWidth="1.8" />
+
+          {/* Mặt phẳng (ABM): AM nét đứt, BM nét liền */}
+          <line x1="34" y1="122" x2="138" y2="89" stroke="#0284c7" strokeWidth="1.4" strokeDasharray="4 3" />
+          <line x1="84" y1="154" x2="138" y2="89" stroke="#0284c7" strokeWidth="1.6" />
+
+          {/* Giao tuyến MN nét liền màu đỏ */}
+          <line x1="138" y1="89" x2="146" y2="194" stroke="#dc2626" strokeWidth="2.3" />
+
+          <circle cx="138" cy="89" r="3.4" fill="#dc2626" />
+          <circle cx="146" cy="194" r="3.4" fill="#dc2626" />
+          <text x="108" y="17" fontSize="12" fontStyle="italic" fontWeight="800" fill="#0f172a">S</text>
+          <text x="20" y="126" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">A</text>
+          <text x="69" y="164" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">B</text>
+          <text x="171" y="164" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">C</text>
+          <text x="209" y="119" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">D</text>
+          <text x="145" y="87" fontSize="12" fontStyle="italic" fontWeight="800" fill="#dc2626">M</text>
+          <text x="152" y="204" fontSize="12" fontStyle="italic" fontWeight="800" fill="#dc2626">N</text>
+        </svg>
+      );
+
+    case "t11-c4-b10-4-6-sol":
+      return (
+        <svg
+          viewBox="0 0 290 210"
+          className="w-full max-w-[280px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa Bài 4.6: Tứ diện ABCD, giao điểm E của CD với (MNP) và giao tuyến ME của (ACD) với (MNP)"
+        >
+          {/* Tứ diện ABCD: A(110,22), B(36,128), C(124,180), D(204,124) */}
+          {/* M trung điểm AC = (117,101), N trung điểm BC = (80,154), P trên BD với BP = 2DP = (148,125.3) */}
+          {/* E = NP ∩ CD: NP qua (80,154) và (148,125.3), CD qua (124,180) và (204,124) => cắt ngoài D tại E(256,88) */}
+          <line x1="36" y1="128" x2="204" y2="124" stroke="#334155" strokeWidth="1.5" strokeDasharray="5 4" />
+          <line x1="36" y1="128" x2="124" y2="180" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="124" y1="180" x2="204" y2="124" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="110" y1="22" x2="36" y2="128" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="110" y1="22" x2="124" y2="180" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="110" y1="22" x2="204" y2="124" stroke="#0f172a" strokeWidth="1.8" />
+
+          {/* Kéo dài CD đến E(256,88) */}
+          <line x1="204" y1="124" x2="256" y2="88" stroke="#0284c7" strokeWidth="1.6" />
+          {/* Đường NP kéo dài cắt CD tại E */}
+          <line x1="80" y1="154" x2="148" y2="125.3" stroke="#0284c7" strokeWidth="1.5" strokeDasharray="4 3" />
+          <line x1="148" y1="125.3" x2="256" y2="88" stroke="#0284c7" strokeWidth="1.6" />
+          {/* Cạnh MN, MP của (MNP) */}
+          <line x1="117" y1="101" x2="80" y2="154" stroke="#0284c7" strokeWidth="1.7" />
+          <line x1="117" y1="101" x2="148" y2="125.3" stroke="#0284c7" strokeWidth="1.4" strokeDasharray="4 3" />
+
+          {/* Giao tuyến ME màu đỏ */}
+          <line x1="117" y1="101" x2="256" y2="88" stroke="#dc2626" strokeWidth="2.3" />
+
+          <circle cx="117" cy="101" r="3.4" fill="#dc2626" />
+          <circle cx="80" cy="154" r="3.2" fill="#0284c7" />
+          <circle cx="148" cy="125.3" r="3.2" fill="#0284c7" />
+          <circle cx="256" cy="88" r="3.6" fill="#dc2626" />
+
+          <text x="106" y="15" fontSize="12" fontStyle="italic" fontWeight="800" fill="#0f172a">A</text>
+          <text x="21" y="132" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">B</text>
+          <text x="120" y="196" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">C</text>
+          <text x="208" y="137" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">D</text>
+          <text x="102" y="99" fontSize="12" fontStyle="italic" fontWeight="800" fill="#dc2626">M</text>
+          <text x="65" y="166" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0284c7">N</text>
+          <text x="148" y="118" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0284c7">P</text>
+          <text x="262" y="91" fontSize="12" fontStyle="italic" fontWeight="800" fill="#dc2626">E</text>
+        </svg>
+      );
+
     default:
       return null;
   }

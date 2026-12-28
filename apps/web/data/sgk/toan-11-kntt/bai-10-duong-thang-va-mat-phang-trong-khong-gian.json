@@ -1,0 +1,171 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-10-duong-thang-va-mat-phang-trong-khong-gian",
+  "chapterId": "chuong-4",
+  "volume": 1,
+  "title": "Bài 10: Đường thẳng và mặt phẳng trong không gian",
+  "seoTitle": "Giải Toán 11 Bài 10: Đường thẳng và mặt phẳng trong không gian (Kết nối tri thức)",
+  "summary": "Tổng hợp Lý thuyết trọng tâm về 4 tính chất thừa nhận, 3 cách xác định mặt phẳng, hình chóp – hình tứ diện, cách tìm giao tuyến và giao điểm kèm lời giải chi tiết 100% bài tập 4.1 đến 4.8 trang 77 SGK Toán 11 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-28",
+  "theory": {
+    "slug": "ly-thuyet-bai-10-duong-thang-va-mat-phang-trong-khong-gian",
+    "title": "Lý thuyết Bài 10: Đường thẳng và mặt phẳng trong không gian (Toán 11 KNTT)",
+    "summary": "Các tính chất thừa nhận của hình học không gian, ba cách xác định một mặt phẳng, hình chóp – hình tứ diện và phương pháp tìm giao tuyến của hai mặt phẳng, giao điểm của đường thẳng và mặt phẳng.",
+    "blocks": [
+      {
+        "heading": "1. Các tính chất thừa nhận & Cách xác định mặt phẳng",
+        "boxTitle": "Tính chất cơ bản và 3 cách xác định mặt phẳng",
+        "boxContent": [
+          "• Qua hai điểm phân biệt có duy nhất một đường thẳng; qua **ba điểm không thẳng hàng** có duy nhất một mặt phẳng.",
+          "• Nếu một đường thẳng có hai điểm phân biệt thuộc một mặt phẳng thì mọi điểm của đường thẳng đều thuộc mặt phẳng đó.",
+          "• Nếu hai mặt phẳng phân biệt có một điểm chung thì chúng có một đường thẳng chung duy nhất (**giao tuyến**) chứa tất cả các điểm chung.",
+          "• **Ba cách xác định mặt phẳng**: (1) Qua ba điểm không thẳng hàng; (2) Qua một đường thẳng và một điểm không thuộc đường thẳng đó; (3) Qua hai đường thẳng cắt nhau."
+        ]
+      },
+      {
+        "heading": "2. Hình chóp và Hình tứ diện",
+        "boxTitle": "Khái niệm hình chóp & tứ diện",
+        "boxContent": [
+          "• **Hình chóp $S.A_1A_2\\dots A_n$**: gồm mặt đáy là đa giác lồi $A_1A_2\\dots A_n$ và $n$ mặt bên là các tam giác chung đỉnh $S$.",
+          "• **Hình tứ diện $ABCD$**: là hình chóp tam giác gồm $4$ đỉnh không đồng phẳng, $6$ cạnh và $4$ mặt là các tam giác (mặt nào cũng có thể coi là mặt đáy)."
+        ],
+        "diagramId": "t11-c4-b10-theory",
+        "diagramCaption": "Hình chóp S.ABCD",
+        "note": "Để tìm giao điểm của đường thẳng $d$ và mặt phẳng $(P)$, ta chọn mặt phẳng phụ $(Q)$ chứa $d$, tìm giao tuyến $\\Delta = (P) \\cap (Q)$, khi đó giao điểm cần tìm là $I = d \\cap \\Delta$."
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-4-1-trang-77-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.1",
+      "sectionTitle": "Bài tập",
+      "page": "77",
+      "excerpt": "Xét tính đúng, sai của 4 mệnh đề về quan hệ thuộc và nằm trong giữa đường thẳng và mặt phẳng.",
+      "prompt": "Trong không gian, cho hai đường thẳng $a, b$ và mặt phẳng $(P)$. Những mệnh đề nào sau đây là đúng?\na) Nếu $a$ chứa một điểm nằm trong $(P)$ thì $a$ nằm trong $(P)$.\nb) Nếu $a$ chứa hai điểm phân biệt thuộc $(P)$ thì $a$ nằm trong $(P)$.\nc) Nếu $a$ và $b$ cùng nằm trong $(P)$ thì giao điểm (nếu có) của $a$ và $b$ cũng nằm trong $(P)$.\nd) Nếu $a$ nằm trong $(P)$ và $a$ cắt $b$ thì $b$ nằm trong $(P)$.",
+      "solution": [
+        "• **a) Sai.** Đường thẳng $a$ có thể cắt mặt phẳng $(P)$ tại duy nhất một điểm đó chứ không nhất thiết nằm trong $(P)$.",
+        "• **b) Đúng.** Đây là tính chất thừa nhận của hình học không gian.",
+        "• **c) Đúng.** Giao điểm $I$ của $a$ và $b$ thuộc đường thẳng $a$, mà $a \\subset (P)$ nên $I \\in (P)$.",
+        "• **d) Sai.** Đường thẳng $b$ có thể cắt mặt phẳng $(P)$ tại đúng giao điểm với $a$ mà không nằm trong $(P)$.",
+        "Vậy các mệnh đề đúng là **b)** và **c)**."
+      ]
+    },
+    {
+      "slug": "bai-4-2-trang-77-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.2",
+      "sectionTitle": "Bài tập",
+      "page": "77",
+      "excerpt": "Cho chóp S.ABC với D thuộc SA, E thuộc SB. Xét vị trí DE với (SAB) và chứng minh giao điểm F của DE, AB là điểm chung của (SAB) và (CDE).",
+      "prompt": "Cho tam giác $ABC$ và điểm $S$ không thuộc mặt phẳng $(ABC)$. Lấy $D, E$ là các điểm lần lượt thuộc các cạnh $SA, SB$ và $D, E$ khác $S$.\na) Đường thẳng $DE$ có nằm trong mặt phẳng $(SAB)$ không?\nb) Giả sử $DE$ cắt $AB$ tại $F$. Chứng minh rằng $F$ là điểm chung của hai mặt phẳng $(SAB)$ và $(CDE)$.",
+      "solution": [
+        "**a)** Vì $D \\in SA \\subset (SAB)$ và $E \\in SB \\subset (SAB)$ ($D \\ne E$) nên đường thẳng $DE$ có hai điểm phân biệt thuộc mặt phẳng $(SAB)$.",
+        "Do đó đường thẳng $DE$ nằm trong mặt phẳng $(SAB)$ ($DE \\subset (SAB)$).",
+        "**b)** Vì $F = DE \\cap AB$, ta có:",
+        "• $F \\in AB$ mà $AB \\subset (SAB) \\Rightarrow F \\in (SAB)$;",
+        "• $F \\in DE$ mà $DE \\subset (CDE) \\Rightarrow F \\in (CDE)$.",
+        "Vậy $F$ là điểm chung của hai mặt phẳng $(SAB)$ và $(CDE)$ (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-4-3-trang-77-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.3",
+      "sectionTitle": "Bài tập",
+      "page": "77",
+      "excerpt": "Chứng minh đường thẳng c cắt hai đường thẳng a, b nằm trong (P) tại hai điểm phân biệt thì c nằm trong (P).",
+      "prompt": "Cho mặt phẳng $(P)$ và hai đường thẳng $a, b$ nằm trong $(P)$. Một đường thẳng $c$ cắt hai đường thẳng $a$ và $b$ tại hai điểm phân biệt. Chứng minh rằng đường thẳng $c$ nằm trong mặt phẳng $(P)$.",
+      "solution": [
+        "Gọi $A = c \\cap a$ và $B = c \\cap b$ (theo giả thiết $A \\ne B$).",
+        "• Vì $A \\in a$ và $a \\subset (P)$ nên $A \\in (P)$.",
+        "• Vì $B \\in b$ và $b \\subset (P)$ nên $B \\in (P)$.",
+        "Đường thẳng $c$ đi qua hai điểm phân biệt $A$ và $B$ cùng thuộc mặt phẳng $(P)$, suy ra đường thẳng $c$ nằm trong mặt phẳng $(P)$ (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-4-4-trang-77-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.4",
+      "sectionTitle": "Bài tập",
+      "page": "77",
+      "excerpt": "Hình chóp S.ABCD, M thuộc SC, N là giao điểm AB và CD. Chứng minh MN là giao tuyến của (ABM) và (SCD).",
+      "prompt": "Cho hình chóp tứ giác $S.ABCD$ và $M$ là một điểm thuộc cạnh $SC$ ($M$ khác $S, C$). Giả sử hai đường thẳng $AB$ và $CD$ cắt nhau tại $N$. Chứng minh rằng đường thẳng $MN$ là giao tuyến của hai mặt phẳng $(ABM)$ và $(SCD)$.",
+      "solutionDiagramId": "t11-c4-b10-4-4-sol",
+      "solution": [
+        "Ta tìm hai điểm chung phân biệt của hai mặt phẳng $(ABM)$ và $(SCD)$:",
+        "• Điểm $M$: $M \\in (ABM)$ và $M \\in SC \\subset (SCD) \\Rightarrow M \\in (ABM) \\cap (SCD)$.",
+        "• Điểm $N$: vì $N = AB \\cap CD$ nên $N \\in AB \\subset (ABM)$ và $N \\in CD \\subset (SCD) \\Rightarrow N \\in (ABM) \\cap (SCD)$.",
+        "Vì $M$ thuộc cạnh $SC$ ($M \\ne C$) nên $M \\notin (ABCD)$, trong khi $N \\in (ABCD)$, suy ra $M$ và $N$ phân biệt.",
+        "Vậy đường thẳng $MN$ là giao tuyến của hai mặt phẳng $(ABM)$ và $(SCD)$ (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-4-5-trang-77-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.5",
+      "sectionTitle": "Bài tập",
+      "page": "77",
+      "excerpt": "Hình chóp S.ABCD, E thuộc SA, đường thẳng d trong (ABCD) cắt CB, CD tại M, N và tia AB, AD tại P, Q. Tìm giao điểm với SB, SD và giao tuyến với các mặt.",
+      "prompt": "Cho hình chóp tứ giác $S.ABCD$ và lấy một điểm $E$ thuộc cạnh $SA$ của hình chóp ($E$ khác $S, A$). Trong mặt phẳng $(ABCD)$ vẽ một đường thẳng $d$ cắt các cạnh $CB, CD$ lần lượt tại $M, N$ và cắt các tia $AB, AD$ lần lượt tại $P, Q$.\na) Xác định giao điểm của $\\text{mp}(E, d)$ với các cạnh $SB, SD$ của hình chóp.\nb) Xác định giao tuyến của $\\text{mp}(E, d)$ với các mặt của hình chóp.",
+      "solution": [
+        "**a)** Xác định giao điểm của $\\text{mp}(E, d)$ với $SB$ và $SD$:",
+        "• Trong mặt phẳng $(SAB)$, vì $E$ nằm trên cạnh $SA$ và $P$ nằm trên tia $AB$ (ngoài đoạn $AB$ về phía $B$) nên đoạn thẳng $EP$ cắt cạnh $SB$ tại một điểm $I$. Do $I \\in EP \\subset \\text{mp}(E, d)$ và $I \\in SB$ nên $I = SB \\cap \\text{mp}(E, d)$.",
+        "• Tương tự, trong mặt phẳng $(SAD)$, đoạn thẳng $EQ$ cắt cạnh $SD$ tại một điểm $J$. Do $J \\in EQ \\subset \\text{mp}(E, d)$ và $J \\in SD$ nên $J = SD \\cap \\text{mp}(E, d)$.",
+        "**b)** Giao tuyến của $\\text{mp}(E, d)$ với $5$ mặt của hình chóp $S.ABCD$ lần lượt là:",
+        "• Với mặt đáy $(ABCD)$: đường thẳng $MN$ (chính là đường thẳng $d$);",
+        "• Với mặt bên $(SAB)$: đường thẳng $EI$;",
+        "• Với mặt bên $(SAD)$: đường thẳng $EJ$;",
+        "• Với mặt bên $(SBC)$: đường thẳng $IM$ (vì $I \\in SB$ và $M \\in BC$);",
+        "• Với mặt bên $(SCD)$: đường thẳng $JN$ (vì $J \\in SD$ và $N \\in CD$)."
+      ]
+    },
+    {
+      "slug": "bai-4-6-trang-77-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.6",
+      "sectionTitle": "Bài tập",
+      "page": "77",
+      "excerpt": "Tứ diện ABCD với M, N trung điểm AC, BC và BP = 2DP. Tìm giao điểm của CD với (MNP) và giao tuyến của (ACD) với (MNP).",
+      "prompt": "Cho hình tứ diện $ABCD$. Trên các cạnh $AC, BC, BD$ lần lượt lấy các điểm $M, N, P$ sao cho $AM = CM$, $BN = CN$, $BP = 2DP$.\na) Xác định giao điểm của đường thẳng $CD$ và mặt phẳng $(MNP)$.\nb) Xác định giao tuyến của hai mặt phẳng $(ACD)$ và $(MNP)$.",
+      "solutionDiagramId": "t11-c4-b10-4-6-sol",
+      "solution": [
+        "**a)** Trong mặt phẳng $(BCD)$, ta có $\\dfrac{BN}{BC} = \\dfrac{1}{2}$ còn $\\dfrac{BP}{BD} = \\dfrac{2}{3}$.",
+        "Vì $\\dfrac{BN}{BC} \\ne \\dfrac{BP}{BD}$ nên đường thẳng $NP$ không song song với $CD$, suy ra $NP$ cắt $CD$ tại một điểm $E$ (nằm ngoài đoạn $CD$ về phía $D$).",
+        "Ta có $E \\in CD$ và $E \\in NP \\subset (MNP)$, vậy $E$ là giao điểm của đường thẳng $CD$ và mặt phẳng $(MNP)$.",
+        "**b)** Xét hai mặt phẳng $(ACD)$ và $(MNP)$:",
+        "• $M \\in AC \\subset (ACD)$ và $M \\in (MNP) \\Rightarrow M$ là điểm chung thứ nhất.",
+        "• $E \\in CD \\subset (ACD)$ và $E \\in NP \\subset (MNP) \\Rightarrow E$ là điểm chung thứ hai.",
+        "Vậy giao tuyến của hai mặt phẳng $(ACD)$ và $(MNP)$ là đường thẳng $ME$."
+      ]
+    },
+    {
+      "slug": "bai-4-7-trang-77-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.7",
+      "sectionTitle": "Bài tập",
+      "page": "77",
+      "excerpt": "Giải thích vì sao nhân viên phục vụ phải bưng khay bằng ít nhất 3 ngón tay.",
+      "prompt": "Tại các nhà hàng, khách sạn, nhân viên phục vụ bàn thường xuyên phải bưng bê nhiều khay, đĩa đồ ăn khác nhau. Một trong những nguyên tắc nhân viên cần nhớ là khay phải được bưng bằng ít nhất $3$ ngón tay. Hãy giải thích tại sao.",
+      "solution": [
+        "Theo tính chất thừa nhận của hình học không gian: **qua ba điểm không thẳng hàng xác định duy nhất một mặt phẳng**.",
+        "Khi bưng khay bằng ít nhất $3$ ngón tay (đặt ở vị trí không thẳng hàng), ba đầu ngón tay tạo thành $3$ điểm không thẳng hàng giúp cố định chắc chắn mặt đáy khay trên một mặt phẳng duy nhất, nhờ đó khay giữ được thăng bằng và không bị nghiêng đổ."
+      ]
+    },
+    {
+      "slug": "bai-4-8-trang-77-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.8",
+      "sectionTitle": "Bài tập",
+      "page": "77",
+      "excerpt": "Giải thích vì sao khi sử dụng bàn cắt giấy thì các đường cắt luôn là đường thẳng.",
+      "prompt": "Bàn cắt giấy là một dụng cụ được sử dụng thường xuyên ở các cửa hàng photo-copy. Bàn cắt giấy gồm hai phần chính: phần bàn hình chữ nhật có chia kích thước giấy và phần dao cắt có một đầu được cố định vào bàn. Hãy giải thích tại sao khi sử dụng bàn cắt giấy thì các đường cắt luôn là đường thẳng.",
+      "solution": [
+        "Khi đặt tờ giấy phẳng trên mặt bàn cắt giấy, tờ giấy nằm trên một mặt phẳng $(P)$.",
+        "Khi hạ tay cầm dao cắt (có một đầu cố định ở bản lề), lưỡi dao quét tạo nên một mặt phẳng $(Q)$ cắt mặt phẳng $(P)$.",
+        "Theo tính chất thừa nhận, giao tuyến của hai mặt phẳng phân biệt cắt nhau luôn là một **đường thẳng**. Vì vậy, vết cắt tạo trên tờ giấy luôn là một đường thẳng."
+      ]
+    }
+  ]
+}
