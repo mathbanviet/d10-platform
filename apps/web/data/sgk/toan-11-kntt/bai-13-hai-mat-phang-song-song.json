@@ -1,0 +1,168 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-13-hai-mat-phang-song-song",
+  "chapterId": "chuong-4",
+  "volume": 1,
+  "title": "Bài 13: Hai mặt phẳng song song",
+  "seoTitle": "Giải Toán 11 Bài 13: Hai mặt phẳng song song (Kết nối tri thức)",
+  "summary": "Tổng hợp Lý thuyết trọng tâm về hai mặt phẳng song song, định lí Thalès trong không gian, hình lăng trụ và hình hộp kèm lời giải chi tiết 100% bài tập 4.21 đến 4.28 trang 93–94 SGK Toán 11 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-28",
+  "theory": {
+    "slug": "ly-thuyet-bai-13-hai-mat-phang-song-song",
+    "title": "Lý thuyết Bài 13: Hai mặt phẳng song song (Toán 11 KNTT)",
+    "summary": "Điều kiện để hai mặt phẳng song song, tính chất giao tuyến song song, định lí Thalès trong không gian, hình lăng trụ và hình hộp.",
+    "blocks": [
+      {
+        "heading": "1. Hai mặt phẳng song song & Điều kiện song song",
+        "boxTitle": "Định nghĩa & Dấu hiệu nhận biết",
+        "boxContent": [
+          "Hai mặt phẳng $(P)$ và $(Q)$ gọi là **song song** nếu chúng không có điểm chung, kí hiệu $(P) \\parallel (Q)$.",
+          "**Định lí (Điều kiện nhận biết)**: Nếu mặt phẳng $(P)$ chứa hai đường thẳng cắt nhau $a, b$ và $a, b$ cùng song song với mặt phẳng $(Q)$ thì $(P) \\parallel (Q)$.",
+          "**Tính chất giao tuyến**: Cho hai mặt phẳng song song $(P)$ và $(Q)$. Nếu mặt phẳng $(R)$ cắt $(P)$ thì cũng cắt $(Q)$ và hai giao tuyến của chúng **song song với nhau**."
+        ],
+        "diagramId": "t11-c4-b13-theory",
+        "diagramCaption": "Hai mặt phẳng song song"
+      },
+      {
+        "heading": "2. Định lí Thalès, Hình lăng trụ và Hình hộp",
+        "boxTitle": "Thalès trong không gian & Lăng trụ – Hình hộp",
+        "boxContent": [
+          "• **Định lí Thalès**: Ba mặt phẳng đôi một song song chắn trên hai cát tuyến bất kì những đoạn thẳng tương ứng tỉ lệ: $\\dfrac{AB}{A'B'} = \\dfrac{BC}{B'C'} = \\dfrac{AC}{A'C'}$.",
+          "• **Hình lăng trụ**: có hai đáy là hai đa giác bằng nhau nằm trên hai mặt phẳng song song và các mặt bên là các hình bình hành.",
+          "• **Hình hộp**: là hình lăng trụ có đáy là hình bình hành. Bốn đường chéo của hình hộp đồng quy tại trung điểm của mỗi đường; các mặt đối diện song song và bằng nhau."
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-4-21-trang-93-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.21",
+      "sectionTitle": "Bài tập",
+      "page": "93",
+      "excerpt": "Xét tính đúng, sai của 4 mệnh đề về ba mặt phẳng phân biệt (P), (Q), (R).",
+      "prompt": "Trong không gian cho ba mặt phẳng phân biệt $(P), (Q), (R)$. Những mệnh đề nào sau đây là đúng?\na) Nếu $(P)$ chứa một đường thẳng song song với $(Q)$ thì $(P)$ song song với $(Q)$.\nb) Nếu $(P)$ chứa hai đường thẳng song song với $(Q)$ thì $(P)$ song song với $(Q)$.\nc) Nếu $(P)$ và $(Q)$ song song với $(R)$ thì $(P)$ song song với $(Q)$.\nd) Nếu $(P)$ và $(Q)$ cắt $(R)$ thì $(P)$ và $(Q)$ song song với nhau.",
+      "solution": [
+        "• **a) Sai.** $(P)$ và $(Q)$ vẫn có thể cắt nhau theo một giao tuyến song song với đường thẳng đó.",
+        "• **b) Sai.** Thiếu điều kiện hai đường thẳng trong $(P)$ phải **cắt nhau** (nếu chúng song song với nhau thì $(P)$ và $(Q)$ vẫn có thể cắt nhau).",
+        "• **c) Đúng.** Hai mặt phẳng phân biệt cùng song song với mặt phẳng thứ ba thì song song với nhau.",
+        "• **d) Sai.** $(P)$ và $(Q)$ có thể cắt nhau.",
+        "Vậy chỉ có mệnh đề **c)** là đúng."
+      ]
+    },
+    {
+      "slug": "bai-4-22-trang-94-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.22",
+      "sectionTitle": "Bài tập",
+      "page": "94",
+      "excerpt": "Lăng trụ tam giác ABC.A'B'C', M, N, P trung điểm AA', BB', CC'. Chứng minh (MNP) // (ABC).",
+      "prompt": "Cho hình lăng trụ tam giác $ABC.A'B'C'$. Gọi $M, N, P$ lần lượt là trung điểm của các cạnh $AA', BB', CC'$. Chứng minh rằng mặt phẳng $(MNP)$ song song với mặt phẳng $(ABC)$.",
+      "solution": [
+        "• Do $ABB'A'$ là hình bình hành nên $AA' \\parallel BB'$ và $AA' = BB'$. Suy ra $AM \\parallel BN$ và $AM = BN$ (cùng bằng nửa cạnh bên), do đó $ABNM$ là hình bình hành $\\Rightarrow MN \\parallel AB$.",
+        "Vì $AB \\subset (ABC)$ và $MN \\not\\subset (ABC)$ nên $MN \\parallel (ABC)$.",
+        "• Tương tự, $ACPM$ là hình bình hành $\\Rightarrow MP \\parallel AC \\Rightarrow MP \\parallel (ABC)$.",
+        "Trong mặt phẳng $(MNP)$ có hai đường thẳng cắt nhau $MN$ và $MP$ cùng song song với mặt phẳng $(ABC)$, suy ra $(MNP) \\parallel (ABC)$ (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-4-23-trang-94-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.23",
+      "sectionTitle": "Bài tập",
+      "page": "94",
+      "excerpt": "Hình thang ABCD đáy AB // CD, qua A, D vẽ m // n ngoài (ABCD). Chứng minh mp(B, m) // mp(C, n).",
+      "prompt": "Cho hình thang $ABCD$ có hai đáy $AB$ và $CD$. Qua các điểm $A, D$ lần lượt vẽ các đường thẳng $m, n$ song song với nhau và không nằm trong mặt phẳng $(ABCD)$. Chứng minh rằng $\\text{mp}(B, m)$ và $\\text{mp}(C, n)$ song song với nhau.",
+      "solution": [
+        "• Ta có $A \\in m$ và $B \\in \\text{mp}(B, m)$ nên $AB \\subset \\text{mp}(B, m)$; tương tự $D \\in n$ và $C \\in \\text{mp}(C, n)$ nên $CD \\subset \\text{mp}(C, n)$.",
+        "• Vì $AB \\parallel CD$, $CD \\subset \\text{mp}(C, n)$ và $AB \\not\\subset \\text{mp}(C, n)$ (do $n \\not\\subset (ABCD)$ nên $\\text{mp}(C, n)$ không chứa $(ABCD)$), suy ra $AB \\parallel \\text{mp}(C, n)$.",
+        "• Lại có $m \\parallel n$, $n \\subset \\text{mp}(C, n)$ và $m \\not\\subset \\text{mp}(C, n)$ nên $m \\parallel \\text{mp}(C, n)$.",
+        "Trong $\\text{mp}(B, m)$ có hai đường thẳng cắt nhau tại $A$ là $AB$ và $m$ cùng song song với $\\text{mp}(C, n)$, suy ra $\\text{mp}(B, m) \\parallel \\text{mp}(C, n)$ (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-4-24-trang-94-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.24",
+      "sectionTitle": "Bài tập",
+      "page": "94",
+      "excerpt": "Tứ diện SABC, A1, A2 chia đều SA, hai mặt phẳng song song (ABC) qua A1, A2 cắt SB, SC tại B1, C1 và B2, C2. Chứng minh các đoạn bằng nhau.",
+      "prompt": "Cho hình tứ diện $SABC$. Trên cạnh $SA$ lấy các điểm $A_1, A_2$ sao cho $AA_1 = A_1A_2 = A_2S$. Gọi $(P)$ và $(Q)$ là hai mặt phẳng song song với mặt phẳng $(ABC)$ và lần lượt đi qua $A_1, A_2$. Mặt phẳng $(P)$ cắt các cạnh $SB, SC$ lần lượt tại $B_1, C_1$. Mặt phẳng $(Q)$ cắt các cạnh $SB, SC$ lần lượt tại $B_2, C_2$. Chứng minh $BB_1 = B_1B_2 = B_2S$ và $CC_1 = C_1C_2 = C_2S$.",
+      "solution": [
+        "• Ba mặt phẳng $(ABC), (P), (Q)$ đôi một song song và lần lượt bị các cát tuyến $SA, SB, SC$ cắt tại $(A, A_1, A_2)$, $(B, B_1, B_2)$ và $(C, C_1, C_2)$.",
+        "Áp dụng định lí Thalès trong không gian, ta có $\\dfrac{AA_1}{BB_1} = \\dfrac{A_1A_2}{B_1B_2}$ và $\\dfrac{AA_1}{CC_1} = \\dfrac{A_1A_2}{C_1C_2}$.",
+        "Vì $AA_1 = A_1A_2$ nên suy ra $BB_1 = B_1B_2$ và $CC_1 = C_1C_2$.",
+        "• Mặt khác, mặt phẳng $(SAB)$ cắt hai mặt phẳng song song $(P)$ và $(Q)$ theo hai giao tuyến song song $A_1B_1 \\parallel A_2B_2$. Trong $\\triangle SA_1B_1$ có $A_2$ là trung điểm $SA_1$ và $A_2B_2 \\parallel A_1B_1$ nên $B_2$ là trung điểm $SB_1 \\Rightarrow B_1B_2 = B_2S$.",
+        "• Tương tự trong $\\triangle SA_1C_1$: $C_1C_2 = C_2S$.",
+        "Vậy $BB_1 = B_1B_2 = B_2S$ và $CC_1 = C_1C_2 = C_2S$ (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-4-25-trang-94-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.25",
+      "sectionTitle": "Bài tập",
+      "page": "94",
+      "excerpt": "Lăng trụ tứ giác ABCD.A'B'C'D' bị cắt bởi mặt phẳng song song đáy (A'B'C'D') tại A'', B'', C'', D''. Nhận dạng hình ABCD.A''B''C''D''.",
+      "prompt": "Cho hình lăng trụ tứ giác $ABCD.A'B'C'D'$. Một mặt phẳng song song với mặt phẳng $(A'B'C'D')$ cắt các cạnh bên của hình lăng trụ lần lượt tại $A'', B'', C'', D''$. Hỏi hình tạo bởi các điểm $A, B, C, D, A'', B'', C'', D''$ là hình gì?",
+      "solution": [
+        "Ta có $(A''B''C''D'') \\parallel (A'B'C'D')$ và $(ABCD) \\parallel (A'B'C'D')$ nên $(A''B''C''D'') \\parallel (ABCD)$.",
+        "Các mặt bên của lăng trụ lần lượt cắt hai mặt phẳng song song $(ABCD)$ và $(A''B''C''D'')$ theo các cặp giao tuyến song song: $AB \\parallel A''B''$, $BC \\parallel B''C''$, $CD \\parallel C''D''$, $DA \\parallel D''A''$.",
+        "Mặt khác, các cạnh $AA'', BB'', CC'', DD''$ nằm trên các cạnh bên của lăng trụ nên đôi một song song. Do đó các mặt bên $ABB''A''$, $BCC''B''$, $CDD''C''$, $DAA''D''$ đều là hình bình hành.",
+        "Vậy hình tạo bởi các điểm $A, B, C, D, A'', B'', C'', D''$ là **hình lăng trụ tứ giác $ABCD.A''B''C''D''$**."
+      ]
+    },
+    {
+      "slug": "bai-4-26-trang-94-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.26",
+      "sectionTitle": "Bài tập",
+      "page": "94",
+      "excerpt": "Lăng trụ tam giác ABC.A'B'C' có G, G' là trọng tâm hai đáy. Chứng minh AGG'A' là hình bình hành và AGC.A'G'C' là hình lăng trụ.",
+      "prompt": "Cho hình lăng trụ tam giác $ABC.A'B'C'$. Gọi $G$ và $G'$ lần lượt là trọng tâm của hai tam giác $ABC$ và $A'B'C'$.\na) Chứng minh rằng tứ giác $AGG'A'$ là hình bình hành.\nb) Chứng minh rằng $AGC.A'G'C'$ là hình lăng trụ.",
+      "solution": [
+        "**a)** Gọi $M, M'$ lần lượt là trung điểm của $BC$ và $B'C'$.",
+        "Vì $BCC'B'$ là hình bình hành nên $BM \\parallel B'M'$ và $BM = B'M' \\Rightarrow BMM'B'$ là hình bình hành $\\Rightarrow MM' \\parallel BB' \\parallel AA'$ và $MM' = BB' = AA'$.",
+        "Suy ra $AMM'A'$ là hình bình hành $\\Rightarrow AM \\parallel A'M'$ và $AM = A'M'$.",
+        "Do $G, G'$ là trọng tâm của $\\triangle ABC, \\triangle A'B'C'$ nên $AG = \\dfrac{2}{3}AM$, $A'G' = \\dfrac{2}{3}A'M'$ và $AG \\parallel A'G'$, $AG = A'G'$.",
+        "Vậy tứ giác $AGG'A'$ là **hình bình hành** (đpcm).",
+        "**b)** Từ câu a ta có $GG' \\parallel AA'$ và $GG' = AA'$. Mà $CC' \\parallel AA'$ và $CC' = AA'$ nên $GG' \\parallel CC'$ và $GG' = CC' \\Rightarrow CGG'C'$ là hình bình hành.",
+        "Hình $AGC.A'G'C'$ có hai đáy $\\triangle AGC$ và $\\triangle A'G'C'$ nằm trên hai mặt phẳng song song $(ABC) \\parallel (A'B'C')$ và ba mặt bên $AGG'A'$, $CGG'C'$, $ACC'A'$ đều là hình bình hành.",
+        "Vậy $AGC.A'G'C'$ là **hình lăng trụ** (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-4-27-trang-94-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.27",
+      "sectionTitle": "Bài tập",
+      "page": "94",
+      "excerpt": "Hình hộp ABCD.A'B'C'D' bị cắt bởi mặt phẳng song song mặt bên (ABB'A') (Hình 4.54). Chứng minh ABNM.A'B'N'M' là hình hộp.",
+      "prompt": "Cho hình hộp $ABCD.A'B'C'D'$. Một mặt phẳng song song với mặt bên $(ABB'A')$ của hình hộp và cắt các cạnh $AD, BC, A'D', B'C'$ lần lượt tại $M, N, M', N'$ (Hình 4.54). Chứng minh rằng $ABNM.A'B'N'M'$ là hình hộp.",
+      "diagramId": "t11-c4-b13-4-27-prompt",
+      "diagramCaption": "Hình 4.54",
+      "solution": [
+        "• Hai mặt phẳng $(ABCD)$ và $(A'B'C'D')$ song song với nhau.",
+        "• Vì $(MNN'M') \\parallel (ABB'A')$ và $(ABCD)$ cắt hai mặt phẳng này theo hai giao tuyến $MN, AB$ nên $MN \\parallel AB$. Lại có $AM \\parallel BN$ (vì $AD \\parallel BC$) $\\Rightarrow ABNM$ là **hình bình hành**.",
+        "• Tương tự, $A'B'N'M'$ cũng là hình bình hành.",
+        "• Xét các mặt bên: $ABB'A'$ là hình bình hành (mặt bên của hình hộp ban đầu); $(ADD'A')$ cắt hai mặt phẳng song song $(ABB'A')$ và $(MNN'M')$ theo hai giao tuyến $AA' \\parallel MM'$, kết hợp $AM \\parallel A'M'$ suy ra $AMM'A'$ là hình bình hành. Tương tự $BNN'B'$ và $MNN'M'$ đều là hình bình hành.",
+        "Vậy $ABNM.A'B'N'M'$ là hình lăng trụ có đáy là hình bình hành, tức là **hình hộp** (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-4-28-trang-94-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.28",
+      "sectionTitle": "Bài tập",
+      "page": "94",
+      "excerpt": "Giải thích vì sao phần mép của mỗi bậc cầu thang xương cá nằm trên tường song song với nhau.",
+      "prompt": "Cầu thang xương cá là dạng cầu thang có những bậc cầu thang với khoảng mở lớn, tạo sự nhẹ nhàng và thoáng đãng cho không gian sống. Giải thích vì sao phần mép của mỗi bậc thang nằm trên tường song song với nhau.",
+      "solution": [
+        "Mặt trên của các bậc cầu thang đều nằm ngang nên các mặt phẳng chứa từng bậc cầu thang **đôi một song song với nhau**.",
+        "Phần mép của mỗi bậc thang áp sát tường chính là **giao tuyến** của mặt phẳng chứa bậc thang đó với mặt phẳng bức tường.",
+        "Theo tính chất của hai mặt phẳng song song (nếu mặt phẳng thứ ba cắt hai mặt phẳng song song thì hai giao tuyến song song với nhau), phần mép của tất cả các bậc thang nằm trên tường đều **song song với nhau**."
+      ]
+    }
+  ]
+}

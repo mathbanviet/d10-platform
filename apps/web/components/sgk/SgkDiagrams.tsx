@@ -9252,6 +9252,77 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t11-c4-b13-theory":
+      return (
+        <svg
+          viewBox="0 0 260 175"
+          className="w-full max-w-[250px] h-auto mx-auto"
+          role="img"
+          aria-label="Minh họa hai mặt phẳng song song (P) và (Q) qua hai đường thẳng cắt nhau a, b"
+        >
+          {/* Mặt phẳng (Q) phía dưới */}
+          <polygon points="18,158 68,108 242,108 192,158" fill="#e0f2fe" fillOpacity="0.65" stroke="#0284c7" strokeWidth="1.7" />
+          {/* Mặt phẳng (P) phía trên */}
+          <polygon points="18,86 68,36 242,36 192,86" fill="#fef3c7" fillOpacity="0.65" stroke="#d97706" strokeWidth="1.7" />
+          {/* Hai đường thẳng cắt nhau a, b nằm trong (P) */}
+          <line x1="68" y1="74" x2="196" y2="52" stroke="#dc2626" strokeWidth="2" />
+          <line x1="88" y1="46" x2="176" y2="78" stroke="#004d95" strokeWidth="2" />
+          <circle cx="132" cy="63" r="3" fill="#0f172a" />
+
+          <text x="32" y="78" fontSize="11.5" fontWeight="700" fill="#b45309">(P)</text>
+          <text x="32" y="150" fontSize="11.5" fontWeight="700" fill="#0284c7">(Q)</text>
+          <text x="200" y="55" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#dc2626">a</text>
+          <text x="180" y="81" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#004d95">b</text>
+        </svg>
+      );
+
+    case "t11-c4-b13-4-27-prompt":
+      return (
+        <svg
+          viewBox="0 0 260 198"
+          className="w-full max-w-[250px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 4.54: Hình hộp ABCD.A'B'C'D' bị cắt bởi mặt phẳng song song với (ABB'A') tạo hình hộp ABNM.A'B'N'M'"
+        >
+          {/* Đáy trên ABCD: A(42,52), B(94,26), C(222,26), D(170,52) */}
+          {/* Đáy dưới A'B'C'D': A'(18,166), B'(70,140), C'(198,140), D'(146,166) */}
+          {/* M trên AD (t=0.62): (121.4,52), N trên BC: (173.4,26), M' trên A'D': (97.4,166), N' trên B'C': (149.4,140) */}
+          <polygon points="121.4,52 173.4,26 149.4,140 97.4,166" fill="#bae6fd" fillOpacity="0.65" />
+
+          {/* Các cạnh khuất (nét đứt) */}
+          <line x1="94" y1="26" x2="70" y2="140" stroke="#334155" strokeWidth="1.4" strokeDasharray="5 4" />
+          <line x1="18" y1="166" x2="70" y2="140" stroke="#334155" strokeWidth="1.4" strokeDasharray="5 4" />
+          <line x1="70" y1="140" x2="198" y2="140" stroke="#334155" strokeWidth="1.4" strokeDasharray="5 4" />
+          <line x1="173.4" y1="26" x2="149.4" y2="140" stroke="#0284c7" strokeWidth="1.6" strokeDasharray="4 3" />
+          <line x1="97.4" y1="166" x2="149.4" y2="140" stroke="#0284c7" strokeWidth="1.6" strokeDasharray="4 3" />
+
+          {/* Các cạnh thấy (nét liền) */}
+          <polygon points="42,52 94,26 222,26 170,52" fill="none" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="42" y1="52" x2="18" y2="166" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="170" y1="52" x2="146" y2="166" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="222" y1="26" x2="198" y2="140" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="18" y1="166" x2="146" y2="166" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="146" y1="166" x2="198" y2="140" stroke="#0f172a" strokeWidth="1.8" />
+
+          {/* Cạnh thấy của thiết diện MN, MM' */}
+          <line x1="121.4" y1="52" x2="173.4" y2="26" stroke="#0284c7" strokeWidth="2.1" />
+          <line x1="121.4" y1="52" x2="97.4" y2="166" stroke="#0284c7" strokeWidth="2.1" />
+
+          <text x="27" y="55" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0f172a">A</text>
+          <text x="90" y="19" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0f172a">B</text>
+          <text x="226" y="28" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0f172a">C</text>
+          <text x="174" y="61" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0f172a">D</text>
+          <text x="4" y="175" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0f172a">A′</text>
+          <text x="54" y="137" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#334155">B′</text>
+          <text x="203" y="144" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0f172a">C′</text>
+          <text x="148" y="180" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0f172a">D′</text>
+          <text x="116" y="45" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#0284c7">M</text>
+          <text x="171" y="19" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#0284c7">N</text>
+          <text x="89" y="180" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#0284c7">M′</text>
+          <text x="153" y="136" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#0284c7">N′</text>
+        </svg>
+      );
+
     default:
       return null;
   }
