@@ -9085,6 +9085,113 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t11-c4-b11-theory":
+      return (
+        <svg
+          viewBox="0 0 270 175"
+          className="w-full max-w-[260px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 4.25: Giao tuyến m của hai mặt phẳng (SAB) và (SCD) qua S song song với AB và CD"
+        >
+          {/* Đáy hình bình hành ABCD: D(24,104), C(172,104), B(236,154), A(88,154); S(114,32) */}
+          <line x1="24" y1="104" x2="172" y2="104" stroke="#334155" strokeWidth="1.5" strokeDasharray="5 4" />
+          <line x1="24" y1="104" x2="88" y2="154" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="88" y1="154" x2="236" y2="154" stroke="#004d95" strokeWidth="2.1" />
+          <line x1="172" y1="104" x2="236" y2="154" stroke="#0f172a" strokeWidth="1.8" />
+          {/* Cạnh bên */}
+          <line x1="114" y1="32" x2="24" y2="104" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="114" y1="32" x2="88" y2="154" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="114" y1="32" x2="172" y2="104" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="114" y1="32" x2="236" y2="154" stroke="#0f172a" strokeWidth="1.8" />
+          {/* Giao tuyến m qua S song song AB, CD */}
+          <line x1="26" y1="32" x2="248" y2="32" stroke="#dc2626" strokeWidth="2.2" />
+          <circle cx="114" cy="32" r="3.2" fill="#dc2626" />
+
+          <text x="110" y="23" fontSize="12" fontStyle="italic" fontWeight="800" fill="#dc2626">S</text>
+          <text x="234" y="24" fontSize="12" fontStyle="italic" fontWeight="800" fill="#dc2626">m</text>
+          <text x="11" y="108" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">D</text>
+          <text x="177" y="106" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">C</text>
+          <text x="74" y="166" fontSize="12" fontStyle="italic" fontWeight="700" fill="#004d95">A</text>
+          <text x="240" y="166" fontSize="12" fontStyle="italic" fontWeight="700" fill="#004d95">B</text>
+        </svg>
+      );
+
+    case "t11-c4-b11-4-11-prompt":
+      return (
+        <svg
+          viewBox="0 0 250 195"
+          className="w-full max-w-[240px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 4.27: Hình chóp S.ABCD đáy hình bình hành và thiết diện MNPQ qua trung điểm các cạnh bên"
+        >
+          {/* S(104,22), D(30,130), A(114,174), B(216,174), C(132,130) */}
+          {/* Trung điểm: Q(67,76) trên SD, M(109,98) trên SA, N(160,98) trên SB, P(118,76) trên SC */}
+          <polygon points="67,76 109,98 160,98 118,76" fill="#fbcfe8" fillOpacity="0.65" />
+          {/* Đáy ABCD: DC, CB khuất */}
+          <line x1="30" y1="130" x2="132" y2="130" stroke="#334155" strokeWidth="1.4" strokeDasharray="5 4" />
+          <line x1="132" y1="130" x2="216" y2="174" stroke="#334155" strokeWidth="1.4" strokeDasharray="5 4" />
+          <line x1="30" y1="130" x2="114" y2="174" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="114" y1="174" x2="216" y2="174" stroke="#0f172a" strokeWidth="1.8" />
+          {/* Cạnh bên: SC khuất */}
+          <line x1="104" y1="22" x2="132" y2="130" stroke="#334155" strokeWidth="1.4" strokeDasharray="5 4" />
+          <line x1="104" y1="22" x2="30" y2="130" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="104" y1="22" x2="114" y2="174" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="104" y1="22" x2="216" y2="174" stroke="#0f172a" strokeWidth="1.8" />
+          {/* Tứ giác MNPQ */}
+          <line x1="67" y1="76" x2="109" y2="98" stroke="#db2777" strokeWidth="2" />
+          <line x1="109" y1="98" x2="160" y2="98" stroke="#db2777" strokeWidth="2" />
+          <line x1="67" y1="76" x2="118" y2="76" stroke="#db2777" strokeWidth="1.6" strokeDasharray="4 3" />
+          <line x1="118" y1="76" x2="160" y2="98" stroke="#db2777" strokeWidth="1.6" strokeDasharray="4 3" />
+
+          <text x="100" y="15" fontSize="12" fontStyle="italic" fontWeight="800" fill="#004d95">S</text>
+          <text x="17" y="134" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">D</text>
+          <text x="110" y="188" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">A</text>
+          <text x="220" y="182" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">B</text>
+          <text x="137" y="135" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">C</text>
+          <text x="52" y="79" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#db2777">Q</text>
+          <text x="95" y="110" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#db2777">M</text>
+          <text x="166" y="102" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#db2777">N</text>
+          <text x="121" y="71" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#db2777">P</text>
+        </svg>
+      );
+
+    case "t11-c4-b11-4-13-prompt":
+      return (
+        <svg
+          viewBox="0 0 250 195"
+          className="w-full max-w-[240px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 4.28: Hình chóp S.ABCD đáy hình thang AB song song CD, M trung điểm SD"
+        >
+          {/* S(100,20), D(30,132), C(212,132), A(108,176), B(196,176); M trung điểm SD = (65,76); N trung điểm SC = (156,76) */}
+          <polygon points="65,76 108,176 196,176" fill="#bae6fd" fillOpacity="0.55" />
+          {/* Đáy hình thang ABCD (DC nét đứt) */}
+          <line x1="30" y1="132" x2="212" y2="132" stroke="#334155" strokeWidth="1.5" strokeDasharray="5 4" />
+          <line x1="30" y1="132" x2="108" y2="176" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="108" y1="176" x2="196" y2="176" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="196" y1="176" x2="212" y2="132" stroke="#0f172a" strokeWidth="1.8" />
+          {/* Cạnh bên */}
+          <line x1="100" y1="20" x2="30" y2="132" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="100" y1="20" x2="108" y2="176" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="100" y1="20" x2="196" y2="176" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="100" y1="20" x2="212" y2="132" stroke="#0f172a" strokeWidth="1.8" />
+          {/* MA, MB, và giao tuyến MN màu đỏ */}
+          <line x1="65" y1="76" x2="108" y2="176" stroke="#0284c7" strokeWidth="1.7" />
+          <line x1="65" y1="76" x2="196" y2="176" stroke="#0284c7" strokeWidth="1.4" strokeDasharray="4 3" />
+          <line x1="65" y1="76" x2="156" y2="76" stroke="#dc2626" strokeWidth="2.1" strokeDasharray="4 3" />
+
+          <circle cx="65" cy="76" r="3.2" fill="#dc2626" />
+          <circle cx="156" cy="76" r="3.2" fill="#dc2626" />
+          <text x="96" y="14" fontSize="12" fontStyle="italic" fontWeight="800" fill="#004d95">S</text>
+          <text x="16" y="136" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">D</text>
+          <text x="217" y="136" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">C</text>
+          <text x="103" y="190" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">A</text>
+          <text x="200" y="188" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">B</text>
+          <text x="48" y="78" fontSize="12" fontStyle="italic" fontWeight="800" fill="#dc2626">M</text>
+          <text x="163" y="74" fontSize="12" fontStyle="italic" fontWeight="800" fill="#dc2626">N</text>
+        </svg>
+      );
+
     default:
       return null;
   }

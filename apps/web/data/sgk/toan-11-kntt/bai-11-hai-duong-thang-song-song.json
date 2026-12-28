@@ -1,0 +1,149 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-11-hai-duong-thang-song-song",
+  "chapterId": "chuong-4",
+  "volume": 1,
+  "title": "Bài 11: Hai đường thẳng song song",
+  "seoTitle": "Giải Toán 11 Bài 11: Hai đường thẳng song song (Kết nối tri thức)",
+  "summary": "Tổng hợp Lý thuyết trọng tâm về vị trí tương đối của hai đường thẳng trong không gian, tính chất song song, định lí ba đường giao tuyến và lời giải chi tiết 100% bài tập 4.9 đến 4.15 trang 82–83 SGK Toán 11 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-28",
+  "theory": {
+    "slug": "ly-thuyet-bai-11-hai-duong-thang-song-song",
+    "title": "Lý thuyết Bài 11: Hai đường thẳng song song (Toán 11 KNTT)",
+    "summary": "4 vị trí tương đối của hai đường thẳng trong không gian, tính chất bắc cầu và định lí giao tuyến của hai mặt phẳng chứa hai đường thẳng song song.",
+    "blocks": [
+      {
+        "heading": "1. Vị trí tương đối của hai đường thẳng trong không gian",
+        "boxTitle": "Đồng phẳng và Chéo nhau",
+        "boxContent": [
+          "Cho hai đường thẳng $a$ và $b$ trong không gian:",
+          "• **Trường hợp 1 ($a$ và $b$ đồng phẳng)**: có ba vị trí tương đối là **cắt nhau** (1 điểm chung), **song song** (không có điểm chung), hoặc **trùng nhau**.",
+          "• **Trường hợp 2 ($a$ và $b$ không đồng phẳng)**: gọi là **hai đường thẳng chéo nhau** (không cùng nằm trong bất kì mặt phẳng nào)."
+        ]
+      },
+      {
+        "heading": "2. Tính chất cơ bản về hai đường thẳng song song",
+        "boxTitle": "Định lí song song & Giao tuyến song song",
+        "boxContent": [
+          "• Trong không gian, qua một điểm không nằm trên đường thẳng cho trước, có đúng một đường thẳng song song với đường thẳng đã cho.",
+          "• Hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba thì song song với nhau.",
+          "• **Định lí giao tuyến**: Nếu ba mặt phẳng đôi một cắt nhau theo ba giao tuyến phân biệt thì ba giao tuyến ấy hoặc đồng quy hoặc đôi một song song.",
+          "• **Hệ quả**: Nếu hai mặt phẳng phân biệt lần lượt chứa hai đường thẳng song song thì giao tuyến của chúng (nếu có) cũng song song với hai đường thẳng đó hoặc trùng với một trong hai đường thẳng đó."
+        ],
+        "diagramId": "t11-c4-b11-theory",
+        "diagramCaption": "Hình 4.25"
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-4-9-trang-82-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.9",
+      "sectionTitle": "Bài tập",
+      "page": "82",
+      "excerpt": "Xét tính đúng, sai của 4 mệnh đề về quan hệ song song, cắt nhau, chéo nhau giữa ba đường thẳng trong không gian.",
+      "prompt": "Trong không gian, cho ba đường thẳng $a, b, c$. Những mệnh đề nào sau đây là đúng?\na) Nếu $a$ và $b$ không cắt nhau thì $a$ và $b$ song song.\nb) Nếu $b$ và $c$ chéo nhau thì $b$ và $c$ không cùng thuộc một mặt phẳng.\nc) Nếu $a$ và $b$ cùng song song với $c$ thì $a$ song song với $b$.\nd) Nếu $a$ và $b$ cắt nhau, $b$ và $c$ cắt nhau thì $a$ và $c$ cắt nhau.",
+      "solution": [
+        "• **a) Sai.** Hai đường thẳng không cắt nhau còn có thể chéo nhau hoặc trùng nhau.",
+        "• **b) Đúng.** Đây chính là định nghĩa hai đường thẳng chéo nhau.",
+        "• **c) Đúng** (với hiểu ngầm $a, b, c$ là ba đường thẳng phân biệt; nếu $a$ và $b$ không nhất thiết phân biệt thì $a$ có thể trùng $b$).",
+        "• **d) Sai.** Hai đường thẳng $a$ và $c$ có thể song song, chéo nhau hoặc trùng nhau.",
+        "Vậy các mệnh đề đúng là **b)** (và **c)** khi xét ba đường thẳng phân biệt)."
+      ]
+    },
+    {
+      "slug": "bai-4-10-trang-82-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.10",
+      "sectionTitle": "Bài tập",
+      "page": "82",
+      "excerpt": "Xác định vị trí tương đối của các cặp đường thẳng (AB, CD), (AC, BD), (SB, CD) trong hình chóp S.ABCD đáy hình bình hành.",
+      "prompt": "Cho hình chóp $S.ABCD$ có đáy là hình bình hành. Trong các cặp đường thẳng sau, cặp đường thẳng nào cắt nhau, cặp đường thẳng nào song song, cặp đường thẳng nào chéo nhau?\na) $AB$ và $CD$; $\\quad$ b) $AC$ và $BD$; $\\quad$ c) $SB$ và $CD$.",
+      "solution": [
+        "**a)** $AB$ và $CD$ **song song** với nhau (vì là hai cạnh đối của hình bình hành $ABCD$).",
+        "**b)** $AC$ và $BD$ **cắt nhau** (vì là hai đường chéo của hình bình hành $ABCD$).",
+        "**c)** $SB$ và $CD$ **chéo nhau** (vì $CD \\subset (ABCD)$, còn $SB$ cắt mặt phẳng $(ABCD)$ tại $B \\notin CD$ nên $SB$ và $CD$ không đồng phẳng)."
+      ]
+    },
+    {
+      "slug": "bai-4-11-trang-82-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.11",
+      "sectionTitle": "Bài tập",
+      "page": "82",
+      "excerpt": "Hình chóp S.ABCD đáy hình bình hành, M, N, P, Q trung điểm SA, SB, SC, SD (Hình 4.27). Chứng minh MNPQ là hình bình hành.",
+      "prompt": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M, N, P, Q$ lần lượt là trung điểm của các cạnh $SA, SB, SC, SD$ (Hình 4.27). Chứng minh rằng tứ giác $MNPQ$ là hình bình hành.",
+      "diagramId": "t11-c4-b11-4-11-prompt",
+      "diagramCaption": "Hình 4.27",
+      "solution": [
+        "• Trong $\\triangle SAB$, $M$ và $N$ là trung điểm của $SA$ và $SB$ nên $MN$ là đường trung bình $\\Rightarrow MN \\parallel AB$ và $MN = \\dfrac{1}{2}AB$.",
+        "• Trong $\\triangle SCD$, $P$ và $Q$ là trung điểm của $SC$ và $SD$ nên $PQ$ là đường trung bình $\\Rightarrow PQ \\parallel CD$ và $PQ = \\dfrac{1}{2}CD$.",
+        "Vì $ABCD$ là hình bình hành nên $AB \\parallel CD$ và $AB = CD$.",
+        "Suy ra $MN \\parallel PQ$ và $MN = PQ$. Do đó tứ giác $MNPQ$ là **hình bình hành** (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-4-12-trang-82-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.12",
+      "sectionTitle": "Bài tập",
+      "page": "82",
+      "excerpt": "Hình chóp S.ABCD đáy hình thang AB // CD, M, N trung điểm SA, SB. Chứng minh MNCD là hình thang.",
+      "prompt": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang ($AB \\parallel CD$). Gọi $M, N$ lần lượt là trung điểm của các cạnh $SA, SB$. Chứng minh rằng tứ giác $MNCD$ là hình thang.",
+      "solution": [
+        "Trong $\\triangle SAB$, vì $M$ và $N$ lần lượt là trung điểm của $SA$ và $SB$ nên $MN$ là đường trung bình của $\\triangle SAB$, suy ra $MN \\parallel AB$.",
+        "Mặt khác $AB \\parallel CD$ (giả thiết) và $MN$ không trùng $CD$, nên theo tính chất bắc cầu ta có $MN \\parallel CD$.",
+        "Vì $MN \\parallel CD$ nên bốn điểm $M, N, C, D$ đồng phẳng và tứ giác $MNCD$ có hai cạnh đối song song. Vậy tứ giác $MNCD$ là **hình thang** (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-4-13-trang-82-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.13",
+      "sectionTitle": "Bài tập",
+      "page": "82",
+      "excerpt": "Hình chóp S.ABCD đáy hình thang AB // CD, M trung điểm SD (Hình 4.28). Tìm giao tuyến (MAB) và (SCD), chứng minh MN là đường trung bình tam giác SCD.",
+      "prompt": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang ($AB \\parallel CD$). Gọi $M$ là trung điểm của đoạn thẳng $SD$ (Hình 4.28).\na) Xác định giao tuyến của hai mặt phẳng $(MAB)$ và $(SCD)$.\nb) Gọi $N$ là giao điểm của đường thẳng $SC$ và mặt phẳng $(MAB)$. Chứng minh rằng $MN$ là đường trung bình của tam giác $SCD$.",
+      "diagramId": "t11-c4-b11-4-13-prompt",
+      "diagramCaption": "Hình 4.28",
+      "solution": [
+        "**a)** Hai mặt phẳng $(MAB)$ và $(SCD)$ có điểm chung $M$ (vì $M \\in SD \\subset (SCD)$) và lần lượt chứa hai đường thẳng song song là $AB$ và $CD$.",
+        "Do đó, giao tuyến của hai mặt phẳng $(MAB)$ và $(SCD)$ là đường thẳng $d$ đi qua $M$ và song song với $AB, CD$.",
+        "**b)** Vì $N = SC \\cap (MAB)$ và $SC \\subset (SCD)$ nên $N$ là điểm chung của $(MAB)$ và $(SCD)$, suy ra $N$ nằm trên giao tuyến $d$, tức là $N = d \\cap SC$ và $MN \\parallel CD$.",
+        "Xét $\\triangle SCD$ có $M$ là trung điểm của $SD$ và $MN \\parallel CD$ ($N \\in SC$), suy ra $N$ là trung điểm của $SC$.",
+        "Vậy $MN$ là **đường trung bình của tam giác $SCD$** (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-4-14-trang-83-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.14",
+      "sectionTitle": "Bài tập",
+      "page": "83",
+      "excerpt": "Tứ diện ABCD, M, N trung điểm BC, CD và P thuộc AC. Tìm giao tuyến d của (AMN) và (BPD) và chứng minh d // BD.",
+      "prompt": "Cho tứ diện $ABCD$. Gọi $M, N$ lần lượt là trung điểm của các cạnh $BC, CD$ và $P$ là một điểm thuộc cạnh $AC$.\na) Xác định giao tuyến $d$ của hai mặt phẳng $(AMN)$ và $(BPD)$.\nb) Chứng minh rằng $d$ song song với $BD$.",
+      "solution": [
+        "**a)** Trong mặt phẳng $(ABC)$, hai đoạn thẳng $AM$ và $BP$ cắt nhau tại một điểm $Q$.",
+        "Ta có $Q \\in AM \\subset (AMN)$ và $Q \\in BP \\subset (BPD)$ nên $Q$ là một điểm chung của hai mặt phẳng $(AMN)$ và $(BPD)$.",
+        "Trong $\\triangle BCD$, $MN$ là đường trung bình nên $MN \\parallel BD$.",
+        "Hai mặt phẳng $(AMN)$ và $(BPD)$ có điểm chung $Q$ và lần lượt chứa hai đường thẳng song song là $MN$ và $BD$, nên giao tuyến $d$ của chúng là **đường thẳng đi qua $Q$ và song song với $BD$ (và $MN$)**.",
+        "**b)** Theo hệ quả của định lí về giao tuyến của hai mặt phẳng chứa hai đường thẳng song song ($MN \\subset (AMN)$, $BD \\subset (BPD)$, $MN \\parallel BD$), giao tuyến $d$ của $(AMN)$ và $(BPD)$ song song với $BD$ (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-4-15-trang-83-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 4.15",
+      "sectionTitle": "Bài tập",
+      "page": "83",
+      "excerpt": "Đố vui cửa sổ hình chữ nhật (H.4.29) và cửa sổ hình thang (H.4.30): giải thích sự song song của hai mép ngoài cánh cửa.",
+      "prompt": "(Đố vui) Khi hai cánh cửa sổ hình chữ nhật được mở, dù ở vị trí nào, thì hai mép ngoài của chúng luôn song song với nhau (Hình 4.29). Hãy giải thích tại sao.\nNếu hai cánh cửa sổ có dạng hình thang như Hình 4.30 thì có vị trí nào của hai cánh cửa để hai mép ngoài của chúng song song với nhau hay không?",
+      "solution": [
+        "• **Với hai cánh cửa sổ hình chữ nhật (Hình 4.29)**: Mép ngoài của mỗi cánh cửa luôn song song với trục bản lề (mép trong) của cánh đó. Mặt khác, hai trục bản lề gắn cố định trên khung cửa sổ luôn song song với nhau. Theo tính chất bắc cầu của quan hệ song song trong không gian, hai mép ngoài của hai cánh cửa luôn cùng song song với trục bản lề nên **luôn song song với nhau ở mọi vị trí mở**.",
+        "• **Với hai cánh cửa sổ hình thang (Hình 4.30)**: Khi mở cả hai cánh cửa về cùng một phía (như mở ra ngoài trời) thì hai mép ngoài luôn chéo nhau, không song song.",
+        "Tuy nhiên, nếu cho phép một cánh mở **ra ngoài** và cánh kia mở **vào trong** cùng một góc quay (hoặc cả hai cánh mở phẳng $180^\\circ$ áp sát tường ngoài) thì hai mép ngoài có vectơ chỉ phương cùng phương nên **song song với nhau**."
+      ]
+    }
+  ]
+}
