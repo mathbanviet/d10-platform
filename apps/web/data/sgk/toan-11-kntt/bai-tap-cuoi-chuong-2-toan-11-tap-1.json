@@ -1,0 +1,177 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-tap-cuoi-chuong-2-toan-11-tap-1",
+  "chapterId": "chuong-2",
+  "volume": 1,
+  "title": "Bài tập cuối chương 2",
+  "seoTitle": "Giải Toán 11 Bài tập cuối chương 2 (trang 56, 57) - Kết nối tri thức",
+  "summary": "Lời giải chi tiết 100% Bài tập cuối chương 2 (từ bài 2.22 đến 2.32, trang 56–57 SGK Toán 11 Tập 1 Kết nối tri thức) gồm 5 câu trắc nghiệm và 6 bài tự luận kèm hình vẽ Hình 2.1.",
+  "updatedAt": "2026-12-28",
+  "items": [
+    {
+      "slug": "bai-2-22-trang-56-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.22",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": "56",
+      "excerpt": "Tìm khẳng định sai về mối liên hệ giữa dãy số tăng, giảm và dãy số bị chặn.",
+      "prompt": "Khẳng định nào sau đây là **sai**?\nA. Một dãy số tăng thì bị chặn dưới.\nB. Một dãy số giảm thì bị chặn trên.\nC. Một dãy số bị chặn thì phải tăng hoặc giảm.\nD. Một dãy số không đổi thì bị chặn.",
+      "solution": [
+        "**Đáp án đúng: C**",
+        "Khẳng định C sai, chẳng hạn dãy số $u_n = (-1)^n$ bị chặn (vì $-1 \\le u_n \\le 1$) nhưng không tăng và cũng không giảm."
+      ]
+    },
+    {
+      "slug": "bai-2-23-trang-56-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.23",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": "56",
+      "excerpt": "Tìm công thức số hạng tổng quát của dãy số 1, 1/2, 1/4, 1/8, ...",
+      "prompt": "Cho dãy số $1, \\dfrac{1}{2}, \\dfrac{1}{4}, \\dfrac{1}{8}, \\dots$ (số hạng sau bằng một nửa số hạng liền trước nó). Công thức số hạng tổng quát của dãy số đã cho là:\nA. $u_n = \\left(\\dfrac{1}{2}\\right)^n$.\nB. $u_n = \\dfrac{(-1)^n}{2^{n-1}}$.\nC. $u_n = \\dfrac{1}{2n}$.\nD. $u_n = \\left(\\dfrac{1}{2}\\right)^{n-1}$.",
+      "solution": [
+        "**Đáp án đúng: D**",
+        "Đây là cấp số nhân có số hạng đầu $u_1 = 1$ và công bội $q = \\dfrac{1}{2}$, nên số hạng tổng quát là $u_n = u_1 \\cdot q^{n-1} = \\left(\\dfrac{1}{2}\\right)^{n-1}$."
+      ]
+    },
+    {
+      "slug": "bai-2-24-trang-56-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.24",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": "56",
+      "excerpt": "Nhận diện cấp số cộng un = 3n + 6 và tìm công sai.",
+      "prompt": "Cho dãy số $(u_n)$ với $u_n = 3n + 6$. Khẳng định nào sau đây là **đúng**?\nA. Dãy số $(u_n)$ là cấp số cộng với công sai $d = 3$.\nB. Dãy số $(u_n)$ là cấp số cộng với công sai $d = 6$.\nC. Dãy số $(u_n)$ là cấp số nhân với công bội $q = 3$.\nD. Dãy số $(u_n)$ là cấp số nhân với công bội $q = 6$.",
+      "solution": [
+        "**Đáp án đúng: A**",
+        "Ta có $u_{n+1} - u_n = [3(n + 1) + 6] - (3n + 6) = 3$ không đổi với mọi $n \\in \\mathbb{N}^*$, nên $(u_n)$ là cấp số cộng với công sai $d = 3$."
+      ]
+    },
+    {
+      "slug": "bai-2-25-trang-56-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.25",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": "56",
+      "excerpt": "Nhận diện dãy số truy hồi nào là cấp số nhân.",
+      "prompt": "Trong các dãy số cho bởi công thức truy hồi sau, dãy số nào là cấp số nhân?\nA. $u_1 = -1, u_{n+1} = u_n^2$.\nB. $u_1 = -1, u_{n+1} = 2u_n$.\nC. $u_1 = -1, u_{n+1} = u_n + 2$.\nD. $u_1 = -1, u_{n+1} = u_n - 2$.",
+      "solution": [
+        "**Đáp án đúng: B**",
+        "Dãy số $u_1 = -1, u_{n+1} = 2u_n$ là cấp số nhân có công bội $q = 2$."
+      ]
+    },
+    {
+      "slug": "bai-2-26-trang-56-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.26",
+      "sectionTitle": "A. Trắc nghiệm",
+      "page": "56",
+      "excerpt": "Tính tổng 100 số hạng đầu của dãy số un = 2n - 1.",
+      "prompt": "Tổng $100$ số hạng đầu của dãy số $(u_n)$ với $u_n = 2n - 1$ là:\nA. $199$.\nB. $2^{100} - 1$.\nC. $10\\,000$.\nD. $9\\,999$.",
+      "solution": [
+        "**Đáp án đúng: C**",
+        "Dãy số $(u_n)$ là cấp số cộng với $u_1 = 1$, $u_{100} = 2 \\cdot 100 - 1 = 199$.",
+        "Vậy $S_{100} = \\dfrac{100(u_1 + u_{100})}{2} = \\dfrac{100(1 + 199)}{2} = 10\\,000$."
+      ]
+    },
+    {
+      "slug": "bai-2-27-trang-57-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.27",
+      "sectionTitle": "B. Tự luận",
+      "page": "57",
+      "excerpt": "Tính tổng số tiếng chuông đồng hồ quả lắc đánh từ 0 giờ đến 12 giờ trưa.",
+      "prompt": "Từ $0$ giờ đến $12$ giờ trưa, chuông của một chiếc đồng hồ quả lắc sẽ đánh bao nhiêu tiếng, biết rằng nó chỉ đánh chuông báo giờ và số tiếng chuông bằng số giờ?",
+      "solution": [
+        "Từ $1$ giờ đến $12$ giờ trưa, số tiếng chuông đồng hồ đánh tại mỗi mốc giờ lần lượt là $1, 2, 3, \\dots, 12$.",
+        "Đây là cấp số cộng gồm $12$ số hạng với $u_1 = 1$, $u_{12} = 12$ và công sai $d = 1$.",
+        "Tổng số tiếng chuông đồng hồ đã đánh là:",
+        "$S_{12} = \\dfrac{12(1 + 12)}{2} = 78$ (tiếng)."
+      ]
+    },
+    {
+      "slug": "bai-2-28-trang-57-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.28",
+      "sectionTitle": "B. Tự luận",
+      "page": "57",
+      "excerpt": "Tế bào E. Coli cứ 20 phút phân đôi một lần. Tính số tế bào thu được sau 24 giờ.",
+      "prompt": "Tế bào E. Coli trong điều kiện nuôi cấy thích hợp cứ $20$ phút lại phân đôi một lần. Hỏi sau $24$ giờ, tế bào ban đầu sẽ phân chia thành bao nhiêu tế bào?",
+      "solution": [
+        "Đổi $24$ giờ $= 24 \\cdot 60 = 1\\,440$ phút.",
+        "Số lần phân đôi trong $24$ giờ là: $\\dfrac{1\\,440}{20} = 72$ (lần).",
+        "Số tế bào sau mỗi lần phân đôi lập thành cấp số nhân với $u_0 = 1$ (hoặc $u_1 = 2$) và công bội $q = 2$.",
+        "Vậy sau $24$ giờ ($72$ lần phân đôi), tế bào ban đầu phân chia thành $2^{72}$ tế bào (khoảng $4{,}72 \\cdot 10^{21}$ tế bào)."
+      ]
+    },
+    {
+      "slug": "bai-2-29-trang-57-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.29",
+      "sectionTitle": "B. Tự luận",
+      "page": "57",
+      "excerpt": "Chứng minh tính chất đặc trưng của 3 số hạng liên tiếp trong cấp số cộng và cấp số nhân.",
+      "prompt": "Chứng minh rằng:\na) Trong một cấp số cộng $(u_n)$, mỗi số hạng (trừ số hạng đầu và số hạng cuối, nếu có) đều là trung bình cộng của hai số hạng đứng kề với nó, nghĩa là $u_k = \\dfrac{u_{k-1} + u_{k+1}}{2}$ với $k \\ge 2$.\nb) Trong một cấp số nhân, bình phương của mỗi số hạng (trừ số hạng đầu và số hạng cuối, nếu có) đều là tích của hai số hạng đứng kề với nó, nghĩa là $u_k^2 = u_{k-1} \\cdot u_{k+1}$ với $k \\ge 2$.",
+      "solution": [
+        "**a)** Gọi $d$ là công sai của cấp số cộng $(u_n)$. Với mọi $k \\ge 2$, ta có $u_{k-1} = u_k - d$ và $u_{k+1} = u_k + d$.",
+        "Suy ra $\\dfrac{u_{k-1} + u_{k+1}}{2} = \\dfrac{(u_k - d) + (u_k + d)}{2} = \\dfrac{2u_k}{2} = u_k$ (đpcm).",
+        "**b)** Gọi $q$ là công bội của cấp số nhân $(u_n)$. Với mọi $k \\ge 2$, ta có $u_k = u_{k-1} \\cdot q$ và $u_{k+1} = u_k \\cdot q$.",
+        "Suy ra $u_{k-1} \\cdot u_{k+1} = u_{k-1} \\cdot (u_k \\cdot q) = (u_{k-1} \\cdot q) \\cdot u_k = u_k \\cdot u_k = u_k^2$ (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-2-30-trang-57-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.30",
+      "sectionTitle": "B. Tự luận",
+      "page": "57",
+      "excerpt": "Tìm ba số lập thành cấp số cộng có tổng 21; cộng thêm 2, 3, 9 thành cấp số nhân.",
+      "prompt": "Tìm ba số, biết theo thứ tự đó chúng lập thành cấp số cộng và có tổng bằng $21$, và nếu lần lượt cộng thêm các số $2; 3; 9$ vào ba số đó thì được ba số lập thành một cấp số nhân.",
+      "solution": [
+        "Gọi ba số cần tìm theo thứ tự là $a - d$, $a$, $a + d$ (với $d$ là công sai của cấp số cộng).",
+        "Vì tổng ba số bằng $21$ nên $(a - d) + a + (a + d) = 21 \\Leftrightarrow 3a = 21 \\Leftrightarrow a = 7$.",
+        "Khi lần lượt cộng thêm $2; 3; 9$, ta được ba số mới là $9 - d$, $10$, $16 + d$.",
+        "Ba số này lập thành cấp số nhân khi và chỉ khi:",
+        "$(9 - d)(16 + d) = 10^2 \\Leftrightarrow 144 - 7d - d^2 = 100 \\Leftrightarrow d^2 + 7d - 44 = 0 \\Leftrightarrow (d - 4)(d + 11) = 0$.",
+        "• Với $d = 4$: ba số cần tìm là $3; 7; 11$.",
+        "• Với $d = -11$: ba số cần tìm là $18; 7; -4$."
+      ]
+    },
+    {
+      "slug": "bai-2-31-trang-57-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.31",
+      "sectionTitle": "B. Tự luận",
+      "page": "57",
+      "excerpt": "Mặt sàn tầng 1 cao hơn mặt sân 0,5 m; cầu thang gồm 25 bậc, mỗi bậc cao 16 cm. Tìm công thức độ cao bậc thứ n và độ cao sàn tầng 2.",
+      "prompt": "Mặt sàn tầng một (tầng trệt) của một ngôi nhà cao hơn mặt sân $0{,}5\\text{ m}$. Cầu thang đi từ tầng một lên tầng hai gồm $25$ bậc, mỗi bậc cao $16\\text{ cm}$.\na) Viết công thức để tìm độ cao của bậc cầu thang thứ $n$ so với mặt sân.\nb) Tính độ cao của sàn tầng hai so với mặt sân.",
+      "solution": [
+        "Đổi $16\\text{ cm} = 0{,}16\\text{ m}$.",
+        "**a)** Gọi $u_n$ (m) là độ cao của bậc cầu thang thứ $n$ so với mặt sân ($1 \\le n \\le 25$).",
+        "Bậc thứ nhất cao hơn mặt sân $u_1 = 0{,}5 + 0{,}16 = 0{,}66\\text{ m}$, và mỗi bậc tiếp theo cao hơn bậc liền trước $d = 0{,}16\\text{ m}$.",
+        "Vậy độ cao của bậc thứ $n$ so với mặt sân là: $u_n = u_1 + (n - 1)d = 0{,}66 + 0{,}16(n - 1) = 0{,}5 + 0{,}16n$ (m).",
+        "**b)** Độ cao của sàn tầng hai ứng với bậc thứ $25$ là:",
+        "$u_{25} = 0{,}5 + 0{,}16 \\cdot 25 = 0{,}5 + 4 = 4{,}5\\text{ m}$."
+      ]
+    },
+    {
+      "slug": "bai-2-32-trang-57-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.32",
+      "sectionTitle": "B. Tự luận",
+      "page": "57",
+      "excerpt": "Hình vuông cạnh 1 chia 9 ô nhỏ, tô xanh ô giữa và lặp lại 5 lần (Hình 2.1). Tính tổng diện tích phần tô xanh.",
+      "prompt": "Một hình vuông màu vàng có cạnh $1$ đơn vị dài được chia thành chín hình vuông nhỏ hơn và hình vuông ở chính giữa được tô màu xanh như Hình 2.1. Mỗi hình vuông màu vàng nhỏ hơn lại được chia thành chín hình vuông con, và mỗi hình vuông con ở chính giữa lại được tô màu xanh. Nếu quá trình này được tiếp tục lặp lại năm lần, thì tổng diện tích các hình vuông được tô màu xanh là bao nhiêu?",
+      "diagramId": "t11-c2-end-2-32-prompt",
+      "diagramCaption": "Hình 2.1",
+      "solution": [
+        "Gọi $u_k$ là tổng diện tích các hình vuông được tô màu xanh ở lần chia thứ $k$ ($k = 1, 2, 3, 4, 5$).",
+        "• Lần $1$: tô xanh $1$ hình vuông có diện tích $u_1 = \\dfrac{1}{9}$.",
+        "• Lần $2$: từ $8$ hình vuông vàng còn lại, mỗi hình tô xanh $\\dfrac{1}{9}$ diện tích của nó nên $u_2 = 8 \\cdot \\dfrac{1}{9^2} = \\dfrac{1}{9} \\cdot \\dfrac{8}{9}$.",
+        "• Tương tự, diện tích tô xanh ở mỗi lần lập thành một cấp số nhân với $u_1 = \\dfrac{1}{9}$ và công bội $q = \\dfrac{8}{9}$.",
+        "Sau $5$ lần lặp, tổng diện tích các hình vuông được tô màu xanh là:",
+        "$S_5 = u_1 \\cdot \\dfrac{1 - q^5}{1 - q} = \\dfrac{1}{9} \\cdot \\dfrac{1 - \\left(\\dfrac{8}{9}\\right)^5}{1 - \\dfrac{8}{9}} = 1 - \\left(\\dfrac{8}{9}\\right)^5 = 1 - \\dfrac{32\\,768}{59\\,049} = \\dfrac{26\\,281}{59\\,049} \\approx 0{,}4451$ (đơn vị diện tích)."
+      ]
+    }
+  ]
+}

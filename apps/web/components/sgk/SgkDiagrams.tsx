@@ -8889,6 +8889,83 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t11-c2-end-2-32-prompt":
+      return (
+        <svg
+          viewBox="0 0 330 116"
+          className="w-full max-w-[330px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 2.1: Quá trình chia hình vuông thành 9 phần và tô màu xanh ô chính giữa"
+        >
+          {/* Bước 1 (x = 12..102, size = 90) */}
+          <rect x="12" y="12" width="90" height="90" fill="#fde68a" stroke="#0284c7" strokeWidth="1.2" />
+          <rect x="42" y="42" width="30" height="30" fill="#0284c7" />
+          {[42, 72].map((p) => (
+            <g key={`b1-${p}`}>
+              <line x1={p} y1="12" x2={p} y2="102" stroke="#0284c7" strokeWidth="0.9" />
+              <line x1="12" y1={p} x2="102" y2={p} stroke="#0284c7" strokeWidth="0.9" />
+            </g>
+          ))}
+
+          {/* Bước 2 (x = 120..210, size = 90) */}
+          <rect x="120" y="12" width="90" height="90" fill="#fde68a" stroke="#0284c7" strokeWidth="1.2" />
+          <rect x="150" y="42" width="30" height="30" fill="#0284c7" />
+          {[0, 1, 2].map((r) =>
+            [0, 1, 2].map((c) =>
+              r === 1 && c === 1 ? null : (
+                <rect
+                  key={`b2-${r}-${c}`}
+                  x={120 + c * 30 + 10}
+                  y={12 + r * 30 + 10}
+                  width="10"
+                  height="10"
+                  fill="#0284c7"
+                />
+              )
+            )
+          )}
+          {[150, 180].map((p) => (
+            <line key={`b2v-${p}`} x1={p} y1="12" x2={p} y2="102" stroke="#0284c7" strokeWidth="0.8" />
+          ))}
+          {[42, 72].map((p) => (
+            <line key={`b2h-${p}`} x1="120" y1={p} x2="210" y2={p} stroke="#0284c7" strokeWidth="0.8" />
+          ))}
+
+          {/* Bước 3 (x = 228..318, size = 90) */}
+          <rect x="228" y="12" width="90" height="90" fill="#fde68a" stroke="#0284c7" strokeWidth="1.2" />
+          <rect x="258" y="42" width="30" height="30" fill="#0284c7" />
+          {[0, 1, 2].map((r) =>
+            [0, 1, 2].map((c) =>
+              r === 1 && c === 1 ? null : (
+                <g key={`b3-${r}-${c}`}>
+                  <rect
+                    x={228 + c * 30 + 10}
+                    y={12 + r * 30 + 10}
+                    width="10"
+                    height="10"
+                    fill="#0284c7"
+                  />
+                  {[0, 1, 2].map((sr) =>
+                    [0, 1, 2].map((sc) =>
+                      sr === 1 && sc === 1 ? null : (
+                        <rect
+                          key={`b3s-${r}-${c}-${sr}-${sc}`}
+                          x={228 + c * 30 + sc * 10 + 3.3}
+                          y={12 + r * 30 + sr * 10 + 3.3}
+                          width="3.4"
+                          height="3.4"
+                          fill="#0284c7"
+                        />
+                      )
+                    )
+                  )}
+                </g>
+              )
+            )
+          )}
+        </svg>
+      );
+
     default:
       return null;
   }
