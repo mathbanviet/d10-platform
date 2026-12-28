@@ -1,0 +1,183 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-2-cong-thuc-luong-giac",
+  "chapterId": "chuong-1",
+  "volume": 1,
+  "title": "Bài 2: Công thức lượng giác",
+  "seoTitle": "Giải Toán 11 Bài 2: Công thức lượng giác (Kết nối tri thức)",
+  "summary": "Tổng hợp Lý thuyết trọn bộ 4 nhóm công thức lượng giác (công thức cộng, nhân đôi, tích thành tổng, tổng thành tích) và lời giải chi tiết 100% bài tập 1.7 đến 1.13 trang 21 SGK Toán 11 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-28",
+  "theory": {
+    "slug": "ly-thuyet-bai-2-cong-thuc-luong-giac",
+    "title": "Lý thuyết Bài 2: Công thức lượng giác (Toán 11 KNTT)",
+    "summary": "Công thức cộng, công thức nhân đôi – hạ bậc, công thức biến đổi tích thành tổng và công thức biến đổi tổng thành tích.",
+    "blocks": [
+      {
+        "heading": "1. Công thức cộng",
+        "boxTitle": "Công thức cộng lượng giác",
+        "boxContent": [
+          "• $\\cos(a - b) = \\cos a \\cos b + \\sin a \\sin b$; $\\quad \\cos(a + b) = \\cos a \\cos b - \\sin a \\sin b$.",
+          "• $\\sin(a - b) = \\sin a \\cos b - \\cos a \\sin b$; $\\quad \\sin(a + b) = \\sin a \\cos b + \\cos a \\sin b$.",
+          "• $\\tan(a - b) = \\dfrac{\\tan a - \\tan b}{1 + \\tan a \\tan b}$; $\\quad \\tan(a + b) = \\dfrac{\\tan a + \\tan b}{1 - \\tan a \\tan b}$ (với các biểu thức có nghĩa)."
+        ]
+      },
+      {
+        "heading": "2. Công thức nhân đôi (và công thức hạ bậc)",
+        "boxTitle": "Công thức nhân đôi",
+        "boxContent": [
+          "• $\\sin 2a = 2\\sin a \\cos a$.",
+          "• $\\cos 2a = \\cos^2 a - \\sin^2 a = 2\\cos^2 a - 1 = 1 - 2\\sin^2 a$.",
+          "• $\\tan 2a = \\dfrac{2\\tan a}{1 - \\tan^2 a}$.",
+          "**Hệ quả (Công thức hạ bậc)**: $\\cos^2 a = \\dfrac{1 + \\cos 2a}{2}$; $\\quad \\sin^2 a = \\dfrac{1 - \\cos 2a}{2}$."
+        ]
+      },
+      {
+        "heading": "3. Công thức biến đổi tích thành tổng",
+        "boxTitle": "Tích thành tổng",
+        "boxContent": [
+          "• $\\cos a \\cos b = \\dfrac{1}{2}[\\cos(a - b) + \\cos(a + b)]$.",
+          "• $\\sin a \\sin b = \\dfrac{1}{2}[\\cos(a - b) - \\cos(a + b)]$.",
+          "• $\\sin a \\cos b = \\dfrac{1}{2}[\\sin(a - b) + \\sin(a + b)]$."
+        ]
+      },
+      {
+        "heading": "4. Công thức biến đổi tổng thành tích",
+        "boxTitle": "Tổng thành tích",
+        "boxContent": [
+          "• $\\cos u + \\cos v = 2\\cos\\dfrac{u + v}{2}\\cos\\dfrac{u - v}{2}$; $\\quad \\cos u - \\cos v = -2\\sin\\dfrac{u + v}{2}\\sin\\dfrac{u - v}{2}$.",
+          "• $\\sin u + \\sin v = 2\\sin\\dfrac{u + v}{2}\\cos\\dfrac{u - v}{2}$; $\\quad \\sin u - \\sin v = 2\\cos\\dfrac{u + v}{2}\\sin\\dfrac{u - v}{2}$."
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-1-7-trang-21-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.7",
+      "sectionTitle": "Bài tập",
+      "page": "21",
+      "excerpt": "Sử dụng 15° = 45° - 30°, tính các giá trị lượng giác của góc 15°.",
+      "prompt": "Sử dụng $15^\\circ = 45^\\circ - 30^\\circ$, hãy tính các giá trị lượng giác của góc $15^\\circ$.",
+      "solution": [
+        "Áp dụng công thức cộng với $15^\\circ = 45^\\circ - 30^\\circ$:",
+        "• $\\sin 15^\\circ = \\sin(45^\\circ - 30^\\circ) = \\sin 45^\\circ \\cos 30^\\circ - \\cos 45^\\circ \\sin 30^\\circ = \\dfrac{\\sqrt{2}}{2} \\cdot \\dfrac{\\sqrt{3}}{2} - \\dfrac{\\sqrt{2}}{2} \\cdot \\dfrac{1}{2} = \\dfrac{\\sqrt{6} - \\sqrt{2}}{4}$.",
+        "• $\\cos 15^\\circ = \\cos(45^\\circ - 30^\\circ) = \\cos 45^\\circ \\cos 30^\\circ + \\sin 45^\\circ \\sin 30^\\circ = \\dfrac{\\sqrt{2}}{2} \\cdot \\dfrac{\\sqrt{3}}{2} + \\dfrac{\\sqrt{2}}{2} \\cdot \\dfrac{1}{2} = \\dfrac{\\sqrt{6} + \\sqrt{2}}{4}$.",
+        "• $\\tan 15^\\circ = \\dfrac{\\sin 15^\\circ}{\\cos 15^\\circ} = \\dfrac{\\sqrt{6} - \\sqrt{2}}{\\sqrt{6} + \\sqrt{2}} = \\dfrac{(\\sqrt{6} - \\sqrt{2})^2}{6 - 2} = \\dfrac{8 - 4\\sqrt{3}}{4} = 2 - \\sqrt{3}$.",
+        "• $\\cot 15^\\circ = \\dfrac{1}{\\tan 15^\\circ} = \\dfrac{1}{2 - \\sqrt{3}} = 2 + \\sqrt{3}$."
+      ]
+    },
+    {
+      "slug": "bai-1-8-trang-21-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.8",
+      "sectionTitle": "Bài tập",
+      "page": "21",
+      "excerpt": "Tính cos(a + π/6) và tan(a - π/4) khi biết sin a hoặc cos a và góc phần tư của a.",
+      "prompt": "Tính:\na) $\\cos\\left(a + \\dfrac{\\pi}{6}\\right)$, biết $\\sin a = \\dfrac{1}{\\sqrt{3}}$ và $\\dfrac{\\pi}{2} < a < \\pi$;\nb) $\\tan\\left(a - \\dfrac{\\pi}{4}\\right)$, biết $\\cos a = -\\dfrac{1}{3}$ và $\\pi < a < \\dfrac{3\\pi}{2}$.",
+      "solution": [
+        "**a)** Vì $\\dfrac{\\pi}{2} < a < \\pi$ nên $\\cos a < 0$.",
+        "Ta có $\\cos a = -\\sqrt{1 - \\sin^2 a} = -\\sqrt{1 - \\dfrac{1}{3}} = -\\dfrac{\\sqrt{6}}{3}$.",
+        "Áp dụng công thức cộng:",
+        "$\\cos\\left(a + \\dfrac{\\pi}{6}\\right) = \\cos a \\cos\\dfrac{\\pi}{6} - \\sin a \\sin\\dfrac{\\pi}{6} = \\left(-\\dfrac{\\sqrt{6}}{3}\\right)\\cdot\\dfrac{\\sqrt{3}}{2} - \\dfrac{1}{\\sqrt{3}}\\cdot\\dfrac{1}{2} = -\\dfrac{3\\sqrt{2}}{6} - \\dfrac{\\sqrt{3}}{6} = \\dfrac{-3\\sqrt{2} - \\sqrt{3}}{6}$.",
+        "**b)** Vì $\\pi < a < \\dfrac{3\\pi}{2}$ nên $\\sin a < 0$.",
+        "Ta có $\\sin a = -\\sqrt{1 - \\cos^2 a} = -\\sqrt{1 - \\dfrac{1}{9}} = -\\dfrac{2\\sqrt{2}}{3} \\Rightarrow \\tan a = \\dfrac{\\sin a}{\\cos a} = 2\\sqrt{2}$.",
+        "Áp dụng công thức cộng cho $\\tan$:",
+        "$\\tan\\left(a - \\dfrac{\\pi}{4}\\right) = \\dfrac{\\tan a - \\tan\\frac{\\pi}{4}}{1 + \\tan a \\tan\\frac{\\pi}{4}} = \\dfrac{2\\sqrt{2} - 1}{2\\sqrt{2} + 1} = \\dfrac{(2\\sqrt{2} - 1)^2}{8 - 1} = \\dfrac{9 - 4\\sqrt{2}}{7}$."
+      ]
+    },
+    {
+      "slug": "bai-1-9-trang-21-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.9",
+      "sectionTitle": "Bài tập",
+      "page": "21",
+      "excerpt": "Tính sin 2a, cos 2a, tan 2a khi biết sin a = 1/3 hoặc sin a + cos a = 1/2.",
+      "prompt": "Tính $\\sin 2a$, $\\cos 2a$, $\\tan 2a$, biết:\na) $\\sin a = \\dfrac{1}{3}$ và $\\dfrac{\\pi}{2} < a < \\pi$;\nb) $\\sin a + \\cos a = \\dfrac{1}{2}$ và $\\dfrac{\\pi}{2} < a < \\dfrac{3\\pi}{4}$.",
+      "solution": [
+        "**a)** Vì $\\dfrac{\\pi}{2} < a < \\pi$ nên $\\cos a < 0$.",
+        "Ta có $\\cos a = -\\sqrt{1 - \\sin^2 a} = -\\sqrt{1 - \\dfrac{1}{9}} = -\\dfrac{2\\sqrt{2}}{3}$.",
+        "• $\\sin 2a = 2\\sin a \\cos a = 2 \\cdot \\dfrac{1}{3} \\cdot \\left(-\\dfrac{2\\sqrt{2}}{3}\\right) = -\\dfrac{4\\sqrt{2}}{9}$.",
+        "• $\\cos 2a = 1 - 2\\sin^2 a = 1 - 2 \\cdot \\dfrac{1}{9} = \\dfrac{7}{9}$.",
+        "• $\\tan 2a = \\dfrac{\\sin 2a}{\\cos 2a} = -\\dfrac{4\\sqrt{2}}{7}$.",
+        "**b)** Bình phương hai vế của $\\sin a + \\cos a = \\dfrac{1}{2}$, ta được:",
+        "$\\sin^2 a + \\cos^2 a + 2\\sin a \\cos a = \\dfrac{1}{4} \\Leftrightarrow 1 + \\sin 2a = \\dfrac{1}{4} \\Leftrightarrow \\sin 2a = -\\dfrac{3}{4}$.",
+        "Vì $\\dfrac{\\pi}{2} < a < \\dfrac{3\\pi}{4}$ nên $\\pi < 2a < \\dfrac{3\\pi}{2}$, suy ra $\\cos 2a < 0$.",
+        "• $\\cos 2a = -\\sqrt{1 - \\sin^2 2a} = -\\sqrt{1 - \\dfrac{9}{16}} = -\\dfrac{\\sqrt{7}}{4}$.",
+        "• $\\tan 2a = \\dfrac{\\sin 2a}{\\cos 2a} = \\dfrac{-3/4}{-\\sqrt{7}/4} = \\dfrac{3}{\\sqrt{7}} = \\dfrac{3\\sqrt{7}}{7}$."
+      ]
+    },
+    {
+      "slug": "bai-1-10-trang-21-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.10",
+      "sectionTitle": "Bài tập",
+      "page": "21",
+      "excerpt": "Tính giá trị biểu thức lượng giác A (dùng công thức cộng) và B (dùng công thức nhân đôi liên tiếp).",
+      "prompt": "Tính giá trị của các biểu thức sau:\na) $A = \\dfrac{\\sin\\dfrac{\\pi}{15}\\cos\\dfrac{\\pi}{10} + \\sin\\dfrac{\\pi}{10}\\cos\\dfrac{\\pi}{15}}{\\cos\\dfrac{2\\pi}{15}\\cos\\dfrac{\\pi}{5} - \\sin\\dfrac{2\\pi}{15}\\sin\\dfrac{\\pi}{5}}$;\nb) $B = \\sin\\dfrac{\\pi}{32}\\cos\\dfrac{\\pi}{32}\\cos\\dfrac{\\pi}{16}\\cos\\dfrac{\\pi}{8}$.",
+      "solution": [
+        "**a)** Áp dụng công thức cộng ở tử số và mẫu số:",
+        "$A = \\dfrac{\\sin\\left(\\dfrac{\\pi}{15} + \\dfrac{\\pi}{10}\\right)}{\\cos\\left(\\dfrac{2\\pi}{15} + \\dfrac{\\pi}{5}\\right)} = \\dfrac{\\sin\\dfrac{\\pi}{6}}{\\cos\\dfrac{\\pi}{3}} = \\dfrac{\\dfrac{1}{2}}{\\dfrac{1}{2}} = 1$.",
+        "**b)** Áp dụng liên tiếp công thức nhân đôi $\\sin x \\cos x = \\dfrac{1}{2}\\sin 2x$:",
+        "$B = \\left(\\sin\\dfrac{\\pi}{32}\\cos\\dfrac{\\pi}{32}\\right)\\cos\\dfrac{\\pi}{16}\\cos\\dfrac{\\pi}{8} = \\dfrac{1}{2}\\sin\\dfrac{\\pi}{16}\\cos\\dfrac{\\pi}{16}\\cos\\dfrac{\\pi}{8}$",
+        "$= \\dfrac{1}{4}\\sin\\dfrac{\\pi}{8}\\cos\\dfrac{\\pi}{8} = \\dfrac{1}{8}\\sin\\dfrac{\\pi}{4} = \\dfrac{1}{8} \\cdot \\dfrac{\\sqrt{2}}{2} = \\dfrac{\\sqrt{2}}{16}$."
+      ]
+    },
+    {
+      "slug": "bai-1-11-trang-21-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.11",
+      "sectionTitle": "Bài tập",
+      "page": "21",
+      "excerpt": "Chứng minh đẳng thức sin(a + b)sin(a - b) = sin²a - sin²b = cos²b - cos²a.",
+      "prompt": "Chứng minh đẳng thức sau:\n$\\sin(a + b)\\sin(a - b) = \\sin^2 a - \\sin^2 b = \\cos^2 b - \\cos^2 a$.",
+      "solution": [
+        "Áp dụng công thức biến đổi tích thành tổng:",
+        "$\\sin(a + b)\\sin(a - b) = \\dfrac{1}{2}[\\cos((a + b) - (a - b)) - \\cos((a + b) + (a - b))] = \\dfrac{1}{2}(\\cos 2b - \\cos 2a)$.",
+        "• Thay $\\cos 2x = 1 - 2\\sin^2 x$, ta được:",
+        "$\\dfrac{1}{2}[(1 - 2\\sin^2 b) - (1 - 2\\sin^2 a)] = \\sin^2 a - \\sin^2 b$.",
+        "• Thay $\\cos 2x = 2\\cos^2 x - 1$, ta được:",
+        "$\\dfrac{1}{2}[(2\\cos^2 b - 1) - (2\\cos^2 a - 1)] = \\cos^2 b - \\cos^2 a$.",
+        "Vậy $\\sin(a + b)\\sin(a - b) = \\sin^2 a - \\sin^2 b = \\cos^2 b - \\cos^2 a$ (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-1-12-trang-21-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.12",
+      "sectionTitle": "Bài tập",
+      "page": "21",
+      "excerpt": "Cho tam giác ABC có B = 75°, C = 45°, a = 12 cm. Chứng minh công thức diện tích S = a² sin B sin C / (2 sin A) và tính S.",
+      "prompt": "Cho tam giác $ABC$ có $\\widehat{B} = 75^\\circ$, $\\widehat{C} = 45^\\circ$ và $a = BC = 12\\text{ cm}$.\na) Sử dụng công thức $S = \\dfrac{1}{2}ab\\sin C$ và định lí sin, hãy chứng minh diện tích của tam giác $ABC$ cho bởi công thức $S = \\dfrac{a^2 \\sin B \\sin C}{2\\sin A}$.\nb) Sử dụng kết quả ở câu a và công thức biến đổi tích thành tổng, hãy tính diện tích $S$ của tam giác $ABC$.",
+      "solution": [
+        "**a)** Theo định lí sin trong tam giác $ABC$, ta có: $\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} \\Rightarrow b = \\dfrac{a\\sin B}{\\sin A}$.",
+        "Thay $b$ vào công thức $S = \\dfrac{1}{2}ab\\sin C$, ta nhận được:",
+        "$S = \\dfrac{1}{2}a \\cdot \\dfrac{a\\sin B}{\\sin A} \\cdot \\sin C = \\dfrac{a^2 \\sin B \\sin C}{2\\sin A}$ (đpcm).",
+        "**b)** Trong tam giác $ABC$, ta có $\\widehat{A} = 180^\\circ - (75^\\circ + 45^\\circ) = 60^\\circ$.",
+        "Áp dụng công thức biến đổi tích thành tổng:",
+        "$\\sin B \\sin C = \\sin 75^\\circ \\sin 45^\\circ = \\dfrac{1}{2}[\\cos(75^\\circ - 45^\\circ) - \\cos(75^\\circ + 45^\\circ)] = \\dfrac{1}{2}(\\cos 30^\\circ - \\cos 120^\\circ) = \\dfrac{1}{2}\\left(\\dfrac{\\sqrt{3}}{2} + \\dfrac{1}{2}\\right) = \\dfrac{\\sqrt{3} + 1}{4}$.",
+        "Thay vào công thức ở câu a:",
+        "$S = \\dfrac{12^2 \\cdot \\dfrac{\\sqrt{3} + 1}{4}}{2\\sin 60^\\circ} = \\dfrac{36(\\sqrt{3} + 1)}{\\sqrt{3}} = 12\\sqrt{3}(\\sqrt{3} + 1) = 36 + 12\\sqrt{3} \\approx 56{,}78\\text{ cm}^2$."
+      ]
+    },
+    {
+      "slug": "bai-1-13-trang-21-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.13",
+      "sectionTitle": "Bài tập",
+      "page": "21",
+      "excerpt": "Tổng hợp hai dao động điều hòa bằng công thức biến đổi tổng thành tích để tìm biên độ A và pha ban đầu φ.",
+      "prompt": "Trong Vật lí, phương trình tổng quát của một vật dao động điều hoà có dạng $x(t) = A\\cos(\\omega t + \\varphi)$, với $A > 0$ là biên độ và $\\varphi \\in [-\\pi; \\pi]$ là pha ban đầu.\nXét hai dao động điều hoà có phương trình:\n$x_1(t) = 2\\cos\\left(\\dfrac{\\pi}{3}t + \\dfrac{\\pi}{6}\\right)\\text{ (cm)}$, $\\quad x_2(t) = 2\\cos\\left(\\dfrac{\\pi}{3}t - \\dfrac{\\pi}{3}\\right)\\text{ (cm)}$.\nTìm dao động tổng hợp $x(t) = x_1(t) + x_2(t)$ và sử dụng công thức biến đổi tổng thành tích để tìm biên độ và pha ban đầu của dao động tổng hợp này.",
+      "solution": [
+        "Ta có dao động tổng hợp là:",
+        "$x(t) = x_1(t) + x_2(t) = 2\\left[\\cos\\left(\\dfrac{\\pi}{3}t + \\dfrac{\\pi}{6}\\right) + \\cos\\left(\\dfrac{\\pi}{3}t - \\dfrac{\\pi}{3}\\right)\\right]$.",
+        "Áp dụng công thức biến đổi tổng thành tích $\\cos u + \\cos v = 2\\cos\\dfrac{u + v}{2}\\cos\\dfrac{u - v}{2}$:",
+        "• $\\dfrac{u + v}{2} = \\dfrac{\\left(\\dfrac{\\pi}{3}t + \\dfrac{\\pi}{6}\\right) + \\left(\\dfrac{\\pi}{3}t - \\dfrac{\\pi}{3}\\right)}{2} = \\dfrac{\\pi}{3}t - \\dfrac{\\pi}{12}$;",
+        "• $\\dfrac{u - v}{2} = \\dfrac{\\left(\\dfrac{\\pi}{3}t + \\dfrac{\\pi}{6}\\right) - \\left(\\dfrac{\\pi}{3}t - \\dfrac{\\pi}{3}\\right)}{2} = \\dfrac{\\pi}{4}$.",
+        "Suy ra:",
+        "$x(t) = 2 \\cdot 2\\cos\\left(\\dfrac{\\pi}{3}t - \\dfrac{\\pi}{12}\\right)\\cos\\dfrac{\\pi}{4} = 4 \\cdot \\dfrac{\\sqrt{2}}{2}\\cos\\left(\\dfrac{\\pi}{3}t - \\dfrac{\\pi}{12}\\right) = 2\\sqrt{2}\\cos\\left(\\dfrac{\\pi}{3}t - \\dfrac{\\pi}{12}\\right)\\text{ (cm)}$.",
+        "Vậy dao động tổng hợp có biên độ $A = 2\\sqrt{2}\\text{ cm}$ và pha ban đầu $\\varphi = -\\dfrac{\\pi}{12}$."
+      ]
+    }
+  ]
+}
