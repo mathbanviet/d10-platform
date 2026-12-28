@@ -1,0 +1,107 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-8-mau-so-lieu-ghep-nhom",
+  "chapterId": "chuong-3",
+  "volume": 1,
+  "title": "Bài 8: Mẫu số liệu ghép nhóm",
+  "seoTitle": "Giải Toán 11 Bài 8: Mẫu số liệu ghép nhóm (Kết nối tri thức)",
+  "summary": "Tổng hợp Lý thuyết trọng tâm về khái niệm mẫu số liệu ghép nhóm, độ dài nhóm, giá trị đại diện, cách ghép nhóm mẫu số liệu và lời giải chi tiết 100% bài tập 3.1 đến 3.3 trang 61 SGK Toán 11 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-28",
+  "theory": {
+    "slug": "ly-thuyet-bai-8-mau-so-lieu-ghep-nhom",
+    "title": "Lý thuyết Bài 8: Mẫu số liệu ghép nhóm (Toán 11 KNTT)",
+    "summary": "Khái niệm bảng tần số ghép nhóm, đầu mút trái – phải, độ dài nhóm, giá trị đại diện và quy tắc ghép nhóm một mẫu số liệu thành k nhóm có độ dài bằng nhau.",
+    "blocks": [
+      {
+        "heading": "1. Mẫu số liệu ghép nhóm",
+        "boxTitle": "Khái niệm & Bảng tần số ghép nhóm",
+        "boxContent": [
+          "**Mẫu số liệu ghép nhóm** là mẫu số liệu cho dưới dạng bảng tần số của các nhóm số liệu. Mỗi nhóm số liệu là tập hợp gồm các giá trị của số liệu được ghép nhóm theo một tiêu chí xác định, thường được cho dưới dạng nửa khoảng $[a; b)$.",
+          "• $a$ là đầu mút trái, $b$ là đầu mút phải; **độ dài của nhóm** là $b - a$.",
+          "• **Giá trị đại diện** của nhóm $[a; b)$ là trung bình cộng hai đầu mút: $c = \\dfrac{a + b}{2}$."
+        ]
+      },
+      {
+        "heading": "2. Ghép nhóm mẫu số liệu",
+        "boxTitle": "Quy trình chuyển mẫu số liệu sang dạng ghép nhóm",
+        "boxContent": [
+          "Để chuyển mẫu số liệu không ghép nhóm sang dạng ghép nhóm gồm $k$ nhóm có độ dài bằng nhau:",
+          "• Bước 1: Tìm giá trị nhỏ nhất $x_{\\min}$, giá trị lớn nhất $x_{\\max}$ và tính khoảng biến thiên $R = x_{\\max} - x_{\\min}$.",
+          "• Bước 2: Chọn độ dài mỗi nhóm $L > \\dfrac{R}{k}$ (thường làm tròn lên số nguyên/đẹp) và chọn đầu mút trái $a_1 \\le x_{\\min}$ sao cho đầu mút cuối $a_{k+1} = a_1 + kL > x_{\\max}$.",
+          "• Bước 3: Lập các nhóm $[a_1; a_2), [a_2; a_3), \\dots, [a_k; a_{k+1})$ và đếm tần số của từng nhóm."
+        ],
+        "note": "Trong thực hành thống kê, các nhóm số liệu phải liên tiếp, không giao nhau và bao trọn toàn bộ các giá trị của mẫu số liệu."
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-3-1-trang-61-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.1",
+      "sectionTitle": "Bài tập",
+      "page": "61",
+      "excerpt": "Nhận diện, đọc và giải thích hai mẫu số liệu ghép nhóm về cước điện thoại sinh viên và nhiệt độ trong 40 ngày.",
+      "prompt": "Trong các mẫu số liệu sau, mẫu nào là mẫu số liệu ghép nhóm? Đọc và giải thích mẫu số liệu ghép nhóm đó.\na) Số tiền (nghìn đồng) sinh viên chi thanh toán cước điện thoại trong tháng: $[0; 50)$: $5$; $[50; 100)$: $12$; $[100; 150)$: $23$; $[150; 200)$: $17$; $[200; 250)$: $3$.\nb) Thống kê nhiệt độ ($^\\circ\\text{C}$) tại một địa điểm trong $40$ ngày: $[19; 22)$: $7$; $[22; 25)$: $15$; $[25; 28)$: $12$; $[28; 31)$: $6$.",
+      "solution": [
+        "**Cả hai mẫu số liệu a) và b) đều là mẫu số liệu ghép nhóm**, vì các giá trị được gom thành các nửa khoảng liên tiếp $[a; b)$ kèm tần số tương ứng của từng nhóm.",
+        "**a)** Mẫu số liệu thống kê cước điện thoại trong tháng của tổng cộng $5 + 12 + 23 + 17 + 3 = 60$ sinh viên, chia thành $5$ nhóm có độ dài bằng nhau là $50$ nghìn đồng:",
+        "• Có $5$ sinh viên chi từ $0$ đến dưới $50$ nghìn đồng;",
+        "• Có $12$ sinh viên chi từ $50$ đến dưới $100$ nghìn đồng;",
+        "• Có $23$ sinh viên chi từ $100$ đến dưới $150$ nghìn đồng (nhóm có tần số cao nhất);",
+        "• Có $17$ sinh viên chi từ $150$ đến dưới $200$ nghìn đồng;",
+        "• Có $3$ sinh viên chi từ $200$ đến dưới $250$ nghìn đồng.",
+        "**b)** Mẫu số liệu thống kê nhiệt độ tại một địa điểm trong $7 + 15 + 12 + 6 = 40$ ngày, chia thành $4$ nhóm có độ dài bằng nhau là $3^\\circ\\text{C}$:",
+        "• Có $7$ ngày nhiệt độ từ $19^\\circ\\text{C}$ đến dưới $22^\\circ\\text{C}$;",
+        "• Có $15$ ngày nhiệt độ từ $22^\\circ\\text{C}$ đến dưới $25^\\circ\\text{C}$;",
+        "• Có $12$ ngày nhiệt độ từ $25^\\circ\\text{C}$ đến dưới $28^\\circ\\text{C}$;",
+        "• Có $6$ ngày nhiệt độ từ $28^\\circ\\text{C}$ đến dưới $31^\\circ\\text{C}$."
+      ]
+    },
+    {
+      "slug": "bai-3-2-trang-61-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.2",
+      "sectionTitle": "Bài tập",
+      "page": "61",
+      "excerpt": "Chuyển mẫu số liệu số sản phẩm trong một ngày của 25 công nhân sang dạng ghép nhóm với 6 nhóm có độ dài bằng nhau.",
+      "prompt": "Số sản phẩm mỗi công nhân làm được trong một ngày được cho như sau:\n$18, 25, 39, 12, 54, 27, 46, 25, 19, 8, 36, 22, 20, 19, 17, 44, 5, 18, 23, 28, 25, 34, 46, 27, 16$.\nHãy chuyển mẫu số liệu sang dạng ghép nhóm với sáu nhóm có độ dài bằng nhau.",
+      "solution": [
+        "Mẫu số liệu gồm $n = 25$ giá trị, có giá trị nhỏ nhất $x_{\\min} = 5$ và giá trị lớn nhất $x_{\\max} = 54$.",
+        "Khoảng biến thiên là $R = 54 - 5 = 49$.",
+        "Để chia thành $6$ nhóm có độ dài bằng nhau, ta chọn độ dài mỗi nhóm $L = 9$ (vì $\\dfrac{49}{6} \\approx 8{,}17 < 9$) và chọn đầu mút đầu tiên là $5$.",
+        "Ta thu được $6$ nhóm liên tiếp và tần số tương ứng của từng nhóm như sau:",
+        "• Nhóm $[5; 14)$: gồm $5, 8, 12 \\Rightarrow$ tần số $m_1 = 3$;",
+        "• Nhóm $[14; 23)$: gồm $16, 17, 18, 18, 19, 19, 20, 22 \\Rightarrow$ tần số $m_2 = 8$;",
+        "• Nhóm $[23; 32)$: gồm $23, 25, 25, 25, 27, 27, 28 \\Rightarrow$ tần số $m_3 = 7$;",
+        "• Nhóm $[32; 41)$: gồm $34, 36, 39 \\Rightarrow$ tần số $m_4 = 3$;",
+        "• Nhóm $[41; 50)$: gồm $44, 46, 46 \\Rightarrow$ tần số $m_5 = 3$;",
+        "• Nhóm $[50; 59)$: gồm $54 \\Rightarrow$ tần số $m_6 = 1$.",
+        "Kiểm tra tổng tần số: $3 + 8 + 7 + 3 + 3 + 1 = 25$."
+      ]
+    },
+    {
+      "slug": "bai-3-3-trang-61-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 3.3",
+      "sectionTitle": "Bài tập",
+      "page": "61",
+      "excerpt": "Chuyển mẫu số liệu thời gian ra sân (giờ) của 16 cựu cầu thủ Ngoại hạng Anh sang dạng ghép nhóm với 7 nhóm có độ dài bằng nhau.",
+      "prompt": "Thời gian ra sân (giờ) của một số cựu cầu thủ ở giải Ngoại hạng Anh qua các thời kì được cho như sau:\n$653, 632, 609, 572, 565, 535, 516, 514, 508, 505, 504, 504, 503, 499, 496, 492$.\nHãy chuyển mẫu số liệu trên sang dạng ghép nhóm với bảy nhóm có độ dài bằng nhau.",
+      "solution": [
+        "Mẫu số liệu gồm $n = 16$ giá trị, có giá trị nhỏ nhất $x_{\\min} = 492$ và giá trị lớn nhất $x_{\\max} = 653$.",
+        "Khoảng biến thiên là $R = 653 - 492 = 161$.",
+        "Để chia thành $7$ nhóm có độ dài bằng nhau, ta chọn độ dài mỗi nhóm $L = 25$ (vì $\\dfrac{161}{7} = 23 < 25$) và chọn đầu mút đầu tiên là $490$.",
+        "Ta thu được $7$ nhóm liên tiếp và tần số tương ứng của từng nhóm như sau:",
+        "• Nhóm $[490; 515)$: gồm $492, 496, 499, 503, 504, 504, 505, 508, 514 \\Rightarrow$ tần số $m_1 = 9$;",
+        "• Nhóm $[515; 540)$: gồm $516, 535 \\Rightarrow$ tần số $m_2 = 2$;",
+        "• Nhóm $[540; 565)$: không có giá trị nào $\\Rightarrow$ tần số $m_3 = 0$;",
+        "• Nhóm $[565; 590)$: gồm $565, 572 \\Rightarrow$ tần số $m_4 = 2$;",
+        "• Nhóm $[590; 615)$: gồm $609 \\Rightarrow$ tần số $m_5 = 1$;",
+        "• Nhóm $[615; 640)$: gồm $632 \\Rightarrow$ tần số $m_6 = 1$;",
+        "• Nhóm $[640; 665)$: gồm $653 \\Rightarrow$ tần số $m_7 = 1$.",
+        "Kiểm tra tổng tần số: $9 + 2 + 0 + 2 + 1 + 1 + 1 = 16$."
+      ]
+    }
+  ]
+}
