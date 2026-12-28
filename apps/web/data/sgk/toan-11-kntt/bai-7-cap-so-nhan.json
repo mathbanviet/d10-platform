@@ -1,0 +1,157 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-7-cap-so-nhan",
+  "chapterId": "chuong-2",
+  "volume": 1,
+  "title": "Bài 7: Cấp số nhân",
+  "seoTitle": "Giải Toán 11 Bài 7: Cấp số nhân (Kết nối tri thức)",
+  "summary": "Tổng hợp Lý thuyết trọng tâm về định nghĩa cấp số nhân, công bội q, số hạng tổng quát, tổng n số hạng đầu và lời giải chi tiết 100% bài tập 2.15 đến 2.21 trang 55 SGK Toán 11 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-28",
+  "theory": {
+    "slug": "ly-thuyet-bai-7-cap-so-nhan",
+    "title": "Lý thuyết Bài 7: Cấp số nhân (Toán 11 KNTT)",
+    "summary": "Định nghĩa cấp số nhân, công bội q, công thức số hạng tổng quát un và công thức tính tổng n số hạng đầu Sn.",
+    "blocks": [
+      {
+        "heading": "1. Định nghĩa cấp số nhân",
+        "boxTitle": "Định nghĩa",
+        "boxContent": [
+          "**Cấp số nhân** là một dãy số (hữu hạn hay vô hạn), trong đó kể từ số hạng thứ hai, mỗi số hạng đều là tích của số hạng đứng ngay trước nó với một số không đổi $q$:",
+          "$u_n = u_{n-1} \\cdot q$ với $n \\ge 2$.",
+          "Số $q$ được gọi là **công bội** của cấp số nhân."
+        ]
+      },
+      {
+        "heading": "2. Số hạng tổng quát và tổng n số hạng đầu",
+        "boxTitle": "Các công thức trọng tâm",
+        "boxContent": [
+          "• **Số hạng tổng quát**: $u_n = u_1 \\cdot q^{n-1}$ với mọi $n \\ge 2$.",
+          "• **Tổng $n$ số hạng đầu** $S_n = u_1 + u_2 + \\dots + u_n$:",
+          "  – Nếu $q \\ne 1$: $S_n = \\dfrac{u_1(1 - q^n)}{1 - q} = \\dfrac{u_1(q^n - 1)}{q - 1}$.",
+          "  – Nếu $q = 1$: $S_n = n \\cdot u_1$."
+        ],
+        "note": "Tính chất đặc trưng của 3 số hạng liên tiếp trong cấp số nhân: $u_k^2 = u_{k-1} \\cdot u_{k+1}$ (với $k \\ge 2$)."
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-2-15-trang-55-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.15",
+      "sectionTitle": "Bài tập",
+      "page": "55",
+      "excerpt": "Xác định công bội, số hạng thứ 5, số hạng tổng quát và số hạng thứ 100 của hai cấp số nhân.",
+      "prompt": "Xác định công bội, số hạng thứ $5$, số hạng tổng quát và số hạng thứ $100$ của mỗi cấp số nhân sau:\na) $1, 4, 16, \\dots$; $\\quad$ b) $2, -\\dfrac{1}{2}, \\dfrac{1}{8}, \\dots$",
+      "solution": [
+        "**a)** Cấp số nhân $1, 4, 16, \\dots$ có số hạng đầu $u_1 = 1$ và công bội $q = \\dfrac{4}{1} = 4$.",
+        "• Số hạng thứ $5$: $u_5 = u_1 \\cdot q^4 = 1 \\cdot 4^4 = 256$.",
+        "• Số hạng tổng quát: $u_n = u_1 \\cdot q^{n-1} = 4^{n-1}$.",
+        "• Số hạng thứ $100$: $u_{100} = 4^{99}$.",
+        "**b)** Cấp số nhân $2, -\\dfrac{1}{2}, \\dfrac{1}{8}, \\dots$ có số hạng đầu $u_1 = 2$ và công bội $q = \\dfrac{-1/2}{2} = -\\dfrac{1}{4}$.",
+        "• Số hạng thứ $5$: $u_5 = 2 \\cdot \\left(-\\dfrac{1}{4}\\right)^4 = \\dfrac{2}{256} = \\dfrac{1}{128}$.",
+        "• Số hạng tổng quát: $u_n = 2 \\cdot \\left(-\\dfrac{1}{4}\\right)^{n-1}$.",
+        "• Số hạng thứ $100$: $u_{100} = 2 \\cdot \\left(-\\dfrac{1}{4}\\right)^{99} = -\\dfrac{2}{4^{99}} = -\\dfrac{1}{2^{197}}$."
+      ]
+    },
+    {
+      "slug": "bai-2-16-trang-55-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.16",
+      "sectionTitle": "Bài tập",
+      "page": "55",
+      "excerpt": "Viết 5 số hạng đầu của 4 dãy số, xét tính cấp số nhân, tìm công bội q và viết dạng u1.q^(n-1).",
+      "prompt": "Viết năm số hạng đầu của mỗi dãy số $(u_n)$ sau và xem nó có phải là cấp số nhân không. Nếu nó là cấp số nhân, hãy tìm công bội $q$ và viết công thức số hạng tổng quát của nó dưới dạng $u_n = u_1 \\cdot q^{n-1}$.\na) $u_n = 5n$; $\\quad$ b) $u_n = 5^n$; $\\quad$ c) $u_1 = 1, u_n = n u_{n-1}$; $\\quad$ d) $u_1 = 1, u_n = 5 u_{n-1}$.",
+      "solution": [
+        "**a)** Năm số hạng đầu: $5; 10; 15; 20; 25$.",
+        "Vì $\\dfrac{u_2}{u_1} = 2 \\ne \\dfrac{u_3}{u_2} = \\dfrac{3}{2}$ nên $(u_n)$ **không phải là cấp số nhân**.",
+        "**b)** Năm số hạng đầu: $5; 25; 125; 625; 3\\,125$.",
+        "Ta có $\\dfrac{u_{n+1}}{u_n} = \\dfrac{5^{n+1}}{5^n} = 5$ (không đổi với mọi $n \\in \\mathbb{N}^*$).",
+        "Vậy $(u_n)$ là cấp số nhân với $u_1 = 5$, công bội $q = 5$ và $u_n = 5 \\cdot 5^{n-1}$.",
+        "**c)** Năm số hạng đầu: $1; 2; 6; 24; 120$.",
+        "Vì $\\dfrac{u_2}{u_1} = 2 \\ne \\dfrac{u_3}{u_2} = 3$ nên $(u_n)$ **không phải là cấp số nhân**.",
+        "**d)** Năm số hạng đầu: $1; 5; 25; 125; 625$.",
+        "Ta có $\\dfrac{u_n}{u_{n-1}} = 5$ (không đổi với mọi $n \\ge 2$).",
+        "Vậy $(u_n)$ là cấp số nhân với $u_1 = 1$, công bội $q = 5$ và $u_n = 1 \\cdot 5^{n-1}$."
+      ]
+    },
+    {
+      "slug": "bai-2-17-trang-55-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.17",
+      "sectionTitle": "Bài tập",
+      "page": "55",
+      "excerpt": "Cấp số nhân có u6 = 96 và u3 = 12. Tìm số hạng thứ 50.",
+      "prompt": "Một cấp số nhân có số hạng thứ $6$ bằng $96$ và số hạng thứ $3$ bằng $12$. Tìm số hạng thứ $50$ của cấp số nhân này.",
+      "solution": [
+        "Gọi $u_1$ là số hạng đầu và $q$ là công bội của cấp số nhân. Theo giả thiết, ta có:",
+        "$\\left\\{\\begin{array}{l}u_6 = u_1 q^5 = 96\\\\ u_3 = u_1 q^2 = 12.\\end{array}\\right.$",
+        "Chia vế theo vế phương trình thứ nhất cho phương trình thứ hai: $q^3 = \\dfrac{96}{12} = 8 \\Rightarrow q = 2$.",
+        "Thay $q = 2$ vào $u_1 q^2 = 12 \\Rightarrow 4u_1 = 12 \\Rightarrow u_1 = 3$.",
+        "Vậy số hạng thứ $50$ của cấp số nhân là: $u_{50} = u_1 \\cdot q^{49} = 3 \\cdot 2^{49}$."
+      ]
+    },
+    {
+      "slug": "bai-2-18-trang-55-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.18",
+      "sectionTitle": "Bài tập",
+      "page": "55",
+      "excerpt": "Cấp số nhân có u1 = 5, q = 2. Tìm n sao cho tổng n số hạng đầu bằng 5 115.",
+      "prompt": "Một cấp số nhân có số hạng đầu bằng $5$ và công bội bằng $2$. Hỏi phải lấy tổng của bao nhiêu số hạng đầu của cấp số nhân này để có tổng bằng $5\\,115$?",
+      "solution": [
+        "Tổng $n$ số hạng đầu của cấp số nhân với $u_1 = 5$ và $q = 2$ là:",
+        "$S_n = u_1 \\cdot \\dfrac{q^n - 1}{q - 1} = 5 \\cdot \\dfrac{2^n - 1}{2 - 1} = 5(2^n - 1)$.",
+        "Theo giả thiết $S_n = 5\\,115$, ta có:",
+        "$5(2^n - 1) = 5\\,115 \\Leftrightarrow 2^n - 1 = 1\\,023 \\Leftrightarrow 2^n = 1\\,024 = 2^{10} \\Leftrightarrow n = 10$.",
+        "Vậy phải lấy tổng của $10$ số hạng đầu."
+      ]
+    },
+    {
+      "slug": "bai-2-19-trang-55-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.19",
+      "sectionTitle": "Bài tập",
+      "page": "55",
+      "excerpt": "Máy ủi giá 3 tỉ đồng, mỗi năm sử dụng giảm 20% giá trị. Tìm giá trị còn lại sau 5 năm.",
+      "prompt": "Một công ty xây dựng mua một chiếc máy ủi với giá $3$ tỉ đồng. Cứ sau mỗi năm sử dụng, giá trị của chiếc máy ủi này lại giảm $20\\%$ so với giá trị của nó trong năm liền trước đó. Tìm giá trị còn lại của chiếc máy ủi đó sau $5$ năm sử dụng.",
+      "solution": [
+        "Sau mỗi năm sử dụng, giá trị của chiếc máy ủi còn lại bằng $100\\% - 20\\% = 80\\% = 0{,}8$ giá trị của năm liền trước.",
+        "Gọi $u_n$ (tỉ đồng) là giá trị còn lại của máy ủi sau $n$ năm sử dụng ($n \\ge 1$).",
+        "Sau năm thứ nhất: $u_1 = 3 \\cdot 0{,}8 = 2{,}4$ (tỉ đồng). Dãy $(u_n)$ là cấp số nhân với $u_1 = 2{,}4$ và công bội $q = 0{,}8$.",
+        "Giá trị còn lại của chiếc máy ủi sau $5$ năm sử dụng là:",
+        "$u_5 = u_1 \\cdot q^4 = 3 \\cdot (0{,}8)^5 = 0{,}98304$ (tỉ đồng) $= 983{,}04$ triệu đồng."
+      ]
+    },
+    {
+      "slug": "bai-2-20-trang-55-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.20",
+      "sectionTitle": "Bài tập",
+      "page": "55",
+      "excerpt": "Năm 2020 dân số là 97 triệu người, tốc độ tăng 0,91%/năm. Ước tính dân số năm 2030.",
+      "prompt": "Vào năm $2020$, dân số của một quốc gia là khoảng $97$ triệu người và tốc độ tăng trưởng dân số là $0{,}91\\%$. Nếu tốc độ tăng trưởng dân số này được giữ nguyên hằng năm, hãy ước tính dân số của quốc gia đó vào năm $2030$.",
+      "solution": [
+        "Mỗi năm dân số tăng $0{,}91\\%$ nên dân số năm sau gấp $q = 1 + 0{,}0091 = 1{,}0091$ lần dân số năm trước.",
+        "Gọi $u_1 = 97$ (triệu người) là dân số năm $2020$; khi đó dân số các năm tạo thành cấp số nhân với công bội $q = 1{,}0091$.",
+        "Từ năm $2020$ đến năm $2030$ là $10$ năm (ứng với $u_{11}$):",
+        "$u_{11} = u_1 \\cdot q^{10} = 97 \\cdot (1{,}0091)^{10} \\approx 106{,}20$ (triệu người).",
+        "Vậy dân số quốc gia đó vào năm $2030$ ước tính khoảng $106{,}2$ triệu người."
+      ]
+    },
+    {
+      "slug": "bai-2-21-trang-55-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 2.21",
+      "sectionTitle": "Bài tập",
+      "page": "55",
+      "excerpt": "Lượng thuốc trong máu ngày đầu 50 mg, mỗi ngày sau giảm một nửa. Tính tổng lượng thuốc trong máu sau 10 ngày liên tiếp.",
+      "prompt": "Một loại thuốc được dùng mỗi ngày một lần. Lúc đầu nồng độ thuốc trong máu của bệnh nhân tăng nhanh, nhưng mỗi liều kế tiếp có tác dụng ít hơn liều trước đó. Lượng thuốc trong máu ở ngày thứ nhất là $50\\text{ mg}$, và mỗi ngày sau đó giảm chỉ còn một nửa so với ngày kề trước đó. Tính tổng lượng thuốc (tính bằng mg) trong máu của bệnh nhân sau khi dùng thuốc $10$ ngày liên tiếp.",
+      "solution": [
+        "Lượng thuốc trong máu của bệnh nhân qua các ngày lập thành một cấp số nhân với số hạng đầu $u_1 = 50$ (mg) và công bội $q = \\dfrac{1}{2}$.",
+        "Tổng lượng thuốc trong máu của bệnh nhân sau $10$ ngày liên tiếp là tổng $10$ số hạng đầu của cấp số nhân:",
+        "$S_{10} = u_1 \\cdot \\dfrac{1 - q^{10}}{1 - q} = 50 \\cdot \\dfrac{1 - \\left(\\dfrac{1}{2}\\right)^{10}}{1 - \\dfrac{1}{2}} = 100\\left(1 - \\dfrac{1}{1\\,024}\\right) = \\dfrac{25\\,575}{256} \\approx 99{,}90\\text{ mg}$."
+      ]
+    }
+  ]
+}
