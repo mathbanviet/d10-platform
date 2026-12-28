@@ -24,11 +24,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const book = getSgkBookBySlug(bookSlug);
   if (!book) return { title: "Không tìm thấy sách SGK | Điểm 10⁺ Online" };
 
+  const url = `${SITE_BASE_URL}/giai-sgk/${book.slug}`;
+  const title = `${book.title} (Hay, Chi Tiết) | Điểm 10⁺ Online`;
   return {
-    title: `${book.title} (Hay, Chi Tiết) | Điểm 10⁺ Online`,
+    title,
     description: book.description,
-    alternates: {
-      canonical: `${SITE_BASE_URL}/giai-sgk/${book.slug}`,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description: book.description,
+      url,
+      type: "website",
     },
   };
 }
@@ -79,11 +85,24 @@ export default async function SgkBookIndexPage({ params }: PageProps) {
     ],
   });
 
+  const collectionJsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: book.title,
+    description: book.description,
+    url: `${SITE_BASE_URL}/giai-sgk/${book.slug}`,
+    publisher: { "@type": "Organization", name: "Điểm 10⁺ Online" },
+  });
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: collectionJsonLd }}
       />
       <SgkShellLayout
         book={book}

@@ -37,38 +37,46 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const theoryCtx = resolveSgkTheory(bookSlug, slug);
   if (theoryCtx) {
+    const url = `${SITE_BASE_URL}/giai-sgk/${bookSlug}/${slug}`;
+    const title = `${theoryCtx.theory.title} (Tập ${theoryCtx.lesson.volume}) | Điểm 10⁺ Online`;
+    const description = `${theoryCtx.theory.summary} — Tóm tắt đầy đủ khái niệm, định lí, quy tắc, ví dụ minh họa và trắc nghiệm củng cố chuẩn SGK Kết nối tri thức.`;
     return {
-      title: `${theoryCtx.theory.title} | ${theoryCtx.book.shortTitle} | Điểm 10⁺ Online`,
-      description: `${theoryCtx.theory.summary} — Tóm tắt đầy đủ khái niệm, định lí, quy tắc, ví dụ minh họa và trắc nghiệm củng cố chuẩn SGK Kết nối tri thức.`,
-      alternates: {
-        canonical: `${SITE_BASE_URL}/giai-sgk/${bookSlug}/${slug}`,
-      },
+      title,
+      description,
+      alternates: { canonical: url },
+      openGraph: { title, description, url, type: "article" },
     };
   }
 
   const itemCtx = resolveSgkItem(bookSlug, slug);
   if (itemCtx) {
+    const url = `${SITE_BASE_URL}/giai-sgk/${bookSlug}/${slug}`;
+    const pageStr = itemCtx.item.pageLabel ?? `trang ${itemCtx.item.page}`;
+    const title = `Giải ${itemCtx.item.label} ${pageStr} ${itemCtx.book.subject} ${itemCtx.book.grade} Tập ${itemCtx.lesson.volume} Kết nối tri thức | Điểm 10⁺ Online`;
+    const description = `Lời giải chi tiết ${itemCtx.item.label} ${pageStr} ${itemCtx.book.subject} ${itemCtx.book.grade} Tập ${itemCtx.lesson.volume} Kết nối tri thức: ${itemCtx.item.excerpt} — Kèm máy tính huy-990 PRO và Gia sư AI iChat.`;
     return {
-      title: `${itemCtx.item.label} | ${itemCtx.book.shortTitle} | Điểm 10⁺ Online`,
-      description: `${itemCtx.item.label}: ${itemCtx.item.excerpt} — Lời giải chi tiết chuẩn SGK Kết nối tri thức, kèm máy tính huy-990 PRO và Gia sư AI iChat.`,
-      alternates: {
-        canonical: `${SITE_BASE_URL}/giai-sgk/${bookSlug}/${slug}`,
-      },
+      title,
+      description,
+      alternates: { canonical: url },
+      openGraph: { title, description, url, type: "article" },
     };
   }
 
   const lessonCtx = resolveSgkLesson(bookSlug, slug);
   if (lessonCtx) {
-    const title = lessonCtx.lesson?.seoTitle ?? `${lessonCtx.lessonRef.title} (${lessonCtx.book.shortTitle})`;
-    const desc =
+    const url = `${SITE_BASE_URL}/giai-sgk/${bookSlug}/${slug}`;
+    const baseTitle =
+      lessonCtx.lesson?.seoTitle ??
+      `Giải ${lessonCtx.lessonRef.title} (${lessonCtx.book.shortTitle})`;
+    const title = `${baseTitle} | Điểm 10⁺ Online`;
+    const description =
       lessonCtx.lesson?.summary ??
       `Lời giải chi tiết ${lessonCtx.lessonRef.title} thuộc ${lessonCtx.book.title} chuẩn SGK Kết nối tri thức.`;
     return {
-      title: `${title} | Điểm 10⁺ Online`,
-      description: desc,
-      alternates: {
-        canonical: `${SITE_BASE_URL}/giai-sgk/${bookSlug}/${slug}`,
-      },
+      title,
+      description,
+      alternates: { canonical: url },
+      openGraph: { title, description, url, type: "article" },
     };
   }
 
@@ -133,11 +141,29 @@ export default async function SgkSubPage({ params }: PageProps) {
       ],
     });
 
+    const theoryArticleJsonLd = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: theory.title,
+      description: theory.summary,
+      dateModified: lesson.updatedAt,
+      author: { "@type": "Organization", name: "Điểm 10⁺ Online" },
+      publisher: { "@type": "Organization", name: "Điểm 10⁺ Online" },
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": `${SITE_BASE_URL}/giai-sgk/${book.slug}/${theory.slug}`,
+      },
+    });
+
     return (
       <>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: theoryArticleJsonLd }}
         />
         <SgkShellLayout
           book={book}
@@ -224,11 +250,30 @@ export default async function SgkSubPage({ params }: PageProps) {
       ],
     });
 
+    const itemPageStr = item.pageLabel ?? `trang ${item.page}`;
+    const itemArticleJsonLd = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: `Giải ${item.label} ${itemPageStr} ${book.subject} ${book.grade} Tập ${lesson.volume} Kết nối tri thức`,
+      description: item.excerpt,
+      dateModified: lesson.updatedAt,
+      author: { "@type": "Organization", name: "Điểm 10⁺ Online" },
+      publisher: { "@type": "Organization", name: "Điểm 10⁺ Online" },
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": `${SITE_BASE_URL}/giai-sgk/${book.slug}/${item.slug}`,
+      },
+    });
+
     return (
       <>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: itemArticleJsonLd }}
         />
         <SgkShellLayout
           book={book}
@@ -315,11 +360,31 @@ export default async function SgkSubPage({ params }: PageProps) {
     ],
   });
 
+  const lessonArticleJsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: lesson?.seoTitle ?? `${lessonRef.title} (${book.shortTitle})`,
+    description:
+      lesson?.summary ??
+      `Lời giải chi tiết ${lessonRef.title} thuộc ${book.title}.`,
+    dateModified: lesson?.updatedAt ?? book.updatedAt,
+    author: { "@type": "Organization", name: "Điểm 10⁺ Online" },
+    publisher: { "@type": "Organization", name: "Điểm 10⁺ Online" },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_BASE_URL}/giai-sgk/${book.slug}/${lessonRef.slug}`,
+    },
+  });
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: lessonArticleJsonLd }}
       />
       <SgkShellLayout
         book={book}
