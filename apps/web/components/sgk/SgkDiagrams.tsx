@@ -8739,6 +8739,105 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t11-c1-b3-sin-cos":
+      return (
+        <svg
+          viewBox="0 0 320 175"
+          className="w-full max-w-[310px] h-auto mx-auto"
+          role="img"
+          aria-label="Đồ thị hàm số y = sin x và y = cos x"
+        >
+          {/* Dải giới hạn y = 1 và y = -1 (Ox ở y = 90, biên độ A = 45) */}
+          <line x1="22" y1="45" x2="298" y2="45" stroke="#cbd5e1" strokeWidth="1" strokeDasharray="4 3" />
+          <line x1="22" y1="135" x2="298" y2="135" stroke="#cbd5e1" strokeWidth="1" strokeDasharray="4 3" />
+
+          {/* Trục Ox, Oy (O ở x=160, y=90; 1 đơn vị pi/2 = 30px) */}
+          <line x1="18" y1="90" x2="304" y2="90" stroke="#334155" strokeWidth="1.5" />
+          <polygon points="304,90 296,86 296,94" fill="#334155" />
+          <line x1="160" y1="162" x2="160" y2="14" stroke="#334155" strokeWidth="1.5" />
+          <polygon points="160,14 156,22 164,22" fill="#334155" />
+
+          {/* Đồ thị y = sin x (đỏ) trên [-2pi, 2pi] */}
+          <path
+            d="M 40,90 C 52,90 58,45 70,45 C 82,45 88,90 100,90 C 112,90 118,135 130,135 C 142,135 148,90 160,90 C 172,90 178,45 190,45 C 202,45 208,90 220,90 C 232,90 238,135 250,135 C 262,135 268,90 280,90"
+            fill="none"
+            stroke="#dc2626"
+            strokeWidth="2.2"
+          />
+
+          {/* Đồ thị y = cos x (xanh dương) trên [-2pi, 2pi] */}
+          <path
+            d="M 40,45 C 52,45 58,90 70,90 C 82,90 88,135 100,135 C 112,135 118,90 130,90 C 142,90 148,45 160,45 C 172,45 178,90 190,90 C 202,90 208,135 220,135 C 232,135 238,90 250,90 C 262,90 268,45 280,45"
+            fill="none"
+            stroke="#004d95"
+            strokeWidth="2"
+            strokeDasharray="5 2.5"
+          />
+
+          {/* Nhãn trục & chú thích */}
+          <text x="152" y="48" fontSize="10.5" fontWeight="700" fill="#334155" textAnchor="end">1</text>
+          <text x="152" y="140" fontSize="10.5" fontWeight="700" fill="#334155" textAnchor="end">-1</text>
+          <text x="152" y="102" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="end">O</text>
+          <text x="100" y="104" fontSize="10" fontWeight="700" fill="#334155" textAnchor="middle">-π</text>
+          <text x="220" y="104" fontSize="10" fontWeight="700" fill="#334155" textAnchor="middle">π</text>
+          <text x="280" y="104" fontSize="10" fontWeight="700" fill="#334155" textAnchor="middle">2π</text>
+          <text x="300" y="103" fontSize="11" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="167" y="23" fontSize="11" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+
+          {/* Chú giải nhỏ gọn */}
+          <line x1="36" y1="22" x2="54" y2="22" stroke="#dc2626" strokeWidth="2.2" />
+          <text x="58" y="26" fontSize="10.5" fontWeight="700" fill="#dc2626">y = sin x</text>
+          <line x1="210" y1="22" x2="228" y2="22" stroke="#004d95" strokeWidth="2" strokeDasharray="5 2.5" />
+          <text x="232" y="26" fontSize="10.5" fontWeight="700" fill="#004d95">y = cos x</text>
+        </svg>
+      );
+
+    case "t11-c1-b3-tan-graph":
+      return (
+        <svg
+          viewBox="0 0 300 185"
+          className="w-full max-w-[290px] h-auto mx-auto"
+          role="img"
+          aria-label="Đồ thị hàm số y = tan x với các tiệm cận đứng và giao điểm trục hoành"
+        >
+          {/* Trục Ox, Oy (O ở x=150, y=95; 1 đơn vị pi/2 = 42px) */}
+          <line x1="14" y1="95" x2="288" y2="95" stroke="#334155" strokeWidth="1.5" />
+          <polygon points="288,95 280,91 280,99" fill="#334155" />
+          <line x1="150" y1="175" x2="150" y2="12" stroke="#334155" strokeWidth="1.5" />
+          <polygon points="150,12 146,20 154,20" fill="#334155" />
+
+          {/* Các đường tiệm cận đứng x = -3pi/2 (24), -pi/2 (108), pi/2 (192), 3pi/2 (276) */}
+          {[24, 108, 192, 276].map((x) => (
+            <line key={x} x1={x} y1="18" x2={x} y2="172" stroke="#10b981" strokeWidth="1.3" strokeDasharray="4 3" />
+          ))}
+
+          {/* 3 nhánh chính của y = tan x tại tâm x = 66 (-pi), 150 (0), 234 (pi) */}
+          {[66, 150, 234].map((cx) => (
+            <path
+              key={cx}
+              d={`M ${cx - 34},170 C ${cx - 28},125 ${cx - 12},105 ${cx},95 C ${cx + 12},85 ${cx + 28},65 ${cx + 34},20`}
+              fill="none"
+              stroke="#004d95"
+              strokeWidth="2.1"
+            />
+          ))}
+
+          {/* Giao điểm trục hoành x = -pi, 0, pi */}
+          <circle cx="66" cy="95" r="3.4" fill="#dc2626" />
+          <circle cx="150" cy="95" r="3.4" fill="#dc2626" />
+          <circle cx="234" cy="95" r="3.4" fill="#dc2626" />
+
+          {/* Nhãn */}
+          <text x="66" y="111" fontSize="10.5" fontWeight="800" fill="#dc2626" textAnchor="middle">-π</text>
+          <text x="142" y="109" fontSize="10.5" fontStyle="italic" fontWeight="800" fill="#dc2626" textAnchor="end">O</text>
+          <text x="234" y="111" fontSize="10.5" fontWeight="800" fill="#dc2626" textAnchor="middle">π</text>
+          <text x="108" y="111" fontSize="9.5" fontWeight="700" fill="#059669" textAnchor="middle">-π/2</text>
+          <text x="192" y="111" fontSize="9.5" fontWeight="700" fill="#059669" textAnchor="middle">π/2</text>
+          <text x="284" y="88" fontSize="11" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="157" y="21" fontSize="11" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+        </svg>
+      );
+
     default:
       return null;
   }

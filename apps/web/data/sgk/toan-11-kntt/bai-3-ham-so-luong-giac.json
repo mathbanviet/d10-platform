@@ -1,0 +1,139 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-3-ham-so-luong-giac",
+  "chapterId": "chuong-1",
+  "volume": 1,
+  "title": "Bài 3: Hàm số lượng giác",
+  "seoTitle": "Giải Toán 11 Bài 3: Hàm số lượng giác (Kết nối tri thức)",
+  "summary": "Tổng hợp Lý thuyết trọng tâm về hàm số chẵn/lẻ, hàm số tuần hoàn, đồ thị và tính chất của 4 hàm số lượng giác cơ bản (sin, cos, tan, cot) kèm lời giải chi tiết 100% bài tập 1.14 đến 1.18 trang 30 SGK Toán 11 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-28",
+  "theory": {
+    "slug": "ly-thuyet-bai-3-ham-so-luong-giac",
+    "title": "Lý thuyết Bài 3: Hàm số lượng giác (Toán 11 KNTT)",
+    "summary": "Tập xác định, tập giá trị, tính chẵn – lẻ, tính tuần hoàn, chiều biến thiên và đồ thị của các hàm số y = sin x, y = cos x, y = tan x, y = cot x.",
+    "blocks": [
+      {
+        "heading": "1. Hàm số chẵn, hàm số lẻ và hàm số tuần hoàn",
+        "boxTitle": "Định nghĩa cơ bản",
+        "boxContent": [
+          "Cho hàm số $y = f(x)$ có tập xác định $D$ đối xứng ($x \\in D \\Rightarrow -x \\in D$):",
+          "• **Hàm số chẵn**: $f(-x) = f(x)$ với mọi $x \\in D$ (đồ thị đối xứng qua trục tung $Oy$).",
+          "• **Hàm số lẻ**: $f(-x) = -f(x)$ với mọi $x \\in D$ (đồ thị đối xứng qua gốc toạ độ $O$).",
+          "• **Hàm số tuần hoàn**: Tồn tại số $T \\ne 0$ sao cho với mọi $x \\in D$ ta có $x \\pm T \\in D$ và $f(x + T) = f(x)$. Số dương $T$ nhỏ nhất (nếu có) gọi là **chu kì** của hàm số."
+        ]
+      },
+      {
+        "heading": "2. Hàm số y = sin x và y = cos x",
+        "boxTitle": "Tính chất & Đồ thị",
+        "boxContent": [
+          "• **Hàm số $y = \\sin x$**: TXĐ $\\mathbb{R}$, tập giá trị $[-1; 1]$; là **hàm số lẻ**, tuần hoàn với chu kì $2\\pi$. Đồng biến trên $\\left(-\\dfrac{\\pi}{2} + k2\\pi; \\dfrac{\\pi}{2} + k2\\pi\\right)$, nghịch biến trên $\\left(\\dfrac{\\pi}{2} + k2\\pi; \\dfrac{3\\pi}{2} + k2\\pi\\right)$ ($k \\in \\mathbb{Z}$).",
+          "• **Hàm số $y = \\cos x$**: TXĐ $\\mathbb{R}$, tập giá trị $[-1; 1]$; là **hàm số chẵn**, tuần hoàn với chu kì $2\\pi$. Đồng biến trên $(-\\pi + k2\\pi; k2\\pi)$, nghịch biến trên $(k2\\pi; \\pi + k2\\pi)$ ($k \\in \\mathbb{Z}$)."
+        ],
+        "diagramId": "t11-c1-b3-sin-cos",
+        "diagramCaption": "Đồ thị y = sin x và y = cos x"
+      },
+      {
+        "heading": "3. Hàm số y = tan x và y = cot x",
+        "boxTitle": "Tính chất & Đồ thị",
+        "boxContent": [
+          "• **Hàm số $y = \\tan x$**: TXĐ $\\mathbb{R} \\setminus \\left\\{\\dfrac{\\pi}{2} + k\\pi \\mid k \\in \\mathbb{Z}\\right\\}$, tập giá trị $\\mathbb{R}$; là **hàm số lẻ**, tuần hoàn với chu kì $\\pi$; đồng biến trên mỗi khoảng $\\left(-\\dfrac{\\pi}{2} + k\\pi; \\dfrac{\\pi}{2} + k\\pi\\right)$ ($k \\in \\mathbb{Z}$).",
+          "• **Hàm số $y = \\cot x$**: TXĐ $\\mathbb{R} \\setminus \\{k\\pi \\mid k \\in \\mathbb{Z}\\}$, tập giá trị $\\mathbb{R}$; là **hàm số lẻ**, tuần hoàn với chu kì $\\pi$; nghịch biến trên mỗi khoảng $(k\\pi; \\pi + k\\pi)$ ($k \\in \\mathbb{Z}$)."
+        ],
+        "diagramId": "t11-c1-b3-tan-graph",
+        "diagramCaption": "Đồ thị y = tan x"
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-1-14-trang-30-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.14",
+      "sectionTitle": "Bài tập",
+      "page": "30",
+      "excerpt": "Tìm tập xác định của hai hàm số lượng giác y = (1 - cos x)/sin x và y = sqrt((1 + cos x)/(2 - cos x)).",
+      "prompt": "Tìm tập xác định của các hàm số sau:\na) $y = \\dfrac{1 - \\cos x}{\\sin x}$; $\\quad$ b) $y = \\sqrt{\\dfrac{1 + \\cos x}{2 - \\cos x}}$.",
+      "solution": [
+        "**a)** Biểu thức $\\dfrac{1 - \\cos x}{\\sin x}$ xác định khi và chỉ khi:",
+        "$\\sin x \\ne 0 \\Leftrightarrow x \\ne k\\pi$ ($k \\in \\mathbb{Z}$).",
+        "Vậy tập xác định của hàm số là $D = \\mathbb{R} \\setminus \\{k\\pi \\mid k \\in \\mathbb{Z}\\}$.",
+        "**b)** Với mọi $x \\in \\mathbb{R}$, ta luôn có $-1 \\le \\cos x \\le 1$, suy ra:",
+        "• $1 + \\cos x \\ge 0$;",
+        "• $2 - \\cos x \\ge 2 - 1 = 1 > 0$.",
+        "Do đó $\\dfrac{1 + \\cos x}{2 - \\cos x} \\ge 0$ với mọi $x \\in \\mathbb{R}$. Vậy tập xác định của hàm số là $D = \\mathbb{R}$."
+      ]
+    },
+    {
+      "slug": "bai-1-15-trang-30-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.15",
+      "sectionTitle": "Bài tập",
+      "page": "30",
+      "excerpt": "Xét tính chẵn, lẻ của 4 hàm số lượng giác.",
+      "prompt": "Xét tính chẵn lẻ của các hàm số sau:\na) $y = \\sin 2x + \\tan 2x$; $\\quad$ b) $y = \\cos x + \\sin^2 x$;\nc) $y = \\sin x \\cos 2x$; $\\quad$ d) $y = \\sin x + \\cos x$.",
+      "solution": [
+        "**a)** Xét $f(x) = \\sin 2x + \\tan 2x$. TXĐ $D = \\mathbb{R} \\setminus \\left\\{\\dfrac{\\pi}{4} + k\\dfrac{\\pi}{2} \\mid k \\in \\mathbb{Z}\\right\\}$ là tập đối xứng.",
+        "Với mọi $x \\in D$, ta có $f(-x) = \\sin(-2x) + \\tan(-2x) = -\\sin 2x - \\tan 2x = -f(x)$.",
+        "Vậy hàm số đã cho là **hàm số lẻ**.",
+        "**b)** Xét $f(x) = \\cos x + \\sin^2 x$. TXĐ $D = \\mathbb{R}$ là tập đối xứng.",
+        "Với mọi $x \\in \\mathbb{R}$, ta có $f(-x) = \\cos(-x) + [\\sin(-x)]^2 = \\cos x + \\sin^2 x = f(x)$.",
+        "Vậy hàm số đã cho là **hàm số chẵn**.",
+        "**c)** Xét $f(x) = \\sin x \\cos 2x$. TXĐ $D = \\mathbb{R}$ là tập đối xứng.",
+        "Với mọi $x \\in \\mathbb{R}$, ta có $f(-x) = \\sin(-x)\\cos(-2x) = -\\sin x \\cos 2x = -f(x)$.",
+        "Vậy hàm số đã cho là **hàm số lẻ**.",
+        "**d)** Xét $f(x) = \\sin x + \\cos x$. TXĐ $D = \\mathbb{R}$.",
+        "Tại $x = \\dfrac{\\pi}{4}$: $f\\left(\\dfrac{\\pi}{4}\\right) = \\dfrac{\\sqrt{2}}{2} + \\dfrac{\\sqrt{2}}{2} = \\sqrt{2}$, còn $f\\left(-\\dfrac{\\pi}{4}\\right) = -\\dfrac{\\sqrt{2}}{2} + \\dfrac{\\sqrt{2}}{2} = 0$.",
+        "Vì $f\\left(-\\dfrac{\\pi}{4}\\right) \\ne f\\left(\\dfrac{\\pi}{4}\\right)$ và $f\\left(-\\dfrac{\\pi}{4}\\right) \\ne -f\\left(\\dfrac{\\pi}{4}\\right)$ nên hàm số **không chẵn, không lẻ**."
+      ]
+    },
+    {
+      "slug": "bai-1-16-trang-30-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.16",
+      "sectionTitle": "Bài tập",
+      "page": "30",
+      "excerpt": "Tìm tập giá trị của y = 2sin(x - π/4) - 1 và y = sqrt(1 + cos x) - 2.",
+      "prompt": "Tìm tập giá trị của các hàm số sau:\na) $y = 2\\sin\\left(x - \\dfrac{\\pi}{4}\\right) - 1$; $\\quad$ b) $y = \\sqrt{1 + \\cos x} - 2$.",
+      "solution": [
+        "**a)** Với mọi $x \\in \\mathbb{R}$, ta có:",
+        "$-1 \\le \\sin\\left(x - \\dfrac{\\pi}{4}\\right) \\le 1 \\Leftrightarrow -2 \\le 2\\sin\\left(x - \\dfrac{\\pi}{4}\\right) \\le 2 \\Leftrightarrow -3 \\le 2\\sin\\left(x - \\dfrac{\\pi}{4}\\right) - 1 \\le 1$.",
+        "Vậy tập giá trị của hàm số là $T = [-3; 1]$.",
+        "**b)** Với mọi $x \\in \\mathbb{R}$, ta có:",
+        "$-1 \\le \\cos x \\le 1 \\Leftrightarrow 0 \\le 1 + \\cos x \\le 2 \\Leftrightarrow 0 \\le \\sqrt{1 + \\cos x} \\le \\sqrt{2} \\Leftrightarrow -2 \\le \\sqrt{1 + \\cos x} - 2 \\le \\sqrt{2} - 2$.",
+        "Vậy tập giá trị của hàm số là $T = [-2; \\sqrt{2} - 2]$."
+      ]
+    },
+    {
+      "slug": "bai-1-17-trang-30-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.17",
+      "sectionTitle": "Bài tập",
+      "page": "30",
+      "excerpt": "Từ đồ thị hàm số y = tan x, tìm các giá trị x sao cho tan x = 0.",
+      "prompt": "Từ đồ thị của hàm số $y = \\tan x$, hãy tìm các giá trị $x$ sao cho $\\tan x = 0$.",
+      "solutionDiagramId": "t11-c1-b3-tan-graph",
+      "solution": [
+        "Các giá trị $x$ thoả mãn $\\tan x = 0$ chính là hoành độ giao điểm của đồ thị hàm số $y = \\tan x$ với trục hoành $Ox$.",
+        "Quan sát đồ thị $y = \\tan x$ (hình minh họa ở trên), đồ thị cắt trục hoành tại các điểm có hoành độ $x = \\dots, -2\\pi, -\\pi, 0, \\pi, 2\\pi, \\dots$",
+        "Vậy $\\tan x = 0 \\Leftrightarrow x = k\\pi$ ($k \\in \\mathbb{Z}$)."
+      ]
+    },
+    {
+      "slug": "bai-1-18-trang-30-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 1.18",
+      "sectionTitle": "Bài tập",
+      "page": "30",
+      "excerpt": "Mô hình sóng biển h(t) = 90 cos((π/10)t). Tìm chu kì của sóng và chiều cao của sóng.",
+      "prompt": "Giả sử khi một cơn sóng biển đi qua một cái cọc ở ngoài khơi, chiều cao của nước được mô hình hoá bởi hàm số $h(t) = 90\\cos\\left(\\dfrac{\\pi}{10}t\\right)$, trong đó $h(t)$ là độ cao tính bằng centimét trên mực nước biển trung bình tại thời điểm $t$ giây.\na) Tìm chu kì của sóng.\nb) Tìm chiều cao của sóng, tức là khoảng cách theo phương thẳng đứng giữa đáy và đỉnh của sóng.",
+      "solution": [
+        "**a)** Hàm số $h(t) = 90\\cos\\left(\\dfrac{\\pi}{10}t\\right)$ tuần hoàn với chu kì $T > 0$ nhỏ nhất thoả mãn:",
+        "$\\dfrac{\\pi}{10}(t + T) = \\dfrac{\\pi}{10}t + 2\\pi \\Leftrightarrow \\dfrac{\\pi}{10}T = 2\\pi \\Leftrightarrow T = 20$ (giây).",
+        "Vậy chu kì của sóng là $20$ giây.",
+        "**b)** Vì $-1 \\le \\cos\\left(\\dfrac{\\pi}{10}t\\right) \\le 1$ với mọi $t$ nên $-90 \\le h(t) \\le 90$.",
+        "Đỉnh sóng đạt độ cao lớn nhất $h_{\\max} = 90\\text{ cm}$ và đáy sóng đạt độ cao nhỏ nhất $h_{\\min} = -90\\text{ cm}$.",
+        "Do đó chiều cao của sóng là: $h_{\\max} - h_{\\min} = 90 - (-90) = 180\\text{ cm}$ (hay $1{,}8\\text{ m}$)."
+      ]
+    }
+  ]
+}
