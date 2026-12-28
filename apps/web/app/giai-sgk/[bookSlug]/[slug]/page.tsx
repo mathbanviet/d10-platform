@@ -20,6 +20,8 @@ import {
   resolveSgkTheory,
   type SgkExerciseItem,
 } from "../../../../lib/sgkStore";
+import RelatedSeoLinks from "../../../../components/seo/RelatedSeoLinks";
+import SeoFaqSection from "../../../../components/seo/SeoFaqSection";
 import SgkShellLayout, { type SgkSidebarExamRef } from "../../SgkShellLayout";
 import SgkItemDetailClient from "./SgkItemDetailClient";
 import SgkTheoryDetailClient from "./SgkTheoryDetailClient";
@@ -180,12 +182,24 @@ export default async function SgkSubPage({ params }: PageProps) {
             { label: "Lý thuyết" },
           ]}
         >
-          <SgkTheoryDetailClient
-            book={book}
-            lesson={lesson}
-            theory={theory}
-            nextLessons={nextLessons}
-          />
+          <div className="space-y-6">
+            <SgkTheoryDetailClient
+              book={book}
+              lesson={lesson}
+              theory={theory}
+              nextLessons={nextLessons}
+            />
+            <RelatedSeoLinks
+              grade={book.grade}
+              topicTags={[book.slug, lesson.chapterId, lesson.lessonSlug]}
+              bookSlug={book.slug}
+              bookTitle={book.shortTitle}
+              siblingLinks={nextLessons.map((l) => ({
+                href: `/giai-sgk/${book.slug}/${l.slug}`,
+                label: l.title,
+              }))}
+            />
+          </div>
         </SgkShellLayout>
       </>
     );
@@ -290,17 +304,49 @@ export default async function SgkSubPage({ params }: PageProps) {
             { label: item.label },
           ]}
         >
-          <SgkItemDetailClient
-            book={book}
-            lesson={lesson}
-            item={item}
-            prevHref={prevHref}
-            prevLabel={prevLabel}
-            nextHref={nextHref}
-            nextLabel={nextLabel}
-            siblingItems={lesson.items}
-            nextLessons={nextLessons}
-          />
+          <div className="space-y-6">
+            <SgkItemDetailClient
+              book={book}
+              lesson={lesson}
+              item={item}
+              prevHref={prevHref}
+              prevLabel={prevLabel}
+              nextHref={nextHref}
+              nextLabel={nextLabel}
+              siblingItems={lesson.items}
+              nextLessons={nextLessons}
+            />
+            <SeoFaqSection
+              title={`Câu hỏi thường gặp về ${item.label} (${book.shortTitle})`}
+              faqs={[
+                {
+                  question: `${item.label} (${item.pageLabel ?? `trang ${item.page}`}) thuộc bài học nào của ${book.shortTitle}?`,
+                  answer: `${item.label} nằm trong ${lesson.title} (Tập ${lesson.volume}, SGK ${book.subject} ${book.grade} Kết nối tri thức). Bạn có thể xem lại toàn bộ lý thuyết trọng tâm và các bài tập cùng bài học ngay trong mục lục bên trái.`,
+                },
+                {
+                  question: `Có thể dùng máy tính huy-990 PRO để kiểm tra lại kết quả ${item.label} không?`,
+                  answer: `Có. Bạn bấm nút huy-990 PRO ngay trên thanh công cụ để kiểm tra nhanh phép tính, phương trình, đạo hàm, tích phân hoặc thống kê mà không cần rời khỏi trang bài giải.`,
+                },
+                {
+                  question: `Nếu chưa hiểu một bước trong lời giải ${item.label} thì hỏi ở đâu?`,
+                  answer: `Bạn có thể bấm nút Hỏi iChat AI ngay cuối bài để Gia sư AI giải thích chi tiết từng bước biến đổi theo đúng kiến thức SGK Kết nối tri thức.`,
+                },
+              ]}
+            />
+            <RelatedSeoLinks
+              grade={book.grade}
+              topicTags={[book.slug, lesson.chapterId, lesson.lessonSlug, item.slug]}
+              bookSlug={book.slug}
+              bookTitle={book.shortTitle}
+              siblingLinks={lesson.items
+                .filter((sib) => sib.slug !== item.slug)
+                .slice(0, 6)
+                .map((sib) => ({
+                  href: `/giai-sgk/${book.slug}/${sib.slug}`,
+                  label: `${sib.label} (tr.${sib.page})`,
+                }))}
+            />
+          </div>
         </SgkShellLayout>
       </>
     );
@@ -572,6 +618,22 @@ export default async function SgkSubPage({ params }: PageProps) {
               ))}
             </div>
           )}
+        </div>
+
+        <div className="mt-6">
+          <RelatedSeoLinks
+            grade={book.grade}
+            topicTags={[book.slug, chapter?.id ?? "", lessonRef.slug]}
+            bookSlug={book.slug}
+            bookTitle={book.shortTitle}
+            siblingLinks={(chapter?.lessons ?? [])
+              .filter((l) => l.slug !== lessonRef.slug)
+              .slice(0, 6)
+              .map((l) => ({
+                href: `/giai-sgk/${book.slug}/${l.slug}`,
+                label: l.title,
+              }))}
+          />
         </div>
       </SgkShellLayout>
     </>

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getAllCasGuides } from "../lib/casGuides";
 import { getAllPosts } from "../lib/posts";
 import { QUANTUM_MESH_NODES, SITE_BASE_URL } from "../lib/quantumMesh";
 import { getAllSgkBooks, getAllSgkSubPaths } from "../lib/sgkStore";
@@ -10,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_BASE_URL}/`, lastModified: now, changeFrequency: "daily", priority: 1.0 },
     { url: `${SITE_BASE_URL}/tri-thuc`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
     { url: `${SITE_BASE_URL}/giai-sgk`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
+    { url: `${SITE_BASE_URL}/huong-dan-cas`, lastModified: now, changeFrequency: "weekly", priority: 0.94 },
     { url: `${SITE_BASE_URL}/tong-quan`, lastModified: now, changeFrequency: "daily", priority: 0.92 },
     { url: `${SITE_BASE_URL}/apps-new`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
     { url: `${SITE_BASE_URL}/ichat`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
@@ -57,5 +59,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: sub.kind === "theory" ? 0.92 : sub.kind === "item" ? 0.9 : 0.88,
   }));
 
-  return [...corePages, ...sgkBookPages, ...sgkSubPages, ...postPages, ...knowledgePages];
+  const casGuidePages: MetadataRoute.Sitemap = getAllCasGuides().map((guide) => ({
+    url: `${SITE_BASE_URL}/huong-dan-cas/${guide.slug}`,
+    lastModified: new Date(guide.updatedAt),
+    changeFrequency: "weekly",
+    priority: 0.9,
+  }));
+
+  return [
+    ...corePages,
+    ...sgkBookPages,
+    ...sgkSubPages,
+    ...casGuidePages,
+    ...postPages,
+    ...knowledgePages,
+  ];
 }
