@@ -9768,6 +9768,51 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t11-c5-b15-5-6-prompt":
+      return (
+        <svg
+          viewBox="0 0 265 168"
+          className="w-full max-w-[255px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 5.3: Tam giác ABC vuông tại A, AB = h, góc B = alpha và đường gấp khúc vô hạn AA1A2A3..."
+        >
+          {/* A(36,144), B(36,24) [h = 120], C(236,144) [AC = 200] => sin(B) = 200/sqrt(54400) ≈ 0.8575, cos(B) ≈ 0.5145 */}
+          {/* Hình chiếu chính xác theo phép chiếu vuông góc liên tiếp:
+              A1 trên BC: (89, 55.8); A2 trên AC: (89, 144);
+              A3 trên BC: (128, 79.2); A4 trên AC: (128, 144);
+              A5 trên BC: (156.7, 96.4); A6 trên AC: (156.7, 144);
+              A7 trên BC: (177.7, 109); A8 trên AC: (177.7, 144) */}
+          <polygon points="36,144 36,24 236,144" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.9" />
+          {/* Kí hiệu góc vuông tại A */}
+          <polyline points="36,133 47,133 47,144" fill="none" stroke="#334155" strokeWidth="1.2" />
+          {/* Cung góc alpha tại B */}
+          <path d="M 36,48 A 24,24 0 0,0 56.6,36.4" fill="none" stroke="#dc2626" strokeWidth="1.7" />
+          <text x="43" y="59" fontSize="11.5" fontStyle="italic" fontWeight="800" fill="#dc2626">α</text>
+
+          {/* Đường gấp khúc vô hạn AA1A2A3A4A5A6A7A8 màu đỏ */}
+          <polyline
+            points="36,144 89,55.8 89,144 128,79.2 128,144 156.7,96.4 156.7,144 177.7,109 177.7,144 193.2,118.3 193.2,144"
+            fill="none"
+            stroke="#dc2626"
+            strokeWidth="1.8"
+          />
+          {/* Kí hiệu góc vuông tại A2, A4 */}
+          <polyline points="89,136 97,136 97,144" fill="none" stroke="#334155" strokeWidth="1" />
+          <polyline points="128,137 135,137 135,144" fill="none" stroke="#334155" strokeWidth="1" />
+
+          <text x="23" y="150" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0284c7">A</text>
+          <text x="24" y="25" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0284c7">B</text>
+          <text x="240" y="150" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0284c7">C</text>
+          <text x="22" y="88" fontSize="12" fontStyle="italic" fontWeight="700" fill="#0f172a">h</text>
+          <text x="87" y="48" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#0284c7">A₁</text>
+          <text x="84" y="157" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#0284c7">A₂</text>
+          <text x="126" y="72" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#0284c7">A₃</text>
+          <text x="123" y="157" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#0284c7">A₄</text>
+          <text x="155" y="90" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#0284c7">A₅</text>
+          <text x="152" y="157" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#0284c7">A₆</text>
+        </svg>
+      );
+
     default:
       return null;
   }

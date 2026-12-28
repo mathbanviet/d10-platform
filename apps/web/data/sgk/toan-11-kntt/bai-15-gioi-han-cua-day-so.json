@@ -1,0 +1,134 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-15-gioi-han-cua-day-so",
+  "chapterId": "chuong-5",
+  "volume": 1,
+  "title": "Bài 15: Giới hạn của dãy số",
+  "seoTitle": "Giải Toán 11 Bài 15: Giới hạn của dãy số (Kết nối tri thức)",
+  "summary": "Tổng hợp Lý thuyết trọng tâm về giới hạn hữu hạn của dãy số, quy tắc tính giới hạn, tổng cấp số nhân lùi vô hạn, giới hạn vô cực và lời giải chi tiết 100% bài tập 5.1 đến 5.6 trang 109 SGK Toán 11 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-28",
+  "theory": {
+    "slug": "ly-thuyet-bai-15-gioi-han-cua-day-so",
+    "title": "Lý thuyết Bài 15: Giới hạn của dãy số (Toán 11 KNTT)",
+    "summary": "Các giới hạn cơ bản của dãy số, định lí phép toán trên giới hạn hữu hạn, công thức tổng cấp số nhân lùi vô hạn và các quy tắc giới hạn vô cực.",
+    "blocks": [
+      {
+        "heading": "1. Giới hạn hữu hạn và các phép toán trên giới hạn",
+        "boxTitle": "Giới hạn cơ bản & Quy tắc tính",
+        "boxContent": [
+          "• $\\lim\\limits_{n\\to+\\infty}\\dfrac{1}{n^k} = 0$ ($k \\in \\mathbb{N}^*$); $\\quad \\lim\\limits_{n\\to+\\infty}\\dfrac{c}{n^k} = 0$; $\\quad \\lim\\limits_{n\\to+\\infty} q^n = 0$ (nếu $|q| < 1$); $\\quad \\lim\\limits_{n\\to+\\infty} c = c$.",
+          "• Nếu $\\lim u_n = a$ và $\\lim v_n = b$ thì: $\\lim(u_n \\pm v_n) = a \\pm b$; $\\lim(u_n v_n) = ab$; $\\lim\\dfrac{u_n}{v_n} = \\dfrac{a}{b}$ (với $b \\ne 0$); và nếu $u_n \\ge 0$ thì $a \\ge 0$, $\\lim\\sqrt{u_n} = \\sqrt{a}$."
+        ]
+      },
+      {
+        "heading": "2. Tổng của cấp số nhân lùi vô hạn & Giới hạn vô cực",
+        "boxTitle": "Cấp số nhân lùi vô hạn & Quy tắc vô cực",
+        "boxContent": [
+          "• **Tổng cấp số nhân lùi vô hạn** ($|q| < 1$): $S = u_1 + u_1q + u_1q^2 + \\dots = \\dfrac{u_1}{1 - q}$.",
+          "• **Giới hạn vô cực**: $\\lim n^k = +\\infty$ ($k \\in \\mathbb{N}^*$); $\\lim q^n = +\\infty$ ($q > 1$).",
+          "• Nếu $\\lim u_n = a$ và $\\lim v_n = \\pm\\infty$ thì $\\lim\\dfrac{u_n}{v_n} = 0$. Nếu $\\lim u_n = +\\infty$ và $\\lim v_n = a > 0$ thì $\\lim(u_n v_n) = +\\infty$."
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-5-1-trang-109-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.1",
+      "sectionTitle": "Bài tập",
+      "page": "109",
+      "excerpt": "Tính hai giới hạn hữu hạn của dãy số dạng phân thức và dạng vô định có căn bậc hai.",
+      "prompt": "Tìm các giới hạn sau:\na) $\\lim\\limits_{n\\to+\\infty}\\dfrac{n^2 + n + 1}{2n^2 + 1}$; $\\quad$ b) $\\lim\\limits_{n\\to+\\infty}\\left(\\sqrt{n^2 + 2n} - n\\right)$.",
+      "solution": [
+        "**a)** Chia cả tử và mẫu cho $n^2$:",
+        "$\\lim\\limits_{n\\to+\\infty}\\dfrac{n^2 + n + 1}{2n^2 + 1} = \\lim\\limits_{n\\to+\\infty}\\dfrac{1 + \\dfrac{1}{n} + \\dfrac{1}{n^2}}{2 + \\dfrac{1}{n^2}} = \\dfrac{1 + 0 + 0}{2 + 0} = \\dfrac{1}{2}$.",
+        "**b)** Nhân và chia với biểu thức liên hợp $\\sqrt{n^2 + 2n} + n$:",
+        "$\\lim\\limits_{n\\to+\\infty}\\left(\\sqrt{n^2 + 2n} - n\\right) = \\lim\\limits_{n\\to+\\infty}\\dfrac{(n^2 + 2n) - n^2}{\\sqrt{n^2 + 2n} + n} = \\lim\\limits_{n\\to+\\infty}\\dfrac{2n}{\\sqrt{n^2 + 2n} + n} = \\lim\\limits_{n\\to+\\infty}\\dfrac{2}{\\sqrt{1 + \\dfrac{2}{n}} + 1} = \\dfrac{2}{1 + 1} = 1$."
+      ]
+    },
+    {
+      "slug": "bai-5-2-trang-109-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.2",
+      "sectionTitle": "Bài tập",
+      "page": "109",
+      "excerpt": "Cho lim un = 2 và lim vn = 3. Tính lim u_n^2/(vn - un) và lim sqrt(un + 2vn).",
+      "prompt": "Cho hai dãy số không âm $(u_n)$ và $(v_n)$ với $\\lim\\limits_{n\\to+\\infty} u_n = 2$ và $\\lim\\limits_{n\\to+\\infty} v_n = 3$. Tìm các giới hạn sau:\na) $\\lim\\limits_{n\\to+\\infty}\\dfrac{u_n^2}{v_n - u_n}$; $\\quad$ b) $\\lim\\limits_{n\\to+\\infty}\\sqrt{u_n + 2v_n}$.",
+      "solution": [
+        "**a)** $\\lim\\limits_{n\\to+\\infty}\\dfrac{u_n^2}{v_n - u_n} = \\dfrac{2^2}{3 - 2} = 4$.",
+        "**b)** $\\lim\\limits_{n\\to+\\infty}\\sqrt{u_n + 2v_n} = \\sqrt{2 + 2 \\cdot 3} = \\sqrt{8} = 2\\sqrt{2}$."
+      ]
+    },
+    {
+      "slug": "bai-5-3-trang-109-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.3",
+      "sectionTitle": "Bài tập",
+      "page": "109",
+      "excerpt": "Tìm giới hạn vô cực của dãy số un = (n² + 1)/(2n - 1) và vn = sqrt(2n² + 1) - n.",
+      "prompt": "Tìm giới hạn của các dãy số cho bởi:\na) $u_n = \\dfrac{n^2 + 1}{2n - 1}$; $\\quad$ b) $v_n = \\sqrt{2n^2 + 1} - n$.",
+      "solution": [
+        "**a)** Viết lại $u_n = n \\cdot \\dfrac{1 + \\dfrac{1}{n^2}}{2 - \\dfrac{1}{n}}$.",
+        "Vì $\\lim\\limits_{n\\to+\\infty} n = +\\infty$ và $\\lim\\limits_{n\\to+\\infty}\\dfrac{1 + \\dfrac{1}{n^2}}{2 - \\dfrac{1}{n}} = \\dfrac{1}{2} > 0$ nên $\\lim\\limits_{n\\to+\\infty} u_n = +\\infty$.",
+        "**b)** Đặt $n$ làm nhân tử chung: $v_n = n\\left(\\sqrt{2 + \\dfrac{1}{n^2}} - 1\\right)$.",
+        "Vì $\\lim\\limits_{n\\to+\\infty} n = +\\infty$ và $\\lim\\limits_{n\\to+\\infty}\\left(\\sqrt{2 + \\dfrac{1}{n^2}} - 1\\right) = \\sqrt{2} - 1 > 0$ nên $\\lim\\limits_{n\\to+\\infty} v_n = +\\infty$."
+      ]
+    },
+    {
+      "slug": "bai-5-4-trang-109-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.4",
+      "sectionTitle": "Bài tập",
+      "page": "109",
+      "excerpt": "Viết các số thập phân vô hạn tuần hoàn 1,(12) và 3,(102) dưới dạng phân số.",
+      "prompt": "Viết các số thập phân vô hạn tuần hoàn sau đây dưới dạng phân số:\na) $1,(12) = 1{,}121212\\dots$; $\\quad$ b) $3,(102) = 3{,}102102102\\dots$",
+      "solution": [
+        "**a)** Ta phân tích $1,(12) = 1 + \\dfrac{12}{10^2} + \\dfrac{12}{10^4} + \\dfrac{12}{10^6} + \\dots$",
+        "Tổng $\\dfrac{12}{10^2} + \\dfrac{12}{10^4} + \\dots$ là tổng cấp số nhân lùi vô hạn với $u_1 = \\dfrac{12}{100}$ và $q = \\dfrac{1}{100}$:",
+        "$1,(12) = 1 + \\dfrac{\\dfrac{12}{100}}{1 - \\dfrac{1}{100}} = 1 + \\dfrac{12}{99} = 1 + \\dfrac{4}{33} = \\dfrac{37}{33}$.",
+        "**b)** Tương tự, $3,(102) = 3 + \\dfrac{102}{10^3} + \\dfrac{102}{10^6} + \\dots$ (cấp số nhân lùi vô hạn với $u_1 = \\dfrac{102}{1\\,000}$ và $q = \\dfrac{1}{1\\,000}$):",
+        "$3,(102) = 3 + \\dfrac{\\dfrac{102}{1\\,000}}{1 - \\dfrac{1}{1\\,000}} = 3 + \\dfrac{102}{999} = 3 + \\dfrac{34}{333} = \\dfrac{1\\,033}{333}$."
+      ]
+    },
+    {
+      "slug": "bai-5-5-trang-109-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.5",
+      "sectionTitle": "Bài tập",
+      "page": "109",
+      "excerpt": "Bệnh nhân uống 150 mg thuốc mỗi ngày, lượng thuốc cũ còn lại 5%. Tính lượng thuốc sau ngày thứ 5 và khi dùng lâu dài.",
+      "prompt": "Một bệnh nhân hằng ngày phải uống một viên thuốc $150\\text{ mg}$. Sau ngày đầu, trước mỗi lần uống, hàm lượng thuốc cũ trong cơ thể vẫn còn $5\\%$. Tính lượng thuốc có trong cơ thể sau khi uống viên thuốc của ngày thứ $5$. Ước tính lượng thuốc trong cơ thể nếu bệnh nhân sử dụng thuốc trong một thời gian dài.",
+      "solution": [
+        "Gọi $u_n$ (mg) là lượng thuốc có trong cơ thể ngay sau khi uống viên thuốc của ngày thứ $n$.",
+        "• Ngày $1$: $u_1 = 150$.",
+        "• Ngày $2$: $u_2 = 150 + 150 \\cdot 0{,}05$.",
+        "• Tổng quát, sau khi uống viên thuốc ngày thứ $n$, lượng thuốc trong cơ thể là tổng $n$ số hạng đầu của cấp số nhân với số hạng đầu $150$ và công bội $q = 0{,}05$:",
+        "$u_n = 150\\left(1 + 0{,}05 + 0{,}05^2 + \\dots + 0{,}05^{n-1}\\right) = 150 \\cdot \\dfrac{1 - 0{,}05^n}{1 - 0{,}05}$.",
+        "• Sau khi uống viên thuốc của ngày thứ $5$: $u_5 = 150 \\cdot \\dfrac{1 - 0{,}05^5}{0{,}95} \\approx 157{,}89\\text{ mg}$.",
+        "• Nếu sử dụng thuốc trong thời gian dài ($n \\to +\\infty$), lượng thuốc trong cơ thể tiến tới giới hạn:",
+        "$L = \\lim\\limits_{n\\to+\\infty} u_n = \\dfrac{150}{1 - 0{,}05} = \\dfrac{3\\,000}{19} \\approx 157{,}89\\text{ mg}$."
+      ]
+    },
+    {
+      "slug": "bai-5-6-trang-109-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.6",
+      "sectionTitle": "Bài tập",
+      "page": "109",
+      "excerpt": "Tam giác ABC vuông tại A, AB = h, góc B = α (Hình 5.3). Tính độ dài đường gấp khúc vô hạn AA1A2A3... theo h và α.",
+      "prompt": "Cho tam giác $ABC$ vuông tại $A$, có $AB = h$ và góc $B$ bằng $\\alpha$ (Hình 5.3). Từ $A$ kẻ $AA_1 \\perp BC$, từ $A_1$ kẻ $A_1A_2 \\perp AC$, sau đó lại kẻ $A_2A_3 \\perp BC$. Tiếp tục quá trình trên, ta được đường gấp khúc vô hạn $AA_1A_2A_3\\dots$. Tính độ dài đường gấp khúc này theo $h$ và $\\alpha$.",
+      "diagramId": "t11-c5-b15-5-6-prompt",
+      "diagramCaption": "Hình 5.3",
+      "solution": [
+        "Xét các tam giác vuông liên tiếp trong Hình 5.3 ($0^\\circ < \\alpha < 90^\\circ$):",
+        "• Trong $\\triangle AA_1B$ vuông tại $A_1$: $AA_1 = AB \\cdot \\sin\\alpha = h\\sin\\alpha$.",
+        "• Vì $\\widehat{BAA_1} = 90^\\circ - \\alpha$ nên $\\widehat{A_1AA_2} = \\alpha$. Trong $\\triangle AA_2A_1$ vuông tại $A_2$: $A_1A_2 = AA_1 \\cdot \\sin\\alpha = h\\sin^2\\alpha$.",
+        "• Vì $A_1A_2 \\parallel AB$ (cùng vuông góc $AC$) nên $\\widehat{A_2A_1A_3} = \\widehat{B} = \\alpha$. Trong $\\triangle A_1A_3A_2$ vuông tại $A_3$: $A_2A_3 = A_1A_2 \\cdot \\sin\\alpha = h\\sin^3\\alpha$.",
+        "Bằng cách lặp tương tự, độ dài các đoạn gấp khúc $AA_1, A_1A_2, A_2A_3, \\dots$ lập thành một **cấp số nhân lùi vô hạn** với số hạng đầu $u_1 = h\\sin\\alpha$ và công bội $q = \\sin\\alpha$ ($0 < \\sin\\alpha < 1$).",
+        "Vậy độ dài đường gấp khúc vô hạn $AA_1A_2A_3\\dots$ là:",
+        "$S = \\dfrac{u_1}{1 - q} = \\dfrac{h\\sin\\alpha}{1 - \\sin\\alpha}$."
+      ]
+    }
+  ]
+}
