@@ -1,0 +1,161 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-26-khoang-cach",
+  "chapterId": "chuong-7",
+  "volume": 2,
+  "title": "Bài 26: Khoảng cách",
+  "seoTitle": "Giải Toán 11 Bài 26: Khoảng cách (Kết nối tri thức Tập 2)",
+  "summary": "Lý thuyết trọng tâm, 6 hình vẽ 3D SVG minh họa và lời giải chi tiết 100% bài tập Bài 26 (7.22 – 7.27) trang 59 SGK Toán 11 Kết nối tri thức Tập 2.",
+  "updatedAt": "2026-12-29",
+  "theory": {
+    "slug": "ly-thuyet-bai-26-khoang-cach",
+    "title": "Lý thuyết Bài 26: Khoảng cách",
+    "summary": "Khái niệm và cách tính khoảng cách từ một điểm đến đường thẳng, đến mặt phẳng; khoảng cách giữa đường thẳng và mặt phẳng song song, hai mặt phẳng song song và hai đường thẳng chéo nhau.",
+    "blocks": [
+      {
+        "heading": "1. Khoảng cách từ điểm đến đường thẳng, mặt phẳng và giữa các hình song song",
+        "boxTitle": "Định nghĩa cơ bản",
+        "boxContent": [
+          "**Khoảng cách từ điểm $M$ đến mặt phẳng $(P)$**: là độ dài đoạn thẳng $MH$, với $H$ là hình chiếu vuông góc của $M$ trên $(P)$, kí hiệu $d(M, (P)) = MH$.",
+          "**Khoảng cách giữa đường thẳng $a$ và mặt phẳng $(P)$ song song**: $d(a, (P)) = d(M, (P))$ với $M$ là điểm tuỳ ý trên $a$.",
+          "**Khoảng cách giữa hai mặt phẳng song song $(P)$ và $(Q)$**: $d((P), (Q)) = d(M, (Q))$ với $M$ là điểm tuỳ ý trên $(P)$."
+        ],
+        "diagramId": "t11-c7-b26-theory",
+        "diagramCaption": "Khoảng cách từ điểm đến mặt phẳng và đoạn vuông góc chung của hai đường thẳng chéo nhau"
+      },
+      {
+        "heading": "2. Đường vuông góc chung và khoảng cách giữa hai đường thẳng chéo nhau",
+        "boxTitle": "Đường vuông góc chung",
+        "boxContent": [
+          "Đường thẳng $\\Delta$ cắt cả hai đường thẳng chéo nhau $a, b$ và vuông góc với cả hai đường thẳng đó gọi là **đường vuông góc chung** của $a$ và $b$.",
+          "Nếu $\\Delta$ cắt $a$ tại $M$ và cắt $b$ tại $N$ thì đoạn $MN$ gọi là **đoạn vuông góc chung** và $d(a, b) = MN$.",
+          "**Tính chất quy đổi**: $d(a, b) = d(a, (P))$, trong đó $(P)$ là mặt phẳng chứa $b$ và song song với $a$; hoặc $d(a, b) = d((P), (Q))$ với $(P) \\parallel (Q)$, $a \\subset (P)$ và $b \\subset (Q)$."
+        ],
+        "note": "Trong bài toán tính khoảng cách từ một điểm đến mặt phẳng nghiêng, ta thường dùng kĩ thuật dời điểm về chân đường cao hình chóp."
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-7-22-trang-59-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.22 trang 59 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 59,
+      "excerpt": "Tính chiều cao hình chóp S.ABCD, khoảng cách giữa BC và (SAD), đường vuông góc chung và khoảng cách giữa AB và SD.",
+      "prompt": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, mặt bên $SAD$ là tam giác đều và $(SAD) \\perp (ABCD)$.\na) Tính chiều cao của hình chóp.\nb) Tính khoảng cách giữa $BC$ và $(SAD)$.\nc) Xác định đường vuông góc chung và tính khoảng cách giữa $AB$ và $SD$.",
+      "diagramId": "t11-c7-b26-7-22",
+      "diagramCaption": "Hình chóp S.ABCD có (SAD) ⊥ (ABCD), đường cao SH và đoạn AK ⊥ SD",
+      "solution": [
+        "**a)** Gọi $H$ là trung điểm của cạnh $AD$. Vì $\\triangle SAD$ đều cạnh $a$ nên $SH \\perp AD$ và $SH = \\dfrac{a\\sqrt{3}}{2}$.",
+        "Mặt khác $(SAD) \\perp (ABCD)$ theo giao tuyến $AD$, mà $SH \\subset (SAD)$ và $SH \\perp AD$ nên $SH \\perp (ABCD)$.",
+        "Vậy chiều cao của hình chóp $S.ABCD$ là $SH = \\dfrac{a\\sqrt{3}}{2}$.",
+        "**b)** Vì $BC \\parallel AD$ và $AD \\subset (SAD)$ nên $BC \\parallel (SAD)$, suy ra $d(BC, (SAD)) = d(B, (SAD))$.",
+        "Ta có $BA \\perp AD$ (do $ABCD$ là hình vuông) và $BA \\perp SH$ (do $SH \\perp (ABCD)$), suy ra $BA \\perp (SAD)$ tại $A$.",
+        "Vậy $d(BC, (SAD)) = BA = a$.",
+        "**c)** Trong mặt phẳng $(SAD)$, gọi $K$ là trung điểm của $SD$. Vì $\\triangle SAD$ đều nên $AK \\perp SD$ và $AK = \\dfrac{a\\sqrt{3}}{2}$.",
+        "Lại có $AB \\perp (SAD)$ (chứng minh trên) mà $AK \\subset (SAD)$ nên $AK \\perp AB$.",
+        "Do $AK$ cắt và vuông góc với cả $AB$ (tại $A$) và $SD$ (tại $K$) nên **đường thẳng $AK$ là đường vuông góc chung** của $AB$ và $SD$, và $d(AB, SD) = AK = \\dfrac{a\\sqrt{3}}{2}$."
+      ]
+    },
+    {
+      "slug": "bai-7-23-trang-59-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.23 trang 59 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 59,
+      "excerpt": "Tính khoảng cách giữa CC' và (BB'D'D), tìm đường vuông góc chung và khoảng cách giữa AC và B'D' trong hình hộp chữ nhật.",
+      "prompt": "Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AA' = a$, $AB = b$, $BC = c$.\na) Tính khoảng cách giữa $CC'$ và $(BB'D'D)$.\nb) Xác định đường vuông góc chung và tính khoảng cách giữa $AC$ và $B'D'$.",
+      "diagramId": "t11-c7-b26-7-23",
+      "diagramCaption": "Hình hộp chữ nhật ABCD.A'B'C'D' với CH ⊥ BD và OO' ⊥ AC, B'D'",
+      "solution": [
+        "**a)** Vì $CC' \\parallel BB'$ và $BB' \\subset (BB'D'D)$ nên $CC' \\parallel (BB'D'D)$, suy ra $d(CC', (BB'D'D)) = d(C, (BB'D'D))$.",
+        "Trong mặt phẳng $(ABCD)$, kẻ $CH \\perp BD$ ($H \\in BD$). Do $BB' \\perp (ABCD)$ nên $BB' \\perp CH$, suy ra $CH \\perp (BB'D'D)$ tại $H$.",
+        "Xét $\\triangle BCD$ vuông tại $C$ có $CD = AB = b$, $BC = c$ và đường cao $CH$:",
+        "$$\\dfrac{1}{CH^2} = \\dfrac{1}{BC^2} + \\dfrac{1}{CD^2} = \\dfrac{1}{c^2} + \\dfrac{1}{b^2} = \\dfrac{b^2 + c^2}{b^2c^2} \\Rightarrow CH = \\dfrac{bc}{\\sqrt{b^2 + c^2}}.$$",
+        "Vậy $d(CC', (BB'D'D)) = \\dfrac{bc}{\\sqrt{b^2 + c^2}}$.",
+        "**b)** Gọi $O = AC \\cap BD$ và $O' = A'C' \\cap B'D'$ lần lượt là tâm hai đáy hình chữ nhật $ABCD$ và $A'B'C'D'$.",
+        "Ta có $OO' \\parallel AA'$ và $OO' = AA' = a$. Vì $AA' \\perp (ABCD)$ và $AA' \\perp (A'B'C'D')$ nên $OO' \\perp (ABCD)$ và $OO' \\perp (A'B'C'D')$, suy ra $OO' \\perp AC$ tại $O$ và $OO' \\perp B'D'$ tại $O'$.",
+        "Vậy **đường thẳng $OO'$ là đường vuông góc chung** của $AC$ và $B'D'$, và $d(AC, B'D') = OO' = a$."
+      ]
+    },
+    {
+      "slug": "bai-7-24-trang-59-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.24 trang 59 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 59,
+      "excerpt": "Chứng minh MN là đường vuông góc chung của AB, CD và các cặp cạnh đối diện tứ diện đều ABCD vuông góc nhau.",
+      "prompt": "Cho tứ diện $ABCD$ có tất cả các cạnh đều bằng $a$. Gọi $M, N$ lần lượt là trung điểm của các cạnh $AB$ và $CD$. Chứng minh:\na) $MN$ là đường vuông góc chung của $AB$ và $CD$;\nb) Các cặp cạnh đối diện trong tứ diện $ABCD$ đều vuông góc với nhau.",
+      "diagramId": "t11-c7-b26-7-24",
+      "diagramCaption": "Tứ diện đều ABCD có đoạn vuông góc chung MN của AB và CD",
+      "solution": [
+        "**a)** Vì các tam giác $ACD$ và $BCD$ đều cạnh $a$ có $N$ là trung điểm $CD$ nên $AN = BN = \\dfrac{a\\sqrt{3}}{2}$.",
+        "Suy ra $\\triangle NAB$ cân tại $N$; mà $M$ là trung điểm của $AB$ nên $MN \\perp AB$.",
+        "Chứng minh tương tự, $CM = DM = \\dfrac{a\\sqrt{3}}{2} \\Rightarrow \\triangle MCD$ cân tại $M \\Rightarrow MN \\perp CD$.",
+        "Vì $MN$ cắt và vuông góc với cả hai đường thẳng $AB$ và $CD$ nên **$MN$ là đường vuông góc chung** của $AB$ và $CD$.",
+        "**b)** Do $\\triangle ACD$ và $\\triangle BCD$ đều có $N$ là trung điểm $CD$ nên $CD \\perp AN$ và $CD \\perp BN$, suy ra $CD \\perp (ABN)$.",
+        "Vì $AB \\subset (ABN)$ nên $CD \\perp AB$.",
+        "Tương tự, với hai cặp cạnh đối còn lại ta cũng chứng minh được $AC \\perp BD$ và $AD \\perp BC$. Vậy mọi cặp cạnh đối diện trong tứ diện đều $ABCD$ đều vuông góc với nhau."
+      ]
+    },
+    {
+      "slug": "bai-7-25-trang-59-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.25 trang 59 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 59,
+      "excerpt": "Chứng minh (D'AC) // (BC'A'), DB' vuông góc hai mặt phẳng đó, tìm giao điểm E, F và tính d((D'AC), (BC'A')).",
+      "prompt": "Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$.\na) Chứng minh hai mặt phẳng $(D'AC)$ và $(BC'A')$ song song với nhau và $DB'$ vuông góc với cả hai mặt phẳng đó.\nb) Xác định các giao điểm $E, F$ của $DB'$ với $(D'AC)$ và $(BC'A')$. Tính khoảng cách $d((D'AC), (BC'A'))$.",
+      "diagramId": "t11-c7-b26-7-25",
+      "diagramCaption": "Hình lập phương ABCD.A'B'C'D' với hai mặt phẳng (D'AC) // (BC'A') và giao điểm E, F trên DB'",
+      "solution": [
+        "**a)** Trong hình lập phương, ta có $AC \\parallel A'C'$ và $D'A \\parallel C'B$ (do $ACC'A'$ và $ADC'B'$ là các hình bình hành). Vì $AC, D'A$ cắt nhau trong $(D'AC)$ nên $(D'AC) \\parallel (BC'A')$.",
+        "Chứng minh $DB' \\perp (D'AC)$:",
+        "- Vì $AC \\perp BD$ và $AC \\perp BB'$ nên $AC \\perp (BDD'B') \\Rightarrow AC \\perp DB'$.",
+        "- Vì $AD' \\perp A'D$ và $AD' \\perp A'B'$ nên $AD' \\perp (A'B'CD) \\Rightarrow AD' \\perp DB'$.",
+        "Vì $DB'$ vuông góc với hai đường thẳng cắt nhau $AC, AD'$ trong $(D'AC)$ nên $DB' \\perp (D'AC)$. Do $(D'AC) \\parallel (BC'A')$ nên $DB' \\perp (BC'A')$.",
+        "**b)** Gọi $O = AC \\cap BD$ và $O' = A'C' \\cap B'D'$. Trong mặt phẳng $(BDD'B')$:",
+        "- Giao điểm $E = DB' \\cap D'O$ là giao điểm của $DB'$ với $(D'AC)$. Vì $OD \\parallel B'D'$ và $OD = \\dfrac{1}{2}B'D'$ nên theo định lí Thalès, $\\dfrac{DE}{EB'} = \\dfrac{1}{2} \\Rightarrow DE = \\dfrac{1}{3}DB'$.",
+        "- Giao điểm $F = DB' \\cap BO'$ là giao điểm của $DB'$ với $(BC'A')$. Tương tự, $\\dfrac{B'F}{FD} = \\dfrac{1}{2} \\Rightarrow B'F = \\dfrac{1}{3}DB'$.",
+        "Suy ra $DE = EF = FB' = \\dfrac{1}{3}DB'$. Vì $DB' = a\\sqrt{3}$ và $EF$ vuông góc với hai mặt phẳng song song $(D'AC)$ và $(BC'A')$, ta có:",
+        "$$d((D'AC), (BC'A')) = EF = \\dfrac{1}{3}DB' = \\dfrac{a\\sqrt{3}}{3}.$$"
+      ]
+    },
+    {
+      "slug": "bai-7-26-trang-59-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.26 trang 59 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 59,
+      "excerpt": "Tính chiều cao giá đỡ ba chân dài 129 cm khi ba gốc chân cách đều nhau 110 cm.",
+      "prompt": "Một giá đỡ ba chân đang được mở sao cho ba gốc chân tạo thành tam giác đều có cạnh bằng $110\\text{ cm}$. Tính chiều cao của giá đỡ, biết mỗi chân của giá đỡ dài $129\\text{ cm}$.",
+      "diagramId": "t11-c7-b26-7-26",
+      "diagramCaption": "Mô hình hình chóp đều S.ABC của giá đỡ ba chân (Hình 7.90)",
+      "solution": [
+        "Mô hình hoá giá đỡ ba chân bằng hình chóp tam giác đều $S.ABC$ có cạnh đáy $a = 110\\text{ cm}$ và cạnh bên $SA = SB = SC = 129\\text{ cm}$.",
+        "Gọi $O$ là tâm đường tròn ngoại tiếp tam giác đều $ABC$, khi đó $SO \\perp (ABC)$ là chiều cao của giá đỡ.",
+        "Bán kính đường tròn ngoại tiếp tam giác đều $ABC$ là:",
+        "$$OA = \\dfrac{a\\sqrt{3}}{3} = \\dfrac{110\\sqrt{3}}{3}\\text{ (cm)}.$$",
+        "Áp dụng định lí Pythagore trong tam giác vuông $SOA$ (vuông tại $O$):",
+        "$$SO = \\sqrt{SA^2 - OA^2} = \\sqrt{129^2 - \\dfrac{110^2}{3}} = \\sqrt{16641 - \\dfrac{12100}{3}} = \\sqrt{\\dfrac{37823}{3}} \\approx 112{,}28\\text{ (cm)}.$$",
+        "Vậy chiều cao của giá đỡ xấp xỉ **$112{,}3\\text{ cm}$**."
+      ]
+    },
+    {
+      "slug": "bai-7-27-trang-59-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.27 trang 59 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 59,
+      "excerpt": "Giải thích vì sao thả quả dọi chạm đáy bể và đo đoạn dây nằm trong nước sẽ xác định được độ sâu của bể.",
+      "prompt": "Một bể nước có đáy thuộc mặt phẳng nằm ngang. Khi đó độ sâu của bể là khoảng cách giữa mặt nước và đáy bể. Hãy giải thích vì sao để đo độ sâu của bể, ta có thể thả quả dọi chạm đáy bể rồi đo chiều dài đoạn dây dọi nằm trong bể nước.",
+      "solution": [
+        "Khi mặt nước yên lặng, mặt nước và đáy bể nằm trong hai **mặt phẳng nằm ngang song song** với nhau.",
+        "Khi thả quả dọi chạm đáy bể và giữ dây căng, đường thẳng chứa dây dọi có phương thẳng đứng nên **vuông góc** với cả mặt phẳng mặt nước và mặt phẳng đáy bể.",
+        "Gọi $A$ là giao điểm của dây dọi với mặt nước và $B$ là điểm chạm đáy bể của đầu quả dọi, khi đó $B$ là hình chiếu vuông góc của $A$ trên mặt phẳng đáy bể.",
+        "Do đó độ dài đoạn dây $AB$ nằm trong nước chính bằng khoảng cách từ điểm $A$ trên mặt nước đến mặt phẳng đáy bể, tức là khoảng cách giữa hai mặt phẳng song song (mặt nước và đáy bể) — đúng bằng độ sâu của bể."
+      ]
+    }
+  ]
+}
