@@ -1,0 +1,249 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-tap-cuoi-chuong-6-toan-11-tap-2",
+  "chapterId": "chuong-6",
+  "volume": 2,
+  "title": "Bài tập cuối chương 6",
+  "seoTitle": "Giải Toán 11 Bài tập cuối chương 6: Hàm số mũ và hàm số lôgarit (Kết nối tri thức Tập 2)",
+  "summary": "Lời giải chi tiết 100% bài tập cuối chương 6 (6.27 – 6.40) trang 25–26 SGK Toán 11 Kết nối tri thức Tập 2, kèm đồ thị SVG bài 6.34.",
+  "updatedAt": "2026-12-29",
+  "items": [
+    {
+      "slug": "bai-6-27-trang-25-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.27 trang 25 Toán 11 Tập 2",
+      "sectionTitle": "A – Trắc nghiệm",
+      "page": 25,
+      "excerpt": "Tìm khẳng định sai về quy tắc tính luỹ thừa với số mũ thực.",
+      "prompt": "Cho hai số thực dương $x, y$ và hai số thực $\\alpha, \\beta$ tuỳ ý. Khẳng định nào sau đây là **sai**?\nA. $x^\\alpha \\cdot x^\\beta = x^{\\alpha + \\beta}$.\nB. $x^\\alpha \\cdot y^\\beta = (xy)^{\\alpha + \\beta}$.\nC. $(x^\\alpha)^\\beta = x^{\\alpha \\cdot \\beta}$.\nD. $(xy)^\\alpha = x^\\alpha \\cdot y^\\alpha$.",
+      "solution": [
+        "Theo các tính chất của luỹ thừa với số mũ thực (với $x, y > 0$ và $\\alpha, \\beta \\in \\mathbb{R}$), các khẳng định A, C, D đều đúng.",
+        "Khẳng định **B sai** vì hai luỹ thừa khác cơ số và khác số mũ không thể nhân cơ số và cộng số mũ (chẳng hạn với $x = 2, y = 3, \\alpha = 1, \\beta = 2$ thì $2^1 \\cdot 3^2 = 18 \\ne (2 \\cdot 3)^{1 + 2} = 216$).",
+        "**Chọn đáp án B.**"
+      ]
+    },
+    {
+      "slug": "bai-6-28-trang-25-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.28 trang 25 Toán 11 Tập 2",
+      "sectionTitle": "A – Trắc nghiệm",
+      "page": 25,
+      "excerpt": "Rút gọn biểu thức √(x√(x√x)) : x^(5/8) với x > 0.",
+      "prompt": "Rút gọn biểu thức $\\sqrt{x\\sqrt{x\\sqrt{x}}} : x^{\\frac{5}{8}}$ ($x > 0$) ta được:\nA. $\\sqrt[4]{x}$.\nB. $\\sqrt{x}$.\nC. $\\sqrt[3]{x}$.\nD. $\\sqrt[5]{x}$.",
+      "solution": [
+        "Với $x > 0$, viết biểu thức dưới dạng luỹ thừa với số mũ hữu tỉ:",
+        "$$\\sqrt{x\\sqrt{x\\sqrt{x}}} = \\sqrt{x \\cdot \\sqrt{x \\cdot x^{\\frac{1}{2}}}} = \\sqrt{x \\cdot x^{\\frac{3}{4}}} = \\left(x^{\\frac{7}{4}}\\right)^{\\frac{1}{2}} = x^{\\frac{7}{8}}.$$",
+        "Suy ra:",
+        "$$\\sqrt{x\\sqrt{x\\sqrt{x}}} : x^{\\frac{5}{8}} = x^{\\frac{7}{8}} : x^{\\frac{5}{8}} = x^{\\frac{7}{8} - \\frac{5}{8}} = x^{\\frac{1}{4}} = \\sqrt[4]{x}.$$",
+        "**Chọn đáp án A.**"
+      ]
+    },
+    {
+      "slug": "bai-6-29-trang-25-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.29 trang 25 Toán 11 Tập 2",
+      "sectionTitle": "A – Trắc nghiệm",
+      "page": 25,
+      "excerpt": "Biến đổi biểu thức log_a(a^3 b^2) với a, b > 0 và a ≠ 1.",
+      "prompt": "Cho hai số thực dương $a, b$ với $a \\ne 1$. Khẳng định nào sau đây là **đúng**?\nA. $\\log_a(a^3b^2) = 3 + \\log_a b$.\nB. $\\log_a(a^3b^2) = 3 + 2\\log_a b$.\nC. $\\log_a(a^3b^2) = \\dfrac{3}{2} + \\log_a b$.\nD. $\\log_a(a^3b^2) = \\dfrac{1}{3} + \\dfrac{1}{2}\\log_a b$.",
+      "solution": [
+        "Áp dụng quy tắc tính lôgarit của tích và lôgarit của luỹ thừa:",
+        "$$\\log_a(a^3b^2) = \\log_a(a^3) + \\log_a(b^2) = 3 + 2\\log_a b.$$",
+        "**Chọn đáp án B.**"
+      ]
+    },
+    {
+      "slug": "bai-6-30-trang-25-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.30 trang 25 Toán 11 Tập 2",
+      "sectionTitle": "A – Trắc nghiệm",
+      "page": 25,
+      "excerpt": "Tìm khẳng định sai về quy tắc tính lôgarit.",
+      "prompt": "Cho bốn số thực dương $a, b, x, y$ với $a, b \\ne 1$. Khẳng định nào sau đây là **sai**?\nA. $\\log_a(xy) = \\log_a x + \\log_a y$.\nB. $\\log_a\\dfrac{x}{y} = \\log_a x - \\log_a y$.\nC. $\\log_a\\dfrac{1}{x} = \\dfrac{1}{\\log_a x}$.\nD. $\\log_a b \\cdot \\log_b x = \\log_a x$.",
+      "solution": [
+        "Các đẳng thức ở A, B, D đều là quy tắc tính lôgarit đúng.",
+        "Khẳng định **C sai** vì $\\log_a\\dfrac{1}{x} = \\log_a(x^{-1}) = -\\log_a x$ (còn $\\dfrac{1}{\\log_a x} = \\log_x a$ khi $x \\ne 1$).",
+        "**Chọn đáp án C.**"
+      ]
+    },
+    {
+      "slug": "bai-6-31-trang-25-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.31 trang 25 Toán 11 Tập 2",
+      "sectionTitle": "A – Trắc nghiệm",
+      "page": 25,
+      "excerpt": "Tính log_6 5 theo a = log_2 5 và b = log_3 5.",
+      "prompt": "Đặt $\\log_2 5 = a$, $\\log_3 5 = b$. Khi đó, $\\log_6 5$ tính theo $a$ và $b$ bằng:\nA. $\\dfrac{ab}{a + b}$.\nB. $\\dfrac{1}{a + b}$.\nC. $a^2 + b^2$.\nD. $a + b$.",
+      "solution": [
+        "Áp dụng công thức đổi cơ số sang cơ số $5$:",
+        "$$\\log_6 5 = \\dfrac{1}{\\log_5 6} = \\dfrac{1}{\\log_5(2 \\cdot 3)} = \\dfrac{1}{\\log_5 2 + \\log_5 3} = \\dfrac{1}{\\dfrac{1}{\\log_2 5} + \\dfrac{1}{\\log_3 5}} = \\dfrac{1}{\\dfrac{1}{a} + \\dfrac{1}{b}} = \\dfrac{ab}{a + b}.$$",
+        "**Chọn đáp án A.**"
+      ]
+    },
+    {
+      "slug": "bai-6-32-trang-25-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.32 trang 25 Toán 11 Tập 2",
+      "sectionTitle": "A – Trắc nghiệm",
+      "page": 25,
+      "excerpt": "Tìm khẳng định sai về hàm số mũ y = 2^x.",
+      "prompt": "Cho hàm số $y = 2^x$. Khẳng định nào sau đây là **sai**?\nA. Tập xác định của hàm số là $\\mathbb{R}$.\nB. Tập giá trị của hàm số là $(0; +\\infty)$.\nC. Đồ thị của hàm số cắt trục $Ox$ tại đúng một điểm.\nD. Hàm số đồng biến trên tập xác định của nó.",
+      "solution": [
+        "Vì $2^x > 0$ với mọi $x \\in \\mathbb{R}$ nên đồ thị hàm số $y = 2^x$ nằm hoàn toàn phía trên trục hoành $Ox$ và **không cắt trục $Ox$** (đồ thị cắt trục tung $Oy$ tại điểm $(0; 1)$).",
+        "Do đó khẳng định **C sai**.",
+        "**Chọn đáp án C.**"
+      ]
+    },
+    {
+      "slug": "bai-6-33-trang-25-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.33 trang 25 Toán 11 Tập 2",
+      "sectionTitle": "A – Trắc nghiệm",
+      "page": 25,
+      "excerpt": "Tìm hàm số đồng biến trên tập xác định trong 4 hàm số mũ và lôgarit.",
+      "prompt": "Hàm số nào sau đây đồng biến trên tập xác định của nó?\nA. $y = \\log_{0{,}5} x$.\nB. $y = e^{-x}$.\nC. $y = \\left(\\dfrac{1}{3}\\right)^x$.\nD. $y = \\ln x$.",
+      "solution": [
+        "Xét cơ số của từng hàm số:",
+        "- $y = \\log_{0{,}5} x$ có cơ số $0{,}5 \\in (0; 1)$ nên nghịch biến trên $(0; +\\infty)$.",
+        "- $y = e^{-x} = \\left(\\dfrac{1}{e}\\right)^x$ có cơ số $\\dfrac{1}{e} \\in (0; 1)$ nên nghịch biến trên $\\mathbb{R}$.",
+        "- $y = \\left(\\dfrac{1}{3}\\right)^x$ có cơ số $\\dfrac{1}{3} \\in (0; 1)$ nên nghịch biến trên $\\mathbb{R}$.",
+        "- $y = \\ln x = \\log_e x$ có cơ số $e \\approx 2{,}718 > 1$ nên **đồng biến** trên $(0; +\\infty)$.",
+        "**Chọn đáp án D.**"
+      ]
+    },
+    {
+      "slug": "bai-6-34-trang-25-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.34 trang 25 Toán 11 Tập 2",
+      "sectionTitle": "A – Trắc nghiệm",
+      "page": 25,
+      "excerpt": "So sánh ba cơ số a, b, c dựa vào đồ thị của y = log_a x, y = log_b x và y = log_c x.",
+      "prompt": "Cho đồ thị ba hàm số $y = \\log_a x$, $y = \\log_b x$ và $y = \\log_c x$ như hình bên. Mệnh đề nào sau đây là đúng?\nA. $a > b > c$.\nB. $b > a > c$.\nC. $a > c > b$.\nD. $b > c > a$.",
+      "diagramId": "t11-c6-cc6-6-34",
+      "diagramCaption": "Đồ thị ba hàm số y = log_a x, y = log_b x và y = log_c x",
+      "solution": [
+        "Quan sát đồ thị:",
+        "- Hàm số $y = \\log_c x$ nghịch biến trên $(0; +\\infty)$ nên $0 < c < 1$.",
+        "- Hai hàm số $y = \\log_a x$ và $y = \\log_b x$ đều đồng biến trên $(0; +\\infty)$ nên $a > 1$ và $b > 1$.",
+        "- Xét một điểm có hoành độ $x_0 > 1$, ta thấy đồ thị $y = \\log_a x$ nằm phía trên đồ thị $y = \\log_b x$, tức là:",
+        "$$\\log_a x_0 > \\log_b x_0 > 0 \\Leftrightarrow \\dfrac{\\ln x_0}{\\ln a} > \\dfrac{\\ln x_0}{\\ln b} > 0 \\Leftrightarrow 0 < \\ln a < \\ln b \\Leftrightarrow 1 < a < b.$$",
+        "Kết hợp lại ta được $b > a > 1 > c > 0$, suy ra $b > a > c$.",
+        "**Chọn đáp án B.**"
+      ]
+    },
+    {
+      "slug": "bai-6-35-trang-26-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.35 trang 26 Toán 11 Tập 2",
+      "sectionTitle": "B – Tự luận",
+      "page": 26,
+      "excerpt": "Tính giá trị biểu thức B gồm lôgarit cơ số a và luỹ thừa chứa lôgarit.",
+      "prompt": "Cho $0 < a \\ne 1$. Tính giá trị của biểu thức $B = \\log_a\\left(\\dfrac{a^2 \\cdot \\sqrt[3]{a} \\cdot \\sqrt[5]{a^4}}{\\sqrt[4]{a}}\\right) + a^{2\\log_a \\frac{\\sqrt{105}}{30}}$.",
+      "solution": [
+        "Thu gọn từng hạng tử của biểu thức $B$:",
+        "- Với hạng tử thứ nhất:",
+        "$$\\dfrac{a^2 \\cdot \\sqrt[3]{a} \\cdot \\sqrt[5]{a^4}}{\\sqrt[4]{a}} = a^{2 + \\frac{1}{3} + \\frac{4}{5} - \\frac{1}{4}} = a^{\\frac{120 + 20 + 48 - 15}{60}} = a^{\\frac{173}{60}}.$$",
+        "Suy ra $\\log_a\\left(\\dfrac{a^2 \\cdot \\sqrt[3]{a} \\cdot \\sqrt[5]{a^4}}{\\sqrt[4]{a}}\\right) = \\log_a\\left(a^{\\frac{173}{60}}\\right) = \\dfrac{173}{60}$.",
+        "- Với hạng tử thứ hai:",
+        "$$a^{2\\log_a \\frac{\\sqrt{105}}{30}} = a^{\\log_a\\left(\\frac{\\sqrt{105}}{30}\\right)^2} = \\left(\\dfrac{\\sqrt{105}}{30}\\right)^2 = \\dfrac{105}{900} = \\dfrac{7}{60}.$$",
+        "Cộng hai kết quả lại, ta được:",
+        "$$B = \\dfrac{173}{60} + \\dfrac{7}{60} = \\dfrac{180}{60} = 3.$$"
+      ]
+    },
+    {
+      "slug": "bai-6-36-trang-26-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.36 trang 26 Toán 11 Tập 2",
+      "sectionTitle": "B – Tự luận",
+      "page": 26,
+      "excerpt": "Giải phương trình mũ 3^(1-2x) = 4^x và phương trình lôgarit log_3(x+1) + log_3(x+4) = 2.",
+      "prompt": "Giải các phương trình sau:\na) $3^{1 - 2x} = 4^x$;\nb) $\\log_3(x + 1) + \\log_3(x + 4) = 2$.",
+      "solution": [
+        "**a)** Biến đổi phương trình $3^{1 - 2x} = 4^x$:",
+        "$$\\dfrac{3}{3^{2x}} = 4^x \\Leftrightarrow 3 = 4^x \\cdot 9^x = 36^x \\Leftrightarrow x = \\log_{36} 3.$$",
+        "Vậy phương trình có nghiệm $x = \\log_{36} 3$.",
+        "**b)** Điều kiện xác định: $x + 1 > 0$ và $x + 4 > 0 \\Leftrightarrow x > -1$.",
+        "Phương trình tương đương:",
+        "$$\\log_3[(x + 1)(x + 4)] = 2 \\Leftrightarrow (x + 1)(x + 4) = 3^2 = 9 \\Leftrightarrow x^2 + 5x - 5 = 0.$$",
+        "Ta có $\\Delta = 5^2 - 4 \\cdot 1 \\cdot (-5) = 45$, suy ra:",
+        "$$x_1 = \\dfrac{-5 + 3\\sqrt{5}}{2} \\approx 0{,}85 > -1 \\text{ (nhận)}, \\quad x_2 = \\dfrac{-5 - 3\\sqrt{5}}{2} \\approx -5{,}85 < -1 \\text{ (loại)}.$$",
+        "Vậy phương trình có nghiệm duy nhất $x = \\dfrac{-5 + 3\\sqrt{5}}{2}$."
+      ]
+    },
+    {
+      "slug": "bai-6-37-trang-26-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.37 trang 26 Toán 11 Tập 2",
+      "sectionTitle": "B – Tự luận",
+      "page": 26,
+      "excerpt": "Tìm tập xác định của y = √(4^x - 2^(x+1)) và y = ln(1 - ln x).",
+      "prompt": "Tìm tập xác định của các hàm số sau:\na) $y = \\sqrt{4^x - 2^{x + 1}}$;\nb) $y = \\ln(1 - \\ln x)$.",
+      "solution": [
+        "**a)** Hàm số xác định khi và chỉ khi:",
+        "$$4^x - 2^{x + 1} \\ge 0 \\Leftrightarrow 2^{2x} \\ge 2^{x + 1} \\Leftrightarrow 2x \\ge x + 1 \\text{ (vì cơ số } 2 > 1\\text{)} \\Leftrightarrow x \\ge 1.$$",
+        "Vậy tập xác định là $D = [1; +\\infty)$.",
+        "**b)** Hàm số xác định khi và chỉ khi:",
+        "$$\\begin{cases} x > 0 \\\\ 1 - \\ln x > 0 \\end{cases} \\Leftrightarrow \\begin{cases} x > 0 \\\\ \\ln x < 1 \\end{cases} \\Leftrightarrow 0 < x < e.$$",
+        "Vậy tập xác định là $D = (0; e)$."
+      ]
+    },
+    {
+      "slug": "bai-6-38-trang-26-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.38 trang 26 Toán 11 Tập 2",
+      "sectionTitle": "B – Tự luận",
+      "page": 26,
+      "excerpt": "Bài toán thực tế về lạm phát A = P(1 - r/100)^n: tính sức mua, tỉ lệ lạm phát và thời gian giảm nửa sức mua.",
+      "prompt": "*Lạm phát* là sự tăng mức giá chung một cách liên tục của hàng hoá và dịch vụ theo thời gian, tức là sự mất giá trị của một loại tiền tệ nào đó. Nói chung, nếu tỉ lệ lạm phát trung bình là $r\\%$ một năm thì tổng số tiền $P$ ban đầu, sau $n$ năm số tiền đó chỉ còn giá trị là:\n$$A = P \\cdot \\left(1 - \\dfrac{r}{100}\\right)^n.$$\na) Nếu tỉ lệ lạm phát là $8\\%$ một năm thì sức mua của $100$ triệu đồng sau hai năm sẽ còn lại bao nhiêu?\nb) Nếu sức mua của $100$ triệu đồng sau hai năm chỉ còn là $90$ triệu đồng thì tỉ lệ lạm phát trung bình của hai năm đó là bao nhiêu?\nc) Nếu tỉ lệ lạm phát là $5\\%$ một năm thì sau bao nhiêu năm sức mua của số tiền ban đầu chỉ còn lại một nửa?",
+      "solution": [
+        "**a)** Thay $P = 100$ (triệu đồng), $r = 8$ và $n = 2$ vào công thức:",
+        "$$A = 100 \\cdot \\left(1 - \\dfrac{8}{100}\\right)^2 = 100 \\cdot (0{,}92)^2 = 84{,}64\\text{ (triệu đồng)}.$$",
+        "Vậy sau 2 năm, sức mua của 100 triệu đồng chỉ còn lại $84{,}64$ triệu đồng.",
+        "**b)** Thay $P = 100$, $n = 2$ và $A = 90$ vào công thức:",
+        "$$100 \\cdot \\left(1 - \\dfrac{r}{100}\\right)^2 = 90 \\Leftrightarrow \\left(1 - \\dfrac{r}{100}\\right)^2 = 0{,}9 \\Leftrightarrow 1 - \\dfrac{r}{100} = \\sqrt{0{,}9} \\approx 0{,}9487.$$",
+        "Suy ra $r = 100(1 - \\sqrt{0{,}9}) \\approx 5{,}13$. Vậy tỉ lệ lạm phát trung bình của hai năm đó khoảng $5{,}13\\%$ một năm.",
+        "**c)** Để sức mua chỉ còn lại một nửa ($A = 0{,}5P$) với $r = 5$, ta có:",
+        "$$P \\cdot \\left(1 - \\dfrac{5}{100}\\right)^n = 0{,}5P \\Leftrightarrow (0{,}95)^n = 0{,}5 \\Leftrightarrow n = \\log_{0{,}95}(0{,}5) = \\dfrac{\\ln 0{,}5}{\\ln 0{,}95} \\approx 13{,}51.$$",
+        "Vậy sau khoảng $13{,}5$ năm (tức khoảng 14 năm nếu tính tròn năm), sức mua của số tiền ban đầu chỉ còn lại một nửa."
+      ]
+    },
+    {
+      "slug": "bai-6-39-trang-26-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.39 trang 26 Toán 11 Tập 2",
+      "sectionTitle": "B – Tự luận",
+      "page": 26,
+      "excerpt": "Bài toán tăng trưởng vi khuẩn N(t) = N_0 e^(rt): tính số vi khuẩn sau 5 giờ và thời gian tăng gấp đôi.",
+      "prompt": "Giả sử quá trình nuôi cấy vi khuẩn tuân theo quy luật tăng trưởng tự do. Khi đó, nếu gọi $N_0$ là số lượng vi khuẩn ban đầu và $N(t)$ là số lượng vi khuẩn sau $t$ giờ thì ta có $N(t) = N_0 e^{rt}$, trong đó $r$ là tỉ lệ tăng trưởng vi khuẩn mỗi giờ. Giả sử ban đầu có $500$ con vi khuẩn và sau $1$ giờ tăng lên $800$ con. Hỏi:\na) Sau $5$ giờ thì số lượng vi khuẩn là khoảng bao nhiêu con?\nb) Sau bao lâu thì số lượng vi khuẩn ban đầu sẽ tăng lên gấp đôi?",
+      "solution": [
+        "Theo đề bài, $N_0 = 500$ và $N(1) = 800$. Thay vào công thức $N(t) = N_0 e^{rt}$, ta có:",
+        "$$800 = 500e^{r \\cdot 1} \\Leftrightarrow e^r = \\dfrac{800}{500} = 1{,}6 \\Leftrightarrow r = \\ln 1{,}6.$$",
+        "Do đó $N(t) = 500 \\cdot (e^r)^t = 500 \\cdot (1{,}6)^t$.",
+        "**a)** Sau $5$ giờ, số lượng vi khuẩn là:",
+        "$$N(5) = 500 \\cdot (1{,}6)^5 = 500 \\cdot 10{,}48576 = 5242{,}88 \\approx 5243\\text{ (con)}.$$",
+        "**b)** Để số lượng vi khuẩn ban đầu tăng lên gấp đôi ($N(t) = 1000$), ta giải phương trình:",
+        "$$500 \\cdot (1{,}6)^t = 1000 \\Leftrightarrow (1{,}6)^t = 2 \\Leftrightarrow t = \\log_{1{,}6} 2 = \\dfrac{\\ln 2}{\\ln 1{,}6} \\approx 1{,}48\\text{ (giờ)}.$$",
+        "Vậy sau khoảng $1{,}48$ giờ (khoảng $1$ giờ $29$ phút) thì số lượng vi khuẩn ban đầu sẽ tăng lên gấp đôi."
+      ]
+    },
+    {
+      "slug": "bai-6-40-trang-26-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.40 trang 26 Toán 11 Tập 2",
+      "sectionTitle": "B – Tự luận",
+      "page": 26,
+      "excerpt": "Ứng dụng công thức Benford P = log((d+1)/d) tìm chữ số đầu tiên của bộ số tự nhiên.",
+      "prompt": "Vào năm 1938, nhà vật lí Frank Benford đã đưa ra công thức ước tính xác suất $P$ để chữ số $d$ là chữ số đầu tiên của một bộ số tự nhiên: $P = \\log\\dfrac{d + 1}{d}$.\na) Viết công thức tìm chữ số $d$ nếu cho trước xác suất $P$.\nb) Tìm chữ số có xác suất bằng $9{,}7\\%$ được chọn.\nc) Tính xác suất để chữ số đầu tiên là $1$.",
+      "solution": [
+        "**a)** Từ $P = \\log\\dfrac{d + 1}{d}$ (lôgarit thập phân cơ số $10$), ta biến đổi:",
+        "$$\\dfrac{d + 1}{d} = 10^P \\Leftrightarrow 1 + \\dfrac{1}{d} = 10^P \\Leftrightarrow \\dfrac{1}{d} = 10^P - 1 \\Leftrightarrow d = \\dfrac{1}{10^P - 1}.$$",
+        "**b)** Thay $P = 9{,}7\\% = 0{,}097$ vào công thức ở câu a:",
+        "$$d = \\dfrac{1}{10^{0{,}097} - 1} \\approx \\dfrac{1}{1{,}25026 - 1} \\approx 3{,}996 \\approx 4.$$",
+        "Vậy chữ số có xác suất bằng $9{,}7\\%$ được chọn là chữ số **$4$**.",
+        "**c)** Thay $d = 1$ vào công thức Benford:",
+        "$$P = \\log\\dfrac{1 + 1}{1} = \\log 2 \\approx 0{,}3010 = 30{,}1\\%.$$",
+        "Vậy xác suất để chữ số đầu tiên là $1$ vào khoảng $30{,}1\\%$."
+      ]
+    }
+  ]
+}

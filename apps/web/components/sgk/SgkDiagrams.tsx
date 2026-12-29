@@ -10121,6 +10121,41 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t11-c6-cc6-6-34":
+      return (
+        <svg
+          viewBox="0 0 260 185"
+          className="w-full max-w-[250px] h-auto mx-auto"
+          role="img"
+          aria-label="Đồ thị ba hàm số y = log_a x, y = log_b x và y = log_c x"
+        >
+          {/* Trục tọa độ O(48, 108) */}
+          <line x1="18" y1="108" x2="242" y2="108" stroke="#334155" strokeWidth="1.5" />
+          <polygon points="242,108 234,104.5 234,111.5" fill="#334155" />
+          <line x1="48" y1="172" x2="48" y2="14" stroke="#334155" strokeWidth="1.5" />
+          <polygon points="48,14 44.5,22 51.5,22" fill="#334155" />
+
+          {/* y = log_a x (xanh dương, đồng biến mạnh hơn: a nhỏ hơn b, nằm trên khi x > 1) */}
+          <path d="M 55,168 C 58,136 63,118 74,108 C 96,86 138,54 198,24" fill="none" stroke="#0284c7" strokeWidth="2.1" />
+          {/* y = log_b x (đỏ, đồng biến chậm hơn: b > a > 1, nằm dưới log_a x khi x > 1) */}
+          <path d="M 50.5,168 C 53,138 60,118 74,108 C 102,94 152,82 222,74" fill="none" stroke="#dc2626" strokeWidth="2.1" />
+          {/* y = log_c x (xanh lá, nghịch biến: 0 < c < 1) */}
+          <path d="M 52,22 C 55,66 62,94 74,108 C 96,128 142,148 210,162" fill="none" stroke="#15803d" strokeWidth="2.1" />
+
+          {/* Điểm chung (1; 0) tại (74, 108) */}
+          <circle cx="74" cy="108" r="3" fill="#0f172a" />
+
+          <text x="74" y="123" fontSize="10.5" fontWeight="700" fill="#0f172a" textAnchor="middle">1</text>
+          <text x="41" y="121" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="end">O</text>
+          <text x="236" y="122" fontSize="11" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="38" y="23" fontSize="11" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+
+          <text x="196" y="34" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#0284c7">y = log<tspan dy="3" fontSize="7.5">a</tspan><tspan dy="-3"> x</tspan></text>
+          <text x="172" y="70" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#dc2626">y = log<tspan dy="3" fontSize="7.5">b</tspan><tspan dy="-3"> x</tspan></text>
+          <text x="184" y="175" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#15803d">y = log<tspan dy="3" fontSize="7.5">c</tspan><tspan dy="-3"> x</tspan></text>
+        </svg>
+      );
+
     default:
       return null;
   }
