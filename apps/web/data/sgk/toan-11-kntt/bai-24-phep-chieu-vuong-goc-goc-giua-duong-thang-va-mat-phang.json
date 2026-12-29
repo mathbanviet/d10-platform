@@ -1,0 +1,154 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-24-phep-chieu-vuong-goc-goc-giua-duong-thang-va-mat-phang",
+  "chapterId": "chuong-7",
+  "volume": 2,
+  "title": "Bài 24: Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng",
+  "seoTitle": "Giải Toán 11 Bài 24: Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng (Kết nối tri thức Tập 2)",
+  "summary": "Lý thuyết trọng tâm, 6 hình vẽ 3D SVG minh họa và lời giải chi tiết 100% bài tập Bài 24 (7.10 – 7.15) trang 42–43 SGK Toán 11 Kết nối tri thức Tập 2.",
+  "updatedAt": "2026-12-29",
+  "theory": {
+    "slug": "ly-thuyet-bai-24-phep-chieu-vuong-goc-goc-giua-duong-thang-va-mat-phang",
+    "title": "Lý thuyết Bài 24: Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng",
+    "summary": "Khái niệm phép chiếu vuông góc lên mặt phẳng, định lí ba đường vuông góc và quy tắc xác định góc giữa đường thẳng với mặt phẳng.",
+    "blocks": [
+      {
+        "heading": "1. Phép chiếu vuông góc và định lí ba đường vuông góc",
+        "boxTitle": "Phép chiếu vuông góc lên mặt phẳng (P)",
+        "boxContent": [
+          "**Phép chiếu vuông góc** lên mặt phẳng $(P)$ là phép chiếu song song theo phương vuông góc với $(P)$.",
+          "**Hình chiếu của điểm $M$** lên $(P)$ là giao điểm $H$ của đường thẳng đi qua $M$ và vuông góc với $(P)$.",
+          "**Định lí ba đường vuông góc**: Cho đường thẳng $a$ nằm trong $(P)$ và đường thẳng $b$ không nằm trong $(P)$, không vuông góc với $(P)$. Gọi $b'$ là hình chiếu vuông góc của $b$ trên $(P)$. Khi đó: $a \\perp b \\Leftrightarrow a \\perp b'$."
+        ]
+      },
+      {
+        "heading": "2. Góc giữa đường thẳng và mặt phẳng",
+        "boxTitle": "Cách xác định góc giữa đường thẳng d và mặt phẳng (P)",
+        "boxContent": [
+          "Nếu đường thẳng $d \\perp (P)$ thì góc giữa $d$ và $(P)$ bằng $90^\\circ$.",
+          "Nếu $d$ không vuông góc với $(P)$ thì góc giữa $d$ và $(P)$ là góc giữa $d$ và hình chiếu vuông góc $d'$ của nó trên $(P)$.",
+          "**Phạm vi góc**: $0^\\circ \\le (d, (P)) \\le 90^\\circ$. Nếu $d \\parallel (P)$ hoặc $d \\subset (P)$ thì $(d, (P)) = 0^\\circ$."
+        ],
+        "diagramId": "t11-c7-b24-theory",
+        "diagramCaption": "Góc φ giữa đường thẳng d và mặt phẳng (P)",
+        "note": "Để tính góc giữa đường thẳng $SA$ và mặt phẳng $(P)$ cắt nhau tại $A$, ta tìm hình chiếu $H$ của $S$ trên $(P)$, rồi tính $\\widehat{SAH}$ trong tam giác vuông $SHA$."
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-7-10-trang-42-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.10 trang 42 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 42,
+      "excerpt": "Xác định hình chiếu của điểm S trên (ABC) và hình chiếu của tam giác SBC trên (ABC), (SAB).",
+      "prompt": "Cho hình chóp $S.ABC$ có $SA \\perp (ABC)$ và tam giác $ABC$ vuông tại $B$.\na) Xác định hình chiếu vuông góc của điểm $S$ trên mặt phẳng $(ABC)$.\nb) Xác định hình chiếu vuông góc của tam giác $SBC$ trên mặt phẳng $(ABC)$.\nc) Xác định hình chiếu vuông góc của tam giác $SBC$ trên mặt phẳng $(SAB)$.",
+      "diagramId": "t11-c7-b24-7-10",
+      "diagramCaption": "Hình chóp S.ABC có SA ⊥ (ABC) và tam giác ABC vuông tại B",
+      "solution": [
+        "**a)** Vì $SA \\perp (ABC)$ và $A \\in (ABC)$ nên hình chiếu vuông góc của điểm $S$ trên mặt phẳng $(ABC)$ là **điểm $A$**.",
+        "**b)** Hình chiếu vuông góc của ba đỉnh $S, B, C$ trên $(ABC)$ lần lượt là $A, B, C$. Do đó hình chiếu vuông góc của tam giác $SBC$ trên mặt phẳng $(ABC)$ là **tam giác $ABC$**.",
+        "**c)** Vì $\\triangle ABC$ vuông tại $B$ nên $BC \\perp AB$; lại có $SA \\perp (ABC) \\Rightarrow BC \\perp SA$. Suy ra $BC \\perp (SAB)$ tại $B$, nên hình chiếu vuông góc của $C$ trên $(SAB)$ là điểm $B$.",
+        "Trong khi đó $S, B \\in (SAB)$ nên hình chiếu của $S, B$ trên $(SAB)$ là chính $S, B$.",
+        "Vậy hình chiếu vuông góc của tam giác $SBC$ trên mặt phẳng $(SAB)$ là **đoạn thẳng $SB$**."
+      ]
+    },
+    {
+      "slug": "bai-7-11-trang-42-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.11 trang 42 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 42,
+      "excerpt": "Tính góc giữa SC và (ABCD), góc giữa BD và (SAC) và tìm hình chiếu của SB trên (SAC).",
+      "prompt": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, $SA \\perp (ABCD)$ và $SA = a\\sqrt{2}$.\na) Tính góc giữa $SC$ và mặt phẳng $(ABCD)$.\nb) Tính góc giữa $BD$ và mặt phẳng $(SAC)$.\nc) Tìm hình chiếu vuông góc của $SB$ trên mặt phẳng $(SAC)$.",
+      "diagramId": "t11-c7-b24-7-11",
+      "diagramCaption": "Hình chóp S.ABCD có đáy hình vuông cạnh a và SA = a√2",
+      "solution": [
+        "**a)** Vì $SA \\perp (ABCD)$ nên hình chiếu vuông góc của $SC$ trên $(ABCD)$ là $AC$. Do đó góc giữa $SC$ và $(ABCD)$ là góc $\\widehat{SCA}$.",
+        "Vì $ABCD$ là hình vuông cạnh $a$ nên đường chéo $AC = a\\sqrt{2}$.",
+        "Xét tam giác vuông $SAC$ (vuông tại $A$):",
+        "$$\\tan\\widehat{SCA} = \\dfrac{SA}{AC} = \\dfrac{a\\sqrt{2}}{a\\sqrt{2}} = 1 \\Rightarrow \\widehat{SCA} = 45^\\circ.$$",
+        "Vậy góc giữa $SC$ và $(ABCD)$ bằng $45^\\circ$.",
+        "**b)** Vì $ABCD$ là hình vuông nên $BD \\perp AC$; mặt khác $SA \\perp (ABCD) \\Rightarrow BD \\perp SA$.",
+        "Suy ra $BD \\perp (SAC)$. Do đó góc giữa $BD$ và mặt phẳng $(SAC)$ bằng **$90^\\circ$**.",
+        "**c)** Gọi $O = AC \\cap BD$. Vì $BD \\perp (SAC)$ tại $O$ nên hình chiếu vuông góc của $B$ trên $(SAC)$ là điểm $O$. Lại có $S \\in (SAC)$ nên hình chiếu của $S$ là chính $S$.",
+        "Vậy hình chiếu vuông góc của $SB$ trên mặt phẳng $(SAC)$ là **đoạn thẳng $SO$** (hay đường thẳng $SO$)."
+      ]
+    },
+    {
+      "slug": "bai-7-12-trang-42-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.12 trang 42 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 42,
+      "excerpt": "Xác định hình chiếu của A trên (SBC) và tính góc giữa SC với (ABC) khi SA = AB = BC = a.",
+      "prompt": "Cho hình chóp $S.ABC$ có $SA \\perp (ABC)$, tam giác $ABC$ vuông tại $B$ và $SA = AB = BC = a$.\na) Xác định hình chiếu vuông góc của điểm $A$ trên mặt phẳng $(SBC)$.\nb) Tính góc giữa $SC$ và mặt phẳng $(ABC)$.",
+      "diagramId": "t11-c7-b24-7-12",
+      "diagramCaption": "Hình chóp S.ABC có SA = AB = BC = a và trung điểm H của SB",
+      "solution": [
+        "**a)** Gọi $H$ là trung điểm của cạnh $SB$.",
+        "Vì $SA \\perp (ABC)$ nên $SA \\perp AB$, kết hợp với $SA = AB = a$ suy ra $\\triangle SAB$ vuông cân tại $A$, do đó $AH \\perp SB$.",
+        "Mặt khác, $BC \\perp AB$ và $BC \\perp SA$ nên $BC \\perp (SAB)$, kéo theo $BC \\perp AH$.",
+        "Vì $AH \\perp SB$ và $AH \\perp BC$ (hai đường thẳng cắt nhau trong $(SBC)$) nên $AH \\perp (SBC)$ tại $H$. Vậy hình chiếu vuông góc của $A$ trên $(SBC)$ là **trung điểm $H$ của đoạn $SB$**.",
+        "**b)** Vì $SA \\perp (ABC)$ nên hình chiếu của $SC$ trên $(ABC)$ là $AC$; góc giữa $SC$ và $(ABC)$ là $\\widehat{SCA}$.",
+        "Trong $\\triangle ABC$ vuông tại $B$: $AC = \\sqrt{AB^2 + BC^2} = \\sqrt{a^2 + a^2} = a\\sqrt{2}$.",
+        "Trong $\\triangle SAC$ vuông tại $A$:",
+        "$$\\tan\\widehat{SCA} = \\dfrac{SA}{AC} = \\dfrac{a}{a\\sqrt{2}} = \\dfrac{\\sqrt{2}}{2} \\Rightarrow \\widehat{SCA} = \\arctan\\dfrac{\\sqrt{2}}{2} \\approx 35^\\circ 16'.$$"
+      ]
+    },
+    {
+      "slug": "bai-7-13-trang-43-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.13 trang 43 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 43,
+      "excerpt": "Chứng minh tính chất so sánh độ dài hai đường xiên SM, SM' và hai hình chiếu HM, HM' trên mặt phẳng (P).",
+      "prompt": "Cho điểm $S$ nằm ngoài mặt phẳng $(P)$, có hình chiếu vuông góc $H$ trên $(P)$. Với hai điểm $M, M'$ thuộc $(P)$ (khác $H$), chứng minh:\na) Hai đường xiên $SM$ và $SM'$ bằng nhau khi và chỉ khi hai hình chiếu $HM$ và $HM'$ bằng nhau;\nb) Đường xiên $SM$ lớn hơn đường xiên $SM'$ khi và chỉ khi hình chiếu $HM$ lớn hơn hình chiếu $HM'$.",
+      "diagramId": "t11-c7-b24-7-13",
+      "diagramCaption": "Đường xiên SM, SM' và hình chiếu HM, HM' trên (P)",
+      "solution": [
+        "Vì $SH \\perp (P)$ nên $SH \\perp HM$ và $SH \\perp HM'$. Áp dụng định lí Pythagore cho hai tam giác vuông $SHM$ và $SHM'$ (vuông tại $H$), ta có:",
+        "$$SM^2 = SH^2 + HM^2, \\qquad SM'^2 = SH^2 + HM'^2.$$",
+        "**a)** Ta có các biến đổi tương đương (vì độ dài các đoạn thẳng đều dương):",
+        "$$SM = SM' \\Leftrightarrow SM^2 = SM'^2 \\Leftrightarrow SH^2 + HM^2 = SH^2 + HM'^2 \\Leftrightarrow HM^2 = HM'^2 \\Leftrightarrow HM = HM'.$$",
+        "**b)** Tương tự:",
+        "$$SM > SM' \\Leftrightarrow SM^2 > SM'^2 \\Leftrightarrow SH^2 + HM^2 > SH^2 + HM'^2 \\Leftrightarrow HM^2 > HM'^2 \\Leftrightarrow HM > HM'.$$"
+      ]
+    },
+    {
+      "slug": "bai-7-14-trang-43-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.14 trang 43 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 43,
+      "excerpt": "So sánh độ cao sau 1 phút của hai máy bay cất cánh cùng tốc độ với góc 10 độ và 15 độ.",
+      "prompt": "Hai máy bay cất cánh và bay thẳng với cùng tốc độ trong $5$ phút đầu, tạo với mặt đất phẳng nằm ngang các góc cất cánh lần lượt là $10^\\circ$ và $15^\\circ$. Sau $1$ phút kể từ lúc cất cánh, máy bay nào đạt độ cao so với mặt đất lớn hơn?",
+      "diagramId": "t11-c7-b24-7-14",
+      "diagramCaption": "So sánh độ cao h1 và h2 của hai máy bay cất cánh ở góc 10° và 15°",
+      "solution": [
+        "Vì hai máy bay chuyển động thẳng với cùng tốc độ nên sau $1$ phút, quãng đường bay được của cả hai máy bay đều bằng nhau, gọi là $s$ ($s > 0$).",
+        "Độ cao của mỗi máy bay so với mặt đất phẳng nằm ngang lần lượt là:",
+        "$$h_1 = s\\sin 10^\\circ, \\qquad h_2 = s\\sin 15^\\circ.$$",
+        "Vì $0^\\circ < 10^\\circ < 15^\\circ < 90^\\circ$ và hàm số $\\sin$ đồng biến trên $(0^\\circ; 90^\\circ)$ nên $\\sin 15^\\circ > \\sin 10^\\circ$, suy ra $h_2 > h_1$.",
+        "Vậy sau $1$ phút kể từ khi cất cánh, **máy bay có góc cất cánh $15^\\circ$ ở độ cao lớn hơn**."
+      ]
+    },
+    {
+      "slug": "bai-7-15-trang-43-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.15 trang 43 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 43,
+      "excerpt": "Trình bày cách đo góc giữa đường thẳng chứa tia sáng mặt trời và mặt phẳng nằm ngang.",
+      "prompt": "Hãy nêu cách đo góc giữa đường thẳng chứa tia sáng mặt trời và mặt phẳng nằm ngang tại một vị trí và một thời điểm xác định.",
+      "solution": [
+        "Ta có thể đo góc Mặt Trời $\\alpha$ (góc giữa tia sáng mặt trời và mặt phẳng nằm ngang) theo các bước sau:",
+        "- **Bước 1**: Chọn một mặt sân phẳng nằm ngang có nắng chiếu, cắm một chiếc cọc thẳng đứng (vuông góc với mặt sân) có chiều cao đã biết là $h = AB$ ($A$ là chân cọc, $B$ là đỉnh cọc).",
+        "- **Bước 2**: Tại thời điểm cần đo, đánh dấu điểm $C$ là bóng của đỉnh cọc $B$ trên mặt sân và dùng thước đo độ dài bóng cọc $l = AC$.",
+        "- **Bước 3**: Vì $AB$ vuông góc với mặt sân nên $AC$ là hình chiếu vuông góc của tia nắng $BC$ trên mặt sân. Do đó góc giữa tia sáng mặt trời và mặt phẳng nằm ngang chính là $\\alpha = \\widehat{ACB}$ trong tam giác vuông $ABC$:",
+        "$$\\tan\\alpha = \\dfrac{AB}{AC} = \\dfrac{h}{l} \\Rightarrow \\alpha = \\arctan\\dfrac{h}{l}.$$"
+      ]
+    }
+  ]
+}
