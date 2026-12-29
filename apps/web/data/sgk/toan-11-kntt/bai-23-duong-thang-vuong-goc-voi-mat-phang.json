@@ -1,0 +1,126 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-23-duong-thang-vuong-goc-voi-mat-phang",
+  "chapterId": "chuong-7",
+  "volume": 2,
+  "title": "Bài 23: Đường thẳng vuông góc với mặt phẳng",
+  "seoTitle": "Giải Toán 11 Bài 23: Đường thẳng vuông góc với mặt phẳng (Kết nối tri thức Tập 2)",
+  "summary": "Lý thuyết trọng tâm, hình vẽ 3D SVG minh họa và lời giải chi tiết 100% bài tập Bài 23 (7.5 – 7.9) trang 36 SGK Toán 11 Kết nối tri thức Tập 2.",
+  "updatedAt": "2026-12-29",
+  "theory": {
+    "slug": "ly-thuyet-bai-23-duong-thang-vuong-goc-voi-mat-phang",
+    "title": "Lý thuyết Bài 23: Đường thẳng vuông góc với mặt phẳng",
+    "summary": "Định nghĩa, dấu hiệu nhận biết đường thẳng vuông góc với mặt phẳng và liên hệ giữa quan hệ song song với quan hệ vuông góc trong không gian.",
+    "blocks": [
+      {
+        "heading": "1. Định nghĩa và dấu hiệu nhận biết",
+        "boxTitle": "Điều kiện để đường thẳng vuông góc với mặt phẳng",
+        "boxContent": [
+          "Đường thẳng $d$ gọi là **vuông góc với mặt phẳng $(P)$**, kí hiệu $d \\perp (P)$, nếu $d$ vuông góc với mọi đường thẳng nằm trong $(P)$.",
+          "**Dấu hiệu nhận biết**: Nếu đường thẳng $d$ vuông góc với **hai đường thẳng cắt nhau** $a, b$ cùng nằm trong mặt phẳng $(P)$ thì $d \\perp (P)$.",
+          "**Hệ quả**: Nếu $d \\perp (P)$ và đường thẳng $c \\subset (P)$ thì $d \\perp c$."
+        ],
+        "diagramId": "t11-c7-b23-theory",
+        "diagramCaption": "Đường thẳng d vuông góc với (P) khi vuông góc với hai đường thẳng cắt nhau a, b"
+      },
+      {
+        "heading": "2. Liên hệ giữa quan hệ song song và quan hệ vuông góc",
+        "boxTitle": "Các tính chất cơ bản",
+        "boxContent": [
+          "Hai đường thẳng phân biệt cùng vuông góc với một mặt phẳng thì **song song** với nhau.",
+          "Cho hai đường thẳng song song $a \\parallel b$: nếu mặt phẳng $(P) \\perp a$ thì $(P) \\perp b$.",
+          "Hai mặt phẳng phân biệt cùng vuông góc với một đường thẳng thì **song song** với nhau.",
+          "Cho hai mặt phẳng song song $(P) \\parallel (Q)$: nếu đường thẳng $d \\perp (P)$ thì $d \\perp (Q)$."
+        ],
+        "note": "Để chứng minh hai đường thẳng $a \\perp b$ trong không gian, ta thường chứng minh $a$ vuông góc với một mặt phẳng $(P)$ chứa $b$."
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-7-5-trang-36-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.5 trang 36 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 36,
+      "excerpt": "Chứng minh BC ⊥ (SAM) và tam giác SBC cân tại S trong hình chóp S.ABC có đáy cân tại A và SA ⊥ (ABC).",
+      "prompt": "Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $A$ và $SA \\perp (ABC)$. Gọi $M$ là trung điểm của cạnh $BC$. Chứng minh:\na) $BC \\perp (SAM)$;\nb) Tam giác $SBC$ cân tại $S$.",
+      "diagramId": "t11-c7-b23-7-5",
+      "diagramCaption": "Hình chóp S.ABC có SA ⊥ (ABC) và M là trung điểm BC",
+      "solution": [
+        "**a)** Vì $\\triangle ABC$ cân tại $A$ và $M$ là trung điểm của $BC$ nên đường trung tuyến $AM$ đồng thời là đường cao, suy ra $BC \\perp AM$.",
+        "Mặt khác, theo giả thiết $SA \\perp (ABC)$ mà $BC \\subset (ABC)$ nên $BC \\perp SA$.",
+        "Vì $BC$ vuông góc với hai đường thẳng cắt nhau $AM$ và $SA$ cùng nằm trong mặt phẳng $(SAM)$ nên $BC \\perp (SAM)$.",
+        "**b)** Do $BC \\perp (SAM)$ và $SM \\subset (SAM)$ nên $SM \\perp BC$.",
+        "Trong tam giác $SBC$, đường thẳng $SM$ vừa là đường cao ($SM \\perp BC$) vừa là đường trung tuyến ($M$ là trung điểm $BC$), suy ra $\\triangle SBC$ cân tại $S$."
+      ]
+    },
+    {
+      "slug": "bai-7-6-trang-36-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.6 trang 36 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 36,
+      "excerpt": "Chứng minh bốn mặt bên của hình chóp S.ABCD có đáy hình chữ nhật và SA ⊥ (ABCD) đều là tam giác vuông.",
+      "prompt": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật và $SA \\perp (ABCD)$. Chứng minh bốn mặt bên của hình chóp $S.ABCD$ đều là các tam giác vuông.",
+      "diagramId": "t11-c7-b23-7-6",
+      "diagramCaption": "Hình chóp S.ABCD có đáy hình chữ nhật và SA ⊥ (ABCD)",
+      "solution": [
+        "Vì $SA \\perp (ABCD)$ nên $SA \\perp AB$ và $SA \\perp AD$. Do đó $\\triangle SAB$ và $\\triangle SAD$ là các **tam giác vuông tại $A$**.",
+        "Xét mặt bên $(SBC)$: vì $ABCD$ là hình chữ nhật nên $BC \\perp AB$; lại có $SA \\perp (ABCD) \\Rightarrow BC \\perp SA$.",
+        "Suy ra $BC \\perp (SAB)$ (do $AB, SA$ cắt nhau trong $(SAB)$), dẫn tới $BC \\perp SB$. Vậy $\\triangle SBC$ là **tam giác vuông tại $B$**.",
+        "Xét mặt bên $(SCD)$: tương tự, $CD \\perp AD$ và $CD \\perp SA$ nên $CD \\perp (SAD)$, suy ra $CD \\perp SD$. Vậy $\\triangle SCD$ là **tam giác vuông tại $D$**.",
+        "Kết luận: cả bốn mặt bên $SAB, SBC, SCD, SDA$ của hình chóp $S.ABCD$ đều là các tam giác vuông."
+      ]
+    },
+    {
+      "slug": "bai-7-7-trang-36-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.7 trang 36 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 36,
+      "excerpt": "Chứng minh AM ⊥ (SBC), AN ⊥ (SCD) và SC ⊥ (AMN) trong hình chóp S.ABCD.",
+      "prompt": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật và $SA \\perp (ABCD)$. Gọi $M, N$ lần lượt là hình chiếu vuông góc của $A$ trên $SB$ và $SD$. Chứng minh:\n$AM \\perp (SBC)$, $AN \\perp (SCD)$ và $SC \\perp (AMN)$.",
+      "diagramId": "t11-c7-b23-7-7",
+      "diagramCaption": "Hình chóp S.ABCD với AM ⊥ SB và AN ⊥ SD",
+      "solution": [
+        "- **Chứng minh $AM \\perp (SBC)$**: Theo kết quả Bài 7.6, ta có $BC \\perp (SAB)$. Vì $AM \\subset (SAB)$ nên $AM \\perp BC$. Lại có $AM \\perp SB$ (giả thiết), mà $SB$ và $BC$ cắt nhau tại $B$ trong $(SBC)$, suy ra $AM \\perp (SBC)$.",
+        "- **Chứng minh $AN \\perp (SCD)$**: Tương tự, ta có $CD \\perp (SAD)$ mà $AN \\subset (SAD)$ nên $AN \\perp CD$. Kết hợp với $AN \\perp SD$ (giả thiết), suy ra $AN \\perp (SCD)$.",
+        "- **Chứng minh $SC \\perp (AMN)$**: Vì $AM \\perp (SBC)$ và $SC \\subset (SBC)$ nên $SC \\perp AM$. Vì $AN \\perp (SCD)$ và $SC \\subset (SCD)$ nên $SC \\perp AN$.",
+        "Do $SC$ vuông góc với hai đường thẳng cắt nhau $AM$ và $AN$ cùng thuộc mặt phẳng $(AMN)$, suy ra $SC \\perp (AMN)$."
+      ]
+    },
+    {
+      "slug": "bai-7-8-trang-36-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.8 trang 36 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 36,
+      "excerpt": "Xét quan hệ vuông góc giữa dây dọi căng và mặt nước yên lặng trong thùng.",
+      "prompt": "Khi thả một quả dọi chìm vào thùng nước, lúc dây dọi căng và mặt nước yên lặng thì đường thẳng chứa dây dọi có vuông góc với mặt phẳng chứa mặt nước trong thùng hay không?",
+      "solution": [
+        "**Có**, đường thẳng chứa dây dọi vuông góc với mặt phẳng chứa mặt nước trong thùng.",
+        "**Giải thích**: Dưới tác dụng của trọng lực (hướng về tâm Trái Đất), khi dây dọi căng thì đường thẳng chứa dây dọi xác định **phương thẳng đứng**. Trong khi đó, mặt nước yên lặng trong thùng tạo thành một **mặt phẳng nằm ngang**, tức là mặt phẳng vuông góc với phương thẳng đứng. Do đó dây dọi vuông góc với mặt phẳng mặt nước."
+      ]
+    },
+    {
+      "slug": "bai-7-9-trang-36-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.9 trang 36 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 36,
+      "excerpt": "Kiểm tra cột bóng rổ có vuông góc với sân phẳng và có phương thẳng đứng hay không qua phép đo 1 m, 1 m, 1,5 m.",
+      "prompt": "Một cột bóng rổ được dựng trên một sân phẳng. Đo khoảng cách từ một điểm $A$ trên sân (cách chân cột $O$ là $1\\text{ m}$) đến một điểm $B$ trên cột (cách chân cột $O$ là $1\\text{ m}$) được kết quả $AB = 1{,}5\\text{ m}$. Nếu phép đo chính xác thì cột có vuông góc với sân hay không? Có thể kết luận cột không có phương thẳng đứng hay không?",
+      "diagramId": "t11-c7-b23-7-9",
+      "diagramCaption": "Sơ đồ đo kiểm tra cột bóng rổ (Hình 7.27)",
+      "solution": [
+        "Xét tam giác $OAB$ với $OA = 1\\text{ m}$, $OB = 1\\text{ m}$ và $AB = 1{,}5\\text{ m}$.",
+        "Ta tính tổng bình phương hai cạnh $OA, OB$ và so sánh với bình phương cạnh $AB$:",
+        "$$OA^2 + OB^2 = 1^2 + 1^2 = 2 \\ne 2{,}25 = 1{,}5^2 = AB^2.$$",
+        "Theo định lí Pythagore đảo, tam giác $OAB$ không vuông tại $O$, tức là đường thẳng chứa cột ($OB$) không vuông góc với đường thẳng $OA$ nằm trên mặt sân.",
+        "- Suy ra **cột bóng rổ không vuông góc với mặt sân**.",
+        "- **Không thể kết luận** cột không có phương thẳng đứng, vì giả thiết chỉ cho biết mặt sân là mặt phẳng chứ không khẳng định mặt sân nằm ngang (nếu sân có độ dốc nghiêng thì cột vẫn có thể dựng thẳng đứng mà không vuông góc với mặt sân)."
+      ]
+    }
+  ]
+}
