@@ -1,0 +1,126 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-22-hai-duong-thang-vuong-goc",
+  "chapterId": "chuong-7",
+  "volume": 2,
+  "title": "Bài 22: Hai đường thẳng vuông góc",
+  "seoTitle": "Giải Toán 11 Bài 22: Hai đường thẳng vuông góc (Kết nối tri thức Tập 2)",
+  "summary": "Lý thuyết trọng tâm, hình vẽ 3D SVG minh họa và lời giải chi tiết 100% bài tập Bài 22 (7.1 – 7.4) trang 30 SGK Toán 11 Kết nối tri thức Tập 2.",
+  "updatedAt": "2026-12-29",
+  "theory": {
+    "slug": "ly-thuyet-bai-22-hai-duong-thang-vuong-goc",
+    "title": "Lý thuyết Bài 22: Hai đường thẳng vuông góc",
+    "summary": "Định nghĩa góc giữa hai đường thẳng trong không gian, điều kiện hai đường thẳng vuông góc và cách chứng minh hai đường thẳng chéo nhau vuông góc.",
+    "blocks": [
+      {
+        "heading": "1. Góc giữa hai đường thẳng trong không gian",
+        "boxTitle": "Định nghĩa và nhận xét",
+        "boxContent": [
+          "**Góc giữa hai đường thẳng** $a$ và $b$ trong không gian, kí hiệu $(a, b)$, là góc giữa hai đường thẳng $a'$ và $b'$ cùng đi qua một điểm $O$ tuỳ ý và lần lượt song song (hoặc trùng) với $a$ và $b$.",
+          "**Nhận xét**: Để xác định $(a, b)$, ta thường chọn điểm $O$ nằm trên một trong hai đường thẳng đó rồi kẻ đường thẳng song song với đường thẳng còn lại.",
+          "**Phạm vi góc**: $0^\\circ \\le (a, b) \\le 90^\\circ$. Nếu $a \\parallel b$ hoặc $a \\equiv b$ thì $(a, b) = 0^\\circ$."
+        ],
+        "diagramId": "t11-c7-b22-angle-3d",
+        "diagramCaption": "Xác định góc (a, b) qua hai đường thẳng a' // a, b' // b cắt nhau tại O"
+      },
+      {
+        "heading": "2. Hai đường thẳng vuông góc trong không gian",
+        "boxTitle": "Định nghĩa và tính chất quan trọng",
+        "boxContent": [
+          "Hai đường thẳng $a$ và $b$ được gọi là **vuông góc với nhau** nếu góc giữa chúng bằng $90^\\circ$, kí hiệu $a \\perp b$.",
+          "**Lưu ý**: Hai đường thẳng vuông góc trong không gian có thể cắt nhau hoặc **chéo nhau**.",
+          "**Liên hệ song song – vuông góc**: Nếu $a \\parallel b$ và $c \\perp a$ thì $c \\perp b$."
+        ],
+        "diagramId": "t11-c7-b22-perp-3d",
+        "diagramCaption": "Hai đường thẳng vuông góc trong không gian",
+        "note": "Kĩ thuật cơ bản để chứng minh hai đường thẳng chéo nhau $a$ và $b$ vuông góc là tìm một đường thẳng $d$ song song với $a$ sao cho $d \\perp b$."
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-7-1-trang-30-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.1 trang 30 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 30,
+      "excerpt": "Tính góc (AB, B'C') trong hình lăng trụ ABC.A'B'C' có các đáy là tam giác đều.",
+      "prompt": "Cho hình lăng trụ $ABC.A'B'C'$ có các đáy là các tam giác đều. Tính góc $(AB, B'C')$.",
+      "diagramId": "t11-c7-b22-7-1",
+      "diagramCaption": "Hình lăng trụ ABC.A'B'C' có đáy tam giác đều",
+      "solution": [
+        "Vì $ABC.A'B'C'$ là hình lăng trụ nên mặt bên $BCC'B'$ là hình bình hành, suy ra $B'C' \\parallel BC$.",
+        "Do đó, góc giữa hai đường thẳng $AB$ và $B'C'$ bằng góc giữa hai đường thẳng $AB$ và $BC$:",
+        "$$(AB, B'C') = (AB, BC).$$",
+        "Mặt khác, $\\triangle ABC$ là tam giác đều nên $\\widehat{ABC} = 60^\\circ$.",
+        "Vậy $(AB, B'C') = (AB, BC) = \\widehat{ABC} = 60^\\circ$."
+      ]
+    },
+    {
+      "slug": "bai-7-2-trang-30-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.2 trang 30 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 30,
+      "excerpt": "Chứng minh tứ diện ACB'D' trong hình hộp có các cạnh bằng nhau có các cặp cạnh đối diện vuông góc.",
+      "prompt": "Cho hình hộp $ABCD.A'B'C'D'$ có các cạnh bằng nhau. Chứng minh rằng tứ diện $ACB'D'$ có các cặp cạnh đối diện vuông góc với nhau.",
+      "diagramId": "t11-c7-b22-7-2",
+      "diagramCaption": "Hình hộp ABCD.A'B'C'D' và tứ diện ACB'D'",
+      "solution": [
+        "Tứ diện $ACB'D'$ có ba cặp cạnh đối diện là $(AC, B'D')$, $(AB', CD')$ và $(AD', CB')$.",
+        "Vì hình hộp $ABCD.A'B'C'D'$ có tất cả các cạnh bằng nhau nên mọi mặt của hình hộp đều là hình bình hành có hai cạnh kề bằng nhau, tức là các **hình thoi**. Do đó hai đường chéo của mỗi mặt vuông góc với nhau.",
+        "- **Chứng minh $AC \\perp B'D'$**: Vì $BB' \\parallel DD'$ và $BB' = DD'$ nên $BDD'B'$ là hình bình hành, suy ra $B'D' \\parallel BD$. Mà $ABCD$ là hình thoi nên $AC \\perp BD$. Do đó $AC \\perp B'D'$.",
+        "- **Chứng minh $AB' \\perp CD'$**: Vì $A'D' \\parallel BC$ và $A'D' = BC$ nên $A'BCD'$ là hình bình hành, suy ra $CD' \\parallel BA'$. Mà $ABB'A'$ là hình thoi nên $AB' \\perp BA'$. Do đó $AB' \\perp CD'$.",
+        "- **Chứng minh $AD' \\perp CB'$**: Vì $A'B' \\parallel DC$ và $A'B' = DC$ nên $A'B'CD$ là hình bình hành, suy ra $CB' \\parallel DA'$. Mà $ADD'A'$ là hình thoi nên $AD' \\perp DA'$. Do đó $AD' \\perp CB'$.",
+        "Vậy tứ diện $ACB'D'$ có tất cả các cặp cạnh đối diện vuông góc với nhau."
+      ]
+    },
+    {
+      "slug": "bai-7-3-trang-30-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.3 trang 30 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 30,
+      "excerpt": "Cho tứ diện ABCD có góc CBD = 90 độ. Chứng minh MN ⊥ BC và GK ⊥ BC.",
+      "prompt": "Cho tứ diện $ABCD$ có $\\widehat{CBD} = 90^\\circ$.\na) Gọi $M, N$ tương ứng là trung điểm của $AB, AD$. Chứng minh rằng $MN$ vuông góc với $BC$.\nb) Gọi $G, K$ tương ứng là trọng tâm của các tam giác $ABC, ACD$. Chứng minh rằng $GK$ vuông góc với $BC$.",
+      "diagramId": "t11-c7-b22-7-3",
+      "diagramCaption": "Tứ diện ABCD có góc CBD = 90°, trung điểm M, N và trọng tâm G, K",
+      "solution": [
+        "**a)** Trong tam giác $ABD$, $M$ và $N$ lần lượt là trung điểm của $AB$ và $AD$ nên $MN$ là đường trung bình của $\\triangle ABD$, suy ra $MN \\parallel BD$.",
+        "Mặt khác, theo giả thiết $\\widehat{CBD} = 90^\\circ$ nên $BD \\perp BC$.",
+        "Từ $MN \\parallel BD$ và $BD \\perp BC$, suy ra $MN \\perp BC$.",
+        "**b)** Gọi $I$ là trung điểm của cạnh $AC$.",
+        "Vì $G$ là trọng tâm $\\triangle ABC$ và $K$ là trọng tâm $\\triangle ACD$ nên $G$ thuộc trung tuyến $BI$, $K$ thuộc trung tuyến $DI$ và:",
+        "$$\\dfrac{IG}{IB} = \\dfrac{IK}{ID} = \\dfrac{1}{3}.$$",
+        "Theo định lí Thalès đảo trong tam giác $IBD$, suy ra $GK \\parallel BD$.",
+        "Mà $BD \\perp BC$ (vì $\\widehat{CBD} = 90^\\circ$), nên suy ra $GK \\perp BC$."
+      ]
+    },
+    {
+      "slug": "bai-7-4-trang-30-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.4 trang 30 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 30,
+      "excerpt": "Xác định các cặp cấu kiện vuông góc trong nhà gỗ truyền thống (hoành, quá giang, xà cái, rui, cột).",
+      "prompt": "Đối với nhà gỗ truyền thống, trong các cấu kiện: hoành, quá giang, xà cái, rui, cột tương ứng được đánh số $1, 2, 3, 4, 5$ như trong Hình 7.8, những cặp cấu kiện nào vuông góc với nhau?",
+      "diagramId": "t11-c7-b22-7-4",
+      "diagramCaption": "Sơ đồ các cấu kiện nhà gỗ truyền thống (Hình 7.8)",
+      "solution": [
+        "Xét phương của 5 cấu kiện trong nhà gỗ truyền thống:",
+        "- **Hoành (1)** và **xà cái (3)** đều nằm ngang dọc theo chiều ngang của gian nhà nên $1 \\parallel 3$.",
+        "- **Quá giang (2)** nằm ngang bắc từ trước ra sau nên vuông góc với cả hoành (1) và xà cái (3).",
+        "- **Rui (4)** nằm nghiêng theo dốc mái, gác vuông góc lên các thanh hoành (1), suy ra rui (4) vuông góc với hoành (1) và vuông góc với xà cái (3) (do $1 \\parallel 3$); rui không vuông góc với quá giang (2) và cột (5).",
+        "- **Cột (5)** dựng thẳng đứng nên vuông góc với cả ba cấu kiện nằm ngang là hoành (1), quá giang (2) và xà cái (3).",
+        "Vậy có **7 cặp cấu kiện vuông góc với nhau**:",
+        "- Hoành (1) và quá giang (2);",
+        "- Hoành (1) và rui (4);",
+        "- Hoành (1) và cột (5);",
+        "- Quá giang (2) và xà cái (3);",
+        "- Quá giang (2) và cột (5);",
+        "- Xà cái (3) và rui (4);",
+        "- Xà cái (3) và cột (5)."
+      ]
+    }
+  ]
+}

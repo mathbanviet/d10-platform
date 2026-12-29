@@ -10156,6 +10156,237 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t11-c7-b22-angle-3d":
+      return (
+        <svg
+          viewBox="0 0 260 155"
+          className="w-full max-w-[250px] h-auto mx-auto"
+          role="img"
+          aria-label="Góc giữa hai đường thẳng a và b trong không gian qua điểm O"
+        >
+          {/* Hai đường thẳng a, b chéo nhau ở trên */}
+          <line x1="22" y1="36" x2="128" y2="20" stroke="#004d95" strokeWidth="2" />
+          <text x="26" y="29" fontSize="11" fontStyle="italic" fontWeight="700" fill="#004d95">a</text>
+          <line x1="146" y1="16" x2="238" y2="56" stroke="#d97706" strokeWidth="2" />
+          <text x="226" y="45" fontSize="11" fontStyle="italic" fontWeight="700" fill="#d97706">b</text>
+
+          {/* Mặt phẳng chứa a', b' cắt nhau tại O */}
+          <polygon points="38,142 198,142 238,80 78,80" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.2" />
+          {/* Đường a' // a đi qua O(134, 112) */}
+          <line x1="60" y1="123" x2="210" y2="100" stroke="#004d95" strokeWidth="1.9" />
+          <text x="64" y="116" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#004d95">a&apos;</text>
+          {/* Đường b' // b đi qua O(134, 112) */}
+          <line x1="88" y1="92" x2="186" y2="135" stroke="#d97706" strokeWidth="1.9" />
+          <text x="184" y="128" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#d97706">b&apos;</text>
+
+          {/* Cung góc nhọn tại O */}
+          <path d="M 155,109 A 22,22 0 0 1 153,121" fill="none" stroke="#dc2626" strokeWidth="1.8" />
+          <circle cx="134" cy="112" r="2.8" fill="#0f172a" />
+          <text x="128" y="127" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="end">O</text>
+          <text x="163" y="117" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#dc2626">α</text>
+        </svg>
+      );
+
+    case "t11-c7-b22-perp-3d":
+      return (
+        <svg
+          viewBox="0 0 250 145"
+          className="w-full max-w-[240px] h-auto mx-auto"
+          role="img"
+          aria-label="Hai đường thẳng vuông góc trong không gian qua a' // a và b' // b"
+        >
+          {/* Đường a, b */}
+          <line x1="20" y1="30" x2="118" y2="30" stroke="#004d95" strokeWidth="2" />
+          <text x="24" y="23" fontSize="11" fontStyle="italic" fontWeight="700" fill="#004d95">a</text>
+          <line x1="176" y1="12" x2="176" y2="62" stroke="#dc2626" strokeWidth="2" />
+          <text x="184" y="26" fontSize="11" fontStyle="italic" fontWeight="700" fill="#dc2626">b</text>
+
+          {/* Mặt phẳng chứa a', b' vuông góc tại O(126, 108) */}
+          <polygon points="36,136 202,136 232,76 66,76" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.2" />
+          <line x1="56" y1="108" x2="206" y2="108" stroke="#004d95" strokeWidth="1.9" />
+          <line x1="126" y1="68" x2="126" y2="132" stroke="#dc2626" strokeWidth="1.9" />
+
+          {/* Ký hiệu góc vuông tại O */}
+          <polyline points="126,97 137,97 137,108" fill="none" stroke="#dc2626" strokeWidth="1.5" />
+          <circle cx="126" cy="108" r="2.6" fill="#0f172a" />
+
+          <text x="62" y="102" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#004d95">a&apos;</text>
+          <text x="133" y="75" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#dc2626">b&apos;</text>
+          <text x="120" y="121" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="end">O</text>
+          <text x="148" y="96" fontSize="10" fontWeight="700" fill="#dc2626">90°</text>
+        </svg>
+      );
+
+    case "t11-c7-b22-7-1":
+      return (
+        <svg
+          viewBox="0 0 250 185"
+          className="w-full max-w-[240px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình lăng trụ ABC.A'B'C' có đáy tam giác đều, tính góc (AB, B'C')"
+        >
+          {/* Đáy dưới ABC: A(42,150), B(112,172), C(198,144) */}
+          {/* Đáy trên A'B'C': dịch (+20, -108) -> A'(62,42), B'(132,64), C'(218,36) */}
+          {/* Cạnh khuất AC */}
+          <line x1="42" y1="150" x2="198" y2="144" stroke="#64748b" strokeWidth="1.4" strokeDasharray="4 3" />
+          {/* Cạnh bên */}
+          <line x1="42" y1="150" x2="62" y2="42" stroke="#334155" strokeWidth="1.6" />
+          <line x1="112" y1="172" x2="132" y2="64" stroke="#334155" strokeWidth="1.6" />
+          <line x1="198" y1="144" x2="218" y2="36" stroke="#334155" strokeWidth="1.6" />
+          {/* Đáy trên */}
+          <line x1="62" y1="42" x2="132" y2="64" stroke="#334155" strokeWidth="1.6" />
+          <line x1="62" y1="42" x2="218" y2="36" stroke="#334155" strokeWidth="1.6" />
+          {/* Nổi bật AB (đỏ), B'C' (xanh dương) và BC // B'C' (xanh dương) */}
+          <line x1="42" y1="150" x2="112" y2="172" stroke="#dc2626" strokeWidth="2.3" />
+          <line x1="132" y1="64" x2="218" y2="36" stroke="#0284c7" strokeWidth="2.3" />
+          <line x1="112" y1="172" x2="198" y2="144" stroke="#0284c7" strokeWidth="2.1" />
+
+          {/* Cung góc cần tìm tại B */}
+          <path d="M 94,166 A 20,20 0 0 1 130,166" fill="none" stroke="#dc2626" strokeWidth="1.8" />
+          <text x="113" y="156" fontSize="11" fontWeight="800" fill="#dc2626" textAnchor="middle">?</text>
+
+          <text x="32" y="154" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0f172a">A</text>
+          <text x="112" y="184" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">B</text>
+          <text x="204" y="148" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0f172a">C</text>
+          <text x="52" y="38" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0f172a">A&apos;</text>
+          <text x="128" y="80" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0f172a">B&apos;</text>
+          <text x="222" y="38" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0f172a">C&apos;</text>
+        </svg>
+      );
+
+    case "t11-c7-b22-7-2":
+      return (
+        <svg
+          viewBox="0 0 265 188"
+          className="w-full max-w-[255px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình hộp ABCD.A'B'C'D' và tứ diện ACB'D'"
+        >
+          {/* Đáy dưới ABCD: A(82,126), B(202,126), C(162,168), D(42,168) */}
+          {/* Đáy trên A'B'C'D': dịch (+16, -88) -> A'(98,38), B'(218,38), C'(178,80), D'(58,80) */}
+          {/* Cạnh khuất hình hộp: AA', AB, AD */}
+          <line x1="82" y1="126" x2="98" y2="38" stroke="#94a3b8" strokeWidth="1.3" strokeDasharray="4 3" />
+          <line x1="82" y1="126" x2="202" y2="126" stroke="#94a3b8" strokeWidth="1.3" strokeDasharray="4 3" />
+          <line x1="82" y1="126" x2="42" y2="168" stroke="#94a3b8" strokeWidth="1.3" strokeDasharray="4 3" />
+          {/* Cạnh thấy hình hộp */}
+          <line x1="42" y1="168" x2="162" y2="168" stroke="#334155" strokeWidth="1.5" />
+          <line x1="162" y1="168" x2="202" y2="126" stroke="#334155" strokeWidth="1.5" />
+          <line x1="42" y1="168" x2="58" y2="80" stroke="#334155" strokeWidth="1.5" />
+          <line x1="162" y1="168" x2="178" y2="80" stroke="#334155" strokeWidth="1.5" />
+          <line x1="202" y1="126" x2="218" y2="38" stroke="#334155" strokeWidth="1.5" />
+          <polygon points="98,38 218,38 178,80 58,80" fill="none" stroke="#334155" strokeWidth="1.5" />
+
+          {/* Đường chéo BD nét đứt để thấy AC ⊥ BD // B'D' */}
+          <line x1="202" y1="126" x2="42" y2="168" stroke="#15803d" strokeWidth="1.3" strokeDasharray="3 3" />
+
+          {/* Tứ diện ACB'D': AC (khuất), AB' (khuất), AD' (khuất), CB' (thấy), CD' (thấy), B'D' (thấy) */}
+          <line x1="82" y1="126" x2="162" y2="168" stroke="#dc2626" strokeWidth="1.9" strokeDasharray="5 3" />
+          <line x1="82" y1="126" x2="218" y2="38" stroke="#0284c7" strokeWidth="1.7" strokeDasharray="5 3" />
+          <line x1="82" y1="126" x2="58" y2="80" stroke="#0284c7" strokeWidth="1.7" strokeDasharray="5 3" />
+          <line x1="58" y1="80" x2="218" y2="38" stroke="#dc2626" strokeWidth="2.1" />
+          <line x1="162" y1="168" x2="218" y2="38" stroke="#0284c7" strokeWidth="1.9" />
+          <line x1="162" y1="168" x2="58" y2="80" stroke="#0284c7" strokeWidth="1.9" />
+
+          <text x="72" y="123" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#dc2626">A</text>
+          <text x="208" y="130" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#0f172a">B</text>
+          <text x="166" y="181" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#dc2626">C</text>
+          <text x="30" y="176" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#0f172a">D</text>
+          <text x="94" y="30" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#0f172a">A&apos;</text>
+          <text x="223" y="36" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#dc2626">B&apos;</text>
+          <text x="183" y="88" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#0f172a">C&apos;</text>
+          <text x="42" y="80" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#dc2626">D&apos;</text>
+        </svg>
+      );
+
+    case "t11-c7-b22-7-3":
+      return (
+        <svg
+          viewBox="0 0 265 182"
+          className="w-full max-w-[255px] h-auto mx-auto"
+          role="img"
+          aria-label="Tứ diện ABCD có góc CBD = 90 độ, trung điểm M, N và trọng tâm G, K"
+        >
+          {/* Đỉnh A(122,22), B(36,128), C(110,166), D(228,128) */}
+          {/* Cạnh khuất BD */}
+          <line x1="36" y1="128" x2="228" y2="128" stroke="#64748b" strokeWidth="1.5" strokeDasharray="4 3" />
+          {/* Cạnh thấy */}
+          <polygon points="122,22 36,128 110,166 228,128" fill="none" stroke="#334155" strokeWidth="1.6" />
+          <line x1="122" y1="22" x2="110" y2="166" stroke="#334155" strokeWidth="1.6" />
+
+          {/* Ký hiệu góc vuông tại B (CBD = 90°) */}
+          <polyline points="50,128 57,134 45,135" fill="none" stroke="#15803d" strokeWidth="1.5" />
+
+          {/* Trung điểm M của AB: (79,75), N của AD: (175,75) -> MN // BD */}
+          <line x1="79" y1="75" x2="175" y2="75" stroke="#0284c7" strokeWidth="2.1" />
+          <circle cx="79" cy="75" r="2.6" fill="#0284c7" />
+          <circle cx="175" cy="75" r="2.6" fill="#0284c7" />
+
+          {/* Trung điểm I của AC: (116,94), trọng tâm G của ABC: (89.3,105.3), K của ACD: (153.3,105.3) */}
+          <line x1="116" y1="94" x2="36" y2="128" stroke="#94a3b8" strokeWidth="1.1" strokeDasharray="3 3" />
+          <line x1="116" y1="94" x2="228" y2="128" stroke="#94a3b8" strokeWidth="1.1" strokeDasharray="3 3" />
+          <line x1="89.3" y1="105.3" x2="153.3" y2="105.3" stroke="#dc2626" strokeWidth="2.1" />
+          <circle cx="116" cy="94" r="2.2" fill="#475569" />
+          <circle cx="89.3" cy="105.3" r="2.8" fill="#dc2626" />
+          <circle cx="153.3" cy="105.3" r="2.8" fill="#dc2626" />
+
+          <text x="122" y="15" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">A</text>
+          <text x="24" y="132" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0f172a">B</text>
+          <text x="110" y="179" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">C</text>
+          <text x="234" y="132" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0f172a">D</text>
+          <text x="66" y="72" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#0284c7">M</text>
+          <text x="182" y="72" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#0284c7">N</text>
+          <text x="121" y="91" fontSize="9.5" fontStyle="italic" fontWeight="700" fill="#475569">I</text>
+          <text x="80" y="118" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#dc2626">G</text>
+          <text x="157" y="118" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#dc2626">K</text>
+        </svg>
+      );
+
+    case "t11-c7-b22-7-4":
+      return (
+        <svg
+          viewBox="0 0 280 180"
+          className="w-full max-w-[270px] h-auto mx-auto"
+          role="img"
+          aria-label="Sơ đồ 3D các cấu kiện nhà gỗ truyền thống: 1 hoành, 2 quá giang, 3 xà cái, 4 rui, 5 cột"
+        >
+          {/* 5: Cột thẳng đứng (nâu đậm) */}
+          <line x1="120" y1="86" x2="120" y2="170" stroke="#92400e" strokeWidth="6" strokeLinecap="round" />
+          <line x1="226" y1="54" x2="226" y2="132" stroke="#b45309" strokeWidth="4" strokeOpacity="0.65" strokeLinecap="round" />
+
+          {/* 3: Xà cái nằm ngang dọc gian nhà (xanh dương) */}
+          <line x1="42" y1="110" x2="246" y2="48" stroke="#0284c7" strokeWidth="4.5" strokeLinecap="round" />
+
+          {/* 2: Quá giang nằm ngang vuông góc xà cái và cột (đỏ cam) */}
+          <line x1="120" y1="86" x2="36" y2="56" stroke="#dc2626" strokeWidth="4.5" strokeLinecap="round" />
+
+          {/* 1: Hoành nằm ngang trên mái, song song xà cái (xanh lá) */}
+          <line x1="60" y1="58" x2="240" y2="14" stroke="#15803d" strokeWidth="4" strokeLinecap="round" />
+
+          {/* 4: Rui nằm nghiêng theo dốc mái, gác vuông góc lên hoành (tím) */}
+          <line x1="158" y1="34" x2="222" y2="86" stroke="#7c3aed" strokeWidth="3.2" strokeLinecap="round" />
+          <line x1="194" y1="25" x2="256" y2="75" stroke="#7c3aed" strokeWidth="2.6" strokeOpacity="0.7" strokeLinecap="round" />
+
+          {/* Số hiệu cấu kiện giống Hình 7.8 */}
+          <circle cx="100" cy="48" r="8.5" fill="#15803d" />
+          <text x="100" y="51.5" fontSize="9.5" fontWeight="800" fill="#ffffff" textAnchor="middle">1</text>
+
+          <circle cx="72" cy="68" r="8.5" fill="#dc2626" />
+          <text x="72" y="71.5" fontSize="9.5" fontWeight="800" fill="#ffffff" textAnchor="middle">2</text>
+
+          <circle cx="176" cy="70" r="8.5" fill="#0284c7" />
+          <text x="176" y="73.5" fontSize="9.5" fontWeight="800" fill="#ffffff" textAnchor="middle">3</text>
+
+          <circle cx="204" cy="70" r="8.5" fill="#7c3aed" />
+          <text x="204" y="73.5" fontSize="9.5" fontWeight="800" fill="#ffffff" textAnchor="middle">4</text>
+
+          <circle cx="120" cy="134" r="8.5" fill="#92400e" />
+          <text x="120" y="137.5" fontSize="9.5" fontWeight="800" fill="#ffffff" textAnchor="middle">5</text>
+
+          {/* Chú thích ngắn gọn */}
+          <text x="140" y="175" fontSize="9" fontWeight="600" fill="#334155" textAnchor="middle">1: Hoành · 2: Quá giang · 3: Xà cái · 4: Rui · 5: Cột</text>
+        </svg>
+      );
+
     default:
       return null;
   }
