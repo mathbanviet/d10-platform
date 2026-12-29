@@ -1,0 +1,115 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-29-cong-thuc-cong-xac-suat",
+  "chapterId": "chuong-8",
+  "volume": 2,
+  "title": "Bài 29: Công thức cộng xác suất",
+  "seoTitle": "Giải Toán 11 Bài 29: Công thức cộng xác suất (Kết nối tri thức Tập 2)",
+  "summary": "Lý thuyết trọng tâm và lời giải chi tiết 100% bài tập Bài 29 (8.6 – 8.10) trang 75 SGK Toán 11 Kết nối tri thức Tập 2.",
+  "updatedAt": "2026-12-29",
+  "theory": {
+    "slug": "ly-thuyet-bai-29-cong-thuc-cong-xac-suat",
+    "title": "Lý thuyết Bài 29: Công thức cộng xác suất",
+    "summary": "Công thức cộng xác suất cho hai biến cố xung khắc và công thức cộng xác suất tổng quát cho hai biến cố bất kì.",
+    "blocks": [
+      {
+        "heading": "Công thức cộng xác suất",
+        "boxTitle": "Hai công thức cộng xác suất trọng tâm",
+        "boxContent": [
+          "**Hai biến cố xung khắc** ($A \\cap B = \\varnothing$): $P(A \\cup B) = P(A) + P(B)$.",
+          "**Hai biến cố bất kì $A, B$**: $P(A \\cup B) = P(A) + P(B) - P(AB)$.",
+          "**Kết hợp biến cố đối**: Xác suất để cả $A$ và $B$ đều không xảy ra là $P(\\overline{A}\\overline{B}) = P(\\overline{A \\cup B}) = 1 - P(A \\cup B)$."
+        ],
+        "note": "Cụm từ \"A hoặc B\" hay \"ít nhất một trong hai\" tương ứng với biến cố hợp $A \\cup B$; cụm từ \"không A và không B\" tương ứng với biến cố đối $\\overline{A \\cup B}$."
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-8-6-trang-75-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 8.6 trang 75 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 75,
+      "excerpt": "Tính xác suất người thứ hai lấy được bi xanh khi rút lần lượt không hoàn lại từ hộp 8 bi xanh, 6 bi đỏ.",
+      "prompt": "Một hộp đựng $8$ viên bi màu xanh và $6$ viên bi màu đỏ có cùng kích thước và khối lượng. Bạn Sơn lấy ngẫu nhiên một viên bi từ hộp (không trả lại vào hộp), sau đó bạn Tùng lấy ngẫu nhiên một viên bi từ hộp đó. Tính xác suất để bạn Tùng lấy được viên bi màu xanh.",
+      "solution": [
+        "Tổng số viên bi trong hộp là $8 + 6 = 14$ viên. Số cách lần lượt hai bạn lấy $2$ viên bi (không hoàn lại) là $n(\\Omega) = 14 \\cdot 13 = 182$.",
+        "Xét hai biến cố xung khắc:",
+        "- $A$: \"Sơn lấy được bi xanh và Tùng lấy được bi xanh\" $\\Rightarrow n(A) = 8 \\cdot 7 = 56 \\Rightarrow P(A) = \\dfrac{56}{182}$.",
+        "- $B$: \"Sơn lấy được bi đỏ và Tùng lấy được bi xanh\" $\\Rightarrow n(B) = 6 \\cdot 8 = 48 \\Rightarrow P(B) = \\dfrac{48}{182}$.",
+        "Biến cố $C$: \"Tùng lấy được viên bi màu xanh\" là hợp của hai biến cố xung khắc $A$ và $B$, nên:",
+        "$$P(C) = P(A) + P(B) = \\dfrac{56}{182} + \\dfrac{48}{182} = \\dfrac{104}{182} = \\dfrac{4}{7}.$$"
+      ]
+    },
+    {
+      "slug": "bai-8-7-trang-75-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 8.7 trang 75 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 75,
+      "excerpt": "Tính xác suất học sinh lớp 11A thích nhạc cổ điển hoặc nhạc trẻ và không thích cả hai.",
+      "prompt": "Lớp 11A có $40$ học sinh, trong đó có $14$ bạn thích nhạc cổ điển, $13$ bạn thích nhạc trẻ và $5$ bạn thích cả hai thể loại. Chọn ngẫu nhiên một học sinh trong lớp. Tính xác suất để:\na) Bạn đó thích nhạc cổ điển hoặc nhạc trẻ;\nb) Bạn đó không thích cả nhạc cổ điển và nhạc trẻ.",
+      "solution": [
+        "Gọi $A$ là biến cố \"Bạn đó thích nhạc cổ điển\" và $B$ là biến cố \"Bạn đó thích nhạc trẻ\".",
+        "Ta có $P(A) = \\dfrac{14}{40}$, $P(B) = \\dfrac{13}{40}$ và $P(AB) = \\dfrac{5}{40}$.",
+        "**a)** Biến cố \"Bạn đó thích nhạc cổ điển hoặc nhạc trẻ\" là $A \\cup B$:",
+        "$$P(A \\cup B) = P(A) + P(B) - P(AB) = \\dfrac{14}{40} + \\dfrac{13}{40} - \\dfrac{5}{40} = \\dfrac{22}{40} = \\dfrac{11}{20} = 0{,}55.$$",
+        "**b)** Biến cố \"Bạn đó không thích cả nhạc cổ điển và nhạc trẻ\" là biến cố đối $\\overline{A \\cup B}$:",
+        "$$P(\\overline{A \\cup B}) = 1 - P(A \\cup B) = 1 - \\dfrac{11}{20} = \\dfrac{9}{20} = 0{,}45.$$"
+      ]
+    },
+    {
+      "slug": "bai-8-8-trang-75-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 8.8 trang 75 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 75,
+      "excerpt": "Tính xác suất hộ gia đình nuôi chó hoặc nuôi mèo và không nuôi cả hai trong khu phố 50 hộ.",
+      "prompt": "Một khu phố có $50$ hộ gia đình, trong đó có $18$ hộ nuôi chó, $16$ hộ nuôi mèo và $7$ hộ nuôi cả chó và mèo. Chọn ngẫu nhiên một hộ trong khu phố. Tính xác suất để:\na) Hộ đó nuôi chó hoặc nuôi mèo;\nb) Hộ đó không nuôi cả chó và mèo.",
+      "solution": [
+        "Gọi $A$ là biến cố \"Hộ đó nuôi chó\" và $B$ là biến cố \"Hộ đó nuôi mèo\".",
+        "Ta có $P(A) = \\dfrac{18}{50}$, $P(B) = \\dfrac{16}{50}$ và $P(AB) = \\dfrac{7}{50}$.",
+        "**a)** Xác suất hộ đó nuôi chó hoặc nuôi mèo là:",
+        "$$P(A \\cup B) = P(A) + P(B) - P(AB) = \\dfrac{18}{50} + \\dfrac{16}{50} - \\dfrac{7}{50} = \\dfrac{27}{50} = 0{,}54.$$",
+        "**b)** Xác suất hộ đó không nuôi cả chó và mèo là:",
+        "$$P(\\overline{A \\cup B}) = 1 - P(A \\cup B) = 1 - \\dfrac{27}{50} = \\dfrac{23}{50} = 0{,}46.$$"
+      ]
+    },
+    {
+      "slug": "bai-8-9-trang-75-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 8.9 trang 75 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 75,
+      "excerpt": "Tính xác suất khách mua ít nhất một trong hai sách A, B và không mua cả hai.",
+      "prompt": "Một nhà xuất bản phát hành hai cuốn sách A và B. Thống kê cho thấy $50\\%$ người mua sách A, $70\\%$ người mua sách B và $30\\%$ người mua cả hai cuốn sách A và B. Chọn ngẫu nhiên một người. Tính xác suất để:\na) Người đó mua ít nhất một trong hai cuốn sách A hoặc B;\nb) Người đó không mua cả hai cuốn sách A và B.",
+      "solution": [
+        "Gọi $A$ là biến cố \"Người đó mua sách A\" và $B$ là biến cố \"Người đó mua sách B\".",
+        "Theo giả thiết: $P(A) = 0{,}5$; $P(B) = 0{,}7$; $P(AB) = 0{,}3$.",
+        "**a)** Xác suất người đó mua ít nhất một trong hai sách là:",
+        "$$P(A \\cup B) = P(A) + P(B) - P(AB) = 0{,}5 + 0{,}7 - 0{,}3 = 0{,}9.$$",
+        "**b)** Xác suất người đó không mua cả hai cuốn sách A và B là:",
+        "$$P(\\overline{A \\cup B}) = 1 - P(A \\cup B) = 1 - 0{,}9 = 0{,}1.$$"
+      ]
+    },
+    {
+      "slug": "bai-8-10-trang-75-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 8.10 trang 75 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 75,
+      "excerpt": "Tính tỉ lệ giáo viên Toán không tham khảo cả hai bộ sách giáo khoa A và B.",
+      "prompt": "Tại các trường THPT của một tỉnh, thống kê cho thấy $63\\%$ giáo viên môn Toán tham khảo bộ SGK A, $56\\%$ tham khảo bộ SGK B và $28{,}5\\%$ tham khảo cả hai bộ SGK A và B. Tính tỉ lệ giáo viên môn Toán không tham khảo cả hai bộ SGK A và B.",
+      "solution": [
+        "Chọn ngẫu nhiên một giáo viên môn Toán của tỉnh đó. Gọi $A$ là biến cố \"Giáo viên tham khảo bộ SGK A\" và $B$ là biến cố \"Giáo viên tham khảo bộ SGK B\".",
+        "Ta có $P(A) = 0{,}63$; $P(B) = 0{,}56$; $P(AB) = 0{,}285$.",
+        "Xác suất để giáo viên tham khảo ít nhất một trong hai bộ SGK là:",
+        "$$P(A \\cup B) = P(A) + P(B) - P(AB) = 0{,}63 + 0{,}56 - 0{,}285 = 0{,}905.$$",
+        "Xác suất để giáo viên không tham khảo cả hai bộ SGK A và B là:",
+        "$$P(\\overline{A \\cup B}) = 1 - 0{,}905 = 0{,}095 = 9{,}5\\%.$$",
+        "Vậy tỉ lệ giáo viên môn Toán không tham khảo cả hai bộ SGK A và B là **$9{,}5\\%$**."
+      ]
+    }
+  ]
+}
