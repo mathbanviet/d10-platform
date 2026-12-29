@@ -1,0 +1,176 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-21-phuong-trinh-bat-phuong-trinh-mu-va-logarit",
+  "chapterId": "chuong-6",
+  "volume": 2,
+  "title": "Bài 21: Phương trình, bất phương trình mũ và lôgarit",
+  "seoTitle": "Giải Toán 11 Bài 21: Phương trình, bất phương trình mũ và lôgarit (Kết nối tri thức Tập 2)",
+  "summary": "Lý thuyết trọng tâm và lời giải chi tiết 100% bài tập Bài 21 (6.20 – 6.26) trang 24 SGK Toán 11 Kết nối tri thức Tập 2.",
+  "updatedAt": "2026-12-29",
+  "theory": {
+    "slug": "ly-thuyet-bai-21-phuong-trinh-bat-phuong-trinh-mu-va-logarit",
+    "title": "Lý thuyết Bài 21: Phương trình, bất phương trình mũ và lôgarit",
+    "summary": "Công thức nghiệm và quy tắc đổi chiều dấu khi giải phương trình, bất phương trình mũ và lôgarit cơ bản ($a > 0, a \\ne 1$).",
+    "blocks": [
+      {
+        "heading": "1. Phương trình mũ và phương trình lôgarit cơ bản",
+        "boxTitle": "Phương trình cơ bản ($a > 0, a \\ne 1$)",
+        "boxContent": [
+          "**Phương trình mũ $a^x = b$**: Nếu $b > 0$ thì phương trình có nghiệm duy nhất $x = \\log_a b$; nếu $b \\le 0$ thì phương trình vô nghiệm.",
+          "**Đưa về cùng cơ số**: $a^{u(x)} = a^{v(x)} \\Leftrightarrow u(x) = v(x)$.",
+          "**Phương trình lôgarit $\\log_a x = b$**: Luôn có nghiệm duy nhất $x = a^b$ với mọi $b \\in \\mathbb{R}$.",
+          "**Đưa về cùng cơ số**: $\\log_a u(x) = \\log_a v(x) \\Leftrightarrow \\begin{cases} u(x) > 0 \\text{ (hoặc } v(x) > 0\\text{)} \\\\ u(x) = v(x) \\end{cases}$."
+        ]
+      },
+      {
+        "heading": "2. Bất phương trình mũ và bất phương trình lôgarit cơ bản",
+        "boxTitle": "Quy tắc xét cơ số ($a > 0, a \\ne 1$)",
+        "boxContent": [
+          "**Bất phương trình mũ $a^x > b$**: Nếu $b \\le 0$ thì tập nghiệm là $\\mathbb{R}$. Nếu $b > 0$: khi $a > 1$ thì $x > \\log_a b$ (giữ chiều); khi $0 < a < 1$ thì $x < \\log_a b$ (đổi chiều).",
+          "**Cùng cơ số mũ**: Với $a > 1$, $a^{u(x)} > a^{v(x)} \\Leftrightarrow u(x) > v(x)$; với $0 < a < 1$, $a^{u(x)} > a^{v(x)} \\Leftrightarrow u(x) < v(x)$.",
+          "**Bất phương trình lôgarit $\\log_a x > b$** (với $x > 0$): Khi $a > 1$ thì $x > a^b$; khi $0 < a < 1$ thì $0 < x < a^b$.",
+          "**Cùng cơ số lôgarit**: Luôn đặt điều kiện biểu thức trong lôgarit dương; giữ nguyên chiều khi $a > 1$ và đảo chiều khi $0 < a < 1$."
+        ],
+        "note": "Lỗi phổ biến nhất khi giải phương trình và bất phương trình lôgarit là quên điều kiện xác định của biểu thức trong dấu lôgarit hoặc quên đổi chiều bất đẳng thức khi $0 < a < 1$."
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-6-20-trang-24-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.20 trang 24 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 24,
+      "excerpt": "Giải các phương trình mũ 3^(x-1) = 27, 100^(2x^2-3) = 0,1^(2x^2-18), √3 e^(3x) = 1 và 5^x = 3^(2x-1).",
+      "prompt": "Giải các phương trình sau:\na) $3^{x - 1} = 27$;\nb) $100^{2x^2 - 3} = 0{,}1^{2x^2 - 18}$;\nc) $\\sqrt{3}e^{3x} = 1$;\nd) $5^x = 3^{2x - 1}$.",
+      "solution": [
+        "**a)** $3^{x - 1} = 27 \\Leftrightarrow 3^{x - 1} = 3^3 \\Leftrightarrow x - 1 = 3 \\Leftrightarrow x = 4$.",
+        "Vậy phương trình có nghiệm $x = 4$.",
+        "**b)** Đưa hai vế về cùng cơ số $10$ (với $100 = 10^2$ và $0{,}1 = 10^{-1}$):",
+        "$$10^{2(2x^2 - 3)} = 10^{-(2x^2 - 18)} \\Leftrightarrow 4x^2 - 6 = -2x^2 + 18 \\Leftrightarrow 6x^2 = 24 \\Leftrightarrow x^2 = 4 \\Leftrightarrow x = 2 \\text{ hoặc } x = -2.$$",
+        "Vậy phương trình có hai nghiệm $x = -2$ và $x = 2$.",
+        "**c)** $\\sqrt{3}e^{3x} = 1 \\Leftrightarrow e^{3x} = \\dfrac{1}{\\sqrt{3}} = 3^{-\\frac{1}{2}} \\Leftrightarrow 3x = \\ln\\left(3^{-\\frac{1}{2}}\\right) = -\\dfrac{1}{2}\\ln 3 \\Leftrightarrow x = -\\dfrac{1}{6}\\ln 3$.",
+        "Vậy phương trình có nghiệm $x = -\\dfrac{1}{6}\\ln 3$.",
+        "**d)** Lấy lôgarit tự nhiên hai vế của phương trình $5^x = 3^{2x - 1}$:",
+        "$$x\\ln 5 = (2x - 1)\\ln 3 \\Leftrightarrow x(2\\ln 3 - \\ln 5) = \\ln 3 \\Leftrightarrow x = \\dfrac{\\ln 3}{2\\ln 3 - \\ln 5} = \\dfrac{\\ln 3}{\\ln\\dfrac{9}{5}} = \\log_{\\frac{9}{5}} 3.$$",
+        "Vậy phương trình có nghiệm $x = \\log_{\\frac{9}{5}} 3$."
+      ]
+    },
+    {
+      "slug": "bai-6-21-trang-24-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.21 trang 24 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 24,
+      "excerpt": "Giải các phương trình lôgarit cơ bản và đưa về cùng cơ số.",
+      "prompt": "Giải các phương trình sau:\na) $\\log(x + 1) = 2$;\nb) $2\\log_4 x + \\log_2(x - 3) = 2$;\nc) $\\ln x + \\ln(x - 1) = \\ln 4x$;\nd) $\\log_3(x^2 - 3x + 2) = \\log_3(2x - 4)$.",
+      "solution": [
+        "**a)** Điều kiện xác định: $x + 1 > 0 \\Leftrightarrow x > -1$.",
+        "$$\\log(x + 1) = 2 \\Leftrightarrow x + 1 = 10^2 = 100 \\Leftrightarrow x = 99 \\text{ (thỏa mãn điều kiện)}.$$",
+        "Vậy phương trình có nghiệm $x = 99$.",
+        "**b)** Điều kiện xác định: $x > 0$ và $x - 3 > 0 \\Leftrightarrow x > 3$.",
+        "Ta có $2\\log_4 x = 2\\log_{2^2} x = \\log_2 x$. Phương trình trở thành:",
+        "$$\\log_2 x + \\log_2(x - 3) = 2 \\Leftrightarrow \\log_2[x(x - 3)] = 2 \\Leftrightarrow x(x - 3) = 2^2 = 4 \\Leftrightarrow x^2 - 3x - 4 = 0.$$",
+        "Giải phương trình bậc hai được $x = 4$ (nhận) hoặc $x = -1$ (loại vì không thỏa mãn $x > 3$). Vậy nghiệm là $x = 4$.",
+        "**c)** Điều kiện xác định: $x > 0$ và $x - 1 > 0 \\Leftrightarrow x > 1$.",
+        "$$\\ln x + \\ln(x - 1) = \\ln 4x \\Leftrightarrow \\ln[x(x - 1)] = \\ln(4x) \\Leftrightarrow x(x - 1) = 4x \\Leftrightarrow x^2 - 5x = 0.$$",
+        "Suy ra $x = 0$ (loại) hoặc $x = 5$ (thỏa mãn $x > 1$). Vậy phương trình có nghiệm $x = 5$.",
+        "**d)** Điều kiện xác định: $2x - 4 > 0$ và $x^2 - 3x + 2 > 0$. Với $x > 2$ thì $x^2 - 3x + 2 = (x - 1)(x - 2) > 0$ luôn đúng, nên điều kiện là $x > 2$.",
+        "$$\\log_3(x^2 - 3x + 2) = \\log_3(2x - 4) \\Leftrightarrow x^2 - 3x + 2 = 2x - 4 \\Leftrightarrow x^2 - 5x + 6 = 0.$$",
+        "Suy ra $x = 2$ (loại) hoặc $x = 3$ (thỏa mãn $x > 2$). Vậy phương trình có nghiệm $x = 3$."
+      ]
+    },
+    {
+      "slug": "bai-6-22-trang-24-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.22 trang 24 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 24,
+      "excerpt": "Giải các bất phương trình mũ và bất phương trình lôgarit cơ bản.",
+      "prompt": "Giải các bất phương trình sau:\na) $0{,}1^{2 - x} > 0{,}1^{4 + 2x}$;\nb) $2 \\cdot 5^{2x + 1} \\le 3$;\nc) $\\log_3(x + 7) \\ge -1$;\nd) $\\log_{0{,}5}(x + 7) \\ge \\log_{0{,}5}(2x - 1)$.",
+      "solution": [
+        "**a)** Vì cơ số $0{,}1 \\in (0; 1)$ nên bất phương trình đổi chiều khi so sánh số mũ:",
+        "$$0{,}1^{2 - x} > 0{,}1^{4 + 2x} \\Leftrightarrow 2 - x < 4 + 2x \\Leftrightarrow -3x < 2 \\Leftrightarrow x > -\\dfrac{2}{3}.$$",
+        "Vậy tập nghiệm là $S = \\left(-\\dfrac{2}{3}; +\\infty\\right)$.",
+        "**b)** Chia cả hai vế cho $2$:",
+        "$$5^{2x + 1} \\le \\dfrac{3}{2} \\Leftrightarrow 2x + 1 \\le \\log_5\\dfrac{3}{2} \\Leftrightarrow 2x \\le \\log_5\\dfrac{3}{2} - 1 = \\log_5\\dfrac{3}{10} \\Leftrightarrow x \\le \\dfrac{1}{2}\\log_5\\dfrac{3}{10}.$$",
+        "Vậy tập nghiệm là $S = \\left(-\\infty; \\dfrac{1}{2}\\log_5\\dfrac{3}{10}\\right]$.",
+        "**c)** Điều kiện xác định: $x + 7 > 0 \\Leftrightarrow x > -7$.",
+        "Vì cơ số $3 > 1$ nên:",
+        "$$\\log_3(x + 7) \\ge -1 \\Leftrightarrow x + 7 \\ge 3^{-1} = \\dfrac{1}{3} \\Leftrightarrow x \\ge -\\dfrac{20}{3}.$$",
+        "Kết hợp điều kiện $x > -7$, tập nghiệm của bất phương trình là $S = \\left[-\\dfrac{20}{3}; +\\infty\\right)$.",
+        "**d)** Điều kiện xác định: $x + 7 > 0$ và $2x - 1 > 0 \\Leftrightarrow x > \\dfrac{1}{2}$.",
+        "Vì cơ số $0{,}5 \\in (0; 1)$ nên bất phương trình đổi chiều:",
+        "$$\\log_{0{,}5}(x + 7) \\ge \\log_{0{,}5}(2x - 1) \\Leftrightarrow x + 7 \\le 2x - 1 \\Leftrightarrow x \\ge 8.$$",
+        "Kết hợp với điều kiện $x > \\dfrac{1}{2}$, ta được $x \\ge 8$. Vậy tập nghiệm là $S = [8; +\\infty)$."
+      ]
+    },
+    {
+      "slug": "bai-6-23-trang-24-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.23 trang 24 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 24,
+      "excerpt": "Tính thời gian tối thiểu gửi tiết kiệm lãi kép 7,5%/năm để 500 triệu đạt ít nhất 800 triệu đồng.",
+      "prompt": "Bác Minh gửi tiết kiệm 500 triệu đồng ở một ngân hàng với lãi suất không đổi $7{,}5\\%$ một năm theo thể thức lãi kép kì hạn 12 tháng. Tổng số tiền bác Minh thu được (cả vốn lẫn lãi) sau $n$ năm là:\n$$A = 500 \\cdot (1 + 0{,}075)^n \\text{ (triệu đồng)}.$$\nTính thời gian tối thiểu gửi tiết kiệm để bác Minh thu được ít nhất 800 triệu đồng (cả vốn lẫn lãi).",
+      "solution": [
+        "Để bác Minh thu được ít nhất 800 triệu đồng thì:",
+        "$$500 \\cdot (1 + 0{,}075)^n \\ge 800 \\Leftrightarrow (1{,}075)^n \\ge \\dfrac{800}{500} = 1{,}6.$$",
+        "Lấy lôgarit cơ số $1{,}075$ (lớn hơn $1$) hai vế, ta được:",
+        "$$n \\ge \\log_{1{,}075}(1{,}6) = \\dfrac{\\ln 1{,}6}{\\ln 1{,}075} \\approx 6{,}498.$$",
+        "Vì tiền gửi theo kì hạn 12 tháng ($n$ là số nguyên dương) nên thời gian gửi tối thiểu để bác Minh thu được ít nhất 800 triệu đồng là **$7$ năm**."
+      ]
+    },
+    {
+      "slug": "bai-6-24-trang-24-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.24 trang 24 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 24,
+      "excerpt": "Tìm thời gian t để số lượng vi khuẩn N(t) = 500e^(0,4t) vượt mức 80 000 con.",
+      "prompt": "Số lượng vi khuẩn ban đầu trong một mẻ nuôi cấy là 500 con. Người ta lấy một mẫu vi khuẩn trong mẻ nuôi cấy đó, đếm số lượng vi khuẩn và thấy rằng tỉ lệ tăng trưởng vi khuẩn là $40\\%$ mỗi giờ. Khi đó số lượng vi khuẩn $N(t)$ sau $t$ giờ nuôi cấy được ước tính bằng công thức sau:\n$$N(t) = 500e^{0{,}4t}.$$\nHỏi sau bao nhiêu giờ nuôi cấy, số lượng vi khuẩn vượt mức $80\\,000$ con?",
+      "solution": [
+        "Để số lượng vi khuẩn vượt mức $80\\,000$ con thì:",
+        "$$500e^{0{,}4t} > 80\\,000 \\Leftrightarrow e^{0{,}4t} > \\dfrac{80\\,000}{500} = 160.$$",
+        "Lấy lôgarit tự nhiên hai vế (cơ số $e > 1$), ta được:",
+        "$$0{,}4t > \\ln 160 \\Leftrightarrow t > \\dfrac{\\ln 160}{0{,}4} \\approx 12{,}69.$$",
+        "Vậy sau hơn **$12{,}69$ giờ** (hay sau khoảng $12$ giờ $42$ phút; nếu tính theo số nguyên giờ là sau $13$ giờ) nuôi cấy thì số lượng vi khuẩn vượt mức $80\\,000$ con."
+      ]
+    },
+    {
+      "slug": "bai-6-25-trang-24-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.25 trang 24 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 24,
+      "excerpt": "Tính nhiệt độ ban đầu và thời gian để nhiệt độ vật T = 25 + 70e^(-0,5t) giảm còn 30°C.",
+      "prompt": "Giả sử nhiệt độ $T$ ($^\\circ\\text{C}$) của một vật giảm dần theo thời gian cho bởi công thức:\n$$T = 25 + 70e^{-0{,}5t},$$\ntrong đó thời gian $t$ được tính bằng phút.\na) Tìm nhiệt độ ban đầu của vật.\nb) Sau bao lâu nhiệt độ của vật còn lại $30^\\circ\\text{C}$?",
+      "solution": [
+        "**a)** Nhiệt độ ban đầu của vật ứng với thời điểm $t = 0$:",
+        "$$T(0) = 25 + 70e^{-0{,}5 \\cdot 0} = 25 + 70 \\cdot 1 = 95\\,(^\\circ\\text{C}).$$",
+        "Vậy nhiệt độ ban đầu của vật là $95^\\circ\\text{C}$.",
+        "**b)** Để nhiệt độ của vật còn lại $30^\\circ\\text{C}$ thì:",
+        "$$25 + 70e^{-0{,}5t} = 30 \\Leftrightarrow 70e^{-0{,}5t} = 5 \\Leftrightarrow e^{-0{,}5t} = \\dfrac{1}{14}.$$",
+        "Lấy lôgarit tự nhiên hai vế, ta có:",
+        "$$-0{,}5t = \\ln\\dfrac{1}{14} = -\\ln 14 \\Leftrightarrow t = 2\\ln 14 \\approx 5{,}28\\text{ (phút)}.$$",
+        "Vậy sau khoảng $5{,}28$ phút thì nhiệt độ của vật còn lại $30^\\circ\\text{C}$."
+      ]
+    },
+    {
+      "slug": "bai-6-26-trang-24-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.26 trang 24 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 24,
+      "excerpt": "Tính nồng độ ion hydrogen [H+] của dung dịch có độ pH bằng 8.",
+      "prompt": "Tính nồng độ ion hydrogen (tính bằng mol/lít) của một dung dịch có độ pH là $8$.",
+      "solution": [
+        "Ta có công thức tính độ pH của dung dịch là $\\text{pH} = -\\log[\\text{H}^+]$, trong đó $[\\text{H}^+]$ là nồng độ ion hydrogen (tính bằng mol/lít).",
+        "Với $\\text{pH} = 8$, ta có phương trình:",
+        "$$-\\log[\\text{H}^+] = 8 \\Leftrightarrow \\log[\\text{H}^+] = -8 \\Leftrightarrow [\\text{H}^+] = 10^{-8}\\text{ (mol/lít)}.$$",
+        "Vậy nồng độ ion hydrogen của dung dịch đó là $10^{-8}\\text{ mol/lít}$."
+      ]
+    }
+  ]
+}
