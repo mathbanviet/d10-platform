@@ -11286,6 +11286,172 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t11-c7-cc7-7-38":
+      return (
+        <svg
+          viewBox="0 0 255 182"
+          className="w-full max-w-[245px] h-auto mx-auto"
+          role="img"
+          aria-label="Tứ diện vuông OABC có OA, OB, OC đôi một vuông góc và khoảng cách OK từ O đến (ABC)"
+        >
+          {/* O(62,130), A(62,24), B(116,170), C(222,130) */}
+          <line x1="62" y1="130" x2="222" y2="130" stroke="#334155" strokeWidth="1.6" strokeDasharray="4 3" />
+          <line x1="62" y1="24" x2="62" y2="130" stroke="#334155" strokeWidth="1.8" />
+          <line x1="62" y1="130" x2="116" y2="170" stroke="#334155" strokeWidth="1.7" />
+          <line x1="62" y1="24" x2="116" y2="170" stroke="#0284c7" strokeWidth="1.7" />
+          <line x1="62" y1="24" x2="222" y2="130" stroke="#0284c7" strokeWidth="1.7" />
+          <line x1="116" y1="170" x2="222" y2="130" stroke="#0284c7" strokeWidth="1.8" />
+          {/* OH ⊥ BC tại H(156, 155), AH và OK ⊥ AH tại K(116, 98) */}
+          <line x1="62" y1="130" x2="156" y2="155" stroke="#15803d" strokeWidth="1.4" strokeDasharray="3 3" />
+          <line x1="62" y1="24" x2="156" y2="155" stroke="#15803d" strokeWidth="1.5" />
+          <line x1="62" y1="130" x2="116" y2="98" stroke="#dc2626" strokeWidth="2.1" />
+          <circle cx="156" cy="155" r="2.3" fill="#15803d" />
+          <circle cx="116" cy="98" r="2.7" fill="#dc2626" />
+          <text x="62" y="16" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">A</text>
+          <text x="50" y="134" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0f172a">O</text>
+          <text x="114" y="181" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">B</text>
+          <text x="228" y="134" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0f172a">C</text>
+          <text x="162" y="166" fontSize="9.5" fontStyle="italic" fontWeight="700" fill="#15803d">H</text>
+          <text x="122" y="96" fontSize="10" fontStyle="italic" fontWeight="700" fill="#dc2626">K</text>
+          <text x="50" y="78" fontSize="9.5" fontStyle="italic" fontWeight="700" fill="#334155">a</text>
+          <text x="166" y="124" fontSize="9.5" fontStyle="italic" fontWeight="700" fill="#334155">2a</text>
+          <SvgSqrt x={54} y={162} prefix="a" radicand="2" fontSize={9.5} color="#334155" />
+        </svg>
+      );
+
+    case "t11-c7-cc7-7-39":
+      return (
+        <svg
+          viewBox="0 0 255 182"
+          className="w-full max-w-[245px] h-auto mx-auto"
+          role="img"
+          aria-label="Tứ diện ABCD có I là trung điểm BC, đường cao AH và đoạn vuông góc chung IJ"
+        >
+          {/* A(118,20), B(36,128), C(112,168), D(224,128); I trung điểm BC(74,148), H trên ID(130,141), J trên AD(174,77) */}
+          <line x1="36" y1="128" x2="224" y2="128" stroke="#64748b" strokeWidth="1.4" strokeDasharray="4 3" />
+          <polygon points="118,20 36,128 112,168 224,128" fill="none" stroke="#334155" strokeWidth="1.6" />
+          <line x1="118" y1="20" x2="112" y2="168" stroke="#334155" strokeWidth="1.6" />
+          {/* Mặt (AID): AI, ID */}
+          <line x1="118" y1="20" x2="74" y2="148" stroke="#0284c7" strokeWidth="1.7" />
+          <line x1="74" y1="148" x2="224" y2="128" stroke="#0284c7" strokeWidth="1.5" strokeDasharray="4 3" />
+          {/* AH ⊥ ID (xanh lá) và IJ ⊥ AD (đỏ) */}
+          <line x1="118" y1="20" x2="130" y2="141" stroke="#15803d" strokeWidth="1.8" strokeDasharray="4 2" />
+          <line x1="74" y1="148" x2="174" y2="77" stroke="#dc2626" strokeWidth="2" />
+          <circle cx="74" cy="148" r="2.6" fill="#0284c7" />
+          <circle cx="130" cy="141" r="2.5" fill="#15803d" />
+          <circle cx="174" cy="77" r="2.6" fill="#dc2626" />
+          <text x="118" y="14" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">A</text>
+          <text x="24" y="132" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0f172a">B</text>
+          <text x="112" y="180" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">C</text>
+          <text x="230" y="132" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0f172a">D</text>
+          <text x="64" y="160" fontSize="10" fontStyle="italic" fontWeight="700" fill="#0284c7">I</text>
+          <text x="136" y="153" fontSize="10" fontStyle="italic" fontWeight="700" fill="#15803d">H</text>
+          <text x="182" y="75" fontSize="10" fontStyle="italic" fontWeight="700" fill="#dc2626">J</text>
+        </svg>
+      );
+
+    case "t11-c7-cc7-7-41":
+      return (
+        <svg
+          viewBox="0 0 265 188"
+          className="w-full max-w-[255px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình chóp S.ABCD đáy hình vuông cạnh a, tam giác SAD vuông cân tại S, đường cao SH và HK vuông góc SM"
+        >
+          {/* A(78,128), B(208,128), C(168,172), D(38,172); H(58,150), M(188,150), S(58,42), K trên SM(102, 79) */}
+          <line x1="78" y1="128" x2="208" y2="128" stroke="#64748b" strokeWidth="1.4" strokeDasharray="4 3" />
+          <line x1="78" y1="128" x2="38" y2="172" stroke="#64748b" strokeWidth="1.4" strokeDasharray="4 3" />
+          <line x1="58" y1="42" x2="78" y2="128" stroke="#64748b" strokeWidth="1.4" strokeDasharray="4 3" />
+          <line x1="58" y1="42" x2="58" y2="150" stroke="#15803d" strokeWidth="1.9" strokeDasharray="4 2" />
+          <line x1="58" y1="150" x2="188" y2="150" stroke="#0284c7" strokeWidth="1.5" strokeDasharray="4 2" />
+          <line x1="58" y1="42" x2="188" y2="150" stroke="#0284c7" strokeWidth="1.7" />
+          <line x1="58" y1="150" x2="102" y2="79" stroke="#dc2626" strokeWidth="2.1" />
+          <line x1="58" y1="42" x2="38" y2="172" stroke="#334155" strokeWidth="1.6" />
+          <line x1="58" y1="42" x2="168" y2="172" stroke="#334155" strokeWidth="1.6" />
+          <line x1="58" y1="42" x2="208" y2="128" stroke="#334155" strokeWidth="1.6" />
+          <line x1="38" y1="172" x2="168" y2="172" stroke="#334155" strokeWidth="1.6" />
+          <line x1="168" y1="172" x2="208" y2="128" stroke="#334155" strokeWidth="1.6" />
+          <circle cx="58" cy="150" r="2.5" fill="#15803d" />
+          <circle cx="188" cy="150" r="2.5" fill="#0284c7" />
+          <circle cx="102" cy="79" r="2.6" fill="#dc2626" />
+          <text x="58" y="34" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">S</text>
+          <text x="84" y="122" fontSize="10" fontStyle="italic" fontWeight="700" fill="#0f172a">A</text>
+          <text x="214" y="132" fontSize="10" fontStyle="italic" fontWeight="700" fill="#0f172a">B</text>
+          <text x="172" y="184" fontSize="10" fontStyle="italic" fontWeight="700" fill="#0f172a">C</text>
+          <text x="27" y="178" fontSize="10" fontStyle="italic" fontWeight="700" fill="#0f172a">D</text>
+          <text x="64" y="162" fontSize="9.5" fontStyle="italic" fontWeight="700" fill="#15803d">H</text>
+          <text x="195" y="156" fontSize="9.5" fontStyle="italic" fontWeight="700" fill="#0284c7">M</text>
+          <text x="108" y="76" fontSize="10" fontStyle="italic" fontWeight="700" fill="#dc2626">K</text>
+        </svg>
+      );
+
+    case "t11-c7-cc7-7-44":
+      return (
+        <svg
+          viewBox="0 0 268 188"
+          className="w-full max-w-[258px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình chóp S.ABCD có đáy hình thang cân AB = a, CD = 2a và đường cao SO với O = AC giao BD"
+        >
+          {/* Hình thang cân: C(222,158), D(30,158) (CD=192), A(84,118), B(168,118); O = AC ∩ BD -> 1/3 từ AB: (126, 131.3), S(126, 22) */}
+          <line x1="84" y1="118" x2="168" y2="118" stroke="#64748b" strokeWidth="1.4" strokeDasharray="4 3" />
+          <line x1="84" y1="118" x2="30" y2="158" stroke="#334155" strokeWidth="1.6" />
+          <line x1="168" y1="118" x2="222" y2="158" stroke="#334155" strokeWidth="1.6" />
+          <line x1="30" y1="158" x2="222" y2="158" stroke="#334155" strokeWidth="1.7" />
+          {/* Đường chéo AC, BD và SO */}
+          <line x1="84" y1="118" x2="222" y2="158" stroke="#0284c7" strokeWidth="1.4" strokeDasharray="4 3" />
+          <line x1="168" y1="118" x2="30" y2="158" stroke="#0284c7" strokeWidth="1.4" strokeDasharray="4 3" />
+          <line x1="126" y1="22" x2="126" y2="131" stroke="#dc2626" strokeWidth="2.1" strokeDasharray="4 2" />
+          {/* Cạnh bên */}
+          <line x1="126" y1="22" x2="84" y2="118" stroke="#64748b" strokeWidth="1.4" strokeDasharray="4 3" />
+          <line x1="126" y1="22" x2="168" y2="118" stroke="#64748b" strokeWidth="1.4" strokeDasharray="4 3" />
+          <line x1="126" y1="22" x2="30" y2="158" stroke="#334155" strokeWidth="1.6" />
+          <line x1="126" y1="22" x2="222" y2="158" stroke="#334155" strokeWidth="1.6" />
+          <circle cx="126" cy="131" r="2.7" fill="#dc2626" />
+          <text x="126" y="15" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">S</text>
+          <text x="74" y="116" fontSize="10" fontStyle="italic" fontWeight="700" fill="#0f172a">A</text>
+          <text x="174" y="116" fontSize="10" fontStyle="italic" fontWeight="700" fill="#0f172a">B</text>
+          <text x="228" y="162" fontSize="10" fontStyle="italic" fontWeight="700" fill="#0f172a">C</text>
+          <text x="18" y="162" fontSize="10" fontStyle="italic" fontWeight="700" fill="#0f172a">D</text>
+          <text x="133" y="142" fontSize="10" fontStyle="italic" fontWeight="700" fill="#dc2626">O</text>
+          <text x="126" y="172" fontSize="9.5" fontStyle="italic" fontWeight="700" fill="#334155" textAnchor="middle">2a</text>
+          <text x="126" y="113" fontSize="9" fontStyle="italic" fontWeight="700" fill="#64748b" textAnchor="middle">a</text>
+        </svg>
+      );
+
+    case "t11-c7-cc7-7-45":
+      return (
+        <svg
+          viewBox="0 0 265 162"
+          className="w-full max-w-[255px] h-auto mx-auto"
+          role="img"
+          aria-label="Cây cột AB = 10 m nghiêng 80 độ, bóng BC = 12 m tạo góc 120 độ với cột, tìm góc tia nắng AC với mặt đất"
+        >
+          {/* Mặt đất phẳng */}
+          <polygon points="18,144 206,144 248,96 60,96" fill="#f8fafc" stroke="#64748b" strokeWidth="1.3" />
+          {/* H(74, 122), A(74, 24), B(94, 126), C(214, 126) */}
+          <line x1="74" y1="24" x2="74" y2="122" stroke="#15803d" strokeWidth="1.6" strokeDasharray="4 2" />
+          <line x1="74" y1="122" x2="214" y2="126" stroke="#15803d" strokeWidth="1.4" strokeDasharray="4 3" />
+          {/* Cột AB = 10m (xanh dương), bóng BC = 12m (đen), tia sáng AC (đỏ) */}
+          <line x1="74" y1="24" x2="94" y2="126" stroke="#0284c7" strokeWidth="2.4" />
+          <line x1="94" y1="126" x2="214" y2="126" stroke="#334155" strokeWidth="2" />
+          <line x1="74" y1="24" x2="214" y2="126" stroke="#dc2626" strokeWidth="2.1" />
+          {/* Cung góc cần tìm ACH tại C */}
+          <path d="M 188,126 A 26,26 0 0 1 193,111" fill="none" stroke="#dc2626" strokeWidth="1.7" />
+          <text x="180" y="119" fontSize="10.5" fontWeight="800" fill="#dc2626">?</text>
+          <circle cx="74" cy="24" r="2.6" fill="#0f172a" />
+          <circle cx="74" cy="122" r="2.4" fill="#15803d" />
+          <circle cx="94" cy="126" r="2.6" fill="#0f172a" />
+          <circle cx="214" cy="126" r="2.6" fill="#0f172a" />
+          <text x="74" y="16" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">A</text>
+          <text x="64" y="132" fontSize="9.5" fontStyle="italic" fontWeight="700" fill="#15803d">H</text>
+          <text x="94" y="139" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">B</text>
+          <text x="220" y="130" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#0f172a">C</text>
+          <text x="58" y="76" fontSize="9" fontWeight="700" fill="#0284c7" textAnchor="end">10 m</text>
+          <text x="150" y="139" fontSize="9" fontWeight="700" fill="#334155" textAnchor="middle">12 m</text>
+        </svg>
+      );
+
     default:
       return null;
   }
