@@ -1,0 +1,152 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-18-luy-thua-voi-so-mu-thuc",
+  "chapterId": "chuong-6",
+  "volume": 2,
+  "title": "Bài 18: Luỹ thừa với số mũ thực",
+  "seoTitle": "Giải Toán 11 Bài 18: Luỹ thừa với số mũ thực (Kết nối tri thức)",
+  "summary": "Tổng hợp Lý thuyết trọng tâm về luỹ thừa với số mũ nguyên, hữu tỉ, thực, các tính chất luỹ thừa và lời giải chi tiết 100% bài tập 6.1 đến 6.8 trang 9 SGK Toán 11 Tập 2 Kết nối tri thức.",
+  "updatedAt": "2026-12-29",
+  "theory": {
+    "slug": "ly-thuyet-bai-18-luy-thua-voi-so-mu-thuc",
+    "title": "Lý thuyết Bài 18: Luỹ thừa với số mũ thực (Toán 11 KNTT)",
+    "summary": "Định nghĩa luỹ thừa số mũ nguyên – hữu tỉ – thực, căn bậc n, các quy tắc tính và tính chất so sánh luỹ thừa cùng cơ số.",
+    "blocks": [
+      {
+        "heading": "1. Luỹ thừa với số mũ nguyên, hữu tỉ và thực",
+        "boxTitle": "Định nghĩa cơ bản",
+        "boxContent": [
+          "• Với $a \\ne 0$, $n \\in \\mathbb{N}^*$: $a^0 = 1$; $\\quad a^{-n} = \\dfrac{1}{a^n}$.",
+          "• **Luỹ thừa với số mũ hữu tỉ**: Với $a > 0$ và $r = \\dfrac{m}{n}$ ($m \\in \\mathbb{Z}, n \\in \\mathbb{N}^*, n \\ge 2$): $a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$.",
+          "• **Luỹ thừa với số mũ thực**: Với $a > 0$ và $\\alpha \\in \\mathbb{R}$, nếu $(r_n)$ là dãy số hữu tỉ có $\\lim r_n = \\alpha$ thì $a^{\\alpha} = \\lim a^{r_n}$."
+        ]
+      },
+      {
+        "heading": "2. Tính chất của luỹ thừa với số mũ thực",
+        "boxTitle": "Quy tắc tính & So sánh luỹ thừa",
+        "boxContent": [
+          "Với $a, b > 0$ và $\\alpha, \\beta \\in \\mathbb{R}$:",
+          "• $a^{\\alpha} \\cdot a^{\\beta} = a^{\\alpha + \\beta}$; $\\quad \\dfrac{a^{\\alpha}}{a^{\\beta}} = a^{\\alpha - \\beta}$; $\\quad (a^{\\alpha})^{\\beta} = a^{\\alpha\\beta}$.",
+          "• $(ab)^{\\alpha} = a^{\\alpha} b^{\\alpha}$; $\\quad \\left(\\dfrac{a}{b}\\right)^{\\alpha} = \\dfrac{a^{\\alpha}}{b^{\\alpha}}$.",
+          "• **So sánh**: Nếu $a > 1$ thì $a^{\\alpha} > a^{\\beta} \\Leftrightarrow \\alpha > \\beta$; nếu $0 < a < 1$ thì $a^{\\alpha} > a^{\\beta} \\Leftrightarrow \\alpha < \\beta$."
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-6-1-trang-9-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.1",
+      "sectionTitle": "Bài tập",
+      "page": "9",
+      "excerpt": "Tính giá trị 4 luỹ thừa với số mũ nguyên âm và số mũ hữu tỉ.",
+      "prompt": "Tính:\na) $\\left(\\dfrac{1}{5}\\right)^{-2}$; $\\quad$ b) $4^{\\frac{3}{2}}$; $\\quad$ c) $\\left(\\dfrac{1}{8}\\right)^{-\\frac{2}{3}}$; $\\quad$ d) $\\left(\\dfrac{1}{16}\\right)^{-0{,}75}$.",
+      "solution": [
+        "**a)** $\\left(\\dfrac{1}{5}\\right)^{-2} = 5^2 = 25$.",
+        "**b)** $4^{\\frac{3}{2}} = (2^2)^{\\frac{3}{2}} = 2^3 = 8$.",
+        "**c)** $\\left(\\dfrac{1}{8}\\right)^{-\\frac{2}{3}} = 8^{\\frac{2}{3}} = (2^3)^{\\frac{2}{3}} = 2^2 = 4$.",
+        "**d)** $\\left(\\dfrac{1}{16}\\right)^{-0{,}75} = 16^{\\frac{3}{4}} = (2^4)^{\\frac{3}{4}} = 2^3 = 8$."
+      ]
+    },
+    {
+      "slug": "bai-6-2-trang-9-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.2",
+      "sectionTitle": "Bài tập",
+      "page": "9",
+      "excerpt": "Thực hiện hai phép tính tổng và tích các luỹ thừa số mũ hữu tỉ, số mũ vô tỉ.",
+      "prompt": "Thực hiện phép tính:\na) $27^{\\frac{2}{3}} + 81^{-0{,}75} - 25^{0{,}5}$; $\\quad$ b) $4^{2 - 3\\sqrt{7}} \\cdot 8^{2\\sqrt{7}}$.",
+      "solution": [
+        "**a)** $27^{\\frac{2}{3}} + 81^{-0{,}75} - 25^{0{,}5} = (3^3)^{\\frac{2}{3}} + (3^4)^{-\\frac{3}{4}} - (5^2)^{\\frac{1}{2}} = 3^2 + 3^{-3} - 5 = 9 + \\dfrac{1}{27} - 5 = \\dfrac{109}{27}$.",
+        "**b)** $4^{2 - 3\\sqrt{7}} \\cdot 8^{2\\sqrt{7}} = (2^2)^{2 - 3\\sqrt{7}} \\cdot (2^3)^{2\\sqrt{7}} = 2^{4 - 6\\sqrt{7}} \\cdot 2^{6\\sqrt{7}} = 2^4 = 16$."
+      ]
+    },
+    {
+      "slug": "bai-6-3-trang-9-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.3",
+      "sectionTitle": "Bài tập",
+      "page": "9",
+      "excerpt": "Rút gọn hai biểu thức luỹ thừa số mũ nguyên âm của x và y.",
+      "prompt": "Rút gọn các biểu thức sau:\na) $A = \\dfrac{x^5 y^{-2}}{x^3 y}$ ($x, y \\ne 0$); $\\quad$ b) $B = \\dfrac{x^2 y^{-3}}{(x^{-1} y^4)^{-3}}$ ($x, y \\ne 0$).",
+      "solution": [
+        "**a)** $A = \\dfrac{x^5 y^{-2}}{x^3 y} = x^{5 - 3} \\cdot y^{-2 - 1} = x^2 y^{-3} = \\dfrac{x^2}{y^3}$.",
+        "**b)** $B = \\dfrac{x^2 y^{-3}}{(x^{-1} y^4)^{-3}} = \\dfrac{x^2 y^{-3}}{x^3 y^{-12}} = x^{2 - 3} \\cdot y^{-3 - (-12)} = x^{-1} y^9 = \\dfrac{y^9}{x}$."
+      ]
+    },
+    {
+      "slug": "bai-6-4-trang-9-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.4",
+      "sectionTitle": "Bài tập",
+      "page": "9",
+      "excerpt": "Rút gọn hai biểu thức chứa căn thức và luỹ thừa số mũ vô tỉ với x, y > 0.",
+      "prompt": "Cho $x, y$ là các số thực dương. Rút gọn các biểu thức sau:\na) $A = \\dfrac{x^{\\frac{1}{3}}\\sqrt{y} + y^{\\frac{1}{3}}\\sqrt{x}}{\\sqrt[6]{x} + \\sqrt[6]{y}}$; $\\quad$ b) $B = \\left(\\dfrac{x^{\\sqrt{3}}}{y^{\\sqrt{3} - 1}}\\right)^{\\sqrt{3} + 1} \\cdot \\dfrac{x^{-\\sqrt{3} - 1}}{y^{-2}}$.",
+      "solution": [
+        "**a)** Đưa các căn thức về luỹ thừa số mũ hữu tỉ:",
+        "$A = \\dfrac{x^{\\frac{1}{3}} y^{\\frac{1}{2}} + y^{\\frac{1}{3}} x^{\\frac{1}{2}}}{x^{\\frac{1}{6}} + y^{\\frac{1}{6}}} = \\dfrac{x^{\\frac{1}{3}} y^{\\frac{1}{3}}\\left(y^{\\frac{1}{6}} + x^{\\frac{1}{6}}\\right)}{x^{\\frac{1}{6}} + y^{\\frac{1}{6}}} = x^{\\frac{1}{3}} y^{\\frac{1}{3}} = \\sqrt[3]{xy}$.",
+        "**b)** Khai triển luỹ thừa và gộp cùng cơ số:",
+        "$B = \\dfrac{x^{\\sqrt{3}(\\sqrt{3} + 1)}}{y^{(\\sqrt{3} - 1)(\\sqrt{3} + 1)}} \\cdot \\dfrac{x^{-\\sqrt{3} - 1}}{y^{-2}} = \\dfrac{x^{3 + \\sqrt{3}}}{y^{2}} \\cdot \\dfrac{x^{-\\sqrt{3} - 1}}{y^{-2}} = \\dfrac{x^{(3 + \\sqrt{3}) + (-\\sqrt{3} - 1)}}{y^{2 + (-2)}} = \\dfrac{x^2}{y^0} = x^2$."
+      ]
+    },
+    {
+      "slug": "bai-6-5-trang-9-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.5",
+      "sectionTitle": "Bài tập",
+      "page": "9",
+      "excerpt": "Chứng minh đẳng thức căn lồng sqrt(4 + 2sqrt(3)) - sqrt(4 - 2sqrt(3)) = 2.",
+      "prompt": "Chứng minh rằng: $\\sqrt{4 + 2\\sqrt{3}} - \\sqrt{4 - 2\\sqrt{3}} = 2$.",
+      "solution": [
+        "Ta có $4 + 2\\sqrt{3} = (\\sqrt{3} + 1)^2$ và $4 - 2\\sqrt{3} = (\\sqrt{3} - 1)^2$.",
+        "Vì $\\sqrt{3} > 1$ nên $\\sqrt{3} - 1 > 0$, suy ra:",
+        "$\\text{VT} = \\sqrt{(\\sqrt{3} + 1)^2} - \\sqrt{(\\sqrt{3} - 1)^2} = (\\sqrt{3} + 1) - (\\sqrt{3} - 1) = 2 = \\text{VP}$ (đpcm)."
+      ]
+    },
+    {
+      "slug": "bai-6-6-trang-9-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.6",
+      "sectionTitle": "Bài tập",
+      "page": "9",
+      "excerpt": "Không sử dụng máy tính cầm tay, so sánh các cặp luỹ thừa cùng cơ số.",
+      "prompt": "Không sử dụng máy tính cầm tay, hãy so sánh:\na) $5^{6\\sqrt{3}}$ và $5^{3\\sqrt{6}}$; $\\quad$ b) $\\left(\\dfrac{1}{2}\\right)^{-\\frac{4}{3}}$ và $\\sqrt{2} \\cdot 2^{\\frac{2}{3}}$.",
+      "solution": [
+        "**a)** Ta có $(6\\sqrt{3})^2 = 108 > (3\\sqrt{6})^2 = 54 \\Rightarrow 6\\sqrt{3} > 3\\sqrt{6}$.",
+        "Vì cơ số $5 > 1$ nên $5^{6\\sqrt{3}} > 5^{3\\sqrt{6}}$.",
+        "**b)** Đưa về cùng cơ số $2$: $\\left(\\dfrac{1}{2}\\right)^{-\\frac{4}{3}} = 2^{\\frac{4}{3}} = 2^{\\frac{8}{6}}$ và $\\sqrt{2} \\cdot 2^{\\frac{2}{3}} = 2^{\\frac{1}{2} + \\frac{2}{3}} = 2^{\\frac{7}{6}}$.",
+        "Vì $\\dfrac{8}{6} > \\dfrac{7}{6}$ và cơ số $2 > 1$ nên $\\left(\\dfrac{1}{2}\\right)^{-\\frac{4}{3}} > \\sqrt{2} \\cdot 2^{\\frac{2}{3}}$."
+      ]
+    },
+    {
+      "slug": "bai-6-7-trang-9-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.7",
+      "sectionTitle": "Bài tập",
+      "page": "9",
+      "excerpt": "Bác An gửi tiết kiệm 120 triệu đồng kì hạn 6 tháng, lãi suất 5%/năm. Tính tổng số tiền nhận được sau 2 năm.",
+      "prompt": "Nếu một khoản tiền gốc $P$ được gửi ngân hàng với lãi suất hằng năm $r$, được tính lãi $n$ lần trong một năm, thì tổng số tiền $A$ nhận được sau $N$ kì gửi là $A = P\\left(1 + \\dfrac{r}{n}\\right)^N$. Hỏi nếu bác An gửi tiết kiệm $120$ triệu đồng theo kì hạn $6$ tháng với lãi suất không đổi $5\\%$ một năm, thì số tiền thu được (cả vốn lẫn lãi) của bác An sau $2$ năm là bao nhiêu?",
+      "solution": [
+        "Ta có $P = 120$ (triệu đồng), $r = 5\\% = 0{,}05$.",
+        "Kì hạn $6$ tháng nên mỗi năm tính lãi $n = 2$ lần; sau $2$ năm có $N = 2 \\cdot 2 = 4$ kì gửi.",
+        "Tổng số tiền bác An nhận được sau $2$ năm là:",
+        "$A = 120\\left(1 + \\dfrac{0{,}05}{2}\\right)^4 = 120 \\cdot (1{,}025)^4 \\approx 132{,}46$ (triệu đồng)."
+      ]
+    },
+    {
+      "slug": "bai-6-8-trang-9-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.8",
+      "sectionTitle": "Bài tập",
+      "page": "9",
+      "excerpt": "Mô hình tăng dân số A = 19 . 2^(t/30). Tính dân số sau 20 năm (làm tròn đến hàng triệu).",
+      "prompt": "Năm $2021$, dân số của một quốc gia ở châu Á khoảng $19$ triệu người và tăng gấp đôi sau mỗi $30$ năm theo công thức $A = 19 \\cdot 2^{\\frac{t}{30}}$ (triệu người) sau $t$ năm kể từ năm $2021$. Hỏi sau $20$ năm nữa dân số của quốc gia này là bao nhiêu (làm tròn đến chữ số hàng triệu)?",
+      "solution": [
+        "Thay $t = 20$ vào công thức $A = 19 \\cdot 2^{\\frac{t}{30}}$, ta được:",
+        "$A = 19 \\cdot 2^{\\frac{20}{30}} = 19 \\cdot 2^{\\frac{2}{3}} \\approx 30{,}16$ (triệu người).",
+        "Làm tròn đến chữ số hàng triệu, sau $20$ năm nữa dân số của quốc gia này khoảng $30$ triệu người."
+      ]
+    }
+  ]
+}
