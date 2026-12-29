@@ -1,0 +1,118 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-28-bien-co-hop-bien-co-giao-bien-co-doc-lap",
+  "chapterId": "chuong-8",
+  "volume": 2,
+  "title": "Bài 28: Biến cố hợp, biến cố giao, biến cố độc lập",
+  "seoTitle": "Giải Toán 11 Bài 28: Biến cố hợp, biến cố giao, biến cố độc lập (Kết nối tri thức Tập 2)",
+  "summary": "Lý thuyết trọng tâm, biểu đồ Venn SVG và lời giải chi tiết 100% bài tập Bài 28 (8.1 – 8.5) trang 71 SGK Toán 11 Kết nối tri thức Tập 2.",
+  "updatedAt": "2026-12-29",
+  "theory": {
+    "slug": "ly-thuyet-bai-28-bien-co-hop-bien-co-giao-bien-co-doc-lap",
+    "title": "Lý thuyết Bài 28: Biến cố hợp, biến cố giao, biến cố độc lập",
+    "summary": "Định nghĩa biến cố hợp, biến cố giao, hai biến cố xung khắc và hai biến cố độc lập trong không gian mẫu.",
+    "blocks": [
+      {
+        "heading": "1. Biến cố hợp và biến cố giao",
+        "boxTitle": "Phép toán trên biến cố",
+        "boxContent": [
+          "**Biến cố hợp** của $A$ và $B$, kí hiệu $A \\cup B$: là biến cố \"$A$ hoặc $B$ xảy ra\" (có ít nhất một trong hai biến cố $A, B$ xảy ra). Tập hợp mô tả là $A \\cup B$.",
+          "**Biến cố giao** của $A$ và $B$, kí hiệu $AB$ (hoặc $A \\cap B$): là biến cố \"Cả $A$ và $B$ đều xảy ra\". Tập hợp mô tả là $A \\cap B$.",
+          "**Hai biến cố xung khắc**: $A$ và $B$ xung khắc khi chúng không thể đồng thời xảy ra, tức là $A \\cap B = \\varnothing$."
+        ],
+        "diagramId": "t11-c8-b28-venn",
+        "diagramCaption": "Biểu đồ Venn của biến cố hợp A ∪ B và biến cố giao AB"
+      },
+      {
+        "heading": "2. Hai biến cố độc lập",
+        "boxTitle": "Định nghĩa tính độc lập",
+        "boxContent": [
+          "Hai biến cố $A$ và $B$ gọi là **độc lập** nếu việc xảy ra hay không xảy ra của biến cố này không làm ảnh hưởng tới xác suất xảy ra của biến cố kia.",
+          "**Chú ý**: Nếu $A$ và $B$ độc lập thì các cặp $(A, \\overline{B})$, $(\\overline{A}, B)$ và $(\\overline{A}, \\overline{B})$ cũng độc lập."
+        ],
+        "note": "Trong bài toán rút bi/bắt vật: rút **có hoàn lại** hoặc rút ở hai hộp riêng biệt tạo ra biến cố độc lập; rút **không hoàn lại** ở cùng một hộp thường tạo ra biến cố không độc lập."
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-8-1-trang-71-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 8.1 trang 71 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 71,
+      "excerpt": "Mô tả không gian mẫu và xác định tập hợp A ∪ B, AB khi rút ngẫu nhiên 1 thẻ trong 15 thẻ đánh số từ 1 đến 15.",
+      "prompt": "Một hộp đựng $15$ tấm thẻ cùng loại được đánh số từ $1$ đến $15$. Rút ngẫu nhiên một tấm thẻ và quan sát số ghi trên thẻ. Gọi $A$ là biến cố \"Số ghi trên tấm thẻ nhỏ hơn $7$\"; $B$ là biến cố \"Số ghi trên tấm thẻ là số nguyên tố\".\na) Mô tả không gian mẫu.\nb) Mỗi biến cố $A \\cup B$ và $AB$ là tập con nào của không gian mẫu?",
+      "solution": [
+        "**a)** Không gian mẫu gồm $15$ kết quả có thể xảy ra:",
+        "$$\\Omega = \\{1; 2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15\\}.$$",
+        "**b)** Liệt kê các kết quả thuận lợi của $A$ và $B$:",
+        "- $A = \\{1; 2; 3; 4; 5; 6\\}$ (các số nhỏ hơn $7$).",
+        "- $B = \\{2; 3; 5; 7; 11; 13\\}$ (các số nguyên tố từ $1$ đến $15$).",
+        "Suy ra:",
+        "- $A \\cup B = \\{1; 2; 3; 4; 5; 6; 7; 11; 13\\}$.",
+        "- $AB = A \\cap B = \\{2; 3; 5\\}$."
+      ]
+    },
+    {
+      "slug": "bai-8-2-trang-71-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 8.2 trang 71 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 71,
+      "excerpt": "Chứng minh biến cố tích hai số chấm là số chẵn là biến cố hợp của E (cả hai chẵn) và F (khác tính chẵn lẻ).",
+      "prompt": "Gieo hai con xúc xắc cân đối, đồng chất. Xét các biến cố:\n$E$: \"Số chấm xuất hiện trên hai con xúc xắc đều là số chẵn\";\n$F$: \"Số chấm xuất hiện trên hai con xúc xắc khác tính chẵn lẻ\";\n$K$: \"Tích số chấm xuất hiện trên hai con xúc xắc là số chẵn\".\nChứng minh $K$ là biến cố hợp của $E$ và $F$.",
+      "solution": [
+        "Gọi $a, b \\in \\{1; 2; 3; 4; 5; 6\\}$ lần lượt là số chấm xuất hiện trên hai con xúc xắc.",
+        "Tích $a \\cdot b$ là số chẵn khi và chỉ khi có ít nhất một trong hai số $a, b$ là số chẵn, tức là xảy ra một trong hai khả năng:",
+        "- Cả $a$ và $b$ đều là số chẵn (biến cố $E$ xảy ra);",
+        "- Một số chẵn và một số lẻ, tức $a, b$ khác tính chẵn lẻ (biến cố $F$ xảy ra).",
+        "Như vậy, biến cố $K$ xảy ra khi và chỉ khi $E$ xảy ra hoặc $F$ xảy ra. Do đó $K = E \\cup F$."
+      ]
+    },
+    {
+      "slug": "bai-8-3-trang-71-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 8.3 trang 71 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 71,
+      "excerpt": "Nêu nội dung các biến cố P ∪ Q, PQ và P̅Q̅ với P (cận thị) và Q (học giỏi Toán).",
+      "prompt": "Chọn ngẫu nhiên một học sinh trong trường. Xét hai biến cố:\n$P$: \"Học sinh đó bị cận thị\";\n$Q$: \"Học sinh đó học giỏi môn Toán\".\nNêu nội dung của các biến cố $P \\cup Q$; $PQ$ và $\\overline{P}\\overline{Q}$.",
+      "solution": [
+        "- $P \\cup Q$: \"Học sinh đó bị cận thị hoặc học giỏi môn Toán\" (học sinh đó có ít nhất một trong hai đặc điểm: bị cận thị, học giỏi môn Toán).",
+        "- $PQ$: \"Học sinh đó vừa bị cận thị vừa học giỏi môn Toán\".",
+        "- $\\overline{P}\\overline{Q}$: \"Học sinh đó không bị cận thị và không học giỏi môn Toán\"."
+      ]
+    },
+    {
+      "slug": "bai-8-4-trang-71-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 8.4 trang 71 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 71,
+      "excerpt": "Chứng tỏ hai biến cố bắt thỏ trắng ở chuồng I và thỏ đen ở chuồng II là độc lập.",
+      "prompt": "Có hai chuồng nuôi thỏ. Chuồng I có $5$ con thỏ đen và $10$ con thỏ trắng; chuồng II có $3$ con thỏ trắng và $7$ con thỏ đen. Từ mỗi chuồng bắt ngẫu nhiên ra một con thỏ. Xét hai biến cố:\n$A$: \"Bắt được con thỏ trắng từ chuồng I\";\n$B$: \"Bắt được con thỏ đen từ chuồng II\".\nChứng tỏ hai biến cố $A$ và $B$ độc lập.",
+      "solution": [
+        "Vì hai phép thử bắt thỏ được thực hiện trên hai chuồng riêng biệt:",
+        "- Dù biến cố $A$ xảy ra hay không xảy ra thì thành phần thỏ trong chuồng II vẫn giữ nguyên ($3$ trắng, $7$ đen), nên xác suất của $B$ luôn bằng $P(B) = \\dfrac{7}{10}$, không bị ảnh hưởng bởi $A$.",
+        "- Tương tự, dù biến cố $B$ xảy ra hay không xảy ra thì thành phần thỏ trong chuồng I vẫn giữ nguyên ($5$ đen, $10$ trắng), nên xác suất của $A$ luôn bằng $P(A) = \\dfrac{10}{15} = \\dfrac{2}{3}$, không bị ảnh hưởng bởi $B$.",
+        "Vậy hai biến cố $A$ và $B$ độc lập."
+      ]
+    },
+    {
+      "slug": "bai-8-5-trang-71-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 8.5 trang 71 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 71,
+      "excerpt": "Chứng tỏ hai biến cố bắt gà trống từ chuồng I và gà mái từ chuồng II sau khi dồn chuồng là không độc lập.",
+      "prompt": "Có hai chuồng nuôi gà. Chuồng I có $9$ con gà mái và $3$ con gà trống; chuồng II có $3$ con gà mái và $6$ con gà trống. Bắt ngẫu nhiên một con gà của chuồng I để bán rồi dồn tất cả số gà còn lại của chuồng I vào chuồng II, sau đó bắt ngẫu nhiên một con gà từ chuồng II. Xét hai biến cố:\n$E$: \"Bắt được con gà trống từ chuồng I\";\n$F$: \"Bắt được con gà mái từ chuồng II\".\nChứng tỏ hai biến cố $E$ và $F$ không độc lập.",
+      "solution": [
+        "Sau khi bán $1$ con gà ở chuồng I và dồn $11$ con còn lại vào chuồng II ($9$ con), tổng số gà trong chuồng II là $11 + 9 = 20$ con.",
+        "- Nếu $E$ xảy ra (con gà bán đi là gà trống): chuồng I còn $9$ gà mái và $2$ gà trống; dồn vào chuồng II ta được $9 + 3 = 12$ gà mái và $8$ gà trống. Khi đó xác suất của $F$ là $\\dfrac{12}{20} = \\dfrac{3}{5}$.",
+        "- Nếu $E$ không xảy ra (con gà bán đi là gà mái): chuồng I còn $8$ gà mái và $3$ gà trống; dồn vào chuồng II ta được $8 + 3 = 11$ gà mái và $9$ gà trống. Khi đó xác suất của $F$ là $\\dfrac{11}{20}$.",
+        "Vì xác suất xảy ra của $F$ thay đổi phụ thuộc vào việc $E$ xảy ra hay không ($\\dfrac{12}{20} \\ne \\dfrac{11}{20}$) nên hai biến cố $E$ và $F$ **không độc lập**."
+      ]
+    }
+  ]
+}

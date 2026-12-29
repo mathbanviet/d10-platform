@@ -11452,6 +11452,36 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t11-c8-b28-venn":
+      return (
+        <svg
+          viewBox="0 0 300 125"
+          className="w-full max-w-[290px] h-auto mx-auto"
+          role="img"
+          aria-label="Biểu đồ Venn minh họa biến cố hợp A hợp B và biến cố giao AB"
+        >
+          {/* Hình trái: A ∪ B */}
+          <rect x="8" y="8" width="132" height="90" rx="8" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.2" />
+          <circle cx="58" cy="53" r="30" fill="#bae6fd" fillOpacity="0.7" stroke="#0284c7" strokeWidth="1.6" />
+          <circle cx="90" cy="53" r="30" fill="#bae6fd" fillOpacity="0.7" stroke="#0284c7" strokeWidth="1.6" />
+          <text x="44" y="57" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0369a1">A</text>
+          <text x="102" y="57" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0369a1">B</text>
+          <text x="128" y="22" fontSize="10" fontWeight="700" fill="#475569">Ω</text>
+          <text x="74" y="115" fontSize="10.5" fontWeight="700" fill="#0f172a" textAnchor="middle">Biến cố hợp A ∪ B</text>
+
+          {/* Hình phải: AB (A ∩ B) */}
+          <rect x="160" y="8" width="132" height="90" rx="8" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.2" />
+          <circle cx="210" cy="53" r="30" fill="#ffffff" stroke="#0284c7" strokeWidth="1.5" />
+          <circle cx="242" cy="53" r="30" fill="#ffffff" stroke="#15803d" strokeWidth="1.5" />
+          {/* Miền giao AB */}
+          <path d="M 226,27.5 A 30,30 0 0 1 226,78.5 A 30,30 0 0 1 226,27.5 Z" fill="#fca5a5" fillOpacity="0.85" stroke="#dc2626" strokeWidth="1.4" />
+          <text x="195" y="57" fontSize="11" fontStyle="italic" fontWeight="700" fill="#0284c7">A</text>
+          <text x="253" y="57" fontSize="11" fontStyle="italic" fontWeight="700" fill="#15803d">B</text>
+          <text x="280" y="22" fontSize="10" fontWeight="700" fill="#475569">Ω</text>
+          <text x="226" y="115" fontSize="10.5" fontWeight="700" fill="#0f172a" textAnchor="middle">Biến cố giao AB</text>
+        </svg>
+      );
+
     default:
       return null;
   }
