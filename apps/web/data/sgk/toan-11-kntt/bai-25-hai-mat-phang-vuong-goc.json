@@ -1,0 +1,164 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-25-hai-mat-phang-vuong-goc",
+  "chapterId": "chuong-7",
+  "volume": 2,
+  "title": "Bài 25: Hai mặt phẳng vuông góc",
+  "seoTitle": "Giải Toán 11 Bài 25: Hai mặt phẳng vuông góc (Kết nối tri thức Tập 2)",
+  "summary": "Lý thuyết trọng tâm, 6 hình vẽ 3D SVG minh họa và lời giải chi tiết 100% bài tập Bài 25 (7.16 – 7.21) trang 53 SGK Toán 11 Kết nối tri thức Tập 2.",
+  "updatedAt": "2026-12-29",
+  "theory": {
+    "slug": "ly-thuyet-bai-25-hai-mat-phang-vuong-goc",
+    "title": "Lý thuyết Bài 25: Hai mặt phẳng vuông góc",
+    "summary": "Góc giữa hai mặt phẳng, góc nhị diện, dấu hiệu nhận biết hai mặt phẳng vuông góc và các khối đa diện đặc biệt (hình lăng trụ đứng, hình hộp chữ nhật, hình lập phương, hình chóp đều).",
+    "blocks": [
+      {
+        "heading": "1. Góc giữa hai mặt phẳng và góc nhị diện",
+        "boxTitle": "Góc phẳng nhị diện và hai mặt phẳng vuông góc",
+        "boxContent": [
+          "**Góc phẳng nhị diện** của góc nhị diện $[P, d, Q]$ là góc tạo bởi hai tia $Oa \\subset (P)$ và $Ob \\subset (Q)$ cùng vuông góc với cạnh nhị diện $d$ tại điểm $O \\in d$. Số đo góc nhị diện nằm trong $[0^\\circ; 180^\\circ]$.",
+          "**Góc giữa hai mặt phẳng** $(P)$ và $(Q)$ bằng góc giữa hai đường thẳng lần lượt vuông góc với $(P)$ và $(Q)$, có số đo trong $[0^\\circ; 90^\\circ]$.",
+          "Hai mặt phẳng gọi là **vuông góc với nhau**, kí hiệu $(P) \\perp (Q)$, nếu góc giữa chúng bằng $90^\\circ$."
+        ],
+        "diagramId": "t11-c7-b25-theory",
+        "diagramCaption": "Hai mặt phẳng (P) và (Q) vuông góc nhau theo giao tuyến d"
+      },
+      {
+        "heading": "2. Dấu hiệu nhận biết và tính chất hai mặt phẳng vuông góc",
+        "boxTitle": "Các định lí trọng tâm",
+        "boxContent": [
+          "**Điều kiện đủ**: Nếu mặt phẳng $(P)$ chứa một đường thẳng $a$ vuông góc với mặt phẳng $(Q)$ thì $(P) \\perp (Q)$.",
+          "**Tính chất 1**: Nếu $(P) \\perp (Q)$ cắt nhau theo giao tuyến $d$, đường thẳng $a \\subset (P)$ và $a \\perp d$ thì $a \\perp (Q)$.",
+          "**Tính chất 2**: Nếu hai mặt phẳng cắt nhau cùng vuông góc với mặt phẳng thứ ba thì giao tuyến của chúng vuông góc với mặt phẳng thứ ba đó."
+        ],
+        "note": "Trong hình hộp chữ nhật có kích thước $a, b, c$, độ dài đường chéo là $d = \\sqrt{a^2 + b^2 + c^2}$; riêng hình lập phương cạnh $a$ có đường chéo bằng $a\\sqrt{3}$."
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-7-16-trang-53-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.16 trang 53 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 53,
+      "excerpt": "Chứng minh (SAB) ⊥ (ABC), (SAH) ⊥ (SBC) và tính số đo góc nhị diện [S, BC, A].",
+      "prompt": "Cho hình chóp $S.ABC$ có $SA \\perp (ABC)$. Gọi $H$ là hình chiếu vuông góc của $A$ trên $BC$.\na) Chứng minh $(SAB) \\perp (ABC)$ và $(SAH) \\perp (SBC)$.\nb) Giả sử tam giác $ABC$ vuông tại $A$, $\\widehat{ABC} = 30^\\circ$, $AC = a$ và $SA = \\dfrac{a\\sqrt{3}}{2}$. Tính số đo góc nhị diện $[S, BC, A]$.",
+      "diagramId": "t11-c7-b25-7-16",
+      "diagramCaption": "Hình chóp S.ABC với AH ⊥ BC và góc phẳng nhị diện SHA",
+      "solution": [
+        "**a)** Vì $SA \\perp (ABC)$ và $SA \\subset (SAB)$ nên $(SAB) \\perp (ABC)$.",
+        "Lại có $BC \\perp AH$ (do $H$ là hình chiếu của $A$ trên $BC$) và $BC \\perp SA$ (do $SA \\perp (ABC)$). Vì $AH$ và $SA$ cắt nhau trong $(SAH)$ nên $BC \\perp (SAH)$. Mà $BC \\subset (SBC)$ nên $(SAH) \\perp (SBC)$.",
+        "**b)** Từ $BC \\perp (SAH)$ suy ra $BC \\perp AH$ và $BC \\perp SH$. Do đó $\\widehat{SHA}$ là góc phẳng của góc nhị diện $[S, BC, A]$.",
+        "Trong $\\triangle ABC$ vuông tại $A$ có $\\widehat{ABC} = 30^\\circ \\Rightarrow \\widehat{ACB} = 60^\\circ$.",
+        "Xét $\\triangle AHC$ vuông tại $H$: $AH = AC\\sin 60^\\circ = a \\cdot \\dfrac{\\sqrt{3}}{2} = \\dfrac{a\\sqrt{3}}{2}$.",
+        "Xét $\\triangle SAH$ vuông tại $A$:",
+        "$$\\tan\\widehat{SHA} = \\dfrac{SA}{AH} = \\dfrac{\\dfrac{a\\sqrt{3}}{2}}{\\dfrac{a\\sqrt{3}}{2}} = 1 \\Rightarrow \\widehat{SHA} = 45^\\circ.$$",
+        "Vậy số đo góc nhị diện $[S, BC, A]$ bằng $45^\\circ$."
+      ]
+    },
+    {
+      "slug": "bai-7-17-trang-53-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.17 trang 53 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 53,
+      "excerpt": "Tính đường chéo hình lập phương cạnh a, chứng minh (ACC'A') ⊥ (BDD'B') và tính góc nhị diện [C, BD, C'], [A, BD, C'].",
+      "prompt": "Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$.\na) Tính độ dài đường chéo của hình lập phương.\nb) Chứng minh $(ACC'A') \\perp (BDD'B')$.\nc) Gọi $O$ là tâm hình vuông $ABCD$. Chứng minh $\\widehat{COC'}$ là một góc phẳng của góc nhị diện $[C, BD, C']$. Tính (gần đúng) số đo các góc nhị diện $[C, BD, C']$ và $[A, BD, C']$.",
+      "diagramId": "t11-c7-b25-7-17",
+      "diagramCaption": "Hình lập phương ABCD.A'B'C'D' và góc phẳng nhị diện COC'",
+      "solution": [
+        "**a)** Trong $\\triangle ABC$ vuông tại $B$: $AC = \\sqrt{AB^2 + BC^2} = a\\sqrt{2}$.",
+        "Vì $CC' \\perp (ABCD)$ nên $\\triangle ACC'$ vuông tại $C$, suy ra độ dài đường chéo hình lập phương là:",
+        "$$AC' = \\sqrt{AC^2 + CC'^2} = \\sqrt{(a\\sqrt{2})^2 + a^2} = a\\sqrt{3}.$$",
+        "**b)** Vì $ABCD$ là hình vuông nên $AC \\perp BD$. Mặt khác $BB' \\perp (ABCD) \\Rightarrow BB' \\perp AC$. Do đó $AC \\perp (BDD'B')$. Vì $AC \\subset (ACC'A')$ nên $(ACC'A') \\perp (BDD'B')$.",
+        "**c)** Vì $O$ là tâm hình vuông $ABCD$ nên $OC \\perp BD$. Lại có $CC' \\perp (ABCD) \\Rightarrow CC' \\perp BD$, suy ra $BD \\perp (OCC') \\Rightarrow OC' \\perp BD$.",
+        "Vì $OC \\perp BD$ và $OC' \\perp BD$ tại $O \\in BD$ nên $\\widehat{COC'}$ là một góc phẳng của góc nhị diện $[C, BD, C']$.",
+        "Ta có $OC = \\dfrac{AC}{2} = \\dfrac{a\\sqrt{2}}{2}$ và $CC' = a$. Trong $\\triangle OCC'$ vuông tại $C$:",
+        "$$\\tan\\widehat{COC'} = \\dfrac{CC'}{OC} = \\dfrac{a}{\\dfrac{a\\sqrt{2}}{2}} = \\sqrt{2} \\Rightarrow \\widehat{COC'} = \\arctan\\sqrt{2} \\approx 54{,}74^\\circ.$$",
+        "Do $A, O, C$ thẳng hàng nên góc phẳng của góc nhị diện $[A, BD, C']$ là $\\widehat{AOC'}$ kề bù với $\\widehat{COC'}$:",
+        "$$\\widehat{AOC'} = 180^\\circ - \\widehat{COC'} \\approx 180^\\circ - 54{,}74^\\circ = 125{,}26^\\circ.$$"
+      ]
+    },
+    {
+      "slug": "bai-7-18-trang-53-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.18 trang 53 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 53,
+      "excerpt": "Chứng minh (BDD'B') ⊥ (ABCD), tìm hình chiếu của AC' trên (ABCD) và tính độ dài AC' theo a, b, c.",
+      "prompt": "Cho hình hộp chữ nhật $ABCD.A'B'C'D'$.\na) Chứng minh $(BDD'B') \\perp (ABCD)$.\nb) Xác định hình chiếu vuông góc của $AC'$ trên mặt phẳng $(ABCD)$.\nc) Cho $AB = a$, $BC = b$, $CC' = c$. Tính độ dài $AC'$.",
+      "diagramId": "t11-c7-b25-7-18",
+      "diagramCaption": "Hình hộp chữ nhật ABCD.A'B'C'D' kích thước a, b, c",
+      "solution": [
+        "**a)** Vì $ABCD.A'B'C'D'$ là hình hộp chữ nhật nên cạnh bên $BB' \\perp (ABCD)$. Mà $BB' \\subset (BDD'B')$, suy ra $(BDD'B') \\perp (ABCD)$.",
+        "**b)** Vì $CC' \\perp (ABCD)$ nên hình chiếu vuông góc của điểm $C'$ trên $(ABCD)$ là điểm $C$. Điểm $A \\in (ABCD)$ có hình chiếu là chính $A$. Vậy hình chiếu vuông góc của $AC'$ trên $(ABCD)$ là **đoạn thẳng $AC$**.",
+        "**c)** Trong hình chữ nhật $ABCD$, tam giác $ABC$ vuông tại $B$ nên $AC^2 = AB^2 + BC^2 = a^2 + b^2$.",
+        "Vì $CC' \\perp (ABCD)$ nên $\\triangle ACC'$ vuông tại $C$, suy ra:",
+        "$$AC' = \\sqrt{AC^2 + CC'^2} = \\sqrt{a^2 + b^2 + c^2}.$$"
+      ]
+    },
+    {
+      "slug": "bai-7-19-trang-53-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.19 trang 53 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 53,
+      "excerpt": "Tính sin góc giữa cạnh bên và đáy, tang góc giữa mặt bên và đáy của hình chóp đều S.ABC đáy cạnh a, cạnh bên b.",
+      "prompt": "Cho hình chóp tam giác đều $S.ABC$ có cạnh đáy bằng $a$ và cạnh bên bằng $b$.\na) Tính sin của góc tạo bởi cạnh bên và mặt đáy.\nb) Tính tang của góc giữa mặt phẳng chứa mặt đáy và mặt phẳng chứa mặt bên.",
+      "diagramId": "t11-c7-b25-7-19",
+      "diagramCaption": "Hình chóp đều S.ABC có trọng tâm đáy O và trung điểm M của BC",
+      "solution": [
+        "Gọi $O$ là trọng tâm (tâm đường tròn ngoại tiếp) của tam giác đều $ABC$ và $M$ là trung điểm của cạnh $BC$. Khi đó $SO \\perp (ABC)$.",
+        "Trong tam giác đều $ABC$ cạnh $a$: $AM = \\dfrac{a\\sqrt{3}}{2}$, $OA = \\dfrac{2}{3}AM = \\dfrac{a\\sqrt{3}}{3}$, $OM = \\dfrac{1}{3}AM = \\dfrac{a\\sqrt{3}}{6}$.",
+        "Trong $\\triangle SOA$ vuông tại $O$, đường cao hình chóp là:",
+        "$$SO = \\sqrt{SA^2 - OA^2} = \\sqrt{b^2 - \\dfrac{a^2}{3}} = \\dfrac{\\sqrt{3b^2 - a^2}}{\\sqrt{3}}.$$",
+        "**a)** Vì $SO \\perp (ABC)$ nên hình chiếu của $SA$ trên $(ABC)$ là $OA$, suy ra góc giữa cạnh bên $SA$ và mặt đáy $(ABC)$ là $\\widehat{SAO}$:",
+        "$$\\sin\\widehat{SAO} = \\dfrac{SO}{SA} = \\dfrac{\\sqrt{3b^2 - a^2}}{b\\sqrt{3}} = \\dfrac{\\sqrt{9b^2 - 3a^2}}{3b}.$$",
+        "**b)** Ta có $BC \\perp AM$ và $BC \\perp SO \\Rightarrow BC \\perp (SAM) \\Rightarrow BC \\perp SM$.",
+        "Do đó góc giữa mặt bên $(SBC)$ và mặt đáy $(ABC)$ là $\\widehat{SMO}$. Trong $\\triangle SOM$ vuông tại $O$:",
+        "$$\\tan\\widehat{SMO} = \\dfrac{SO}{OM} = \\dfrac{\\dfrac{\\sqrt{3b^2 - a^2}}{\\sqrt{3}}}{\\dfrac{a\\sqrt{3}}{6}} = \\dfrac{2\\sqrt{3b^2 - a^2}}{a}.$$"
+      ]
+    },
+    {
+      "slug": "bai-7-20-trang-53-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.20 trang 53 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 53,
+      "excerpt": "Tính góc nhị diện giữa hai mái nhà hình chữ nhật, chứng minh (OAB) vuông góc mặt đất và tính độ dốc mái OB.",
+      "prompt": "Hai mái nhà là hai hình chữ nhật giao nhau theo đường nóc $d$ (song song với mặt đất phẳng). Xét mặt cắt $OAB$ với $OA = 2{,}8\\text{ m}$, $OB = 4\\text{ m}$ và $AB = 4{,}8\\text{ m}$.\na) Tính gần đúng số đo góc nhị diện tạo bởi hai nửa mặt phẳng chứa hai mái nhà.\nb) Chứng minh mặt phẳng $(OAB)$ vuông góc với mặt đất phẳng.\nc) Biết điểm $A$ cao hơn điểm $B$ (so với mặt đất) là $0{,}5\\text{ m}$. Tính gần đúng góc giữa mái nhà chứa $OB$ và mặt đất.",
+      "diagramId": "t11-c7-b25-7-20",
+      "diagramCaption": "Mặt cắt OAB của hai mái nhà (Hình 7.72)",
+      "solution": [
+        "**a)** Vì hai mái nhà là các hình chữ nhật nên đường nóc $d$ vuông góc với cả $OA$ và $OB$ tại $O$. Do đó $\\widehat{AOB}$ là góc phẳng của góc nhị diện giữa hai mái nhà.",
+        "Áp dụng định lí côsin trong $\\triangle OAB$:",
+        "$$\\cos\\widehat{AOB} = \\dfrac{OA^2 + OB^2 - AB^2}{2 \\cdot OA \\cdot OB} = \\dfrac{2{,}8^2 + 4^2 - 4{,}8^2}{2 \\cdot 2{,}8 \\cdot 4} = \\dfrac{0{,}8}{22{,}4} = \\dfrac{1}{28}.$$",
+        "Suy ra $\\widehat{AOB} = \\arccos\\dfrac{1}{28} \\approx 87{,}95^\\circ \\approx 88^\\circ$.",
+        "**b)** Vì đường nóc $d \\perp OA$ và $d \\perp OB$ nên $d \\perp (OAB)$. Lại có $d$ song song với mặt đất phẳng $(P)$, nên tồn tại đường thẳng $d' \\subset (P)$ song song với $d$, suy ra $d' \\perp (OAB)$. Vì $d' \\subset (P)$ nên $(OAB) \\perp (P)$.",
+        "**c)** Trong mặt phẳng thẳng đứng $(OAB)$, kẻ đường nằm ngang qua $B$ (song song mặt đất) và hạ $AH$ vuông góc với đường thẳng đó tại $H$, ta có $AH = 0{,}5\\text{ m}$.",
+        "- Trong $\\triangle AHB$ vuông tại $H$: $\\sin\\widehat{ABH} = \\dfrac{AH}{AB} = \\dfrac{0{,}5}{4{,}8} = \\dfrac{5}{48} \\Rightarrow \\widehat{ABH} \\approx 5{,}98^\\circ$.",
+        "- Trong $\\triangle OAB$: $\\cos\\widehat{OBA} = \\dfrac{OB^2 + AB^2 - OA^2}{2 \\cdot OB \\cdot AB} = \\dfrac{16 + 23{,}04 - 7{,}84}{2 \\cdot 4 \\cdot 4{,}8} = \\dfrac{31{,}2}{38{,}4} = \\dfrac{13}{16} \\Rightarrow \\widehat{OBA} \\approx 35{,}66^\\circ$.",
+        "Vì $A$ ở cao hơn $B$ nên tia $BA$ nằm giữa hai tia $BH$ và $BO$, suy ra góc giữa mái nhà chứa $OB$ và mặt đất là:",
+        "$$\\widehat{OBH} = \\widehat{OBA} + \\widehat{ABH} \\approx 35{,}66^\\circ + 5{,}98^\\circ = 41{,}64^\\circ.$$"
+      ]
+    },
+    {
+      "slug": "bai-7-21-trang-53-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 7.21 trang 53 Toán 11 Tập 2",
+      "sectionTitle": "Bài tập",
+      "page": 53,
+      "excerpt": "Tính góc nghiêng tối đa của đường thẳng dành cho người khuyết tật có độ dốc không quá 1/12.",
+      "prompt": "Độ dốc của một mái nhà, mặt sân hay đoạn đường thẳng được định nghĩa là tang của góc tạo bởi đối tượng đó với mặt phẳng nằm ngang. Quy định độ dốc đường thẳng dành cho người khuyết tật không vượt quá $\\dfrac{1}{12}$. Hỏi góc tạo bởi đoạn đường đó với mặt phẳng nằm ngang không vượt quá bao nhiêu độ (làm tròn đến chữ số thập phân thứ hai)?",
+      "solution": [
+        "Gọi $\\alpha$ ($0^\\circ \\le \\alpha < 90^\\circ$) là góc tạo bởi đoạn đường thẳng dành cho người khuyết tật và mặt phẳng nằm ngang.",
+        "Theo giả thiết về độ dốc, ta có:",
+        "$$\\tan\\alpha \\le \\dfrac{1}{12}.$$",
+        "Vì hàm số $\\tan\\alpha$ đồng biến trên $[0^\\circ; 90^\\circ)$ nên:",
+        "$$\\alpha \\le \\arctan\\dfrac{1}{12} \\approx 4{,}76^\\circ.$$",
+        "Vậy góc tạo bởi đường dành cho người khuyết tật và mặt phẳng nằm ngang không vượt quá **$4{,}76^\\circ$**."
+      ]
+    }
+  ]
+}
