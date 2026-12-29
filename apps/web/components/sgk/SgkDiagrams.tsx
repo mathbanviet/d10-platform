@@ -9878,6 +9878,43 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t11-c5-b17-theory":
+      return (
+        <svg
+          viewBox="0 0 255 170"
+          className="w-full max-w-[245px] h-auto mx-auto"
+          role="img"
+          aria-label="Hình 5.8: Hàm số liên tục trên [a; b] có f(a).f(b) < 0 thì cắt trục hoành tại ít nhất một điểm c trong (a; b)"
+        >
+          {/* Trục Ox (y=92), Oy (x=42) */}
+          <line x1="18" y1="92" x2="240" y2="92" stroke="#334155" strokeWidth="1.5" />
+          <polygon points="240,92 232,88 232,96" fill="#334155" />
+          <line x1="42" y1="158" x2="42" y2="14" stroke="#334155" strokeWidth="1.5" />
+          <polygon points="42,14 38,22 46,22" fill="#334155" />
+
+          {/* Đường gióng a=86 (f(a) ở y=138), b=200 (f(b) ở y=38) */}
+          <line x1="86" y1="92" x2="86" y2="138" stroke="#94a3b8" strokeWidth="1.2" strokeDasharray="4 3" />
+          <line x1="42" y1="138" x2="86" y2="138" stroke="#94a3b8" strokeWidth="1.2" strokeDasharray="4 3" />
+          <line x1="200" y1="92" x2="200" y2="38" stroke="#94a3b8" strokeWidth="1.2" strokeDasharray="4 3" />
+          <line x1="42" y1="38" x2="200" y2="38" stroke="#94a3b8" strokeWidth="1.2" strokeDasharray="4 3" />
+
+          {/* Đường cong liên tục đi từ (86,138) cắt Ox tại c=144 đến (200,38) */}
+          <path d="M 86,138 C 118,134 126,106 144,92 C 162,78 172,46 200,38" fill="none" stroke="#004d95" strokeWidth="2.3" />
+          <circle cx="86" cy="138" r="3.2" fill="#004d95" />
+          <circle cx="200" cy="38" r="3.2" fill="#004d95" />
+          <circle cx="144" cy="92" r="3.8" fill="#dc2626" />
+
+          <text x="86" y="84" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">a</text>
+          <text x="144" y="109" fontSize="12" fontStyle="italic" fontWeight="800" fill="#dc2626" textAnchor="middle">c</text>
+          <text x="200" y="107" fontSize="11.5" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="middle">b</text>
+          <text x="36" y="142" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#004d95" textAnchor="end">f(a)</text>
+          <text x="36" y="42" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#004d95" textAnchor="end">f(b)</text>
+          <text x="33" y="105" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="end">O</text>
+          <text x="235" y="84" fontSize="11" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="50" y="23" fontSize="11" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+        </svg>
+      );
+
     default:
       return null;
   }

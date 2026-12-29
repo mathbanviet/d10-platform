@@ -1,0 +1,100 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-17-ham-so-lien-tuc",
+  "chapterId": "chuong-5",
+  "volume": 1,
+  "title": "Bài 17: Hàm số liên tục",
+  "seoTitle": "Giải Toán 11 Bài 17: Hàm số liên tục (Kết nối tri thức)",
+  "summary": "Tổng hợp Lý thuyết trọng tâm về hàm số liên tục tại một điểm, liên tục trên khoảng/đoạn, định lí giá trị trung gian và lời giải chi tiết 100% bài tập 5.14 đến 5.17 trang 122 SGK Toán 11 Tập 1 Kết nối tri thức.",
+  "updatedAt": "2026-12-29",
+  "theory": {
+    "slug": "ly-thuyet-bai-17-ham-so-lien-tuc",
+    "title": "Lý thuyết Bài 17: Hàm số liên tục (Toán 11 KNTT)",
+    "summary": "Định nghĩa hàm số liên tục tại một điểm, liên tục trên khoảng/đoạn, tính chất của các hàm sơ cấp và hệ quả chứng minh phương trình có nghiệm.",
+    "blocks": [
+      {
+        "heading": "1. Hàm số liên tục tại một điểm và trên một khoảng",
+        "boxTitle": "Định nghĩa tính liên tục",
+        "boxContent": [
+          "• Hàm số $y = f(x)$ xác định trên khoảng $(a; b)$ chứa $x_0$ được gọi là **liên tục tại điểm $x_0$** nếu $\\lim\\limits_{x\\to x_0} f(x) = f(x_0)$. Ngược lại, hàm số gọi là **gián đoạn tại $x_0$**.",
+          "• Hàm số liên tục trên đoạn $[a; b]$ nếu nó liên tục trên khoảng $(a; b)$ và $\\lim\\limits_{x\\to a^+} f(x) = f(a)$, $\\lim\\limits_{x\\to b^-} f(x) = f(b)$."
+        ]
+      },
+      {
+        "heading": "2. Tính chất cơ bản & Chứng minh phương trình có nghiệm",
+        "boxTitle": "Tính chất & Hệ quả định lí giá trị trung gian",
+        "boxContent": [
+          "• Hàm đa thức liên tục trên $\\mathbb{R}$; các hàm phân thức hữu tỉ, hàm lượng giác liên tục trên từng khoảng xác định của chúng.",
+          "• Nếu hai hàm số $f, g$ liên tục tại $x_0$ thì $f \\pm g$, $f \\cdot g$ và $\\dfrac{f}{g}$ (với $g(x_0) \\ne 0$) cũng liên tục tại $x_0$.",
+          "• **Ứng dụng chứng minh phương trình có nghiệm**: Nếu $y = f(x)$ liên tục trên đoạn $[a; b]$ và $f(a) \\cdot f(b) < 0$ thì tồn tại ít nhất một điểm $c \\in (a; b)$ sao cho $f(c) = 0$."
+        ],
+        "diagramId": "t11-c5-b17-theory",
+        "diagramCaption": "Hình 5.8"
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-5-14-trang-122-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.14",
+      "sectionTitle": "Bài tập",
+      "page": "122",
+      "excerpt": "Xét tính liên tục của ba hàm số phân thức và lượng giác trên tập xác định của chúng.",
+      "prompt": "Cho các hàm số $f(x) = \\dfrac{x + 1}{x - 2}$, $g(x) = \\dfrac{x}{x^2 + x - 2}$ và $h(x) = \\cot x - 3$. Hàm số đã cho liên tục trên những khoảng nào?",
+      "solution": [
+        "• Hàm số $f(x) = \\dfrac{x + 1}{x - 2}$ là hàm phân thức hữu tỉ có tập xác định $D_1 = \\mathbb{R} \\setminus \\{2\\}$, nên liên tục trên các khoảng $(-\\infty; 2)$ và $(2; +\\infty)$.",
+        "• Hàm số $g(x) = \\dfrac{x}{x^2 + x - 2} = \\dfrac{x}{(x - 1)(x + 2)}$ là hàm phân thức hữu tỉ có tập xác định $D_2 = \\mathbb{R} \\setminus \\{-2; 1\\}$, nên liên tục trên các khoảng $(-\\infty; -2)$, $(-2; 1)$ và $(1; +\\infty)$.",
+        "• Hàm số $h(x) = \\cot x - 3$ có tập xác định $D_3 = \\mathbb{R} \\setminus \\{k\\pi \\mid k \\in \\mathbb{Z}\\}$, nên liên tục trên mỗi khoảng $(k\\pi; (k + 1)\\pi)$ với $k \\in \\mathbb{Z}$."
+      ]
+    },
+    {
+      "slug": "bai-5-15-trang-122-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.15",
+      "sectionTitle": "Bài tập",
+      "page": "122",
+      "excerpt": "Xét tính liên tục của hai hàm số phân nhánh tại x = -2 và x = 1.",
+      "prompt": "Xét tính liên tục của các hàm số sau:\na) $f(x) = \\begin{cases} \\dfrac{x^2 - 4}{x + 2} & \\text{nếu } x \\ne -2 \\\\ -4 & \\text{nếu } x = -2 \\end{cases}$ tại điểm $x = -2$;\nb) $g(x) = \\begin{cases} \\dfrac{x^2 - 1}{x - 1} & \\text{nếu } x \\ne 1 \\\\ 0 & \\text{nếu } x = 1 \\end{cases}$ tại điểm $x = 1$.",
+      "solution": [
+        "**a)** Ta có $f(-2) = -4$ và:",
+        "$\\lim\\limits_{x\\to -2} f(x) = \\lim\\limits_{x\\to -2}\\dfrac{(x - 2)(x + 2)}{x + 2} = \\lim\\limits_{x\\to -2}(x - 2) = -4 = f(-2)$.",
+        "Vậy hàm số $f(x)$ **liên tục tại điểm $x = -2$**.",
+        "**b)** Ta có $g(1) = 0$ và:",
+        "$\\lim\\limits_{x\\to 1} g(x) = \\lim\\limits_{x\\to 1}\\dfrac{(x - 1)(x + 1)}{x - 1} = \\lim\\limits_{x\\to 1}(x + 1) = 2 \\ne g(1)$.",
+        "Vậy hàm số $g(x)$ **gián đoạn tại điểm $x = 1$**."
+      ]
+    },
+    {
+      "slug": "bai-5-16-trang-122-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.16",
+      "sectionTitle": "Bài tập",
+      "page": "122",
+      "excerpt": "Tìm tham số m để hàm số phân nhánh liên tục tại điểm x = 3.",
+      "prompt": "Tìm giá trị của tham số $m$ sao cho hàm số $f(x) = \\begin{cases} \\dfrac{x^2 - x - 6}{x - 3} & \\text{nếu } x \\ne 3 \\\\ m & \\text{nếu } x = 3 \\end{cases}$ liên tục tại điểm $x = 3$.",
+      "solution": [
+        "Ta có $f(3) = m$ và:",
+        "$\\lim\\limits_{x\\to 3} f(x) = \\lim\\limits_{x\\to 3}\\dfrac{x^2 - x - 6}{x - 3} = \\lim\\limits_{x\\to 3}\\dfrac{(x - 3)(x + 2)}{x - 3} = \\lim\\limits_{x\\to 3}(x + 2) = 5$.",
+        "Để hàm số $f(x)$ liên tục tại $x = 3$ thì $\\lim\\limits_{x\\to 3} f(x) = f(3) \\Leftrightarrow m = 5$."
+      ]
+    },
+    {
+      "slug": "bai-5-17-trang-122-toan-11-tap-1",
+      "kind": "bai-tap",
+      "label": "Bài 5.17",
+      "sectionTitle": "Bài tập",
+      "page": "122",
+      "excerpt": "Chứng minh phương trình x³ + 2x - 1 = 0 có nghiệm trong (0; 1) và x²cos x + x sin x - 1 = 0 có nghiệm trong (0; π).",
+      "prompt": "Chứng minh rằng:\na) Phương trình $x^3 + 2x - 1 = 0$ có nghiệm trong khoảng $(0; 1)$;\nb) Phương trình $x^2\\cos x + x\\sin x - 1 = 0$ có nghiệm trong khoảng $(0; \\pi)$.",
+      "solution": [
+        "**a)** Xét hàm số $f(x) = x^3 + 2x - 1$. Đây là hàm đa thức nên liên tục trên $\\mathbb{R}$, do đó liên tục trên đoạn $[0; 1]$.",
+        "Ta có $f(0) = -1 < 0$ và $f(1) = 1^3 + 2 \\cdot 1 - 1 = 2 > 0 \\Rightarrow f(0) \\cdot f(1) = -2 < 0$.",
+        "Vậy phương trình $x^3 + 2x - 1 = 0$ có ít nhất một nghiệm trong khoảng $(0; 1)$ (đpcm).",
+        "**b)** Xét hàm số $g(x) = x^2\\cos x + x\\sin x - 1$. Đây là tổng và tích của các hàm đa thức và lượng giác nên liên tục trên $\\mathbb{R}$, do đó liên tục trên đoạn $\\left[0; \\dfrac{\\pi}{2}\\right] \\subset [0; \\pi]$.",
+        "Ta có $g(0) = -1 < 0$ và $g\\left(\\dfrac{\\pi}{2}\\right) = \\left(\\dfrac{\\pi}{2}\\right)^2 \\cdot 0 + \\dfrac{\\pi}{2} \\cdot 1 - 1 = \\dfrac{\\pi}{2} - 1 > 0$.",
+        "Suy ra $g(0) \\cdot g\\left(\\dfrac{\\pi}{2}\\right) < 0$, nên phương trình $x^2\\cos x + x\\sin x - 1 = 0$ có ít nhất một nghiệm thuộc $\\left(0; \\dfrac{\\pi}{2}\\right) \\subset (0; \\pi)$ (đpcm)."
+      ]
+    }
+  ]
+}
