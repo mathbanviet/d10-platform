@@ -1,0 +1,126 @@
+{
+  "bookSlug": "toan-11-kntt",
+  "lessonSlug": "bai-19-logarit",
+  "chapterId": "chuong-6",
+  "volume": 2,
+  "title": "Bài 19: Lôgarit",
+  "seoTitle": "Giải Toán 11 Bài 19: Lôgarit (Kết nối tri thức)",
+  "summary": "Tổng hợp Lý thuyết trọng tâm về khái niệm lôgarit, quy tắc tính lôgarit, công thức đổi cơ số, lôgarit thập phân – tự nhiên và lời giải chi tiết 100% bài tập 6.9 đến 6.14 trang 14–15 SGK Toán 11 Tập 2 Kết nối tri thức.",
+  "updatedAt": "2026-12-29",
+  "theory": {
+    "slug": "ly-thuyet-bai-19-logarit",
+    "title": "Lý thuyết Bài 19: Lôgarit (Toán 11 KNTT)",
+    "summary": "Định nghĩa log_a M, các tính chất cơ bản, công thức đổi cơ số, lôgarit thập phân (log) và lôgarit tự nhiên (ln).",
+    "blocks": [
+      {
+        "heading": "1. Khái niệm và tính chất cơ bản của lôgarit",
+        "boxTitle": "Định nghĩa & Tính chất",
+        "boxContent": [
+          "Cho $a > 0, a \\ne 1$ và $M > 0$: $\\log_a M = \\alpha \\Leftrightarrow a^{\\alpha} = M$.",
+          "• $\\log_a 1 = 0$; $\\quad \\log_a a = 1$; $\\quad \\log_a a^{\\alpha} = \\alpha$; $\\quad a^{\\log_a M} = M$.",
+          "• **Lôgarit thập phân**: $\\log M = \\log_{10} M$. **Lôgarit tự nhiên**: $\\ln M = \\log_e M$ ($e \\approx 2{,}71828$)."
+        ]
+      },
+      {
+        "heading": "2. Quy tắc tính lôgarit và Công thức đổi cơ số",
+        "boxTitle": "Các công thức biến đổi lôgarit",
+        "boxContent": [
+          "Với $a > 0, a \\ne 1$ và $M, N > 0$:",
+          "• $\\log_a(MN) = \\log_a M + \\log_a N$; $\\quad \\log_a\\left(\\dfrac{M}{N}\\right) = \\log_a M - \\log_a N$.",
+          "• $\\log_a M^{\\alpha} = \\alpha\\log_a M$; $\\quad \\log_{a^{\\beta}} M = \\dfrac{1}{\\beta}\\log_a M$ ($\\beta \\ne 0$).",
+          "• **Công thức đổi cơ số** ($b > 0, b \\ne 1$): $\\log_a M = \\dfrac{\\log_b M}{\\log_b a}$; $\\quad \\log_a b \\cdot \\log_b c = \\log_a c$; $\\quad \\log_a b = \\dfrac{1}{\\log_b a}$."
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "bai-6-9-trang-14-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.9",
+      "sectionTitle": "Bài tập",
+      "page": "14",
+      "excerpt": "Tính 4 giá trị lôgarit cơ bản dùng định nghĩa, hiệu lôgarit và công thức đổi cơ số.",
+      "prompt": "Tính:\na) $\\log_2 2^{-13}$; $\\quad$ b) $\\ln e^{\\sqrt{2}}$; $\\quad$ c) $\\log_8 16 - \\log_8 2$; $\\quad$ d) $\\log_2 6 \\cdot \\log_6 8$.",
+      "solution": [
+        "**a)** $\\log_2 2^{-13} = -13$.",
+        "**b)** $\\ln e^{\\sqrt{2}} = \\sqrt{2}$.",
+        "**c)** $\\log_8 16 - \\log_8 2 = \\log_8\\dfrac{16}{2} = \\log_8 8 = 1$.",
+        "**d)** $\\log_2 6 \\cdot \\log_6 8 = \\log_2 8 = \\log_2 2^3 = 3$."
+      ]
+    },
+    {
+      "slug": "bai-6-10-trang-14-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.10",
+      "sectionTitle": "Bài tập",
+      "page": "14",
+      "excerpt": "Viết hai biểu thức lôgarit thành lôgarit của một biểu thức duy nhất.",
+      "prompt": "Viết mỗi biểu thức sau thành lôgarit của một biểu thức (giả thiết các biểu thức đều có nghĩa):\na) $A = \\ln\\left(\\dfrac{x}{x - 1}\\right) + \\ln\\left(\\dfrac{x + 1}{x}\\right) - \\ln(x^2 - 1)$;\nb) $B = 21\\log_3\\sqrt[3]{x} + \\log_3(9x^2) - \\log_3 9$.",
+      "solution": [
+        "**a)** $A = \\ln\\left(\\dfrac{x}{x - 1} \\cdot \\dfrac{x + 1}{x} : (x^2 - 1)\\right) = \\ln\\left(\\dfrac{x + 1}{x - 1} \\cdot \\dfrac{1}{(x - 1)(x + 1)}\\right) = \\ln\\dfrac{1}{(x - 1)^2}$.",
+        "**b)** $B = 21 \\cdot \\dfrac{1}{3}\\log_3 x + \\log_3\\dfrac{9x^2}{9} = 7\\log_3 x + \\log_3 x^2 = \\log_3(x^7 \\cdot x^2) = \\log_3 x^9$."
+      ]
+    },
+    {
+      "slug": "bai-6-11-trang-15-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.11",
+      "sectionTitle": "Bài tập",
+      "page": "15",
+      "excerpt": "Rút gọn hai biểu thức lôgarit đưa về cùng cơ số 3 và cơ số a.",
+      "prompt": "Rút gọn các biểu thức sau:\na) $A = \\log_{\\frac{1}{3}} 5 + 2\\log_9 25 - \\log_{\\sqrt{3}}\\dfrac{1}{5}$; $\\quad$ b) $B = \\log_a M^2 + \\log_{a^2} M^4$ ($a > 0, a \\ne 1, M \\ne 0$).",
+      "solution": [
+        "**a)** Đưa tất cả về cơ số $3$:",
+        "$A = \\log_{3^{-1}} 5 + 2\\log_{3^2} 5^2 - \\log_{3^{\\frac{1}{2}}} 5^{-1} = -\\log_3 5 + 2\\log_3 5 + 2\\log_3 5 = 3\\log_3 5$.",
+        "**b)** Biến đổi $\\log_{a^2} M^4 = \\log_{a^2}(M^2)^2 = \\dfrac{2}{2}\\log_a M^2 = \\log_a M^2$.",
+        "Suy ra $B = \\log_a M^2 + \\log_a M^2 = 2\\log_a M^2 = 4\\log_a |M|$."
+      ]
+    },
+    {
+      "slug": "bai-6-12-trang-15-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.12",
+      "sectionTitle": "Bài tập",
+      "page": "15",
+      "excerpt": "Tính tích nối tiếp log2(3).log3(4)...log7(8) và tích log2(2).log2(4)...log2(2^n).",
+      "prompt": "Tính giá trị của các biểu thức sau:\na) $A = \\log_2 3 \\cdot \\log_3 4 \\cdot \\log_4 5 \\cdot \\log_5 6 \\cdot \\log_6 7 \\cdot \\log_7 8$; $\\quad$ b) $B = \\log_2 2 \\cdot \\log_2 4 \\cdots \\log_2 2^n$.",
+      "solution": [
+        "**a)** Áp dụng liên tiếp công thức đổi cơ số $\\log_a b \\cdot \\log_b c = \\log_a c$:",
+        "$A = \\log_2 8 = \\log_2 2^3 = 3$.",
+        "**b)** Ta có $\\log_2 2^k = k$ với mọi $k = 1, 2, \\dots, n$, nên:",
+        "$B = 1 \\cdot 2 \\cdot 3 \\cdots n = n!$."
+      ]
+    },
+    {
+      "slug": "bai-6-13-trang-15-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.13",
+      "sectionTitle": "Bài tập",
+      "page": "15",
+      "excerpt": "Công thức độ cao theo áp suất a = 15 500(5 - log p). Tính áp suất không khí ở đỉnh Everest cao 8 850 m.",
+      "prompt": "Biết rằng khi độ cao tăng lên, áp suất không khí sẽ giảm và công thức tính áp suất dựa trên độ cao là $a = 15\\,500(5 - \\log p)$, trong đó $a$ là độ cao so với mực nước biển (m) và $p$ là áp suất không khí (Pa). Tính áp suất không khí ở đỉnh Everest có độ cao khoảng $8\\,850\\text{ m}$ so với mực nước biển.",
+      "solution": [
+        "Thay $a = 8\\,850$ vào công thức $a = 15\\,500(5 - \\log p)$, ta có:",
+        "$5 - \\log p = \\dfrac{8\\,850}{15\\,500} = \\dfrac{177}{310} \\Rightarrow \\log p = 5 - \\dfrac{177}{310} = \\dfrac{1\\,373}{310} \\approx 4{,}4290$.",
+        "Suy ra áp suất không khí ở đỉnh Everest là:",
+        "$p = 10^{\\frac{1\\,373}{310}} \\approx 26\\,855{,}4\\text{ Pa}$ (khoảng $26\\,855\\text{ Pa}$)."
+      ]
+    },
+    {
+      "slug": "bai-6-14-trang-15-toan-11-tap-2",
+      "kind": "bai-tap",
+      "label": "Bài 6.14",
+      "sectionTitle": "Bài tập",
+      "page": "15",
+      "excerpt": "Tính mức cường độ âm L(I) = 10 log(I/I0) cho cuộc trò chuyện bình thường (10^-7 W/m²) và giao thông đông đúc (10^-3 W/m²).",
+      "prompt": "Mức cường độ âm $L$ đo bằng deciben (dB) của âm thanh có cường độ $I$ ($\\text{W/m}^2$) được định nghĩa là $L(I) = 10\\log\\dfrac{I}{I_0}$, trong đó $I_0 = 10^{-12}\\text{ W/m}^2$ là ngưỡng nghe. Xác định mức cường độ âm của mỗi âm sau:\na) Cuộc trò chuyện bình thường có cường độ $I = 10^{-7}\\text{ W/m}^2$.\nb) Giao thông thành phố đông đúc có cường độ $I = 10^{-3}\\text{ W/m}^2$.",
+      "solution": [
+        "**a)** Với $I = 10^{-7}\\text{ W/m}^2$:",
+        "$L = 10\\log\\dfrac{10^{-7}}{10^{-12}} = 10\\log 10^5 = 10 \\cdot 5 = 50\\text{ dB}$.",
+        "**b)** Với $I = 10^{-3}\\text{ W/m}^2$:",
+        "$L = 10\\log\\dfrac{10^{-3}}{10^{-12}} = 10\\log 10^9 = 10 \\cdot 9 = 90\\text{ dB}$."
+      ]
+    }
+  ]
+}
