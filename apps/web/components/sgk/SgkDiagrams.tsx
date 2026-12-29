@@ -9915,6 +9915,212 @@ function renderDiagramSvg(id: string): React.ReactNode | null {
         </svg>
       );
 
+    case "t11-c6-b20-exp-graph":
+      return (
+        <svg
+          viewBox="0 0 320 155"
+          className="w-full max-w-[310px] h-auto mx-auto"
+          role="img"
+          aria-label="Đồ thị hàm số mũ y = a^x với a > 1 và 0 < a < 1"
+        >
+          {/* Hình trái: a > 1 */}
+          <line x1="16" y1="122" x2="144" y2="122" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="144,122 137,118.5 137,125.5" fill="#334155" />
+          <line x1="78" y1="142" x2="78" y2="16" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="78,16 74.5,23 81.5,23" fill="#334155" />
+          <path d="M 24,119 C 46,117 64,110 78,100 C 92,90 108,68 124,26" fill="none" stroke="#004d95" strokeWidth="2.2" />
+          <circle cx="78" cy="100" r="3" fill="#dc2626" />
+          <text x="72" y="103" fontSize="10.5" fontWeight="700" fill="#dc2626" textAnchor="end">1</text>
+          <text x="72" y="134" fontSize="10" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="end">O</text>
+          <text x="140" y="115" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="85" y="24" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+          <text x="112" y="42" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#004d95">y = a<tspan dy="-4" fontSize="8">x</tspan></text>
+          <text x="78" y="151" fontSize="10.5" fontWeight="700" fill="#0f172a" textAnchor="middle">a &gt; 1 (đồng biến)</text>
+
+          {/* Hình phải: 0 < a < 1 */}
+          <line x1="178" y1="122" x2="306" y2="122" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="306,122 299,118.5 299,125.5" fill="#334155" />
+          <line x1="242" y1="142" x2="242" y2="16" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="242,16 238.5,23 245.5,23" fill="#334155" />
+          <path d="M 196,26 C 212,68 228,90 242,100 C 256,110 274,117 296,119" fill="none" stroke="#d97706" strokeWidth="2.2" />
+          <circle cx="242" cy="100" r="3" fill="#dc2626" />
+          <text x="248" y="103" fontSize="10.5" fontWeight="700" fill="#dc2626">1</text>
+          <text x="236" y="134" fontSize="10" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="end">O</text>
+          <text x="302" y="115" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="249" y="24" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+          <text x="184" y="42" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#d97706">y = a<tspan dy="-4" fontSize="8">x</tspan></text>
+          <text x="242" y="151" fontSize="10.5" fontWeight="700" fill="#0f172a" textAnchor="middle">0 &lt; a &lt; 1 (nghịch biến)</text>
+        </svg>
+      );
+
+    case "t11-c6-b20-log-graph":
+      return (
+        <svg
+          viewBox="0 0 320 155"
+          className="w-full max-w-[310px] h-auto mx-auto"
+          role="img"
+          aria-label="Đồ thị hàm số lôgarit y = log_a x với a > 1 và 0 < a < 1"
+        >
+          {/* Hình trái: a > 1 */}
+          <line x1="20" y1="82" x2="146" y2="82" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="146,82 139,78.5 139,85.5" fill="#334155" />
+          <line x1="44" y1="140" x2="44" y2="16" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="44,16 40.5,23 47.5,23" fill="#334155" />
+          <path d="M 49,136 C 52,106 58,91 68,82 C 82,69 108,52 138,38" fill="none" stroke="#004d95" strokeWidth="2.2" />
+          <circle cx="68" cy="82" r="3" fill="#dc2626" />
+          <text x="68" y="95" fontSize="10.5" fontWeight="700" fill="#dc2626" textAnchor="middle">1</text>
+          <text x="38" y="94" fontSize="10" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="end">O</text>
+          <text x="142" y="75" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="51" y="24" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+          <text x="88" y="45" fontSize="10" fontStyle="italic" fontWeight="700" fill="#004d95">y = log<tspan dy="3" fontSize="7.5">a</tspan><tspan dy="-3"> x</tspan></text>
+          <text x="82" y="151" fontSize="10.5" fontWeight="700" fill="#0f172a" textAnchor="middle">a &gt; 1 (đồng biến)</text>
+
+          {/* Hình phải: 0 < a < 1 */}
+          <line x1="182" y1="82" x2="308" y2="82" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="308,82 301,78.5 301,85.5" fill="#334155" />
+          <line x1="206" y1="140" x2="206" y2="16" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="206,16 202.5,23 209.5,23" fill="#334155" />
+          <path d="M 211,28 C 214,58 220,73 230,82 C 244,95 270,112 300,126" fill="none" stroke="#d97706" strokeWidth="2.2" />
+          <circle cx="230" cy="82" r="3" fill="#dc2626" />
+          <text x="230" y="74" fontSize="10.5" fontWeight="700" fill="#dc2626" textAnchor="middle">1</text>
+          <text x="200" y="94" fontSize="10" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="end">O</text>
+          <text x="304" y="75" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="213" y="24" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+          <text x="244" y="128" fontSize="10" fontStyle="italic" fontWeight="700" fill="#d97706">y = log<tspan dy="3" fontSize="7.5">a</tspan><tspan dy="-3"> x</tspan></text>
+          <text x="244" y="151" fontSize="10.5" fontWeight="700" fill="#0f172a" textAnchor="middle">0 &lt; a &lt; 1 (nghịch biến)</text>
+        </svg>
+      );
+
+    case "t11-c6-b20-6-15":
+      return (
+        <svg
+          viewBox="0 0 380 185"
+          className="w-full max-w-[370px] h-auto mx-auto"
+          role="img"
+          aria-label="Đồ thị hàm số y = 3^x và y = (1/3)^x"
+        >
+          {/* Câu a: y = 3^x | O(90,142), dx=28, dy=30 */}
+          <line x1="20" y1="142" x2="168" y2="142" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="168,142 161,138.5 161,145.5" fill="#334155" />
+          <line x1="90" y1="160" x2="90" y2="16" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="90,16 86.5,23 93.5,23" fill="#334155" />
+
+          {/* Đường gióng (-1, 1/3) -> (62, 132) và (1, 3) -> (118, 52) */}
+          <line x1="62" y1="142" x2="62" y2="132" stroke="#94a3b8" strokeWidth="1.1" strokeDasharray="3 3" />
+          <line x1="62" y1="132" x2="90" y2="132" stroke="#94a3b8" strokeWidth="1.1" strokeDasharray="3 3" />
+          <line x1="118" y1="142" x2="118" y2="52" stroke="#94a3b8" strokeWidth="1.1" strokeDasharray="3 3" />
+          <line x1="90" y1="52" x2="118" y2="52" stroke="#94a3b8" strokeWidth="1.1" strokeDasharray="3 3" />
+
+          <path d="M 32,140 C 48,138 56,135 62,132 C 74,126 83,120 90,112 C 102,95 111,72 118,52 C 122,40 125,28 127,20" fill="none" stroke="#004d95" strokeWidth="2.2" />
+          <circle cx="62" cy="132" r="2.6" fill="#004d95" />
+          <circle cx="90" cy="112" r="3" fill="#dc2626" />
+          <circle cx="118" cy="52" r="2.6" fill="#004d95" />
+
+          <text x="62" y="154" fontSize="9.5" fontWeight="700" fill="#0f172a" textAnchor="middle">-1</text>
+          <text x="118" y="154" fontSize="9.5" fontWeight="700" fill="#0f172a" textAnchor="middle">1</text>
+          <text x="84" y="153" fontSize="9.5" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="end">O</text>
+          <text x="84" y="115" fontSize="9.5" fontWeight="700" fill="#dc2626" textAnchor="end">1</text>
+          <text x="84" y="55" fontSize="9.5" fontWeight="700" fill="#0f172a" textAnchor="end">3</text>
+          <text x="103" y="135" fontSize="8.5" fontWeight="700" fill="#64748b">1/3</text>
+          <text x="163" y="136" fontSize="10" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="97" y="24" fontSize="10" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+          <text x="130" y="34" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#004d95">y = 3<tspan dy="-4" fontSize="8">x</tspan></text>
+          <text x="90" y="176" fontSize="10.5" fontWeight="700" fill="#0f172a" textAnchor="middle">a) y = 3<tspan dy="-3" fontSize="8">x</tspan></text>
+
+          {/* Câu b: y = (1/3)^x | O(290,142), dx=28, dy=30 */}
+          <line x1="212" y1="142" x2="362" y2="142" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="362,142 355,138.5 355,145.5" fill="#334155" />
+          <line x1="290" y1="160" x2="290" y2="16" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="290,16 286.5,23 293.5,23" fill="#334155" />
+
+          {/* Đường gióng (-1, 3) -> (262, 52) và (1, 1/3) -> (318, 132) */}
+          <line x1="262" y1="142" x2="262" y2="52" stroke="#94a3b8" strokeWidth="1.1" strokeDasharray="3 3" />
+          <line x1="262" y1="52" x2="290" y2="52" stroke="#94a3b8" strokeWidth="1.1" strokeDasharray="3 3" />
+          <line x1="318" y1="142" x2="318" y2="132" stroke="#94a3b8" strokeWidth="1.1" strokeDasharray="3 3" />
+          <line x1="290" y1="132" x2="318" y2="132" stroke="#94a3b8" strokeWidth="1.1" strokeDasharray="3 3" />
+
+          <path d="M 253,20 C 255,28 258,40 262,52 C 269,72 278,95 290,112 C 297,120 306,126 318,132 C 324,135 332,138 348,140" fill="none" stroke="#d97706" strokeWidth="2.2" />
+          <circle cx="262" cy="52" r="2.6" fill="#d97706" />
+          <circle cx="290" cy="112" r="3" fill="#dc2626" />
+          <circle cx="318" cy="132" r="2.6" fill="#d97706" />
+
+          <text x="262" y="154" fontSize="9.5" fontWeight="700" fill="#0f172a" textAnchor="middle">-1</text>
+          <text x="318" y="154" fontSize="9.5" fontWeight="700" fill="#0f172a" textAnchor="middle">1</text>
+          <text x="284" y="153" fontSize="9.5" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="end">O</text>
+          <text x="296" y="115" fontSize="9.5" fontWeight="700" fill="#dc2626">1</text>
+          <text x="296" y="55" fontSize="9.5" fontWeight="700" fill="#0f172a">3</text>
+          <text x="275" y="135" fontSize="8.5" fontWeight="700" fill="#64748b" textAnchor="end">1/3</text>
+          <text x="357" y="136" fontSize="10" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="297" y="24" fontSize="10" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+          <text x="218" y="34" fontSize="10" fontStyle="italic" fontWeight="700" fill="#d97706">y = (1/3)<tspan dy="-4" fontSize="7.5">x</tspan></text>
+          <text x="290" y="176" fontSize="10.5" fontWeight="700" fill="#0f172a" textAnchor="middle">b) y = (1/3)<tspan dy="-3" fontSize="8">x</tspan></text>
+        </svg>
+      );
+
+    case "t11-c6-b20-6-16":
+      return (
+        <svg
+          viewBox="0 0 380 185"
+          className="w-full max-w-[370px] h-auto mx-auto"
+          role="img"
+          aria-label="Đồ thị hàm số y = log x và y = log cơ số 1/3 của x"
+        >
+          {/* Câu a: y = log x | O(42,92), x=1->53, x=10->152, y=1->58, y=-1->126 */}
+          <line x1="20" y1="92" x2="174" y2="92" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="174,92 167,88.5 167,95.5" fill="#334155" />
+          <line x1="42" y1="160" x2="42" y2="16" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="42,16 38.5,23 45.5,23" fill="#334155" />
+
+          {/* Đường gióng (10, 1) -> (152, 58) */}
+          <line x1="152" y1="92" x2="152" y2="58" stroke="#94a3b8" strokeWidth="1.1" strokeDasharray="3 3" />
+          <line x1="42" y1="58" x2="152" y2="58" stroke="#94a3b8" strokeWidth="1.1" strokeDasharray="3 3" />
+
+          <path d="M 43.2,152 C 44.5,124 47.5,104 53,92 C 66,74 102,65 152,58 C 160,57 166,56 170,55.5" fill="none" stroke="#004d95" strokeWidth="2.2" />
+          <circle cx="53" cy="92" r="3" fill="#dc2626" />
+          <circle cx="152" cy="58" r="2.6" fill="#004d95" />
+
+          <text x="53" y="105" fontSize="9.5" fontWeight="700" fill="#dc2626" textAnchor="middle">1</text>
+          <text x="152" y="105" fontSize="9.5" fontWeight="700" fill="#0f172a" textAnchor="middle">10</text>
+          <text x="36" y="104" fontSize="9.5" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="end">O</text>
+          <text x="36" y="61" fontSize="9.5" fontWeight="700" fill="#0f172a" textAnchor="end">1</text>
+          <text x="36" y="129" fontSize="9.5" fontWeight="700" fill="#0f172a" textAnchor="end">-1</text>
+          <text x="170" y="85" fontSize="10" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="49" y="24" fontSize="10" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+          <text x="102" y="49" fontSize="10.5" fontStyle="italic" fontWeight="700" fill="#004d95">y = log x</text>
+          <text x="96" y="176" fontSize="10.5" fontWeight="700" fill="#0f172a" textAnchor="middle">a) y = log x</text>
+
+          {/* Câu b: y = log_{1/3} x | O(224,72), x=1/3->228.7, x=1->238, x=3->266, x=9->350 */}
+          <line x1="202" y1="72" x2="368" y2="72" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="368,72 361,68.5 361,75.5" fill="#334155" />
+          <line x1="224" y1="160" x2="224" y2="16" stroke="#334155" strokeWidth="1.4" />
+          <polygon points="224,16 220.5,23 227.5,23" fill="#334155" />
+
+          {/* Đường gióng (3, -1) -> (266, 106) và (9, -2) -> (350, 140) */}
+          <line x1="266" y1="72" x2="266" y2="106" stroke="#94a3b8" strokeWidth="1.1" strokeDasharray="3 3" />
+          <line x1="224" y1="106" x2="266" y2="106" stroke="#94a3b8" strokeWidth="1.1" strokeDasharray="3 3" />
+          <line x1="350" y1="72" x2="350" y2="140" stroke="#94a3b8" strokeWidth="1.1" strokeDasharray="3 3" />
+          <line x1="224" y1="140" x2="350" y2="140" stroke="#94a3b8" strokeWidth="1.1" strokeDasharray="3 3" />
+
+          <path d="M 225.8,20 C 226.8,29 227.8,35 228.7,38 C 231,52 234,63 238,72 C 246,88 255,98 266,106 C 288,122 318,132 350,140 C 356,141 360,142 364,143" fill="none" stroke="#d97706" strokeWidth="2.2" />
+          <circle cx="228.7" cy="38" r="2.4" fill="#d97706" />
+          <circle cx="238" cy="72" r="3" fill="#dc2626" />
+          <circle cx="266" cy="106" r="2.6" fill="#d97706" />
+          <circle cx="350" cy="140" r="2.6" fill="#d97706" />
+
+          <text x="238" y="64" fontSize="9.5" fontWeight="700" fill="#dc2626" textAnchor="middle">1</text>
+          <text x="266" y="64" fontSize="9.5" fontWeight="700" fill="#0f172a" textAnchor="middle">3</text>
+          <text x="350" y="64" fontSize="9.5" fontWeight="700" fill="#0f172a" textAnchor="middle">9</text>
+          <text x="218" y="84" fontSize="9.5" fontStyle="italic" fontWeight="700" fill="#0f172a" textAnchor="end">O</text>
+          <text x="218" y="41" fontSize="9.5" fontWeight="700" fill="#0f172a" textAnchor="end">1</text>
+          <text x="218" y="109" fontSize="9.5" fontWeight="700" fill="#0f172a" textAnchor="end">-1</text>
+          <text x="218" y="143" fontSize="9.5" fontWeight="700" fill="#0f172a" textAnchor="end">-2</text>
+          <text x="364" y="65" fontSize="10" fontStyle="italic" fontWeight="700" fill="#334155">x</text>
+          <text x="231" y="24" fontSize="10" fontStyle="italic" fontWeight="700" fill="#334155">y</text>
+          <text x="282" y="114" fontSize="9.5" fontStyle="italic" fontWeight="700" fill="#d97706">y = log<tspan dy="3" fontSize="7">1/3</tspan><tspan dy="-3"> x</tspan></text>
+          <text x="286" y="176" fontSize="10.5" fontWeight="700" fill="#0f172a" textAnchor="middle">b) y = log<tspan dy="3" fontSize="7.5">1/3</tspan><tspan dy="-3"> x</tspan></text>
+        </svg>
+      );
+
     default:
       return null;
   }
